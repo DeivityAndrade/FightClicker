@@ -1,0 +1,462 @@
+{
+ "_doc": "P1c: casos exatos da compra de no no meio da campanha (docs/fases/polimento1-p1c-design.md, secoes 2 e 6). Cada caso: jogo novo (pasta de teste; calendario como vem nos dados), 'preparo' aplicado direto no estado (skill_nodes/active_nodes = permanent.skill_nodes e nos_ativos_ids; geradores, nivel_metronomo, caixas, fama... nos campos do GameState), depois GameState.comprar_no(no). 'espera' = o que vale logo depois. 'agora' = ultimo_efeito_no().now; 'tag' e 'linha' = ultimo_efeito_no().tag_key / .line_key (linha '' = sem linha extra). 'ativo' = id em nos_ativos(). Razoes (por_clique_razao, producao_razao) = depois / antes. Valores dos nos: os dados de hoje.",
+ "casos": [
+  {
+   "caso": "clique_na_hora",
+   "no": "body_jab",
+   "preparo": {
+    "legacy_total": 100,
+    "skill_nodes": []
+   },
+   "espera": {
+    "compra": true,
+    "legacy_total": 90,
+    "ativo": true,
+    "por_clique_razao": 2.0,
+    "next_campaign": false,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": ""
+   }
+  },
+  {
+   "caso": "equipe_na_hora",
+   "no": "body_crew",
+   "preparo": {
+    "legacy_total": 150,
+    "skill_nodes": [
+     "body_jab"
+    ],
+    "active_nodes": [
+     "body_jab"
+    ],
+    "geradores": {
+     "neighbor_kid": 4
+    }
+   },
+   "espera": {
+    "compra": true,
+    "legacy_total": 0,
+    "ativo": true,
+    "producao_razao": 1.5,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": ""
+   }
+  },
+  {
+   "caso": "metronomo_sobe",
+   "no": "body_muscle_memory",
+   "preparo": {
+    "legacy_total": 30,
+    "skill_nodes": [
+     "body_jab"
+    ],
+    "active_nodes": [
+     "body_jab"
+    ],
+    "nivel_metronomo": 0
+   },
+   "espera": {
+    "compra": true,
+    "nivel_metronomo": 1,
+    "sinal_metronomo_mudou": 1,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_metronome"
+   }
+  },
+  {
+   "caso": "metronomo_ja_acima",
+   "no": "gar_metro",
+   "preparo": {
+    "legacy_total": 400,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_rope"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_rope"
+    ],
+    "nivel_metronomo": 3
+   },
+   "espera": {
+    "compra": true,
+    "nivel_metronomo": 3,
+    "ativo": true,
+    "agora": false,
+    "tag": "tree_tag_next",
+    "linha": "tree_line_have"
+   }
+  },
+  {
+   "caso": "equipe_de_saida_completa",
+   "no": "gar_crew_start",
+   "preparo": {
+    "legacy_total": 600,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "geradores": {
+     "neighbor_kid": 2
+    }
+   },
+   "espera": {
+    "compra": true,
+    "geradores": {
+     "neighbor_kid": 5
+    },
+    "custo_proximo_vizinho": "base_cost * growth^5",
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_crew"
+   }
+  },
+  {
+   "caso": "equipe_de_saida_ja_tem",
+   "no": "gar_crew_start",
+   "preparo": {
+    "legacy_total": 600,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "geradores": {
+     "neighbor_kid": 7
+    }
+   },
+   "espera": {
+    "compra": true,
+    "geradores": {
+     "neighbor_kid": 7
+    },
+    "ativo": true,
+    "agora": false,
+    "tag": "tree_tag_next",
+    "linha": "tree_line_have"
+   }
+  },
+  {
+   "caso": "corda_monta",
+   "no": "gar_rope",
+   "preparo": {
+    "legacy_total": 300,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape"
+    ],
+    "foco": "punching_bag"
+   },
+   "espera": {
+    "compra": true,
+    "montado": "jump_rope",
+    "tem_caixa": false,
+    "foco": "punching_bag",
+    "sinal_aparelho_comprado": "jump_rope",
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_rope"
+   }
+  },
+  {
+   "caso": "corda_na_caixa",
+   "no": "gar_rope",
+   "preparo": {
+    "legacy_total": 300,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape"
+    ],
+    "caixas": [
+     {
+      "item": "jump_rope",
+      "kind": "apparatus",
+      "hits": 0
+     }
+    ]
+   },
+   "espera": {
+    "compra": true,
+    "montado_nao": "jump_rope",
+    "tem_caixa": true,
+    "ativo": true,
+    "agora": false,
+    "tag": "tree_tag_next",
+    "linha": "tree_line_rope_box"
+   }
+  },
+  {
+   "caso": "dia_a_mais_na_luta_marcada",
+   "no": "camp_extra_day",
+   "preparo": {
+    "legacy_total": 1800,
+    "skill_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor",
+     "camp_diary"
+    ],
+    "active_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor",
+     "camp_diary"
+    ],
+    "calendario": true,
+    "fight_day": 13
+   },
+   "espera": {
+    "compra": true,
+    "fight_day": 14,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_prep"
+   }
+  },
+  {
+   "caso": "dia_a_mais_campanha_completa",
+   "no": "camp_extra_day",
+   "preparo": {
+    "legacy_total": 1800,
+    "skill_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor",
+     "camp_diary"
+    ],
+    "active_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor",
+     "camp_diary"
+    ],
+    "calendario": true,
+    "escada_completa": true
+   },
+   "espera": {
+    "compra": true,
+    "fight_day": -1,
+    "ativo": true,
+    "agora": false,
+    "tag": "tree_tag_next",
+    "linha": "tree_line_no_fights"
+   }
+  },
+  {
+   "caso": "caderno_ja_nesta_campanha",
+   "no": "camp_diary",
+   "preparo": {
+    "legacy_total": 700,
+    "skill_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor"
+    ],
+    "active_nodes": [
+     "career_purse",
+     "camp_poster",
+     "camp_sponsor"
+    ],
+    "fama": 100,
+    "cinturao": false
+   },
+   "espera": {
+    "compra": true,
+    "previa_aposentar_total_antes": 200,
+    "previa_aposentar_total": 230,
+    "legacy_total": 0,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_legacy"
+   }
+  },
+  {
+   "caso": "legado_em_jogo_nao_e_gastavel",
+   "no": "body_jab",
+   "preparo": {
+    "legacy_total": 0,
+    "skill_nodes": [],
+    "fama": 1000
+   },
+   "espera": {
+    "compra": false,
+    "legacy_total": 0,
+    "legado_disponivel": 0,
+    "legado_em_jogo": 2000,
+    "nos_compraveis": 0,
+    "mapa_info_legacy": 0
+   }
+  },
+  {
+   "caso": "no_de_outra_arte",
+   "no": "bjj_guard",
+   "preparo": {
+    "legacy_total": 200,
+    "arts_unlocked": [
+     "boxing",
+     "bjj",
+     "muay_thai"
+    ],
+    "arte": "boxing",
+    "skill_nodes": [],
+    "active_nodes": []
+   },
+   "espera": {
+    "compra": true,
+    "ativo": true,
+    "extra_passiva": 0.0,
+    "agora": false,
+    "tag": "tree_tag_next",
+    "linha": "tree_style_art_only"
+   }
+  },
+  {
+   "caso": "no_da_arte_na_luta",
+   "no": "box_counter",
+   "preparo": {
+    "legacy_total": 200,
+    "arts_unlocked": [
+     "boxing",
+     "bjj",
+     "muay_thai"
+    ],
+    "arte": "boxing",
+    "skill_nodes": [],
+    "active_nodes": []
+   },
+   "espera": {
+    "compra": true,
+    "ativo": true,
+    "extra_passiva": 0.5,
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": ""
+   }
+  },
+  {
+   "caso": "tela_de_fim_vale_no_proximo",
+   "no": "gar_tape",
+   "preparo": {
+    "legacy_total": 15,
+    "skill_nodes": [
+     "body_jab"
+    ],
+    "active_nodes": [
+     "body_jab"
+    ],
+    "aposentar_antes": true
+   },
+   "espera": {
+    "compra": true,
+    "ativo": false,
+    "next_campaign": true,
+    "agora": false,
+    "ativo_depois_da_nova_carreira": true,
+    "tag": "tree_tag_next",
+    "linha": ""
+   }
+  },
+  {
+   "caso": "sucessao_em_andamento_vale_como_inicio",
+   "no": "gar_crew_start",
+   "preparo": {
+    "legacy_total": 600,
+    "skill_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "active_nodes": [
+     "body_jab",
+     "gar_tape",
+     "gar_radio"
+    ],
+    "sucessao": "creating"
+   },
+   "espera": {
+    "compra": true,
+    "ativo": true,
+    "geradores": {
+     "neighbor_kid": 5
+    },
+    "agora": true,
+    "tag": "tree_tag_now",
+    "linha": "tree_line_crew"
+   }
+  }
+ ],
+ "bloqueios": [
+  {
+   "caso": "na_luta",
+   "preparo": {
+    "luta": {
+     "opponent": "x"
+    }
+   }
+  },
+  {
+   "caso": "dia_da_luta",
+   "preparo": {
+    "segundos_campanha": "alvo_relogio"
+   }
+  },
+  {
+   "caso": "escolha_da_arte",
+   "preparo": {
+    "arts_unlocked": [
+     "boxing"
+    ],
+    "arte": ""
+   }
+  },
+  {
+   "caso": "caixa_na_metade",
+   "preparo": {
+    "caixas": [
+     {
+      "item": "treadmill",
+      "kind": "apparatus",
+      "hits": 1
+     }
+    ]
+   }
+  },
+  {
+   "caso": "no_minigame",
+   "preparo": {
+    "treino_fora": "spar"
+   }
+  },
+  {
+   "caso": "na_ronda",
+   "preparo": {
+    "ronda_ativa": "scare"
+   }
+  }
+ ],
+ "_bloqueios_doc": "Cada bloqueio: legacy_total 100, comprar_no('body_jab') devolve false e nada muda (Legado, skill_nodes, nos_ativos, save)."
+}
