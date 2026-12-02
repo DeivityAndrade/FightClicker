@@ -112,6 +112,7 @@ const ESTADOS_TODOS := [
 	"f6d_balao_cantos", "f6d_balao_mapa", "f6d_balao_hall",
 	"f6d_numeros_bjj", "f6d_numeros_bjj_critico", "f6d_numeros_pera", "f6d_numeros_um_atributo",
 	"p1a_sala_sopa", "p1a_bjj_sopa", "p1a_luta_sopa",  # Polimento 1a: normal pequeno, só o crítico grande, sem sopa
+	"p1a_bjj_chao", "p1a_bjj_chao_l0", "p1a_bjj_chao_centro",  # Polimento 1: jogo de chão do Jiu-jitsu no boneco
 	# Fase 6d2: tela C (sala larga, faixa de 30 px, painel pela direita, atalhos L/E/H, aparelho invisível até a caixa)
 	"f6d2_tela_fechada", "f6d2_painel_solto", "f6d2_so_sala", "f6d2_foco_trancado", "f6d2_aparelho_invisivel",
 	"f6d2_aparelho_caixa", "f6d2_aparelho_aberto", "f6d2_garagem_cheia", "f6d2_garagem_pequena", "f6d2_academia_cheia", "f6d2_academia_pequena",
