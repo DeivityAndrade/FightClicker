@@ -827,7 +827,8 @@ func mat_piece(img: Image, cx: int, front: int, half_front: float, depth: int, l
 	var bl := VPX + (cx - half_front - VPX) * k
 	var br := VPX + (cx + half_front - VPX) * k
 	var top := front - depth
-	var c: Array = ["b0", "b1", "b2"] if level == 0 else ["b1", "b2", "b3"]
+	# Polimento 1: o tatame novo (l1) passou para o azul do tatame do chão (b0..b2), para o boneco azul claro se destacar
+	var c: Array = ["b0", "b1", "b2"]
 	# espessura (frente)
 	L.R(img, int(cx - half_front), front - 2, int(half_front * 2) + 1, 3, c[0])
 	L.trap(img, top, front - 2, bl, br, cx - half_front, cx + half_front, c[1])
@@ -847,7 +848,7 @@ func mat_piece(img: Image, cx: int, front: int, half_front: float, depth: int, l
 
 ## Boneco sentado de perfil, olhando para a esquerda (para o lutador). squash = afunda (px), lean = topo vai para a direita.
 func dummy_body_sit(img: Image, hx: int, hy: int, level: int, squash: int, lean: int) -> void:
-	var cl: Array = ["g2", "g3", "cream"] if level == 0 else ["b1", "b2", "b3"]
+	var cl: Array = ["g2", "g3", "cream"] if level == 0 else ["b2", "b3", "white"]  # Polimento 1: l1 azul claro (igual ao do chão)
 	var body: Image = L.blank(img.get_width(), img.get_height())
 	var hip := Vector2(hx, hy)
 	var sh := Vector2(hx + 2 + lean, hy - 28 + squash)
@@ -868,9 +869,10 @@ func dummy_body_sit(img: Image, hx: int, hy: int, level: int, squash: int, lean:
 		L.R(body, int(sh.x) - 3, int(sh.y) + 8, 6, 3, "st2"); L.R(body, int(sh.x) - 3, int(sh.y) + 8, 6, 1, "st3")    # fita prata
 		L.P(body, int(head.x) - 3, int(head.y) + 3, "g1")
 	else:
-		L.R(body, int(sh.x) + 3, int(sh.y) + 1, 2, 10, "white"); L.R(body, int(sh.x) + 3, int(sh.y) + 1, 1, 10, "g3")   # alça
+		L.R(body, int(sh.x) + 3, int(sh.y) + 1, 2, 10, "b1"); L.R(body, int(sh.x) + 3, int(sh.y) + 1, 1, 10, "b0")   # alça (escura sobre o azul claro)
 		L.R(body, int(hip.x) - 6, int(hip.y) - 8, 13, 2, "ink"); L.R(body, int(hip.x) - 6, int(hip.y) - 8, 13, 1, "d1")   # faixa preta
 		L.R(body, int(hip.x) - 9, int(hip.y) - 7, 3, 5, "d1")
+		body = l1_luz(body)
 	L.blit(img, L.outlined(body), -1, -1)
 
 func dummy_sit(level: int, squash: int, lean: int) -> Image:
@@ -884,7 +886,7 @@ func dummy_sit(level: int, squash: int, lean: int) -> Image:
 func dummy_lying(level: int) -> Image:
 	var img: Image = L.blank(GDR_FRAME.x, GDR_FRAME.y)
 	mat_piece(img, GDR_PIVOT.x, GDR_PIVOT.y, 31.0, 13, level, 4)
-	var cl: Array = ["g2", "g3", "cream"] if level == 0 else ["b1", "b2", "b3"]
+	var cl: Array = ["g2", "g3", "cream"] if level == 0 else ["b2", "b3", "white"]  # Polimento 1: l1 azul claro (igual ao do chão)
 	var body: Image = L.blank(GDR_FRAME.x, GDR_FRAME.y)
 	var y := GDR_PIVOT.y - 9
 	capsule(body, V(22, y), V(44, y - 1), 5.0, cl)          # tronco
@@ -895,12 +897,36 @@ func dummy_lying(level: int) -> Image:
 	if level == 0:
 		L.R(body, 30, y - 3, 5, 3, "st2"); L.R(body, 30, y - 3, 5, 1, "st3")
 	else:
-		L.R(body, 23, y - 4, 2, 8, "ink"); L.R(body, 36, y - 5, 2, 7, "white")
+		L.R(body, 23, y - 4, 2, 8, "ink"); L.R(body, 36, y - 5, 2, 7, "b1")
+		body = l1_luz(body)
 	L.blit(img, L.outlined(body), -1, -1)
 	return img
 
+## Polimento 1: o boneco l1 em azul claro com a luz do jogo de chão (personagem_lib): corpo b3, brilho branco só na
+## borda de cima/esquerda (1-2 px) e sombra b2 na borda de baixo/direita. Sem isso o brilho largo da capsule() deixa o
+## boneco quase branco.
+func l1_luz(body: Image) -> Image:
+	var out: Image = body.duplicate()
+	var w := body.get_width()
+	var h := body.get_height()
+	var cw: Color = L.col("white")
+	var c3: Color = L.col("b3")
+	var c2: Color = L.col("b2")
+	var vazio := func(x: int, y: int) -> bool:
+		return x < 0 or y < 0 or x >= w or y >= h or body.get_pixel(x, y).a == 0.0
+	for y in h:
+		for x in w:
+			var c := body.get_pixel(x, y)
+			if c.a == 0.0:
+				continue
+			if c.is_equal_approx(cw) and not (vazio.call(x - 1, y - 1) or vazio.call(x, y - 2) or vazio.call(x - 2, y)):
+				out.set_pixel(x, y, c3)
+			elif c.is_equal_approx(c3) and (vazio.call(x + 1, y + 1) or vazio.call(x, y + 2)):
+				out.set_pixel(x, y, c2)
+	return out
+
 func make_grappling_dummy() -> void:
-	var names := ["Boneco de lona crua com remendo de fita prata, num tatame azul velho (nível visual 0)", "Boneco de couro azul com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada')"]
+	var names := ["Boneco de lona crua com remendo de fita prata, num tatame azul velho (nível visual 0)", "Boneco de couro azul claro com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'; Polimento 1: mesmo azul claro do jogo de chão)"]
 	for lv in 2:
 		save_sheet("grappling_dummy_l%d_idle" % lv, "equipment/grappling_dummy_l%d_idle.png" % lv, [dummy_sit(lv, 0, 0)], 0, GD_PIVOT, {
 			"positions": {"centro": xy(GD_CENTER)}, "sort_y": 266,

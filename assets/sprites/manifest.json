@@ -28009,7 +28009,7 @@
 				]
 			},
 			"sort_y": 266,
-			"note": "Boneco de couro azul com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). No CENTRO (foco = boneco): sentado de perfil, de frente para o lutador, sobre o pedaço de tatame. Pivô = meio da frente do tatame, no chão. Ordenar como y 266 (o lutador fica na frente e pisa na ponta do tatame)."
+			"note": "Boneco de couro azul claro com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). No CENTRO (foco = boneco): sentado de perfil, de frente para o lutador, sobre o pedaço de tatame. Pivô = meio da frente do tatame, no chão. Ordenar como y 266 (o lutador fica na frente e pisa na ponta do tatame). Polimento 1: repintado no mesmo azul claro do jogo de chão (grappling_dummy_l1_jj_*), sem salto de cor no 1º clique; gerador make_sprites_fase5.gd (l1_luz)."
 		},
 		"grappling_dummy_l1_hit": {
 			"file": "res://assets/sprites/equipment/grappling_dummy_l1_hit.png",
@@ -28035,7 +28035,7 @@
 				330,
 				232
 			],
-			"note": "Boneco de couro azul com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). Reação ao clique: amassa 2 px (0), tomba 2 px para trás (1), volta com 1 px de sobra (2), depois _idle. Efeito em hit_point."
+			"note": "Boneco de couro azul claro com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). Reação ao clique: amassa 2 px (0), tomba 2 px para trás (1), volta com 1 px de sobra (2), depois _idle. Efeito em hit_point. Polimento 1: repintado no mesmo azul claro do jogo de chão (grappling_dummy_l1_jj_*), sem salto de cor no 1º clique; gerador make_sprites_fase5.gd (l1_luz)."
 		},
 		"grappling_dummy_l1_rest": {
 			"file": "res://assets/sprites/equipment/grappling_dummy_l1_rest.png",
@@ -28056,7 +28056,7 @@
 				]
 			},
 			"sort_y": 270,
-			"note": "Boneco de couro azul com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). DESCANSO (foco em outro aparelho): deitado de costas no tatame, no canto da frente à esquerda, com a luz da garagem. Ordenar como y 270.",
+			"note": "Boneco de couro azul claro com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). DESCANSO (foco em outro aparelho): deitado de costas no tatame, no canto da frente à esquerda, com a luz da garagem. Ordenar como y 270. Polimento 1: repintado no mesmo azul claro do jogo de chão (grappling_dummy_l1_jj_*), sem salto de cor no 1º clique; gerador make_sprites_fase5.gd (l1_luz).",
 			"note_6d2": "Fase 6d2: em cima do tatame da frente à esquerda; luz conferida para o ponto novo."
 		},
 		"grappling_dummy_l1_rest_gym": {
@@ -28078,7 +28078,7 @@
 				]
 			},
 			"sort_y": 270,
-			"note": "Boneco de couro azul com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). Descanso na academia (em cima do tatame gasto do canto, luz dos tubos).",
+			"note": "Boneco de couro azul claro com alças e faixa preta, num tatame novo (nível visual 1: 'Guarda fechada'). Descanso na academia (em cima do tatame gasto do canto, luz dos tubos). Polimento 1: repintado no mesmo azul claro do jogo de chão (grappling_dummy_l1_jj_*), sem salto de cor no 1º clique; gerador make_sprites_fase5.gd (l1_luz).",
 			"note_6d2": "Fase 6d2: em cima do tatame da frente à esquerda; luz conferida para o ponto novo."
 		},
 		"tape_mark_speed_bag": {
@@ -160817,6 +160817,7219 @@
 				22,
 				29
 			]
+		},
+		"fighter_jj_ground_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_ground_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_ground (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			]
+		},
+		"fighter_jj_ground_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_ground_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_ground_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_ground_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_ground_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_ground_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_ground_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-21
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-10
+					],
+					"head_box": [
+						12,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-6
+					],
+					"top": [
+						-29,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-9,
+						-7
+					],
+					"top": [
+						-21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-5,
+						-16
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						23,
+						-30
+					],
+					"head_box": [
+						73,
+						16,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 30,
+					"hip": [
+						-2,
+						-17
+					],
+					"top": [
+						13,
+						-27
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-42
+					],
+					"head_box": [
+						76,
+						4,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 15,
+					"hip": [
+						8,
+						-21
+					],
+					"top": [
+						19,
+						-36
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						22,
+						-46
+					],
+					"head_box": [
+						71,
+						1,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						14,
+						-18
+					],
+					"top": [
+						17,
+						-37
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						18,
+						-44
+					],
+					"head_box": [
+						67,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						17,
+						-15
+					],
+					"top": [
+						16,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						14,
+						-39
+					],
+					"head_box": [
+						63,
+						8,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -12,
+					"hip": [
+						22,
+						-11
+					],
+					"top": [
+						15,
+						-29
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-11,
+						-18
+					],
+					"head_box": [
+						37,
+						29,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -65,
+					"hip": [
+						14,
+						-6
+					],
+					"top": [
+						-3,
+						-12
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-31,
+						-10
+					],
+					"head_box": [
+						17,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-6,
+						-5
+					],
+					"top": [
+						-24,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_ground_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_ground_glove_l1_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_ground_glove_l1_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_ground (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			]
+		},
+		"fighter_jj_ground_glove_l1_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_ground_glove_l1_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_ground_glove_l1_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_ground_glove_l1_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_ground_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_ground_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_ground_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-21
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-10
+					],
+					"head_box": [
+						12,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-6
+					],
+					"top": [
+						-29,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-9,
+						-7
+					],
+					"top": [
+						-21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-5,
+						-16
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						23,
+						-30
+					],
+					"head_box": [
+						73,
+						16,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 30,
+					"hip": [
+						-2,
+						-17
+					],
+					"top": [
+						13,
+						-27
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-42
+					],
+					"head_box": [
+						76,
+						4,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 15,
+					"hip": [
+						8,
+						-21
+					],
+					"top": [
+						19,
+						-36
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						22,
+						-46
+					],
+					"head_box": [
+						71,
+						1,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						14,
+						-18
+					],
+					"top": [
+						17,
+						-37
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						18,
+						-44
+					],
+					"head_box": [
+						67,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						17,
+						-15
+					],
+					"top": [
+						16,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						14,
+						-39
+					],
+					"head_box": [
+						63,
+						8,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -12,
+					"hip": [
+						22,
+						-11
+					],
+					"top": [
+						15,
+						-29
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-11,
+						-18
+					],
+					"head_box": [
+						37,
+						29,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -65,
+					"hip": [
+						14,
+						-6
+					],
+					"top": [
+						-3,
+						-12
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-31,
+						-10
+					],
+					"head_box": [
+						17,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-6,
+						-5
+					],
+					"top": [
+						-24,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_ground_glove_l1_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_ground_glove_l2_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_ground_glove_l2_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_ground (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			]
+		},
+		"fighter_jj_ground_glove_l2_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_ground_glove_l2_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_ground_glove_l2_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_ground_glove_l2_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_ground_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_ground_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_ground_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-21
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-10
+					],
+					"head_box": [
+						12,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-6
+					],
+					"top": [
+						-29,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-9,
+						-7
+					],
+					"top": [
+						-21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-5,
+						-16
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						23,
+						-30
+					],
+					"head_box": [
+						73,
+						16,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 30,
+					"hip": [
+						-2,
+						-17
+					],
+					"top": [
+						13,
+						-27
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-42
+					],
+					"head_box": [
+						76,
+						4,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 15,
+					"hip": [
+						8,
+						-21
+					],
+					"top": [
+						19,
+						-36
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						22,
+						-46
+					],
+					"head_box": [
+						71,
+						1,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						14,
+						-18
+					],
+					"top": [
+						17,
+						-37
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						18,
+						-44
+					],
+					"head_box": [
+						67,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						17,
+						-15
+					],
+					"top": [
+						16,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						14,
+						-39
+					],
+					"head_box": [
+						63,
+						8,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -12,
+					"hip": [
+						22,
+						-11
+					],
+					"top": [
+						15,
+						-29
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-11,
+						-18
+					],
+					"head_box": [
+						37,
+						29,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -65,
+					"hip": [
+						14,
+						-6
+					],
+					"top": [
+						-3,
+						-12
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-31,
+						-10
+					],
+					"head_box": [
+						17,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-6,
+						-5
+					],
+					"top": [
+						-24,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_ground_glove_l2_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_ground_glove_l3_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_ground_glove_l3_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_ground (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			]
+		},
+		"fighter_jj_ground_glove_l3_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_ground_glove_l3_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_ground_glove_l3_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_ground_glove_l3_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_ground_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_ground_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_ground_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-21
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-10
+					],
+					"head_box": [
+						12,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-6
+					],
+					"top": [
+						-29,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-9,
+						-7
+					],
+					"top": [
+						-21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-5,
+						-16
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						23,
+						-30
+					],
+					"head_box": [
+						73,
+						16,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 30,
+					"hip": [
+						-2,
+						-17
+					],
+					"top": [
+						13,
+						-27
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-42
+					],
+					"head_box": [
+						76,
+						4,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 15,
+					"hip": [
+						8,
+						-21
+					],
+					"top": [
+						19,
+						-36
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						22,
+						-46
+					],
+					"head_box": [
+						71,
+						1,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						14,
+						-18
+					],
+					"top": [
+						17,
+						-37
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						18,
+						-44
+					],
+					"head_box": [
+						67,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						17,
+						-15
+					],
+					"top": [
+						16,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						14,
+						-39
+					],
+					"head_box": [
+						63,
+						8,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -12,
+					"hip": [
+						22,
+						-11
+					],
+					"top": [
+						15,
+						-29
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-11,
+						-18
+					],
+					"head_box": [
+						37,
+						29,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -65,
+					"hip": [
+						14,
+						-6
+					],
+					"top": [
+						-3,
+						-12
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-31,
+						-10
+					],
+					"head_box": [
+						17,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-6,
+						-5
+					],
+					"top": [
+						-24,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_ground_glove_l3_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_ground_glove_l4_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_ground_glove_l4_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_ground (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			]
+		},
+		"fighter_jj_ground_glove_l4_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "5 passagens de 3 quadros; a passagem k (quadros 3k..3k+2) sai da posição k e chega na k+1 (mod 5): 0 raspou (guarda -> por cima), 1 passou a guarda (-> cem quilos), 2 montou (-> montada), 3 finalizou (-> chave de braço), 4 puxou para a guarda (-> guarda). O 3º quadro de cada passagem é o CONTATO (impacto e número em contact_points[k]) e a posição alcançada (igual a fighter_jj_hold[2(k+1)%10]).",
+			"pass_frames": [
+				[
+					0,
+					1,
+					2
+				],
+				[
+					3,
+					4,
+					5
+				],
+				[
+					6,
+					7,
+					8
+				],
+				[
+					9,
+					10,
+					11
+				],
+				[
+					12,
+					13,
+					14
+				]
+			],
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			],
+			"contact_points": [
+				[
+					336,
+					269
+				],
+				[
+					344,
+					266
+				],
+				[
+					338,
+					267
+				],
+				[
+					346,
+					257
+				],
+				[
+					316,
+					257
+				]
+			],
+			"contact_points_rel": [
+				[
+					14,
+					-12
+				],
+				[
+					22,
+					-15
+				],
+				[
+					16,
+					-14
+				],
+				[
+					24,
+					-24
+				],
+				[
+					-6,
+					-24
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"pass_names": [
+				"raspou",
+				"passou a guarda",
+				"montou",
+				"finalizou",
+				"puxou para a guarda"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_ground_glove_l4_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_ground_glove_l4_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_ground_glove_l4_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_ground_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_ground_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_ground_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_ground_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_ground_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_ground_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-21
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-10
+					],
+					"head_box": [
+						12,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-6
+					],
+					"top": [
+						-29,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-9,
+						-7
+					],
+					"top": [
+						-21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						-5,
+						-16
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						23,
+						-30
+					],
+					"head_box": [
+						73,
+						16,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 30,
+					"hip": [
+						-2,
+						-17
+					],
+					"top": [
+						13,
+						-27
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-42
+					],
+					"head_box": [
+						76,
+						4,
+						14,
+						15
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 15,
+					"hip": [
+						8,
+						-21
+					],
+					"top": [
+						19,
+						-36
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						22,
+						-46
+					],
+					"head_box": [
+						71,
+						1,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						14,
+						-18
+					],
+					"top": [
+						17,
+						-37
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						18,
+						-44
+					],
+					"head_box": [
+						67,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": 0,
+					"hip": [
+						17,
+						-15
+					],
+					"top": [
+						16,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						14,
+						-39
+					],
+					"head_box": [
+						63,
+						8,
+						13,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -12,
+					"hip": [
+						22,
+						-11
+					],
+					"top": [
+						15,
+						-29
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-11,
+						-18
+					],
+					"head_box": [
+						37,
+						29,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -65,
+					"hip": [
+						14,
+						-6
+					],
+					"top": [
+						-3,
+						-12
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-31,
+						-10
+					],
+					"head_box": [
+						17,
+						38,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-6,
+						-5
+					],
+					"top": [
+						-24,
+						-8
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						79,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_ground_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"grappling_dummy_l0_jj_ground": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_ground.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_ground_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de lona crua com faixa de couro, tatame azul. O lutador (fighter_jj_ground*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			]
+		},
+		"grappling_dummy_l1_jj_ground": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_ground.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_ground_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de couro AZUL CLARO com faixa preta, tatame azul (mais claro que o boneco sentado l1, para separar do tatame). O lutador (fighter_jj_ground*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			]
+		},
+		"grappling_dummy_l0_jj_ground_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_ground_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_ground_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de lona grafite, tatame vermelho. O lutador (fighter_jj_ground*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			]
+		},
+		"grappling_dummy_l1_jj_ground_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_ground_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 15,
+			"fps": 24.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_ground_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de couro vermelho com faixa preta, tatame vermelho. O lutador (fighter_jj_ground*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"contact_frames": [
+				2,
+				5,
+				8,
+				11,
+				14
+			]
+		},
+		"fighter_jj_entry_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_entry_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_entry (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			]
+		},
+		"fighter_jj_entry_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_entry_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_entry_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_entry_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_entry_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_entry_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_entry_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				1,
+				-57
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						1,
+						-46
+					],
+					"head_box": [
+						50,
+						1,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": 10,
+					"hip": [
+						-14,
+						-21
+					],
+					"top": [
+						-6,
+						-38
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-12,
+						-6
+					],
+					"top": [
+						-22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_entry_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_entry_glove_l1_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_entry_glove_l1_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_entry (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			]
+		},
+		"fighter_jj_entry_glove_l1_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_entry_glove_l1_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_entry_glove_l1_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_entry_glove_l1_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_entry_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_entry_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_entry_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				1,
+				-57
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						1,
+						-46
+					],
+					"head_box": [
+						50,
+						1,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": 10,
+					"hip": [
+						-14,
+						-21
+					],
+					"top": [
+						-6,
+						-38
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-12,
+						-6
+					],
+					"top": [
+						-22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_entry_glove_l1_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_entry_glove_l2_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_entry_glove_l2_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_entry (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			]
+		},
+		"fighter_jj_entry_glove_l2_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_entry_glove_l2_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_entry_glove_l2_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_entry_glove_l2_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_entry_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_entry_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_entry_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				1,
+				-57
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						1,
+						-46
+					],
+					"head_box": [
+						50,
+						1,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": 10,
+					"hip": [
+						-14,
+						-21
+					],
+					"top": [
+						-6,
+						-38
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-12,
+						-6
+					],
+					"top": [
+						-22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_entry_glove_l2_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_entry_glove_l3_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_entry_glove_l3_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_entry (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			]
+		},
+		"fighter_jj_entry_glove_l3_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_entry_glove_l3_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_entry_glove_l3_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_entry_glove_l3_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_entry_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_entry_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_entry_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				1,
+				-57
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						1,
+						-46
+					],
+					"head_box": [
+						50,
+						1,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": 10,
+					"hip": [
+						-14,
+						-21
+					],
+					"top": [
+						-6,
+						-38
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-12,
+						-6
+					],
+					"top": [
+						-22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_entry_glove_l3_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_entry_glove_l4_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_entry_glove_l4_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_entry (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			]
+		},
+		"fighter_jj_entry_glove_l4_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "1º clique no foco do boneco: 0 agacha e pega a gola do boneco sentado, 1 senta puxando, 2 guarda fechada (posição 0; contato: impacto e número em hit_point). Depois segue em fighter_jj_ground da passagem 0.",
+			"hit_frame": 2,
+			"hit_point": [
+				316,
+				257
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_entry_glove_l4_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_entry_glove_l4_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_entry_glove_l4_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_entry_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_entry_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_entry_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_entry_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_entry_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_entry_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				1,
+				-57
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						1,
+						-46
+					],
+					"head_box": [
+						50,
+						1,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": 10,
+					"hip": [
+						-14,
+						-21
+					],
+					"top": [
+						-6,
+						-38
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-25,
+						-31
+					],
+					"head_box": [
+						23,
+						16,
+						14,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -25,
+					"hip": [
+						-12,
+						-6
+					],
+					"top": [
+						-22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						12,
+						1,
+						52,
+						52
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_entry_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"grappling_dummy_l0_jj_entry": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_entry.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_entry_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de lona crua com faixa de couro, tatame azul. O lutador (fighter_jj_entry*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2
+		},
+		"grappling_dummy_l1_jj_entry": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_entry.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_entry_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de couro AZUL CLARO com faixa preta, tatame azul (mais claro que o boneco sentado l1, para separar do tatame). O lutador (fighter_jj_entry*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2
+		},
+		"grappling_dummy_l0_jj_entry_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_entry_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_entry_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de lona grafite, tatame vermelho. O lutador (fighter_jj_entry*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2
+		},
+		"grappling_dummy_l1_jj_entry_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_entry_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 3,
+			"fps": 20.0,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": false,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_entry_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de couro vermelho com faixa preta, tatame vermelho. O lutador (fighter_jj_entry*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hit_frame": 2
+		},
+		"fighter_jj_hold_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_hold_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_hold (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			]
+		},
+		"fighter_jj_hold_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_hold_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_hold_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_hold_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_hold_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_hold_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_hold_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-20
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-37,
+						-9
+					],
+					"head_box": [
+						11,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-30,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-44
+					],
+					"head_box": [
+						53,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						28,
+						-25
+					],
+					"head_box": [
+						78,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-45
+					],
+					"head_box": [
+						70,
+						2,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						10,
+						-33
+					],
+					"head_box": [
+						58,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						14,
+						-24
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_hold_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_hold_glove_l1_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_hold_glove_l1_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_hold (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			]
+		},
+		"fighter_jj_hold_glove_l1_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_hold_glove_l1_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_hold_glove_l1_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_hold_glove_l1_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_hold_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_hold_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_hold_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-20
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-37,
+						-9
+					],
+					"head_box": [
+						11,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-30,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-44
+					],
+					"head_box": [
+						53,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						28,
+						-25
+					],
+					"head_box": [
+						78,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-45
+					],
+					"head_box": [
+						70,
+						2,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						10,
+						-33
+					],
+					"head_box": [
+						58,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						14,
+						-24
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_hold_glove_l1_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_hold_glove_l2_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_hold_glove_l2_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_hold (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			]
+		},
+		"fighter_jj_hold_glove_l2_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_hold_glove_l2_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_hold_glove_l2_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_hold_glove_l2_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_hold_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_hold_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_hold_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-20
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-37,
+						-9
+					],
+					"head_box": [
+						11,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-30,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-44
+					],
+					"head_box": [
+						53,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						28,
+						-25
+					],
+					"head_box": [
+						78,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-45
+					],
+					"head_box": [
+						70,
+						2,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						10,
+						-33
+					],
+					"head_box": [
+						58,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						14,
+						-24
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_hold_glove_l2_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_hold_glove_l3_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_hold_glove_l3_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_hold (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			]
+		},
+		"fighter_jj_hold_glove_l3_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_hold_glove_l3_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_hold_glove_l3_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_hold_glove_l3_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_hold_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_hold_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_hold_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-20
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-37,
+						-9
+					],
+					"head_box": [
+						11,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-30,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-44
+					],
+					"head_box": [
+						53,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						28,
+						-25
+					],
+					"head_box": [
+						78,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-45
+					],
+					"head_box": [
+						70,
+						2,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						10,
+						-33
+					],
+					"head_box": [
+						58,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						14,
+						-24
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_hold_glove_l3_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"fighter_jj_hold_glove_l4_disc": {
+			"file": "res://assets/sprites/characters/fighter_jj_hold_glove_l4_disc.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"who": "discipulo",
+			"note": "Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco (no lugar do fighter_punch), com a luva equipada. Desenhar POR CIMA da folha grappling_dummy_lN_jj_hold (mesmo quadro, pivô e posição): onde o boneco passa na frente do lutador esta folha tem um buraco. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			]
+		},
+		"fighter_jj_hold_glove_l4_disc_layered": {
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 282,
+			"facing": "direita",
+			"frames_note": "Parado numa posição (o jogador parou de clicar): quadros [2k, 2k+1] = posição k e a respiração dela (ombros 1 px), em loop lento.",
+			"hold_frames": [
+				[
+					0,
+					1
+				],
+				[
+					2,
+					3
+				],
+				[
+					4,
+					5
+				],
+				[
+					6,
+					7
+				],
+				[
+					8,
+					9
+				]
+			],
+			"positions_names": [
+				"guarda fechada (por baixo)",
+				"por cima, na guarda dele",
+				"cem quilos",
+				"montada",
+				"chave de braço"
+			],
+			"file": "res://assets/sprites/disciple/fighter_jj_hold_glove_l4_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fighter_jj_hold_glove_l4_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fighter_jj_hold_glove_l4_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_jj_hold_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_jj_hold_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_jj_hold_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fighter_jj_hold_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fighter_jj_hold_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_jj_hold_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				-36,
+				-20
+			],
+			"anchors": [
+				{
+					"face": "normal",
+					"head": [
+						-36,
+						-9
+					],
+					"head_box": [
+						12,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-29,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						-37,
+						-9
+					],
+					"head_box": [
+						11,
+						39,
+						15,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -75,
+					"hip": [
+						-11,
+						-5
+					],
+					"top": [
+						-30,
+						-7
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-43
+					],
+					"head_box": [
+						53,
+						4,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						4,
+						-44
+					],
+					"head_box": [
+						53,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						-4,
+						-15
+					],
+					"top": [
+						-1,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						27,
+						-25
+					],
+					"head_box": [
+						77,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						21,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						28,
+						-25
+					],
+					"head_box": [
+						78,
+						21,
+						14,
+						15
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 40,
+					"hip": [
+						5,
+						-16
+					],
+					"top": [
+						22,
+						-21
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-44
+					],
+					"head_box": [
+						70,
+						3,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-34
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						21,
+						-45
+					],
+					"head_box": [
+						70,
+						2,
+						13,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": 0,
+					"hip": [
+						16,
+						-15
+					],
+					"top": [
+						17,
+						-35
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						11,
+						-33
+					],
+					"head_box": [
+						59,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						15,
+						-23
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "normal",
+					"head": [
+						10,
+						-33
+					],
+					"head_box": [
+						58,
+						14,
+						14,
+						14
+					],
+					"head_box_max": [
+						11,
+						2,
+						81,
+						51
+					],
+					"head_rot": -25,
+					"hip": [
+						27,
+						-8
+					],
+					"top": [
+						14,
+						-24
+					],
+					"tw": 0.0,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 1): mesmos quadros, fps, pivô e contatos de fighter_jj_hold_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette)."
+		},
+		"grappling_dummy_l0_jj_hold": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_hold.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_hold_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de lona crua com faixa de couro, tatame azul. O lutador (fighter_jj_hold*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png."
+		},
+		"grappling_dummy_l1_jj_hold": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_hold.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_hold_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). boneco de couro AZUL CLARO com faixa preta, tatame azul (mais claro que o boneco sentado l1, para separar do tatame). O lutador (fighter_jj_hold*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png."
+		},
+		"grappling_dummy_l0_jj_hold_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_jj_hold_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_hold_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de lona grafite, tatame vermelho. O lutador (fighter_jj_hold*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png."
+		},
+		"grappling_dummy_l1_jj_hold_center": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_jj_hold_center.png",
+			"frame_size": [
+				112,
+				60
+			],
+			"frames": 10,
+			"fps": 2.5,
+			"pivot": [
+				56,
+				54
+			],
+			"loop": true,
+			"positions": {
+				"foco_boneco": [
+					322,
+					281
+				]
+			},
+			"sort_y": 281,
+			"frames_note": "Mesmos quadros de fighter_jj_hold_disc (tocar junto, quadro a quadro).",
+			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de couro vermelho com faixa preta, tatame vermelho. O lutador (fighter_jj_hold*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png."
 		}
 	},
 	"fight_layout": {

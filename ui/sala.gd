@@ -55,6 +55,11 @@ var _bg_nome := ""
 var _tubos: Array[AnimSprite] = []  # tubos da academia (a luz da garagem é a lâmpada)
 var _pera: AnimSprite  # speed_bag: na parede (descanso) ou em pé no centro (foco)
 var _boneco: AnimSprite  # grappling_dummy: no canto (descanso) ou sentado no centro (foco)
+# Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco. O 1º clique faz a entrada (o lutador puxa o boneco sentado
+# para a guarda); cada clique depois faz UMA passagem e avança a posição. _lutador e _boneco tocam as folhas
+# fighter_jj_* / grappling_dummy_lN_jj_* (mesmo quadro, pivô em foco_boneco): o par de pé/sentado some sozinho.
+var _jj_entrou := false
+var _jj_pos := 0  # 0 guarda, 1 por cima na guarda dele, 2 cem quilos, 3 montada, 4 chave de braço
 var _chute: AnimSprite  # 7b1: kick_bag, saco comprido do Muay Thai: deitado no canto (descanso) ou pendurado no gancho do centro (foco)
 var _corrente_chute: Corrente  # corrente do saco comprido (da viga, y 33, ate o gancho em 336,190)
 var _local_anterior := ""
@@ -402,6 +407,9 @@ func _pose_repouso() -> void:
 	_corda_girando = false
 	_corda_giro.visible = false
 	_corda_costas.visible = false
+	if foco == BONECO and _jj_entrou and _jj_pronto():
+		_jj_parado()
+		return
 	match foco:
 		SACO, PERA, BONECO, SACO_CHUTE:  # a pera, o boneco e o saco de chute usam o fighter_idle no ponto do saco (303,272)
 			_lutador.definir(_f("fighter_idle"))
@@ -463,6 +471,9 @@ func _aplicar_local() -> void:
 ## Pera (Boxe) e boneco (Jiu-jitsu): só existem na carreira da arte e depois de comprados. No foco ficam no centro
 ## (em pé / sentado); fora dele, a pera na parede e o boneco deitado no canto. Aparelho de outra arte: nada é desenhado.
 func _aplicar_arte(id: String, foco: String) -> void:
+	if id == BONECO and foco != BONECO:  # P1: saiu do foco do boneco: na volta ele começa de pé de novo
+		_jj_entrou = false
+		_jj_pos = 0
 	var a: AnimSprite = _anim_do(id)
 	var base := "speed_bag" if id == PERA else ("kick_bag" if id == SACO_CHUTE else "grappling_dummy")
 	var existe := GameState.estado_aparelho(id) == "owned" or false
@@ -626,12 +637,19 @@ func _area_lateral(id: String) -> Rect2:
 func _ao_clicar(ganho: float, critico: bool, aparelho: String, atributo: String, texto: String) -> void:
 	var p := _pos_clique
 	_pos_clique = PONTO_PADRAO
+	var atraso := _reagir(aparelho, critico)
+	if atraso > 0.0:  # P1: no chão do Jiu-jitsu o número, a tremida e o som saem no quadro de contato
+		get_tree().create_timer(atraso).timeout.connect(_juice_clique.bind(p, ganho, critico, aparelho, atributo, texto))
+	else:
+		_juice_clique(p, ganho, critico, aparelho, atributo, texto)
+
+
+func _juice_clique(p: Vector2, ganho: float, critico: bool, aparelho: String, atributo: String, texto: String) -> void:
 	var partes := ganhos_por_atributo(ganho, aparelho)
 	if partes.size() > 1:
 		_mostrar_numeros_divididos(p, partes, critico, texto)  # 6d: um número por atributo que subiu
 	else:
 		_mostrar_numero(p, ganho, critico, atributo, texto)
-	_reagir(aparelho, critico)
 	_tremer(2 if critico else 1, 0.16 if critico else 0.07)
 	sfx.golpe(aparelho, critico)
 	if critico:
@@ -790,6 +808,14 @@ func _ao_metronomo(nivel: int) -> void:
 func _ao_auto_socou(ganho: float, critico: bool, aparelho: String, atributo: String, _texto: String) -> void:
 	_acc_m = 0.0
 	_socos_m += 1
+	var atraso := _reagir(aparelho, false)
+	if atraso > 0.0:  # P1: o auto-soco no chão do Jiu-jitsu faz a mesma passagem; o número sai no contato
+		get_tree().create_timer(atraso).timeout.connect(_numero_auto.bind(ganho, critico, aparelho, atributo))
+	else:
+		_numero_auto(ganho, critico, aparelho, atributo)
+
+
+func _numero_auto(ganho: float, critico: bool, aparelho: String, atributo: String) -> void:
 	var n := _pegar_numero()
 	var dx := float([-26, 26, -12, 12][_desvio_auto % 4])
 	_desvio_auto += 1
@@ -803,7 +829,6 @@ func _ao_auto_socou(ganho: float, critico: bool, aparelho: String, atributo: Str
 		cor = UiTema.R3
 	n.iniciar(texto, cor, critico, "", Vector2(x, PONTO_PADRAO.y - (18.0 if critico else 14.0)), 0.6 if critico else 0.5, 22.0, 0.85 if critico else 0.6)  # P1a: só o auto-soco crítico é grande
 	_afastar_antigos(n, critico)
-	_reagir(aparelho, false)
 	sfx.golpe_auto(aparelho)
 
 
@@ -817,7 +842,8 @@ func _pegar_numero() -> Numero:
 	return melhor
 
 
-func _reagir(aparelho: String, critico: bool) -> void:
+## Reação da sala ao golpe. Devolve quanto falta (s) até o quadro de contato (0 = o contato é agora).
+func _reagir(aparelho: String, critico: bool) -> float:
 	if _gesto != null and _gesto.ativo():
 		_gesto.cancelar()
 		sfx.cortar_rip()
@@ -859,7 +885,9 @@ func _reagir(aparelho: String, critico: bool) -> void:
 			var hc: Array = UiTema.sprite(chute).get("hit_point", [326, 250])
 			_impacto(Vector2(float(hc[0]), float(hc[1])), critico)
 		BONECO:
-			# O boneco amassa, tomba e volta (3 quadros a 12 fps). Sem pose de grappling nesta fase: o lutador soca.
+			if _jj_pronto():
+				return _jj_passagem(critico)
+			# Sem as folhas do chão (lutador sem _disc ou manifest antigo): o lutador soca e o boneco amassa, tomba e volta.
 			var nd_ := GameState.nivel_visual(BONECO)
 			_lutador.definir(_f("fighter_punch"))
 			_lutador.tocar([1, 2, 3], 18.0, false, _pose_repouso)
@@ -886,6 +914,7 @@ func _reagir(aparelho: String, critico: bool) -> void:
 			_poeira(UiTema.pos("fx_dust", "esteira"))
 			if critico:
 				_critico_fx(Vector2(334, 232))
+	return 0.0
 
 
 ## Sequência dos golpes no saco: jab direita, jab esquerda, jab direita, jab esquerda, uppercut, jab direita,
@@ -1072,6 +1101,66 @@ func _pera_repouso() -> void:
 func _chute_repouso() -> void:
 	_chute.definir(_n("kick_bag_l%d_idle" % GameState.nivel_visual(SACO_CHUTE)))
 	_chute.tocar([0, 1, 2, 3], 3.0, true)
+
+
+# --- Polimento 1: jogo de chão do Jiu-jitsu (folhas fighter_jj_* e grappling_dummy_lN_jj_*) ---
+
+## As folhas do chão existem para o lutador e o boneco de agora? (o Jiu-jitsu é do discípulo: só há folhas _disc)
+func _jj_pronto() -> bool:
+	return not UiTema.sprite(_f("fighter_jj_ground")).is_empty() and not UiTema.sprite(_jj_nome_boneco("ground")).is_empty()
+
+
+func _jj_nome_boneco(folha: String) -> String:
+	return _n("grappling_dummy_l%d_jj_%s" % [GameState.nivel_visual(BONECO), folha])
+
+
+## Põe o par (boneco embaixo, lutador por cima) na folha `folha` (ground, entry ou hold).
+func _jj_definir(folha: String) -> void:
+	var nome := _f("fighter_jj_" + folha)
+	_lutador.definir(nome)
+	_lutador.position = UiTema.pos(nome, "foco_boneco")
+	_lutador.z_index = int(UiTema.sprite(nome).get("sort_y", _lutador.position.y + 1.0))
+	var nb := _jj_nome_boneco(folha)
+	_boneco.definir(nb)
+	_boneco.position = UiTema.pos(nb, "foco_boneco")
+	_boneco.z_index = int(UiTema.sprite(nb).get("sort_y", _boneco.position.y))
+	_sombra_lutador.visible = false  # o tatame do boneco já assenta os dois no chão
+
+
+## Parado na posição atual: a pose e a respiração dela, em loop lento.
+func _jj_parado() -> void:
+	_jj_definir("hold")
+	var q := [2 * _jj_pos, 2 * _jj_pos + 1]
+	var fps := float(UiTema.sprite(_lutador.nome_sprite).get("fps", 2.5))
+	_lutador.tocar(q, fps, true)
+	_boneco.tocar(q, fps, true)
+
+
+## Um clique no chão: o 1º é a entrada (de pé até a guarda); depois, a passagem que sai da posição atual.
+## O impacto sai no 3º quadro (contato); devolve o tempo até ele, para o número sair junto.
+func _jj_passagem(critico: bool) -> float:
+	var folha := "ground"
+	var seq: Array = []
+	var p: Array = []
+	if not _jj_entrou:
+		_jj_entrou = true
+		_jj_pos = 0
+		folha = "entry"
+		seq = [0, 1, 2]
+		p = UiTema.sprite(_f("fighter_jj_entry")).get("hit_point", [316, 257])
+	else:
+		var k := _jj_pos
+		seq = [3 * k, 3 * k + 1, 3 * k + 2]
+		var pts: Array = UiTema.sprite(_f("fighter_jj_ground")).get("contact_points", [])
+		p = pts[k] if k < pts.size() else [338, 262]
+		_jj_pos = (k + 1) % 5
+	_jj_definir(folha)
+	var fps := float(UiTema.sprite(_lutador.nome_sprite).get("fps", 24.0))
+	_lutador.tocar(seq, fps, false, _pose_repouso)
+	_boneco.tocar(seq, fps, false)
+	var atraso := 2.0 / fps
+	get_tree().create_timer(atraso).timeout.connect(_impacto.bind(Vector2(float(p[0]), float(p[1])), critico))
+	return atraso
 
 
 func _boneco_repouso() -> void:

@@ -10,7 +10,7 @@ func _init(auditor) -> void:
 
 
 func _quer_p1a() -> bool:
-	for n in ["p1a_sala_sopa", "p1a_bjj_sopa", "p1a_luta_sopa"]:
+	for n in ["p1a_sala_sopa", "p1a_bjj_sopa", "p1a_luta_sopa", "p1a_bjj_chao", "p1a_bjj_chao_l0", "p1a_bjj_chao_centro"]:
 		if au._quer(n):
 			return true
 	return false
@@ -61,6 +61,7 @@ func _rodar_p1a() -> void:
 		_conferir(q[0], _vivos(sala._numeros))
 		await au._ver(q[0])
 		au.gs.dados.crit_chance = 0.0
+	await _chao_jj()
 	# --- Luta: uma saraivada de golpes normais com um crítico no meio ---
 	if au._quer("p1a_luta_sopa"):
 		var achada = au._achar_luta(true, true)
@@ -90,3 +91,68 @@ func _rodar_p1a() -> void:
 			tem_crit = tem_crit or bool(v.grande)
 		au._exigir(tem_crit, "p1a_luta_sopa", "o crítico não pode sumir no meio da sopa")
 		await au._ver("p1a_luta_sopa")
+
+
+## Polimento 1 (Artista de Personagens): jogo de chão do Jiu-jitsu no foco do boneco. 1º clique = entrada (de pé até a
+## guarda), depois uma passagem por clique (raspou, passou, montou, finalizou, puxou para a guarda) e, parado, a respiração.
+## O número sai no quadro de contato (não no clique). Grava <estado>_tira.png: a sala recortada em cada contato + parado.
+func _chao_jj() -> void:
+	for q in [["p1a_bjj_chao", "gym", 1], ["p1a_bjj_chao_l0", "gym", 0], ["p1a_bjj_chao_centro", "center", 1]]:
+		if not au._quer(q[0]):
+			continue
+		au._novo_jogo()
+		au._academia("bjj", ["treadmill", "jump_rope", "grappling_dummy"], 3000.0, "grappling_dummy")
+		for lv in 6:
+			au.gs.niveis_melhoria["grappling_dummy"] = lv
+			if au.gs.nivel_visual("grappling_dummy") >= int(q[2]):
+				break
+		if q[1] == "center":
+			au.gs.local_id = "center"
+			au.gs.permanente["center_reached"] = true
+		au.gs.dados.crit_chance = 0.0
+		au.gs.dados.base_training = 100.0
+		await au._abrir()
+		await au._esperar(0.3)
+		au._estado = q[0]
+		var sala: Node = au._cena.get_node("Sala")
+		au._exigir(str(sala._lutador.nome_sprite).begins_with("fighter_idle"), q[0], "antes do 1º clique o lutador está de pé: %s" % sala._lutador.nome_sprite)
+		var cortes: Array = []
+		for i in 6:
+			var antes := _vivos(sala._numeros).size()
+			au.gs.clicar()
+			if i == 0:
+				au._exigir(_vivos(sala._numeros).size() == antes, q[0], "o número espera o quadro de contato")
+			await au._esperar(0.11)
+			au._exigir(str(sala._lutador.nome_sprite).begins_with("fighter_jj_"), q[0], "clique %d: lutador no chão, na passagem ou já parado na posição (%s)" % [i, sala._lutador.nome_sprite])
+			au._exigir(str(sala._boneco.nome_sprite).contains("_jj_") and str(sala._boneco.nome_sprite).begins_with("grappling_dummy_l%d" % int(q[2])), q[0], "clique %d: boneco junto (%s)" % [i, sala._boneco.nome_sprite])
+			au._exigir(not q[1] == "center" or str(sala._boneco.nome_sprite).ends_with("_center"), q[0], "no centro o boneco é o _center")
+			au._exigir(int(sala._jj_pos) == (0 if i == 0 else i % 5), q[0], "clique %d: posição %d" % [i, int(sala._jj_pos)])
+			au._exigir(_vivos(sala._numeros).size() > antes or antes >= 3, q[0], "clique %d: o número saiu no contato" % i)
+			cortes.append(await _corte_sala())
+			await au._esperar(0.45)
+		await au._esperar(0.8)
+		au._exigir(str(sala._lutador.nome_sprite).begins_with("fighter_jj_hold") and sala._lutador.esta_tocando(), q[0], "parado: respira na posição (%s)" % sala._lutador.nome_sprite)
+		cortes.append(await _corte_sala())
+		if not au.sem_captura and cortes[0] != null:
+			var w: int = cortes[0].get_width()
+			var h: int = cortes[0].get_height()
+			var tira := Image.create(w * cortes.size(), h, false, Image.FORMAT_RGBA8)
+			for k in cortes.size():
+				tira.blit_rect(cortes[k], Rect2i(0, 0, w, h), Vector2i(k * w, 0))
+			tira.save_png(au.saida.path_join(str(q[0]) + "_tira.png"))
+		await au._ver(q[0])
+
+
+## Recorte 1x (base 640x360) da sala em volta do tatame do boneco: x 250..410, y 196..296.
+func _corte_sala() -> Variant:
+	if au.sem_captura:
+		return null
+	await au.process_frame
+	await RenderingServer.frame_post_draw
+	var img: Image = au.root.get_texture().get_image()
+	if img == null or img.is_empty():
+		return null
+	var k := float(img.get_width()) / 640.0
+	var c: Image = img.get_region(Rect2i(int(250 * k), int(196 * k), int(160 * k), int(100 * k)))
+	c.resize(160, 100, Image.INTERPOLATE_NEAREST)
+	return c
