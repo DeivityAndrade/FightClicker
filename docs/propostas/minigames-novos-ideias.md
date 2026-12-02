@@ -1,64 +1,87 @@
-# Três minigames novos: ideias do dono (antes do escopo)
+# Minigames por arte: ideias do dono (antes do escopo)
 
-Anotado pelo Produtor em 2026-12-02. O dono não gostou da **Panfletagem** (7a2): "não dá pra entender", "muito difícil".
-Ele propôs 3 minigames, um para cada jeito de lutar. Não é para agora; entra numa fase futura, se fizer sentido.
-Este arquivo é a base para o Diretor escrever o escopo quando chegar a hora.
+Anotado pelo Produtor em 2026-12-02 (2ª versão, depois de o dono redistribuir as ideias).
+O dono não gostou da **Panfletagem** (7a2): "não dá pra entender", "muito difícil". Ele propôs minigames novos, um por arte.
+Não é para agora: entra numa fase futura, se fizer sentido. Base para o Diretor escrever o escopo quando chegar a hora.
 
-## Como os minigames de hoje funcionam (o que os novos herdam)
-- O **seu Osmar convida** de vez em quando (balão IR). Ignorar e ir não custam nada; relógio da campanha parado; ~35 s de jogo; SAIR leva o que já fez.
-- Tela própria, sempre opcional (regra do dono, 7a).
-- Lógica pura separada da tela (`scripts/minigame_*.gd`, sorteio só na criação), números em `data/minigames.json`, simulador em `tools/sim/`.
-- **Teto:** somando todos os minigames, no máximo 10% de vantagem para quem joga tudo com nota máxima.
-- Prêmios de hoje: Choque = treino da arte + AQUECIDO; Panfletagem = FAMA (e o recorte do vulto mascarado, marco `black_cat_rumor_heard`).
+## A ideia central: cada arte tem um verbo
+| Arte | Minigame | Verbo | De onde veio a ideia do dono |
+|---|---|---|---|
+| **Boxe** | **Na Medida** | **tempo**: clicar no instante certo | a barra do pênalti dos jogos de futebol antigos |
+| **Muay Thai** | **Aparador** | **mira**: clicar no alvo que aparece | os pontos que brilham na madeira quando se bate com a picareta |
+| **Jiu-jitsu** | **Pegada** | **controle**: segurar e soltar para ficar em cima | a barra da pescaria dos jogos de fazenda |
 
-## 1. PONTO FRACO (Boxe e Muay Thai)
-**Ideia do dono:** como os pontos que brilham na madeira quando se bate com a picareta: o jogador vê o saco (ou o boneco), aparece
-por pouco tempo um ponto para clicar; acertar dá um golpe a mais. ~30 pontos ou mais em 30 s; quanto mais acerta, mais ganha.
+Cada um conta, sem texto, o que a arte é: o boxeador **lê e espera a brecha**, o thai **bate onde o treinador manda**, o
+jiu-jiteiro **não deixa o outro escapar**. Os três substituem o **Choque** de hoje (um por arte, no lugar das variantes).
 
-**Como fica no jogo**
-- Saco no meio da tela (a mesma arte da sala, maior). Aparece uma **marca de alvo** num lugar do saco por ~1 s, depois some.
-- Clique na marca = **golpe limpo** (número grande, como o crítico do P1a). Clique fora = golpe comum, pequeno. Sem punição forte: errar só não dá o extra.
-- **Sequência:** acertos seguidos aceleram as marcas e aumentam o bônus (fácil de começar, difícil de dominar).
-- **Por arte:** Boxe = marcas pequenas e rápidas na altura da cabeça e do tronco; Muay Thai = marcas maiores e mais lentas, com a canela (a 3ª seguida vira o **chute rodado**, ligando com o trunfo CANELA do P1b).
-- **Prêmio:** treino nos atributos da arte, ou FAMA se ele substituir a Panfletagem (ver "Decisões").
+## O que todos herdam do jogo de hoje
+- O **seu Osmar convida** (balão IR). Ignorar e ir não custam nada; relógio da campanha parado; ~30 s de jogo; SAIR leva o que já fez.
+- Tela própria, sempre opcional. 1 tela de instrução com uma frase ("clique quando a seta estiver no verde"). O erro da Panfletagem foi não dar para entender.
+- Prêmio: treino nos atributos da arte + **AQUECIDO** na próxima luta (como o Choque). Teto de 10% somando tudo.
+- O **parceiro de treino cresce com a campanha**: garagem = um vizinho; academia = alunos; regional/nacional = sparrings melhores; Absurdo = parceiros impossíveis. Mesma mecânica, mais difícil e mais engraçado.
+- Lógica pura separada da tela (`scripts/minigame_*.gd`), números em `data/minigames.json`, simulador, `ui_audit`.
 
-## 2. PEGADA (Jiu-jitsu)
-**Ideia do dono:** como a barra da pescaria em jogos de fazenda: um marcador sobe e desce e o jogador tem de se manter em cima dele.
-Puxado para o Jiu-jitsu, como a luta de chão dos jogos de luta. Melhor de 3.
+---
 
-**Como fica no jogo**
-- Barra vertical ao lado dos dois lutadores no chão (usa a animação de chão do P1a: raspar, passar, montar, finalizar).
-- O **marcador do adversário** foge para cima e para baixo; o jogador **segura o clique para subir a sua faixa e solta para descer**.
-- Faixa em cima do marcador = a **barra de posição** enche; fora dela, esvazia. Cheia = troca de posição (guarda → passagem → montada → **finalização**).
-- **Melhor de 3:** cada rodada termina na finalização ou quando a barra zera. Adversários mais fortes = marcador mais nervoso, faixa menor.
-- **Prêmio:** treino da arte + AQUECIDO (ou bônus próprio de chão), como o Choque.
-- Observação: o Choque do Jiu-jitsu já é "segurar e soltar"; a Pegada o **substituiria** para o Jiu-jitsu, em vez de somar mais um.
+## 1. NA MEDIDA (Boxe): sparring no tempo certo
+**Ideia do dono:** a barra vai e vem; verde no meio, amarelo perto, vermelho longe. Acertou o tempo = soco mais forte, numa luta contra outro personagem.
 
-## 3. KIME (Karatê)
-**Ideia do dono:** como a barra do pênalti nos jogos de futebol antigos: um ponteiro vai e volta; no meio há uma área verde, perto dela amarelo,
-longe vermelho. O jogador tem de clicar na hora certa.
+**Tela:** os dois lutadores de lado, como na luta, com a barra de vida do parceiro em cima e a **barra de tempo** embaixo.
+- O ponteiro vai e volta. A **área verde é a brecha na guarda** do parceiro e muda de lugar e de tamanho a cada troca: ele abre a guarda num lado, depois no outro.
+- **Verde = cruzado em cheio:** número grande, o parceiro balança, tremida de tela. **Amarelo = jab:** dano pequeno. **Vermelho = ele bloqueia e devolve:** você perde um pouco de fôlego.
+- **3 verdes seguidos** carregam o **DIRETO**: o próximo verde é um golpe que derruba (knockdown, contagem cômica do Osmar).
+- O parceiro também **finta**: às vezes o verde pisca e muda de lugar no meio do caminho. Quem clica no susto cai no vermelho. É a "leitura" do boxe.
+- **Fim:** derrubou = nota máxima; acabou o tempo = nota pelos pontos. Melhor de 3 trocas de 10 s, ou 30 s corridos (o Designer escolhe).
+- **Liga com o jogo:** o trunfo RITMO da pera (P1b) é o "tempo" na sala; o Na Medida é o tempo na luta. Combina.
 
-**Como fica no jogo**
-- O tema que casa com o Karatê é **quebrar tábuas (tameshiwari)**: uma pilha de tábuas na frente do lutador e a barra embaixo.
-- Verde = quebra a pilha toda; amarelo = quebra parte; vermelho = a mão bate e volta (sem dor exagerada; cômico, no tom do jogo).
-- Cada acerto aumenta a pilha e a velocidade do ponteiro. A pilha cresce com a fase: tábua → telha → tijolo → (no Absurdo) coisas impossíveis.
-- **Diferença para o Choque do Muay Thai** (que já é "bater no tempo"): aqui é **um clique só por vez, precisão máxima**, não ritmo.
-- **Problema:** o jogo não tem Karatê. Hoje as artes são Boxe, Jiu-jitsu e Muay Thai.
+## 2. APARADOR (Muay Thai): onde o treinador mandar
+**Ideia do dono:** o ponto que aparece por pouco tempo; clicou nele = golpe a mais. Uns 30 ou mais em 30 s; quanto mais acerta, mais ganha.
 
-## Em que fase cada um pode entrar (proposta do Produtor)
-| Minigame | Fase sugerida | Por quê |
+**Tela:** o seu Osmar (ou o parceiro da vez) segura os **aparadores** de Muay Thai e os levanta em lugares diferentes. Cada aparador levantado é um alvo que dura ~1 s.
+- O **lugar diz o golpe:** alto = soco, meio = cotovelo, baixo = **chute de canela**, aparador grande no peito = **joelhada**. Cada golpe tem a sua animação (os golpes do Muay Thai da 7b já existem).
+- Clique no alvo = golpe limpo, número grande. Clique fora = golpe comum, pequeno. Errar só não dá o extra.
+- **Sequência:** acertos seguidos aceleram os aparadores e sobem o bônus. **3 chutes de canela seguidos = CHUTE RODADO**, igual ao trunfo CANELA da sala (P1b).
+- **Alvo de ouro** raro: vale 3 e faz o Osmar soltar um "ISSO!".
+- Mais autêntico que um saco: no Muay Thai de verdade o treinador segura os aparadores e "chama" os golpes.
+
+## 3. PEGADA (Jiu-jitsu): não deixa escapar
+**Ideia do dono:** a barra da pescaria; um marcador sobe e desce e o jogador tem de se manter em cima dele. Melhor de 3.
+
+**Tela:** os dois lutadores **no chão** (a animação do P1a: raspar, passar, montar, finalizar) e uma **barra vertical** ao lado.
+- O **marcador do parceiro** foge para cima e para baixo. Você **segura o clique para subir a sua faixa e solta para descer**.
+- Faixa em cima do marcador = a **barra de posição** enche; fora, esvazia. Cheia = sobe de posição: **guarda → passagem → montada → finalização**. A animação de chão acompanha.
+- Esvaziou de vez = ele **raspa** você e você volta uma posição.
+- **Melhor de 3**: cada rodada termina na finalização (você ganha) ou quando ele escapa de vez (ele ganha). Parceiro mais forte = marcador mais nervoso e faixa menor.
+- Hoje o Choque do Jiu-jitsu já é "segurar e soltar"; a Pegada é a versão boa disso.
+
+---
+
+## E a Panfletagem e o Karatê?
+**A Panfletagem dava FAMA e a 1ª pista do Gato Preto** (o recorte do vulto mascarado). Se ela sair, as duas coisas precisam de lugar novo.
+Proposta: um 4º convite, sem arte, a **DEMONSTRAÇÃO NA PRAÇA**. A escola **quebra tábuas na rua** para chamar alunos, que é a imagem que o dono
+tinha para o Karatê. Dá FAMA como a Panfletagem e mantém a pista: o vulto mascarado aparece no meio do público.
+- Verbo próprio, diferente dos três: **segurar para carregar a força e soltar** no ponto. A pilha cresce a cada acerto: tábua → telha → tijolo → (no Absurdo) coisas impossíveis.
+- Se o dono preferir, a Demonstração fica de fora e a FAMA e a pista vão para a nota máxima dos minigames de arte ("alguém filmou e postou").
+
+**O Karatê** deixa de ser necessário: a barra de tempo foi para o Boxe e as tábuas para a Demonstração. Se um dia entrar uma 4ª arte (Fase 9, "segunda arte"), ela ganha o seu verbo próprio.
+
+## Em que fase (proposta do Produtor)
+| O quê | Fase | Por quê |
 |---|---|---|
-| Ponto fraco | **Polimento 2**, antes da Fase 13, ou na própria **13** | Substitui a Panfletagem, que o dono não gosta. Só usa coisas que já existem |
-| Pegada | junto do Ponto fraco | Usa a animação de chão do P1a; substitui o Choque do Jiu-jitsu |
-| Kime | **Fase 9** (segunda arte) | Se o Karatê entrar como 4ª arte, o Kime entra junto, como entrou o Muay Thai na 7b. Sem Karatê, vira minigame aberto a todas as artes na 13 |
+| Na Medida, Aparador, Pegada | **Polimento 2**, entre a 8b e a 9, ou na **Fase 13** | Usa só o que já existe (artes, golpes, animação de chão, convite). Quanto antes, menos tempo o jogador passa com a Panfletagem |
+| Demonstração na praça | junto, no lugar da Panfletagem | Mantém a FAMA e a pista do Gato Preto |
+| Parceiros absurdos | Fase 10 | Entram com o elenco absurdo |
+
+Ordem dentro da fase: **Aparador** primeiro (o mais simples e o mais "clicker"), depois **Na Medida**, depois **Pegada** (a mais difícil de acertar a sensação).
 
 ## Decisões para o dono (quando chegar a hora)
-1. A Panfletagem **sai** e o Ponto fraco entra no lugar dela? O recorte do vulto mascarado (a pista do Gato Preto) teria de ir para outro lugar.
-2. O Karatê entra como **4ª arte** na Fase 9 (com aparelho, golpes e região na árvore), ou o Kime fica só como minigame?
-3. A Pegada substitui o Choque do Jiu-jitsu, ou os dois ficam?
+1. A Panfletagem sai e entra a **Demonstração na praça** (tábuas), ou a FAMA e a pista vão para a nota máxima dos outros minigames?
+2. Os três **substituem o Choque** (um minigame por arte), ou o Choque continua junto?
+3. Quando: **Polimento 2** (entre a 8b e a 9) ou na Fase 13?
 
 ## Cuidados
-- Identidade original: as mecânicas são genéricas; nomes, arte e telas são nossos, sem copiar nada dos jogos citados.
-- Teto de 10% medido de novo com os 3 juntos.
-- Ritmo: no máximo um convite a cada ~4 min de sala, como hoje; mais minigames não podem significar mais interrupção.
-- Cada minigame com tutorial de 1 tela ("clique nos alvos", "segure para subir"), porque o problema da Panfletagem foi não dar para entender.
+- Identidade original: as mecânicas são genéricas; nomes, arte, parceiros e telas são nossos, sem copiar os jogos citados.
+- Teto de 10% medido de novo com tudo junto.
+- Ritmo: no máximo um convite a cada ~4 min de sala, como hoje. Mais minigames não podem significar mais interrupção.
+- Sem sangue nem dor exagerada: o vermelho é cômico (a mão bate e volta, o parceiro ri).
+- Acessibilidade: velocidade do ponteiro e do marcador nos dados, com uma primeira vez mais lenta.
