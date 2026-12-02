@@ -118,6 +118,9 @@ const ESTADOS_TODOS := [
 	"p1b_selo_centro_pegada", "p1b_selo_centro_canela", "p1b_selo_some", "p1b_cartao_pera", "p1b_cartao_trancado",
 	"p1c_zoom_min", "p1c_zoom_max", "p1c_borda_noroeste", "p1c_borda_nordeste", "p1c_borda_sudoeste", "p1c_borda_sudeste",  # P1c: zoom e arrasto da árvore
 	"p1c_botoes_meio", "p1c_botoes_max", "p1c_zoom_cartao",
+	"p1c_nota_viva", "p1c_botao_selo", "p1c_botao_selo_dica", "p1c_dica_centralizar",  # P1c: compra no meio da campanha
+	"p1c_cartao_agora_min", "p1c_cartao_agora_max", "p1c_cartao_proximo_min", "p1c_cartao_proximo_max",
+	"p1c_selo_longo_min", "p1c_selo_longo_max", "p1c_compra_selo_min", "p1c_compra_selo_max",
 	# Fase 6d2: tela C (sala larga, faixa de 30 px, painel pela direita, atalhos L/E/H, aparelho invisível até a caixa)
 	"f6d2_tela_fechada", "f6d2_painel_solto", "f6d2_so_sala", "f6d2_foco_trancado", "f6d2_aparelho_invisivel",
 	"f6d2_aparelho_caixa", "f6d2_aparelho_aberto", "f6d2_garagem_cheia", "f6d2_garagem_pequena", "f6d2_academia_cheia", "f6d2_academia_pequena",

@@ -72,6 +72,12 @@ var _fase := -1
 var _legado_rotulo: Label
 var _legado_icone: TextureRect
 var _legado_mostrado := 0
+var _legado_nome: Label  # P1c: "LEGADO GUARDADO" (só o guardado é gastável na árvore)
+var _legado_nota: Label  # P1c: na campanha viva, "O LEGADO EM JOGO ENTRA QUANDO VOCÊ PASSAR O POSTO"
+var _selo_id := ""  # P1c: nó recém-comprado cujo selo (VALE AGORA / PRÓXIMO DISCÍPULO) fica ~2 s no cartão
+var _selo_efeito: Dictionary = {}
+var _selo_ate := 0
+var _tw_selo: Tween
 var _tw_legado: Tween
 var _tw_compra: Tween
 var _tw_neblina: Tween
@@ -98,6 +104,7 @@ func abrir_com() -> void:
 	_desenhar_placas()
 	_centralizar(str(_info.get("last_node", "")))
 	GameState.no_revelado.connect(_ao_revelado)
+	GameState.no_aplicado.connect(_ao_aplicado)
 	GameState.arvore_mudou.connect(_ao_arvore_mudou)
 	animar_entrada()
 
@@ -137,6 +144,12 @@ func _montar_fixo() -> void:
 	_legado_icone = UiTema.textura_rect(painel, "icon_legacy_16", 0, 7)
 	_legado_rotulo = UiTema.rotulo(painel, "", UiTema.COL_LEGACY, 0, 4)  # 4: a letra 2x (14 px) fica no meio da barra (6..23)
 	_legado_rotulo.scale = Vector2(2, 2)
+	var viva := bool(_info.get("campaign_live", false))
+	_legado_nome = UiTema.rotulo(painel, UiTema.txt("tree_legacy_label", "LEGADO GUARDADO"), UiTema.COL_LEGACY, 0, 5 if viva else 11)
+	UiTema.alinhar_motivo(_legado_nome, "left", "rótulo do saldo, encostado à esquerda do ícone do Legado (posição calculada em _mostrar_legado)")
+	_legado_nota = UiTema.rotulo(painel, UiTema.txt("tree_live_note", "O LEGADO EM JOGO ENTRA QUANDO VOCÊ PASSAR O POSTO"), UiTema.G3, 0, 13)
+	UiTema.alinhar_motivo(_legado_nota, "left", "nota da campanha viva, encostada à esquerda do ícone do Legado (posição calculada em _mostrar_legado)")
+	_legado_nota.visible = viva
 	_mostrar_legado(_legado_mostrado)
 	var x := UiTema.botao_estilizado(painel, Rect2(616, 7, 16, 16), "c_mapa_fechar")
 	x.name = "Fechar"
@@ -151,6 +164,9 @@ func _mostrar_legado(valor: int) -> void:
 	var larg := roundf(UiTema.largura_visivel(texto) * 2.0)
 	_legado_rotulo.position.x = 610.0 - larg
 	_legado_icone.position.x = 610.0 - larg - 3.0 - 16.0
+	var direita := _legado_icone.position.x - 8.0
+	_legado_nome.position.x = roundf(direita - UiTema.largura_visivel(_legado_nome.text))
+	_legado_nota.position.x = roundf(direita - UiTema.largura_visivel(_legado_nota.text))
 
 
 # --- Dados ---
@@ -804,6 +820,9 @@ func _montar_zoom() -> void:
 	_btn_mais.pressed.connect(func() -> void: mudar_zoom(1))
 	_btn_menos.pressed.connect(func() -> void: mudar_zoom(-1))
 	_btn_centro.pressed.connect(centralizar_tudo)
+	_btn_centro.mouse_entered.connect(func() -> void: Dica.pedir(UiTema.txt("map_zoom_center", "CENTRALIZAR"), _btn_centro))
+	_btn_centro.mouse_exited.connect(Dica.limpar)
+	_btn_centro.pressed.connect(Dica.limpar)
 
 
 func _botao_zoom(nome: String, texto: String, r: Rect2) -> Button:
@@ -963,6 +982,9 @@ func mostrar_cartao(id: String) -> void:
 		return
 	var it: Dictionary = _por_id[id]
 	var estado := _estado(it)
+	var selo := _selo_do_cartao(id, it, estado)
+	if not selo.is_empty() and str(selo.get("origem", "")) == "recente":
+		estado = "owned"  # o nó recém-comprado ainda aparece como "à vista" durante a animação; o cartão já o mostra como aprendido
 	var fonte := UiTema.fonte()
 	var larg_txt := CARTAO_L - 14.0
 	var lacrado := estado == "sealed"  # Ronda: só o nome ("???") e o nível da lenda que falta; nada do efeito, nada de preço
@@ -986,10 +1008,16 @@ func mostrar_cartao(id: String) -> void:
 	altura = y_preco + 9.0 + 5.0
 	if lacrado:
 		altura = y_preco + 2.0
-	var com_faixa := (estado != "owned" or bool(it.next_campaign)) and not lacrado
+	var com_faixa := not selo.is_empty() and not lacrado
 	var y_faixa := altura
+	var larg_linha := CARTAO_L - 14.0
+	var n_linha_selo := 0
 	if com_faixa:
 		altura += 13.0 + 2.0
+		if str(selo.line) != "":
+			var tam_l := fonte.get_multiline_string_size(str(selo.line), HORIZONTAL_ALIGNMENT_LEFT, larg_linha, UiTema.TAMANHO_FONTE)
+			n_linha_selo = maxi(1, int(roundf(tam_l.y / fonte.get_height(UiTema.TAMANHO_FONTE))))
+			altura += 9.0 * float(n_linha_selo) + 3.0
 	else:
 		altura += 1.0
 	altura += 2.0  # a sombra do c_mapa_ficha
@@ -1032,16 +1060,52 @@ func mostrar_cartao(id: String) -> void:
 			texto += "  " + UiTema.txt("tree_missing", "FALTAM {n}", {"n": NumberFormat.fmt(float(it.missing))})
 		UiTema.alinhar_motivo(UiTema.rotulo(c, texto, UiTema.P0 if ok else UiTema.G0, 19, y_preco - 1.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT, false), "left", "preço/estado do nó, à esquerda no cartão ao lado do ícone")
 	if com_faixa:
+		var agora := bool(selo.now)
 		var faixa_tam := Vector2(CARTAO_L - 4.0, 13.0)
 		var faixa := UiTema.nine_patch(c, "c_mapa_ficha_proxima", Rect2(Vector2(2, y_faixa), faixa_tam))
-		faixa.name = "FaixaProxima"
+		faixa.name = "FaixaAgora" if agora else "FaixaProxima"
 		var area := UiTema.area_nove("c_mapa_ficha_proxima", faixa_tam)
-		var texto_faixa := UiTema.txt("map_next_campaign", "VALE NA PRÓXIMA CAMPANHA")
-		var ic := UiTema.tamanho_quadro("icon_calendar")
-		var grupo := ic.x + 3.0 + UiTema.largura_visivel(texto_faixa)
-		var gx := roundf(area.position.x + (area.size.x - grupo) / 2.0)
-		UiTema.textura_rect(faixa, "icon_calendar", gx, UiTema.y_imagem(area, ic.y))
-		UiTema.alinhar_motivo(UiTema.rotulo(faixa, texto_faixa, UiTema.CREAM, gx + ic.x + 3.0, UiTema.y_texto(area)), "left", "o grupo ícone + texto é que está centralizado na faixa; o texto começa depois do ícone")
+		var texto_faixa := str(selo.tag).to_upper()
+		if agora:
+			faixa.modulate = Color(0.55, 1.0, 0.6)  # verde de ganho: vale já
+			UiTema.rotulo_centrado(faixa, area, texto_faixa, UiTema.CREAM)
+		else:
+			var ic := UiTema.tamanho_quadro("icon_calendar")
+			var grupo := ic.x + 3.0 + UiTema.largura_visivel(texto_faixa)
+			var gx := roundf(area.position.x + (area.size.x - grupo) / 2.0)
+			UiTema.textura_rect(faixa, "icon_calendar", gx, UiTema.y_imagem(area, ic.y))
+			UiTema.alinhar_motivo(UiTema.rotulo(faixa, texto_faixa, UiTema.CREAM, gx + ic.x + 3.0, UiTema.y_texto(area)), "left", "o grupo ícone + texto é que está centralizado na faixa; o texto começa depois do ícone")
+		if n_linha_selo > 0:
+			var rl := UiTema.rotulo(c, str(selo.line).to_upper(), UiTema.cor_claro(UiTema.Y0 if agora else UiTema.G3), 7, y_faixa + 13.0 + 2.0 - 1.0, larg_linha, HORIZONTAL_ALIGNMENT_LEFT, false)
+			UiTema.alinhar_motivo(rl, "left", "linha curta do selo, alinhada à esquerda em várias linhas como o resto do cartão")
+			rl.size.y = 9.0 * float(n_linha_selo)
+
+
+## P1c: o selo que o cartão mostra. Nó à vista: a prévia do que a compra dá. Nó recém-comprado (~2 s): o que deu.
+## Nó comprado fora dos ativos (tela de fim, save antigo): VALE NO PRÓXIMO DISCÍPULO.
+func _selo_do_cartao(id: String, it: Dictionary, estado: String) -> Dictionary:
+	if id == _selo_id and Time.get_ticks_msec() < _selo_ate and not _selo_efeito.is_empty():
+		return {"tag": str(_selo_efeito.get("tag", "")), "now": bool(_selo_efeito.get("now", false)),
+			"line": str(_selo_efeito.get("line", "")), "origem": "recente"}
+	if estado == "visible" and str(it.buy_tag) != "":
+		return {"tag": str(it.buy_tag), "now": bool(it.buy_now), "line": str(it.buy_line), "origem": "previa"}
+	if estado == "owned" and bool(it.next_campaign):
+		return {"tag": UiTema.txt("map_next_campaign", "VALE NO PRÓXIMO DISCÍPULO"), "now": false, "line": "", "origem": "proximo"}
+	return {}
+
+
+func _ao_aplicado(id: String, efeito: Dictionary) -> void:
+	_selo_id = id
+	_selo_efeito = efeito
+	_selo_ate = Time.get_ticks_msec() + 2000
+	if _tw_selo != null and _tw_selo.is_valid():
+		_tw_selo.kill()
+	_tw_selo = create_tween()
+	_tw_selo.tween_interval(2.05)
+	_tw_selo.tween_callback(func() -> void:
+		if _cartao_id == _selo_id and _hover_id != _selo_id:
+			_esconder_cartao()
+		_selo_id = "")
 
 
 func _esconder_cartao() -> void:
@@ -1078,6 +1142,8 @@ func _aplicar_compra() -> void:
 	_ocultos = novos
 	_dono_temp = dono
 	_desenhar_nos()  # t = 0: o dono ainda aparece como à vista; os novos ainda não existem
+	if dono != "" and dono == _selo_id:
+		mostrar_cartao(dono)  # P1c: o selo da compra fica ~2 s
 	_fx("fx_map_buy", dono)
 	sfx.no_aprendido()
 	_tw_compra = create_tween()
@@ -1100,6 +1166,8 @@ func _aplicar_compra() -> void:
 		_desenhar_nos()
 		_desenhar_placas()
 		_definir_camera(_cam)
+		if _selo_id != "" and Time.get_ticks_msec() < _selo_ate:
+			mostrar_cartao(_selo_id)  # P1c: o selo da compra continua ~2 s (a câmera reposta esconde o cartão)
 		_sobre(_no_em(_janela.get_local_mouse_position())))
 
 
