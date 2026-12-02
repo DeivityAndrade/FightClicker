@@ -440,7 +440,7 @@ func _teste_clique_com_picos() -> void:
 	# Boxe e Jiu-jitsu: crítico de sempre
 	var gb := _novo("f7b1_clique_boxe", "boxing")
 	checar_igual(gb.bonus_arte_critico(), {"chance": 0.1, "mult": 3.0}, "Boxe: crítico do clique de sempre")
-	checar(is_equal_approx(gb.bonus_arte_clique(), 0.5), "Boxe: +50% no clique")
+	checar(is_equal_approx(gb.bonus_arte_clique(), 0.35), "Boxe: +35% no clique")
 	_liberar(gs)
 	_liberar(gb)
 

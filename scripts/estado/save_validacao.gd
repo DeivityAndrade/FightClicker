@@ -114,6 +114,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	gs.aparelhos_montados_ids = gs._aparelhos._validar_aparelhos(c.get("apparatus_owned", null), not c.is_empty())
 	var f := str(c.get("focus", ""))
 	gs.foco = f if gs.aparelho_montado(f) else gs.dados.default_focus
+	gs._trunfo_zerar()  # P1b: o trunfo não é salvo
 	if f != "" and not gs.aparelho_montado(f):
 		gs._avisar("Foco em aparelho não montado: voltou para o padrão.")
 

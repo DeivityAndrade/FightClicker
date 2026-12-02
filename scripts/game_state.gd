@@ -31,6 +31,7 @@ signal fim_de_carreira(fim: Dictionary)  # tela de fim pendente (derrota ou apos
 signal risco_proxima_mudou(adversario: String, rotulo: String)  # HUD "PRÓXIMA: nome + risco"
 signal permanente_mudou()
 # --- Fase 4 (contrato: docs/fases/fase4-api.md) ---
+signal trunfo_disparou(tipo: String, aparelho: String)  # P1b: "rodado" quando sai o CHUTE RODADO (o clicou também traz critico=true)
 signal auto_socou(ganho: float, critico: bool, aparelho: String, atributo: String, texto_critico: String)
 signal metronomo_mudou(nivel: int)  # compra, nova carreira, carga do save
 signal arvore_mudou()  # nó comprado (Legado e skill_nodes mudaram)
@@ -137,6 +138,12 @@ var local_id := ""  # Fase 5: career.location ("garage" | "gym")
 var arte_id := ""  # Fase 5: career.art ("" = sem arte)
 var passiva_carreira := 1  # 7b2: career.art_passive (1 = 1ª passiva da arte, 2 = a 2ª; vale a carreira inteira)
 var rival_spoke := {"before": false, "after": false}  # 8a1: career.rival_spoke (o James já falou antes / depois nesta campanha)
+# P1b: trunfo do aparelho da arte (efêmero: NÃO vai para o save; zera ao trocar de foco, em nova carreira e ao carregar)
+var trunfo_foco := ""
+var ritmo := 0  # Pera: nível do ritmo (0..max)
+var ritmo_t := 0.0  # Pera: tempo desde o último clique/queda
+var pegada_s := 0.0  # Boneco: segundos de sala com o foco nele
+var marcas := 0  # Saco de chute: críticos acumulados (0..marks_max)
 var arte_segundos := 0.0  # Fase 5: career.art_seconds, tempo de carreira desde a escolha da arte
 var patrocinio_estado := ""  # 8a2: career.sponsor ("" | "offered" | "signed"); só é gravado quando != ""
 var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, patrocínio); vazio/ausente = jogo da 8a1
@@ -402,6 +409,7 @@ func tick(delta: float) -> void:
 		# Fase 5.3: UMA condição (sala_ativa) liga relógio, equipe, Metrônomo, assistido, ouro e arte.
 		# `dt` é o tempo de sala deste quadro (menor que delta se o relógio travou no dia da luta).
 		var dt := _calendario._avancar_relogio(delta)
+		_aparelhos._trunfo_tick(delta, dt)  # P1b: ritmo cai, pegada enche (não sorteia)
 		_treino.tick(delta, dt)  # 7a2: relógio do convite (ou, no minigame, só a equipe produzindo)
 		_ronda.tick(dt)  # Ronda: relógio do capuz (só com a sala ativa)
 		if dt > 0.0:
@@ -763,6 +771,19 @@ func assistido_disponivel() -> bool: return _aparelhos.assistido_disponivel()
 func assistido_intervalo() -> float: return _aparelhos.assistido_intervalo()
 ## Caixas fechadas, na ordem da compra: [{item, kind, hits}]. Cópia (mexer nela não muda o jogo).
 func caixas() -> Array: return _aparelhos.caixas()
+
+## P1b: estado do trunfo do foco ({} sem trunfo): {type, mult, level, max, frac, full, marks, marks_max, ready, text}.
+func trunfo_do_foco() -> Dictionary: return _aparelhos.trunfo_do_foco()
+
+## P1b: multiplicador do trunfo do foco no soco (auto = Metrônomo/assistido: só a pegada vale).
+func mult_trunfo(auto: bool = false) -> float: return _aparelhos.mult_trunfo(auto)
+
+## P1b: linha do cartão/tooltip do trunfo de um aparelho da arte ("" se não tem).
+func texto_trunfo(aparelho_id: String) -> String: return _aparelhos.texto_trunfo(aparelho_id)
+
+func _trunfo_depois(auto: bool, critico: bool, rodado: bool) -> void: _aparelhos._trunfo_depois(auto, critico, rodado)
+
+func _trunfo_zerar() -> void: _aparelhos._trunfo_zerar()
 ## true se o item (id de aparelho ou de luva) está numa caixa fechada.
 func tem_caixa(item: String) -> bool: return _aparelhos.tem_caixa(item)
 ## A caixa do item ({item, kind, hits}) ou {} se não há.

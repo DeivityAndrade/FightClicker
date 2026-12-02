@@ -319,7 +319,7 @@ func _montar_aparelho(item: Dictionary, id: String, attr: String, ids_melhoria: 
 				continue
 			ids_melhoria[mid] = true
 			melhorias.append(_montar_melhoria(m, mid))
-	return {
+	var ap := {
 		"id": id,
 		"attribute": attr,
 		"split": split,
@@ -330,6 +330,33 @@ func _montar_aparelho(item: Dictionary, id: String, attr: String, ids_melhoria: 
 		"crit_texts": crit_ok,
 		"upgrades": melhorias,
 	}
+	var perk := _ler_perk(item.get("perk", null), id, str(ap.art) != "")
+	if not perk.is_empty():
+		ap["perk"] = perk  # P1b: só os aparelhos de arte têm a chave (os outros ficam como eram)
+	return ap
+
+
+## P1b: trunfo do aparelho da arte (`perk`). {} = sem trunfo (o jogo de antes). Fora da faixa é recortado, com aviso.
+const PERKS_TIPOS: Array[String] = ["rhythm", "grip", "marks"]
+
+
+func _ler_perk(v: Variant, id: String, tem_arte: bool) -> Dictionary:
+	if not (v is Dictionary) or v.is_empty():
+		return {}
+	if not tem_arte:
+		push_warning("TrainingData: perk em '%s' (aparelho sem arte) ignorado." % id)
+		return {}
+	var tipo := str(v.get("type", ""))
+	var p := "%s.perk." % id
+	if tipo == "rhythm":
+		return {"type": tipo, "max": int(_num(v, "max", 10.0, 1.0, 50.0, p)), "decay_s": _num(v, "decay_s", 0.6, 0.05, 600.0, p),
+			"bonus_max": _num(v, "bonus_max", 0.5, 0.0, 10.0, p)}
+	if tipo == "grip":
+		return {"type": tipo, "fill_s": _num(v, "fill_s", 60.0, 0.05, 600.0, p), "bonus_max": _num(v, "bonus_max", 0.65, 0.0, 10.0, p)}
+	if tipo == "marks":
+		return {"type": tipo, "marks_max": int(_num(v, "marks_max", 3.0, 1.0, 50.0, p)), "spin_mult": _num(v, "spin_mult", 12.0, 1.0, 100.0, p)}
+	push_warning("TrainingData: perk de '%s' com tipo '%s' desconhecido: sem trunfo." % [id, tipo])
+	return {}
 
 
 func _montar_melhoria(m: Dictionary, mid: String) -> Dictionary:
