@@ -87,7 +87,7 @@ func _teste_dados() -> void:
 	checar_igual(a.local("garage").move, {}, "garagem não se compra")
 	checar_igual(a.ids_artes(), ["boxing", "bjj", "muay_thai"], "3 artes: Boxe, Jiu-jitsu e Muay Thai (7b1)")
 	checar_igual(a.ids_artes_iniciais(), ["boxing", "bjj"], "1ª chegada: só Boxe e Jiu-jitsu (o Muay Thai espera o Kid)")
-	checar_igual(a.arte("boxing").rule, {"type": "manual_click_bonus", "value": 0.5}, "Boxe: +50% no clique manual")
+	checar_igual(a.arte("boxing").rule, {"type": "manual_click_bonus", "value": 0.35}, "Boxe: +35% no clique manual (P1b)")
 	var rjj: Dictionary = a.arte("bjj").rule
 	checar(rjj.type == "crew_time_bonus" and float(rjj.start) > 0.0 and float(rjj.cap) > float(rjj.start), "Jiu-jitsu: regra de tempo (valores vêm do JSON)")
 	# 7a1: o traço (+10% / -10%) saiu; quem vale é a passiva (detalhes em test_fase7a1.gd)
@@ -270,7 +270,7 @@ func _teste_primeira_chegada_e_reabrir() -> void:
 	var cartoes: Array = gs.artes_para_escolha()
 	checar_igual(cartoes.map(func(c): return c.id), ["boxing", "bjj"], "janela mostra as 2 artes")
 	checar(not cartoes[0].last and not cartoes[1].last, "1ª vez: nenhuma marcada")
-	checar_igual(cartoes[0].rule_text, "+50% TREINO NO CLIQUE DA SUA MÃO", "texto da regra do Boxe")
+	checar_igual(cartoes[0].rule_text, "+35% TREINO NO CLIQUE DA SUA MÃO", "texto da regra do Boxe")
 	var rj0: Dictionary = gs.academia.arte("bjj").rule
 	checar_igual(cartoes[1].rule_text, "EQUIPE +%d%% (SOBE %d%% POR MINUTO ATÉ %d%%)" % [roundi(100.0 * rj0.start), roundi(100.0 * rj0.per_minute), roundi(100.0 * rj0.cap)], "texto da regra do Jiu-jitsu")
 	checar_igual(cartoes[0].fight_text, gs.texto_ui("art_card_boxing_fight"), "texto da passiva do Boxe (art_card_boxing_fight)")
@@ -351,8 +351,8 @@ func _teste_boxe() -> void:
 	for i in 1000:
 		sem.clicar()
 		gs.clicar()
-	checar(absf(gs.treino - 1.5 * sem.treino) < 1e-6, "1000 cliques manuais com Boxe = 1,5 x sem arte (%s x %s)" % [gs.treino, sem.treino])
-	checar_igual(gs.por_clique(), 1.5 * base, "por_clique mostra o bônus")
+	checar(absf(gs.treino - 1.35 * sem.treino) < 1e-6, "1000 cliques manuais com Boxe = 1,35 x sem arte (%s x %s)" % [gs.treino, sem.treino])
+	checar_igual(gs.por_clique(), 1.35 * base, "por_clique mostra o bônus")
 	var sem2 := _novo("f5_boxe_sem2")
 	var gs2 := _com_arte("f5_boxe2", "boxing")
 	for i in 1000:
@@ -372,11 +372,11 @@ func _teste_boxe() -> void:
 	checar(ga.assist_socos_total >= 1 and ga.treino == esperado, "assistido sem o bônus do Boxe")
 	# Na academia, x2 por cima.
 	var gg := _na_academia("f5_boxe_gym", "boxing")
-	checar_igual(gg.por_clique(), 3.0, "academia + Boxe: 2 x 1,5")
+	checar_igual(gg.por_clique(), 2.7, "academia + Boxe: 2 x 1,35")
 	# Boxe não mexe na equipe.
 	gg.geradores["neighbor_kid"] = 10
 	checar_igual(gg.producao_total(), 20.0, "Boxe não mexe na equipe")
-	checar_igual(gs.texto_hud_arte(), "BOXE +50%", "HUD do Boxe")  # 6d2: texto encurtado
+	checar_igual(gs.texto_hud_arte(), "BOXE +35%", "HUD do Boxe")  # 6d2: texto encurtado
 	for g in [sem, gs, sem2, gs2, gm, ga, gg]:
 		_liberar(g)
 
@@ -391,18 +391,18 @@ func _teste_jiu_jitsu() -> void:
 	gs.geradores["neighbor_kid"] = 100  # 100/s
 	var rj: Dictionary = gs.academia.arte("bjj").rule
 	var t_teto: float = (float(rj.cap) - float(rj.start)) / float(rj.per_minute) * 60.0
-	var casos := [[0.0, 1.0 + _bjj(rj, 0.0)], [240.0, 1.0 + _bjj(rj, 240.0)], [t_teto, 1.0 + float(rj.cap)], [3600.0, 1.0 + float(rj.cap)]]
+	var casos := [[0.0, 1.0 + _bjj(rj, 0.0)], [60.0, 1.0 + _bjj(rj, 60.0)], [t_teto, 1.0 + float(rj.cap)], [3600.0, 1.0 + float(rj.cap)]]
 	for caso in casos:
 		gs.arte_segundos = caso[0]
 		checar(absf(gs.producao_total() / 100.0 - caso[1]) < 1e-9, "Jiu-jitsu a %ss: equipe x%s" % [caso[0], caso[1]])
 	gs.arte_segundos = 0.0
 	checar_igual(gs.texto_hud_arte(), "JIU-JITSU +%d%%" % roundi(100.0 * _bjj(rj, 0.0)), "HUD do Jiu-jitsu no começo")  # 6d2: texto encurtado
-	gs.arte_segundos = 240.0
-	checar_igual(gs.texto_hud_arte(), "JIU-JITSU +%d%%" % roundi(100.0 * _bjj(rj, 240.0)), "HUD aos 4 min")  # 6d2: texto encurtado
+	gs.arte_segundos = 60.0
+	checar_igual(gs.texto_hud_arte(), "JIU-JITSU +%d%%" % roundi(100.0 * _bjj(rj, 60.0)), "HUD a 1 min")  # 6d2: texto encurtado
 	checar(not gs.arte_no_teto(), "ainda não no teto")
 	gs.arte_segundos = t_teto
 	checar_igual(gs.texto_hud_arte(), "JIU-JITSU +%d%% (MÁX.)" % roundi(100.0 * float(rj.cap)), "HUD no teto")  # 6d2: texto encurtado
-	checar(gs.arte_no_teto(), "no teto aos 6:40")
+	checar(gs.arte_no_teto(), "no teto aos 2:00")
 	checar_igual([gs.por_clique(), gs.por_auto_soco()], [1.0, 1.0], "o clique não muda")
 	# O relógio anda no tick.
 	var g2 := _com_arte("f5_jj_tick", "bjj")
@@ -416,7 +416,7 @@ func _teste_jiu_jitsu() -> void:
 	g3.nos_ativos_ids = ["style_bjj"]
 	g3._recalcular_bonus()
 	g3.geradores["neighbor_kid"] = 100
-	for caso in [[0.0, 1.0 + 1.5 * _bjj(rj, 0.0)], [240.0, 1.0 + 1.5 * _bjj(rj, 240.0)], [t_teto, 1.0 + 1.5 * float(rj.cap)], [3600.0, 1.0 + 1.5 * float(rj.cap)]]:
+	for caso in [[0.0, 1.0 + 1.5 * _bjj(rj, 0.0)], [60.0, 1.0 + 1.5 * _bjj(rj, 60.0)], [t_teto, 1.0 + 1.5 * float(rj.cap)], [3600.0, 1.0 + 1.5 * float(rj.cap)]]:
 		g3.arte_segundos = caso[0]
 		checar(absf(g3.producao_total() / 100.0 - caso[1]) < 1e-9, "Jiu-jitsu + ESTILO a %ss: x%s" % [caso[0], caso[1]])
 	# Na academia, o x2 multiplica por cima.
@@ -464,9 +464,9 @@ func _teste_aparelho_da_arte() -> void:
 	checar_igual(gs.treino - t0, 1.0, "o saldo recebe o valor inteiro")
 	checar(absf(gs.atributos.strength - 0.40) < 1e-12 and absf(gs.atributos.agility - 0.45) < 1e-12 and absf(gs.atributos.endurance - 0.15) < 1e-12,
 		"split 40/45/15 nos atributos")
-	gs.clicar()  # com Boxe: 1,5
-	checar(absf(gs.atributos.strength - (0.40 + 0.6)) < 1e-12 and absf(gs.atributos.agility - (0.45 + 0.675)) < 1e-12,
-		"o clique do Boxe divide 1,5 em 40/45/15")
+	gs.clicar()  # com Boxe: 1,35 (1º clique na pera: ritmo 0)
+	checar(absf(gs.atributos.strength - (0.40 + 1.35 * 0.40)) < 1e-12 and absf(gs.atributos.agility - (0.45 + 1.35 * 0.45)) < 1e-12,
+		"o clique do Boxe divide 1,35 em 40/45/15")
 	checar_igual(gs.textos_trancado("speed_bag"), {}, "montado: sem textos de trancado")
 	checar_igual(gs.texto_divisao("speed_bag"), "FOR 40% / AGI 45% / RES 15%", "texto da divisão")
 	checar_igual(gs.texto_divisao("punching_bag"), "", "aparelho comum não tem divisão")
@@ -631,10 +631,10 @@ func _teste_estilo() -> void:
 	gs.nova_carreira()
 	checar_igual([gs.estilo_arte("boxing"), gs.estilo_arte("bjj")], [0.5, 0.0], "efeito só na arte do nó")
 	gs.escolher_arte("boxing")
-	checar_igual(gs.bonus_arte_clique(), 0.75, "Boxe com o nó: +75%")
-	checar_igual(gs.por_clique(), 1.75, "e o clique rende 1,75")
-	checar_igual(gs.texto_regra_arte("boxing"), "+75% TREINO NO CLIQUE DA SUA MÃO", "a janela de arte já mostra o número com o nó")
-	checar_igual(gs.texto_hud_arte(), "BOXE +75%", "HUD com o nó")  # 6d2: texto encurtado
+	checar(is_equal_approx(gs.bonus_arte_clique(), 0.525), "Boxe com o nó: +52,5% (0,35 x 1,5)")
+	checar_igual(gs.por_clique(), 1.525, "e o clique rende 1,525")
+	checar_igual(gs.texto_regra_arte("boxing"), "+53% TREINO NO CLIQUE DA SUA MÃO", "a janela de arte já mostra o número com o nó")
+	checar_igual(gs.texto_hud_arte(), "BOXE +53%", "HUD com o nó")  # 52,49999 no float: P1b faz o HUD arredondar para 53, igual à janela de arte  # 6d2: texto encurtado
 	# O nó do Boxe não afeta quem joga de Jiu-jitsu.
 	var g2 := _com_arte("f5_estilo_bjj", "bjj")
 	g2.permanente["skill_nodes"] = ["style_boxing"]

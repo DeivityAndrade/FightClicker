@@ -1,0 +1,923 @@
+{
+ "_doc": "Polimento 1 P1b (docs/fases/polimento1-p1b-design.md): contas do trunfo dos aparelhos das artes e do D1. Gerado por tools/sim/polimento1_sim.py exportar a partir de data/training.json e data/arts.json. sequencias: ops 'f:<foco>' troca o foco; 't:<s>' tique de sala; 'x:<s>' tique fora da sala (luta, minigame); 'm'/'mc' clique manual sem/com critico sorteado; 'a'/'ac' auto-soco. socos: [op, mult do trunfo (parte do aparelho), rodado, critico final, ritmo depois, pegada_s depois, marcas depois].",
+ "perk": {
+  "speed_bag": {
+   "type": "rhythm",
+   "max": 10,
+   "decay_s": 0.6,
+   "bonus_max": 0.5
+  },
+  "grappling_dummy": {
+   "type": "grip",
+   "fill_s": 60,
+   "bonus_max": 0.65
+  },
+  "kick_bag": {
+   "type": "marks",
+   "marks_max": 3,
+   "spin_mult": 12
+  }
+ },
+ "rhythm": [
+  {
+   "level": 0,
+   "mult": 1.0
+  },
+  {
+   "level": 1,
+   "mult": 1.05
+  },
+  {
+   "level": 2,
+   "mult": 1.1
+  },
+  {
+   "level": 3,
+   "mult": 1.15
+  },
+  {
+   "level": 4,
+   "mult": 1.2
+  },
+  {
+   "level": 5,
+   "mult": 1.25
+  },
+  {
+   "level": 6,
+   "mult": 1.3
+  },
+  {
+   "level": 7,
+   "mult": 1.35
+  },
+  {
+   "level": 8,
+   "mult": 1.4
+  },
+  {
+   "level": 9,
+   "mult": 1.45
+  },
+  {
+   "level": 10,
+   "mult": 1.5
+  },
+  {
+   "level": 11,
+   "mult": 1.5
+  },
+  {
+   "level": 12,
+   "mult": 1.5
+  }
+ ],
+ "grip": [
+  {
+   "seconds": 0,
+   "mult": 1.0
+  },
+  {
+   "seconds": 1,
+   "mult": 1.010833333
+  },
+  {
+   "seconds": 15,
+   "mult": 1.1625
+  },
+  {
+   "seconds": 30,
+   "mult": 1.325
+  },
+  {
+   "seconds": 44.5,
+   "mult": 1.482083333
+  },
+  {
+   "seconds": 45,
+   "mult": 1.4875
+  },
+  {
+   "seconds": 59.5,
+   "mult": 1.644583333
+  },
+  {
+   "seconds": 60,
+   "mult": 1.65
+  },
+  {
+   "seconds": 90,
+   "mult": 1.65
+  },
+  {
+   "seconds": 120,
+   "mult": 1.65
+  },
+  {
+   "seconds": 600,
+   "mult": 1.65
+  }
+ ],
+ "marks": [
+  {
+   "crit_chance": 0.2,
+   "crit_mult": 4.1,
+   "avg_factor": 1.400462963
+  },
+  {
+   "crit_chance": 0.2,
+   "crit_mult": 4.65,
+   "avg_factor": 1.371026012
+  },
+  {
+   "crit_chance": 0.2,
+   "crit_mult": 5.2,
+   "avg_factor": 1.345108696
+  },
+  {
+   "crit_chance": 0.1,
+   "crit_mult": 3.0,
+   "avg_factor": 1.290322581
+  }
+ ],
+ "sequencias": {
+  "pera_enche_e_cai": {
+   "ops": [
+    "f:speed_bag",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "m",
+    "t:0.25",
+    "t:0.5",
+    "m",
+    "t:1.0",
+    "m",
+    "t:2.0",
+    "m",
+    "a"
+   ],
+   "socos": [
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     1,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.05,
+     false,
+     false,
+     2,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.1,
+     false,
+     false,
+     3,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.15,
+     false,
+     false,
+     4,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.2,
+     false,
+     false,
+     5,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.25,
+     false,
+     false,
+     6,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.3,
+     false,
+     false,
+     7,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.35,
+     false,
+     false,
+     8,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.4,
+     false,
+     false,
+     9,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.45,
+     false,
+     false,
+     10,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.5,
+     false,
+     false,
+     10,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.5,
+     false,
+     false,
+     10,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.45,
+     false,
+     false,
+     10,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.45,
+     false,
+     false,
+     10,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.35,
+     false,
+     false,
+     8,
+     0.0,
+     0
+    ],
+    [
+     "a",
+     1.0,
+     false,
+     false,
+     8,
+     0.0,
+     0
+    ]
+   ]
+  },
+  "pera_lento_2_por_s": {
+   "ops": [
+    "f:speed_bag",
+    "m",
+    "t:0.5",
+    "m",
+    "t:0.5",
+    "m",
+    "t:0.5",
+    "m",
+    "t:0.5",
+    "m",
+    "t:0.5",
+    "m",
+    "t:0.5",
+    "m"
+   ],
+   "socos": [
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     1,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.05,
+     false,
+     false,
+     2,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.1,
+     false,
+     false,
+     3,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.15,
+     false,
+     false,
+     4,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.2,
+     false,
+     false,
+     5,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.25,
+     false,
+     false,
+     6,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.3,
+     false,
+     false,
+     7,
+     0.0,
+     0
+    ]
+   ]
+  },
+  "pera_troca_zera": {
+   "ops": [
+    "f:speed_bag",
+    "m",
+    "t:0.1",
+    "m",
+    "t:0.1",
+    "m",
+    "t:0.1",
+    "m",
+    "t:0.1",
+    "m",
+    "t:0.1",
+    "f:punching_bag",
+    "f:speed_bag",
+    "m"
+   ],
+   "socos": [
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     1,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.05,
+     false,
+     false,
+     2,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.1,
+     false,
+     false,
+     3,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.15,
+     false,
+     false,
+     4,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.2,
+     false,
+     false,
+     5,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     1,
+     0.0,
+     0
+    ]
+   ]
+  },
+  "boneco_enche": {
+   "ops": [
+    "f:grappling_dummy",
+    "m",
+    "t:30",
+    "m",
+    "a",
+    "t:30",
+    "m",
+    "a",
+    "t:30",
+    "m",
+    "a",
+    "t:30",
+    "m",
+    "a",
+    "t:30",
+    "m",
+    "a",
+    "f:punching_bag",
+    "m",
+    "f:grappling_dummy",
+    "a"
+   ],
+   "socos": [
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.325,
+     false,
+     false,
+     0,
+     30.0,
+     0
+    ],
+    [
+     "a",
+     1.325,
+     false,
+     false,
+     0,
+     30.0,
+     0
+    ],
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "a",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "a",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "a",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "a",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "a",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ]
+   ]
+  },
+  "boneco_fora_da_sala": {
+   "ops": [
+    "f:grappling_dummy",
+    "t:60",
+    "m",
+    "x:60",
+    "m"
+   ],
+   "socos": [
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ],
+    [
+     "m",
+     1.65,
+     false,
+     false,
+     0,
+     60.0,
+     0
+    ]
+   ]
+  },
+  "saco_rodado": {
+   "ops": [
+    "f:kick_bag",
+    "m",
+    "mc",
+    "m",
+    "mc",
+    "a",
+    "mc",
+    "m",
+    "mc",
+    "m",
+    "mc",
+    "mc",
+    "mc",
+    "m"
+   ],
+   "socos": [
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     1
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     1
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     2
+    ],
+    [
+     "a",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     2
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     3
+    ],
+    [
+     "m",
+     1.0,
+     true,
+     true,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     1
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     1
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     2
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     3
+    ],
+    [
+     "mc",
+     1.0,
+     true,
+     true,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ]
+   ]
+  },
+  "saco_auto_nao_marca": {
+   "ops": [
+    "f:kick_bag",
+    "ac",
+    "ac",
+    "ac",
+    "m",
+    "mc",
+    "mc",
+    "mc",
+    "a",
+    "m"
+   ],
+   "socos": [
+    [
+     "ac",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "ac",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "ac",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "m",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     0
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     1
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     2
+    ],
+    [
+     "mc",
+     1.0,
+     false,
+     true,
+     0,
+     0.0,
+     3
+    ],
+    [
+     "a",
+     1.0,
+     false,
+     false,
+     0,
+     0.0,
+     3
+    ],
+    [
+     "m",
+     1.0,
+     true,
+     true,
+     0,
+     0.0,
+     0
+    ]
+   ]
+  }
+ },
+ "shout_bjj": [
+  {
+   "crew_share": 1.0,
+   "production": 1000.0,
+   "bjj_bonus": 0.3,
+   "shout": 769.2307692307692
+  },
+  {
+   "crew_share": 1.0,
+   "production": 1000.0,
+   "bjj_bonus": 1.3,
+   "shout": 434.7826086956522
+  },
+  {
+   "crew_share": 1.5,
+   "production": 2500000000.0,
+   "bjj_bonus": 2.6,
+   "shout": 1041666666.6666666
+  },
+  {
+   "crew_share": 1.0,
+   "production": 0.0,
+   "bjj_bonus": 1.3,
+   "shout": 0.0
+  },
+  {
+   "crew_share": 1.5,
+   "production": 123456.0,
+   "bjj_bonus": 0.0,
+   "shout": 185184.0
+  }
+ ]
+}

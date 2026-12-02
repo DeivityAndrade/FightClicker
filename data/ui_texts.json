@@ -922,5 +922,14 @@
 	"disc_opt_socks_night_wraps": "ATADURA DA NOITE",
 	"disc_opt_shorts_color_night": "CALÇÃO ESCURO",
 	"disc_opt_shorts_color_live_wire": "FIO DESENCAPADO",
-	"disc_color_night": "NOITE"
+	"disc_color_night": "NOITE",
+	"perk_rhythm_badge": "RITMO x{m}",
+	"perk_grip_badge": "PEGADA x{m}",
+	"perk_grip_full": "PEGADA CHEIA",
+	"perk_marks_ready": "PRÓXIMO: CHUTE RODADO",
+	"perk_spin_text": "CHUTE RODADO!",
+	"perk_card_speed_bag": "RITMO: CLIQUE SEM PARAR NA PERA, ATÉ x{m} NO CLIQUE",
+	"perk_card_grappling_dummy": "PEGADA: FIQUE NO BONECO, ATÉ x{m} EM {s} (MÃO E METRÔNOMO)",
+	"perk_card_kick_bag": "CANELA: {n} CRÍTICOS = CHUTE RODADO x{m}",
+	"shout_bjj_note": "1 S DA EQUIPE, SEM O BÔNUS DO JIU-JITSU"
 }

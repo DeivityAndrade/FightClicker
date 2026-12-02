@@ -22,6 +22,7 @@ const ESTEIRA := "treadmill"
 const PERA := "speed_bag"  # Fase 5: aparelho do Boxe
 const BONECO := "grappling_dummy"  # Fase 5: aparelho do Jiu-jitsu
 const SACO_CHUTE := "kick_bag"  # 7b1: saco comprido do Muay Thai (o lutador chuta: fighter_low_kick, quadro 64x72, mesmo pivô do foco_saco)
+const SeloTrunfo := preload("res://ui/selo_trunfo.gd")  # P1b: selo do trunfo do aparelho da arte
 const BR0 := Color("3b2622")  # caneta da plaquinha de papelão (direcao-visual §3)
 
 ## Clique na sala que nao pegou nada (fora do alvo, de caixa e de aparelho): completa o balao que esta escrevendo (Fase 6a).
@@ -47,6 +48,7 @@ var _mural_chave := ""
 var dica_ativa := false  # mostra a seta que aponta o alvo (primeira vez)
 
 var _mundo: Node2D
+var _selo: Control  # P1b: selo do trunfo (RITMO / PEGADA / CANELA) abaixo do lutador
 var _corrente: Corrente
 var _seta: Seta
 var _lampada: AnimSprite
@@ -191,6 +193,7 @@ func _ready() -> void:
 	add_child(sfx)
 	_montar()
 	GameState.clicou.connect(_ao_clicar)
+	GameState.trunfo_disparou.connect(_ao_trunfo)
 	GameState.foco_mudou.connect(func(_a: String) -> void: _aplicar_layout())
 	GameState.melhoria_comprada.connect(_ao_melhorar)
 	GameState.gerador_mudou.connect(_ao_gerador)
@@ -326,6 +329,9 @@ func _montar() -> void:
 	cena = CenaSala.new()
 	cena.sala = self
 	_mundo.add_child(cena)
+	_selo = SeloTrunfo.new()
+	_selo.z_index = 600  # acima dos sprites (z até ~430) e abaixo dos números (1000+)
+	add_child(_selo)
 
 
 func _novo_estatico(nome: String, z: int) -> Sprite2D:
@@ -645,6 +651,8 @@ func _ao_clicar(ganho: float, critico: bool, aparelho: String, atributo: String,
 
 
 func _juice_clique(p: Vector2, ganho: float, critico: bool, aparelho: String, atributo: String, texto: String) -> void:
+	if critico and texto != "" and texto == UiTema.txt("perk_spin_text", "CHUTE RODADO!"):
+		texto = ""  # P1b: o CHUTE RODADO ganha o letreiro grande próprio (_ao_trunfo), não a frasezinha
 	var partes := ganhos_por_atributo(ganho, aparelho)
 	if partes.size() > 1:
 		_mostrar_numeros_divididos(p, partes, critico, texto)  # 6d: um número por atributo que subiu
@@ -654,6 +662,27 @@ func _juice_clique(p: Vector2, ganho: float, critico: bool, aparelho: String, at
 	sfx.golpe(aparelho, critico)
 	if critico:
 		_piscar_luz(true)
+
+
+## P1b: o CHUTE RODADO saiu (vem logo depois do `clicou` crítico). Momento próprio: letreiro grande (é crítico, então pode),
+## tremida maior, clarão da luz, estouros em volta do saco e clarão no selo.
+func _ao_trunfo(tipo: String, aparelho: String) -> void:
+	if tipo != "rodado":
+		return
+	var n := _pegar_numero()
+	_ordem += 1
+	n.definir_z(Z_NUMEROS + 1500 + _ordem % 900)
+	var alvo := _anim_do(aparelho)
+	var x := clampf(alvo.position.x, _area.position.x + 90.0, _area.end.x - 90.0)
+	n.iniciar(UiTema.txt("perk_spin_text", "CHUTE RODADO!"), UiTema.Y2, true, "", Vector2(x, 136.0), 1.1, 22.0)
+	_tremer(4, 0.34)
+	_piscar_luz(true)
+	_critico_fx(alvo.position + Vector2(-14, 40))
+	_critico_fx(alvo.position + Vector2(14, 60))
+	_critico_fx(alvo.position + Vector2(0, 80))
+	sfx.golpe_luta(true)
+	if _selo != null:
+		_selo.disparar()
 
 
 func _mostrar_numero(p: Vector2, ganho: float, critico: bool, atributo: String, texto: String) -> void:
@@ -2355,6 +2384,7 @@ func _process(delta: float) -> void:
 		_mundo.position = _cam_base()
 	_atualizar_mentor()
 	_ocultar_da_cena()
+	_selo.suprimido = _cena_ativa
 	UiTema.aplicar_visual_disc(_lutador)  # Fase 6b1: pele, cabelo e calção escolhidos (folha em camadas com troca de cor)
 
 	# Esteira: corre enquanto houver cliques recentes.

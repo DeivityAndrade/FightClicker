@@ -214,6 +214,7 @@ func _zerar_carreira() -> void:
 	gs.aparelhos_montados_ids = gs._aparelhos._aparelhos_iniciais()
 	gs.caixas_lista = []  # Fase 5.1: caixa fechada some com a carreira, sem reembolso
 	gs.foco = gs.dados.default_focus
+	gs._trunfo_zerar()  # P1b
 	gs.geradores = {}
 	for g in gs.dados.geradores:
 		gs.geradores[g.id] = 0

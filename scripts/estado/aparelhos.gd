@@ -101,6 +101,7 @@ func _montar_aparelho(aparelho_id: String) -> void:
 		gs.aparelhos_montados_ids.append(aparelho_id)
 	if gs.dados.box_focus_on_open:
 		gs.foco = aparelho_id
+		_trunfo_conferir()  # P1b
 
 
 ## Chamado pela UI: true enquanto o Shift (ou o botão SEGURAR) estiver pressionado, false ao soltar
@@ -339,3 +340,132 @@ func _aparelho_da_dica(motivo: Dictionary) -> String:
 		if ap.attribute == atributo:
 			return "" if aparelho_montado(ap.id) else str(ap.id)
 	return ""
+
+
+# --- P1b: trunfo do aparelho da arte (RITMO na pera, PEGADA no boneco, CANELA no saco de chute) ---
+# Efêmero: não entra no save. Os números vêm de `perk` em data/training.json.
+
+func _perk(aparelho_id: String) -> Dictionary:
+	return gs.dados.aparelho(aparelho_id).get("perk", {})
+
+
+func _trunfo_zerar() -> void:
+	gs.trunfo_foco = gs.foco
+	gs.ritmo = 0
+	gs.ritmo_t = 0.0
+	gs.pegada_s = 0.0
+	gs.marcas = 0
+
+
+## Trocou o foco (qualquer caminho)? Zera tudo. Chamado no tique, no soco e nas leituras.
+func _trunfo_conferir() -> void:
+	if gs.foco != gs.trunfo_foco:
+		_trunfo_zerar()
+
+
+## `delta` = tempo real do quadro; `dt` = tempo de sala (0 em luta, minigame, Ronda e dia da luta). Não sorteia.
+func _trunfo_tick(delta: float, dt: float) -> void:
+	_trunfo_conferir()
+	var p := _perk(gs.foco)
+	if p.is_empty():
+		return
+	if p.type == "rhythm" and gs.ritmo > 0:
+		gs.ritmo_t += delta
+		while gs.ritmo > 0 and gs.ritmo_t >= float(p.decay_s):
+			gs.ritmo -= 1
+			gs.ritmo_t -= float(p.decay_s)
+		if gs.ritmo == 0:
+			gs.ritmo_t = 0.0
+	elif p.type == "grip" and dt > 0.0:
+		gs.pegada_s = minf(float(p.fill_s), gs.pegada_s + dt)
+
+
+## Multiplicador do trunfo do foco na parte do aparelho. Ritmo só no clique da mão; pegada vale também no auto-soco.
+func mult_trunfo(auto: bool = false) -> float:
+	_trunfo_conferir()
+	var p := _perk(gs.foco)
+	if p.is_empty():
+		return 1.0
+	if p.type == "rhythm" and not auto:
+		return 1.0 + float(p.bonus_max) * float(gs.ritmo) / float(p.max)
+	if p.type == "grip":
+		return 1.0 + float(p.bonus_max) * minf(1.0, gs.pegada_s / float(p.fill_s))
+	return 1.0
+
+
+## true se o próximo clique da mão é o CHUTE RODADO (saco de chute com as marcas cheias).
+func rodado_pronto() -> bool:
+	_trunfo_conferir()
+	var p := _perk(gs.foco)
+	return not p.is_empty() and p.type == "marks" and gs.marcas >= int(p.marks_max)
+
+
+## Depois do soco: sobe o ritmo, marca a canela ou gasta o rodado. O auto-soco não mexe em nada.
+## `critico` = o crítico sorteado (antes de o rodado tomar o lugar).
+func _trunfo_depois(auto: bool, critico: bool, rodado: bool) -> void:
+	if auto:
+		return
+	var p := _perk(gs.foco)
+	if p.is_empty():
+		return
+	if p.type == "rhythm":
+		gs.ritmo = mini(int(p.max), gs.ritmo + 1)
+		gs.ritmo_t = 0.0
+	elif p.type == "marks":
+		if rodado:
+			gs.marcas = 0
+		elif critico:
+			gs.marcas = mini(int(p.marks_max), gs.marcas + 1)
+
+
+## Estado do trunfo do foco para a tela. {} sem trunfo. `frac` 0..1 (ritmo: nível/max; pegada: s/fill_s; canela: marcas/max).
+func trunfo_do_foco() -> Dictionary:
+	_trunfo_conferir()
+	var p := _perk(gs.foco)
+	if p.is_empty():
+		return {}
+	var r := {"type": p.type, "mult": mult_trunfo(false), "level": 0, "max": 0, "frac": 0.0, "full": false,
+		"marks": gs.marcas, "marks_max": 0, "ready": false, "text": ""}
+	if p.type == "rhythm":
+		r.level = gs.ritmo
+		r.max = int(p.max)
+		r.frac = float(gs.ritmo) / float(p.max)
+		r.full = gs.ritmo >= int(p.max)
+		r.text = gs.preencher(gs._textos.texto_ui("perk_rhythm_badge", "RITMO x{m}"), {"m": _fmt_mult(r.mult)})
+	elif p.type == "grip":
+		r.frac = minf(1.0, gs.pegada_s / float(p.fill_s))
+		r.level = int(gs.pegada_s)
+		r.max = int(p.fill_s)
+		r.full = gs.pegada_s >= float(p.fill_s)
+		if r.full:
+			r.text = gs._textos.texto_ui("perk_grip_full", "PEGADA CHEIA")
+		else:
+			r.text = gs.preencher(gs._textos.texto_ui("perk_grip_badge", "PEGADA x{m}"), {"m": _fmt_mult(r.mult)})
+	else:
+		r.marks_max = int(p.marks_max)
+		r.level = gs.marcas
+		r.max = r.marks_max
+		r.frac = float(gs.marcas) / float(p.marks_max)
+		r.ready = gs.marcas >= r.marks_max
+		r.full = r.ready
+		r.text = gs._textos.texto_ui("perk_marks_ready", "PRÓXIMO: CHUTE RODADO") if r.ready else ""
+	return r
+
+
+## Linha do cartão/tooltip do trunfo (também para aparelho ainda trancado). "" se o aparelho não tem trunfo.
+func texto_trunfo(aparelho_id: String) -> String:
+	var p := _perk(aparelho_id)
+	if p.is_empty():
+		return ""
+	var chave := "perk_card_" + aparelho_id
+	if p.type == "rhythm":
+		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max))})
+	if p.type == "grip":
+		var s := float(p.fill_s)
+		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max)),
+			"s": "1 MIN" if is_equal_approx(s, 60.0) else "%d S" % int(round(s))})
+	return gs.preencher(gs._textos.texto_ui(chave, ""), {"n": int(p.marks_max), "m": _fmt_mult(float(p.spin_mult))})
+
+
+func _fmt_mult(m: float) -> String:
+	return gs._textos._dec(m, 2).rstrip("0").rstrip(",")

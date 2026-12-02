@@ -515,7 +515,7 @@ func _montar_unlock(ap: Dictionary, y: float) -> Dictionary:
 	hov.size = c.size
 	UiTema.ignorar(hov, "área de hover sem desenho sobre o cartão recolhido")
 	c.add_child(hov)
-	hov.mouse_entered.connect(func() -> void: Dica.pedir(_texto_recolhido(id)))
+	hov.mouse_entered.connect(func() -> void: Dica.pedir_linhas(_linhas_recolhido(id)))
 	hov.mouse_exited.connect(func() -> void: Dica.limpar())
 	item["hover"] = hov
 	item["colapsado"] = false
@@ -781,6 +781,8 @@ func _emitir_info() -> void:
 		# Aparelho que ainda não chegou: nome, descrição e de onde ele vem.
 		var u: Dictionary = GameState.desbloqueio(id)
 		var extra := str(u.get("arrives_as", ""))
+		if GameState.texto_trunfo(id) != "":
+			extra = GameState.texto_trunfo(id) + "\n" + extra  # P1b: o trunfo vem primeiro (é o que o aparelho dá a mais)
 		var divisao := GameState.texto_divisao(id)
 		if divisao != "":
 			extra += "\n" + divisao  # aparelho da arte: como o treino se divide nos atributos
@@ -795,8 +797,11 @@ func _emitir_info() -> void:
 			var atual: Dictionary = ups[ups.size() - 1] if not ups.is_empty() else {}
 			_emitir({"titulo": atual.get("name", ap.get("name", id)), "texto": "", "extra": str(GameState.dados.ui.get("maxed", "MÁXIMO"))})
 		else:
+			var efeito_m := GameState.texto_efeito_melhoria(m)
+			if GameState.texto_trunfo(id) != "":
+				efeito_m = GameState.texto_trunfo(id) + "\n" + efeito_m  # P1b: o trunfo continua na dica do aparelho comprado
 			_emitir({"titulo": m.get("name", ""), "texto": m.get("description", ""),
-				"extra": GameState.texto_efeito_melhoria(m)})
+				"extra": efeito_m})
 
 
 # Pisca o cartão (compra feita ou item que acabou de ficar pagável).
@@ -1011,6 +1016,15 @@ func _texto_recolhido(id: String) -> String:
 	var req := str(GameState.desbloqueio(id).get("requires", ""))
 	var nome_req := GameState.nome_curto_aparelho(req).to_lower() if req != "" else ""
 	return GameState.preencher(GameState.texto_ui("hint_locked_item"), {"requisito": nome_req})
+
+
+## P1b: a dica do cartão recolhido, com a linha do trunfo (também no aparelho trancado) logo depois.
+func _linhas_recolhido(id: String) -> Array:
+	var linhas: Array = [{"texto": _texto_recolhido(id), "cor": UiTema.G3}]
+	var trunfo := GameState.texto_trunfo(id)
+	if trunfo != "":
+		linhas.append({"texto": trunfo, "cor": UiTema.Y1})
+	return linhas
 
 
 ## Empilha os cartões da aba TREINO na ordem do jogo: equipe, depois um cartão por aparelho (inteiro ou recolhido).
