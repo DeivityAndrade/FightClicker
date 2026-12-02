@@ -737,6 +737,36 @@ func _limites(margem: float = 90.0) -> Rect2:
 	return cortado if cortado.has_area() else r
 
 
+## Centro da caixa dos nós à vista (sem a folga e sem o corte do mundo): é o que fica no meio da vista quando a árvore cabe.
+func _centro_nos() -> Vector2:
+	var mn := Vector2(INF, INF)
+	var mx := Vector2(-INF, -INF)
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var c: Vector2 = it.wp
+		mn = Vector2(minf(mn.x, c.x), minf(mn.y, c.y))
+		mx = Vector2(maxf(mx.x, c.x), maxf(mx.y, c.y))
+	if mn.x == INF:
+		return Vector2(_mundo_w / 2.0, _mundo_h / 2.0)
+	return (mn + mx) / 2.0
+
+
+## Folgas (esquerda, direita, cima, baixo) entre a caixa dos nós à vista e a borda da vista, em px de tela. Para o verificador.
+func folgas_vista() -> Array:
+	var mn := Vector2(INF, INF)
+	var mx := Vector2(-INF, -INF)
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var c: Vector2 = it.wp
+		mn = Vector2(minf(mn.x, c.x), minf(mn.y, c.y))
+		mx = Vector2(maxf(mx.x, c.x), maxf(mx.y, c.y))
+	var a := (mn - Vector2(_cam)) * _zoom
+	var b := VP.size - (mx - Vector2(_cam)) * _zoom
+	return [a.x, b.x, a.y, b.y]
+
+
 func _vista() -> Vector2:
 	return VP.size / _zoom
 
@@ -750,8 +780,9 @@ func _prender_camera(c: Vector2i) -> Vector2i:
 	var xmax := int(ceil(lim.end.x - v.x))
 	var ymin := int(floor(lim.position.y))
 	var ymax := int(ceil(lim.end.y - v.y))
-	x = int(lim.get_center().x - v.x / 2.0) if xmax <= xmin else clampi(x, xmin, xmax)
-	y = int(lim.get_center().y - v.y / 2.0) if ymax <= ymin else clampi(y, ymin, ymax)
+	var cn := _centro_nos()
+	x = int(roundf(cn.x - v.x / 2.0)) if xmax <= xmin else clampi(x, xmin, xmax)
+	y = int(roundf(cn.y - v.y / 2.0)) if ymax <= ymin else clampi(y, ymin, ymax)
 	return Vector2i(x, y)
 
 

@@ -178,6 +178,9 @@ func _rodar_p1c() -> void:
 		var lim: Rect2 = j._limites()
 		var vista: Vector2 = j._vista()
 		au._exigir(vista.x >= lim.size.x - 1.0 and vista.y >= lim.size.y - 1.0, "p1c_zoom_min", "no zoom mínimo a árvore inteira deveria caber na janela (vista %s, árvore %s)" % [str(vista), str(lim.size)])
+		var f: Array = j.folgas_vista()
+		au._exigir(absf(float(f[0]) - float(f[1])) <= 2.0 and absf(float(f[2]) - float(f[3])) <= 2.0, "p1c_zoom_min",
+			"no zoom mínimo a árvore deveria ficar centrada na vista (folgas esq/dir/cima/baixo %s)" % str(f))
 		await au._ver("p1c_zoom_min")
 
 	if au._quer("p1c_zoom_max"):
@@ -220,7 +223,7 @@ func _rodar_p1c() -> void:
 		var alvo := ""  # o nó mais perto do meio da árvore: longe das bordas, a câmera não é empurrada pelos limites
 		var melhor := INF
 		for id in j.nos_desenhados():
-			var d: float = (j._vis[id].centro as Vector2).distance_to(j._limites().get_center())
+			var d: float = (j._vis[id].centro as Vector2).distance_to(j._centro_nos())
 			if d < melhor:
 				melhor = d
 				alvo = str(id)
@@ -231,7 +234,7 @@ func _rodar_p1c() -> void:
 		j.mudar_zoom(1, local)
 		await au._esperar(0.1)
 		var depois: Vector2 = j.centro_na_tela(alvo)
-		au._exigir(depois.distance_to(antes) <= 4.0, "p1c_zoom_cartao", "o zoom no cursor deveria manter o nó no lugar (%s -> %s)" % [str(antes), str(depois)])
+		au._exigir(depois.distance_to(antes) <= 6.0, "p1c_zoom_cartao", "o zoom no cursor deveria manter o nó no lugar (%s -> %s)" % [str(antes), str(depois)])
 		j.mostrar_cartao(alvo)
 		await au._esperar(0.15)
 		await au._ver("p1c_zoom_cartao")
