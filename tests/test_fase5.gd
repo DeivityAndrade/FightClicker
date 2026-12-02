@@ -634,7 +634,7 @@ func _teste_estilo() -> void:
 	checar(is_equal_approx(gs.bonus_arte_clique(), 0.525), "Boxe com o nó: +52,5% (0,35 x 1,5)")
 	checar_igual(gs.por_clique(), 1.525, "e o clique rende 1,525")
 	checar_igual(gs.texto_regra_arte("boxing"), "+53% TREINO NO CLIQUE DA SUA MÃO", "a janela de arte já mostra o número com o nó")
-	checar_igual(gs.texto_hud_arte(), "BOXE +52%", "HUD com o nó")  # 52,49999 no float: o HUD arredonda para 52 (a janela de arte, round(52,5), mostra 53)  # 6d2: texto encurtado
+	checar_igual(gs.texto_hud_arte(), "BOXE +53%", "HUD com o nó")  # 52,49999 no float: P1b faz o HUD arredondar para 53, igual à janela de arte  # 6d2: texto encurtado
 	# O nó do Boxe não afeta quem joga de Jiu-jitsu.
 	var g2 := _com_arte("f5_estilo_bjj", "bjj")
 	g2.permanente["skill_nodes"] = ["style_boxing"]

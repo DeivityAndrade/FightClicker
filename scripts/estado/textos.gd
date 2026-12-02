@@ -137,7 +137,7 @@ func texto_hud_arte() -> String:
 	var pct := 0
 	var chave = "hud_art_" + gs.arte_id
 	if a.rule.type == "manual_click_bonus":
-		pct = int(round(100.0 * gs.bonus_arte_clique()))
+		pct = int(round(100.0 * gs.bonus_arte_clique() + 0.0001))  # P1b: 52,4999 do float mostra +53%, igual à janela de escolha
 	elif a.rule.type == "crew_time_bonus":
 		pct = int(round(100.0 * gs.bonus_arte_equipe()))
 		if gs.arte_no_teto() and gs.dados.ui.has(chave + "_max"):

@@ -113,6 +113,9 @@ const ESTADOS_TODOS := [
 	"f6d_numeros_bjj", "f6d_numeros_bjj_critico", "f6d_numeros_pera", "f6d_numeros_um_atributo",
 	"p1a_sala_sopa", "p1a_bjj_sopa", "p1a_luta_sopa",  # Polimento 1a: normal pequeno, só o crítico grande, sem sopa
 	"p1a_bjj_chao", "p1a_bjj_chao_l0", "p1a_bjj_chao_centro",  # Polimento 1: jogo de chão do Jiu-jitsu no boneco
+	"p1b_selo_ritmo_vazio", "p1b_selo_ritmo_cheio", "p1b_selo_pegada_vazia", "p1b_selo_pegada_meio", "p1b_selo_pegada_cheia",  # P1b: trunfo dos aparelhos das artes
+	"p1b_selo_canela_vazia", "p1b_selo_canela_2", "p1b_selo_canela_pronta", "p1b_rodado_momento", "p1b_selo_garagem_ritmo",
+	"p1b_selo_centro_pegada", "p1b_selo_centro_canela", "p1b_selo_some", "p1b_cartao_pera", "p1b_cartao_trancado",
 	# Fase 6d2: tela C (sala larga, faixa de 30 px, painel pela direita, atalhos L/E/H, aparelho invisível até a caixa)
 	"f6d2_tela_fechada", "f6d2_painel_solto", "f6d2_so_sala", "f6d2_foco_trancado", "f6d2_aparelho_invisivel",
 	"f6d2_aparelho_caixa", "f6d2_aparelho_aberto", "f6d2_garagem_cheia", "f6d2_garagem_pequena", "f6d2_academia_cheia", "f6d2_academia_pequena",
@@ -200,6 +203,7 @@ var _f6c2 = preload("res://tools/ui/audit/estados_f6c2.gd").new(self)
 var _f6d = preload("res://tools/ui/audit/estados_f6d.gd").new(self)
 var _f6d2 = preload("res://tools/ui/audit/estados_f6d2.gd").new(self)
 var _p1a = preload("res://tools/ui/audit/estados_p1a.gd").new(self)
+var _p1b = preload("res://tools/ui/audit/estados_p1b.gd").new(self)
 var _f7a1 = preload("res://tools/ui/audit/estados_f7a1.gd").new(self)
 var _f7a2 = preload("res://tools/ui/audit/estados_f7a2.gd").new(self)
 var _f7b1 = preload("res://tools/ui/audit/estados_f7b1.gd").new(self)
@@ -545,6 +549,7 @@ func _rodar() -> void:
 	await _f6d._rodar_fase6d()
 	await _f6d2._rodar_fase6d2()
 	await _p1a._rodar_p1a()
+	await _p1b._rodar_p1b()
 	await _f7a1._rodar_fase7a1()
 	await _f7a2._rodar_fase7a2()
 	await _f7b1._rodar_fase7b1()
