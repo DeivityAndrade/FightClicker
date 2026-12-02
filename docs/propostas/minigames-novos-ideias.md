@@ -74,10 +74,17 @@ tinha para o Karatê. Dá FAMA como a Panfletagem e mantém a pista: o vulto mas
 
 Ordem dentro da fase: **Aparador** primeiro (o mais simples e o mais "clicker"), depois **Na Medida**, depois **Pegada** (a mais difícil de acertar a sensação).
 
-## Decisões para o dono (quando chegar a hora)
-1. A Panfletagem sai e entra a **Demonstração na praça** (tábuas), ou a FAMA e a pista vão para a nota máxima dos outros minigames?
-2. Os três **substituem o Choque** (um minigame por arte), ou o Choque continua junto?
-3. Quando: **Polimento 2** (entre a 8b e a 9) ou na Fase 13?
+## Decisões do dono (2026-12-02)
+- **Os três são adicionais.** O Choque continua; nada é substituído por eles. (Onde o texto acima diz "substituem o Choque", vale isto.)
+- **Fase:** o dono deixou com o Produtor ("na melhor parte"). **Decidido: Polimento 2, logo depois da 8b e antes da 9.** Motivos:
+  - a Panfletagem ruim fica menos tempo no jogo;
+  - tudo de que eles precisam já existe (artes, golpes, chão do JJ, convite);
+  - o teto de 10% é remedido uma vez, antes da 9 mudar a curva com a segunda arte;
+  - a 8b já está desenhada e não deve ser interrompida.
+- **Ainda em aberto:** a Demonstração na praça entrar no lugar da Panfletagem. O dono pediu explicação; responder quando ele puder ouvir.
+
+**Consequência de serem adicionais:** com Choque + minigame da arte + Panfletagem/Demonstração, o Osmar passa a ter mais tipos de convite.
+O intervalo entre convites continua o mesmo (~4 min de sala); os minigames se alternam, e não aumenta a interrupção.
 
 ## Cuidados
 - Identidade original: as mecânicas são genéricas; nomes, arte, parceiros e telas são nossos, sem copiar os jogos citados.
