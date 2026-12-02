@@ -81,7 +81,8 @@ Ordem dentro da fase: **Aparador** primeiro (o mais simples e o mais "clicker"),
   - tudo de que eles precisam já existe (artes, golpes, chão do JJ, convite);
   - o teto de 10% é remedido uma vez, antes da 9 mudar a curva com a segunda arte;
   - a 8b já está desenhada e não deve ser interrompida.
-- **Ainda em aberto:** a Demonstração na praça entrar no lugar da Panfletagem. O dono pediu explicação; responder quando ele puder ouvir.
+- **A Demonstração na praça substitui a Panfletagem** (dono aprovou, 2026-12-02). Ela herda a FAMA e a pista do vulto mascarado
+  (marco `black_cat_rumor_heard`). O save antigo com a Panfletagem em andamento precisa abrir sem perder nada.
 
 **Consequência de serem adicionais:** com Choque + minigame da arte + Panfletagem/Demonstração, o Osmar passa a ter mais tipos de convite.
 O intervalo entre convites continua o mesmo (~4 min de sala); os minigames se alternam, e não aumenta a interrupção.
