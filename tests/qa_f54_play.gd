@@ -672,10 +672,13 @@ func tratar_mapa(jan) -> void:
 		compras += 1
 		n_compras_mapa += 1
 		var item: Dictionary = gs.arvore_mapa().filter(func(x): return x.id == id)[0]
-		if not item.next_campaign or id in gs.nos_ativos():
-			bugs54.append("no %s comprado agora ja esta ativo / sem 'vale na proxima'" % id)
+		# P1c: na tela de fim o nó vale no próximo discípulo; na sala (campanha viva) vale na hora
+		if do_fim and (not item.next_campaign or id in gs.nos_ativos()):
+			bugs54.append("no %s comprado no fim ja esta ativo / sem 'vale no proximo'" % id)
+		if not do_fim and (item.next_campaign or not (id in gs.nos_ativos())):
+			bugs54.append("no %s comprado na sala nao ficou ativo na hora" % id)
 		marco("  comprou %s por %d (legado %d)" % [id, lista[0].cost, gs.legado_disponivel()])
-	if absf(gs.por_clique() - por_clique0) > 1e-9 or absf(gs.producao_total() - prod0) > 1e-9:
+	if do_fim and (absf(gs.por_clique() - por_clique0) > 1e-9 or absf(gs.producao_total() - prod0) > 1e-9):
 		bugs54.append("compra mudou por_clique/producao na campanha atual (c%d)" % carreira_atual)
 	shot_uma_vez("mapa_depois_%s_c%d" % ["fim" if do_fim else "sala", carreira_atual])
 	esc()

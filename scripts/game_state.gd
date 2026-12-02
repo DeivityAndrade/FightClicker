@@ -36,6 +36,7 @@ signal auto_socou(ganho: float, critico: bool, aparelho: String, atributo: Strin
 signal metronomo_mudou(nivel: int)  # compra, nova carreira, carga do save
 signal arvore_mudou()  # nó comprado (Legado e skill_nodes mudaram)
 signal no_revelado(ids: Array)  # Fase 5.4: nós que ficaram à vista com a última compra (a UI anima)
+signal no_aplicado(id: String, efeito: Dictionary)  # P1c: nó comprado; efeito = {id, now, tag_key, tag, line_key, line}
 signal nova_carreira_iniciada(cartao: Dictionary)  # só em NOVA CARREIRA (não na carga do save)
 signal aparelho_comprado(aparelho: String)  # Fase 4b: aparelho montado (a UI faz a chegada)
 signal evento_dourado(duracao: float)  # o cinturão dourado aparece na sala: clicar nele liga o FRENESI
@@ -198,6 +199,7 @@ var _morto_max := 0.0
 var _morto_total := 0.0
 var _perigoso_melhor := false
 var _chave_melhor := ""
+var _ultimo_efeito := {}  # P1c: efeito da última compra na árvore (só memória, fora do save)
 var _tempo_melhor := 0.0
 var segundos_campanha := 0.0  # Fase 5.3: career.campaign_seconds, relógio da campanha (só anda com sala_ativa)
 var fight_day := -1  # Fase 5.3: career.fight_day, data da próxima luta (-1 = sem próxima luta)
@@ -862,6 +864,10 @@ func ha_no_compravel() -> bool: return _arvore.ha_no_compravel()
 func nos_compraveis() -> int: return _arvore.nos_compraveis()
 ## Compra o nó: desconta o Legado exato, grava o nó e salva (um save só). Recusa (nada muda) com o mapa fechado,
 func comprar_no(id: String) -> bool: return _arvore.comprar_no(id)
+## P1c: o que a compra do nó daria agora (sem mudar nada): {id, now, tag_key, tag, line_key, line}.
+func efeito_se_comprar(id: String) -> Dictionary: return _arvore.efeito_se_comprar(id)
+## P1c: efeito da última compra na árvore (vazio se nenhuma nesta sessão).
+func ultimo_efeito_no() -> Dictionary: return _arvore.ultimo_efeito_no()
 ## Nós que valem na campanha atual (a foto de `career.active_nodes`).
 func nos_ativos() -> Array: return _arvore.nos_ativos()
 ## Mapa inteiro para a UI (o `docs/fases/fase5.4-api.md` descreve cada chave). A UI desenha só o que não é "hidden".

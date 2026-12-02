@@ -116,12 +116,12 @@ func _teste_vale_na_proxima() -> void:
 	var revelados: Array = []
 	gs.no_revelado.connect(func(ids): revelados.append_array(ids))
 	checar(gs.comprar_no("body_jab"), "compra no meio da campanha")
-	checar(gs.tem_no("body_jab") and not ("body_jab" in gs.nos_ativos()), "comprado, mas ainda não ativo")
-	checar_igual(gs.por_clique(), antes, "por_clique não muda na campanha atual")
+	checar(gs.tem_no("body_jab") and "body_jab" in gs.nos_ativos(), "P1c: comprado com a campanha viva, ativo na hora")
+	checar(absf(gs.por_clique() - antes * 2.0) < 1e-9, "P1c: por_clique x2 na hora (Jab +100%)")
 	checar("gar_tape" in revelados and "body_crew" in revelados, "sinal no_revelado com os vizinhos")
 	checar_igual(gs.permanente.tree_last_node, "body_jab", "tree_last_node gravado")
 	var item: Dictionary = gs.arvore_mapa().filter(func(x): return x.id == "body_jab")[0]
-	checar(item.next_campaign and item.state == "owned", "cartão: VALE NA PRÓXIMA CAMPANHA")
+	checar(not item.next_campaign and item.state == "owned" and item.active, "P1c: cartão sem etiqueta de próximo (já vale)")
 	gs.aposentar()
 	gs.nova_carreira()
 	checar(absf(gs.por_clique() - antes * 2.0) < 1e-9, "depois da NOVA CAMPANHA o Jab (+100%) vale")
@@ -244,7 +244,7 @@ func _teste_save_v10() -> void:
 	gs.comprar_no("body_jab")
 	gs.salvar()
 	var doc = JSON.parse_string(ler(pasta + "save.json"))
-	checar(int(doc.version) == SaveStore.VERSAO_ATUAL and doc.state.career.active_nodes == [] and doc.state.permanent.tree_last_node == "body_jab",
+	checar(int(doc.version) == SaveStore.VERSAO_ATUAL and doc.state.career.active_nodes == ["body_jab"] and doc.state.permanent.tree_last_node == "body_jab",
 		"active_nodes e tree_last_node no arquivo")
 	gs.free()
 	# migração v9: nós ficam, active = nós, sem reembolso
@@ -289,10 +289,10 @@ func _teste_dados_no_json() -> void:
 	gs.autosave_ativo = false
 	gs.risco_hud_ativo = false
 	gs.permanente["legacy_total"] = 3
+	var base: float = gs.por_clique()
 	checar(gs.comprar_no("a"), "preço do JSON (3)")
 	checar_igual(gs.estado_mapa("c"), "hidden", "nó sem caminho fica escondido")
-	var base: float = gs.por_clique()
 	gs.aposentar()
 	gs.nova_carreira()
-	checar(absf(gs.por_clique() - base * 5.0) < 1e-9, "valor do JSON (+400%) -> clique x5")
+	checar(absf(gs.por_clique() - base * 5.0) < 1e-9, "valor do JSON (+400%) -> clique x5 (vale na hora e continua depois)")
 	_liberar(gs)
