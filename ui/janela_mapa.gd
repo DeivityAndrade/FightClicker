@@ -783,6 +783,28 @@ func _prender_camera(c: Vector2i) -> Vector2i:
 	var cn := _centro_nos()
 	x = int(roundf(cn.x - v.x / 2.0)) if xmax <= xmin else clampi(x, xmin, xmax)
 	y = int(roundf(cn.y - v.y / 2.0)) if ymax <= ymin else clampi(y, ymin, ymax)
+	# Caixa única dos nós deixa cantos diagonais vazios: se nenhum nó ficou à vista, puxa a câmera até o nó mais perto (inteiro, com folga).
+	var m := 80.0 / _zoom
+	var vr := Rect2(Vector2(x, y) + Vector2(m, m), v - Vector2(m, m) * 2.0)
+	var melhor := Vector2.ZERO
+	var melhor_d := INF
+	var achou := false
+	var meio := Vector2(x, y) + v / 2.0
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var p: Vector2 = it.wp
+		if vr.has_point(p):
+			return Vector2i(x, y)
+		var d := p.distance_squared_to(meio)
+		if d < melhor_d:
+			melhor_d = d
+			melhor = p
+			achou = true
+	if achou:
+		var cx := clampf(float(x), melhor.x - v.x + m, melhor.x - m)
+		var cy := clampf(float(y), melhor.y - v.y + m, melhor.y - m)
+		return Vector2i(int(roundf(cx)), int(roundf(cy)))
 	return Vector2i(x, y)
 
 

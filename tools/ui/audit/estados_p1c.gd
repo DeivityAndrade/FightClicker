@@ -196,11 +196,13 @@ func _rodar_p1c() -> void:
 			await _clicar_botao_ate(j, "BotaoMais", niveis.size() - 1)
 			j.mover_camera(Vector2i(def[1], def[2]))
 			await au._esperar(0.2)
-			var lim2: Rect2 = j._limites(90.0 / maxf(j.zoom(), 1.0))
 			var c: Vector2i = j.camera()
-			au._exigir(c.x >= int(floor(lim2.position.x)) and c.y >= int(floor(lim2.position.y)) \
-					and c.x + j._vista().x <= lim2.end.x + 1.0 and c.y + j._vista().y <= lim2.end.y + 1.0,
-				def[0], "o arrasto deveria parar nos limites da árvore (câmera %s, limites %s)" % [str(c), str(lim2)])
+			var vr := Rect2(Vector2(c), j._vista())
+			var visiveis := 0
+			for it in j._nos:
+				if j._estado(it) != "hidden" and vr.has_point(it.wp):
+					visiveis += 1
+			au._exigir(visiveis > 0, def[0], "a tela ficou vazia: nenhum nó à vista depois do arrasto (câmera %s, vista %s)" % [str(c), str(vr.size)])
 			await au._ver(def[0])
 
 	if au._quer("p1c_botoes_meio"):
