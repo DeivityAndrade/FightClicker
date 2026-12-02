@@ -17,6 +17,8 @@ const RAIO_REGIAO := 44.0
 const MARGEM_MUNDO := 96
 const CARTAO_L := 176.0
 const PASSO_RODA := 32
+const ZOOMS_FIXOS := [0.5, 1.0, 2.0, 3.0]  # P1c: passos do zoom (o mínimo é sempre o que mostra a árvore inteira; o máximo deixa o nó grande e legível)
+const ZOOM_INICIAL := 1.0
 const LIMITE_ARRASTO := 3.0
 const NIVEIS_NEBLINA := [40.0, 48.0, 56.0, 64.0]  # distância -> nível 0..3; além = 4 (100%)
 const KIND_SUFIXO := {"small": "s", "milestone": "b", "link": "l"}
@@ -35,7 +37,11 @@ var _mundo_w := 0
 var _mundo_h := 0
 var _gw := 0
 var _gh := 0
-var _cam := Vector2i.ZERO
+var _cam := Vector2i.ZERO  # canto superior esquerdo da vista, em pixels do MUNDO (o zoom não muda isso)
+var _zoom := ZOOM_INICIAL  # P1c: só desta tela (não vai para o save); lembrado enquanto o mapa está aberto
+var _btn_mais: Button
+var _btn_menos: Button
+var _btn_centro: Button
 
 var _janela: Control
 var _mundo: Control
@@ -66,6 +72,12 @@ var _fase := -1
 var _legado_rotulo: Label
 var _legado_icone: TextureRect
 var _legado_mostrado := 0
+var _legado_nome: Label  # P1c: "LEGADO GUARDADO" (só o guardado é gastável na árvore)
+var _legado_nota: Label  # P1c: na campanha viva, "O LEGADO EM JOGO ENTRA QUANDO VOCÊ PASSAR O POSTO"
+var _selo_id := ""  # P1c: nó recém-comprado cujo selo (VALE AGORA / PRÓXIMO DISCÍPULO) fica ~2 s no cartão
+var _selo_efeito: Dictionary = {}
+var _selo_ate := 0
+var _tw_selo: Tween
 var _tw_legado: Tween
 var _tw_compra: Tween
 var _tw_neblina: Tween
@@ -92,6 +104,7 @@ func abrir_com() -> void:
 	_desenhar_placas()
 	_centralizar(str(_info.get("last_node", "")))
 	GameState.no_revelado.connect(_ao_revelado)
+	GameState.no_aplicado.connect(_ao_aplicado)
 	GameState.arvore_mudou.connect(_ao_arvore_mudou)
 	animar_entrada()
 
@@ -131,10 +144,17 @@ func _montar_fixo() -> void:
 	_legado_icone = UiTema.textura_rect(painel, "icon_legacy_16", 0, 7)
 	_legado_rotulo = UiTema.rotulo(painel, "", UiTema.COL_LEGACY, 0, 4)  # 4: a letra 2x (14 px) fica no meio da barra (6..23)
 	_legado_rotulo.scale = Vector2(2, 2)
+	var viva := bool(_info.get("campaign_live", false))
+	_legado_nome = UiTema.rotulo(painel, UiTema.txt("tree_legacy_label", "LEGADO GUARDADO"), UiTema.COL_LEGACY, 0, 5 if viva else 11)
+	UiTema.alinhar_motivo(_legado_nome, "left", "rótulo do saldo, encostado à esquerda do ícone do Legado (posição calculada em _mostrar_legado)")
+	_legado_nota = UiTema.rotulo(painel, UiTema.txt("tree_live_note", "O LEGADO EM JOGO ENTRA QUANDO VOCÊ PASSAR O POSTO"), UiTema.G3, 0, 13)
+	UiTema.alinhar_motivo(_legado_nota, "left", "nota da campanha viva, encostada à esquerda do ícone do Legado (posição calculada em _mostrar_legado)")
+	_legado_nota.visible = viva
 	_mostrar_legado(_legado_mostrado)
 	var x := UiTema.botao_estilizado(painel, Rect2(616, 7, 16, 16), "c_mapa_fechar")
 	x.name = "Fechar"
 	x.pressed.connect(func() -> void: fechar_pedido.emit())
+	_montar_zoom()
 
 
 ## Legado: número herói (escala 2) terminando em x 610, com o ícone 16x16 logo antes.
@@ -144,6 +164,9 @@ func _mostrar_legado(valor: int) -> void:
 	var larg := roundf(UiTema.largura_visivel(texto) * 2.0)
 	_legado_rotulo.position.x = 610.0 - larg
 	_legado_icone.position.x = 610.0 - larg - 3.0 - 16.0
+	var direita := _legado_icone.position.x - 8.0
+	_legado_nome.position.x = roundf(direita - UiTema.largura_visivel(_legado_nome.text))
+	_legado_nota.position.x = roundf(direita - UiTema.largura_visivel(_legado_nota.text))
 
 
 # --- Dados ---
@@ -697,7 +720,7 @@ func _livre(r: Rect2) -> bool:
 # --- Câmera ---
 
 ## Onde a câmera pode ir: a caixa dos nós à vista com folga, dentro do mundo (nunca para a parede vazia).
-func _limites() -> Rect2:
+func _limites(margem: float = 90.0) -> Rect2:
 	var mn := Vector2(INF, INF)
 	var mx := Vector2(-INF, -INF)
 	for it in _nos:
@@ -709,42 +732,179 @@ func _limites() -> Rect2:
 	if mn.x == INF:
 		mn = Vector2(_mundo_w / 2.0, _mundo_h / 2.0)
 		mx = mn
-	var r := Rect2(mn, mx - mn).grow(90.0)
+	var r := Rect2(mn, mx - mn).grow(margem)
 	var cortado := r.intersection(Rect2(0, 0, _mundo_w, _mundo_h))
 	return cortado if cortado.has_area() else r
 
 
+## Centro da caixa dos nós à vista (sem a folga e sem o corte do mundo): é o que fica no meio da vista quando a árvore cabe.
+func _centro_nos() -> Vector2:
+	var mn := Vector2(INF, INF)
+	var mx := Vector2(-INF, -INF)
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var c: Vector2 = it.wp
+		mn = Vector2(minf(mn.x, c.x), minf(mn.y, c.y))
+		mx = Vector2(maxf(mx.x, c.x), maxf(mx.y, c.y))
+	if mn.x == INF:
+		return Vector2(_mundo_w / 2.0, _mundo_h / 2.0)
+	return (mn + mx) / 2.0
+
+
+## Folgas (esquerda, direita, cima, baixo) entre a caixa dos nós à vista e a borda da vista, em px de tela. Para o verificador.
+func folgas_vista() -> Array:
+	var mn := Vector2(INF, INF)
+	var mx := Vector2(-INF, -INF)
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var c: Vector2 = it.wp
+		mn = Vector2(minf(mn.x, c.x), minf(mn.y, c.y))
+		mx = Vector2(maxf(mx.x, c.x), maxf(mx.y, c.y))
+	var a := (mn - Vector2(_cam)) * _zoom
+	var b := VP.size - (mx - Vector2(_cam)) * _zoom
+	return [a.x, b.x, a.y, b.y]
+
+
+func _vista() -> Vector2:
+	return VP.size / _zoom
+
+
 func _prender_camera(c: Vector2i) -> Vector2i:
-	var lim := _limites()
+	var lim := _limites(90.0 / maxf(_zoom, 1.0))  # com zoom a folga encolhe junto: sempre ~90 px de tela de borda, nunca tela vazia
+	var v := _vista()
 	var x := c.x
 	var y := c.y
 	var xmin := int(floor(lim.position.x))
-	var xmax := int(ceil(lim.end.x)) - int(VP.size.x)
+	var xmax := int(ceil(lim.end.x - v.x))
 	var ymin := int(floor(lim.position.y))
-	var ymax := int(ceil(lim.end.y)) - int(VP.size.y)
-	x = int(lim.get_center().x - VP.size.x / 2.0) if xmax <= xmin else clampi(x, xmin, xmax)
-	y = int(lim.get_center().y - VP.size.y / 2.0) if ymax <= ymin else clampi(y, ymin, ymax)
+	var ymax := int(ceil(lim.end.y - v.y))
+	var cn := _centro_nos()
+	x = int(roundf(cn.x - v.x / 2.0)) if xmax <= xmin else clampi(x, xmin, xmax)
+	y = int(roundf(cn.y - v.y / 2.0)) if ymax <= ymin else clampi(y, ymin, ymax)
+	# Caixa única dos nós deixa cantos diagonais vazios: se nenhum nó ficou à vista, puxa a câmera até o nó mais perto (inteiro, com folga).
+	var m := 80.0 / _zoom
+	var vr := Rect2(Vector2(x, y) + Vector2(m, m), v - Vector2(m, m) * 2.0)
+	var melhor := Vector2.ZERO
+	var melhor_d := INF
+	var achou := false
+	var meio := Vector2(x, y) + v / 2.0
+	for it in _nos:
+		if _estado(it) == "hidden":
+			continue
+		var p: Vector2 = it.wp
+		if vr.has_point(p):
+			return Vector2i(x, y)
+		var d := p.distance_squared_to(meio)
+		if d < melhor_d:
+			melhor_d = d
+			melhor = p
+			achou = true
+	if achou:
+		var cx := clampf(float(x), melhor.x - v.x + m, melhor.x - m)
+		var cy := clampf(float(y), melhor.y - v.y + m, melhor.y - m)
+		return Vector2i(int(roundf(cx)), int(roundf(cy)))
 	return Vector2i(x, y)
 
 
 func _definir_camera(c: Vector2i) -> void:
 	_cam = _prender_camera(c)
-	_mundo.position = -Vector2(_cam)
+	_mundo.scale = Vector2(_zoom, _zoom)
+	_mundo.position = (-Vector2(_cam) * _zoom).round()
+	_atualizar_botoes_zoom()
 	if _cartao != null:
 		_esconder_cartao()
+
+
+# --- Zoom (P1c): roda do mouse (no cursor) e botões + / - (no centro da vista) ---
+
+## Os níveis valem para qualquer tamanho de árvore: o menor é o que cabe a árvore inteira (no máximo 1x), depois os passos fixos.
+func niveis_zoom() -> Array:
+	var lim := _limites()
+	var cabe := minf(VP.size.x / lim.size.x, VP.size.y / lim.size.y)
+	var menor := floorf(minf(cabe, 1.0) * 100.0) / 100.0
+	var r: Array = [menor]
+	for z in ZOOMS_FIXOS:
+		if z > menor + 0.02:
+			r.append(z)
+	return r
+
+
+func zoom() -> float:
+	return _zoom
+
+
+func _indice_zoom() -> int:
+	var n := niveis_zoom()
+	var melhor := 0
+	for i in n.size():
+		if absf(float(n[i]) - _zoom) < absf(float(n[melhor]) - _zoom):
+			melhor = i
+	return melhor
+
+
+## Muda um passo de zoom, mantendo o ponto `ancora` (coordenada local da janela do mapa) parado no mundo.
+func mudar_zoom(passo: int, ancora: Vector2 = VP.size / 2.0) -> void:
+	var n := niveis_zoom()
+	var i := clampi(_indice_zoom() + passo, 0, n.size() - 1)
+	var alvo := float(n[i])
+	if is_equal_approx(alvo, _zoom) and passo != 0:
+		return
+	var ponto := ancora / _zoom + Vector2(_cam)
+	_zoom = alvo
+	_definir_camera(Vector2i((ponto - ancora / _zoom).round()))
+	_sobre(_no_em(_janela.get_local_mouse_position()))
+
+
+## Zoom mínimo (a árvore inteira, centrada).
+func centralizar_tudo() -> void:
+	_zoom = float(niveis_zoom()[0])
+	_definir_camera(_cam)
+
+
+func _montar_zoom() -> void:
+	# Três botões 18x18 no canto de baixo da direita da janela do mapa (espaço vazio: a árvore tem folga de 90 px em volta).
+	var x0 := VP.end.x - 4.0 - 18.0
+	var y0 := VP.end.y - 4.0 - 18.0
+	_btn_centro = _botao_zoom("BotaoCentro", "=", Rect2(x0, y0, 18, 18))
+	_btn_menos = _botao_zoom("BotaoMenos", "-", Rect2(x0, y0 - 20, 18, 18))
+	_btn_mais = _botao_zoom("BotaoMais", "+", Rect2(x0, y0 - 40, 18, 18))
+	_btn_mais.pressed.connect(func() -> void: mudar_zoom(1))
+	_btn_menos.pressed.connect(func() -> void: mudar_zoom(-1))
+	_btn_centro.pressed.connect(centralizar_tudo)
+	_btn_centro.mouse_entered.connect(func() -> void: Dica.pedir(UiTema.txt("map_zoom_center", "CENTRALIZAR"), _btn_centro))
+	_btn_centro.mouse_exited.connect(Dica.limpar)
+	_btn_centro.pressed.connect(Dica.limpar)
+
+
+func _botao_zoom(nome: String, texto: String, r: Rect2) -> Button:
+	var b := UiTema.botao(painel, r, "c_btn_normal")
+	b.name = nome
+	UiTema.botao_conteudo(b, texto, UiTema.CREAM, 1)
+	return b
+
+
+func _atualizar_botoes_zoom() -> void:
+	if _btn_mais == null:
+		return
+	var n := niveis_zoom()
+	_btn_mais.disabled = _indice_zoom() >= n.size() - 1
+	_btn_menos.disabled = _indice_zoom() <= 0
+	_btn_centro.disabled = _indice_zoom() == 0
 
 
 func _centralizar(id: String) -> void:
 	var alvo := _desloc  # sem último nó: o centro do mapa (posição 0,0)
 	if id != "" and _por_id.has(id):
 		alvo = _por_id[id].wp
-	_definir_camera(Vector2i(int(alvo.x - VP.size.x / 2.0), int(alvo.y - VP.size.y / 2.0)))
+	_definir_camera(Vector2i(int(alvo.x - _vista().x / 2.0), int(alvo.y - _vista().y / 2.0)))
 
 
 # --- Mouse: arrastar, roda, passar por cima e clicar ---
 
 func _no_em(local: Vector2) -> String:
-	var mundo := local + Vector2(_cam)
+	var mundo := local / _zoom + Vector2(_cam)
 	var melhor := ""
 	var melhor_d := 9999.0
 	for id in _vis:
@@ -778,23 +938,28 @@ func _entrada(ev: InputEvent) -> void:
 			if bool(_arrasto.moveu) or delta.length() > LIMITE_ARRASTO:
 				_arrasto.moveu = true
 				var c: Vector2i = _arrasto.cam
-				_definir_camera(c - Vector2i(delta.round()))
+				_definir_camera(c - Vector2i((delta / _zoom).round()))
 		else:
 			_sobre(_no_em(mm.position))
 
 
 func _rolar(mb: InputEventMouseButton) -> void:
-	var passo := Vector2i.ZERO
+	# P1c: a roda aproxima/afasta no cursor; a roda para os lados (e Shift + roda) anda na horizontal.
 	match mb.button_index:
 		MOUSE_BUTTON_WHEEL_UP:
-			passo = Vector2i(-PASSO_RODA, 0) if mb.shift_pressed else Vector2i(0, -PASSO_RODA)
+			if not mb.shift_pressed:
+				mudar_zoom(1, mb.position)
+				return
+			_definir_camera(_cam + Vector2i(-PASSO_RODA, 0))
 		MOUSE_BUTTON_WHEEL_DOWN:
-			passo = Vector2i(PASSO_RODA, 0) if mb.shift_pressed else Vector2i(0, PASSO_RODA)
+			if not mb.shift_pressed:
+				mudar_zoom(-1, mb.position)
+				return
+			_definir_camera(_cam + Vector2i(PASSO_RODA, 0))
 		MOUSE_BUTTON_WHEEL_LEFT:
-			passo = Vector2i(-PASSO_RODA, 0)
+			_definir_camera(_cam + Vector2i(-PASSO_RODA, 0))
 		MOUSE_BUTTON_WHEEL_RIGHT:
-			passo = Vector2i(PASSO_RODA, 0)
-	_definir_camera(_cam + passo)
+			_definir_camera(_cam + Vector2i(PASSO_RODA, 0))
 	_sobre(_no_em(_janela.get_local_mouse_position()))
 
 
@@ -870,6 +1035,9 @@ func mostrar_cartao(id: String) -> void:
 		return
 	var it: Dictionary = _por_id[id]
 	var estado := _estado(it)
+	var selo := _selo_do_cartao(id, it, estado)
+	if not selo.is_empty() and str(selo.get("origem", "")) == "recente":
+		estado = "owned"  # o nó recém-comprado ainda aparece como "à vista" durante a animação; o cartão já o mostra como aprendido
 	var fonte := UiTema.fonte()
 	var larg_txt := CARTAO_L - 14.0
 	var lacrado := estado == "sealed"  # Ronda: só o nome ("???") e o nível da lenda que falta; nada do efeito, nada de preço
@@ -893,10 +1061,16 @@ func mostrar_cartao(id: String) -> void:
 	altura = y_preco + 9.0 + 5.0
 	if lacrado:
 		altura = y_preco + 2.0
-	var com_faixa := (estado != "owned" or bool(it.next_campaign)) and not lacrado
+	var com_faixa := not selo.is_empty() and not lacrado
 	var y_faixa := altura
+	var larg_linha := CARTAO_L - 14.0
+	var n_linha_selo := 0
 	if com_faixa:
 		altura += 13.0 + 2.0
+		if str(selo.line) != "":
+			var tam_l := fonte.get_multiline_string_size(str(selo.line), HORIZONTAL_ALIGNMENT_LEFT, larg_linha, UiTema.TAMANHO_FONTE)
+			n_linha_selo = maxi(1, int(roundf(tam_l.y / fonte.get_height(UiTema.TAMANHO_FONTE))))
+			altura += 9.0 * float(n_linha_selo) + 3.0
 	else:
 		altura += 1.0
 	altura += 2.0  # a sombra do c_mapa_ficha
@@ -906,10 +1080,10 @@ func mostrar_cartao(id: String) -> void:
 	c.name = "CartaoNo"
 	c.size = Vector2(CARTAO_L, altura)
 	var d: Dictionary = _vis[id]
-	var centro_tela: Vector2 = d.centro - Vector2(_cam) + VP.position
+	var centro_tela: Vector2 = (d.centro - Vector2(_cam)) * _zoom + VP.position
 	# Fase 6d: a mesma regra do balão do jogo todo (Dica.posicionar): ao lado do cursor, dentro da janela do mapa e
 	# sem cobrir o nó apontado. Sem mouse sobre o nó (verificador, teclado), usa o centro do nó.
-	var r_no := float(d.raio)
+	var r_no := float(d.raio) * _zoom
 	var alvo_no := Rect2(centro_tela - Vector2(r_no, r_no), Vector2(r_no, r_no) * 2.0)
 	var mouse := painel.get_local_mouse_position()
 	if not alvo_no.grow(10.0).has_point(mouse):
@@ -939,16 +1113,52 @@ func mostrar_cartao(id: String) -> void:
 			texto += "  " + UiTema.txt("tree_missing", "FALTAM {n}", {"n": NumberFormat.fmt(float(it.missing))})
 		UiTema.alinhar_motivo(UiTema.rotulo(c, texto, UiTema.P0 if ok else UiTema.G0, 19, y_preco - 1.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT, false), "left", "preço/estado do nó, à esquerda no cartão ao lado do ícone")
 	if com_faixa:
+		var agora := bool(selo.now)
 		var faixa_tam := Vector2(CARTAO_L - 4.0, 13.0)
 		var faixa := UiTema.nine_patch(c, "c_mapa_ficha_proxima", Rect2(Vector2(2, y_faixa), faixa_tam))
-		faixa.name = "FaixaProxima"
+		faixa.name = "FaixaAgora" if agora else "FaixaProxima"
 		var area := UiTema.area_nove("c_mapa_ficha_proxima", faixa_tam)
-		var texto_faixa := UiTema.txt("map_next_campaign", "VALE NA PRÓXIMA CAMPANHA")
-		var ic := UiTema.tamanho_quadro("icon_calendar")
-		var grupo := ic.x + 3.0 + UiTema.largura_visivel(texto_faixa)
-		var gx := roundf(area.position.x + (area.size.x - grupo) / 2.0)
-		UiTema.textura_rect(faixa, "icon_calendar", gx, UiTema.y_imagem(area, ic.y))
-		UiTema.alinhar_motivo(UiTema.rotulo(faixa, texto_faixa, UiTema.CREAM, gx + ic.x + 3.0, UiTema.y_texto(area)), "left", "o grupo ícone + texto é que está centralizado na faixa; o texto começa depois do ícone")
+		var texto_faixa := str(selo.tag).to_upper()
+		if agora:
+			faixa.modulate = Color(0.55, 1.0, 0.6)  # verde de ganho: vale já
+			UiTema.rotulo_centrado(faixa, area, texto_faixa, UiTema.CREAM)
+		else:
+			var ic := UiTema.tamanho_quadro("icon_calendar")
+			var grupo := ic.x + 3.0 + UiTema.largura_visivel(texto_faixa)
+			var gx := roundf(area.position.x + (area.size.x - grupo) / 2.0)
+			UiTema.textura_rect(faixa, "icon_calendar", gx, UiTema.y_imagem(area, ic.y))
+			UiTema.alinhar_motivo(UiTema.rotulo(faixa, texto_faixa, UiTema.CREAM, gx + ic.x + 3.0, UiTema.y_texto(area)), "left", "o grupo ícone + texto é que está centralizado na faixa; o texto começa depois do ícone")
+		if n_linha_selo > 0:
+			var rl := UiTema.rotulo(c, str(selo.line).to_upper(), UiTema.cor_claro(UiTema.Y0 if agora else UiTema.G3), 7, y_faixa + 13.0 + 2.0 - 1.0, larg_linha, HORIZONTAL_ALIGNMENT_LEFT, false)
+			UiTema.alinhar_motivo(rl, "left", "linha curta do selo, alinhada à esquerda em várias linhas como o resto do cartão")
+			rl.size.y = 9.0 * float(n_linha_selo)
+
+
+## P1c: o selo que o cartão mostra. Nó à vista: a prévia do que a compra dá. Nó recém-comprado (~2 s): o que deu.
+## Nó comprado fora dos ativos (tela de fim, save antigo): VALE NO PRÓXIMO DISCÍPULO.
+func _selo_do_cartao(id: String, it: Dictionary, estado: String) -> Dictionary:
+	if id == _selo_id and Time.get_ticks_msec() < _selo_ate and not _selo_efeito.is_empty():
+		return {"tag": str(_selo_efeito.get("tag", "")), "now": bool(_selo_efeito.get("now", false)),
+			"line": str(_selo_efeito.get("line", "")), "origem": "recente"}
+	if estado == "visible" and str(it.buy_tag) != "":
+		return {"tag": str(it.buy_tag), "now": bool(it.buy_now), "line": str(it.buy_line), "origem": "previa"}
+	if estado == "owned" and bool(it.next_campaign):
+		return {"tag": UiTema.txt("map_next_campaign", "VALE NO PRÓXIMO DISCÍPULO"), "now": false, "line": "", "origem": "proximo"}
+	return {}
+
+
+func _ao_aplicado(id: String, efeito: Dictionary) -> void:
+	_selo_id = id
+	_selo_efeito = efeito
+	_selo_ate = Time.get_ticks_msec() + 2000
+	if _tw_selo != null and _tw_selo.is_valid():
+		_tw_selo.kill()
+	_tw_selo = create_tween()
+	_tw_selo.tween_interval(2.05)
+	_tw_selo.tween_callback(func() -> void:
+		if _cartao_id == _selo_id and _hover_id != _selo_id:
+			_esconder_cartao()
+		_selo_id = "")
 
 
 func _esconder_cartao() -> void:
@@ -985,6 +1195,8 @@ func _aplicar_compra() -> void:
 	_ocultos = novos
 	_dono_temp = dono
 	_desenhar_nos()  # t = 0: o dono ainda aparece como à vista; os novos ainda não existem
+	if dono != "" and dono == _selo_id:
+		mostrar_cartao(dono)  # P1c: o selo da compra fica ~2 s
 	_fx("fx_map_buy", dono)
 	sfx.no_aprendido()
 	_tw_compra = create_tween()
@@ -1007,6 +1219,8 @@ func _aplicar_compra() -> void:
 		_desenhar_nos()
 		_desenhar_placas()
 		_definir_camera(_cam)
+		if _selo_id != "" and Time.get_ticks_msec() < _selo_ate:
+			mostrar_cartao(_selo_id)  # P1c: o selo da compra continua ~2 s (a câmera reposta esconde o cartão)
 		_sobre(_no_em(_janela.get_local_mouse_position())))
 
 
@@ -1055,7 +1269,7 @@ func _contar_legado(alvo: int) -> void:
 func centro_na_tela(id: String) -> Vector2:
 	if not _vis.has(id):
 		return Vector2(-1, -1)
-	var p: Vector2 = (_vis[id].centro as Vector2) - Vector2(_cam) + VP.position
+	var p: Vector2 = ((_vis[id].centro as Vector2) - Vector2(_cam)) * _zoom + VP.position
 	return p if VP.has_point(p) else Vector2(-1, -1)
 
 

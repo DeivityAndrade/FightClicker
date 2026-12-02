@@ -16,6 +16,7 @@ func _initialize() -> void:
 	_sim()
 	_robo()
 	_roteiro()
+	_trunfo()  # P1c: o aparelho da arte e o trunfo (a foto nunca chegava a eles)
 	var caminho := "user://test/foto.txt"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
@@ -96,6 +97,7 @@ func _robo() -> void:
 		var gs := _novo("robo%d" % ep)
 		_rng.seed = 7000 + ep
 		gs.rng.seed = 100 + ep
+		gs.permanente["arts_unlocked"] = ["boxing", "bjj", "muay_thai"]  # P1c: a escolha da arte abre em toda campanha
 		for i in PASSOS:
 			_passo(gs)
 			if i % 100 == 99:
@@ -109,7 +111,7 @@ func _passo(gs: Node) -> void:
 		gs.cena_sala_terminou()
 		return
 	if gs.escolha_arte_pendente():
-		gs.escolher_arte(["boxing", "bjj"][_rng.randi() % 2])
+		gs.escolher_arte(["boxing", "bjj", "muay_thai"][_rng.randi() % 3])
 		return
 	if not gs.fim.is_empty():
 		gs.nova_carreira()
@@ -129,15 +131,15 @@ func _passo(gs: Node) -> void:
 	elif r < 0.60:
 		gs.tick([0.1, 0.5, 1.0, 5.0, 30.0][_rng.randi() % 5])
 	elif r < 0.70:
-		match _rng.randi() % 7:
+		match _rng.randi() % 8:
 			0:
 				for g in gs.dados.geradores:
 					gs.comprar_gerador(str(g.id))
 			1:
-				for ap in gs.dados.aparelhos:
+				for ap in gs.aparelhos_da_carreira():
 					gs.comprar_melhoria(str(ap.id))
 			2:
-				for ap in gs.dados.aparelhos:
+				for ap in gs.aparelhos_da_carreira():
 					gs.comprar_aparelho(str(ap.id))
 			3:
 				gs.comprar_luva()
@@ -146,7 +148,13 @@ func _passo(gs: Node) -> void:
 			5:
 				gs.comprar_crew_click()
 			6:
-				gs.comprar_no("body_jab")
+				# P1c: o 1º que der, para cobrir os "começa com..." comprados no meio da campanha
+				for no in ["body_jab", "gar_tape", "body_muscle_memory", "gar_rope", "gar_radio", "gar_crew_start"]:
+					if gs.comprar_no(no):
+						break
+			7:
+				for c in gs.caixas():  # P1c: abre a caixa do aparelho da arte
+					gs.bater_caixa(str(c.item))
 	elif r < 0.78:
 		gs.pegar_evento_dourado()
 	elif r < 0.90:
@@ -156,8 +164,11 @@ func _passo(gs: Node) -> void:
 				gs.atributos = {"strength": f, "agility": f * 0.5, "endurance": f}
 			gs.lutar()
 	elif r < 0.93:
-		var aps: Array = gs.dados.aparelhos
-		if not aps.is_empty():
+		var aps: Array = gs.aparelhos_da_carreira()
+		var da_arte := _aparelho_da_arte(gs)
+		if da_arte != "" and gs.aparelho_montado(da_arte) and _rng.randf() < 0.5:
+			gs.definir_foco(da_arte)  # P1c: 50% das vezes o foco vai no aparelho da arte
+		elif not aps.is_empty():
 			gs.definir_foco(str(aps[_rng.randi() % aps.size()].id))
 	elif r < 0.935:
 		gs.aposentar()
@@ -166,7 +177,7 @@ func _passo(gs: Node) -> void:
 
 
 # --- 3) partida roteirizada + leituras ---
-const LEITURAS := ["mural", "mural_na_sala", "hall_lista", "honra", "honra_total", "arvore_mapa", "arvore_ramos", "arvore_nos",
+const LEITURAS := ["trunfo_do_foco", "mult_trunfo", "ultimo_efeito_no", "arvore_mapa_info", "mural", "mural_na_sala", "hall_lista", "honra", "honra_total", "arvore_mapa", "arvore_ramos", "arvore_nos",
 	"nos_comprados", "bonus_ativos", "resumo_legado", "cartao_inicio", "caixas", "luvas_abertas", "aparelhos_montados",
 	"aparelhos_da_carreira", "textos_fim", "nome_lutador", "texto_hud_lutador", "titulo_resumo", "visual_lutador",
 	"mentores_na_sala", "escola_lista", "retratos_com_selo", "teto_retratos", "mult_escola", "texto_hud_local",
@@ -255,3 +266,48 @@ func _roteiro() -> void:
 		txt = RegEx.create_from_string(padrao).sub(txt, "", true)
 	_out.append("SAVE " + rx.sub(txt, "\"saved_at_unix\": 0", true))
 	_fim(gs)
+
+
+# P1c: id do aparelho da arte jogada ("" sem arte ou sem aparelho).
+func _aparelho_da_arte(gs: Node) -> String:
+	for ap in gs.dados.aparelhos_arte:
+		if gs.arte_id != "" and str(ap.art) == gs.arte_id:
+			return str(ap.id)
+	return ""
+
+
+func _abrir_caixas(gs: Node, item: String) -> void:
+	var n := 0
+	while gs.tem_caixa(item) and n < 10:
+		gs.bater_caixa(item)
+		n += 1
+
+
+# --- 4) P1c: o aparelho da arte e o trunfo (design P1c §6). Vira a referência do P1d. ---
+func _trunfo() -> void:
+	_out.append("## TRUNFO")
+	for arte in ["boxing", "bjj", "muay_thai"]:
+		var gs := _novo("trunfo_" + arte)
+		gs.pular_abertura()
+		gs.permanente["arts_unlocked"] = ["boxing", "bjj", "muay_thai"]
+		_out.append("escolher %s = %s" % [arte, str(gs.escolher_arte(arte))])
+		var ap := _aparelho_da_arte(gs)
+		gs.treino = 1.0e6
+		_out.append("esteira = %s" % str(gs.comprar_aparelho("treadmill")))
+		_abrir_caixas(gs, "treadmill")
+		gs.treino = 1.0e6
+		_out.append("%s = %s" % [ap, str(gs.comprar_aparelho(ap))])
+		_abrir_caixas(gs, ap)
+		_out.append("foco %s = %s" % [ap, str(gs.definir_foco(ap))])
+		gs.dados.crit_chance = 0.25
+		gs.rng.seed = 4321
+		for i in 300:
+			gs.clicar()
+			gs.tick(0.1)
+			if i % 50 == 49:
+				_out.append("%s passo %d trunfo=%s mult=%s clique=%s treino=%s" % [arte, i + 1, JSON.stringify(gs.trunfo_do_foco()),
+					str(gs.mult_trunfo()), str(gs.por_clique()), str(gs.treino)])
+		gs.definir_foco("punching_bag")
+		_out.append("%s zerou trunfo=%s mult=%s" % [arte, JSON.stringify(gs.trunfo_do_foco()), str(gs.mult_trunfo())])
+		_ler(gs, "trunfo " + arte)
+		_fim(gs)

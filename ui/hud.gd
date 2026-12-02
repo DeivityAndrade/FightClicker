@@ -23,6 +23,10 @@ var _etiqueta: NinePatchRect  # tema C: o papel atrás do nome do local, da Fama
 var _seps: Array[TextureRect] = []  # separadores diagonais entre os grupos da esquerda
 var _aquecido: TextureRect  # 7a2: AQUECIDO guardado para a próxima luta (ícone da chama, perto do Fama e do Legado)
 var _aquecido_area: Control
+var _taxa_texto := ""  # P1c: o "+N/S" mostrado e quando mudou (para piscar quando uma compra na árvore o muda)
+var _taxa_mudou_em := -10000
+var _pisca_ate := 0
+var _tw_pisca: Tween
 
 
 func _ready() -> void:
@@ -79,6 +83,7 @@ func _ready() -> void:
 	GameState.aquecido_mudou.connect(func(_a: bool) -> void: atualizar())
 	GameState.dinheiro_mudou.connect(_ao_dinheiro)
 	GameState.permanente_mudou.connect(atualizar)
+	GameState.no_aplicado.connect(_ao_no_aplicado)
 	GameState.local_mudou.connect(func(_l: String) -> void: atualizar())
 	atualizar()
 
@@ -128,6 +133,11 @@ func atualizar() -> void:
 	for i in _grupos.size():
 		_grupos[i].valor.text = ("$ " if i == 1 else "") + textos[i]
 	_grupos[0].extra.text = taxa
+	if taxa != _taxa_texto:
+		_taxa_texto = taxa
+		_taxa_mudou_em = Time.get_ticks_msec()
+		if Time.get_ticks_msec() < _pisca_ate:
+			_piscar_taxa()
 	_carreira.text = carreira
 	var na_academia := texto_local != ""
 	_local.text = texto_local if na_academia else str(GameState.dados.ui.get("location_name", "")).to_upper()
@@ -300,3 +310,25 @@ func _ao_dinheiro(valor: float) -> void:
 		_tween_dinheiro.tween_method(func(t: float) -> void:
 			v.add_theme_color_override("font_color", (UiTema.Y2 if subiu else UiTema.G3).lerp(UiTema.COL_MONEY, t)), 0.0, 1.0, 0.5)
 	_ultimo_dinheiro = valor
+
+
+# P1c: nó da árvore que vale na hora e mexeu no +N/S: o número pisca 1 vez (a compra e a leitura chegam em ordens diferentes).
+func _ao_no_aplicado(_id: String, efeito: Dictionary) -> void:
+	if not bool(efeito.get("now", false)):
+		return
+	_pisca_ate = Time.get_ticks_msec() + 1000
+	atualizar()
+	if Time.get_ticks_msec() - _taxa_mudou_em < 500:
+		_piscar_taxa()
+
+
+func _piscar_taxa() -> void:
+	var v: Label = _grupos[0].extra
+	if _tw_pisca != null and _tw_pisca.is_valid():
+		_tw_pisca.kill()
+	_pisca_ate = 0
+	v.modulate = Color(2.0, 2.0, 1.4)
+	_tw_pisca = create_tween()
+	_tw_pisca.tween_property(v, "modulate", Color.WHITE, 0.25)
+	_tw_pisca.tween_property(v, "modulate", Color(2.0, 2.0, 1.4), 0.0)
+	_tw_pisca.tween_property(v, "modulate", Color.WHITE, 0.35)
