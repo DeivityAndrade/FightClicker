@@ -127,9 +127,9 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 		if est == "":
 			r["opp_passive_hits_text"] = gs.texto_ui("opp_passive_guard_hits", "ATRAPALHA: TODOS NO 1º ROUND")
 		elif est == tipo:
-			r["opp_passive_hits_text"] = gs.preencher(gs.texto_ui("opp_passive_studied", "ELE ESTUDOU O SEU {jeito}"), {"jeito": nome_do_jeito(est)})
+			r["opp_passive_hits_text"] = gs.preencher(gs.texto_ui("opp_passive_studied", "ELE ESTUDOU SEU JEITO: {jeito}"), {"jeito": nome_do_jeito(est)})
 		else:
-			r["opp_passive_hits_text"] = gs.preencher(gs.texto_ui("opp_passive_studied_other", "ELE ESTUDOU O {jeito}. VOCÊ MUDOU: SÓ A GUARDA"), {"jeito": nome_do_jeito(est)})
+			r["opp_passive_hits_text"] = gs.preencher(gs.texto_ui("opp_passive_studied_other", "ELE ESTUDOU: {jeito}. VOCÊ MUDOU: SÓ A GUARDA"), {"jeito": nome_do_jeito(est)})
 	elif str(opp.get("passive", {}).get("id", "")) == "adv_champion":
 		var jeito := nome_do_jeito(tipo)
 		if jeito == "":

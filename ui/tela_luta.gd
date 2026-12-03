@@ -551,7 +551,7 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var hud := Control.new()
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.size = TELA
-	hud.z_index = 500
+	hud.z_index = 700 if _telao != null else 500  # 8b1: o HUD (COMBO, especial...) fica POR CIMA do telão ao vivo (660 efetivo no mundo)
 	add_child(hud)
 	var faixa: Array = lay.get("hud_band", [0, 0, 640, 46])
 	UiTema.painel(hud, "c_faixa_tela", Rect2(float(faixa[0]), float(faixa[1]), float(faixa[2]), float(faixa[3]) + 3.0))  # +3: fio r1 e sombra em dither por cima da arena
@@ -1728,14 +1728,14 @@ func _chao(i: int) -> void:
 	_lampada.tocar([1, 0, 1, 0], 8.0)
 	_publico_cheer(true)
 	_banner_ko_mostrar(str(luta.result.get("finish", "")))
-	if _telao != null:
-		_telao.replay((l.base as Vector2) + Vector2(0, -22))  # replay da queda
 	var est: AnimSprite = l["estrelas"]
 	var ko_cab := _vetor(UiTema.manifest().get("fight_layout", {}).get("ko_head_point", [-36, -12]))
 	if frente:
 		ko_cab = Vector2(38, -12)
 	elif _ko_nome == "ko_back":
 		ko_cab = Vector2(-42, -12)
+	if _telao != null:  # replay da queda: mira a cabeça e o tronco de quem caiu (corpo deitado), zoom menor para não pegar só as pernas
+		_telao.replay((l.base as Vector2) + Vector2(ko_cab.x * float(l.dir) * 0.6, ko_cab.y - 14.0) * Vector2(1, 1), 2.0)
 	est.position = (l.base as Vector2) + Vector2(ko_cab.x * float(l.dir), ko_cab.y) * float(l.escala)
 	est.visible = true
 	est.tocar([0, 1, 2, 3, 4, 5], 10.0, true)

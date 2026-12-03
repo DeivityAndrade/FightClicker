@@ -40,6 +40,7 @@ var _zoom := ZOOM_BASE
 var _alvo_zoom := ZOOM_BASE
 var _replay_t := -1.0
 var _replay_ponto := Vector2.ZERO
+var _replay_zoom := ZOOM_REPLAY
 var _ponto: ColorRect
 var _rotulo: Label
 var _t := 0.0
@@ -104,8 +105,9 @@ func _montar_selo(cfg: Dictionary) -> void:
 
 
 ## Replay de TV: aproxima do ponto (coordenadas da arena) por ~0,5 s e volta.
-func replay(ponto: Vector2) -> void:
+func replay(ponto: Vector2, zoom_alvo: float = ZOOM_REPLAY) -> void:
 	_replay_t = 0.0
+	_replay_zoom = zoom_alvo
 	_replay_ponto = ponto
 	_rotulo.text = UiTema.txt("live_replay", "REPLAY")
 	_rotulo.add_theme_color_override("font_color", UiTema.Y2)
@@ -169,7 +171,7 @@ func _atualizar(delta: float, direto: bool) -> void:
 			k = clampf(minf(u / 0.25, (1.0 - u) / 0.3), 0.0, 1.0)
 			k = k * k * (3.0 - 2.0 * k)
 			_mat.set_shader_parameter("brilho", 0.28 * (1.0 - u))
-	var z_alvo := lerpf(_alvo_zoom, ZOOM_REPLAY, k)
+	var z_alvo := lerpf(_alvo_zoom, _replay_zoom, k)
 	var c_alvo := alvo.lerp(_replay_ponto, k)
 	if direto:
 		_centro = c_alvo

@@ -790,8 +790,8 @@
 	"opp_passive_adv_blindado_study_name": "BLINDADO ESTUDIOSO",
 	"opp_passive_adv_blindado_study_line": "GUARDA FECHADA NO 1º ROUND, E TRAVA O JEITO QUE ELE ASSISTIU NA FITA",
 	"opp_passive_adv_blindado_study_jeito": "TODOS NO 1º ROUND",
-	"opp_passive_studied": "ELE ESTUDOU O SEU {jeito}",
-	"opp_passive_studied_other": "ELE ESTUDOU O {jeito}. VOCÊ MUDOU: SÓ A GUARDA",
+	"opp_passive_studied": "ELE ESTUDOU SEU JEITO: {jeito}",
+	"opp_passive_studied_other": "ELE ESTUDOU: {jeito}. VOCÊ MUDOU: SÓ A GUARDA",
 	"opp_passive_half": "ATRAPALHA: {jeito} (METADE)",
 
 	"fight_opp_block_counter": "LEU O CONTRA",
