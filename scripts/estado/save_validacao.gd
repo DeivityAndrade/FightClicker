@@ -89,6 +89,7 @@ func para_save() -> Dictionary:
 		"ending": gs.fim.duplicate(true) if not gs.fim.is_empty() else null,
 		"school": gs.escola.duplicate(true),
 	}
+	salvo["career"].merge(gs._reforcos.para_save())  # P1d, opcionais: crew_upgrades, school_classes, school_gear, crew_click_upgrades, start_money_given
 	if gs._ronda.ronda_aberta():
 		salvo["career"]["black_cat_hood"] = gs.capuz.duplicate()  # Ronda, opcional: só com a Ronda aberta na linhagem
 	if gs.patrocinio_estado != "":
@@ -155,6 +156,7 @@ func aplicar_save(estado: Dictionary) -> void:
 		gs.geradores_pagos[g.id] = gs._inteiro_valido(q, 1.0e9)
 	gs.nivel_luva = gs._inteiro_valido(c.get("glove_level", 0), float(gs.lutas.luvas.size()))
 	gs.crew_click_comprado = typeof(c.get("crew_click", false)) == TYPE_BOOL and c.get("crew_click", false) and not gs.lutas.crew_click.is_empty()
+	gs._reforcos.ler_save(c)  # P1d (precisa do Grito já lido)
 	gs.caixas_lista = gs._aparelhos._validar_caixas(c.get("boxes", null))
 	gs.dinheiro = gs._numero_valido(c.get("money", 0.0))
 	gs.fama = gs._inteiro_valido(c.get("fame", 0), 1.0e15)

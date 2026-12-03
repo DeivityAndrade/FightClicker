@@ -19,7 +19,9 @@ const TIPOS_EFEITO := ["click_bonus", "passive_bonus", "money_bonus", "fame_bonu
 		# Fase 5.4
 		"rope_installed", "start_generator", "prep_days_bonus", "crew_click_bonus", "gym_training_bonus", "art_fight_bonus", "legacy_bonus",
 			# Ronda Noturna: dias de preparo só nas lutas da liga regional
-			"league_prep_days_bonus"]
+			"league_prep_days_bonus",
+			# Polimento 1 P1d: nós do fim de ramo
+			"frenzy_bonus", "sponsor_early", "crew_tier_mult", "start_money", "arrival_generator", "perk_bonus", "metronome_cap", "night_money"]
 # Intervalo mínimo do Metrônomo (garante <= 1,5 soco/s mesmo com dado errado) e máximo.
 const METRONOMO_INTERVALO_MIN := 0.3
 const METRONOMO_INTERVALO_MAX := 60.0
@@ -81,6 +83,8 @@ var ramos: Array[Dictionary] = []  # {id, name}
 var arvore: Array[Dictionary] = []  # nós válidos, na ordem do arquivo
 var regioes: Array[Dictionary] = []  # Fase 5.4: {id, name, lock, icon}
 var mapa_arvore: Dictionary = {"unit_px": 40.0}  # Fase 5.4: bloco "map" do skill_tree.json
+var school_gear: Dictionary = {}  # P1d: Material da escolinha (loja em $); {} = não existe
+var school_class: Dictionary = {}  # P1d: Aula na escolinha (em Treino); {} = não existe
 var metronomo: Dictionary = {}  # {id, name, description, appears_as, levels: [...]} (levels vazio = sem Metrônomo)
 var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, description, appears_as} ({} = sem a melhoria)
 
@@ -487,6 +491,8 @@ func _ler_loja(dados: Dictionary) -> void:
 			luvas.append(_montar_luva(item, item.id, luvas.size() + 1, item))
 	_ler_metronomo(dados.get("metronome", {}))
 	_ler_crew_click(dados.get("crew_click", null))
+	school_gear = _ler_item_escola(dados.get("school_gear", null), "school_gear")
+	school_class = _ler_item_escola(dados.get("school_class", null), "school_class")
 
 
 func _padrao_luva(id: String) -> Dictionary:
@@ -617,7 +623,8 @@ func _ler_metronomo(m: Variant) -> void:
 		anterior = iv
 		niveis.append({"id": id, "level": niveis.size() + 1, "cost": float(custo), "interval": iv,
 			"name": TrainingData._txt(item, "name", id), "description": TrainingData._txt(item, "description", ""),
-			"appears_as": TrainingData._txt(item, "appears_as", "")})
+			"appears_as": TrainingData._txt(item, "appears_as", ""),
+			"min_location": str(item.get("min_location", ""))})  # P1d: "" = qualquer local; "center" = só a loja do centro
 	metronomo.levels = niveis
 
 
@@ -703,6 +710,16 @@ func _ler_arvore(dados: Dictionary) -> void:
 		if str(ef.type) == "start_generator" and alvo == "":
 			push_warning("FightData: nó '%s' start_generator sem target: ignorado." % id)
 			continue
+		# P1d: `targets` (crew_tier_mult), `target` (arrival_generator) e `requires_art` (perk_bonus) são obrigatórios nesses tipos.
+		var alvos: Array = []
+		var bruto_alvos = ef.get("targets", [])
+		if bruto_alvos is Array:
+			for a in bruto_alvos:
+				alvos.append(str(a))
+		if (str(ef.type) == "crew_tier_mult" and alvos.is_empty()) or (str(ef.type) == "arrival_generator" and alvo == "") \
+				or (str(ef.type) == "perk_bonus" and str(item.get("requires_art", "")) == ""):
+			push_warning("FightData: nó '%s' do tipo %s sem targets/target/requires_art: ignorado." % [id, str(ef.type)])
+			continue
 		ids[id] = true
 		var vizinhos: Array = []
 		var bruto = item.get("neighbors", [])
@@ -716,7 +733,7 @@ func _ler_arvore(dados: Dictionary) -> void:
 			"pos": Vector2(float(pos[0]), float(pos[1])) if pos is Array and pos.size() == 2 else Vector2.ZERO,
 			"neighbors": vizinhos, "lock": trava,
 			"requires_art": str(item.get("requires_art", "")),
-			"effect_type": str(ef.type), "effect_value": float(valor), "effect_target": alvo,
+			"effect_type": str(ef.type), "effect_value": float(valor), "effect_target": alvo, "effect_targets": alvos,
 			"name": TrainingData._txt(item, "name", id), "description": TrainingData._txt(item, "description", ""),
 			"effect_text": TrainingData._txt(item, "effect_text", ""), "icon": TrainingData._txt(item, "icon", ""),
 			"effect_text_2": TrainingData._txt(item, "effect_text_2", ""),  # 7b2: texto do nó com a 2ª passiva escolhida ("" = o de sempre)
@@ -806,4 +823,47 @@ func _ler_crew_click(v: Variant) -> void:
 		return
 	crew_click = {"id": TrainingData._txt(v, "id", "crew_click"), "cost": float(custo), "crew_share": float(parte),
 		"icon": TrainingData._txt(v, "icon", ""), "name": TrainingData._txt(v, "name", "Grito da equipe"),
-		"description": TrainingData._txt(v, "description", ""), "appears_as": TrainingData._txt(v, "appears_as", "")}
+		"description": TrainingData._txt(v, "description", ""), "appears_as": TrainingData._txt(v, "appears_as", ""),
+		"upgrades": _ler_upgrades_grito(v.get("upgrades", []))}
+
+
+# P1d: melhorias do Grito (Megafone). Cada uma soma `share` segundos de equipe por clique; lista na ordem do arquivo.
+func _ler_upgrades_grito(v: Variant) -> Array:
+	var r: Array = []
+	if not (v is Array):
+		return r
+	var ids := {}
+	for item in v:
+		if not (item is Dictionary):
+			continue
+		var id := str(item.get("id", ""))
+		var custo = item.get("cost", null)
+		var parte = item.get("share", null)
+		if id == "" or ids.has(id) or (typeof(custo) != TYPE_FLOAT and typeof(custo) != TYPE_INT) or float(custo) <= 0.0 \
+				or (typeof(parte) != TYPE_FLOAT and typeof(parte) != TYPE_INT) or float(parte) < 0.0 or float(parte) > 100.0:
+			push_warning("FightData: melhoria do Grito '%s' inválida: ignorada." % id)
+			continue
+		ids[id] = true
+		r.append({"id": id, "cost": float(custo), "share": float(parte), "min_location": str(item.get("min_location", "")),
+			"icon": TrainingData._txt(item, "icon", ""), "name": TrainingData._txt(item, "name", id),
+			"description": TrainingData._txt(item, "description", ""), "effect_text": TrainingData._txt(item, "effect_text", ""),
+			"appears_as": TrainingData._txt(item, "appears_as", "")})
+	return r
+
+
+# P1d: Material da escolinha e Aula na escolinha: custo base x crescimento^n, `legacy` de Legado por unidade, vendido de `min_location` em diante.
+func _ler_item_escola(v: Variant, padrao_id: String) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var base = v.get("base_cost", null)
+	var cresc = v.get("growth", null)
+	var legado = v.get("legacy", null)
+	if (typeof(base) != TYPE_FLOAT and typeof(base) != TYPE_INT) or float(base) <= 0.0 \
+			or (typeof(cresc) != TYPE_FLOAT and typeof(cresc) != TYPE_INT) or float(cresc) < 1.0 or float(cresc) > 10.0 \
+			or (typeof(legado) != TYPE_FLOAT and typeof(legado) != TYPE_INT) or float(legado) < 0.0 or float(legado) != floorf(float(legado)):
+		push_warning("FightData: bloco '%s' inválido: desligado." % padrao_id)
+		return {}
+	return {"id": TrainingData._txt(v, "id", padrao_id), "base_cost": float(base), "growth": float(cresc), "legacy": int(legado),
+		"min_location": str(v.get("min_location", "")), "icon": TrainingData._txt(v, "icon", ""),
+		"name": TrainingData._txt(v, "name", padrao_id), "description": TrainingData._txt(v, "description", ""),
+		"effect_text": TrainingData._txt(v, "effect_text", ""), "appears_as": TrainingData._txt(v, "appears_as", "")}

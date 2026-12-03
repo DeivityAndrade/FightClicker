@@ -387,9 +387,9 @@ func mult_trunfo(auto: bool = false) -> float:
 	if p.is_empty():
 		return 1.0
 	if p.type == "rhythm" and not auto:
-		return 1.0 + float(p.bonus_max) * float(gs.ritmo) / float(p.max)
+		return 1.0 + (float(p.bonus_max) + gs._reforcos.perk_extra(gs.foco)) * float(gs.ritmo) / float(p.max)  # P1d: + nó perk_bonus
 	if p.type == "grip":
-		return 1.0 + float(p.bonus_max) * minf(1.0, gs.pegada_s / float(p.fill_s))
+		return 1.0 + (float(p.bonus_max) + gs._reforcos.perk_extra(gs.foco)) * minf(1.0, gs.pegada_s / float(p.fill_s))
 	return 1.0
 
 
@@ -459,12 +459,12 @@ func texto_trunfo(aparelho_id: String) -> String:
 		return ""
 	var chave := "perk_card_" + aparelho_id
 	if p.type == "rhythm":
-		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max))})
+		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max) + gs._reforcos.perk_extra(aparelho_id))})
 	if p.type == "grip":
 		var s := float(p.fill_s)
-		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max)),
+		return gs.preencher(gs._textos.texto_ui(chave, ""), {"m": _fmt_mult(1.0 + float(p.bonus_max) + gs._reforcos.perk_extra(aparelho_id)),
 			"s": "1 MIN" if is_equal_approx(s, 60.0) else "%d S" % int(round(s))})
-	return gs.preencher(gs._textos.texto_ui(chave, ""), {"n": int(p.marks_max), "m": _fmt_mult(float(p.spin_mult))})
+	return gs.preencher(gs._textos.texto_ui(chave, ""), {"n": int(p.marks_max), "m": _fmt_mult(float(p.spin_mult) + gs._reforcos.perk_extra(aparelho_id))})
 
 
 func _fmt_mult(m: float) -> String:

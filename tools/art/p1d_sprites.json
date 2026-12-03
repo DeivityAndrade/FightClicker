@@ -1,0 +1,237 @@
+{
+	"icon_crew_upgrade": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_crew_upgrade.png"
+	},
+	"icon_gym_sparring": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_gym_sparring.png"
+	},
+	"icon_megaphone": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_megaphone.png"
+	},
+	"icon_school_class": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_school_class.png"
+	},
+	"icon_school_gear": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_school_gear.png"
+	},
+	"skill_bjj_mount": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_bjj_mount.png"
+	},
+	"skill_black_cat_lantern": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_black_cat_lantern.png"
+	},
+	"skill_body_second_wind": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_body_second_wind.png"
+	},
+	"skill_box_tempo": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_box_tempo.png"
+	},
+	"skill_camp_bank": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_camp_bank.png"
+	},
+	"skill_career_agent": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_career_agent.png"
+	},
+	"skill_ctr_metro": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_ctr_metro.png"
+	},
+	"skill_gar_mutirao": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_gar_mutirao.png"
+	},
+	"skill_gym_sparring_crew": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_gym_sparring_crew.png"
+	},
+	"skill_mt_spin": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_mt_spin.png"
+	},
+	"sparring_1": {
+		"facing": "direita",
+		"fps": 5.0,
+		"frame_size": [
+			48,
+			72
+		],
+		"frames": 4,
+		"loop": true,
+		"note": "Parceiro de sparring (1ª pessoa, com 1): capacete e luvas vermelhas, camiseta de aço. 0 guarda, 1 bloqueia (cobre o rosto), 2 jab, 3 passo de volta.",
+		"pivot": [
+			22,
+			67
+		],
+		"pos": [
+			226,
+			254
+		],
+		"rel": "characters/sparring_1_idle.png"
+	},
+	"sparring_2": {
+		"facing": "esquerda",
+		"fps": 5.0,
+		"frame_size": [
+			48,
+			72
+		],
+		"frames": 4,
+		"loop": true,
+		"note": "Parceira de sparring (2ª pessoa, com 10): capacete e luvas azuis, regata ocre, rabo de cavalo. 0 guarda, 1 direto, 2 esquiva (pêndulo), 3 guarda. Treina com o 1 (mesmo fps: o direto dela cai no bloqueio dele, o jab dele passa na esquiva dela).",
+		"pivot": [
+			25,
+			67
+		],
+		"pos": [
+			254,
+			256
+		],
+		"rel": "characters/sparring_2_idle.png"
+	}
+}

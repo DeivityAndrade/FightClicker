@@ -34,7 +34,7 @@ func _teste_dados_reais() -> void:
 		checar_igual(a.upgrades[0].visual_level, 1, "%s nível 1 troca o sprite" % a.id)
 		checar(a.crit_texts.size() == 5 and a.name != a.id and a.first_hint != "", "%s tem textos" % a.id)
 		checar(a.upgrades[0].name != a.upgrades[0].id and a.upgrades[0].description != "", "%s: melhoria com texto" % a.id)
-	checar_igual(d.geradores.size(), 2, "2 geradores")
+	checar_igual(d.geradores.size(), 3, "3 geradores (P1d: + Parceiro de sparring)")
 	checar_igual(d.gerador("neighbor_kid").base_cost, 60.0, "vizinho 60")
 	checar_igual(d.gerador("neighbor_kid").growth, 1.25, "vizinho x1.25")
 	checar_igual(d.gerador("neighbor_kid").production, 1.0, "vizinho +1/s")

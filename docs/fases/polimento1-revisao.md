@@ -144,3 +144,90 @@ e arraste até os cantos.
 - Quem compra na sala agora anda igual ao jogador ótimo; o teto da curva não subiu. É o que o dono pediu.
 - Apagão cedo (O1) aceito; no P1d a régua passa a ser o jogador que compra na sala, e a alavanca primeira é o limiar de abertura do Apagão.
 - Chip "LEGADO: 9 NÓS" e a foto com o chute rodado entram no P1d (foto como primeira tarefa, antes de mexer em números).
+
+---
+
+## P1d: mais coisa para comprar
+
+Diretor de Jogo, 2026-12-03. Branch `polimento-p1d`, commit `ab813dd`.
+Lido: `polimento1-p1d-design.md` (§6.1 e §8), `polimento1-p1d-textos.md`, `polimento1-p1d-qa.md`, `polimento1-ideias.md` (itens 4, 7 e 9),
+as condições do P1c acima, `data/shop.json` e `data/generators.json` (nomes finais) e o verificador do mapa (`estados_p1c.gd`, `estados_p1d.gd`).
+
+**Veredito: APROVADO COM CONDIÇÕES.** As condições são só de texto (abaixo); pode integrar na main quando estiverem feitas e o `ui_audit` der 0.
+
+### Pedido do dono (ideias 4, 7 e 9)
+| Pedido | P1d | |
+|---|---|---|
+| Mais nós, árvore mais funda | 12 nós, +1 nível no fim de cada uma das 10 regiões de ramo; cada fim de ramo muda o jeito de jogar | ok |
+| Mais itens na loja | Kit da escolinha (repetível), Megafone, Metrônomo 6–8 | ok |
+| Mais coisas na equipe | Parceiro de sparring, 4 reforços, Aula na escolinha (repetível) | ok |
+| Auto-clique além do 5, com cuidado | só no centro, 3 passos de ~10% (2,5 → 3,33/s); 1 clique ≥ 50% da renda sem a mão; a equipe (com o Grito) é 40–60% da renda do centro contra 8–18% do Metrônomo | ok |
+| "Nada para comprar" | espera por algo novo p90 cai de 17–19 min para **1,2–1,3 min** | ok |
+
+O que mais gostei: o diagnóstico estava certo (faltava **onde gastar**, não poder), e a resposta foi dois ralos que viram Legado em vez de
+mais multiplicador. Isso alimenta a sensação incremental sem furar o teto. Também foi bom cortar luvas 5–6 e o Apito dourado por medida.
+
+### Minhas condições do P1c
+| # | Condição | Resultado | |
+|---|---|---|---|
+| 1 | Apagão, pior de `fim_meio` e `sala_p1c`: mediana ≥ 8, p25 ≥ 6, nenhuma combinação < 6 | 8 / 7; pior combinação 7; 96 e 95 de 96 abrem | ok |
+| 1b | Limiar de abertura como 1ª alavanca | `legend_min: 100`, uma chave só; pera, trunfos e adversários intocados | ok |
+| 2 | Tempo morto p90 por combinação ≤ 10 min | 6,5–9,2 | ok |
+| 3 | Centro a 3/s, par do mesmo save, também em `sala_p1c` | 12 de 12 linhas, quem usa ganha +24% a +64% | ok |
+| 4 | `foto.gd` com rodado e ganho do clique, tirada antes | 61 de 61 hashes do robô idênticos; só mudou o que devia | ok |
+| 5 | Chip sem "LEGADO" | "ÁRVORE: N NÓS" | ok |
+| 6 | Limite da câmera revisto com a árvore maior | os 4 cantos do P1c continuam rodando com os limites novos e acham nó; leste e norte com a árvore cheia do P1d; 696 estados, 0 problemas | ok (ver "para depois") |
+
+Ressalva: o QA não rodou o simulador (sem Python na máquina). Aceito porque o jogo bate com os casos exatos exportados por ele
+(349/349). A conferência de verdade é o dono jogando.
+
+### Decisões
+
+**James 2–3 campanhas mais cedo. → ACEITO, sem baixar o Legado da Escolinha e do Kit.**
+- O dono disse que o jogo estava enxuto e pediu mais compra. Andar mais rápido no meio é a consequência esperada disso, não um desvio.
+- O que precisava ficar parado ficou: o Apagão continua na 8 e o teto em 9,7%.
+- Baixar o Legado (15 → 10, 25 → 15) deixaria a aula e o kit com cara de compra inútil, que é o problema que o P1d veio resolver.
+- **Alavanca registrada:** se a remedição da 8b1 mostrar o meio do jogo comprimido demais (James e Ringue colados), mexer primeiro no
+  Legado da aula/kit, nessa ordem. Não antes.
+
+**B3 (save editado: Metrônomo 8 na garagem, aulas/material absurdos). → ANOTAR, não corrigir agora.**
+- Só acontece editando o save à mão, num jogo para um jogador só. Não tem caminho no jogo normal (os nós são permanentes, então o
+  limite nunca cai depois da compra).
+- Os valores já têm teto (1.000.000) e nada quebra nem fica negativo.
+- Entra na próxima vez que alguém mexer em `save_validacao.gd` (versão nova do save ou Polimento 2): limitar o Metrônomo carregado
+  por `metronomo_cap()`. Se o Programador quiser fazer agora porque é uma linha, pode, mas isso não segura a integração.
+
+**Nomes de última hora.**
+- **"Coletes da rua": aceito.** Curto e no tom. O efeito escrito ("VIZINHO RENDE x2") já diz de quem é.
+- **"Kit da escolinha" no lugar de "Material da escolinha": aceito** (o Roteirista já tinha deixado como plano B por largura).
+- **"Pêndulo lunar": aceito o nome**, segue o "Pêndulo ___" e sobe para o absurdo. **Mas a descrição tem de mudar (condição 1):**
+  "Está em dois tempos ao mesmo tempo" era piada do "quântico" e não combina com "lunar". O Roteirista escreve uma linha nova ligada à Lua,
+  sem prometer nada do Ringue da Lua (8b).
+- **"PARCEIRO SPARRING" no cartão: não aceito (condição 2).** Sem o "de" lê como erro de português. Ordem de preferência:
+  (1) "PARCEIRO DE SPARRING" inteiro, se couber ajustando o cartão; (2) se não couber, só "SPARRING". O nome da descrição/janela continua
+  "Parceiro de sparring".
+
+### Condições para integrar
+1. Descrição nova do "Pêndulo lunar" (Roteirista), em `data/shop.json` e no `polimento1-p1d-textos.md`.
+2. Cartão do Parceiro: "PARCEIRO DE SPARRING" ou "SPARRING", nunca "PARCEIRO SPARRING".
+3. `ui_audit` dos estados do P1d de novo com as duas mudanças: 0 problemas.
+
+### Para depois (não segura o P1d)
+- B3: limitar o Metrônomo carregado por `metronomo_cap()` (próxima mexida no save).
+- Mapa: capturas de oeste e sul **com a árvore cheia do P1d** (hoje só leste e norte; os cantos do P1c usam outro save). A árvore agora vai
+  de x −11 a 18 e y −10 a 10. Fazer quando o UI/UX mexer no mapa de novo.
+- Metrônomo/equipe na **média** da estadia no centro é 1,09 (no fim, 0,76). Aceito: o Grito é a equipe e a mão continua forte. Se o dono
+  sentir que o Metrônomo manda no centro, a alavanca é baratear a "Turma da manhã" (500M → 200M), medindo o D1.
+- Remedir a curva da 8b1 com o P1d (já estava no escopo).
+- Documento de design ainda chama o item de "Material da escolinha"; alinhar quando for mexido.
+
+### Ao mostrar ao dono
+Pedir que ele jogue uma campanha até a academia e compre aulas e kits (ver o pote crescer na tela de fim). Se tiver save no centro,
+comprar o Relojoeiro e o Metrônomo 6 e sentir se clicar ainda vale. Perguntar se a aula a 500 mil de Treino e o kit a $2.000 parecem
+na medida.
+
+## Resumo para o Produtor (P1d)
+- P1d aprovado com condições: atende ao pedido do dono (mais nós e mais fundos, loja, equipe, auto-clique só no centro) e a todas as minhas condições do P1c.
+- Antes de integrar: descrição nova do "Pêndulo lunar" e o cartão "PARCEIRO SPARRING" vira "PARCEIRO DE SPARRING" (ou "SPARRING"); `ui_audit` 0.
+- James 2–3 campanhas mais cedo: aceito; o Apagão ficou na 8 e o teto em 9,7%. Se a 8b1 apertar, mexer no Legado da aula/kit.
+- B3 (save editado) fica anotado para a próxima mexida no save; não segura nada.

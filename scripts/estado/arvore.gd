@@ -16,15 +16,19 @@ func _recalcular_bonus() -> void:
 	gs._bonus = bonus_de(ids, gs.arte_id)
 	# Fase 5: nós ESTILO valem só para a arte deles (`requires_art`).
 	gs._estilo = {}
+	gs._tier_mult = {}  # P1d: crew_tier_mult multiplica por gerador (não soma)
 	for id in ids:
 		var n: Dictionary = gs.lutas.no_da_arvore(str(id))
 		if not n.is_empty() and n.effect_type == "art_rule_bonus" and n.requires_art != "":
 			gs._estilo[n.requires_art] = float(gs._estilo.get(n.requires_art, 0.0)) + float(n.effect_value)
+		if not n.is_empty() and n.effect_type == "crew_tier_mult":
+			for g in n.effect_targets:
+				gs._tier_mult[g] = float(gs._tier_mult.get(g, 1.0)) * float(n.effect_value)
 
 
 ## Bônus (por tipo de efeito) de uma lista de ids de nós. Tipos: somas (click, passive, money, fame, defeat_share,
-## crew_click, gym_training, art_fight, legacy, prep_days, art_rule) e maior valor (metronome_start, preview_percent,
-## rope_installed). `arte` "*" = sem filtro de arte; senão só entram nós sem `requires_art` ou da arte dada.
+## crew_click, gym_training, art_fight, legacy, prep_days, art_rule, P1d: frenzy, sponsor_early, start_money, perk, night_money) e
+## maior valor (metronome_start, preview_percent, rope_installed, metronome_cap, arrival_generator). crew_tier_mult multiplica (`gs._tier_mult`). `arte` "*" = sem filtro de arte; senão só entram nós sem `requires_art` ou da arte dada.
 func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 	var b := {}
 	for t in FightData.TIPOS_EFEITO:
@@ -36,9 +40,9 @@ func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 		if arte != "*" and n.requires_art != "" and n.requires_art != arte:
 			continue
 		var t: String = n.effect_type
-		if t == "start_generator":
-			continue  # lido por _aplicar_inicio_da_arvore
-		if t == "metronome_start" or t == "preview_percent" or t == "rope_installed":
+		if t == "start_generator" or t == "crew_tier_mult":
+			continue  # lidos por _aplicar_inicio_da_arvore e por `gs._tier_mult` (_recalcular_bonus)
+		if t == "metronome_start" or t == "preview_percent" or t == "rope_installed" or t == "metronome_cap" or t == "arrival_generator":
 			b[t] = maxf(float(b[t]), float(n.effect_value))
 		else:
 			b[t] = float(b[t]) + float(n.effect_value)
@@ -348,6 +352,21 @@ func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
 				efeito = _agora(n, "tree_line_outside_garage" if gs.local_id == gs.academia.local_padrao else "")
 			"crew_click_bonus":
 				efeito = _agora(n, "" if gs.crew_click_comprado else "tree_line_needs_shout")
+			"start_money":  # P1d: dá os $ uma vez por campanha (completa o que a campanha ainda não recebeu)
+				if gs.dinheiro_inicial_dado:
+					efeito = _proximo(n, "tree_line_have")
+				else:
+					efeito = _agora(n)
+					acao = "dinheiro"
+			"arrival_generator":  # P1d: academia aberta = vale agora (qtd = max); garagem = vale ao mudar
+				var g_ch := str(n.effect_target)
+				if not gs.local_alcanca("gym"):
+					efeito = _agora(n, "tree_line_outside_garage")
+				elif gs.geradores.has(g_ch) and int(valor) > int(gs.geradores[g_ch]):
+					efeito = _agora(n)
+					acao = "chegada"
+				else:
+					efeito = _proximo(n, "tree_line_have")
 			_:
 				efeito = _agora(n)
 	if so_calcula:
@@ -376,6 +395,10 @@ func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
 		"dias_liga":
 			if gs.fight_day > 0 and gs.estado_escada() == "fight" and gs.indice_escada == _proxima_luta_da_liga():
 				gs.fight_day += int(valor)
+		"dinheiro":
+			gs._reforcos.completar_dinheiro_inicial()
+		"chegada":
+			gs._reforcos.aplicar_chegada()
 	gs._chave_melhor = ""
 	gs.economia_mudou.emit()
 	gs.carreira_mudou.emit()

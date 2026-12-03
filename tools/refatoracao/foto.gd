@@ -51,6 +51,10 @@ func _save_sem_convite(gs: Node) -> Dictionary:
 		e["career"].erase("art_passive")
 		e["career"].erase("sponsor")  # 8a2
 		e["career"].erase("black_cat_hood")  # Ronda
+		for chave in ["crew_upgrades", "school_classes", "school_gear", "crew_click_upgrades", "start_money_given"]:
+			e["career"].erase(chave)  # P1d: campos opcionais novos
+		if e["career"].get("generators") is Dictionary and int(e["career"].generators.get("gym_sparring", 0)) == 0:
+			e["career"].generators.erase("gym_sparring")  # P1d: o Parceiro de sparring zerado não conta
 		e["career"].erase("rival_spoke")  # 8a1: campos opcionais novos  # 7b2: campos opcionais novos (a foto sem 2ª passiva tem de dar a da main)
 	if e.get("permanent") is Dictionary:
 		for chave in ["passive_wins", "passives_unlocked", "last_passive", "regional_belts", "first_regional_belt_campaign", "center_reached", "black_cat"]:
@@ -301,12 +305,18 @@ func _trunfo() -> void:
 		_out.append("foco %s = %s" % [ap, str(gs.definir_foco(ap))])
 		gs.dados.crit_chance = 0.25
 		gs.rng.seed = 4321
+		var rodados := 0
 		for i in 300:
-			gs.clicar()
+			var pronto: bool = gs._aparelhos.rodado_pronto()  # o proximo clique e o rodado?
+			var info: Dictionary = gs.clicar()
+			if bool(info.get("rodado", false)):
+				rodados += 1
 			gs.tick(0.1)
 			if i % 50 == 49:
-				_out.append("%s passo %d trunfo=%s mult=%s clique=%s treino=%s" % [arte, i + 1, JSON.stringify(gs.trunfo_do_foco()),
-					str(gs.mult_trunfo()), str(gs.por_clique()), str(gs.treino)])
+				_out.append("%s passo %d trunfo=%s mult=%s clique=%s treino=%s rodado_pronto=%s ganho_real=%s rodado=%s critico=%s rodados=%d" % [arte, i + 1,
+					JSON.stringify(gs.trunfo_do_foco()), str(gs.mult_trunfo()), str(gs.por_clique()), str(gs.treino),
+					str(pronto), str(info.get("ganho", 0.0)), str(info.get("rodado", false)), str(info.get("critico", false)), rodados])
+		_out.append("%s total rodados=%d" % [arte, rodados])
 		gs.definir_foco("punching_bag")
 		_out.append("%s zerou trunfo=%s mult=%s" % [arte, JSON.stringify(gs.trunfo_do_foco()), str(gs.mult_trunfo())])
 		_ler(gs, "trunfo " + arte)
