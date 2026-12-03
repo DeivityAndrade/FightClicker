@@ -24,7 +24,7 @@ func _atributos_cru() -> Array:
 ## [F, A, R] e, com passiva dele (8a1, liga regional), a passiva como 4º item. O motor entende os dois formatos.
 func _array_adversario(opp: Dictionary) -> Array:
 	var a: Array = [opp.strength, opp.agility, opp.endurance]
-	var pv = opp.get("passive", {})
+	var pv = gs._nacional.passiva_efetiva(opp)  # 8b1: o James preparado leva a trava do jeito estudado
 	if pv is Dictionary and not pv.is_empty():
 		a.append(pv)
 	return a
@@ -418,6 +418,8 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		info["opp_passive"] = pas_adv
 		info["opp_blocks"] = int(res.get("opp_blocks", 0))
 		info["guard_absorbed"] = float(res.get("guard_absorbed", 0.0))
+	if gs._nacional.e_nacional(opp):
+		info["screen_marks"] = gs._nacional.marcas_do_telao(opp, eventos)  # 8b1: telão ao vivo (crítico e queda para o replay)
 	if eh_mt:  # 7b1: dados do HUD das marcas e do letreiro (só com Muay Thai)
 		info["marks_max"] = int(passiva.marks_max)
 		info["limp_from_marks"] = int(passiva.limp_from_marks)

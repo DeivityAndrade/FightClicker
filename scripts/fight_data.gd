@@ -7,6 +7,7 @@ extends RefCounted
 const CAMINHO_LUTAS := "res://data/fights.json"
 const CAMINHO_ADVERSARIOS := "res://data/opponents.json"
 const CAMINHO_LIGA := "res://data/league_regional.json"  # 8a1: a liga regional entra na escada depois do Kid
+const CAMINHO_LIGA_NACIONAL := "res://data/league_national.json"  # 8b1: a liga nacional entra depois dos regionais
 const TIPOS_PASSIVA_JOGADOR := ["fast_hands", "submission", "shin", "counter_punch", "top_control", "thai_clinch"]
 const CAMINHO_LOJA := "res://data/shop.json"
 const CAMINHO_CARREIRA := "res://data/career.json"
@@ -70,6 +71,7 @@ var risco: Dictionary = {}
 var motivo: Dictionary = {}
 var adversarios: Array[Dictionary] = []
 var liga: Dictionary = {}  # 8a1: {id, after, location, fight_arena} da liga regional ({} = sem liga)
+var ligas: Array[Dictionary] = []  # 8b1: todas as ligas lidas, na ordem (regional, nacional); cada uma com a sua fight_arena
 var geradores_pagos: Array[Dictionary] = []
 var luva_id := "glove_shop"
 var luva_base: Dictionary = {}
@@ -91,15 +93,22 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
-		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto") -> FightData:
+		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
+		caminho_liga_nacional: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
 	# 8a1: a liga entra no fim da escada. "auto" = só com o arquivo de adversários de sempre (testes com outro arquivo seguem sem liga).
+	# 8b1: a liga nacional só entra com a regional de sempre (caminho_liga "auto" e o arquivo lido); depois dos 4 regionais.
+	var liga_auto := caminho_liga == "auto"
 	if caminho_liga == "auto":
 		caminho_liga = CAMINHO_LIGA if caminho_adversarios == CAMINHO_ADVERSARIOS else ""
 	if caminho_liga != "" and FileAccess.file_exists(caminho_liga):
 		d._ler_liga(TrainingData._ler_json(caminho_liga))
+		if caminho_liga_nacional == "auto":
+			caminho_liga_nacional = CAMINHO_LIGA_NACIONAL if liga_auto else ""
+		if caminho_liga_nacional != "" and FileAccess.file_exists(caminho_liga_nacional) and not d.liga.is_empty():
+			d._ler_liga(TrainingData._ler_json(caminho_liga_nacional))
 	d._ler_loja(TrainingData._ler_json(caminho_loja))
 	d._ler_carreira(TrainingData._ler_json(caminho_carreira))
 	# 8a2: a região CENTRO e os 3 nós vêm de data/center.json (só com a árvore de sempre; arquivo ausente = árvore da 8a1).
@@ -182,9 +191,29 @@ func indice_do_kid() -> int:
 
 ## 8a1: arena da liga do adversário ("" se ele não é da liga).
 func arena_da_liga(opp: Dictionary) -> String:
-	if str(opp.get("league", "")) == "" or liga.is_empty():
+	var id := str(opp.get("league", ""))
+	if id == "":
 		return ""
-	return str(liga.fight_arena)
+	for l in ligas:
+		if str(l.id) == id:
+			return str(l.fight_arena)
+	return ""
+
+
+## 8b1: a liga com esse id ({} se não existe).
+func liga_por_id(id: String) -> Dictionary:
+	for l in ligas:
+		if str(l.id) == id:
+			return l
+	return {}
+
+
+## 8b1: índice do campeão nacional (o 1º com `national_belt`), -1 se não há liga nacional.
+func indice_cinturao_nacional() -> int:
+	for i in adversarios.size():
+		if adversarios[i].get("national_belt", false):
+			return i
+	return -1
 
 
 ## Índice do 1º adversário que só luta em `local_id` (ex.: "gym"), -1 se nenhum.
@@ -363,13 +392,22 @@ func _ler_liga(dados: Dictionary) -> void:
 		var a := _montar_adversario(item, id, _padrao_adversario(id))
 		a["league"] = liga_id
 		a["regional_belt"] = item.get("regional_belt", false) == true
+		a["national_belt"] = item.get("national_belt", false) == true  # 8b1: o campeão nacional
+		a["rival"] = str(item.get("rival", "")) if str(item.get("rival", "")) == "james" else ""  # 8b1: o James preparado
 		a["passive"] = _validar_passiva_adv(item.get("passive", null), id)
 		novos.append(a)
 	if novos.is_empty():
 		return
+	var depois := TrainingData._txt(dados, "after", "")
+	if not ligas.is_empty() and indice_adversario(depois) < 0:
+		push_warning("FightData: a liga '%s' abre depois de '%s', que não existe: ignorada." % [liga_id, depois])
+		return
 	adversarios.append_array(novos)
-	liga = {"id": liga_id, "after": TrainingData._txt(dados, "after", ""), "location": TrainingData._txt(dados, "location", "gym"),
+	var nova := {"id": liga_id, "after": depois, "location": TrainingData._txt(dados, "location", "gym"),
 		"fight_arena": TrainingData._txt(dados, "fight_arena", "arena")}
+	ligas.append(nova)
+	if liga.is_empty():
+		liga = nova
 
 
 ## Passiva do adversário: {id, locks {tipo: {campo: mult 0-5}}, guard {rounds 1-3, taken_mult 0-1}}. Inválida = {} (sem passiva, com aviso).
@@ -380,24 +418,12 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 		push_warning("FightData: passiva de '%s' inválida; sem passiva." % id)
 		return {}
 	var r := {"id": str(v.id)}
-	var locks = v.get("locks", {})
-	if locks is Dictionary:
-		var ok := {}
-		for tipo in locks:
-			if not (str(tipo) in TIPOS_PASSIVA_JOGADOR) or not (locks[tipo] is Dictionary):
-				push_warning("FightData: trava '%s' de '%s' ignorada." % [str(tipo), id])
-				continue
-			var campos := {}
-			for campo in locks[tipo]:
-				var m = locks[tipo][campo]
-				if (m is float or m is int) and float(m) >= 0.0 and float(m) <= 5.0:
-					campos[str(campo)] = float(m)
-				else:
-					push_warning("FightData: trava %s.%s de '%s' fora de 0-5; ignorada." % [str(tipo), str(campo), id])
-			if not campos.is_empty():
-				ok[str(tipo)] = campos
-		if not ok.is_empty():
-			r["locks"] = ok
+	var ok := _validar_travas(v.get("locks", {}), id)
+	if not ok.is_empty():
+		r["locks"] = ok
+	var estudo := _validar_travas(v.get("study", {}), id)  # 8b1: só o James preparado; na luta vira `locks` do tipo estudado
+	if not estudo.is_empty():
+		r["study"] = estudo
 	var g = v.get("guard", null)
 	if g is Dictionary:
 		var rounds = g.get("rounds", null)
@@ -406,10 +432,31 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 			r["guard"] = {"rounds": int(rounds), "taken_mult": float(tm)}
 		else:
 			push_warning("FightData: guarda de '%s' inválida; ignorada." % id)
-	if not r.has("locks") and not r.has("guard"):
+	if not r.has("locks") and not r.has("guard") and not r.has("study"):
 		push_warning("FightData: passiva '%s' de '%s' sem trava nem guarda; sem passiva." % [r.id, id])
 		return {}
 	return r
+
+
+## {tipo: {campo: mult 0-5}}; tipo fora dos 6 ou valor fora de 0-5 sai com aviso.
+func _validar_travas(locks: Variant, id: String) -> Dictionary:
+	var ok := {}
+	if not (locks is Dictionary):
+		return ok
+	for tipo in locks:
+		if not (str(tipo) in TIPOS_PASSIVA_JOGADOR) or not (locks[tipo] is Dictionary):
+			push_warning("FightData: trava '%s' de '%s' ignorada." % [str(tipo), id])
+			continue
+		var campos := {}
+		for campo in locks[tipo]:
+			var m = locks[tipo][campo]
+			if (m is float or m is int) and float(m) >= 0.0 and float(m) <= 5.0:
+				campos[str(campo)] = float(m)
+			else:
+				push_warning("FightData: trava %s.%s de '%s' fora de 0-5; ignorada." % [str(tipo), str(campo), id])
+		if not campos.is_empty():
+			ok[str(tipo)] = campos
+	return ok
 
 
 # Fase 5: adversário de outro local antes de um da garagem trava a escada na garagem.

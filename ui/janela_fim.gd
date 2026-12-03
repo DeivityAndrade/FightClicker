@@ -58,7 +58,9 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 	moldura("ui_end_frame_defeat", Rect2(110, 10, 420, 326))
 	faixa_titulo("defeat", Rect2(150, 20, 340, 22), str(t.title).to_upper(), UiTema.WHITE, 2)
 	var apoio := str(t.support)
-	if bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("regional_belt", false)):
+	if bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("national_belt", false)):
+		apoio = UiTema.txt("belt_national_lost", apoio)  # 8b1: perdeu para o campeão nacional
+	elif bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("regional_belt", false)):
 		apoio = UiTema.txt("belt_regional_lost", apoio)  # 8a1: perdeu para o dono do Cinturão do Vale
 	UiTema.rotulo_centro(painel, apoio.to_upper(), UiTema.G2, 320.0, 48.0)
 	UiTema.rotulo_centro(painel, UiTema.singular(str(t.who).to_upper()), UiTema.WHITE, 320.0, 62.0)
@@ -132,20 +134,24 @@ func _montar_retire(f: Dictionary, t: Dictionary) -> void:
 	var belts := int(f.summary.get("belts", 0))
 	var cinturao := belts > 0
 	var regional := GameState.cinturao_regional()
-	var amador := belts - (1 if regional else 0) > 0
+	var nacional := GameState.has_method("cinturao_nacional") and GameState.cinturao_nacional()  # 8b1 (design: cinturao_nacional())
+	var amador := belts - (1 if regional else 0) - (1 if nacional else 0) > 0
 	var luvas := UiTema.nome_luvas_penduradas()
 	if GameState.campanha_completa():
 		# Passou o posto depois de vencer o Kid: o selo da campanha completa fica preso no canto da moldura (como a folhinha do dia).
 		var selo := UiTema.textura_rect(painel, "seal_campaign_complete", 108.0, 4.0)
 		selo.name = "SeloCampanha"
-	if amador or regional:
+	if amador or regional or nacional:
 		# Luvas e cinturões lado a lado (8a1: o Cinturão do Vale também), o grupo centralizado na janela (o AnimSprite é desenhado a partir do pivô).
-		var itens: Array = [{"nome": luvas, "anim": false}]
+		# 8b1: com o cinturão nacional são 3 cinturões grandes (352 px): as luvas saem da fileira para tudo caber nos 420 px da moldura.
+		var itens: Array = [] if nacional else [{"nome": luvas, "anim": false}]
 		if amador:
 			itens.append({"nome": "belt_amateur_big", "anim": true})
 		if regional:
 			itens.append({"nome": "belt_regional_big", "anim": true})
-		var folga := 24.0 if itens.size() < 3 else 16.0
+		if nacional:
+			itens.append({"nome": "belt_national_big", "anim": true})
+		var folga := 24.0 if itens.size() < 3 else (16.0 if not nacional else 12.0)
 		var total := folga * float(itens.size() - 1)
 		for it in itens:
 			total += UiTema.tamanho_quadro(str(it.nome)).x
@@ -162,7 +168,9 @@ func _montar_retire(f: Dictionary, t: Dictionary) -> void:
 			else:
 				UiTema.textura_rect(painel, nome_it, x, 62)
 			x += q.x + folga
-		if regional:
+		if nacional:
+			UiTema.rotulo_centro(painel, UiTema.txt("belt_national_unlock", "COMPLEXO DE ELITE LIBERADO").to_upper(), UiTema.Y1, 320.0, 115.0)
+		elif regional:
 			UiTema.rotulo_centro(painel, UiTema.txt("belt_regional_unlock_done" if bool(GameState.permanente.get("center_reached", false)) else "belt_regional_unlock", "CENTRO DE TREINAMENTO LIBERADO").to_upper(), UiTema.Y1, 320.0, 115.0)
 	else:
 		# Luvas no meio da janela.

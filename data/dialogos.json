@@ -178,7 +178,7 @@
 
 		{ "id": "rival_jn_intro_first_1", "speaker": "rival", "text": "liga nacional. o vale\nficou pequeno pra mim.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_first" },
 		{ "id": "rival_jn_intro_first_2", "speaker": "rival", "text": "ainda não sei o seu jeito.\nvou aprender de graça.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_first" },
-		{ "id": "rival_jn_intro_studied_1", "speaker": "rival", "text": "assisti às suas lutas.\nsei o seu jeito de cor.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_studied" },
+		{ "id": "rival_jn_intro_studied_1", "speaker": "rival", "text": "vi as suas lutas todas.\nsei o seu jeito de cor.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_studied" },
 		{ "id": "rival_jn_intro_studied_2", "speaker": "rival", "text": "caderno, fita, tudo.\nnão tem surpresa aqui.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_studied" },
 		{ "id": "rival_jn_intro_changed_1", "speaker": "rival", "text": "mudou o jeito? esperto.\nmeu caderno não previu.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_changed" },
 		{ "id": "rival_jn_intro_changed_2", "speaker": "rival", "text": "estudei outra coisa.\nmesmo assim, guarda fica.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jn_intro_changed" },

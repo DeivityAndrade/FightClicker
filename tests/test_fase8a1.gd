@@ -68,8 +68,8 @@ func _liberar(g: Node) -> void:
 
 # --- Dados ---
 func _teste_dados() -> void:
-	checar_igual(dados.adversarios.size(), 10, "escada = 6 de antes + 4 regionais")
-	checar_igual(dados.adversarios.slice(6).map(func(a: Dictionary) -> String: return a.id), REGIONAIS, "ordem da liga")
+	checar_igual(dados.adversarios.size(), 14, "escada = 6 de antes + 4 regionais + 4 nacionais (8b1)")
+	checar_igual(dados.adversarios.slice(6, 10).map(func(a: Dictionary) -> String: return a.id), REGIONAIS, "ordem da liga")
 	for i in 6:
 		checar(dados.adversarios[i].get("passive", {}).is_empty() and dados.adversarios[i].get("league", "") == "", "%s: sem passiva nem liga" % dados.adversarios[i].id)
 	checar_igual(dados.indice_do_kid(), 5, "o Kid continua sendo o indice 5")
@@ -226,7 +226,7 @@ func _teste_escada_e_cinturao() -> void:
 			checar(not gs.escada_completa() and gs.proximo_adversario().id == "opp_reg_1", "depois do Kid vem o Bigorna")
 			checar_igual(gs.arena_da_luta("opp_reg_1"), "arena_regional", "arena regional")
 	checar_igual(vistos, ["opp_gym_2"] + REGIONAIS, "a escada termina no James")
-	checar(gs.escada_completa() and gs.cinturao_regional() and gs.estado_escada() == "end", "depois do James: campanha completa e cinturao regional")
+	checar(not gs.escada_completa() and gs.cinturao_regional() and gs.estado_escada() == "move", "depois do James: cinturao regional e a liga nacional pede o centro (8b1)")
 	checar_igual(int(gs.permanente.regional_belts), 1, "linhagem: 1 cinturao regional")
 	checar_igual(int(gs.permanente.first_regional_belt_campaign), gs.numero_carreira(), "linhagem: campanha do 1o cinturao regional")
 	checar(gs.marco("regional_belt_first"), "marco do 1o cinturao regional")
@@ -255,7 +255,7 @@ func _teste_save_antigo() -> void:
 	checar(gs.fight_day > 0 and gs.fight_day - gs.dia_campanha() == int(dados.adversario("opp_reg_1").prep_days) + int(gs._arvore._b("prep_days_bonus")),
 		"folga cheia (16 dias) para o Bigorna")
 	checar(gs.marco("regional_league_opened"), "marco da liga gravado ao carregar")
-	checar(gs.rival() == {"met": 0, "school_wins": 0, "james_wins": 0} and not gs.rival_spoke.before, "campos novos ausentes = padrao")
+	checar(int(gs.rival().met) == 0 and int(gs.rival().school_wins) == 0 and int(gs.rival().james_wins) == 0 and not gs.rival_spoke.before, "campos novos ausentes = padrao")
 	estado.school["rival"] = {"met": 1, "school_wins": 3, "james_wins": 2}
 	gs.aplicar_save(estado)
 	checar_igual(int(gs.rival().met), 5, "school_wins + james_wins > met corrige o met")

@@ -31,6 +31,7 @@ const PASTA_SAVE := "user://test/ui_audit/"
 const SAIDA_PADRAO := "user://ui_audit_saida"  # pasta do usuário do Godot (funciona em qualquer PC)
 const CONFIG := "res://data/config.json"
 
+const _F8B1 := preload("res://tools/ui/audit/estados_f8b1.gd")
 const ESTADOS_TODOS := [
 	"garagem_treino", "garagem_dica", "garagem_loja", "garagem_maximo", "garagem_numeros_grandes", "hud_legado_grande",
 	"f12",
@@ -191,7 +192,8 @@ const ESTADOS_TODOS := [
 	"r2b_esc_trancado_lenda", "r2b_esc_trancado_bandidos", "r2b_esc_trancado_cinturao", "r2b_esc_aberto", "r2b_esc_revanche",
 	"r2b_esc_vencido", "r2b_esc_raro", "r2b_ficha_chefe", "r2b_previa_susto", "r2b_previa_perdido", "r2b_entrada", "r2b_luta_arena",
 	"r2b_apagao", "r2b_premio_normal", "r2b_premio_raro", "r2b_menu_cartaz", "r2b_personalizacao", "r2b_capuz_convite",
-]
+	# Fase 8b1: liga nacional (telão ao vivo da arena nacional, HUD, prévias, sinais, vitória e fim com o cinturão nacional, cartaz)
+] + _F8B1.NOMES
 
 const NOS_MISTA := ["body_jab", "career_purse", "career_scouting"]
 const NOS_TODOS := ["body_jab", "body_muscle_memory", "body_heavy_hands", "body_crew", "body_crew_2", "career_purse",
@@ -225,6 +227,7 @@ var _f7b1 = preload("res://tools/ui/audit/estados_f7b1.gd").new(self)
 var _f7b2 = preload("res://tools/ui/audit/estados_f7b2.gd").new(self)
 var _f8a1 = preload("res://tools/ui/audit/estados_f8a1.gd").new(self)
 var _f8a2 = preload("res://tools/ui/audit/estados_f8a2.gd").new(self)
+var _f8b1 = preload("res://tools/ui/audit/estados_f8b1.gd").new(self)
 var _menu = preload("res://tools/ui/audit/estados_menu.gd").new(self)
 var _ronda = preload("res://tools/ui/audit/estados_ronda.gd").new(self)
 var _ronda2a = preload("res://tools/ui/audit/estados_ronda2a.gd").new(self)
@@ -573,6 +576,7 @@ func _rodar() -> void:
 	await _f7b2._rodar_fase7b2()
 	await _f8a1._rodar_fase8a1()
 	await _f8a2._rodar_fase8a2()
+	await _f8b1._rodar_fase8b1()
 	await _ronda._rodar_fase_ronda()
 	await _ronda2a._rodar_fase_ronda2a()
 	await _ronda2a2._rodar_fase_ronda2a2()

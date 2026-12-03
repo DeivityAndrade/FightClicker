@@ -145,7 +145,7 @@ func _encerrar_carreira(tipo: String, snap: Dictionary, motivo: Dictionary) -> v
 		"opponent": str(snap.get("opponent", "")), "tactic": str(snap.get("tactic", gs.tatica)),
 		"seed": int(snap.get("seed", 0)), "player": snap.get("player", {}).duplicate(),
 		"result": snap.get("result", {}).duplicate(), "reason": motivo_fim,
-		"summary": {"wins": gs.indice_escada, "belts": (1 if gs.cinturao else 0) + (1 if gs._liga.cinturao_regional() else 0), "fame": gs.fama,
+		"summary": {"wins": gs.indice_escada, "belts": (1 if gs.cinturao else 0) + (1 if gs._liga.cinturao_regional() else 0) + (1 if gs._nacional.cinturao_nacional() else 0), "fame": gs.fama,
 			"money_earned": gs.dinheiro_ganho, "play_seconds": gs.tempo_jogo, "art": gs.arte_id, "location": gs.local_id},
 	}
 	gs._sucessao._registrar_na_lista_da_escola(tipo, snap, ganho, honra_ganha)
@@ -242,7 +242,7 @@ func _zerar_carreira() -> void:
 	gs.indice_escada = 0
 	gs.fight_day = gs._calendario._data_da_proxima_luta()  # Dia 1 + folga do primeiro adversário
 	gs.cinturao = false
-	gs.rival_spoke = {"before": false, "after": false}  # 8a1: o James volta a falar na campanha nova
+	gs.rival_spoke = {"before": false, "after": false, "before_nac": false, "after_nac": false}  # 8a1/8b1: o James volta a falar na campanha nova
 	gs.patrocinio_estado = ""  # 8a2: o patrocínio é 1 por campanha
 	gs.patrocinio_mudou.emit("")
 	gs.tatica = gs.lutas.tatica_padrao

@@ -102,6 +102,7 @@ func mudar() -> bool:
 	var cena_id := gs._casa._cena_da_chegada()
 	gs._reforcos.aplicar_chegada(false)  # P1d: nó Fila do sparring (qtd = max(qtd, 5)); a UI recebe tudo no economia_mudou abaixo
 	var chegou_centro: bool = gs._centro.ao_mudar_para(gs.local_id)  # 8a2: marco e fala da chegada ao centro (sem cena)
+	var abriu_nacional: bool = gs._nacional.ao_mudar_para(gs.local_id)  # 8b1: marco da liga nacional (mesmo salvar da mudança)
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)
 		gs.cena_sala = cena_id
@@ -124,6 +125,8 @@ func mudar() -> bool:
 	if chegou_centro:
 		gs.permanente_mudou.emit()  # a região CENTRO da árvore abriu (permanent.center_reached)
 		gs.disparar_gatilho("center_arrival")  # 8a2: a fala do Osmar (1ª vez da linhagem: única; depois: as que se revezam)
+	if abriu_nacional:
+		gs._nacional.fala_pendente = true  # 8b1: a fala do Osmar (uma vez) sai depois da fala da chegada ao centro
 	if cena_id != "":
 		gs.cena_sala_pedida.emit(cena_id)  # a escolha da arte espera o fim da cena (cena_sala_terminou)
 	return true

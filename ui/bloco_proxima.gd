@@ -195,7 +195,8 @@ func atualizar() -> void:
 	# 8a1: na liga regional (depois do Kid) a 2ª informação é só o nome da liga (a data já está na placa: sem repetir o número).
 	_premio.size_flags_horizontal = Control.SIZE_FILL
 	if dias >= 0 and str(opp.get("league", "")) != "":
-		_premio.text = UiTema.txt("league_regional_name", "LIGA REGIONAL DO VALE").to_upper()
+		var nacional := str(opp.get("league", "")) == "national"  # 8b1: o 2º nome de liga (a nacional cabe numa linha)
+		_premio.text = (UiTema.txt("league_national_name", "LIGA NACIONAL") if nacional else UiTema.txt("league_regional_name", "LIGA REGIONAL DO VALE")).to_upper()
 		_premio.visible = true
 		_premio.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # a caixa tem 116 px; o rótulo fica com os 104 dele
 		_premio.custom_minimum_size.x = 104.0  # o nome mede 116 px: quebra em 2 linhas (LIGA REGIONAL / DO VALE) em vez de encostar na borda

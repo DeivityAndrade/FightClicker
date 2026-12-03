@@ -147,6 +147,7 @@ var _ropes_side: Sprite2D
 var _facho: AnimSprite
 var _cinturao: AnimSprite
 var _cinturao_ativo := false
+var _telao: TelaoAoVivo  # 8b1: o telão ao vivo (só na arena nacional)
 
 
 func _ready() -> void:
@@ -230,6 +231,7 @@ func _montar(opp_id: String) -> void:
 	_facho = null
 	_cinturao = null
 	_cinturao_ativo = false
+	_telao = null
 	_esc_t = 0.0
 	_esc_segurando = false
 	var by: Dictionary = UiTema.manifest().get("by_data_id", {})
@@ -288,6 +290,7 @@ func _montar(opp_id: String) -> void:
 	var pos_o := _vetor(lay.get("opponent_pos", [346, 318]))
 	_l.append(_novo_lutador(0, pos_j, 1.0))
 	_l.append(_novo_lutador(1, pos_o, _escala_opp))
+	_montar_telao(lay)
 
 	for nome in ["fx_fight_hit", "fx_fight_crit", "fx_whoosh", "fx_block", "fx_dust_fall", "fx_guard_clink"]:
 		if UiTema.sprite(nome).is_empty():
@@ -371,6 +374,19 @@ func _montar(opp_id: String) -> void:
 	_montar_pular()
 
 
+## 8b1: o telão ao vivo da arena nacional (config em fight_layout.arenas.arena_nacional.screen). Outras arenas: nada muda.
+func _montar_telao(lay: Dictionary) -> void:
+	if _arena_pre != "arena_nacional":
+		return
+	var cfg: Dictionary = lay.get("arenas", {}).get("arena_nacional", {}).get("screen", {})
+	if cfg.is_empty():
+		return
+	_telao = TelaoAoVivo.new()
+	_mundo.add_child(_telao)
+	_telao.baixo = func() -> bool: return _fase_visual == "ground" or str(_l[0].estado) == "ko" or str(_l[1].estado) == "ko"
+	_telao.montar([_l[0].spr, _l[1].spr], _mundo, cfg)
+
+
 ## Camada do cenário com o prefixo da arena; se faltar no manifest, a da borracharia.
 func _camada(pre: String, camada: String) -> String:
 	var nome := "%s_%s" % [pre, camada]
@@ -439,6 +455,18 @@ func _montar_sinais_adversario() -> void:
 		sp.visible = false
 		_mundo.add_child(sp)
 		_opp_sinais[chave] = sp
+	# 8b1: o campeão e o James preparado travam vários jeitos: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]).
+	var por_trava: Dictionary = info.get("signals_by_lock", {}) if info.get("signals_by_lock", {}) is Dictionary else {}
+	for tipo in por_trava:
+		var nome_t := str(por_trava[tipo])
+		if nome_t == "" or UiTema.sprite(nome_t).is_empty():
+			continue
+		var sp_t := Sprite2D.new()
+		sp_t.texture = UiTema.textura(nome_t)
+		sp_t.z_index = ZSINAL_OPP
+		sp_t.visible = false
+		_mundo.add_child(sp_t)
+		_opp_sinais["block:" + str(tipo)] = sp_t
 
 
 ## 8a1: o cinturão do Vale erguido nas luvas da vitória (só contra o dono do cinturão regional, e só se o jogador vencer).
@@ -1449,7 +1477,7 @@ func _acertou(e: Dictionary) -> void:
 	# Número flutuante: sai do ponto de contato e sobe.
 	_numero_de_dano(float(e.damage), tipo, bloqueado, Vector2(contato.x, contato.y - 6.0), guarda)
 	if alvo == 1 and bool(e.get("opp_block", false)):
-		_sinal_adversario("block")  # a passiva dele segurou: AGUENTOU! / NÃO CAIU / ESCAPOU!
+		_sinal_adversario("block", str(e.get("opp_block_type", _passiva)))  # a passiva dele segurou: AGUENTOU! / NÃO CAIU / ESCAPOU! (8b1: pelo jeito travado)
 
 	# Barra de vida de quem apanhou.
 	var pct := clampf(float(e.life_pct_after), 0.0, 1.0)
@@ -1478,6 +1506,8 @@ func _acertou(e: Dictionary) -> void:
 	if tipo == "crit":
 		_tremer(2, 0.2)
 		_flash_tela(0.32)
+		if _telao != null:
+			_telao.replay(contato)  # replay de TV no impacto
 		_lampada.tocar([1, 0, 1, 0], 10.0)
 		_publico_cheer(true)
 		_congelar(0.07, 0.05)  # o impacto "pesa": os dois lutadores congelam um instante
@@ -1698,6 +1728,8 @@ func _chao(i: int) -> void:
 	_lampada.tocar([1, 0, 1, 0], 8.0)
 	_publico_cheer(true)
 	_banner_ko_mostrar(str(luta.result.get("finish", "")))
+	if _telao != null:
+		_telao.replay((l.base as Vector2) + Vector2(0, -22))  # replay da queda
 	var est: AnimSprite = l["estrelas"]
 	var ko_cab := _vetor(UiTema.manifest().get("fight_layout", {}).get("ko_head_point", [-36, -12]))
 	if frente:
@@ -1894,9 +1926,11 @@ func _sinal_pequeno(chave: String) -> void:
 
 ## Sinal pequeno sobre a cabeça dele (1x, pivô no meio, 10 px para cima em 0,6 s). Os números de dano que estiverem na área somem
 ## (o sinal lê limpo, como os letreiros do fim). Sem a imagem, um número de aviso de texto.
-func _sinal_adversario(chave: String) -> void:
+func _sinal_adversario(chave: String, trava: String = "") -> void:
 	if _pre != "" or _outro != 0:
 		return
+	if trava != "" and _opp_sinais.has("block:" + trava):
+		chave = "block:" + trava  # 8b1: o sinal do jeito que a trava segurou
 	var sp: Sprite2D = _opp_sinais.get(chave)
 	if sp == null:
 		var texto := str(_opp_pass.get("block_text", "")) if chave == "block" else \
