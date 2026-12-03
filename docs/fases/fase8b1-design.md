@@ -7,6 +7,14 @@ adversário, James Blindado) e `fase8a2-design.md` (centro).
 Simulador: `tools/sim/fase8b1_sim.py` (roda em cima do `fase8a2_sim.py`; **só acrescenta**). Dados gravados: `data/league_national.json`
 (novo). Casos exatos: `tests/data/fase8b1_casos.json` (192). **[ROT]** = nome ou texto provisório (Roteirista).
 
+> **Remedido em 2026-12-03, com o P1d.** A medida de 2026-11-27 usava o robô da 8a2 (antes do Polimento 1). Agora o
+> `fase8b1_sim.py` roda por padrão em cima do jogo de hoje (`SIM_BASE8B=p1d`: `polimento1d_sim` → `polimento1c_sim` →
+> `polimento1_sim` → `ronda2a_sim`, importados depois dos remendos da liga), com o robô do P1d nos modos `fim_meio` (jogador ótimo,
+> compra no meio) e `sala_p1c` (só abre a árvore na sala). `SIM_BASE8B=8a2` refaz a medida antiga. **O que mudou:** só o
+> **campeão nacional**, de 1,95B/1,95B/3,5B (7,4B) para **2,4B/2,4B/4,4B (9,2B)**. Nacional 1, Nacional 2, James, dias, prêmios,
+> travas e todos os textos do Roteirista ficam como estão. As seções marcadas "(remedido 2026-12-03, com o P1d)" trazem os números
+> novos.
+
 ## 0. A ideia em uma frase
 Quem vence o James regional (Cinturão do Vale) muda para o centro, e **do centro sai a liga nacional**: 4 lutas na arena nacional. Os 2
 nacionais travam os 2 jeitos que a liga regional deixou livres (Contragolpista e Canela); o **James preparado** volta estudando o jeito com
@@ -18,9 +26,11 @@ que a escola o venceu da última vez; o **campeão nacional** "lê todo mundo" u
 | 11 | `opp_nac_1` | Nacional 1 | RESISTENTE | 300M / 250M / 700M | 1,25B | `adv_cold_read` [ROT] | **Contragolpista**: o K.O. de contragolpe ×0,25 |
 | 12 | `opp_nac_2` | Nacional 2 | FORTE | 900M / 500M / 1,2B | 2,6B | `adv_oak_leg` [ROT] | **Canela**: o chute rodado derruba ×0,25 |
 | 13 | `opp_james_nac` | James Blindado (preparado) | RESISTENTE | 500M / 1,6B / 2,3B | 4,4B | `adv_blindado_study` | guarda do 1º round (×0,6) **+ a trava do jeito que ele estudou** |
-| 14 | `opp_nac_champ` | Campeão nacional | EQUILIBRADO | 1,95B / 1,95B / 3,5B | 7,4B | `adv_champion` [ROT] | **todos os 6 jeitos ×0,5** no golpe que decide |
-Para comparar: James regional 560M; Apagão 2,5B. Ao chegar no centro o robô tem ~0,5B de atributos, e cresce ~0,2–0,3B por minuto (Boxe e
-Muay Thai) ou ~0,6–0,9B por minuto (Jiu-jitsu) (§8).
+| 14 | `opp_nac_champ` | Campeão nacional (Aurélio Soberano) | EQUILIBRADO | **2,4B / 2,4B / 4,4B** | **9,2B** | `adv_champion` [ROT] | **todos os 6 jeitos ×0,5** no golpe que decide |
+Nomes do Roteirista (cc4b9e9): Nacional 1 = Teodoro Lince, Nacional 2 = Orlando Jequitibá, campeão = Aurélio Soberano.
+Para comparar: James regional 560M; Apagão 2,5B. Ao chegar no centro o robô tem ~0,5B de atributos e, com o P1d, **as 3 artes crescem
+parecido**: ~8B aos 20 min na 1ª campanha a 4/s, ~11B na 3ª (§8). **(remedido 2026-12-03, com o P1d:** campeão 7,4B → 9,2B; antes o
+Jiu-jitsu crescia ~2,5× mais que as outras artes no centro, e isso acabou com o P1b/P1d.)
 
 ## 1. Como a liga abre
 - A escada passa a ser `opponents.json` (6) + `league_regional.json` (4) + **`league_national.json` (4)**, nessa ordem. O índice só cresce:
@@ -161,149 +171,171 @@ Tom (escopo): continua arrogante, agora "levando a sério". O respeito é da 8b2
 ## 8. Números de referência (curva)
 Robô padrão da 8a2 (calendário, Legado, hall, centro; antes da data só luta no VERDE, no dia luta no AMARELO e passa o posto no VERMELHO),
 agora mudando para o centro **na hora** em que vence o James e seguindo o calendário nacional.
-Ao chegar no centro (todas as combinações): ~0,5B de atributos. Crescimento medido (`sonda`, mediana, 4/s, campanha do 1º Vale → 2 depois):
-| Minutos no centro | 0 | 8 | 16 | 25 | 34 |
+**(remedido 2026-12-03, com o P1d)** Robô do P1d (`fim_meio`), mudando para o centro na hora em que vence o James. Ao chegar no
+centro (todas as combinações): ~0,5B de atributos. Crescimento medido (`sonda` com `SIM_SONDA_IMAX=6`, 12 jogadores × 13 campanhas,
+mediana, F+A+R), na campanha do 1º Vale → 2 campanhas depois → 5+ depois:
+| 4/s, minutos no centro | 0 | 8 | 15 | 20 | 30 |
 |---|---|---|---|---|---|
-| Boxe Mão rápida | 0,55B | 1,9 → 2,4B | 3,8 → 5,2B | 6,0 → 8,2B | 8,5 → 11,6B |
-| Jiu-jitsu Por cima | 0,52B | 4,4 → 6,1B | 9,4 → 13,2B | 15,3 → 22,0B | 21,7 → 31,5B |
-| Muay Thai Clinch | 0,50B | 1,5 → 2,1B | 3,0 → 4,6B | 4,8 → 7,7B | 6,9 → 10,8B |
-O Jiu-jitsu cresce **~2,5× mais** no centro: o bônus da equipe da arte multiplica os Alunos da Raízes (8a2 §7.1, "×11–12 aos 10 min"). A
-diferença entre a campanha do 1º Vale e as seguintes (+30–40%) é a região CENTRO comprada depois da 1ª mudança. Depois dela, a linhagem
-não cresce mais entre campanhas (a árvore está cheia até a 8b2).
+| Boxe Mão rápida | 0,53B | 2,6 → 3,3 → 3,6B | 5,5 → 7,9 → 8,7B | 8,1 → 10,8 → 12,5B | 13,2 → 18,0 → 20,6B |
+| Jiu-jitsu Por cima | 0,49B | 1,3 → 2,9 → 3,2B | 2,4 → 6,8 → 8,0B | 3,2 → 10,4 → 11,7B | 5,6 → 18,1 → 20,1B |
+| Muay Thai Clinch | 0,49B | 1,3 → 3,0 → 3,7B | 2,6 → 7,1 → 9,5B | 3,5 → 10,7 → 13,6B | 6,3 → 18,6 → 22,9B |
+| **3/s** Boxe Mão rápida | 0,54B | 1,9 → 2,6 → 3,1B | 3,6 → 5,5 → 7,1B | 5,0 → 8,0 → 10,5B | 9,1 → 13,0 → 17,7B |
+- **As artes crescem igual no centro** (a 2 campanhas do Vale, 4/s, 20 min: 10,4–10,8B nas 3). O Jiu-jitsu deixou de crescer ~2,5× mais:
+  é o D1 do P1b (bônus da equipe do JJ refeito) somado à equipe nova do P1d (Parceiro, reforços, Megafone, Metrônomo 6–8).
+- **Dentro da campanha o robô cresce muito** (~×2,5 entre 10 e 20 min; ~×1,6 entre 20 e 30), **entre campanhas, pouco** (+30–40% a 4/s,
+  +60–75% a 3/s, do Vale até 5 campanhas depois): a árvore do P1d ainda dá o que comprar, mas o grosso já vem na 1ª e 2ª campanha.
+  Consequência para o campeão: o limiar vira um "degrau" — 20% mais forte já empurra 1 campanha; 50% mais forte mura o 3/s (§9.1).
 
 ## 9. Medidas (simulador)
-Comandos (Python do Blender com `-I`): `fase8b1_sim.py campanha` (16 jogadores × 12 campanhas por linha, `SIM_CACHE8B` guarda os
-estados das lutas), depois `trava saida honesta exportar` com o mesmo cache, `ident` (`SIM_NI=11 SIM_K8B=7`), `teto` e `chefe` (§10).
+**(remedido 2026-12-03, com o P1d)** Comandos (Python do Blender com `-I`, base `p1d`): `SIM_N8B=16 SIM_K8B=14 SIM_MODO8B=fim_meio
+SIM_CACHE8B=... fase8b1_sim.py campanha` e o mesmo com `SIM_MODO8B=sala_p1c`; depois `trava saida honesta exportar` com o cache do
+`fim_meio`; `ident` (`SIM_NI=11 SIM_K8B=8`); `teto` (`SIM_STUDY=own SIM_NF=12`) e `chefe` (`SIM_NC=11 SIM_KC=14`) (§10). As tabelas
+abaixo são todas da base `p1d`; a medida de 2026-11-27 (robô da 8a2) fica citada só para comparar.
 **Robô e o James:** o robô nunca troca de combinação. Então, da 2ª campanha nacional em diante, o James **sempre** estudou o jeito dele
 (o pior caso: quem não muda). Na 1ª, só a guarda (16 de 16 linhagens em todas as linhas).
 
 ### 9.1 Como cheguei aos números
+Medida de 2026-11-27 (robô da 8a2):
 | Versão | Nac 1 / Nac 2 / James / campeão (total) | Dias | O que deu |
 |---|---|---|---|
 | 1ª | 1,6B / 3,2B / 5,2B / 11,5B | 16/16/18/22 | campeão **nunca** vencido por Boxe e Muay Thai; JJ em 0–1 campanha; tempo morto 11:48 |
 | 2ª | 1,25B / 2,6B / 4,4B / 8,4B | 16/16/18/22 | Boxe 1, MT 2, JJ 0 campanhas depois do Vale (4/s); tempo morto 10:32–10:55 (passa de 10) |
 | 3ª | idem / **8,0B** | **16/16/18/18** | tempo morto ≤ 9:47; mas MT 3/s quase murado (14 de 16 nunca; melhor tática no treino mediano 8–37% para MT e Contragolpista) |
-| **final** | **1,25B / 2,6B / 4,4B / 7,4B** | **16/16/18/18** | tabelas abaixo |
-A forma do adversário (mais força, agilidade ou resistência) e as travas mudam o limiar de 50% em só ±10% (sonda `probe`). O que separa
-as combinações no centro é a **economia** (§8): nenhum adversário da liga consegue igualar um Jiu-jitsu que cresce 2,5× mais rápido.
+| final de 11-27 | 1,25B / 2,6B / 4,4B / 7,4B | 16/16/18/18 | 4/s: 204–303 min (48%); 3/s: 235–396 min (69%); JJ 0 campanhas, MT 2–4 |
 
-### 9.2 Ritmo e equilíbrio (critério 5; `campanha`)
-| Combinação | cps | 1º Vale (campanha) | **1º cinturão nacional: mediana** / média / p90 | **Campanhas do 1º Vale ao 1º nacional** (med; p90; distribuição 0/1/2/3/4/5/6+) | Nunca em 12 | Prévia na luta contra o campeão (med) | Fins no centro (os 3 mais comuns) |
+**Remedição de 2026-12-03 (robô do P1d; só o campeão muda; mediana por linha, `fim_meio` salvo indicação):**
+| Campeão (total) | Jogadores | Campanhas do 1º Vale ao 1º nacional (med, 4/s; 3/s) | Diferença entre as 6 (4/s; 3/s) | Tempo morto no centro | O que deu |
+|---|---|---|---|---|---|
+| 7,4B (o de 11-27) | 16 | **1–3; 0–1** (10 de 12 linhas em 0–1) | 20%; 17% (`sala_p1c` 12%; 16%) | p90 ≤ 7:29 | equilíbrio quase cumprido, mas a liga **acaba na mesma campanha do Vale ou na seguinte**: meio do jogo comprimido (o alerta do Diretor no P1d) |
+| 8,9B (×1,2) | 12 | 1–3; 1–3 | 24%; 26% | p90 ≤ 8:50 | quase todas em 2 |
+| **9,2B (final)** | 16 | **1–3; 2–3** (`sala_p1c` 1–2; 1–3) | **28%; 17%** (`sala_p1c` **16%; 14%**) | p90 ≤ 8:50 (máx. 9:47) | tabelas abaixo |
+| 9,6B (×1,3) | 12 | 1–3; 2–4 | 27%; 18% | p90 ≤ 9:05 (máx. 10:43) | JJ Finalização 3/s: 3 de 12 nunca |
+| 11,1B (×1,5) | 12 | 2–5; 4–6 | 27%; 30% | p90 até **10:14** (falha) | 3/s: 2–4 de 12 nunca por linha |
+| 14,8B (×2) | 12 | 5–nunca; nunca | — | p90 até 10:56 (falha) | mura: 3/s 9–12 de 12 nunca |
+O degrau do §8 explica a escolha: o campeão é vencido perto da data dele (~20–25 min de centro), e entre campanhas o robô cresce pouco.
+**9,2B** é o mais forte que põe a mediana em **2** sem passar do tempo morto e sem murar ninguém (o pior "nunca em 14" é 3 de 16).
+
+### 9.2 Ritmo e equilíbrio (critério 5; `campanha`) (remedido 2026-12-03, com o P1d)
+Modo `fim_meio`, 16 jogadores × 14 campanhas por linha. "Prévia" = a mostrada na luta contra o campeão (mediana).
+| Combinação | cps | 1º Vale (campanha) | **1º cinturão nacional: mediana** / média / p90 | **Campanhas do 1º Vale ao 1º nacional** (med; p90; distribuição 0/1/2/3/4/5/6+) | Nunca em 14 | Prévia (campeão) | Fins no centro (os 3 mais comuns) |
 |---|---|---|---|---|---|---|---|
-| Boxe Mão rápida | 4 | 6 | **231:28** / 227:42 / 297:06 | **1**; 2; 8/6/2/0/0/0/0 | 0 | 91% | campeão 82, perdeu p/ campeão 8, perdeu p/ Nac 2 5 |
-| Boxe Contragolpista | 4 | 5 | **272:00** / 265:04 / 331:49 | **1**; 4; 5/4/4/1/1/0/0 | 1 | 90% | campeão 59, perdeu p/ campeão 16, Nac 2 6 |
-| JJ Finalização | 4 | 6 | **219:50** / 217:58 / 258:28 | **0**; 2; 12/2/1/1/0/0/0 | 0 | 93% | campeão 68, perdeu p/ campeão 9, James 4 |
-| JJ Por cima | 4 | 6 | **204:25** / 193:59 / 236:14 | **0**; 2; 13/1/1/1/0/0/0 | 0 | 94% | campeão 88, Nac 2 4, campeão 4 |
-| MT Canela | 4 | 6 | **288:33** / 285:36 / 353:55 | **2**; 7; 0/7/6/0/1/0/1 | 1 | 91% | campeão 47, passou no campeão 12, James 9 |
-| MT Clinch | 4 | 7 | **302:52** / 292:03 / 333:26 | **1**; 3; 0/12/1/2/0/0/0 | 1 | 91% | campeão 47, passou no campeão 16, James 5 |
-| Boxe Mão rápida | 3 | 6 | **309:25** / 306:30 / 370:11 | **2**; 3; 2/6/5/3/0/0/0 | 0 | 90% | campeão 62, Nac 2 10, campeão 10 |
-| Boxe Contragolpista | 3 | 7 | **350:37** / 353:54 / 414:11 | **2**; 5; 0/6/4/3/0/3/0 | 0 | 81% | campeão 35, perdeu p/ campeão 21, passou 13 |
-| JJ Finalização | 3 | 7 | **241:32** / 250:50 / 311:43 | **0**; 1; 11/4/1/0/0/0/0 | 0 | 93% | campeão 62, James 6, campeão 5 |
-| JJ Por cima | 3 | 7 | **234:39** / 237:26 / 308:14 | **0**; 2; 13/1/1/0/1/0/0 | 0 | 93% | campeão 69, James 6, campeão 4 |
-| MT Canela | 3 | 7 | **395:42** / 381:15 / 441:41 | **4**; nunca; 0/2/1/4/2/0/0 | 7 | 68% | campeão 19, passou 16, perdeu p/ campeão 13 |
-| MT Clinch | 3 | 8 | **349:58** / 363:32 / 498:27 | **3**; nunca; 0/2/2/5/1/0/0 | 6 | 72% | passou 17, campeão 17, perdeu p/ campeão 14 |
-| **Diferença entre as 6** | | | **4/s: 204–303 (48%) · 3/s: 235–396 (69%)** | **4/s: 0 a 2 · 3/s: 0 a 4** | | | |
-("Nunca em 12" do Muay Thai a 3/s: o 1º Vale dele sai na campanha 7–8, então sobram só 4–5 campanhas no simulador; 6–7 de 16 não
-fecharam até a 12ª.)
-- **Campanhas depois do 1º Vale (meta 2–4):** cumprida no **Muay Thai** (2–4) e no **Boxe a 3/s** (2). O **Boxe a 4/s** e o **Muay Thai
-  Clinch a 4/s** dão 1. O **Jiu-jitsu dá 0** em todas as linhas: ele vence o campeão já na campanha do 1º Vale.
-- **Equilíbrio (meta ≤ 15%):** **não cumpre** (48% a 4/s, 69% a 3/s). É a economia do centro (§8), não a liga: o Jiu-jitsu chega ao
-  campeão com ~2,5× os atributos do Muay Thai. Ver a decisão **D1**.
-- **Quando cada luta vira vencível** (1ª campanha, contada a partir da do 1º Vale = 1, em que o robô lutou com ≥ 50% na prévia; mediana):
-  Nacional 1, Nacional 2 e James = **1** em todas as linhas (p75 1–3). Campeão: **JJ 1** (todas), **Boxe 4/s 1–2**, **Boxe 3/s 2–3**, **MT 4/s
-  2–3**, **MT 3/s 4**. O robô chega no campeão aos **15 min** de centro no JJ e aos **26–32 min** no Boxe e no Muay Thai.
-- **Onde cada um empaca:** o Contragolpista no **campeão** (perde 16–21 vezes: a trava ×0,5 no contragolpe pesa mais nele, que já tinha
-  passado pelo Nacional 1); o Muay Thai no **campeão** (passa o posto no vermelho) e no James estudado; o Jiu-jitsu quase não empaca.
-### 9.3 Nunca imbatível (critério 4; `saida`)
+| Boxe Mão rápida | 4 | 6 | **199:09** / 202:33 / 242:18 | **2**; 6; 3/3/7/1/0/0/1 | 1 | 90% | campeão 79, perdeu p/ Nac 2 10, Nac 1 9 |
+| Boxe Contragolpista | 4 | 5 | **224:53** / 229:16 / 301:54 | **2**; 4; 3/2/5/3/2/0/1 | 0 | 90% | campeão 62, perdeu p/ campeão 17, Nac 1 11 |
+| JJ Finalização | 4 | 7 | **239:54** / 239:22 / 296:31 | **1**; 5; 3/6/4/1/0/2/0 | 0 | 91% | campeão 40, perdeu p/ James 8, Nac 2 7 |
+| JJ Por cima | 4 | 5 | **238:45** / 232:10 / 292:35 | **2**; 5; 2/3/5/4/0/2/0 | 0 | 90% | campeão 62, perdeu p/ James 10, campeão 8 |
+| MT Canela | 4 | 6 | **188:06** / 209:34 / 269:47 | **3**; 5; 2/4/2/3/3/1/0 | 1 | 91% | campeão 61, perdeu p/ Nac 2 11, James 11 |
+| MT Clinch | 4 | 4 | **201:42** / 207:47 / 253:32 | **2**; 3; 2/5/6/2/0/0/1 | 0 | 90% | campeão 58, passou no campeão 10, Nac 2 9 |
+| Boxe Mão rápida | 3 | 6 | **255:45** / 247:03 / 297:08 | **2**; 4; 3/5/5/1/1/0/1 | 0 | 90% | campeão 76, Nac 2 8, passou no campeão 7 |
+| Boxe Contragolpista | 3 | 5 | **295:08** / 280:05 / 321:42 | **3**; 8; 0/3/5/2/2/1/2 | 1 | 90% | campeão 50, perdeu p/ campeão 15, passou 11 |
+| JJ Finalização | 3 | 7 | **253:04** / 253:36 / 296:33 | **2**; nunca; 3/3/4/0/1/0/2 | 3 | 91% | campeão 44, Nac 2 9, campeão 9 |
+| JJ Por cima | 3 | 8 | **265:17** / 266:41 / 301:52 | **2**; 5; 0/7/3/4/0/1/0 | 1 | 90% | campeão 48, passou 10, campeão 9 |
+| MT Canela | 3 | 7 | **275:06** / 260:34 / 344:04 | **2**; nunca; 3/2/6/0/0/1/2 | 2 | 90% | campeão 45, James 8, Nac 1 7 |
+| MT Clinch | 3 | 8 | **268:38** / 269:31 / 330:44 | **2**; 5; 3/5/1/3/2/1/1 | 0 | 90% | campeão 51, passou 9, Nac 2 8 |
+| **Diferença entre as 6** | | | **4/s: 188–240 (28%) · 3/s: 253–295 (17%)** | **4/s: 1 a 3 · 3/s: 2 a 3** | | | |
+**Modo `sala_p1c`** (o jogador que só abre a árvore na sala; 16 × 14): 1º nacional **4/s 200–231 min (16%)**, **3/s 255–289 min (14%)**;
+campanhas do 1º Vale ao 1º nacional (med) 4/s 2/1/1/2/2/2 e 3/s 1/3/2/2/1/2 (mesma ordem da tabela); "nunca em 14": 0–1 por linha.
+- **Campanhas depois do 1º Vale (meta 2–4): cumprida na mediana geral (2)**; 10 de 12 linhas do `fim_meio` em 2–3; JJ Finalização 4/s
+  dá 1. No `sala_p1c` metade das linhas dá 1 (o jogador da sala compra menos nó no meio e vence o Vale mais tarde, perto do campeão).
+- **Equilíbrio (meta ≤ 15%): quase.** `sala_p1c` 16% / 14%; `fim_meio` 28% / 17%. A 4/s `fim_meio` a ponta rápida é o MT Canela
+  (188 min, que já vence o Vale cedo e com dispersão grande: 184–217 min entre as rodadas de 12–16 jogadores); sem ele as outras 5 ficam a
+  20%. **Já não é o Jiu-jitsu** que leva antes: ele agora é o mais lento a 4/s (JJ Finalização 240 min). Ver D1.
+- **1º James e Apagão do robô de hoje** (com a liga): 1º Kid na campanha 2 (JJ Por cima 3/s: 5), 1º James na **4ª–8ª**, Apagão abre na
+  **7ª–8ª** e é vencido na **7ª–8ª** em todas as linhas e nos 2 modos.
+- **Quando cada luta vira vencível** (1ª campanha, contada a partir da do 1º Vale = 1, em que a prévia deu ≥ 50%; mediana): Nacional 1,
+  Nacional 2 e James = **1** em todas as linhas. Campeão: **2–3** (MT Canela 4/s: 4). O robô chega no campeão aos **19–25 min** de centro.
+- **Onde cada um empaca:** no **campeão** (perde ou passa o posto 10–26 vezes por linha); o Contragolpista é quem mais perde para ele
+  (15–17), o JJ Finalização e o MT empacam um pouco no James estudado (8–11).
+
+### 9.3 Nunca imbatível (critério 4; `saida`) (remedido 2026-12-03, com o P1d)
 Treino de referência = mediana dos atributos que os robôs daquela combinação tinham **ao lutar** com aquele adversário (quem passou o posto
 fica fora, como na 8a1). James com o **seu** jeito estudado. Melhor tática (e, entre parênteses, no treino mediano de todos os robôs):
 | | Mão rápida | Contragolpista | Finalização | Por cima | Canela | Clinch |
 |---|---|---|---|---|---|---|
-| Nacional 1 | 98% A (94%) | 96% A (72%) | 100% A (80%) | 98% A (98%) | 93% A (88%) | 87% D (72%) |
-| Nacional 2 | 94% A (78%) | 92% C (62%) | 99% A (72%) | 98% A (90%) | 87% A (71%) | 76% D (65%) |
-| James preparado | 99% D (54%) | 100% A (68%) | 95% A (88%) | 96% A (82%) | 93% A (78%) | 91% A (52%) |
-| Campeão | 91% A (76%) | 81% A (69%) | 93% A (82%) | 93% A (91%) | 88% A (91%) | 72% D (58%) |
-**Todas ≥ 72%** (meta ≥ 50%). Contra o James que estudou a Mão rápida, a melhor tática vira o **Defensivo** (99%): a trava fecha o K.O. de
-embalo, e a saída é mudar de tática — o "vou mudar e passar por cima dele" dentro da mesma luta.
+| Nacional 1 | 94% A (90%) | 91% A (65%) | 90% A (76%) | 86% A (97%) | 90% A (84%) | 80% D (66%) |
+| Nacional 2 | 91% A (78%) | 90% C (66%) | 88% A (72%) | 86% A (90%) | 86% A (72%) | 74% D (67%) |
+| James preparado | 93% A (52%) | 92% A (66%) | 91% A (88%) | 92% A (82%) | 92% A (78%) | 90% A (52%) |
+| Campeão | 90% A (68%) | 90% A (55%) | 88% A (44%) | 90% A (68%) | 89% A (76%) | 81% A (42%) |
+**Todas ≥ 74%** no treino de quem luta com ele (meta ≥ 50%). Entre parênteses (o treino mediano de **todas** as combinações juntas, que
+não é o critério), o campeão fica abaixo de 50% para JJ Finalização (44%) e MT Clinch (42%): eles chegam nele com mais treino que a
+mediana geral, porque as travas ×0,5 da finalização e do clinch pesam mais neles. Registrado; não muda o critério.
 
-### 9.4 Quanto cada passiva tira (`trava`, no treino mediano × 0,85, melhor tática com / sem)
+### 9.4 Quanto cada passiva tira (`trava`, no treino mediano × 0,85, melhor tática com / sem) (remedido 2026-12-03, com o P1d)
 | Adversário | Mão rápida | Contragolpista | Finalização | Por cima | Canela | Clinch |
 |---|---|---|---|---|---|---|
 | Nacional 1 (contragolpe) | 0 | **−7** | 0 | 0 | 0 | 0 |
-| Nacional 2 (rodado) | 0 | 0 | 0 | 0 | **−10** | 0 |
-| James: **estudou o seu** / só a guarda / sem passiva | 16 / 24 / 57% (**−41**) | 26 / 33 / 46% (**−20**) | 55 / 67 / 80% (**−25**) | 50 / 70 / 82% (**−31**) | 42 / 48 / 58% (**−16**) | 23 / 67 / 80% (**−57**) |
-| Campeão (todos ×0,5) | −6 | −9 | −9 | −24 | −6 | −14 |
-- Os 2 nacionais tiram pouco (−7, −10): o K.O. de contragolpe e o rodado são uma parte menor das vitórias, e quem chega neles já está
-  forte. O sinal na tela (§3.1) é o que faz a trava "aparecer". Alavanca, se o dono quiser mais: ×0 (só dado).
-- **O James estudado é o degrau que se sente:** tira 16–57 pontos de quem repete o jeito; quem mudou de jeito ganha **6–44 pontos** de
-  volta (a coluna "só a guarda"). Isso é a escolha do escopo, e a prévia diz qual é.
-- O campeão tira um pouco de todos (−6 a −24): ninguém tem o seu jeito livre contra ele.
+| Nacional 2 (rodado) | 0 | 0 | 0 | 0 | **−12** | 0 |
+| James: **estudou o seu** / só a guarda / sem passiva | 13 / 22 / 55% (**−42**) | 24 / 30 / 45% (**−21**) | 36 / 56 / 70% (**−34**) | 32 / 53 / 70% (**−38**) | 40 / 46 / 57% (**−17**) | 22 / 65 / 78% (**−56**) |
+| Campeão (todos ×0,5) | −6 | −3 | −11 | −23 | −8 | −17 |
+- Igual à medida de 11-27 na forma: os 2 nacionais tiram pouco (−7, −12), o James estudado é o degrau que se sente (−17 a −56), e quem
+  **mudou de jeito** ganha **6–43 pontos** de volta (coluna "só a guarda"). O campeão tira um pouco de todos (−3 a −23).
 
-### 9.5 Prévia honesta (critério 4; `honesta`, 1.000 lutas por adversário e combinação, atributos reais × 0,6..1,4, tática sorteada)
+### 9.5 Prévia honesta (critério 4; `honesta`, 1.000 lutas por adversário e combinação, atributos reais × 0,6..1,4, tática sorteada) (remedido 2026-12-03, com o P1d)
 | Adversário | Mostrada (média das 6) | Real | Diferença | Pior combinação |
 |---|---|---|---|---|
-| Nacional 1 | 64,3% | 64,4% | +0,1 | Contragolpista +1,9 |
-| Nacional 2 | 62,7% | 63,3% | +0,6 | Contragolpista +1,9 |
-| James preparado (estudou o seu jeito) | 59,5% | 59,0% | −0,5 | Finalização −1,4 |
-| Campeão | 56,5% | 56,6% | +0,1 | Contragolpista +2,1 |
-**Pior combinação isolada: 2,1 pontos** (meta ±5). Tela **8,0–19,0 s** em todas.
+| Nacional 1 | 59,1% | 59,0% | −0,0 | Mão rápida +1,2 |
+| Nacional 2 | 59,8% | 60,3% | +0,5 | Contragolpista +2,6 |
+| James preparado (estudou o seu jeito) | 57,5% | 57,1% | −0,4 | Contragolpista +1,6 |
+| Campeão | 55,8% | 56,4% | +0,6 | Contragolpista +2,0 |
+**Pior combinação isolada: 2,6 pontos** (meta ±5). Tela **8,0–19,0 s** em todas.
 
-### 9.6 Metas de pé
-| Meta | Medido |
+### 9.6 Metas de pé (remedido 2026-12-03, com o P1d)
+| Meta | Medido (`fim_meio`; `sala_p1c`) |
 |---|---|
-| Tempo morto no centro ≤ 10 min | p90 **4:01–9:24** (máximo 9:54, MT Clinch 3/s); antes do centro p90 5:31–8:02 (igual à 8a2) |
+| Tempo morto no centro ≤ 10 min | p90 **6:23–8:50** (máximo 9:47, Boxe Contragolpista 3/s); antes do centro p90 4:15–6:38 |
 | Luta 8–20 s | 8,0–19,0 s |
-| 1 clique ≥ 25% da renda/s no cinturão nacional | **97–122%** (mediana), mínimo 95% |
-| Tempo no centro por campanha | 11–14 min (JJ) a 22–29 min (Boxe e MT), mediana; p90 ≤ 34 min |
-| Legado por campanha com a liga (mediana, campanhas depois do 1º nacional) | ~14–35 mil (sem destino até a região ELITE da 8b2) |
+| 1 clique ≥ 25% da renda/s no cinturão nacional | **67–194%** (mediana; JJ 67%, Boxe 152%, MT 190–194%), mínimo 65% |
+| Tempo no centro por campanha | mediana 13–20 min; p90 ≤ 26:33 |
+| Legado por campanha com a liga (mediana, campanhas depois do 1º nacional) | ~4–36 mil (sem destino até a região ELITE da 8b2) |
 | 1ª carreira, cinturão amador, Kid, Cinturão do Vale | iguais (§9.7) |
 
-### 9.7 Nada muda até a chegada ao centro (`ident`)
-Sem e com a liga nacional, 11 jogadores × 6 combinações × 4 e 3/s (até a campanha 7): **132 de 132 jogadores iguais**, **5.412 lutas
-comparadas** (todas as campanhas antes da do 1º Vale e, nela, todas as lutas até a vitória sobre o James, inclusive). Depois da chegada
-ao centro, todas as campanhas mudam (é a liga agindo).
+### 9.7 Nada muda até a chegada ao centro (`ident`) (remedido 2026-12-03, com o P1d)
+Sem e com a liga nacional, robô do P1d (`fim_meio`), 11 jogadores × 6 combinações × 4 e 3/s (até a campanha 8): **132 de 132 jogadores
+iguais**, **4.975 lutas comparadas** (todas as campanhas antes da do 1º Vale e, nela, todas as lutas até a vitória sobre o James,
+inclusive). Depois da chegada ao centro quase todas as campanhas mudam (é a liga agindo). (Medida de 11-27, robô da 8a2: 132 de 132,
+5.412 lutas.)
 
 ## 10. Pendências da 2a2 que entram aqui
-### 10.1 `ronda2a_sim.py chefe` refeito, com a liga nacional (D6 da 2a1; "Fica para depois" da 2a2)
-Rodado por `fase8b1_sim.py chefe` (importa o `ronda2a_sim` **depois** dos remendos da liga: a Ronda roda em cima da liga nacional), com o
-Apagão dos dados (0,8× = 420M/840M/1,24B), 11 jogadores × 14 campanhas por linha, robô médio na Ronda, briga com ≥ 50%.
-| Medida (132 linhagens) | 2a2 (sem a liga, 144 linhagens) | **8b1 (com a liga)** |
-|---|---|---|
-| Chefe abre (campanha, mediana; p25–p75) | 8 (7–10) | **8 (7–10)** |
-| 1ª vitória (campanha) | 8 (7–10) | **8 (7–10)** |
-| Noites abertas até vencer (mediana; p25–p75) | 2 (1–9) | **2 (1–3)** |
-| Vence na 1ª noite aberta (meta ≤ 35%) | 34% | **32%** |
-| Linha mais lenta (1ª vitória, mediana; meta ≤ 11) | 11 (MT Clinch 3/s) | **9** (Boxe Contragolpista, JJ Por cima 3/s, MT Canela 4/s, MT Clinch 3/s) |
-| Nunca até a 14ª (meta ≤ 10%) | 4% | **0%** |
-| Prévia na noite em que abre (mediana; p25–p75) | 4% (0–98) | 2% (0–96) |
-| Desafio "ANTES DO APAGÃO" por tentativa (meta ≤ 20%) | 13% | **14%** (672 tentativas) |
-| Raro feito até a 14ª | 70 de 138 | 95 de 132 (campanha 10, 4ª tentativa) |
-- **Os critérios do Produtor seguem como na 2a2:** (b) 32% ≤ 35%, (c) todas as linhas até a campanha 9, (d) 0% nunca; o (a) continua
-  falhando como aprovado (vence na mesma campanha em que abre, na 2ª noite). O desafio fica em 14% ≤ 20%.
-- **O chefe ficou um pouco mais fácil para quem demora:** a campanha com a liga nacional é mais longa (mais capuzes) e o discípulo cresce
-  muito no centro, então as noites depois do James pegam um vulto mais forte. O cartão do chefe abre na mesma campanha (é a lenda que manda),
-  mas as últimas linhas vencem 2 campanhas antes e ninguém fica sem vencer. **Recomendo não mexer** no Apagão: a revisão da 2a2 já
-  aceitou a curva "mais fácil que o (a)"; reavaliar só se os testadores acharem o chefe de graça.
+### 10.1 `ronda2a_sim.py chefe` refeito, com a liga nacional (D6 da 2a1; "Fica para depois" da 2a2) (remedido 2026-12-03, com o P1d)
+Rodado por `fase8b1_sim.py chefe` na base `p1d` (a Ronda, o P1d e o limiar do Apagão do P1d — 1 cinturão regional e lenda ≥ 100 — em cima
+da liga nacional), Apagão dos dados (420M/840M/1,24B), 11 jogadores × 14 campanhas por linha, robô médio na Ronda, briga com ≥ 50%,
+modo `fim` do P1c (o do `ronda2a_sim`). Para separar o efeito do campeão novo, a mesma corrida com o campeão antigo (7,4B):
+| Medida (132 linhagens) | 8b1 de 11-27 (robô 8a2) | **hoje, campeão 9,2B** | hoje, campeão 7,4B |
+|---|---|---|---|
+| Chefe abre (campanha, mediana; p25–p75) | 8 (7–10) | **8 (7–9)** | 8 (7–9) |
+| 1ª vitória (campanha) | 8 (7–10) | **8 (7–9)** | 8 (7–9) |
+| Noites abertas até vencer (mediana; p25–p75) | 2 (1–3) | **2 (1–5)** | 2 (1–5) |
+| Vence na 1ª noite aberta (meta ≤ 35%) | 32% | **40%** | 37% |
+| Linha mais lenta (1ª vitória, mediana; meta ≤ 11) | 9 | **8** | 9 |
+| Nunca até a 14ª (meta ≤ 10%) | 0% | **1%** (131 de 132) | 1% |
+| Desafio "ANTES DO APAGÃO" por tentativa (meta ≤ 20%) | 14% | **14%** (663 tentativas) | 13% |
+| Raro feito até a 14ª | 95 de 132 | 96 de 132 | 79 de 132 |
+Nos modos do P1c com a liga (`campanha`, §9.2): Apagão abre na **7ª–8ª** e é vencido na **7ª–8ª** em todas as linhas.
+- **Cumpre:** abre e é vencido na 8 (a condição do Diretor no P1d: mediana ≥ 8), linha mais lenta 8, nunca 1%, desafio 14%.
+- **Fora: "vence na 1ª noite aberta" 40% (meta ≤ 35%).** Com o campeão antigo dá 37%: o grosso (32% → 37%) vem do P1d (o discípulo
+  chega mais forte às noites), e o campeão mais forte põe mais 3 pontos (fica mais tempo no centro, mais noites com o vulto forte).
+  **Não mexo na liga por isso** (ela não é a alavanca). Alavanca registrada, na ordem: (1) aceitar, como a 2a2 aceitou o (a); (2) o limiar
+  do Apagão (`legend_min` 100 → ~110, dado da Ronda 2a), medindo de novo abre/1ª vitória ≥ 8. Ver D8.
 A **noite animada cronometrada** (≤ ~60 s) é do QA, no jogo (não há como medir no Python).
 
-### 10.2 Teto de 10% com tudo junto (`ronda2a_sim.py teto`, critério 6)
-Rodado por `fase8b1_sim.py teto` (o mesmo `_forca_um` da 2a2, agora até o campeão nacional, com a mudança para o centro na vitória sobre o
-James e o James estudando o jeito da combinação, `SIM_STUDY=own`), 12 jogadores, variantes `so_regiao` e `tudo_max` (+20%, o valor do
-dono), CENTRO cheio e vazio, 6 combinações × 4 e 3/s, numa corrida só:
+### 10.2 Teto de 10% com tudo junto (`ronda2a_sim.py teto`, critério 6) (remedido 2026-12-03, com o P1d)
+Rodado por `fase8b1_sim.py teto` na base `p1d` (o mesmo `_forca_um` da 2a2, com tudo do P1d — nós novos, loja, equipe, Metrônomo 6–8 —
+até o campeão nacional, mudança para o centro na vitória sobre o James e o James estudando o jeito da combinação, `SIM_STUDY=own`),
+12 jogadores, variantes `so_regiao` e `tudo_max` (+20%), CENTRO cheio e vazio (pior dos dois), 6 combinações × 4 e 3/s:
 | Combinação | 4/s `so_regiao` / `tudo_max` | 3/s `so_regiao` / `tudo_max` |
 |---|---|---|
-| Boxe Mão rápida | 5,2 / 8,7% | 2,6 / 6,7% |
-| Boxe Contragolpista | **9,4** / **9,4%** (Muralha) | 6,2 / 7,4% |
-| JJ Finalização | 6,4 / 8,0% | 8,2 / **9,2%** (Nacional 2) |
-| JJ Por cima | 4,5 / 8,1% | 7,4 / 9,0% |
-| MT Canela | 5,0 / 6,5% | 6,8 / 6,8% |
-| MT Clinch | 4,2 / 5,5% | 3,5 / 7,6% |
-- **Pior trecho: 9,4% ≤ 10%** (Boxe Contragolpista 4/s, CENTRO cheio, no **Muralha** — um trecho antigo; a 2a2 mediu 8,8% ali com 24
-  jogadores, então é ruído de 12 jogadores). **Pior trecho nacional: 9,2%** (JJ Finalização 3/s, Nacional 2). Os outros trechos nacionais
-  ficam em 2–8%.
-- **A liga nacional não abre margem nova:** ela não traz nó, região nem gerador; só mais lutas no fim da campanha. A fama nacional mexe no
-  Legado, mas a forca já usa a árvore cheia. A margem segue curta (9,2–9,4%): se a 8b2 (região ELITE, gerador novo) passar de 10%, a regra
-  da 2a vale — encolhe primeiro o ×1,2 da equipe do `cat_thanks`.
+| Boxe Mão rápida | 4,7 / 6,4% | 5,6 / 6,5% |
+| Boxe Contragolpista | 3,8 / 4,9% | 8,8 / 8,8% |
+| JJ Finalização | 5,7 / 7,1% | 7,7 / 9,5% (campeão) |
+| JJ Por cima | 7,3 / 7,7% | 6,0 / **9,9%** (campeão) |
+| MT Canela | 10,4 / 10,4% (Muralha) → **9,5 / 9,5%** com 24 | 10,2 / 10,2% (Muralha) → **9,7 / 9,7%** com 24 |
+| MT Clinch | 5,8 / 5,8% | 6,8 / 7,2% |
+- **Pior trecho nacional: 9,9% ≤ 10%** (JJ Por cima 3/s, CENTRO vazio, `tudo_max`, no campeão). Os outros trechos nacionais ficam em 2–9,5%.
+- **Pior trecho de todos: o Muralha do MT Canela** (1ª luta, CENTRO vazio), 10,2–10,4% com 12 jogadores e **9,5% / 9,7% com 24** — o
+  mesmo 9,7% que o P1d mediu ali. É um trecho de antes do James (igual com e sem a liga, §9.7): ruído de 12 jogadores, não a 8b1.
+- **A liga nacional não abre margem nova:** não traz nó, região nem gerador. O campeão mais forte (9,2B) só alonga o último trecho; o
+  ganho relativo fica igual. A margem segue curta (9,7–9,9%): se a 8b2 (região ELITE, gerador novo) passar de 10%, a regra da 2a vale —
+  encolhe primeiro o ×1,2 da equipe do `cat_thanks`.
+(Medida de 11-27, robô da 8a2: pior 9,4%, pior nacional 9,2%.)
 
 ## 11. Contrato de dados
 ### 11.1 `data/league_national.json` (gravado)
@@ -362,6 +394,21 @@ regional → nacional), cada uma com a sua `fight_arena`. O "Kid" continua sendo
     com 0 problemas nos estados novos (HUD da data nacional, prévia dos 4 com a linha da passiva e as 3 versões do James, arena nacional,
     sinais novos, vitória com o cinturão nacional, fim de carreira com 3 cinturões) e o placar de `ignore` ≤ 15.
 
+### 12.1 Placar (remedido 2026-12-03, com o P1d)
+| Critério | Meta | Medido | |
+|---|---|---|---|
+| 1 Nada muda antes (`ident`) | 100% iguais | 132 de 132, 4.975 lutas | ok |
+| 4 Nunca imbatível (`saida`) | ≥ 50% | ≥ 74% (todas as 24 células) | ok |
+| 4 Prévia honesta (`honesta`) | ±5 pontos | pior 2,6 | ok |
+| 5 Campanhas do 1º Vale ao 1º nacional (`campanha`) | 2–4 (mediana) | **2** geral; linhas 1–3 (`fim_meio`), 1–3 (`sala_p1c`) | ok na mediana; JJ Finalização 4/s e metade do `sala_p1c` em 1 |
+| 5 Diferença entre as 6 | ≤ 15% | `fim_meio` **28% / 17%**; `sala_p1c` **16% / 14%** | quase (D1) |
+| 5 Tempo morto no centro | p90 ≤ 10 min | p90 ≤ 8:50 (máx. 9:47) | ok |
+| 5 Luta | 8–20 s | 8,0–19,0 s | ok |
+| 5 1 clique / renda no fim | ≥ 25% | 67–194% (mín. 65%) | ok |
+| 6 Casos exatos | gravados | 192 (só os 39 do campeão mudaram) | ok |
+| 9 Teto | ≤ 10% | 9,9% (nacional); 9,7% (Muralha, 24 jogadores) | ok, margem curta |
+| 9 Chefe com a liga | abre/vence ≥ 8; 1ª noite ≤ 35%; nunca ≤ 10% | 8 / 8; **40%**; 1% | 1ª noite fora (D9) |
+
 ## 13. Quem faz o quê
 ### Programador
 1. `FightData`: várias ligas (§11.1), `national_belt`, `rival`, `passive.study`; `arena_da_luta` por liga.
@@ -390,28 +437,30 @@ escopo §7: pose vira quadro parado). James reaproveitado, com um detalhe novo (
 ### QA
 Critérios 1–10. Rodar `fase8b1_sim.py ident campanha trava saida honesta` e o `teto`/`chefe` da §10. Cronometrar 1 noite animada.
 
-## Decisões do Designer (revisar com o dono)
+## Decisões do Designer (revisar com o dono) (remedido 2026-12-03, com o P1d)
 | # | Decisão | Por quê | Alternativa |
 |---|---|---|---|
-| D1 | **Aceitar** que o Jiu-jitsu leva o cinturão nacional antes (0 campanhas depois do 1º Vale; Boxe 1–2; Muay Thai 2–4) e que as 6 combinações ficam a **48% (4/s) / 69% (3/s)**, fora dos 15% do escopo | o Jiu-jitsu cresce ~2,5× mais no centro (bônus da equipe da arte × Alunos, da 8a2) e era o **mais lento** até o Cinturão do Vale; nenhuma forma ou trava de adversário muda o limiar em mais de ±10%. Um campeão forte o bastante para segurar o JJ mura o Muay Thai (versão 1: nunca) | (a) mexer na economia do centro, fora desta fase (ex.: o bônus da equipe do JJ não vale para os Alunos), que muda a 8a2, o teto e o chefe; (b) um campeão mais forte (8,0–8,4B): Boxe e MT a 1–2 campanhas, mas o MT a 3/s fica quase murado |
-| D2 | O James estuda o jeito da última vitória **numa campanha anterior** (não a vitória sobre ele no regional, da mesma campanha) | a passiva do discípulo não muda no meio da campanha; estudar a da mesma campanha travaria sempre o seu jeito, sem escolha. Assim a escolha é do próximo discípulo, e a 1ª campanha nacional usa a guarda (a "padrão" do critério 3) | estudar a vitória da mesma campanha (sempre o seu jeito: James mais forte para todos, sem "vou mudar") |
-| D3 | As travas que o James estuda são as que **já existem** (Bigorna, Estaca, Sabão, Nacional 1, Nacional 2); só a da Finalização é nova (×0,3) | "dentre as passivas que já existem"; o jogador reconhece cada trava de um lutador que já enfrentou | travas próprias do James para os 6 |
-| D4 | Os 2 nacionais travam **Contragolpista** e **Canela**; a Finalização fica sem trava de lutador | os jeitos que a liga regional deixou livres; a Finalização foi a mais lenta da 8a1 | trocar o Nacional 2 para a Finalização |
-| D5 | O campeão trava **todos os jeitos ×0,5**, sem guarda | é o "lê todo mundo": diferente do Blindado (guarda), justo com as 6, e sem conta nova | guarda de 2 rounds (repete o James) |
-| D6 | Prêmios $45/60/80/120 mil e fama 600/700/800/1.000; o Legado não ganha bônus pelo nacional | o dinheiro só compra LOJA no centro; a fama já leva o Legado a ~14–35 mil por campanha, sem destino até a 8b2 | bônus de Legado pelo cinturão (piora a sobra) |
-| D7 | Dias 16/16/18/18 | o campeão com 22 dias deixava o tempo morto em 10:32–10:55 | mais dias (mais crescimento, mais espera) |
+| D1 | **Reavaliada: o problema de 11-27 acabou.** Antes o Jiu-jitsu levava o cinturão nacional na mesma campanha do Vale e as 6 ficavam a 48% / 69%. Com o P1d **as artes crescem igual no centro** (§8), o JJ deixou de liderar (agora é o mais lento a 4/s) e a diferença caiu para **28% / 17%** (`fim_meio`) e **16% / 14%** (`sala_p1c`). **Aceitar** o resto, que fica fora dos 15% só no `fim_meio` a 4/s | a sobra vem de quando cada linha vence o Vale (campanha 4–8, antes da 8b1) e do MT Canela 4/s, que é a linha de maior dispersão (184–217 min entre as rodadas de 12–16 jogadores). O P1d mexeu no centro **a favor**: Metrônomo 6–8, Parceiro, reforços e Megafone valem para todas as artes | campeão de volta em 7,4B: 20% / 17% (`sala_p1c` 12% / 16%), mas a liga acaba 0–1 campanha depois do Vale (D8) |
+| D2 | **Mantida.** O James estuda o jeito da última vitória **numa campanha anterior** | a passiva do discípulo não muda no meio da campanha; a escolha fica com o próximo discípulo. Medido de novo: quem repete o jeito perde 17–56 pontos; quem muda ganha 6–43 de volta | estudar a vitória da mesma campanha (sempre o seu jeito) |
+| D3 | **Mantida.** As travas que o James estuda são as que já existem; só a da Finalização é nova (×0,3) | o jogador reconhece cada trava | travas próprias do James |
+| D4 | **Mantida.** Os 2 nacionais travam Contragolpista e Canela | tiram pouco (−7, −12) e o sinal na tela é o que faz aparecer; a Finalização deixou de ser a mais lenta no Vale, mas o JJ Finalização é o mais lento a 4/s agora: não ganha trava nova | trocar o Nacional 2 para a Finalização (pioraria o JJ Finalização) |
+| D5 | **Mantida.** O campeão trava todos os jeitos ×0,5 | justo com as 6 (−3 a −23); a melhor tática fica ≥ 81% no treino de quem luta com ele | guarda de 2 rounds |
+| D6 | **Mantida.** Prêmios $45/60/80/120 mil e fama 600/700/800/1.000; sem bônus de Legado | o Legado já sobra (~4–36 mil por campanha depois do 1º nacional) até a ELITE da 8b2 | bônus de Legado pelo cinturão |
+| D7 | **Mantida.** Dias 16/16/18/18 | tempo morto no centro p90 ≤ 8:50 (máximo 9:47) mesmo com o campeão mais forte | mais dias (mais espera) |
+| D8 | **Nova: campeão 7,4B → 9,2B** (2,4B / 2,4B / 4,4B; só força, nada de texto) | com o P1d e o campeão antigo, o cinturão nacional vinha **0–1 campanha** depois do Vale (meta 2–4): era o "meio do jogo comprimido" que o Diretor pediu para vigiar. 9,2B põe a mediana em **2** (10 de 12 linhas do `fim_meio` em 2–3) sem passar do tempo morto e sem murar ninguém. 9,6B já deixa 3 de 12 JJ Finalização 3/s sem cinturão; 11,1B passa do tempo morto; 14,8B mura o 3/s | 8,9B (×1,2): mediana entre 1 e 2; 7,4B: equilíbrio melhor, liga curta |
+| D9 | **Nova (pendência, não é da liga):** o Apagão é vencido **na 1ª noite aberta em 40%** (meta ≤ 35%; com o campeão antigo, 37%) | o grosso vem do P1d (discípulo mais forte nas noites); abre e é vencido na 8 como o Diretor pediu, linha mais lenta 8, nunca 1% | (1) aceitar, como a 2a2 aceitou o (a); (2) limiar do Apagão `legend_min` 100 → ~110 (dado da Ronda 2a), medindo de novo |
 
-## Resumo
+## Resumo (remedido 2026-12-03, com o P1d)
 - **Liga nacional** depois do James: 4 lutas do centro, na arena nacional, com 16/16/18/18 dias. Escada = 6 + 4 regionais + **4 nacionais**
-  (`data/league_national.json`, arquivo novo). Abre sozinha pela regra de local (o HUD pede a mudança e o relógio espera); "CAMPANHA COMPLETA"
-  só depois do campeão. Save **v13** com campos opcionais.
-- **Adversários:** Nacional 1 **1,25B** (trava o contragolpe ×0,25), Nacional 2 **2,6B** (trava o chute rodado ×0,25), **James preparado
-  4,4B** (guarda do 1º round + a trava do jeito que ele estudou), **campeão nacional 7,4B** (todos os jeitos ×0,5). Prêmios $45k/60k/80k/120k,
-  fama 600/700/800/1.000.
-- **James estuda a escola:** a passiva dele trava o jeito da última vitória da escola sobre ele numa campanha anterior; a prévia diz qual
-  em 1 linha. Tira 16–57 pontos de quem repete o jeito; quem muda passa só pela guarda. Sem conta nova no motor.
-- **Medidas:** melhor tática ≥ 72% no treino mediano de cada combinação; prévia honesta a 0,6 ponto por adversário (pior 2,1); tela 8–19 s;
-  tempo morto no centro p90 ≤ 9:24; 1 clique 97–122% da renda/s. Nada muda até o James (132 de 132 jogadores iguais).
-- **Ritmo:** cinturão nacional 0 (JJ), 1–2 (Boxe) e 2–4 (Muay Thai) campanhas depois do 1º Vale; as 6 ficam a 48–69% (D1).
-- **Pendências:** teto **9,4% ≤ 10%** (pior trecho nacional 9,2%); `chefe` refeito com a liga (§10.1): abre e é vencido na campanha 8, 32% na 1ª noite, todas as linhas até a 9,
-ninguém fica sem vencer, desafio 14% por tentativa. A noite animada cronometrada fica com o QA.
+  (`data/league_national.json`). Abre sozinha pela regra de local; "CAMPANHA COMPLETA" só depois do campeão. Save **v13** com campos opcionais.
+- **Adversários:** Teodoro Lince **1,25B** (trava o contragolpe ×0,25), Orlando Jequitibá **2,6B** (trava o chute rodado ×0,25), **James
+  preparado 4,4B** (guarda do 1º round + a trava do jeito que ele estudou), **Aurélio Soberano 9,2B** (era 7,4B; todos os jeitos ×0,5).
+  Prêmios $45k/60k/80k/120k, fama 600/700/800/1.000.
+- **Remedição com o P1d** (`fase8b1_sim.py` agora roda em cima do `polimento1d_sim`, modos `fim_meio` e `sala_p1c`): só o campeão mudou.
+- **Ritmo:** 1º cinturão nacional **2 campanhas** depois do 1º Vale (mediana geral; linhas 1–3); 4/s 188–240 min, 3/s 253–295 min.
+  As 6 ficam a **28% / 17%** (`fim_meio`) e **16% / 14%** (`sala_p1c`): o JJ deixou de levar antes (D1 resolvido pelo P1b/P1d).
+- **Medidas:** melhor tática ≥ 74% no treino de cada combinação; prévia honesta a ≤ 0,6 ponto por adversário (pior 2,6); tela 8–19 s;
+  tempo morto no centro p90 ≤ 8:50; 1 clique 67–194% da renda/s. Nada muda até o James (132 de 132 jogadores iguais, 4.975 lutas).
+- **Pendências:** teto **9,9% ≤ 10%** (pior trecho nacional; o Muralha do MT Canela dá 9,7% com 24 jogadores, igual ao P1d); `chefe` com
+  a liga: abre e é vencido na 8, linha mais lenta 8, nunca 1%, desafio 14%, **mas 40% na 1ª noite** (D9). A noite animada cronometrada
+  fica com o QA.

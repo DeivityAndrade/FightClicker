@@ -122,6 +122,8 @@ var _beco_texto := ""  # chave de texto do hover: a manchete do último bandido 
 var _recorte_zoom: TextureRect  # dica de zoom: o recorte grande, só com o mouse em cima
 var _cartaz: AnimSprite  # 8a1: cartaz da Liga Regional do Vale (academia, depois de abrir a liga)
 var _cartaz_rect := Rect2()
+var _cartaz_n: AnimSprite  # 8b1: convite da Liga Nacional na parede do centro (a partir do marco national_league_opened)
+var _cartaz_n_rect := Rect2()
 var _cartaz_zoom: TextureRect
 var _clipvale: AnimSprite  # 8a2: o recorte do Vale emoldurado (parede do centro)
 var _clipvale_rect := Rect2()
@@ -1393,6 +1395,7 @@ func _hover_em(p: Vector2) -> void:
 	_capuz_hover(_capuz_dica(p) != "")
 	_zoom_recorte(_recorte != null and _recorte.visible and _recorte_rect.has_point(p) and cx == "")
 	_zoom_cartaz(_cartaz != null and _cartaz.visible and _cartaz_rect.has_point(p) and cx == "")
+	_zoom_cartaz_nac(_cartaz_n != null and _cartaz_n.visible and _cartaz_n_rect.has_point(p) and cx == "")
 	_zoom_clipvale(_clipvale != null and _clipvale.visible and _clipvale_rect.has_point(p) and cx == "")
 	if tip != "":
 		Dica.pedir(tip)
@@ -1416,6 +1419,7 @@ func _sair_hover() -> void:
 	_capuz_hover(false)
 	_zoom_recorte(false)
 	_zoom_cartaz(false)
+	_zoom_cartaz_nac(false)
 	_zoom_clipvale(false)
 	_ancorar_dica_mentor2(false)
 	Dica.limpar()
@@ -1932,6 +1936,10 @@ func _montar_parede() -> void:
 	_cartaz.visible = false
 	_cartaz.z_index = -45 + ordem.find("photo_old")
 	_mundo.add_child(_cartaz)
+	_cartaz_n = AnimSprite.new()  # 8b1: convite da liga nacional, na parede do centro
+	_cartaz_n.visible = false
+	_cartaz_n.z_index = -45 + ordem.find("photo_old")
+	_mundo.add_child(_cartaz_n)
 	# 8a2: recorte do Vale emoldurado (centro) e o envelope PROPOSTA (camada do chão, abaixo de quem passa).
 	_clipvale = AnimSprite.new()
 	_clipvale.visible = false
@@ -2101,6 +2109,52 @@ func _atualizar_cartaz() -> void:
 	_cartaz_rect = Rect2(_cartaz.position, UiTema.tamanho_quadro(nome))
 
 
+## 8b1: o convite da liga nacional na parede do CENTRO (layout.center_league_poster_spot[_info]); só depois do marco do Osmar.
+func _atualizar_cartaz_nac() -> void:
+	if _cartaz_n == null:
+		return
+	var lay: Dictionary = UiTema.manifest().get("layout", {})
+	var info: Dictionary = lay.get("center_league_poster_spot_info", {})
+	var spot: Array = lay.get("center_league_poster_spot", [])
+	var nome := str(info.get("sprite", "wall_poster_league_national_center"))
+	var ver := GameState.local_id == str(info.get("location", "center")) and GameState.marco(str(info.get("requires_milestone", "national_league_opened"))) 		and not ("wall_objects" in _cena_oculta) and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	_cartaz_n.visible = ver
+	if not ver:
+		_cartaz_n_rect = Rect2()
+		return
+	_cartaz_n.definir(nome)
+	_cartaz_n.position = Vector2(float(spot[0]), float(spot[1]))
+	_cartaz_n.parar(0)
+	_cartaz_n_rect = Rect2(_cartaz_n.position, UiTema.tamanho_quadro(nome))
+
+
+## 8b1: a imagem grande do convite nacional ao lado dele (mesmo comportamento do cartaz regional).
+func _zoom_cartaz_nac(sobre: bool) -> void:
+	var info: Dictionary = UiTema.manifest().get("layout", {}).get("center_league_poster_spot_info", {})
+	var nome := str(info.get("zoom", "ui_poster_league_national_zoom"))
+	if not sobre or _cartaz_n_rect.size == Vector2.ZERO or UiTema.sprite(nome).is_empty():
+		if _cartaz_zoom != null and _cartaz_zoom.get_meta("nac", false):
+			_cartaz_zoom.visible = false
+		return
+	if _cartaz_zoom == null:
+		_cartaz_zoom = TextureRect.new()
+		_cartaz_zoom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cartaz_zoom.stretch_mode = TextureRect.STRETCH_KEEP
+		_cartaz_zoom.z_index = 3000
+		add_child(_cartaz_zoom)
+		UiTema.ignorar(_cartaz_zoom, "cartaz ampliado ao lado do mural: posição calculada a partir do cartaz, por cima da sala")
+	_cartaz_zoom.set_meta("nac", true)
+	var q := UiTema.tamanho_quadro(nome)
+	_cartaz_zoom.texture = _textura_quadro(nome, 0)
+	_cartaz_zoom.size = q
+	var x := _cartaz_n_rect.end.x + 6.0
+	var y := clampf(_cartaz_n_rect.position.y - 8.0, 22.0, 178.0 - q.y)
+	if x + q.x > 636.0:
+		x = _cartaz_n_rect.position.x - 6.0 - q.x
+	_cartaz_zoom.position = Vector2(x, y) - position
+	_cartaz_zoom.visible = true
+
+
 ## Um quadro de uma folha como textura (o TextureRect de folha mostraria os quadros lado a lado).
 func _textura_quadro(nome: String, quadro: int) -> Texture2D:
 	var a := AtlasTexture.new()
@@ -2131,6 +2185,7 @@ func _zoom_cartaz(sobre: bool) -> void:
 		add_child(_cartaz_zoom)
 		UiTema.ignorar(_cartaz_zoom, "cartaz ampliado ao lado do mural: posição calculada a partir do cartaz, por cima da sala")
 	var q := UiTema.tamanho_quadro(nome)
+	_cartaz_zoom.set_meta("nac", false)
 	_cartaz_zoom.texture = _textura_quadro(nome, quadro)
 	_cartaz_zoom.size = q
 	var x := _cartaz_rect.end.x + 6.0
@@ -2264,6 +2319,7 @@ func _atualizar_parede() -> void:
 	_atualizar_recortes_beco()
 	_atualizar_capuz()
 	_atualizar_cartaz()
+	_atualizar_cartaz_nac()
 	_atualizar_clipvale()
 	_atualizar_envelope()
 	_atualizar_mural()
@@ -2299,6 +2355,8 @@ func _atualizar_parede() -> void:
 
 ## Texto da dica de um objeto da parede sob o ponto (coordenadas da tela base), ou "".
 func _texto_parede(p: Vector2) -> String:
+	if _cartaz_n != null and _cartaz_n.visible and _cartaz_n_rect.has_point(p):
+		return GameState.texto_ui("national_poster_hover", "CONVITE: LIGA NACIONAL")  # 8b1
 	if _cartaz != null and _cartaz.visible and _cartaz_rect.has_point(p):
 		var dc: DialogosData = GameState.dialogos
 		var vale: Dictionary = GameState.recorte_do_vale()

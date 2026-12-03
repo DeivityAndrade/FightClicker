@@ -35,7 +35,7 @@ func proximo_e_regional() -> bool:
 ## Chaves da prévia contra adversário com passiva (§3.1); {} se ele não tem. `hits` = ela atrapalha o SEU jeito de lutar
 ## (a trava existe para o seu tipo de passiva, ou é a guarda, que vale contra todos).
 func chaves_previa(opp: Dictionary) -> Dictionary:
-	var pv = opp.get("passive", {})
+	var pv = gs._nacional.passiva_efetiva(opp)  # 8b1: o James preparado já vem com a trava estudada
 	if not (pv is Dictionary) or pv.is_empty():
 		return {}
 	var id := str(pv.id)
@@ -50,14 +50,16 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 		texto = gs.preencher(gs.texto_ui("opp_passive_hits", "ATRAPALHA: {jeito}"), {"jeito": gs.texto_ui("opp_passive_%s_jeito" % id, "")})
 	else:
 		texto = gs.texto_ui("opp_passive_misses", "NÃO ATRAPALHA O SEU JEITO")
-	return {"opp_passive_id": id, "opp_passive_name": gs.texto_ui("opp_passive_%s_name" % id, id.to_upper()),
+	var r := {"opp_passive_id": id, "opp_passive_name": gs.texto_ui("opp_passive_%s_name" % id, id.to_upper()),
 		"opp_passive_line": gs.texto_ui("opp_passive_%s_line" % id, ""), "opp_passive_hits": atrapalha,
 		"opp_passive_hits_text": texto, "opp_passive_icon": id}
+	gs._nacional.ajustar_previa(opp, r)  # 8b1: campeão (METADE) e James preparado (ELE ESTUDOU...)
+	return r
 
 
 ## Dados da passiva dele para a tela de luta: {id, name, icon, block_text, guard_until, guard_text_closed, guard_text_open} ou {}.
 func info_luta(opp: Dictionary) -> Dictionary:
-	var pv = opp.get("passive", {})
+	var pv = gs._nacional.passiva_efetiva(opp)
 	if not (pv is Dictionary) or pv.is_empty():
 		return {}
 	var id := str(pv.id)
@@ -68,6 +70,7 @@ func info_luta(opp: Dictionary) -> Dictionary:
 		r["guard_until"] = float(pv.guard.rounds) * float(gs.lutas.combate.round_length)
 		r["guard_closed_text"] = gs.texto_ui("fight_guard_closed", "GUARDA FECHADA")
 		r["guard_open_text"] = gs.texto_ui("fight_guard_open", "A GUARDA ABRIU")
+	gs._nacional.completar_info_luta(opp, r)  # 8b1: block_kind (sinais por trava), studied e read_tape do James preparado
 	return r
 
 
@@ -91,6 +94,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 	var r := {}
 	if gs.lutas.liga.is_empty():
 		return r
+	r.merge(gs._nacional.ao_vencer(opp))  # 8b1: convite da liga nacional, cinturão nacional (as chaves só existem quando valem)
 	if str(opp.id) == str(gs.lutas.liga.after):
 		r["league_opened"] = gs._escola._gravar_marco("regional_league_opened", {}, false)
 		if r.league_opened:
@@ -109,6 +113,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 ## Ao carregar: save antigo que já passou do Kid abre a liga (marco + fala do Osmar, uma vez); a fala nunca se perde.
 ## Vem DEPOIS de `_reiniciar_falas`.
 func ao_carregar() -> void:
+	gs._nacional.ao_carregar()  # 8b1: liga nacional (save parado no centro); o regional abaixo só vale com a liga regional aberta
 	if not liga_aberta():
 		return
 	if gs._escola._gravar_marco("regional_league_opened", {}, false) or not gs.escola.lines_seen.has("cl_liga_regional"):
@@ -121,11 +126,12 @@ func ao_carregar() -> void:
 # ---------------------------------------------------------------- o James (placar da escola e falas)
 ## Placar da escola contra o James: {met, school_wins, james_wins}.
 func rival() -> Dictionary:
-	return gs.escola.get("rival", {"met": 0, "school_wins": 0, "james_wins": 0}).duplicate()
+	return gs.escola.get("rival", {"met": 0, "school_wins": 0, "james_wins": 0, "nac_met": 0, "nac_school_wins": 0,
+		"last_win_type": "", "prev_win_type": "", "last_win_campaign": 0}).duplicate()
 
 
 func _e_james(opp: Dictionary) -> bool:
-	return bool(opp.get("regional_belt", false))
+	return bool(opp.get("regional_belt", false)) or gs._nacional.e_james_nac(opp)  # 8b1: o James preparado também
 
 
 ## Situação da apresentação (§5): many (met >= 3) > school_won (a escola já ganhou) > first (met == 0) > revenge.
@@ -153,6 +159,8 @@ func _falas_em_ordem(prefixo: String) -> Array:
 ## A apresentacao vale agora? (proximo e o James e ela ainda nao passou nesta campanha). Sem efeito colateral.
 func james_intro_pendente() -> bool:
 	var opp := gs.proximo_adversario()
+	if not opp.is_empty() and gs._nacional.e_james_nac(opp):
+		return gs._nacional.intro_pendente()
 	return not opp.is_empty() and _e_james(opp) and not bool(gs.rival_spoke.before)
 
 
@@ -160,6 +168,8 @@ func james_intro_pendente() -> bool:
 func fala_previa_james() -> Array:
 	if not james_intro_pendente():
 		return []
+	if gs._nacional.e_james_nac(gs.proximo_adversario()):
+		return gs._nacional.ids_intro()
 	return _falas_em_ordem("rival_james_intro_" + situacao_intro()).map(func(f: Dictionary) -> String: return str(f.id))
 
 
@@ -178,6 +188,8 @@ func situacao_depois() -> String:
 ## Id da fala de depois ("" se nao e o James ou se `rival_spoke.after`). `ganhou` = o jogador venceu. Sem efeito colateral.
 func fala_depois_james(ganhou: bool) -> String:
 	var opp := gs.proximo_adversario()
+	if not opp.is_empty() and gs._nacional.e_james_nac(opp):
+		return gs._nacional.id_depois(ganhou)
 	if opp.is_empty() or not _e_james(opp) or bool(gs.rival_spoke.after):
 		return ""
 	var id := "rival_james_after_%s_%s_1" % ["lose" if ganhou else "win", situacao_depois()]
@@ -191,6 +203,8 @@ func falas_da_luta(ganhou: bool) -> Dictionary:
 	var opp := gs.proximo_adversario()
 	if opp.is_empty() or not _e_james(opp):
 		return {}
+	if gs._nacional.e_james_nac(opp):
+		return gs._nacional.falas_da_luta(ganhou)  # 8b1: grupos próprios, `before_nac` / `after_nac`
 	var r := {"intro_lines": [], "intro_falas": [], "outro_line": "", "outro_fala": {}}
 	if james_intro_pendente():
 		var falas := _falas_em_ordem("rival_james_intro_" + situacao_intro())
@@ -212,10 +226,14 @@ func registrar_luta(opp: Dictionary, ganhou: bool) -> void:
 		return
 	if not gs.escola.has("rival"):
 		gs.escola["rival"] = {"met": 0, "school_wins": 0, "james_wins": 0}
+	if gs._nacional.e_james_nac(opp):
+		gs._nacional.registrar_luta(ganhou)  # 8b1: placar nacional à parte (nac_met, nac_school_wins) + o jeito estudado
+		return
 	var r: Dictionary = gs.escola["rival"]
 	r["met"] = int(r.met) + 1
 	if ganhou:
 		r["school_wins"] = int(r.school_wins) + 1
+		gs._nacional.gravar_vitoria_sobre_james()  # 8b1: o James vai estudar este jeito na PRÓXIMA campanha
 	else:
 		r["james_wins"] = int(r.james_wins) + 1
 
@@ -227,6 +245,7 @@ func validar_falou(v: Variant) -> Dictionary:
 	if v is Dictionary:
 		r["before"] = typeof(v.get("before", false)) == TYPE_BOOL and v.get("before", false)
 		r["after"] = typeof(v.get("after", false)) == TYPE_BOOL and v.get("after", false)
+	gs._nacional.validar_falou(v, r)  # 8b1: before_nac / after_nac
 	return r
 
 
@@ -245,9 +264,11 @@ func validar_escola(s: Dictionary, r: Dictionary) -> void:
 	if sw + jw > met:
 		met = sw + jw
 	r["rival"] = {"met": met, "school_wins": sw, "james_wins": jw}
+	gs._nacional.validar_rival(b, r["rival"])  # 8b1: nac_met, nac_school_wins, last_win_type, prev_win_type, last_win_campaign (planos)
 
 
 ## permanent.regional_belts / first_regional_belt_campaign (ausente = 0).
 func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 	r["regional_belts"] = gs._inteiro_valido(p.get("regional_belts", 0), 1.0e9)
 	r["first_regional_belt_campaign"] = gs._inteiro_valido(p.get("first_regional_belt_campaign", 0), 1.0e9)
+	gs._nacional.validar_permanente(p, r)  # 8b1: cinturões nacionais (só entram quando > 0)

@@ -38,7 +38,8 @@ const LIGHT_C := Vector2(305, 90)   # lâmpada da garagem (mesma do fundo)
 const PORTRAIT_BG := {"opp_warmup": ["gr0", "gr1"], "opp_strong": ["r0", "r1"], "opp_fast": ["b0", "b2"], "opp_tank": ["br1", "y0"],
 	"opp_gym_1": ["p0", "p1"], "opp_gym_2": ["st0", "st2"],
 	"opp_reg_1": ["r0", "st1"], "opp_reg_2": ["g0", "g2"], "opp_reg_3": ["b0", "b2"], "opp_james": ["d1", "y0"],
-	"opp_alley_tire": ["gr0", "gr1"], "opp_alley_bike": ["p0", "p1"], "opp_alley_gate": ["st0", "st1"]}
+	"opp_alley_tire": ["gr0", "gr1"], "opp_alley_bike": ["p0", "p1"], "opp_alley_gate": ["st0", "st1"],
+	"opp_nac_1": ["br1", "y0"], "opp_nac_2": ["gr0", "gr1"], "opp_nac_champ": ["p0", "y0"]}
 
 var L
 var P
@@ -231,7 +232,80 @@ const REG_NOTE := {
 	"opp_alley_tire": "Zeca Estepe, o bandido do estepe (Ronda 2a1, forte): baixinho e largo, gorro de lã verde, bigode, regata encardida, bermuda jeans, chinelo de dedo, luva de borracha amarela de borracharia.",
 	"opp_alley_bike": "Fio, o bandido da bicicleta (Ronda 2a1, rápido): magrelo comprido, boné para trás, cavanhaque, corta-vento roxo com zíper, calça de moletom, tênis, luvas de fita cinza.",
 	"opp_alley_gate": "Seu Pé de Cabra, o bandido do portão (Ronda 2a1, resistente): barrigudo careca de bigodão, camisa social cinza-azulada, jeans com cinto, botina, luvas de couro de obra.",
+	"opp_nac_1": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre.",
+	"opp_nac_2": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira.",
+	"opp_nac_champ": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada.",
+	"opp_james_nac": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola.",
 }
+
+## ---------------------------------------------------------------- Fase 8b1: liga nacional (mesma geometria de rosto)
+const HEAD_LINCE := [     # cabelo curto com risca lateral marcada, costeletas em ponta descendo pela bochecha, cavanhaque fino em ponta
+	"...HHHHHHH....",
+	"..HHhhhhhhHH..",
+	".HHhhHHHhhhH..",
+	".HHHHHHHHHHHl.",
+	"HHHHHHHsssll..",
+	"HHHHHHssbbbl..",
+	"HHHEEssssesl..",
+	"HHHEsEsssssl..",
+	"HHHEEssssssll.",
+	".HHHsssssssss.",
+	"..HHssssssss..",
+	"...SSssssmSs..",
+	"....SSsssuu...",
+	".....SSSuu....",
+]
+const HEAD_JEQUITIBA := [   # coque alto de dreads no alto de trás (a copa do jequitibá) amarrado com fita (W), dreads puxados para trás, barba curta
+	"..HhHH........",
+	".HhhhHH.......",
+	".HHhHhH.......",
+	"..WWWWH.......",
+	"..HhHhHHhHH...",
+	".HhHhHhHhHHH..",
+	".HHHHHHHHHHHH.",
+	"HHHHHHHsssll..",
+	"HHHHHHssbbbl..",
+	"HHHEEssssesl..",
+	"HHHEsEsssssl..",
+	"HHHEEssssssll.",
+	"HHHHsssssssss.",
+	"H.HSssssssss..",
+	"...SSssssmSs..",
+	"....SSsssss...",
+	".....SSSss....",
+]
+const HEAD_SOBERANO := [    # grisalho penteado para trás com entradas, sobrancelha grossa, barba curta grisalha aparada (u) e bigode (o)
+	"....HHHHH.....",
+	"..HHhhhhhHs...",
+	".HHhhhhhhssl..",
+	".HHHHHHHsssss.",
+	"HHHHHHHsssll..",
+	"HHHHHHsbbbbl..",
+	"HHHEEssssesl..",
+	"HHHEsEsssssl..",
+	".HHEEssssssll.",
+	".HHHusssssssss",
+	"..Huuuusoooo..",
+	"...uuuuusmuu..",
+	"....uuuuuuu...",
+	".....uuuuu....",
+]
+## Expressões próprias (linhas inteiras trocadas). Teodoro: sorriso de canto com o olho apertado; Orlando: sobrancelha erguida,
+## cara de nada; Aurélio: olhar meio fechado, calmo (pálpebra por cima do olho).
+const NAC_FACES := {
+	"opp_nac_1": {"grin": {5: "HHHHHHsbbbsl..", 6: "HHHEEssssxsl..", 10: "..HHssssssxs..", 11: "...SSsssxxSs.."},
+		"normal": {}},
+	"opp_nac_2": {"brow": {7: "HHHHHHHbbsll..", 8: "HHHHHHsssbbl..", 14: "...SSssxxxSs.."}},
+	"opp_nac_champ": {"calm": {5: "HHHHHHsbbbbl..", 6: "HHHEEsssxxsl.."}},
+}
+## Pé descalço com bandagem no tornozelo (Orlando): mesma legenda do tênis (D/M/L = pele, w = bandagem, c = sola escura).
+## Mesmo deslocamento ponta->tornozelo do tênis (-7,-4 no chão; -8,-5 na ponta), para a perna ter o mesmo alcance.
+const PE_FAIXA_FLAT := ["..Dwww.....", "..Dwww.....", "..DwwwL....", "..DMMM.....", ".DMMMMLL...", "DMMMMMMMMLL", ".DDD..DDDDD"]
+const PE_FAIXA_BALL := [".Dwww......", ".Dwww......", ".DwwwL.....", ".DMM.......", "..DMMM.....", "...DMMMLL..", "....DDMMMLL", "......DDDDD"]
+## Fita de vídeo (VHS) de perfil, 10x6, âncora (5,3): caixa preta, etiqueta branca com uma listra vermelha.
+const FITA_VHS := ["xxxxxxxxxx", "xMMMMMMMMx", "xMwwwwwwMx", "xMwrrrrwMx", "xDDDDDDDDx", "xxxxxxxxxx"]
+const FITA_LEG := {"x": "ink", "D": "d1", "M": "d2", "w": "white", "r": "r2"}
+const OPPS_NAC := ["opp_nac_1", "opp_nac_2", "opp_nac_champ"]
 
 ## ---------------------------------------------------------------- Ronda 2a1: os 3 bandidos do beco (modo "alley")
 ## Cabeças = as dos ladrões da Ronda 1 (make_sprites_ronda.gd TH_HEAD), mesma grade do HEAD_SIDE. C/c/k = gorro/boné,
@@ -561,6 +635,45 @@ func opp_def(oid: String) -> Dictionary:
 					"up": {"rows": BOTA_FLAT, "toe": Vector2i(10, 7), "ankle": Vector2i(3, 3), "ang": -90.0}},
 				"glove": "couro", "glove_ramp": ["br0", "br1", "br2"],
 				"shoulder": 1.15, "hip_w": 1.3, "belly": 7.5, "arm_r": [3.8, 3.0, 3.1, 2.2], "leg_r": [5.0, 3.7, 3.3, 2.0]}}
+		# ---------------- Fase 8b1 (liga nacional). Mesmas chaves dos regionais.
+		"opp_nac_1":    # Teodoro Lince: médio e comprido, braços longos, tronco para trás (lê o golpe), peso no pé de trás
+			return {"s": 1.04, "am": 1.07, "lean": -1.5, "head_d": V(-1, 0), "neck_k": 1.08, "shk": 1.0, "stance": [1, -2], "toes": false,
+				"fps_k": 1.05, "hands_adj": {"idle": [-2, 11, -2, -1]},
+				"build": {"head_side": HEAD_LINCE, "head_legend_extra": {"u": "d1"},
+				"hair": ["ink", "d2"], "brow": "ink", "skin": ["sk0", "sk1", "sk2"],
+				"top": "tshirt", "shirt": ["d1", "d2", "g0"], "sleeve_t": 0.32, "trim": "br3",
+				"shorts": ["br2", "br3", "y0"], "band": "d2", "shorts_t": 0.52,
+				"shoes": ["ink", "d1", "d2", "y0", "d2"],
+				"shoe_maps": {"flat": {"rows": BOTA_FLAT, "toe": Vector2i(10, 7), "ankle": Vector2i(3, 3), "ang": 0.0},
+					"ball": {"rows": BOTA_BALL, "toe": Vector2i(10, 6), "ankle": Vector2i(2, 1), "ang": 0.0},
+					"up": {"rows": BOTA_FLAT, "toe": Vector2i(10, 7), "ankle": Vector2i(3, 3), "ang": -90.0}},
+				"glove": "couro", "glove_ramp": ["br2", "br3", "y0"],
+				"shoulder": 1.05, "hip_w": 0.9, "arm_r": [3.1, 2.4, 2.6, 1.8], "leg_r": [4.2, 3.0, 2.8, 1.7]}}
+		"opp_nac_2":    # Orlando Jequitibá: o mais ALTO, pernas de tronco, base larga e plantada, guarda tailandesa alta
+			return {"s": 1.12, "am": 1.0, "lean": 0.5, "head_d": V(0, -1), "neck_k": 0.95, "shk": 1.35, "stance": [3, -3], "toes": false,
+				"fps_k": 0.8, "hands_adj": {"idle": [0, -1, 0, -1], "victory": [0, 4, 0, 4]},
+				"build": {"head_side": HEAD_JEQUITIBA, "head_anchor_side": Vector2i(7, 10), "head_py": 3,
+				"head_legend_extra": {"W": "gr2"}, "stubble": "d1",
+				"hair": ["d1", "g0"], "brow": "ink", "skin": ["br0", "br1", "br2"],
+				"top": "none", "shorts": ["gr0", "gr1", "gr2"], "band": "y0", "shorts_t": 0.6, "pants_add": 1.3,
+				"shoes": ["br0", "br1", "br2", "cream", "ink"],
+				"shoe_maps": {"flat": {"rows": PE_FAIXA_FLAT, "toe": Vector2i(10, 6), "ankle": Vector2i(3, 2), "ang": 0.0},
+					"ball": {"rows": PE_FAIXA_BALL, "toe": Vector2i(10, 7), "ankle": Vector2i(2, 2), "ang": 0.0},
+					"up": {"rows": PE_FAIXA_FLAT, "toe": Vector2i(10, 6), "ankle": Vector2i(3, 2), "ang": -90.0}},
+				"glove": "couro", "glove_ramp": ["r1", "r2", "r3"],
+				"shoulder": 1.5, "hip_w": 1.3, "belly": 1.0, "arm_r": [4.4, 3.5, 3.7, 2.4], "leg_r": [6.4, 5.0, 4.8, 2.9]}}
+		"opp_nac_champ":   # Aurélio Soberano: alto e proporcional, reto, queixo nivelado; nada nele é exagerado
+			return {"s": 1.1, "am": 1.02, "lean": 0.0, "head_d": V(0, -1), "neck_k": 1.05, "shk": 1.25, "stance": [2, -2], "toes": false,
+				"fps_k": 0.95,
+				"build": {"head_side": HEAD_SOBERANO, "head_legend_extra": {"u": "g2", "o": "g3"},
+				"hair": ["g2", "g3"], "brow": "g2", "skin": ["br1", "sk0", "sk1"],
+				"top": "none", "shorts": ["p0", "p1", "p2"], "band": "y0", "shorts_t": 0.5,
+				"shoes": ["ink", "d1", "d2", "y0", "d2"],
+				"shoe_maps": {"flat": {"rows": BOTA_FLAT, "toe": Vector2i(10, 7), "ankle": Vector2i(3, 3), "ang": 0.0},
+					"ball": {"rows": BOTA_BALL, "toe": Vector2i(10, 6), "ankle": Vector2i(2, 1), "ang": 0.0},
+					"up": {"rows": BOTA_FLAT, "toe": Vector2i(10, 7), "ankle": Vector2i(3, 3), "ang": -90.0}},
+				"glove": "marca", "glove_ramp": ["p0", "p1", "p2"],
+				"shoulder": 1.35, "hip_w": 1.0, "belly": 0.6, "arm_r": [4.0, 3.1, 3.3, 2.2], "leg_r": [5.2, 3.9, 3.5, 2.1]}}
 	return {}
 
 func make_opp_build(oid: String) -> Dictionary:
@@ -576,8 +689,13 @@ func make_opp_build(oid: String) -> Dictionary:
 	if int(o.get("head_px", 0)) > 0:   # Ronda 2a1: cabeça mais larga para trás (boné do Fio): as expressões andam junto
 		o["faces_side"] = P._cut_faces(P.HEAD_SIDE, P.FACES_SIDE, o.head_side, int(o.head_px), 0)
 	o.erase("head_px")
+	if int(o.get("head_py", 0)) > 0:   # 8b1: cabeça mais alta (coque do Orlando): as expressões descem junto
+		o["faces_side"] = P._cut_faces(P.HEAD_SIDE, P.FACES_SIDE, o.head_side, 0, int(o.head_py))
+	o.erase("head_py")
 	if oid == "opp_reg_2":
 		o["faces_side"].merge(FACES_ESTACA, true)
+	if NAC_FACES.has(oid):   # 8b1: expressões próprias dos nacionais
+		o["faces_side"].merge(NAC_FACES[oid], true)
 	for f in o.get("faces_extra", {}):   # 8a1: expressões próprias (James)
 		o["faces_side"][f] = o.faces_extra[f]
 	o.erase("faces_extra")
@@ -690,6 +808,12 @@ func personality(oid: String, action: String, i: int) -> Dictionary:
 		"opp_james":
 			if action in ["idle", "victory", "jab", "heavy", "dodge"]:
 				return {"face": "joy" if action == "victory" else "smirk"}
+		"opp_nac_1":
+			if action in ["jab", "heavy", "dodge"]:
+				return {"face": "grin"}
+		"opp_nac_2":
+			if action == "victory":       # não pula: só ergue os braços (a perna de tronco fica plantada)
+				return {"shoef": "flat", "shoeb": "flat", "hip": V(0, -37), "top": V(1, -61)}
 	return {}
 
 ## Transforma uma pose do jogador para o adversário (escala + personalidade). Devolve a pose virada à direita.
@@ -1454,6 +1578,12 @@ func gen_reacao(oid: String, b: Dictionary, nome: String, rea: Dictionary, base:
 		p["hb"] = vet(q.get("hb", [5, -61])) * s
 		_trava_x(p, q, s)
 		p.erase("lock_x")
+		if str(q.get("prop", "")) != "":   # 8b1: adereço (a fita do James), na ordem certa de profundidade
+			var pp: Vector2 = vet(q.get("pp", [0, 0])) * s
+			var pa := float(q.get("pa", 0.0))
+			var atras: bool = str(q.prop).ends_with("_tras")
+			p["before_torso" if atras else "after_near_leg"] = func(lib, O: Vector2, _ctx: Dictionary) -> void:
+				lib.pmap(25 if atras else 58, FITA_VHS, FITA_LEG, O + pp, Vector2i(5, 3), pa)
 		if oid == "opp_strong":
 			p["after_near_leg"] = hook_sleeves
 		elif oid == "opp_gym_1":
@@ -1585,6 +1715,9 @@ func draw_fx(im: Image, fx: String, gpiv: Vector2, s: float) -> void:
 			for q in pts:
 				_px(im, cx + q[0], cy + q[1], "b3")
 			_px(im, cx - (1 if r >= 2 else 0) , cy - (1 if r >= 2 else 1) + (0 if r >= 2 else 0), "white")
+		elif kv[0] == "lasca":   # 8b1: lasca de madeira (canela de jequitibá)
+			for q in [[0, 0, "ink"], [1, 0, "br3"], [2, -1, "y1"], [3, -1, "y2"], [1, 1, "br1"], [2, 0, "br2"], [4, -2, "ink"]]:
+				_px(im, cx + q[0], cy + q[1], q[2])
 		elif kv[0] == "poeira":
 			for q in [[0, 0, "g3"], [1, 0, "cream"], [-1, 0, "g3"], [0, -1, "cream"], [2, -1, "g3"], [-2, -1, "g2"], [1, -2, "g3"]]:
 				_px(im, cx + q[0], cy + q[1], q[2])
@@ -1594,7 +1727,8 @@ func _px(im: Image, x: int, y: int, c: String) -> void:
 		im.set_pixel(x, y, L.col(c))
 
 ## Reações (lista de reacoes_expandidas.json) de um adversário regional: mesma conta do run_reacoes, + fx e peak_frame.
-func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, entradas: Dictionary, acoes: Dictionary, newf: Dictionary) -> void:
+func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, entradas: Dictionary, acoes: Dictionary, newf: Dictionary, pref := "") -> void:
+	var px: String = pref if pref != "" else oid   # 8b1: o James preparado usa o corpo do opp_james com outro prefixo
 	var base := spr(oid + "_hit")
 	var s: float = opp_def(oid).s
 	for nome in rea:
@@ -1611,7 +1745,8 @@ func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, e
 				draw_fx(im, fxs, gpiv, s)
 				im.flip_x()
 			k += 1
-		var arquivo := "res://assets/sprites/opponents/%s/%s_%s.png" % [oid, oid, nome]
+		var acao: String = str(src[nome].get("rename", nome)) if src.has(nome) else nome   # 8b1: champ_idle -> idle
+		var arquivo := "res://assets/sprites/opponents/%s/%s_%s.png" % [px, px, acao]
 		var strip: Image = P.strip(fr)
 		DirAccess.make_dir_recursive_absolute((out_dir + res_to_rel(arquivo)).get_base_dir())
 		strip.save_png(out_dir + res_to_rel(arquivo))
@@ -1626,14 +1761,15 @@ func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, e
 		e["frames"] = fr.size()
 		e["fps"] = float(rea[nome].fps)
 		e["loop"] = false
-		e["action"] = nome
+		e["action"] = acao
 		e["hands"] = maos
 		e.erase("hit_frame")
 		e.erase("hit_point")
 		e.erase("hold_last")
 		e.erase("ground_frame")
-		if M.sprites.has(REG_TEMPLATE + "_" + nome):   # reação de sempre: mesmos campos extras dos outros adversários
-			var tm: Dictionary = M.sprites[REG_TEMPLATE + "_" + nome]
+		e.erase("peak_frame")
+		if M.sprites.has(REG_TEMPLATE + "_" + acao):   # reação de sempre: mesmos campos extras dos outros adversários
+			var tm: Dictionary = M.sprites[REG_TEMPLATE + "_" + acao]
 			for kx in ["hold_last", "ground_frame"]:
 				if tm.has(kx):
 					e[kx] = tm[kx]
@@ -1652,10 +1788,10 @@ func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, e
 			e["note"] = "%s %s" % [REG_NOTE[oid], str(src[nome].get("_ideia", ""))]
 		else:
 			e["note"] = "%s Reação '%s' do rig comum (mesmas poses dos outros adversários). Fase 8a1." % [REG_NOTE[oid], nome]
-		var id: String = oid + "_" + nome
+		var id: String = px + "_" + acao
 		entradas[id] = e
 		REG[id] = e
-		acoes[nome] = id
+		acoes[acao] = id
 		newf[id] = fr
 
 func retrato_dialogo(path: String) -> Image:
@@ -1801,6 +1937,89 @@ func run_alley(args: Array) -> void:
 	f.close()
 	print("ok alley: %d entradas" % entradas.size())
 
+# ================================================================ Fase 8b1: LIGA NACIONAL (modo "nacional")
+## Uso: ... make_sprites_elenco.gd -- <saida> <antigos> nacional <exp_golpes> <exp_7a1> <exp_7b1> <exp_8a1> <exp_8b1>
+##          <golpes_8a1_adv.json> <golpes_8b1_adv.json>
+## Igual ao modo regional: os 3 nacionais com as 9 ações do rig, as 16 reações de sempre e as poses do golpes_8b1_adv.json
+## (só para quem está no "who"; "rename" troca o nome da ação: champ_idle -> idle). O James preparado (opp_james_nac) usa o
+## corpo e as folhas do opp_james; só ganha 2 folhas novas (study = a fita de vídeo, read_tape = assinatura).
+## Grava <saida>/opponents/..., retratos e <saida>/fase8b1_lutadores.json (sprites + by_data_id; quem registra é
+## manifest_8b1_lutadores.py).
+const NAC_EXTRA := {"opp_nac_1": {"signature": "read_counter"}, "opp_nac_2": {"signature": "oak_shin"},
+	"opp_nac_champ": {"signature": "seen_it"}}
+const NAC_INFO := {
+	"opp_nac_1": {"name_hint": "Teodoro Lince", "profile": "RESISTENTE", "color": "y0", "frame": "ui_portrait_frame"},
+	"opp_nac_2": {"name_hint": "Orlando Jequitibá", "profile": "FORTE", "color": "gr2", "frame": "ui_portrait_frame"},
+	"opp_nac_champ": {"name_hint": "Aurélio Soberano", "profile": "EQUILIBRADO", "color": "p2", "frame": "ui_portrait_frame_gold"},
+}
+const NAC_NOTA := "Fase 8b1 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose da passiva (poses em tools/art/poses_8b1.py)."
+
+func run_nacional(args: Array) -> void:
+	var listas := []
+	for i in range(3, 8):
+		listas.append(JSON.parse_string(FileAccess.get_file_as_string(args[i])))
+	var src8: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[8])) as Dictionary).reactions
+	var srcN: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[9])) as Dictionary).reactions
+	var entradas := {}
+	var by := {}
+	var newf := {}
+	for oid in OPPS_NAC:
+		var b := make_opp_build(oid)
+		var acoes := {}
+		for a in ACTIONS:
+			var id: String = oid + "_" + a
+			REG[id] = reg_entry(oid, a)
+			REG[id]["note"] = str(REG[id].note).replace("Fase 8a1.", "Fase 8b1.")
+			var fr := gen_fight(oid, b, a)
+			save_sheet(out_dir + res_to_rel(spr(id).file), id, fr)
+			entradas[id] = REG[id]
+			acoes[a] = id
+			newf[id] = fr
+		for li in 5:
+			var sx: Dictionary = {}
+			if li == 3:
+				sx = src8
+			elif li == 4:
+				sx = srcN
+			reg_reacoes(oid, b, listas[li], sx, entradas, acoes, newf)
+		for id in entradas:   # notas: "Fase 8a1." do rig -> 8b1
+			if str(id).begins_with(oid + "_"):
+				entradas[id]["note"] = str(entradas[id].get("note", "")).replace("Fase 8a1.", "Fase 8b1.")
+		var por := make_portrait(oid, b)
+		por.save_png(out_dir + "opponents/portrait_%s.png" % oid)
+		var pe: Dictionary = (M.sprites["portrait_" + REG_TEMPLATE] as Dictionary).duplicate(true)
+		pe["file"] = "res://assets/sprites/opponents/portrait_%s.png" % oid
+		pe["note"] = "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). " + REG_NOTE[oid]
+		entradas["portrait_" + oid] = pe
+		var info: Dictionary = NAC_INFO[oid]
+		for kx in NAC_EXTRA[oid]:
+			acoes[kx] = oid + "_" + str(NAC_EXTRA[oid][kx])
+		by[oid] = {"actions": acoes, "portrait": "portrait_" + oid, "portrait_frame": info.frame, "pos": [346, 318],
+			"facing": "esquerda", "name_hint": info.name_hint, "profile": info.profile, "color": info.color,
+			"scale": float(opp_def(oid).s), "_nota": NAC_NOTA}
+	# James preparado: corpo e folhas do James; só "study" (fita) e "read_tape" (assinatura) são novas, com o prefixo opp_james_nac
+	var bj := make_opp_build("opp_james")
+	var acj: Dictionary = (M.by_data_id["opp_james"].actions as Dictionary).duplicate(true)
+	var nov := {}
+	var lista_j := {}
+	for nome in ["study", "read_tape"]:
+		lista_j[nome] = listas[4][nome]
+	reg_reacoes("opp_james", bj, lista_j, srcN, nov, acj, newf, "opp_james_nac")
+	for id in nov:
+		nov[id]["note"] = str(nov[id].note).replace(REG_NOTE["opp_james"], REG_NOTE["opp_james_nac"])
+		entradas[id] = nov[id]
+	acj["scorn"] = "opp_james_nac_study"      # a apresentação toca "scorn" na palavra-gatilho: agora é a fita
+	acj["signature"] = "opp_james_nac_read_tape"
+	var bjd: Dictionary = (M.by_data_id["opp_james"] as Dictionary).duplicate(true)
+	bjd["actions"] = acj
+	bjd["name_hint"] = "James preparado"
+	bjd["_nota"] = "Fase 8b1 (Artista de Personagens). O James Blindado (mesmas folhas, escala 1,12, retratos) com 2 folhas novas: actions.study/scorn = mostra a FITA DE VÍDEO e joga para trás (peak_frame 2 = tap_glove), actions.signature = read_tape (a trava estudada segurou: bate a luva na testa). guard/block = os do Blindado (guarda do 1º round)."
+	by["opp_james_nac"] = bjd
+	var f := FileAccess.open(out_dir + "fase8b1_lutadores.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"sprites": entradas, "by_data_id": by}, "\t"))
+	f.close()
+	print("ok nacional: %d entradas" % entradas.size())
+
 # ================================================================ main
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -1822,6 +2041,11 @@ func _init() -> void:
 		return
 	if args.size() > 9 and args[2] == "alley":
 		run_alley(args)
+		_write_report()
+		quit()
+		return
+	if args.size() > 9 and args[2] == "nacional":
+		run_nacional(args)
 		_write_report()
 		quit()
 		return

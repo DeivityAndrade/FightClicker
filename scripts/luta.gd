@@ -453,6 +453,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var tp: Dictionary = cen.tp
 	var box: bool = P.type == "fast_hands"
 	var ko_sem := float(cen.get("est_sem", {}).get("ko_per_streak", 0.0))  # 8a1: o K.O. de embalo sem a trava dele
+	var p_fin_sem := float(cen.get("est_sem", {}).get("sub_chance", 0.0))  # 8b1: a finalização sem a trava dele
 	var frente: bool = float(P.need_ahead) >= 0.5
 	var limite: float = c.time_limit
 	var base: float = c.attack_interval
@@ -609,6 +610,8 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 				tentativas += 1
 				if r_arte < p_fin:
 					fim = "submission"
+				elif r_arte < p_fin_sem:
+					_bloqueio(st, eventos.size())  # 8b1: SAIU DA CHAVE: sem a trava a finalização teria saído
 		if registro:
 			eventos.append({"t": t, "who": quem, "type": "crit" if e_crit else "hit", "counter": eh_contra,
 				"damage": d, "life_after": maxf(0.0, vida[alvo]), "streak": embalo, "grip": _pegada(t, t_cheia),
@@ -677,6 +680,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var ccap: float = P.crit_cap
 	var spin_vida: float = P.spin_life_max
 	var sko: float = est.spin_ko
+	var sko_sem := float(cen.get("est_sem", {}).get("spin_ko", 0.0))  # 8b1: o rodado sem a trava dele
 	var prox := [0.0, 0.0]
 	prox[cen.primeiro] = c.first_attack
 	prox[1 - cen.primeiro] = c.first_attack + base / 2.0
@@ -787,6 +791,8 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 					tentativas += 1
 					if r_arte < sko:
 						fim = "spin_kick"
+					elif r_arte < sko_sem:
+						_bloqueio(st, eventos.size())  # 8b1: PERNA DE PAU: sem a trava o rodado teria derrubado
 			elif golpe_v == "kick":
 				var g := maxf(ganho, por_contra) if eh_contra else ganho
 				perna = minf(float(mmax), perna + g)
@@ -926,6 +932,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var cmax := int(est.charge_max)
 	var por_esq := int(est.charge_per_dodge)
 	var kpc: float = est.ko_per_charge
+	var kpc_sem := float(cen.get("est_sem", {}).get("ko_per_charge", 0.0))  # 8b1: o K.O. de contragolpe sem a trava dele
 	var ko_de: float = est.ko_from
 	var kvida: float = P.ko_life_max
 	var hmult: float = P.hit_ko_mult
@@ -1008,8 +1015,11 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			fim = "damage"
 		elif quem == 0 and t >= ko_de - 1e-9 and carga > 0 and vida[1] <= kvida * vmax[1]:
 			tentativas += 1
-			if r_arte < carga * kpc * (1.0 if eh_contra else hmult):
+			var mult_ko := 1.0 if eh_contra else hmult
+			if r_arte < carga * kpc * mult_ko:
 				fim = "counter_ko"
+			elif r_arte < carga * kpc_sem * mult_ko:
+				_bloqueio(st, eventos.size())  # 8b1: LEU O CONTRA: sem a trava o K.O. de contragolpe teria saído
 		if registro:
 			eventos.append(_evento2(t, quem, "crit" if e_crit else "hit", eh_contra, d, maxf(0.0, vida[alvo]),
 				fim if fim != "damage" else "", {"charge": carga}))
@@ -1355,7 +1365,7 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	var id := str(_pas_adv(adv).get("id", ""))
 	if id == "" or bool(res.win):
 		return {}
-	if id == "adv_blindado":
+	if id == "adv_blindado" or id == "adv_blindado_study":  # 8b1: o James preparado também pesa sempre (pela guarda)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
 	var blocos := int(res.get("opp_blocks", 0))
 	if blocos >= 1 or (id == "adv_slippery" and int(res.get("released", 0)) >= 2):

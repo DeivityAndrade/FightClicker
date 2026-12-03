@@ -64,7 +64,7 @@ func _teste_dados() -> void:
 	for o in gs.lutas.adversarios:
 		preps.append(o.prep_days)
 	checar_igual(preps.slice(0, 6), [12, 13, 10, 16, 24, 16], "prep_days dos 6 adversários de antes")
-	checar_igual(preps.slice(6), [16, 16, 16, 20], "prep_days da liga regional (8a1)")
+	checar_igual(preps.slice(6), [16, 16, 16, 20, 16, 16, 18, 18], "prep_days da liga regional (8a1) e da nacional (8b1)")
 	checar_igual([gs.dia_campanha(), gs.fight_day, gs.dias_para_luta()], [1, 13, 12], "campanha nova: Dia 1, data = 1 + 12")
 	checar(not gs.no_dia_da_luta() and gs.sala_ativa(), "começa com a sala ativa")
 	_liberar(gs)
@@ -330,6 +330,7 @@ func _teste_campanha_completa() -> void:
 	var gs := _novo("f53_completa")
 	gs.indice_escada = gs.lutas.adversarios.size() - 1
 	gs.aplicar_save(gs.para_save())
+	gs.local_id = str(gs.lutas.adversarios.back().location)  # 8b1: o último (campeão nacional) luta no centro
 	gs.fight_day = gs._data_da_proxima_luta()
 	gs.atributos = {"strength": 1.0e15, "agility": 1.0e15, "endurance": 1.0e15}
 	var sinais := []

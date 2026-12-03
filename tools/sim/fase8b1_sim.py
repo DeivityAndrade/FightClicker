@@ -12,6 +12,13 @@ So ACRESCENTA (nenhum arquivo antigo e editado; os remendos ficam aqui):
      campanha ANTERIOR (sem isso: so a guarda). Mesma conta da 8a1 (locks + guard): nada novo no motor.
 SIM_NAC_ON=0 (ou sem data/league_national.json) = robo da 8a2, byte a byte (o T_MAX sobe para 4 h nos dois).
 
+Remedicao 2026-12-03 (com o Polimento 1): SIM_BASE8B="p1d" (padrao) poe por cima destes remendos a pilha do jogo de hoje
+(polimento1d_sim -> polimento1c_sim -> polimento1_sim -> ronda2a_sim -> ronda_sim), importada DEPOIS deles (tambem nos processos
+do Pool). O robo e o do P1d (Ronda, brigas, Apagao, trunfos, compra no meio, loja/equipe/arvore do P1d, Metronomo 6-8 no centro)
+no modo SIM_MODO8B ("fim_meio" padrao, "sala_p1c" ou "fim"). SIM_BASE8B="8a2" = a medida de 2026-11-27 (robo da 8a2), sem mudanca.
+Os simuladores antigos nao importam este arquivo: nada muda neles. Na base p1d, 'campanha' tambem mostra 1o Kid, 1o James e o
+Apagao (abre / 1a vitoria) do robo de hoje; 'sonda' aceita SIM_SONDA_IMAX (campanhas separadas; 4).
+
 Rodar:  "C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe" -I tools/sim/fase8b1_sim.py [secao ...]
 Secoes: sonda (crescimento no centro: atributos X min depois de chegar, por campanha), ident (nada muda ate a chegada ao centro),
 campanha (balanco: 1o cinturao nacional, campanhas depois do 1o Cinturao do Vale, 6 combinacoes, tempo morto, clique, tela),
@@ -301,7 +308,10 @@ def seq(args):
 
 def _init_w(arte, k, on):
     ligar8(on)
-    f82._init_w(arte, k, True)
+    if BASE == "p1d":
+        _base().P._init_w(arte, k)
+    else:
+        f82._init_w(arte, k, True)
     if STUDY_MODE == "own":
         _S8["own"] = TIPO_DA[(arte, k)]
 
@@ -309,11 +319,48 @@ def _init_w(arte, k, on):
 T_MAX = float(os.environ.get("SIM_TMAX8", str(4 * 3600)))
 f5.T_MAX5 = T_MAX
 
+# ------------------------------------------------------------------- base do robo (remedicao 2026-12-03)
+# SIM_BASE8B = "p1d" (padrao): o jogo de hoje = polimento1d_sim (P1d) + polimento1c_sim (compra no meio, modos) + polimento1_sim
+# (trunfos) + ronda2a_sim (Ronda, brigas, Apagao), importados DEPOIS dos remendos daqui (a pilha roda em cima da liga nacional).
+# SIM_MODO8B = modo do robo do P1c ("fim_meio" padrao, "sala_p1c", "fim"). SIM_BASE8B = "8a2": o robo da medida de 2026-11-27.
+BASE = os.environ.get("SIM_BASE8B", "p1d")
+MODO8B = os.environ.get("SIM_MODO8B", "fim_meio")
+_B = {}
+
+
+def _base():
+    """Importa a pilha do P1d na 1a vez (depois de todos os remendos deste arquivo)."""
+    import types
+    if "P" not in _B:
+        import polimento1d_sim as p1d   # noqa: E402  (traz pc, p1, r2, rs)
+        _B["P"] = p1d
+    return types.SimpleNamespace(**_B)
+
+
+def _tarefa(cps, s, K, arte):
+    t = (cps, 1000 + s, K, "padrao", arte, "normal", T_MAX)
+    return t + (MODO8B,) if BASE == "p1d" else t
+
+
+def seq_base(args):
+    """Um jogador na base escolhida. Devolve (recs, camp); na base p1d, recs[0]['_L8'] = a linhagem da Ronda/Apagao."""
+    if BASE != "p1d":
+        return seq(args)
+    _S8["own"] = ""
+    recs, L, _, _ = _base().P.seq(args)
+    camp = list(_S8["camp"])
+    por_k = {c["k"]: c for c in camp}
+    for r in recs:
+        r["c8"] = por_k.get(r["k"])
+    if recs:
+        recs[0]["_L8"] = L
+    return recs, camp
+
 
 def rodar_combo(arte, k, cps, n, K, on=True):
-    tarefas = [(cps, 1000 + s, K, "padrao", arte, "normal", T_MAX) for s in range(n)]
+    tarefas = [_tarefa(cps, s, K, arte) for s in range(n)]
     with Pool(f8._proc(), initializer=_init_w, initargs=(arte, k, on)) as pool:
-        return pool.map(seq, tarefas, chunksize=1)
+        return pool.map(seq_base, tarefas, chunksize=1)
 
 
 def _cps_l():
@@ -331,6 +378,7 @@ SONDA_OUT = {}
 def sec_sonda(n, K):
     print("\n## Sonda: atributos (F+A+R) do robo X min depois de chegar ao centro (mediana), por campanha contada do 1o Cinturao do "
           "Vale (1 = a campanha dele). Nacionais impossiveis e data a 130 dias: o robo so treina.")
+    IM = int(os.environ.get("SIM_SONDA_IMAX", "4"))
     for (a, k) in f8.COMBOS:
         for cps in _cps_l():
             res = rodar_combo(a, k, cps, n, K, on=True)
@@ -347,16 +395,16 @@ def sec_sonda(n, K):
                         continue
                     i = c["k"] - k1 + 1
                     for m, at in c["am"]:
-                        por.setdefault((min(i, 4), m), []).append(sum(at))
-                        vet.setdefault((min(i, 4), m), []).append(at)
+                        por.setdefault((min(i, IM), m), []).append(sum(at))
+                        vet.setdefault((min(i, IM), m), []).append(at)
                         if m == 20:
-                            dirs.setdefault(min(i, 4), []).append(tuple(x / sum(at) for x in at))
+                            dirs.setdefault(min(i, IM), []).append(tuple(x / sum(at) for x in at))
             print("- %s %s %d/s:" % (f8.NOME[a], f8.NOME_P[(a, k)], cps))
-            for i in range(1, 5):
+            for i in range(1, IM + 1):
                 cel = ["%d min %.3g" % (m, med(por[(i, m)])) for m in SONDA_MIN if por.get((i, m))]
                 d = dirs.get(i)
                 dd = (" | F/A/R aos 20 min %.2f/%.2f/%.2f" % tuple(med([x[j] for x in d]) for j in range(3))) if d else ""
-                print("  - campanha %s%s (n%d): %s%s" % (i, "+" if i == 4 else "", len(por.get((i, 0), [])), "; ".join(cel), dd),
+                print("  - campanha %s%s (n%d): %s%s" % (i, "+" if i == IM else "", len(por.get((i, 0), [])), "; ".join(cel), dd),
                       flush=True)
             for (i, m), lst in vet.items():
                 SONDA_OUT["%s|%d|%d|%d|%d" % (a, k, cps, i, m)] = _med_vetor(lst)
@@ -450,8 +498,8 @@ EST_CAMP = {}
 
 
 def sec_campanha(n, K):
-    print("\n## Campanha 8b1 (robo padrao da 8a2 com a liga nacional: calendario, Legado, hall, centro; %d jogadores x %d campanhas). "
-          "Estudo do James: %s" % (n, K, STUDY_MODE))
+    print("\n## Campanha 8b1 (base %s%s, com a liga nacional; %d jogadores x %d campanhas). "
+          "Estudo do James: %s" % (BASE, (" modo " + MODO8B) if BASE == "p1d" else "", n, K, STUDY_MODE))
     print("| combinacao | cps | 1o Vale (campanha med) | 1o cinturao nacional: mediana / media / p90 | campanhas do 1o Vale ao 1o nacional (med; p90; "
           "0/1/2/3/4/5/6+) | nunca em %d | lutas: vitorias / lutas / passou (Nac1, Nac2, JamesN, Campeao) | previa na luta (med) | "
           "fim no centro | tela | morto no centro p90 (max) [antes do centro p90] | tempo no centro (med; p90) |" % K)
@@ -468,6 +516,14 @@ def sec_campanha(n, K):
                         EST_CAMP.setdefault("%s|%d|%s" % (a, k, y[0]), []).append(list(y[4]))
             x = resumo(res, K)
             T[(a, k, cps)] = x
+            if BASE == "p1d":                     # Apagao e 1o James no robo de hoje (mesma conta do polimento1c_sim._marcos)
+                pc = _base().P.pc
+                M = [pc._marcos(recs, recs[0]["_L8"]) for recs, _ in res if recs and "_L8" in recs[0]]
+                ab = [m["abre"] for m in M]
+                vc = [m["vence"] for m in M]
+                x["apagao"] = (med(ab), pct(ab, .25), pct(ab, .75), med(vc), pct(vc, .75), sum(1 for v in vc if v >= 99))
+                x["james_k"] = med([m["james_k"] for m in M])
+                x["kid_k"] = med([m["kid_k"] for m in M])
             dist = [sum(1 for e in x["entre"] if e == i) for i in range(6)] + [sum(1 for e in x["entre"] if 6 <= e < 99)]
             print("| %s %s | %d/s | %s | %s / %s / %s | %s; %s; %s | %d | %s | %s | %s | %.1f-%.1f s | %s (%s) [%s] | %s; %s |" % (
                 f8.NOME[a], f8.NOME_P[(a, k)], cps, f4.fmtk(x["vale_med"]), mm(x["nac_med"]), mm(x["nac_media"]), mm(x["nac_p90"]),
@@ -480,6 +536,11 @@ def sec_campanha(n, K):
             print("  - vencivel 1a vez (campanha contada do 1o Vale, med; p75) / 1a vitoria (med; p75): %s" % "; ".join(
                 "%s %s;%s / %s;%s" % (CURTO8[o], f4.fmtk(med(x["venc"][o])), f4.fmtk(pct(x["venc"][o], .75)),
                                       f4.fmtk(med(x["win1"][o])), f4.fmtk(pct(x["win1"][o], .75))) for o in NAC_IDS), flush=True)
+            if "apagao" in x:
+                ap = x["apagao"]
+                print("  - robo de hoje (%s, %s): 1o Kid campanha %s; 1o James %s; Apagao abre med %s (p25-p75 %s-%s), 1a vitoria med %s "
+                      "(p75 %s; nunca %d)" % (BASE, MODO8B, f4.fmtk(x["kid_k"]), f4.fmtk(x["james_k"]), f4.fmtk(ap[0]), f4.fmtk(ap[1]),
+                                              f4.fmtk(ap[2]), f4.fmtk(ap[3]), f4.fmtk(ap[4]), ap[5]), flush=True)
             print("  - min no centro ate a 1a luta (med): %s; o James estudou: %s; 1 clique / renda sem a mao no cinturao nacional: "
                   "med %.0f%% (min %.0f%%); Legado por campanha (med): %s" % (
                       ", ".join("%s %s" % (CURTO8[o], mm(med(x["tchega"][o])) if x["tchega"][o] else "-") for o in NAC_IDS),
@@ -508,7 +569,7 @@ def _ident_um(args):
     out = []
     for on in (False, True):
         _init_w(a, k, on)
-        recs, _ = seq((cps, 1000 + s, K, "padrao", a, "normal", T_MAX))
+        recs, _ = seq_base(_tarefa(cps, s, K, a))
         out.append(recs)
     r0, r1 = out
     kj = next((r["k"] for r in r0 if "opp_james" in r["vit_t"]), None)
@@ -812,11 +873,16 @@ def sec_ronda(secs):
         r2.sec_chefe(int(os.environ.get("SIM_NC", "12")), int(os.environ.get("SIM_KC", "14")))
 
 
+# a pilha do P1d entra ao importar (tambem nos processos do Pool, que importam este arquivo de novo antes de rodar)
+if BASE == "p1d":
+    _base()
+
+
 def main():
     f8._init8(quieto=True)
     secs = sys.argv[1:] or ["campanha"]
-    print("Liga nacional %s: %s; estudo %s; T_MAX %.0f min" % (
-        "LIGADA" if ON8 else "DESLIGADA",
+    print("Base %s%s. Liga nacional %s: %s; estudo %s; T_MAX %.0f min" % (
+        BASE, (" (" + MODO8B + ")") if BASE == "p1d" else "", "LIGADA" if ON8 else "DESLIGADA",
         json.dumps([(o["id"], o["strength"], o["agility"], o["endurance"], o["prize_money"], o["prize_fame"], o["prep_days"],
                      o.get("passive", {}).get("id")) for o in NAC], ensure_ascii=False), STUDY_MODE, T_MAX / 60), flush=True)
     n, K = int(os.environ.get("SIM_N8B", "48")), int(os.environ.get("SIM_K8B", "12"))

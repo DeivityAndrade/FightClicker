@@ -147,7 +147,7 @@ var nivel_metronomo := 0  # Fase 4: 0 = sem Metrônomo (career.metronome_level)
 var local_id := ""  # Fase 5: career.location ("garage" | "gym")
 var arte_id := ""  # Fase 5: career.art ("" = sem arte)
 var passiva_carreira := 1  # 7b2: career.art_passive (1 = 1ª passiva da arte, 2 = a 2ª; vale a carreira inteira)
-var rival_spoke := {"before": false, "after": false}  # 8a1: career.rival_spoke (o James já falou antes / depois nesta campanha)
+var rival_spoke := {"before": false, "after": false, "before_nac": false, "after_nac": false}  # 8a1: career.rival_spoke (o James já falou antes / depois nesta campanha)
 # P1b: trunfo do aparelho da arte (efêmero: NÃO vai para o save; zera ao trocar de foco, em nova carreira e ao carregar)
 var trunfo_foco := ""
 var ritmo := 0  # Pera: nível do ritmo (0..max)
@@ -315,6 +315,7 @@ const _LutaEstado := preload("res://scripts/estado/luta.gd")
 const _SaveValidacao := preload("res://scripts/estado/save_validacao.gd")
 const _TreinoFora := preload("res://scripts/estado/treino_fora.gd")
 const _LigaRegional := preload("res://scripts/estado/liga_regional.gd")
+const _LigaNacional := preload("res://scripts/estado/liga_nacional.gd")
 const _Centro := preload("res://scripts/estado/centro.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
@@ -326,6 +327,7 @@ var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dos
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
 var _liga := _LigaRegional.new(self)
+var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
 var _treino := _TreinoFora.new(self)
 var _depur := _Depuracao.new(self)
 var _textos := _Textos.new(self)
@@ -1201,6 +1203,20 @@ func fala_previa_james() -> Array: return _liga.fala_previa_james()
 func fala_depois_james(ganhou: bool) -> String: return _liga.fala_depois_james(ganhou)
 ## 8a1: dados da passiva dele para a tela de luta ({} sem passiva).
 func info_passiva_adversario(opp: Dictionary) -> Dictionary: return _liga.info_luta(opp)
+
+# ===== 8b1: repasses para scripts/estado/liga_nacional.gd =====
+## 8b1: a liga nacional existe nos dados.
+func liga_nacional_existe() -> bool: return _nacional.existe()
+## 8b1: a liga nacional está aberta (a escada passou do James regional).
+func liga_nacional_aberta() -> bool: return _nacional.liga_aberta()
+## 8b1: cinturão nacional (a escada passou do campeão).
+func cinturao_nacional() -> bool: return _nacional.cinturao_nacional()
+## 8b1: o jeito (tipo da passiva) que o James preparado estuda nesta campanha ("" = nada: só a guarda).
+func james_estudou() -> String: return _nacional.estudado()
+## 8b1: a passiva que vale contra `opp` (o James preparado já com a trava estudada).
+func passiva_do_adversario(opp: Dictionary) -> Dictionary: return _nacional.passiva_efetiva(opp)
+## 8b1: marcas do telão ao vivo da arena nacional: [{index, t, who, kind "crit"|"fall"}] (eventos de `luta_atual()`).
+func marcas_do_telao(opp: Dictionary, eventos: Array) -> Array: return _nacional.marcas_do_telao(opp, eventos)
 
 # ===== 8a2: repasses para scripts/estado/centro.gd =====
 ## O jogador está no centro de treinamento?

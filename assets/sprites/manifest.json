@@ -783,6 +783,31 @@
 			"when": "um por bandido vencido (permanent.alley); desenhar na ordem de order (o último fica por cima)",
 			"hover": "o texto object_text_by_id do bandido vencido mais recente (o último de order que já foi vencido)",
 			"_nota": "Ronda 2a1 (B1): à direita do capuz no prego (até x 362), embaixo do relógio de rounds (até y 100), antes da porta de vidro (x 399). Parede lisa embaixo (conferido no gerador)."
+		},
+		"center_league_poster_spot": [
+			84,
+			92
+		],
+		"center_league_poster_spot_info": {
+			"location": "center",
+			"anchor": "canto de cima à esquerda",
+			"size": [
+				38,
+				54
+			],
+			"layer": "wall",
+			"z": -45,
+			"object_text": "national_poster",
+			"sprite": "wall_poster_league_national_center",
+			"click_rect": [
+				84,
+				92,
+				38,
+				54
+			],
+			"requires_milestone": "national_league_opened",
+			"zoom": "ui_poster_league_national_zoom",
+			"_nota": "Fase 8b1: parede de tijolo da ala esquerda do centro, embaixo do janelão (até y ~86) e acima do barrado azul (y 150), à esquerda do recorte emoldurado (x 128). Só parede embaixo (conferido no gerador: cream/g3/white) e nenhum click_rect dos outros objetos do centro encosta. object_text 'national_poster' = chave nova do Roteirista (hover)."
 		}
 	},
 	"by_data_id": {
@@ -4516,7 +4541,47 @@
 				"note": "Ícone 9x9 dentro da ponta esquerda da vida dele (x 346, y 17), sempre. Posição final: UI/UX."
 			},
 			"signal_pos": "acima da cabeça dele (head_point do adversário, -14 px), 2x, sobe 10 px em 0,6 s como o número de dano",
-			"note": "Fase 8a1: escudinho de borda vermelha = passiva DELE (as suas não têm borda). Sinais em branco/aço com sombra r1; A GUARDA ABRIU em ouro. Blindado: número de dano cinza (g2) e 1x enquanto guard = true (regra do UI/UX)."
+			"note": "Fase 8a1: escudinho de borda vermelha = passiva DELE (as suas não têm borda). Sinais em branco/aço com sombra r1; A GUARDA ABRIU em ouro. Blindado: número de dano cinza (g2) e 1x enquanto guard = true (regra do UI/UX).",
+			"adv_cold_read": {
+				"icon": "adv_cold_read",
+				"icon_9": "adv_cold_read_9",
+				"signal": "ui_banner_opp_cold_read"
+			},
+			"adv_oak_leg": {
+				"icon": "adv_oak_leg",
+				"icon_9": "adv_oak_leg_9",
+				"signal": "ui_banner_opp_oak_leg"
+			},
+			"adv_champion": {
+				"icon": "adv_champion",
+				"icon_9": "adv_champion_9",
+				"signals_by_lock": {
+					"counter_punch": "ui_banner_opp_cold_read",
+					"shin": "ui_banner_opp_oak_leg",
+					"submission": "ui_banner_opp_sub_escape",
+					"fast_hands": "ui_banner_opp_iron_chin",
+					"top_control": "ui_banner_opp_wide_base",
+					"thai_clinch": "ui_banner_opp_slippery"
+				}
+			},
+			"adv_blindado_study": {
+				"icon": "adv_blindado",
+				"icon_9": "adv_blindado_9",
+				"icon_open": "adv_blindado_open",
+				"icon_open_9": "adv_blindado_open_9",
+				"signal_closed": "ui_banner_guard_closed",
+				"signal_open": "ui_banner_guard_open",
+				"hit_fx": "fx_guard_clink",
+				"signals_by_lock": {
+					"counter_punch": "ui_banner_opp_cold_read",
+					"shin": "ui_banner_opp_oak_leg",
+					"submission": "ui_banner_opp_sub_escape",
+					"fast_hands": "ui_banner_opp_iron_chin",
+					"top_control": "ui_banner_opp_wide_base",
+					"thai_clinch": "ui_banner_opp_slippery"
+				}
+			},
+			"_nota_8b1": "Fase 8b1: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]), não pela passiva: o campeão e o James preparado usam o sinal do jeito travado (o mesmo dos lutadores que já travavam aquele jeito). O James usa os ícones do adv_blindado (adv_blindado_study = cópia da entrada do adv_blindado + signals_by_lock)."
 		},
 		"opp_james_portrait_frame": {
 			"frame": "ui_portrait_frame_gold",
@@ -5214,6 +5279,193 @@
 			],
 			"icon": "icon_gym_sparring",
 			"_nota": "pessoa i aparece se GameState.pessoas_desenhadas('gym_sparring') > i (draw_thresholds 1, 10). Cada uma com floor_shadow nos pés. Na academia e no centro (o mesmo ponto nos dois)."
+		},
+		"belt_national": {
+			"icon": "icon_belt_national",
+			"icon_9": "icon_belt_national_9",
+			"big": "belt_national_big",
+			"raised": "belt_national_raised"
+		},
+		"_nota_fase8b1_arte": "Fase 8b1 (Diretor de Arte): fight_layout.arenas.arena_nacional (+ screen), layout.center_league_poster_spot, belt_national, opp_passives (adv_cold_read, adv_oak_leg, adv_champion, signals_by_lock). direcao-visual.md §40.",
+		"opp_nac_1": {
+			"_nota": "Fase 8b1 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose da passiva (poses em tools/art/poses_8b1.py).",
+			"actions": {
+				"block": "opp_nac_1_block",
+				"dodge": "opp_nac_1_dodge",
+				"fall": "opp_nac_1_fall",
+				"fall_spin": "opp_nac_1_fall_spin",
+				"ground_bottom_idle": "opp_nac_1_ground_bottom_idle",
+				"ground_hit": "opp_nac_1_ground_hit",
+				"ground_punch": "opp_nac_1_ground_punch",
+				"heavy": "opp_nac_1_heavy",
+				"held_clinch": "opp_nac_1_held_clinch",
+				"hit": "opp_nac_1_hit",
+				"hit_body": "opp_nac_1_hit_body",
+				"hit_clinch": "opp_nac_1_hit_clinch",
+				"hit_head": "opp_nac_1_hit_head",
+				"hit_leg": "opp_nac_1_hit_leg",
+				"hit_spin": "opp_nac_1_hit_spin",
+				"hit_up": "opp_nac_1_hit_up",
+				"idle": "opp_nac_1_idle",
+				"jab": "opp_nac_1_jab",
+				"ko": "opp_nac_1_ko",
+				"ko_back": "opp_nac_1_ko_back",
+				"ko_knees": "opp_nac_1_ko_knees",
+				"limp": "opp_nac_1_limp",
+				"limp_heavy": "opp_nac_1_limp_heavy",
+				"read_counter": "opp_nac_1_read_counter",
+				"signature": "opp_nac_1_read_counter",
+				"tap_out": "opp_nac_1_tap_out",
+				"tired": "opp_nac_1_tired",
+				"victory": "opp_nac_1_victory"
+			},
+			"color": "y0",
+			"facing": "esquerda",
+			"name_hint": "Teodoro Lince",
+			"portrait": "portrait_opp_nac_1",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.04
+		},
+		"opp_nac_2": {
+			"_nota": "Fase 8b1 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose da passiva (poses em tools/art/poses_8b1.py).",
+			"actions": {
+				"block": "opp_nac_2_block",
+				"dodge": "opp_nac_2_dodge",
+				"fall": "opp_nac_2_fall",
+				"fall_spin": "opp_nac_2_fall_spin",
+				"ground_bottom_idle": "opp_nac_2_ground_bottom_idle",
+				"ground_hit": "opp_nac_2_ground_hit",
+				"ground_punch": "opp_nac_2_ground_punch",
+				"heavy": "opp_nac_2_heavy",
+				"held_clinch": "opp_nac_2_held_clinch",
+				"hit": "opp_nac_2_hit",
+				"hit_body": "opp_nac_2_hit_body",
+				"hit_clinch": "opp_nac_2_hit_clinch",
+				"hit_head": "opp_nac_2_hit_head",
+				"hit_leg": "opp_nac_2_hit_leg",
+				"hit_spin": "opp_nac_2_hit_spin",
+				"hit_up": "opp_nac_2_hit_up",
+				"idle": "opp_nac_2_idle",
+				"jab": "opp_nac_2_jab",
+				"ko": "opp_nac_2_ko",
+				"ko_back": "opp_nac_2_ko_back",
+				"ko_knees": "opp_nac_2_ko_knees",
+				"limp": "opp_nac_2_limp",
+				"limp_heavy": "opp_nac_2_limp_heavy",
+				"oak_shin": "opp_nac_2_oak_shin",
+				"signature": "opp_nac_2_oak_shin",
+				"tap_out": "opp_nac_2_tap_out",
+				"tired": "opp_nac_2_tired",
+				"victory": "opp_nac_2_victory"
+			},
+			"color": "gr2",
+			"facing": "esquerda",
+			"name_hint": "Orlando Jequitibá",
+			"portrait": "portrait_opp_nac_2",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.12
+		},
+		"opp_nac_champ": {
+			"_nota": "Fase 8b1 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose da passiva (poses em tools/art/poses_8b1.py).",
+			"actions": {
+				"block": "opp_nac_champ_block",
+				"dodge": "opp_nac_champ_dodge",
+				"fall": "opp_nac_champ_fall",
+				"fall_spin": "opp_nac_champ_fall_spin",
+				"ground_bottom_idle": "opp_nac_champ_ground_bottom_idle",
+				"ground_hit": "opp_nac_champ_ground_hit",
+				"ground_punch": "opp_nac_champ_ground_punch",
+				"heavy": "opp_nac_champ_heavy",
+				"held_clinch": "opp_nac_champ_held_clinch",
+				"hit": "opp_nac_champ_hit",
+				"hit_body": "opp_nac_champ_hit_body",
+				"hit_clinch": "opp_nac_champ_hit_clinch",
+				"hit_head": "opp_nac_champ_hit_head",
+				"hit_leg": "opp_nac_champ_hit_leg",
+				"hit_spin": "opp_nac_champ_hit_spin",
+				"hit_up": "opp_nac_champ_hit_up",
+				"idle": "opp_nac_champ_idle",
+				"jab": "opp_nac_champ_jab",
+				"ko": "opp_nac_champ_ko",
+				"ko_back": "opp_nac_champ_ko_back",
+				"ko_knees": "opp_nac_champ_ko_knees",
+				"limp": "opp_nac_champ_limp",
+				"limp_heavy": "opp_nac_champ_limp_heavy",
+				"seen_it": "opp_nac_champ_seen_it",
+				"signature": "opp_nac_champ_seen_it",
+				"tap_out": "opp_nac_champ_tap_out",
+				"tired": "opp_nac_champ_tired",
+				"victory": "opp_nac_champ_victory"
+			},
+			"color": "p2",
+			"facing": "esquerda",
+			"name_hint": "Aurélio Soberano",
+			"portrait": "portrait_opp_nac_champ",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "EQUILIBRADO",
+			"scale": 1.1
+		},
+		"opp_james_nac": {
+			"_nota": "Fase 8b1 (Artista de Personagens). O James Blindado (mesmas folhas, escala 1,12, retratos) com 2 folhas novas: actions.study/scorn = mostra a FITA DE VÍDEO e joga para trás (peak_frame 2 = tap_glove), actions.signature = read_tape (a trava estudada segurou: bate a luva na testa). guard/block = os do Blindado (guarda do 1º round).",
+			"actions": {
+				"block": "opp_james_block",
+				"dodge": "opp_james_dodge",
+				"fall": "opp_james_fall",
+				"fall_spin": "opp_james_fall_spin",
+				"ground_bottom_idle": "opp_james_ground_bottom_idle",
+				"ground_hit": "opp_james_ground_hit",
+				"ground_punch": "opp_james_ground_punch",
+				"guard": "opp_james_guard",
+				"heavy": "opp_james_heavy",
+				"held_clinch": "opp_james_held_clinch",
+				"hit": "opp_james_hit",
+				"hit_body": "opp_james_hit_body",
+				"hit_clinch": "opp_james_hit_clinch",
+				"hit_head": "opp_james_hit_head",
+				"hit_leg": "opp_james_hit_leg",
+				"hit_spin": "opp_james_hit_spin",
+				"hit_up": "opp_james_hit_up",
+				"idle": "opp_james_idle",
+				"jab": "opp_james_jab",
+				"ko": "opp_james_ko",
+				"ko_back": "opp_james_ko_back",
+				"ko_knees": "opp_james_ko_knees",
+				"limp": "opp_james_limp",
+				"limp_heavy": "opp_james_limp_heavy",
+				"read_tape": "opp_james_nac_read_tape",
+				"scorn": "opp_james_nac_study",
+				"signature": "opp_james_nac_read_tape",
+				"study": "opp_james_nac_study",
+				"tap_out": "opp_james_tap_out",
+				"tired": "opp_james_tired",
+				"victory": "opp_james_victory"
+			},
+			"color": "y1",
+			"facing": "esquerda",
+			"name_hint": "James preparado",
+			"portrait": "portrait_opp_james",
+			"portrait_dialog": "portrait_opp_james_dialog",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.12
 		}
 	},
 	"palette_swap_glove": {
@@ -168302,6 +168554,7097 @@
 			"facing": "esquerda",
 			"note": "Parceira de sparring (2ª pessoa, com 10): capacete e luvas azuis, regata ocre, rabo de cavalo. 0 guarda, 1 direto, 2 esquiva (pêndulo), 3 guarda. Treina com o 1 (mesmo fps: o direto dela cai no bloqueio dele, o jab dele passa na esquiva dela). Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png.",
 			"pos_note": "P1d (Diretor de Arte): os dois treinam juntos entre o Osmar e o alvo (o 1 vira para a direita, o 2 para a esquerda, 28 px adiante). Conferido pixel a pixel com todos os quadros na academia e no centro cheios: 0 sobreposição, fora da zona do alvo. Mesmo fps e mesmo início = os golpes casam."
+		},
+		"adv_champion": {
+			"file": "res://assets/sprites/ui/adv_champion.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: passiva do CAMPEÃO NACIONAL [ROT] 16x16 (lê todos os jeitos ×0,5): olho de ouro com 6 pontos em volta (os 6 jeitos) e coroinha na borda. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"adv_champion_9": {
+			"file": "res://assets/sprites/ui/adv_champion_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: CAMPEÃO 9x9 (olho de ouro com coroa). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"adv_cold_read": {
+			"file": "res://assets/sprites/ui/adv_cold_read.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: passiva do adversário LEITURA FRIA [ROT] (Nacional 1, contragolpe) 16x16: olho azul-gelo bem aberto com floco de gelo, no escudinho vermelho (= dele). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"adv_cold_read_9": {
+			"file": "res://assets/sprites/ui/adv_cold_read_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: LEITURA FRIA 9x9 (ao lado da vida dele, prévia, motivo). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"adv_oak_leg": {
+			"file": "res://assets/sprites/ui/adv_oak_leg.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: passiva do adversário CANELA DE PAU [ROT] (Nacional 2, chute rodado) 16x16: canela em tora de madeira, anéis no topo e um broto. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"adv_oak_leg_9": {
+			"file": "res://assets/sprites/ui/adv_oak_leg_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: CANELA DE PAU 9x9. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"arena_nacional_bg": {
+			"file": "res://assets/sprites/fight/arena_nacional_bg.png",
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -100,
+			"note": "Fase 8b1: ARENA NACIONAL [ROT], ginásio grande coberto em noite de TV. Teto de treliça de aço, 2 anéis altos de arquibancada com gente pequena e celulares acesos, faixa de LED (y 146..158) contornando o ginásio, TELÃO pendurado no meio (moldura x 226..413, y 52..125; vagas de retrato 32x32 em (248,66) e (360,66), ver fight_layout.arenas.arena_nacional.screen), 4 refletores cruzando em X sobre o ringue, grua da TV à esquerda, mesa da TV NACIONAL à direita, mesa dos juízes à esquerda. MESMO ringue da regional (lona y 262..342, saia até 357, pés em y 318, chão livre x 200..440, y 0..45 ink liso). Saia azul-marinho com o patrocinador [ROT]. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"arena_nacional_crowd_back": {
+			"file": "res://assets/sprites/fight/arena_nacional_crowd_back.png",
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			],
+			"layer": "fundo",
+			"z": -60,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b1: o público do Ginásio Alvorada (mesmas figuras) com paleta da torcida nacional, meio passo mais escuro, recortado onde o ringue, a grua e as mesas ficam na frente. 0 parado, 1 vibrando. Mesmo pos e anim. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"arena_nacional_crowd_front": {
+			"file": "res://assets/sprites/fight/arena_nacional_crowd_front.png",
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			],
+			"layer": "frente",
+			"z": 50,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b1: silhuetas da frente nos cantos (azul) e um cinegrafista com câmera de ombro da TV no canto direito (luz vermelha pisca). Nunca cobre x 138..502. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"arena_nacional_ropes_side": {
+			"file": "res://assets/sprites/fight/arena_nacional_ropes_side.png",
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			],
+			"layer": "frente",
+			"z": 40,
+			"note": "Fase 8b1 (opcional, como a regional): cordas LATERAIS e os 2 postes da frente (almofada de ouro), por cima dos lutadores (z 40). Mesmos pixels do fundo. 0 px em x 200..440. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"arena_nacional_screen_scan": {
+			"file": "res://assets/sprites/fight/arena_nacional_screen_scan.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -99,
+			"note": "Fase 8b1 (opcional): vidro do telão, 32x32: linhas de varredura (ink 35%, 1 linha a cada 2) e um brilho no canto. Desenhar por cima de cada retrato no telão (screen.slot_player / slot_opp). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"belt_national_big": {
+			"file": "res://assets/sprites/ui/belt_national_big.png",
+			"frame_size": [
+				120,
+				52
+			],
+			"frames": 3,
+			"fps": 6.0,
+			"pivot": [
+				60,
+				26
+			],
+			"loop": true,
+			"note": "Fase 8b1: CINTURÃO NACIONAL grande (tela de vitória, fim de carreira), mesmo tamanho do Vale (120x52, pivô 60,26). Couro vinho com borda de ouro, 6 plaquinhas com estrela, escudo de ouro com esmalte azul-marinho, estrela e louros. 0 parado, 1-2 brilho (loop). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"belt_national_raised": {
+			"file": "res://assets/sprites/fight/belt_national_raised.png",
+			"frame_size": [
+				40,
+				22
+			],
+			"frames": 3,
+			"fps": 6.0,
+			"pivot": [
+				20,
+				15
+			],
+			"loop": true,
+			"grips": [
+				[
+					15,
+					15
+				],
+				[
+					25,
+					15
+				]
+			],
+			"note": "Fase 8b1: o CINTURÃO NACIONAL erguido (40x22), mesmo desenho e pegadas do belt_regional_raised: pivô (20,15) = meio das mãos, pegadas (15,15) e (25,15). 0 parado, 1-2 brilho (6 fps, loop). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"icon_belt_national": {
+			"file": "res://assets/sprites/ui/icon_belt_national.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: cinturão nacional 16x16 (resumo, fim de carreira com 3 cinturões, summary.belts). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"icon_belt_national_9": {
+			"file": "res://assets/sprites/ui/icon_belt_national_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: cinturão nacional 9x9 (prévia 'SE VENCER', mural, HUD). Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"ui_banner_opp_cold_read": {
+			"file": "res://assets/sprites/ui/ui_banner_opp_cold_read.png",
+			"frame_size": [
+				142,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				71,
+				14
+			],
+			"note": "Fase 8b1: sinal LEU O CONTRA [ROT] (contragolpe travado: Nac 1, campeão, James). Família dos sinais da 8a1 (branco/aço, sombra r1). 2x sobre a cabeça dele. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"ui_banner_opp_oak_leg": {
+			"file": "res://assets/sprites/ui/ui_banner_opp_oak_leg.png",
+			"frame_size": [
+				142,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				71,
+				14
+			],
+			"note": "Fase 8b1: sinal PERNA DE PAU [ROT] (rodado travado: Nac 2, campeão, James). 2x sobre a cabeça dele. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"ui_banner_opp_sub_escape": {
+			"file": "res://assets/sprites/ui/ui_banner_opp_sub_escape.png",
+			"frame_size": [
+				150,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				75,
+				14
+			],
+			"note": "Fase 8b1: sinal SAIU DA CHAVE [ROT] (finalização travada: campeão, James). 2x sobre a cabeça dele. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"ui_poster_league_national_zoom": {
+			"file": "res://assets/sprites/ui/ui_poster_league_national_zoom.png",
+			"frame_size": [
+				112,
+				148
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1 (opcional): o convite grande (112x148): CONVITE, LIGA NACIONAL, foto, CAMPEÃO NACIONAL, 4 LUTAS, AO VIVO NA TV, ARENA NACIONAL [ROT]. Pode ampliar 2x inteiro. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"wall_poster_league_national_center": {
+			"file": "res://assets/sprites/center/wall_poster_league_national_center.png",
+			"frame_size": [
+				38,
+				54
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b1: CARTAZ/CONVITE da LIGA NACIONAL na parede do CENTRO (layout.center_league_poster_spot), a partir do marco national_league_opened. 38x54 (mesmo tamanho do cartaz da regional). Papel azul-marinho com borda de ouro: LIGA / NACIONAL / foto do campeão em 2 tons / CAMPEÃO. Texto inteiro no hover ou no zoom. Gerador: tools/art/make_arte_fase8b1.gd (+ manifest_8b1.py). direcao-visual.md §40."
+		},
+		"opp_james_nac_read_tape": {
+			"action": "read_tape",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_james_nac/opp_james_nac_read_tape.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-72
+					],
+					"hand_front": [
+						-13,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-72
+					],
+					"hand_front": [
+						-10,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-72
+					],
+					"hand_front": [
+						-12,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-16,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-13,
+						-88
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-13,
+						-88
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-15,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-15,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-13,
+						-49
+					]
+				}
+			],
+			"loop": false,
+			"note": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola. James preparado (assinatura: a trava que ele estudou segurou o seu jeito): a guarda fechada aguenta, ele abre as luvas e bate a da frente na testa ('estudei'), com o meio sorriso, e volta ao peito estufado. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_james_nac_study": {
+			"action": "study",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_james_nac/opp_james_nac_study.png",
+			"fps": 7,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-7,
+						-59
+					],
+					"hand_front": [
+						-18,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-72
+					],
+					"hand_front": [
+						-25,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-67
+					],
+					"hand_front": [
+						-21,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-82
+					],
+					"hand_front": [
+						-15,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						10,
+						-74
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-53
+					],
+					"hand_front": [
+						-13,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-13,
+						-49
+					]
+				}
+			],
+			"loop": false,
+			"note": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola. James preparado (no lugar do gesto de desprezo, na apresentação): mostra a fita de vídeo com as suas lutas, bate nela com a luva (pico = quadro 2, tap_glove) e joga para trás por cima do ombro, para longe da escola. 7 quadros a 7 fps. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"peak_frame": 2,
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_block.png",
+			"fps": 12.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-73
+					],
+					"hand_front": [
+						-11,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-72
+					],
+					"hand_front": [
+						-9,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-73
+					],
+					"hand_front": [
+						-10,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'block' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_dodge.png",
+			"fps": 14.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-58
+					],
+					"hand_front": [
+						-8,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-59
+					],
+					"hand_front": [
+						-9,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-17,
+						-48
+					],
+					"hand_front": [
+						-21,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-56
+					],
+					"hand_front": [
+						-19,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-62
+					],
+					"hand_front": [
+						6,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						23,
+						-37
+					],
+					"hand_front": [
+						17,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-4
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-10
+					],
+					"hand_front": [
+						4,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-13
+					],
+					"hand_front": [
+						3,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-18
+					],
+					"hand_front": [
+						1,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-64
+					],
+					"hand_front": [
+						-4,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-58
+					],
+					"hand_front": [
+						2,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-46
+					],
+					"hand_front": [
+						0,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-31
+					],
+					"hand_front": [
+						6,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						33,
+						-12
+					],
+					"hand_front": [
+						15,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-6
+					],
+					"hand_front": [
+						17,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-8
+					],
+					"hand_front": [
+						17,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-6
+					],
+					"hand_front": [
+						17,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-6
+					],
+					"hand_front": [
+						17,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-6
+					],
+					"hand_front": [
+						17,
+						-11
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-1,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-1,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-25
+					],
+					"hand_front": [
+						-5,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-24
+					],
+					"hand_front": [
+						-4,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-23
+					],
+					"hand_front": [
+						-3,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-22
+					],
+					"hand_front": [
+						-2,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-13,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-14,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-19
+					],
+					"hand_front": [
+						-14,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-19
+					],
+					"hand_front": [
+						-14,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-20
+					],
+					"hand_front": [
+						-12,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-14,
+				-35
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_heavy.png",
+			"fps": 12.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-64
+					],
+					"hand_front": [
+						-12,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-37,
+						-64
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-34,
+						-64
+					],
+					"hand_front": [
+						-17,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-67
+					],
+					"hand_front": [
+						-19,
+						-61
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-37,
+				-64
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-60
+					],
+					"hand_front": [
+						-15,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-16,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-51
+					],
+					"hand_front": [
+						-16,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-49
+					],
+					"hand_front": [
+						-11,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-49
+					],
+					"hand_front": [
+						-11,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-51
+					],
+					"hand_front": [
+						-16,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-57
+					],
+					"hand_front": [
+						-11,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit.png",
+			"fps": 12.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-7,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-62
+					],
+					"hand_front": [
+						-9,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-63
+					],
+					"hand_front": [
+						-16,
+						-61
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-44
+					],
+					"hand_front": [
+						-8,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-40
+					],
+					"hand_front": [
+						-6,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-40
+					],
+					"hand_front": [
+						-6,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-46
+					],
+					"hand_front": [
+						-9,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-55
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-59
+					],
+					"hand_front": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-58
+					],
+					"hand_front": [
+						-4,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-60
+					],
+					"hand_front": [
+						-7,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-10,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-12,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-63
+					],
+					"hand_front": [
+						-6,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-62
+					],
+					"hand_front": [
+						-4,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-63
+					],
+					"hand_front": [
+						-7,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-63
+					],
+					"hand_front": [
+						-11,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-12,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-54
+					],
+					"hand_front": [
+						-11,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-50
+					],
+					"hand_front": [
+						-10,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-50
+					],
+					"hand_front": [
+						-10,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-64
+					],
+					"hand_front": [
+						-4,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-58
+					],
+					"hand_front": [
+						2,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-58
+					],
+					"hand_front": [
+						2,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-58
+					],
+					"hand_front": [
+						2,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-58
+					],
+					"hand_front": [
+						-5,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-60
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-63
+					],
+					"hand_front": [
+						-9,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-61
+					],
+					"hand_front": [
+						-5,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-59
+					],
+					"hand_front": [
+						-4,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-60
+					],
+					"hand_front": [
+						-6,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-62
+					],
+					"hand_front": [
+						-10,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-15,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-49
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Teodoro (substitui o idle do rig): guarda de contragolpista, mão da frente baixa na barriga, a de trás no queixo, ombro da frente erguido; respira 1 px. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_jab.png",
+			"fps": 14.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-63
+					],
+					"hand_front": [
+						-12,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-63
+					],
+					"hand_front": [
+						-32,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-63
+					],
+					"hand_front": [
+						-26,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-63
+					],
+					"hand_front": [
+						-18,
+						-61
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-32,
+				-63
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ko.png",
+			"fps": 10.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-34
+					],
+					"hand_front": [
+						-6,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						36,
+						-49
+					],
+					"hand_front": [
+						8,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						41,
+						-17
+					],
+					"hand_front": [
+						5,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						41,
+						-16
+					],
+					"hand_front": [
+						5,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-66
+					],
+					"hand_front": [
+						-3,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-66
+					],
+					"hand_front": [
+						8,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						30,
+						-57
+					],
+					"hand_front": [
+						24,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						40,
+						-36
+					],
+					"hand_front": [
+						37,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-6
+					],
+					"hand_front": [
+						17,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-9
+					],
+					"hand_front": [
+						17,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-5
+					],
+					"hand_front": [
+						17,
+						-9
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-42
+					],
+					"hand_front": [
+						-7,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-33
+					],
+					"hand_front": [
+						-7,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-21
+					],
+					"hand_front": [
+						-6,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-20
+					],
+					"hand_front": [
+						-8,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-32,
+						-20
+					],
+					"hand_front": [
+						-37,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-42,
+						-10
+					],
+					"hand_front": [
+						-15,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-42,
+						-9
+					],
+					"hand_front": [
+						-15,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-56
+					],
+					"hand_front": [
+						-12,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-56
+					],
+					"hand_front": [
+						-12,
+						-48
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-53
+					],
+					"hand_front": [
+						-8,
+						-30
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-53
+					],
+					"hand_front": [
+						-8,
+						-30
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-52
+					],
+					"hand_front": [
+						-8,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-52
+					],
+					"hand_front": [
+						-8,
+						-29
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_read_counter": {
+			"action": "read_counter",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_read_counter.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 11,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-61
+					],
+					"hand_front": [
+						-8,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-60
+					],
+					"hand_front": [
+						-8,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-16,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-16,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-16,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-16,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Leitura fria (LEU O CONTRA): o contragolpe chega e ele já está indo: rola o ombro por baixo, o tronco desce e vai 6 px para trás com os pés no lugar, volta de pé com a mão da frente baixa e sorri de canto, balançando a cabeça ('eu vi'). Toca no lugar do K.O. de contragolpe que não entrou. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						7,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						9,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						9,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-16
+					],
+					"hand_front": [
+						11,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_tired.png",
+			"fps": 6.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-52
+					],
+					"hand_front": [
+						-16,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-16,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-16,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-52
+					],
+					"hand_front": [
+						-16,
+						-54
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_1_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_1/opp_nac_1_victory.png",
+			"fps": 8.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						1,
+						-85
+					],
+					"hand_front": [
+						-9,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-85
+					],
+					"hand_front": [
+						-9,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-85
+					],
+					"hand_front": [
+						-14,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-85
+					],
+					"hand_front": [
+						-9,
+						-86
+					]
+				}
+			],
+			"loop": true,
+			"note": "Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Ação 'victory' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_block.png",
+			"fps": 9.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-78
+					],
+					"hand_front": [
+						-12,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-77
+					],
+					"hand_front": [
+						-10,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-78
+					],
+					"hand_front": [
+						-11,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'block' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_dodge.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-66
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-9,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-64
+					],
+					"hand_front": [
+						-10,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-52
+					],
+					"hand_front": [
+						-22,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-60
+					],
+					"hand_front": [
+						-20,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-67
+					],
+					"hand_front": [
+						7,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						26,
+						-40
+					],
+					"hand_front": [
+						19,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-4
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-11
+					],
+					"hand_front": [
+						5,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-19
+					],
+					"hand_front": [
+						1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-69
+					],
+					"hand_front": [
+						-4,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-63
+					],
+					"hand_front": [
+						2,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-49
+					],
+					"hand_front": [
+						0,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-34
+					],
+					"hand_front": [
+						7,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						36,
+						-13
+					],
+					"hand_front": [
+						16,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-9
+					],
+					"hand_front": [
+						18,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-27
+					],
+					"hand_front": [
+						-5,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-26
+					],
+					"hand_front": [
+						-4,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-25
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-24
+					],
+					"hand_front": [
+						-2,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-13,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-12,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-38
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_heavy.png",
+			"fps": 9.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-69
+					],
+					"hand_front": [
+						-13,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-69
+					],
+					"hand_front": [
+						-19,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-37,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-72
+					],
+					"hand_front": [
+						-20,
+						-66
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-40,
+				-69
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-65
+					],
+					"hand_front": [
+						-16,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-58
+					],
+					"hand_front": [
+						-17,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-53
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-53
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-62
+					],
+					"hand_front": [
+						-12,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit.png",
+			"fps": 9.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-8,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-67
+					],
+					"hand_front": [
+						-10,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-68
+					],
+					"hand_front": [
+						-17,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-48
+					],
+					"hand_front": [
+						-9,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-43
+					],
+					"hand_front": [
+						-6,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-43
+					],
+					"hand_front": [
+						-6,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-50
+					],
+					"hand_front": [
+						-10,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-59
+					],
+					"hand_front": [
+						-15,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-64
+					],
+					"hand_front": [
+						-8,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-63
+					],
+					"hand_front": [
+						-4,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-65
+					],
+					"hand_front": [
+						-8,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-68
+					],
+					"hand_front": [
+						-7,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-67
+					],
+					"hand_front": [
+						-4,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-67
+					],
+					"hand_front": [
+						-7,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-68
+					],
+					"hand_front": [
+						-12,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-58
+					],
+					"hand_front": [
+						-12,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-54
+					],
+					"hand_front": [
+						-11,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-54
+					],
+					"hand_front": [
+						-11,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-69
+					],
+					"hand_front": [
+						-4,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-63
+					],
+					"hand_front": [
+						2,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-63
+					],
+					"hand_front": [
+						2,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-63
+					],
+					"hand_front": [
+						2,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-62
+					],
+					"hand_front": [
+						-6,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-15,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-67
+					],
+					"hand_front": [
+						-9,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-65
+					],
+					"hand_front": [
+						-6,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-64
+					],
+					"hand_front": [
+						-4,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-65
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-16,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-67
+					],
+					"hand_front": [
+						-18,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-67
+					],
+					"hand_front": [
+						-18,
+						-65
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'idle' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_jab.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-68
+					],
+					"hand_front": [
+						-35,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-68
+					],
+					"hand_front": [
+						-28,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-68
+					],
+					"hand_front": [
+						-19,
+						-66
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-35,
+				-68
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ko.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-45
+					],
+					"hand_front": [
+						-7,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-37
+					],
+					"hand_front": [
+						-7,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						39,
+						-53
+					],
+					"hand_front": [
+						9,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-71
+					],
+					"hand_front": [
+						-3,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-72
+					],
+					"hand_front": [
+						8,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						32,
+						-61
+					],
+					"hand_front": [
+						25,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-39
+					],
+					"hand_front": [
+						40,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-10
+					],
+					"hand_front": [
+						18,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						49,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-7,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-7,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-35,
+						-22
+					],
+					"hand_front": [
+						-39,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-45,
+						-11
+					],
+					"hand_front": [
+						-16,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-45,
+						-10
+					],
+					"hand_front": [
+						-16,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_oak_shin": {
+			"action": "oak_shin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_oak_shin.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-62
+					],
+					"hand_front": [
+						-19,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-62
+					],
+					"hand_front": [
+						-19,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-62
+					],
+					"hand_front": [
+						-19,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-63
+					],
+					"hand_front": [
+						-19,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-62
+					],
+					"hand_front": [
+						-19,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-66
+					],
+					"hand_front": [
+						-18,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-69
+					],
+					"hand_front": [
+						-18,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Canela de jequitibá (PERNA DE PAU): o chute rodado bate alto na guarda (a canela do jogador contra o braço dele) e saltam lascas de madeira; os pés, o quadril e o tronco não se mexem em nenhum quadro. Ele baixa os olhos para a canela, levanta a sobrancelha e dá de ombros. Toca no lugar do hit_spin quando o rodado não derrubou. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						8,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_tired.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-58
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_2_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_2/opp_nac_2_victory.png",
+			"fps": 6.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						1,
+						-87
+					],
+					"hand_front": [
+						-10,
+						-88
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-87
+					],
+					"hand_front": [
+						-10,
+						-88
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-87
+					],
+					"hand_front": [
+						-15,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-87
+					],
+					"hand_front": [
+						-10,
+						-88
+					]
+				}
+			],
+			"loop": true,
+			"note": "Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Ação 'victory' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_block.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-18,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-69
+					],
+					"hand_front": [
+						-22,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-18,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Aurélio (substitui o block do rig): não fecha a guarda, desvia o soco com a luva da frente (aparada curta) e mal recua 1 px. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_dodge.png",
+			"fps": 13.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-65
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-62
+					],
+					"hand_front": [
+						-9,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-63
+					],
+					"hand_front": [
+						-10,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-51
+					],
+					"hand_front": [
+						-22,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-59
+					],
+					"hand_front": [
+						-20,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-66
+					],
+					"hand_front": [
+						7,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						25,
+						-40
+					],
+					"hand_front": [
+						18,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-4
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-11
+					],
+					"hand_front": [
+						5,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-19
+					],
+					"hand_front": [
+						1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-48
+					],
+					"hand_front": [
+						0,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-33
+					],
+					"hand_front": [
+						7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-13
+					],
+					"hand_front": [
+						15,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-26
+					],
+					"hand_front": [
+						-5,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-25
+					],
+					"hand_front": [
+						-4,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-25
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-24
+					],
+					"hand_front": [
+						-2,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-13,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-12,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-37
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_heavy.png",
+			"fps": 11.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-68
+					],
+					"hand_front": [
+						-19,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-36,
+						-68
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-70
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-40,
+				-68
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-13,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit.png",
+			"fps": 11.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-8,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-10,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-17,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-47
+					],
+					"hand_front": [
+						-9,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-49
+					],
+					"hand_front": [
+						-9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-58
+					],
+					"hand_front": [
+						-15,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-63
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-62
+					],
+					"hand_front": [
+						-4,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-64
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-66
+					],
+					"hand_front": [
+						-4,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-56
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-61
+					],
+					"hand_front": [
+						-6,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-66
+					],
+					"hand_front": [
+						-9,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-64
+					],
+					"hand_front": [
+						-6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-63
+					],
+					"hand_front": [
+						-4,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-64
+					],
+					"hand_front": [
+						-7,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_idle.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-17,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-65
+					],
+					"hand_front": [
+						-17,
+						-62
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Aurélio (substitui o idle do rig): postura de quem já viu tudo: reto, queixo nivelado, luvas sem tensão na altura do peito, olhar meio fechado. Respira 1 px, devagar (4 fps). Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_jab.png",
+			"fps": 13.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-67
+					],
+					"hand_front": [
+						-34,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-67
+					],
+					"hand_front": [
+						-28,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-67
+					],
+					"hand_front": [
+						-19,
+						-65
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-34,
+				-67
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ko.png",
+			"fps": 9.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						-7,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						39,
+						-52
+					],
+					"hand_front": [
+						9,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-70
+					],
+					"hand_front": [
+						-3,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-70
+					],
+					"hand_front": [
+						8,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						32,
+						-60
+					],
+					"hand_front": [
+						25,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-38
+					],
+					"hand_front": [
+						39,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-7,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-35
+					],
+					"hand_front": [
+						-7,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-7,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-34,
+						-21
+					],
+					"hand_front": [
+						-39,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-10
+					],
+					"hand_front": [
+						-15,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-9
+					],
+					"hand_front": [
+						-15,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_seen_it": {
+			"action": "seen_it",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_seen_it.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-54
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-54
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-54
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-54
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-54
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-59
+					],
+					"hand_front": [
+						-16,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-64
+					],
+					"hand_front": [
+						-17,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Campeão (sinal de qualquer trava dele: LEU O CONTRA, PERNA DE PAU, SAIU DA CHAVE e os da 8a1): absorve quase sem se mexer, baixa as luvas sem pressa, balança a cabeça devagar ('já vi esse') e volta para a guarda. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						7,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b1. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_tired.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-57
+					],
+					"hand_front": [
+						-15,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-56
+					],
+					"hand_front": [
+						-15,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-56
+					],
+					"hand_front": [
+						-15,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-57
+					],
+					"hand_front": [
+						-15,
+						-55
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Aurélio cansado (substitui o tired do rig): continua reto, queixo nivelado; só as luvas descem para a cintura e o peito arfa 1 px. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_nac_champ_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_nac_champ/opp_nac_champ_victory.png",
+			"fps": 4.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-54
+					],
+					"hand_front": [
+						-20,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-54
+					],
+					"hand_front": [
+						-20,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-54
+					],
+					"hand_front": [
+						-20,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-54
+					],
+					"hand_front": [
+						-20,
+						-84
+					]
+				}
+			],
+			"loop": true,
+			"note": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Aurélio vence (substitui o victory do rig): não pula. Ergue UMA luva, a outra fica na cintura, e acena a cabeça devagar. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"portrait_opp_nac_1": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_nac_1.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). Teodoro Lince 'O Leitor' (resistente, liga nacional, contragolpista): médio e comprido, braços longos, tronco jogado para trás, guarda de ombro (mão da frente baixa), cabelo curto com risca e costeletas em ponta, cavanhaque fino, regata grafite, calção ocre com cós grafite, bota preta com cadarço ocre, luvas ocre. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_nac_2": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_nac_2.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). Orlando Jequitibá 'O Tronco' (forte, liga nacional, canela de pedra): o mais alto do elenco, pernas e canelas grossas como tronco, base larga e plantada, coque alto de dreads amarrado com fita verde, barba curta, sem camisa, calção tailandês verde-mata largo com cós dourado, descalço com bandagem no tornozelo, luvas vermelho-madeira. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_nac_champ": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_nac_champ.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada. Gerador: tools/art/make_sprites_elenco.gd (modo nacional) + poses_8b1.py; registro: manifest_8b1_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
 		}
 	},
 	"fight_layout": {
@@ -168446,6 +175789,91 @@
 					"sprite": "belt_regional_raised",
 					"pose": "victory",
 					"note": "Pivô do cinturão (20,15) no meio de hand_front/hand_back do quadro de vitória; pisca o brilho (anim 0,1,2) e o público toca cheer."
+				}
+			},
+			"arena_nacional": {
+				"lugar": "Liga Nacional, Arena Nacional [ROT] (ginásio coberto, noite de TV, ringue)",
+				"lamp": false,
+				"ring_canvas": {
+					"top_y": 262,
+					"top_x": [
+						151,
+						489
+					],
+					"bottom_y": 342,
+					"bottom_x": [
+						104,
+						536
+					],
+					"skirt_bottom_y": 357
+				},
+				"ground_free_x": [
+					200,
+					440
+				],
+				"ropes_overlay": "arena_nacional_ropes_side",
+				"entrance": {
+					"spot": "arena_regional_spot",
+					"player_path": [
+						[
+							-30,
+							318
+						],
+						[
+							90,
+							318
+						],
+						[
+							122,
+							318
+						],
+						[
+							190,
+							318
+						],
+						[
+							296,
+							318
+						]
+					],
+					"rope_x": 118,
+					"note": "Sugestão (UI/UX + Artista, a 'entrada no ringue' do dono): o lutador vem da esquerda pela torcida (pés atrás do público da frente), o facho segue os pés; em x ~118 passa entre as cordas (pose curta do Artista: tronco abaixado; a camada ropes_side por cima dá o efeito sem recorte); dentro, braço para a torcida (gesture/victory 1 quadro) e anda até 296. O adversário já espera em 346 (o James pode fazer o gesto de desprezo ali). ~2,5 s, pulável com clique."
+				},
+				"belt_raise": {
+					"sprite": "belt_national_raised",
+					"pose": "victory",
+					"note": "Igual à regional: pivô (20,15) no meio de hand_front/hand_back do quadro de vitória; brilho 0,1,2 e o público toca cheer."
+				},
+				"screen": {
+					"frame_rect": [
+						226,
+						52,
+						188,
+						74
+					],
+					"glass_rect": [
+						231,
+						57,
+						178,
+						56
+					],
+					"slot_player": [
+						248,
+						66
+					],
+					"slot_opp": [
+						360,
+						66
+					],
+					"slot_size": [
+						32,
+						32
+					],
+					"portrait_player": "portrait_player",
+					"portrait_opp": "portrait_<opp_id> (o mesmo do HUD), espelhado (flip_h) para olhar para a esquerda",
+					"overlay": "arena_nacional_screen_scan",
+					"z": -99,
+					"note": "Fase 8b1 (opcional, o 'telão com o rosto dos lutadores'): o fundo já traz 2 silhuetas nas vagas, então sem código a arena fica certa. Ligado: TextureRect 32x32 com o retrato em cada vaga (1x, nearest) e o scan por cima. O telão fica em y 52..125, abaixo do HUD (y 0..45). Mockup: docs/arte/mockups/fase8b1_arena_nacional.png."
 				}
 			}
 		}

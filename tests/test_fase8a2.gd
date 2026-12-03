@@ -447,7 +447,7 @@ func _teste_fala_unica_do_centro() -> void:
 			gs.tick(0.1)
 		gs.dinheiro = maxf(gs.dinheiro, 25000.0)
 		gs.mudar()
-		for i in 1500:
+		for i in 4000:  # 8b1: a chegada também traz a fala da liga nacional, que passa na frente
 			gs.tick(0.1)
 		checar(falas.count("cl_primeiro_centro") == 1, "mudando %.0f s depois do cinturao a fala unica do centro toca (%s)" % [espera, str(falas)])
 		_liberar(gs)
