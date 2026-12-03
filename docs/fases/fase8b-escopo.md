@@ -166,6 +166,13 @@ depois de respeitar a escola, por isso a 8b4 vem por último. Os artistas não s
        - passiva "NÃO CORRE": lento, mas aguenta e quase não cansa;
        - mote: "duas lendas no mesmo telhado".
      - O Sinaleiro, o Coronel Pipa e a Dona Marreta ficam de reserva.
+   - **Decisão do dono (2026-12-02): o campeão é O AÇOUGUEIRO, versão B, cheio de sangue.**
+     - Prancha: `docs/arte/mockups/ringue_terror_amostras.png` (PR #69).
+     - O Roçador foi rejeitado ("ficou muito ruim").
+     - O dono pediu um vilão de terror e liberou sangue **só no visual dele**: avental, cutelo e mãos. A luta continua sem sangue
+       saindo de golpe, e o critério 17 ("sem sangue") passa a ter esta exceção.
+     - Momento: a luz apaga, as correntes com gancho descem e ele aparece mais perto.
+     - Nome definitivo com o Roteirista. Capivarão e Rei Calota ficam livres (podem ir para a chave do Ringue).
 4. **Prêmio de poder no Ringue:** continua **só visual e lore** (**recomendo**: o teto está em 8,8%), ou entra 1 nó pequeno medido?
 5. **O Osmar desconfia:** só **balões curtos na sala quando a lenda sobe** (**recomendo**), ou também uma conversa pulável depois
    do campeão do Ringue?
