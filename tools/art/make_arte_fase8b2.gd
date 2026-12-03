@@ -33,6 +33,8 @@ const GEN_SIZE := Vector2i(64, 112)
 const GEN_PIVOT := Vector2i(32, 111)           # meio da base
 const GEN_POS := Vector2i(432, 219)            # pés no pé da parede do fundo, onde ficava a porta do centro
 const GEN_FPS := 4.0
+const BENCH_DY := 8                            # bancada de pé (Artista de Personagens, 8b2)
+const GEN_PEOPLE := "tools/art/fonte_8b2/elite_staff_pessoas.png"   # camada das pessoas (make_sprites_fase8b2_comissao.gd)
 
 const JAMES_POS := Vector2i(482, 58)           # canto de cima à esquerda
 const JAMES_SIZE := Vector2i(46, 62)
@@ -659,9 +661,10 @@ func make_apparatus() -> void:
 				META[cid]["from"] = src_id
 
 # ================================================================== GERADOR: área da Comissão técnica
-## Placeholder de "equipamento de elite" que lê como a comissão: TV de replay na parede, bancada alta com notebook, prancheta e
-## cronômetro, maleta de fisio na prateleira de baixo e um tripé de câmera. 4 quadros: o replay anda, o REC pisca.
-## As pessoas de colete (appears_as) são do Artista de Personagens; aqui é a "casa" delas.
+## Placeholder de "equipamento de elite" que lê como a comissão: TV de replay na parede, bancada de pé com notebook e café,
+## maleta de fisio na prateleira de baixo e um tripé de câmera. 4 quadros: o replay anda, o REC pisca.
+## As pessoas (analista de colete com prancheta; fisio de agasalho com cronômetro e toalha) são do Artista de Personagens:
+## camada GEN_PEOPLE, gerada por make_sprites_fase8b2_comissao.gd e posta por cima da bancada no fim de gen_frame.
 func gen_frame(q: int) -> Image:
 	var w := GEN_SIZE.x
 	var h := GEN_SIZE.y
@@ -690,41 +693,43 @@ func gen_frame(q: int) -> Image:
 	if q < 2:
 		L.R(im, 11, 5, 2, 2, "r2")
 	L.R(im, 14, 5, 6, 1, "white")
-	# bancada alta (tampo branco, borda de aço)
-	box(im, 2, 66, 60, 5, "white")
-	L.R(im, 3, 69, 58, 1, "g3")
-	L.R(im, 2, 71, 60, 1, "ink")
+	# bancada (tampo branco, borda de aço). 8b2 Artista de Personagens: desceu BENCH_DY px para a altura de bancada de
+	# pé (cintura de quem está na frente); prancheta e cronômetro saíram do tampo e foram para as mãos da comissão.
+	var d := BENCH_DY
+	box(im, 2, 66 + d, 60, 5, "white")
+	L.R(im, 3, 69 + d, 58, 1, "g3")
+	L.R(im, 2, 71 + d, 60, 1, "ink")
 	for lx in [7, 54]:
-		L.R(im, lx, 72, 3, 38, "ink"); L.R(im, lx + 1, 72, 1, 38, "st2")
+		L.R(im, lx, 72 + d, 3, 38 - d, "ink"); L.R(im, lx + 1, 72 + d, 1, 38 - d, "st2")
 		L.R(im, lx - 2, 109, 7, 2, "ink")
 	# prateleira de baixo com a maleta de fisio (cruz vermelha) e garrafas
-	L.R(im, 9, 94, 46, 3, "ink"); L.R(im, 10, 94, 44, 1, "st3")
-	box(im, 14, 83, 18, 11, "white"); L.R(im, 15, 92, 16, 1, "g3"); L.R(im, 22, 85, 2, 6, "r2"); L.R(im, 20, 87, 6, 2, "r2")
-	L.R(im, 20, 81, 6, 2, "ink")
+	var ds := d - 3
+	L.R(im, 9, 94 + ds, 46, 3, "ink"); L.R(im, 10, 94 + ds, 44, 1, "st3")
+	box(im, 23, 83 + ds, 18, 11, "white"); L.R(im, 24, 92 + ds, 16, 1, "g3"); L.R(im, 31, 85 + ds, 2, 6, "r2"); L.R(im, 29, 87 + ds, 6, 2, "r2")
+	L.R(im, 29, 81 + ds, 6, 2, "ink")
 	for k in 3:
-		L.R(im, 38 + k * 5, 85, 4, 9, "ink"); L.R(im, 39 + k * 5, 86, 2, 8, "b2"); L.P(im, 39 + k * 5, 85, "white")
-	# notebook aberto (tela com os números)
-	box(im, 8, 54, 18, 12, "d1")
-	L.R(im, 10, 56, 14, 8, "b1")
+		L.R(im, 12 + k * 3, 85 + ds, 2, 9, "ink"); L.R(im, 12 + k * 3, 86 + ds, 1, 8, "b2"); L.P(im, 12 + k * 3, 85 + ds, "white")
+	# notebook aberto (tela com os números), no meio do tampo, entre as duas pessoas
+	box(im, 23, 54 + d, 18, 12, "d1")
+	L.R(im, 25, 56 + d, 14, 8, "b1")
 	for k in 3:
-		L.R(im, 11, 57 + k * 2, 6 + ((k + q) % 3) * 2, 1, "b3")
-	L.R(im, 6, 65, 22, 2, "st2"); L.R(im, 6, 66, 22, 1, "ink")
-	# prancheta (de aço) em pé, encostada
-	box(im, 30, 52, 12, 15, "st2")
-	L.R(im, 32, 55, 8, 10, "white")
-	for k in 3:
-		L.R(im, 33, 57 + k * 3, 5, 1, "g2")
-		L.P(im, 32, 57 + k * 3, "b1")
-	L.R(im, 33, 51, 6, 3, "ink"); L.R(im, 34, 52, 4, 1, "st3")
-	# cronômetro com cordão
-	L.ellipse(im, 49.5, 62.5, 4, 4, "ink"); L.ellipse(im, 49.5, 62.5, 3, 3, "st3"); L.R(im, 49, 60, 1, 3, "ink")
-	L.R(im, 48, 57, 3, 2, "y0")
-	L.line(im, 46, 58, 44, 66, "b1"); L.line(im, 53, 58, 55, 66, "b1")
-	# tripé com câmera no canto direito
-	L.line(im, 59, 42, 56, 64, "ink"); L.line(im, 59, 42, 62, 64, "ink"); L.line(im, 59, 42, 59, 64, "st1")
+		L.R(im, 26, 57 + d + k * 2, 6 + ((k + q) % 3) * 2, 1, "b3")
+	L.R(im, 21, 65 + d, 22, 2, "st2"); L.R(im, 21, 66 + d, 22, 1, "ink")
+	# copo de café (Sala de vídeo com café)
+	L.R(im, 44, 61 + d, 4, 5, "ink"); L.R(im, 45, 62 + d, 2, 4, "cream"); L.P(im, 45, 61 + d, "br1"); L.P(im, 48, 63 + d, "ink")
+	# tripé com câmera no canto direito (em cima do tampo; a câmera fica na altura de antes, acima da cabeça do fisio)
+	L.line(im, 59, 42, 56, 64 + d, "ink"); L.line(im, 59, 42, 62, 64 + d, "ink"); L.line(im, 59, 42, 59, 64 + d, "st1")
 	box(im, 55, 36, 9, 7, "d2"); L.R(im, 52, 38, 4, 3, "ink"); L.P(im, 53, 39, "b3")
 	if q % 2 == 0:
 		L.P(im, 62, 37, "r2")
+	# as pessoas da comissão (Artista de Personagens: make_sprites_fase8b2_comissao.gd), NA FRENTE da bancada
+	var pp := ROOT + GEN_PEOPLE
+	if FileAccess.file_exists(pp):
+		var lay := load_png(pp)
+		var fr := lay.get_region(Rect2i(q * w, 0, w, h))
+		blend(im, fr, 0, 0)
+	elif q == 0:
+		CHECKS.append("AVISO comissão: sem a camada de pessoas (%s)" % GEN_PEOPLE)
 	return im
 
 func make_generator() -> void:
