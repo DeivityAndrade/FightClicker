@@ -107,7 +107,7 @@ func _rodar_equipe() -> void:
 			var loja2 := await _abrir_aba("treino")
 			au._estado = def[0]
 			var r: Dictionary = loja2._refs["crew_up_neighbor"]
-			au._exigir(r.cartao.visible, au._estado, "com 25 vizinhos o reforço dos Vizinhos de colete aparece")
+			au._exigir(r.cartao.visible, au._estado, "com 25 vizinhos o reforço dos Coletes da rua aparece")
 			au._exigir(not loja2._refs["crew_up_uncle"].cartao.visible, au._estado, "o reforço dos Tios (25) ainda não aparece com 3 tios")
 			au._exigir(r.cartao.position.y > loja2._gens["neighbor_kid"].cartao.position.y, au._estado, "o reforço fica logo sob o gerador dele")
 			if def[0] == "p1d_equipe_reforco_comprado":
