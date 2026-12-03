@@ -35,7 +35,7 @@
 	],
 	"crew_upgrades": [
 		{ "id": "crew_up_neighbor", "generator": "neighbor_kid", "need": 25, "cost": 300000, "mult": 2, "icon": "icon_crew_upgrade",
-		  "name": "Vizinhos de colete", "description": "Ganharam colete. Agora se acham time.", "effect_text": "VIZINHO RENDE x2" },
+		  "name": "Coletes da rua", "description": "Ganharam colete. Agora se acham time.", "effect_text": "VIZINHO RENDE x2" },
 		{ "id": "crew_up_uncle", "generator": "retired_uncle", "need": 25, "cost": 5000000, "mult": 2, "icon": "icon_crew_upgrade",
 		  "name": "Tios de chuteira", "description": "Chuteira nova, joelho velho. Rende o dobro.", "effect_text": "TIO RENDE x2" },
 		{ "id": "crew_up_students", "generator": "center_students", "need": 10, "cost": 500000000, "mult": 2, "icon": "icon_crew_upgrade",

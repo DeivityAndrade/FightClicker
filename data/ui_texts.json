@@ -936,6 +936,8 @@
 	"school_class_legacy": "+15 LEGADO NO FIM",
 	"school_gear_count": "{n} COMPRADOS",
 	"school_class_count": "{n} AULAS",
+	"school_class_give": "DAR AULA",
+	"night_money_line": "+${n}",
 	"dossier_not_faced": "AINDA NÃO ENFRENTADO",
 	"hideout_read": "LER",
 	"hideout_close": "FECHAR",

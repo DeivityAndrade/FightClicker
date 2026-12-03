@@ -30,7 +30,7 @@
 	},
 	"school_gear": {
 		"id": "school_gear", "base_cost": 2000, "growth": 1.5, "legacy": 25, "min_location": "gym", "icon": "icon_school_gear",
-		"name": "Material da escolinha", "description": "Cones, coletes e uma bola murcha. Vira Legado.",
+		"name": "Kit da escolinha", "description": "Cones, coletes e uma bola murcha. Vira Legado.",
 		"effect_text": "+25 LEGADO NO FIM", "appears_as": "CAIXA DE CONES E COLETES NA PRATELEIRA"
 	},
 	"school_class": {
@@ -65,7 +65,7 @@
 			  "name": "Pêndulo suíço", "description": "Importado, silencioso e caro. Muito caro.",
 			  "appears_as": "Metrônomo suíço de vitrine, pêndulo silencioso" },
 			{ "id": "metronome_l8", "cost": 35000, "interval": 0.3, "min_location": "center",
-			  "name": "Pêndulo quântico", "description": "Está em dois tempos ao mesmo tempo.",
+			  "name": "Pêndulo lunar", "description": "Está em dois tempos ao mesmo tempo.",
 			  "appears_as": "Metrônomo de laboratório, pêndulo em dois lugares" }
 		]
 	}
