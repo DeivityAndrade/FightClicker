@@ -65,7 +65,7 @@
 			  "name": "Pêndulo suíço", "description": "Importado, silencioso e caro. Muito caro.",
 			  "appears_as": "Metrônomo suíço de vitrine, pêndulo silencioso" },
 			{ "id": "metronome_l8", "cost": 35000, "interval": 0.3, "min_location": "center",
-			  "name": "Pêndulo lunar", "description": "Está em dois tempos ao mesmo tempo.",
+			  "name": "Pêndulo lunar", "description": "Balança no ritmo da maré.",
 			  "appears_as": "Metrônomo de laboratório, pêndulo em dois lugares" }
 		]
 	}

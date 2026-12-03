@@ -13,7 +13,7 @@ Marcas: **[ROT]** = o Roteirista dá nome e texto (os nomes daqui são provisór
 | Árvore | 43 nós + 3 do centro + 3 do Gato Preto; ramos terminam em 3–4 de profundidade | — |
 
 Conclusão: o que falta **não é poder**, é **lugar para gastar** na academia (Treino e dinheiro) e um fim de ramo que mude o jogo.
-Por isso o P1d põe dois "ralos" contínuos na academia (Escolinha e Material da escolinha, que viram Legado) e deixa o poder novo
+Por isso o P1d põe dois "ralos" contínuos na academia (Escolinha e Kit da escolinha, que viram Legado) e deixa o poder novo
 pequeno e com dono (um nó fundo por região que muda o jeito de jogar).
 
 ---
@@ -68,14 +68,14 @@ começa no `style_*` dela.
 ## 2. Loja (dinheiro)
 | id | nome provisório [ROT] | onde aparece | custo | efeito |
 |---|---|---|---|---|
-| `school_gear` | Material da escolinha | academia e centro, repetível | `$2.000 × 1,5^n` (n = já comprados na campanha) | **+25 Legado** no pote do fim da campanha, por unidade |
+| `school_gear` | Kit da escolinha | academia e centro, repetível | `$2.000 × 1,5^n` (n = já comprados na campanha) | **+25 Legado** no pote do fim da campanha, por unidade |
 | `crew_click_2` | Megafone | só no centro, depois do Grito | $10.000 | Grito da equipe **+0,5 s** (`share` 1 → 1,5; com `link_shout` 1,5 → 2,0) |
 | `metronome_l6` | Metrônomo 6 [ROT] | só no centro, com `ctr_metro_6` | $10.000 | intervalo **0,36 s** (2,78 socos/s) |
 | `metronome_l7` | Metrônomo 7 [ROT] | só no centro, com `ctr_metro_7` | $20.000 | intervalo **0,33 s** (3,03 socos/s) |
 | `metronome_l8` | Metrônomo 8 [ROT] | só no centro, com `ctr_metro_8` | $35.000 | intervalo **0,30 s** (3,33 socos/s; = `METRONOMO_INTERVALO_MIN`) |
 
 - Tudo da loja é **da campanha** (zera no próximo discípulo), como luvas e Metrônomo hoje.
-- **Material da escolinha** é o ralo de dinheiro: na academia o dinheiro parava em $10K–40K. Com `1,5^n` o 10º custa $77K: o
+- **Kit da escolinha** é o ralo de dinheiro: na academia o dinheiro parava em $10K–40K. Com `1,5^n` o 10º custa $77K: o
   jogador compra 4–8 por campanha. Legado entra **só no fim**, junto da fama (regra do dono mantida).
 - **Medidos e cortados:** luvas 5 e 6 (a luva multiplica o clique **e o Metrônomo**; ×1,5 adiantava o James em ~2 campanhas) e o
   **Apito dourado** ($3.000, espera da Luva Dourada ×0,7): com o Segundo fôlego dava ~+35% no clique inteiro (mão + Grito) e abria a
@@ -275,7 +275,7 @@ patrocínio cedo e o limiar do Apagão).
 - O pote previsto da tela de fim soma aulas e material.
 
 ### 7.2 Textos [ROT]
-Nomes e descrições de: 12 nós, Material da escolinha, Megafone, Metrônomo 6–8, Parceiro de sparring, 4 reforços, Escolinha.
+Nomes e descrições de: 12 nós, Kit da escolinha, Megafone, Metrônomo 6–8, Parceiro de sparring, 4 reforços, Escolinha.
 Chip da sala **"LEGADO: N NÓS"** (`legacy_nodes_label`): proposta **"ÁRVORE: N NÓS"** (sem a palavra LEGADO num contador de nós).
 
 ### 7.3 Ícones [ARTE]
@@ -289,7 +289,7 @@ Chip da sala **"LEGADO: N NÓS"** (`legacy_nodes_label`): proposta **"ÁRVORE: N
 ## 8. Resumo
 - **Árvore:** 12 nós novos, 1 nível a mais em cada uma das 10 regiões de ramo; cada um muda o jogo (FRENESI mais longo,
   patrocínio cedo, garagem ×2, começar com $800, 5 Parceiros na chegada, trunfo da arte mais forte, Metrônomo 6–8, $2.000 por noite).
-- **Loja:** Material da escolinha ($2.000 × 1,5^n, +25 Legado), Megafone ($10K, +0,5 s de Grito), Metrônomo 6–8 ($10K/$20K/$35K).
+- **Loja:** Kit da escolinha ($2.000 × 1,5^n, +25 Legado), Megafone ($10K, +0,5 s de Grito), Metrônomo 6–8 ($10K/$20K/$35K).
   Cortados por medida: luvas 5–6 e Apito dourado.
 - **Equipe:** Parceiro de sparring (100K, ×1,25, 40/s), 4 reforços ×2, Escolinha (500K × 1,15^n Treino, +15 Legado).
 - **Auto-clique:** só no centro, 2,5 → 3,33 socos/s em 3 passos; clique ≥ 50% da renda sem a mão; equipe na frente do Metrônomo

@@ -44,7 +44,7 @@ Os 3 do centro dizem "METRÔNOMO {n}" com `{n}` = o valor do `metronome_cap` (6,
 | `crew_click_2` | Megafone | Agora o bairro inteiro ouve o seu clique. | GRITO +0,5 S POR CLIQUE |
 | `metronome_l6` | Pêndulo de aço | Não balança. Corta o ar. | (usa `shop_metronome_effect`: 1 SOCO A CADA 0,36 S) |
 | `metronome_l7` | Pêndulo suíço | Importado, silencioso e caro. Muito caro. | (idem, 0,33 S) |
-| `metronome_l8` | Pêndulo lunar | Está em dois tempos ao mesmo tempo. | (idem, 0,3 S) |
+| `metronome_l8` | Pêndulo lunar | Balança no ritmo da maré. | (idem, 0,3 S) |
 
 - "Material da escolinha" tem 21 caracteres (limite 20). Se não couber no cartão da loja, usar **"Kit da escolinha"** (16).
 - Os nomes do Metrônomo 6-8 seguem o padrão "Pêndulo ___" dos níveis 1-5 (lento, firme, afinado, veloz, mestre).

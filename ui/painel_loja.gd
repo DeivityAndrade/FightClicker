@@ -460,7 +460,7 @@ func _botao_compra(cartao: Control, texto: String, y_botao: float, icone_preco: 
 func _montar_gerador(g: Dictionary, y: float) -> Dictionary:
 	var c := _cartao(_aba_treino, y)
 	var ids: Dictionary = UiTema.manifest().get("by_data_id", {}).get(g.id, {})
-	_esq(UiTema.rotulo(c, _nome_que_cabe(str(g.get("name", g.id)).to_upper(), 104.0), UiTema.WHITE, 7, 1, 108))  # "PARCEIRO DE SPARRING" não cabe: perde o "DE"
+	_esq(UiTema.rotulo(c, _nome_gerador(str(g.get("name", g.id)).to_upper(), 104.0), UiTema.WHITE, 7, 1, 108))  # "PARCEIRO DE SPARRING" não cabe: vira "SPARRING"
 	UiTema.textura_rect(c, str(ids.get("icon", "icon_neighbor")), 7, 11)
 	var qtd := _esq(UiTema.rotulo(c, "X0", UiTema.COL_TEXT_1, 26, 11))
 	var prod := _esq(UiTema.rotulo(c, "", UiTema.COL_TREINO, 26, 11))
@@ -1062,6 +1062,17 @@ func _nome_que_cabe(nome: String, largura: float) -> String:
 		if UiTema.largura_visivel(curto + ".") <= largura:
 			return curto + "."
 	return curto
+
+
+## P1d: nome de gerador que cabe no cartão. Tirar o "DE" deixa erro de português (Diretor): se não cabe, fica a última palavra
+## ("PARCEIRO DE SPARRING" -> "SPARRING"); o nome inteiro continua na dica.
+func _nome_gerador(nome: String, largura: float) -> String:
+	if UiTema.largura_visivel(nome) <= largura:
+		return nome
+	var ultima: String = nome.split(" ", false)[-1]
+	if UiTema.largura_visivel(ultima) <= largura:
+		return ultima
+	return _nome_que_cabe(nome, largura)
 
 
 ## Nome do pêndulo que cabe na linha do cartão (88 px): "PÊNDULO QUÂNTICO" (92 px) vira "PÊND. QUÂNTICO". O nome inteiro vai na dica.
