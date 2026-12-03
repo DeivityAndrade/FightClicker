@@ -67,8 +67,10 @@ func texto_efeito_loja(item: Dictionary) -> String:
 
 ## "1 SOCO A CADA 2.0 S" para um nível (ex.: proximo_metronomo()).
 func texto_efeito_metronomo(nivel_def: Dictionary) -> String:
-	return gs.preencher(texto_ui("shop_metronome_effect", "1 SOCO A CADA {s} S"),
-		{"s": String.num(float(nivel_def.get("interval", 0.0)), 1)})
+	var iv := float(nivel_def.get("interval", 0.0))
+	# P1d: 1 casa decimal como sempre ("1.2", "0.9"); 2 casas quando 1 perderia o número ("0.36", "0.33", "0.65")
+	var s := String.num(iv, 1) if absf(iv * 10.0 - roundf(iv * 10.0)) < 1.0e-6 else String.num(iv, 2)
+	return gs.preencher(texto_ui("shop_metronome_effect", "1 SOCO A CADA {s} S"), {"s": s})
 
 
 ## Texto "SE VENCER: $75 (+50%) + 15 FAMA (+50%)" com o bônus da árvore (sem "(+0%)").
@@ -137,7 +139,7 @@ func texto_hud_arte() -> String:
 	var pct := 0
 	var chave = "hud_art_" + gs.arte_id
 	if a.rule.type == "manual_click_bonus":
-		pct = int(round(100.0 * gs.bonus_arte_clique()))
+		pct = int(round(100.0 * gs.bonus_arte_clique() + 0.0001))  # P1b: 52,4999 do float mostra +53%, igual à janela de escolha
 	elif a.rule.type == "crew_time_bonus":
 		pct = int(round(100.0 * gs.bonus_arte_equipe()))
 		if gs.arte_no_teto() and gs.dados.ui.has(chave + "_max"):

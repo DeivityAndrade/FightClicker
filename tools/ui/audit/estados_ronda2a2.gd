@@ -46,6 +46,11 @@ func _nivel(i: int) -> int:
 	return int(au.gs.ronda_cfg.niveis[i])
 
 
+## Lenda que abre o chefe: a do nível 5 da lenda e, desde o P1d, o `legend_min` do chefe (100) se for maior.
+func _lenda_chefe() -> int:
+	return maxi(_nivel(4), 100)  # legend_min do chefe em data/ronda.json
+
+
 func _ficha(venceu: int, perdeu: int, camp: int, desafio: bool) -> Dictionary:
 	return {"won": venceu, "lost": perdeu, "first_win_campaign": camp, "challenge": desafio}
 
@@ -86,9 +91,9 @@ func _rodar_fase_ronda2a2() -> void:
 # ---------------------------------------------------------------------------------------------
 
 func _esconderijos() -> void:
-	var lv := _nivel(4)  # lenda do nível 5 (a do chefe)
+	var lv := _lenda_chefe()  # lenda do nível 5 (a do chefe)
 	var casos := [
-		["r2b_esc_trancado_lenda", lv - 1, 3, 1, {}, false, "legend"],
+		["r2b_esc_trancado_lenda", lv - 1, 3, 1, {}, false, "legend_min"],
 		["r2b_esc_trancado_bandidos", lv, 2, 1, {}, false, "bandits"],
 		["r2b_esc_trancado_cinturao", lv, 3, 0, {}, false, "belt"],
 		["r2b_esc_aberto", lv, 3, 1, {}, false, ""],
@@ -131,7 +136,7 @@ func _esconderijos() -> void:
 				await au._esperar(0.3)
 		_fim()
 	if au._quer("r2b_ficha_chefe") and not au._quer("r2b_esc_vencido"):
-		_montar(_nivel(4), 3, 1, _ficha(1, 0, 9, true), true)
+		_montar(_lenda_chefe(), 3, 1, _ficha(1, 0, 9, true), true)
 		var j2 = await _a()._esconderijo("r2b_ficha_chefe")
 		if j2 != null:
 			j2.ficha_pedida.emit(CHEFE)
@@ -186,7 +191,7 @@ func _noite() -> void:
 		for q in [["r2b_previa_susto", "scare"], ["r2b_previa_perdido", "seen"]]:
 			if not au._quer(q[0]):
 				continue
-			_montar(_nivel(4), 3, 1)
+			_montar(_lenda_chefe(), 3, 1)
 			await _ate_a_previa(q[0], q[1])
 			var jp = _fluxo().janela
 			au._exigir(jp != null and au._eh(jp, "JanelaPreviaBriga"), q[0], "a prévia do chefe abre")
@@ -202,7 +207,7 @@ func _noite() -> void:
 				await au._esperar(0.4)
 			_fim()
 	if _quer(["r2b_entrada", "r2b_luta_arena"]):
-		_montar(_nivel(4), 3, 1)
+		_montar(_lenda_chefe(), 3, 1)
 		var tl = await _lutar("r2b_entrada", "scare")
 		if au._quer("r2b_entrada"):
 			au._exigir(tl._pre == "letreiro", "r2b_entrada", "a entrada do chefe começa pelo letreiro (%s)" % tl._pre)
@@ -222,7 +227,7 @@ func _noite() -> void:
 			await au._ver("r2b_luta_arena")
 		_fim()
 	if au._quer("r2b_apagao"):
-		_montar(_nivel(4), 3, 1)
+		_montar(_lenda_chefe(), 3, 1)
 		# luta curta de teste: o apagão cai logo no começo e dura 5 s, para a captura pegar o quadro escuro
 		var tl2 = await _lutar("r2b_apagao", "seen", {"t": 0.3, "dark_s": 5.0})
 		tl2._clique_geral()
@@ -257,7 +262,7 @@ func _premio(raro: bool) -> Dictionary:
 	p["poster_new"] = true
 	p["poster_line"] = _t("alley_poster_new", "")
 	p["legend_gain"] = 4
-	# o chefe só abre na lenda 64 (nível 5): o prêmio real sai sempre no nível máximo
+	# o chefe só abre na lenda 100 (legend_min): o prêmio real sai sempre no nível máximo
 	p["legend"] = 68
 	p["level_before"] = 5
 	p["level"] = 5
@@ -276,7 +281,7 @@ func _premios() -> void:
 	for q in [["r2b_premio_normal", false], ["r2b_premio_raro", true]]:
 		if not au._quer(q[0]):
 			continue
-		_montar(_nivel(4), 3, 1, _ficha(1, 0, 9, q[1]), q[1])
+		_montar(_lenda_chefe(), 3, 1, _ficha(1, 0, 9, q[1]), q[1])
 		var p := _premio(q[1])
 		await au._abrir()
 		au._estado = q[0]
@@ -335,7 +340,7 @@ func _personalizacao() -> void:
 func _capuz_convite() -> void:
 	if not au._quer("r2b_capuz_convite"):
 		return
-	_montar(_nivel(4), 3, 1)
+	_montar(_lenda_chefe(), 3, 1)
 	au.gs.permanente["arts_unlocked"] = ["boxing", "bjj"]
 	au.gs.permanente["last_art"] = "boxing"
 	au.gs.arte_id = "boxing"

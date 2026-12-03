@@ -19,6 +19,28 @@
 			"name": "Tio aposentado",
 			"description": "Treina de camisa social. Sabe de tudo, ajuda em nada.",
 			"appears_as": "Senhor de calça de tergal e luva velha"
+		},
+		{
+			"id": "gym_sparring",
+			"location": "gym",
+			"base_cost": 100000,
+			"growth": 1.25,
+			"production": 40,
+			"draw_thresholds": [1, 10],
+			"icon": "icon_gym_sparring",
+			"name": "Parceiro de sparring",
+			"description": "Bate de volta e ainda agradece.",
+			"appears_as": "Rapaz de regata e luva de sparring, no aparelho lateral"
 		}
+	],
+	"crew_upgrades": [
+		{ "id": "crew_up_neighbor", "generator": "neighbor_kid", "need": 25, "cost": 300000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Coletes da rua", "description": "Ganharam colete. Agora se acham time.", "effect_text": "VIZINHO RENDE x2" },
+		{ "id": "crew_up_uncle", "generator": "retired_uncle", "need": 25, "cost": 5000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Tios de chuteira", "description": "Chuteira nova, joelho velho. Rende o dobro.", "effect_text": "TIO RENDE x2" },
+		{ "id": "crew_up_students", "generator": "center_students", "need": 10, "cost": 500000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Turma da manhã", "description": "Chega antes do sol e sai depois do café.", "effect_text": "ALUNOS RENDEM x2" },
+		{ "id": "crew_up_students_2", "generator": "center_students", "need": 20, "cost": 8000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Turma da noite", "description": "Vem depois do trabalho. Vem com raiva.", "effect_text": "ALUNOS x2 (x4 COM A MANHÃ)" }
 	]
 }

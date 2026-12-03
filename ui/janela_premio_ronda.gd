@@ -74,6 +74,7 @@ func _linhas(sobe: bool) -> Array:
 	var clean := bool(p.get("clean", false))
 	var tx := UiTema.txt("ronda_reward_clean", "RONDA LIMPA") if clean else UiTema.txt("ronda_reward_scares", "SUSTOS: {a} DE 3", {"a": int(p.get("scares", 0))})
 	r.append({"h": 17.0, "f": func(y: float) -> void: _linha_centrada(tx, UiTema.Y2 if clean else UiTema.WHITE, y)})
+	r.append_array(_linha_dinheiro_noite())
 	if not sobe:
 		var linha := str(p.get("line", "")).to_upper()
 		if linha != "":
@@ -82,6 +83,15 @@ func _linhas(sobe: bool) -> Array:
 	r.append({"h": 32.0, "f": func(y: float) -> void: _bolinhas(y, nivel, sobe)})  # 4 px de ar entre "NÍVEL N" e o botão
 	r.append({"h": 40.0, "f": func(y: float) -> void: _botao_voltar(y)})  # botão de 28 + 12 de margem de baixo
 	return r
+
+
+## P1d: "+$2K" quando o nó Lanterna do gato pagou a noite (night_money > 0); sem o nó, a linha não existe.
+func _linha_dinheiro_noite() -> Array:
+	var v := float(_premio.get("night_money", 0.0))
+	if v <= 0.0:
+		return []
+	var texto := UiTema.txt("night_money_line", "+${n}", {"n": NumberFormat.fmt(v)})
+	return [{"h": 14.0, "f": func(y: float) -> void: _linha_centrada(texto, UiTema.COL_MONEY, y)}]
 
 
 func _linhas_de(texto: String) -> int:

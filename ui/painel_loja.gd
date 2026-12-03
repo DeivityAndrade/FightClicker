@@ -22,6 +22,7 @@ const Y_ALCA := 102.0  # dentro do painel (y 120 da tela)
 const DESLOC_RESERVA := 22.0  # a aba LOJA abre espaço para o aviso GUARDE $N quando há reserva da mudança
 
 const ALTURA_CARTAO := 44.0
+const ALTURA_CARTAO_AULA := 53.0
 const PASSO := 45.0
 const ALTURA_BOTAO := 13.0
 const ALTURA_CARTAO_LOJA := 60.0
@@ -57,6 +58,12 @@ var _div_reserva: ColorRect
 var _altura_loja := 0.0
 var _reserva_ativa := false
 var _crew: Dictionary = {}  # Grito da equipe (Fase 5.2); {} = a melhoria não existe nos dados
+var _mega: Dictionary = {}  # P1d: Megafone (melhoria do Grito, só no centro)
+var _material: Dictionary = {}  # P1d: Material da escolinha (em dinheiro, da academia em diante)
+var _refs: Dictionary = {}  # P1d: reforço de equipe -> item (linha sob o gerador, aba TREINO)
+var _aula: Dictionary = {}  # P1d: Aula na escolinha (em Treino)
+var _hov_luva: Control
+var _ordem_loja: Array = []  # cartões da LOJA de cima para baixo (os que não aparecem ficam de fora da pilha)
 var _luva_atual: Label
 var _luva_atual_icone: TextureRect
 var _rot_melhorias: Label
@@ -111,6 +118,10 @@ func _ready() -> void:
 	for g in todos_geradores:
 		_gens[g.id] = _montar_gerador(g, y)
 		y += PASSO
+	# P1d: reforços de equipe (linha sob o gerador) e a Aula na escolinha; as posições vêm de _reposicionar_treino.
+	for r in GameState.dados.reforcos:
+		_refs[str(r.id)] = _montar_reforco(r, y)
+	_aula = _montar_aula(y)
 	_rot_melhorias = _esq(UiTema.rotulo(_aba_treino, str(ui.get("panel_upgrades", "MELHORIAS")).to_upper(), UiTema.COL_TEXT_1, 8, y))
 	_div_melhorias = _divisor(_aba_treino, y + 9, UiTema.G0)
 	y += 12.0
@@ -148,31 +159,34 @@ func _ready() -> void:
 	_cartoes_loja.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_cartoes_loja.size = Vector2(128, 10)
 	_aba_loja.add_child(_cartoes_loja)
-	y = 2.0
+	# As posições vêm de _reposicionar_loja (P1d: Megafone e Material só aparecem quando o local vende).
 	for g in GameState.lutas.geradores_pagos:
-		_pagos[g.id] = _montar_gerador_pago(g, y)
-		y += ALTURA_CARTAO_LOJA + 3.0
+		_pagos[g.id] = _montar_gerador_pago(g, 0.0)
+		_ordem_loja.append(_pagos[g.id])
 	# Fase 5.3 (pendência da 5.2): o Grito da equipe sobe para logo depois do Prof. Nelson, visível sem rolar a aba.
 	if not GameState.lutas.crew_click.is_empty():
-		_crew = _montar_crew(y)
-		y += ALTURA_CARTAO_LOJA + 3.0
-	_luva = _montar_luva(y)
-	y += ALTURA_CARTAO_LOJA + 3.0
-	_metro = _montar_metronomo(y)
-	y += ALTURA_CARTAO_LOJA + 1.0
-	_luva_atual_icone = UiTema.textura_rect(_cartoes_loja, "icon_glove_old", 6, y - 1)
-	_luva_atual = _esq(UiTema.rotulo(_cartoes_loja, "", UiTema.G3, 26, y + 3, 96))
+		_crew = _montar_crew(0.0)
+		_ordem_loja.append(_crew)
+		if not GameState.lutas.crew_click.get("upgrades", []).is_empty():
+			_mega = _montar_megafone(0.0)
+			_ordem_loja.append(_mega)
+	_luva = _montar_luva(0.0)
+	_ordem_loja.append(_luva)
+	_metro = _montar_metronomo(0.0)
+	_ordem_loja.append(_metro)
+	if not GameState.lutas.school_gear.is_empty():
+		_material = _montar_material(0.0)
+		_ordem_loja.append(_material)
+	_luva_atual_icone = UiTema.textura_rect(_cartoes_loja, "icon_glove_old", 6, 0)
+	_luva_atual = _esq(UiTema.rotulo(_cartoes_loja, "", UiTema.G3, 26, 0, 96))
 	# Fase 6b1: passar o mouse na luva em uso mostra o cartão dela (a luva inicial: "O par do John").
-	var hov_luva := Control.new()
-	hov_luva.position = Vector2(4, y - 2)
-	hov_luva.size = Vector2(122, 18)
-	UiTema.ignorar(hov_luva, "área de hover sem desenho sobre a luva em uso")
-	hov_luva.mouse_entered.connect(func() -> void: _sobre("la"))
-	hov_luva.mouse_exited.connect(func() -> void: _sobre(""))
-	_cartoes_loja.add_child(hov_luva)
-	_altura_loja = y + 18.0
-	_cartoes_loja.size.y = _altura_loja
-	_aba_loja.size.y = _altura_loja
+	_hov_luva = Control.new()
+	_hov_luva.size = Vector2(122, 18)
+	UiTema.ignorar(_hov_luva, "área de hover sem desenho sobre a luva em uso")
+	_hov_luva.mouse_entered.connect(func() -> void: _sobre("la"))
+	_hov_luva.mouse_exited.connect(func() -> void: _sobre(""))
+	_cartoes_loja.add_child(_hov_luva)
+	_reposicionar_loja()
 
 	_montar_alca()
 
@@ -185,6 +199,8 @@ func _ready() -> void:
 	GameState.sala_ativa_mudou.connect(func(_a: bool) -> void: atualizar())
 	GameState.luva_mudou.connect(func(_n: int, _s: String) -> void: atualizar())
 	GameState.metronomo_mudou.connect(func(_n: int) -> void: atualizar())
+	GameState.reforco_comprado.connect(func(_id: String) -> void: atualizar())
+	GameState.escolinha_mudou.connect(atualizar)
 	_trocar_aba(ABA_TREINO)
 	atualizar()
 	_aplicar_estado(false)
@@ -377,8 +393,11 @@ func contagem_compraveis() -> Array:
 			t += 1 if _unl[id].cartao.visible and not _unl[id].colapsado and bool(_unl[id].pode) else 0
 		for it in _pagos.values():
 			d += 1 if bool(it.pode) else 0
-		for it in [_luva, _metro, _crew]:
-			d += 1 if not it.is_empty() and bool(it.pode) else 0
+		for id in _refs:
+			t += 1 if _refs[id].cartao.visible and bool(_refs[id].pode) else 0
+		t += 1 if _aula.cartao.visible and bool(_aula.pode) else 0
+		for it in [_luva, _metro, _crew, _mega, _material]:
+			d += 1 if not it.is_empty() and it.cartao.visible and bool(it.pode) else 0
 	return [t, d]
 
 
@@ -399,7 +418,8 @@ func _loja_tem_compra() -> bool:
 	for g in GameState.lutas.geradores_pagos:
 		if GameState.pode_comprar_gerador_pago(g.id):
 			return true
-	return GameState.pode_comprar_luva() or GameState.pode_comprar_metronomo() or GameState.pode_comprar_crew_click()
+	return GameState.pode_comprar_luva() or GameState.pode_comprar_metronomo() or GameState.pode_comprar_crew_click() \
+		or GameState.pode_comprar_grito_melhoria() or bool(GameState.material_info().get("can_buy", false))
 
 
 # --- Montagem dos cartões ---
@@ -440,7 +460,7 @@ func _botao_compra(cartao: Control, texto: String, y_botao: float, icone_preco: 
 func _montar_gerador(g: Dictionary, y: float) -> Dictionary:
 	var c := _cartao(_aba_treino, y)
 	var ids: Dictionary = UiTema.manifest().get("by_data_id", {}).get(g.id, {})
-	_esq(UiTema.rotulo(c, str(g.get("name", g.id)).to_upper(), UiTema.WHITE, 7, 1, 108))
+	_esq(UiTema.rotulo(c, _nome_gerador(str(g.get("name", g.id)).to_upper(), 104.0), UiTema.WHITE, 7, 1, 108))  # "PARCEIRO DE SPARRING" não cabe: vira "SPARRING"
 	UiTema.textura_rect(c, str(ids.get("icon", "icon_neighbor")), 7, 11)
 	var qtd := _esq(UiTema.rotulo(c, "X0", UiTema.COL_TEXT_1, 26, 11))
 	var prod := _esq(UiTema.rotulo(c, "", UiTema.COL_TREINO, 26, 11))
@@ -515,7 +535,7 @@ func _montar_unlock(ap: Dictionary, y: float) -> Dictionary:
 	hov.size = c.size
 	UiTema.ignorar(hov, "área de hover sem desenho sobre o cartão recolhido")
 	c.add_child(hov)
-	hov.mouse_entered.connect(func() -> void: Dica.pedir(_texto_recolhido(id)))
+	hov.mouse_entered.connect(func() -> void: Dica.pedir_linhas(_linhas_recolhido(id)))
 	hov.mouse_exited.connect(func() -> void: Dica.limpar())
 	item["hover"] = hov
 	item["colapsado"] = false
@@ -592,7 +612,7 @@ func _montar_metronomo(y: float) -> Dictionary:
 	var icone := UiTema.textura_rect(c, "icon_metronome_l1", 5, 4)
 	var nome := _esq(UiTema.rotulo(c, "", UiTema.WHITE, 26, 3, 92))
 	var nivel := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_1, 26, 12))
-	var efeito := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 21, 104))
+	var efeito := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 21, 108))  # "1 SOCO A CADA 0.36 S" tem 104 px: o rótulo ganha folga
 	var aviso := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 31, 104))
 	var parte := _botao_compra(c, UiTema.txt("shop_buy", "COMPRAR"), 43, "icon_money")
 	var item := {"cartao": c, "icone_item": icone, "nome": nome, "nivel": nivel, "efeito": efeito, "aviso": aviso,
@@ -604,7 +624,102 @@ func _montar_metronomo(y: float) -> Dictionary:
 	return item
 
 
+# P1d: Megafone (melhoria do Grito, dinheiro): igual ao cartão do Grito (efeito em até 2 linhas) e o botão com o preço.
+func _montar_megafone(y: float) -> Dictionary:
+	var d: Dictionary = GameState.lutas.crew_click.upgrades[0]
+	var c := _cartao(_cartoes_loja, y, ALTURA_CARTAO_LOJA)
+	UiTema.textura_rect(c, str(d.get("icon", "icon_megaphone")), 5, 4)
+	var nome := _esq(UiTema.rotulo(c, str(d.get("name", "")).to_upper(), UiTema.WHITE, 26, 3, 92))
+	var efeito := _esq(UiTema.rotulo(c, str(d.get("effect_text", "")).to_upper(), UiTema.COL_TEXT_2, 26, 12, 80))  # 122 px: quebra em 2 linhas de ~60
+	var aviso := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 31, 104))
+	var parte := _botao_compra(c, UiTema.txt("shop_buy", "COMPRAR"), 43, "icon_money")
+	var item := {"cartao": c, "nome": nome, "efeito": efeito, "aviso": aviso, "pode": false, "tween": null}
+	item.merge(parte)
+	parte.botao.pressed.connect(_comprar_mega)
+	parte.botao.mouse_entered.connect(func() -> void: _sobre("mg"))
+	parte.botao.mouse_exited.connect(func() -> void: _sobre(""))
+	return item
+
+
+# P1d: Material da escolinha (dinheiro, sem fim): ícone, nome, "N COMPRADOS", "+25 LEGADO NO FIM" e o botão com o preço.
+func _montar_material(y: float) -> Dictionary:
+	var d: Dictionary = GameState.lutas.school_gear
+	var c := _cartao(_cartoes_loja, y, ALTURA_CARTAO_LOJA)
+	UiTema.textura_rect(c, str(d.get("icon", "icon_school_gear")), 5, 4)
+	var nome := _esq(UiTema.rotulo(c, str(d.get("name", "")).to_upper(), UiTema.WHITE, 26, 3, 92))
+	var qtd := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_1, 26, 12))
+	var efeito := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 21, 108))
+	var aviso := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 10, 31, 104))
+	var parte := _botao_compra(c, UiTema.txt("shop_buy", "COMPRAR"), 43, "icon_money")
+	var item := {"cartao": c, "nome": nome, "qtd": qtd, "efeito": efeito, "aviso": aviso, "pode": false, "tween": null}
+	item.merge(parte)
+	parte.botao.pressed.connect(_comprar_material)
+	parte.botao.mouse_entered.connect(func() -> void: _sobre("mt"))
+	parte.botao.mouse_exited.connect(func() -> void: _sobre(""))
+	return item
+
+
+# P1d: reforço de equipe (Treino): linha sob o gerador, no molde do cartão de melhoria (ícone, nome, efeito e o botão).
+func _montar_reforco(r: Dictionary, y: float) -> Dictionary:
+	# Efeito que não cabe numa linha (ex.: "ALUNOS X2 (X4 COM A MANHÃ)") quebra em 2: o cartão ganha 9 px e o botão desce.
+	var texto_efeito := str(r.get("effect_text", "")).to_upper()
+	var largo := UiTema.largura_visivel(texto_efeito) > 88.0
+	var c := _cartao(_aba_treino, y, ALTURA_CARTAO_AULA if largo else ALTURA_CARTAO)
+	UiTema.textura_rect(c, str(r.get("icon", "icon_crew_upgrade")), 7, 1)
+	var nome := _esq(UiTema.rotulo(c, _nome_que_cabe(str(r.get("name", "")).to_upper(), 88.0), UiTema.WHITE, 26, 2, 92))
+	var efeito := _esq(UiTema.rotulo(c, texto_efeito, UiTema.COL_TEXT_2, 26, 11 if largo else 12, 92))
+	var parte := _botao_compra(c, UiTema.txt("unlock_buy", "COMPRAR"), 37 if largo else 28)
+	var item := {"cartao": c, "nome": nome, "efeito": efeito, "pode": false, "tween": null, "mostrar": false}
+	item.merge(parte)
+	var id: String = str(r.id)
+	parte.botao.pressed.connect(func() -> void: _comprar_reforco(id))
+	parte.botao.mouse_entered.connect(func() -> void: _sobre("r:" + id))
+	parte.botao.mouse_exited.connect(func() -> void: _sobre(""))
+	return item
+
+
+# P1d: Aula na escolinha (Treino): nome, "N AULAS", "+15 LEGADO NO FIM" e o botão com o preço.
+func _montar_aula(y: float) -> Dictionary:
+	var d: Dictionary = GameState.lutas.school_class
+	var c := _cartao(_aba_treino, y, ALTURA_CARTAO_AULA)  # 9 px mais alto: o efeito (93 px) não cabe ao lado do ícone, então as 3 linhas vão à margem
+	var nome := _esq(UiTema.rotulo(c, str(d.get("name", "")).to_upper(), UiTema.WHITE, 7, 1, 108))
+	UiTema.textura_rect(c, str(d.get("icon", "icon_school_class")), 101, 11)
+	var qtd := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_1, 7, 11))
+	var efeito := _esq(UiTema.rotulo(c, "", UiTema.COL_TEXT_2, 7, 21))
+	var parte := _botao_compra(c, UiTema.txt("school_class_give", "DAR AULA"), 37)
+	var item := {"cartao": c, "nome": nome, "qtd": qtd, "efeito": efeito, "pode": false, "tween": null, "mostrar": false}
+	item.merge(parte)
+	parte.botao.pressed.connect(_comprar_aula)
+	parte.botao.mouse_entered.connect(func() -> void: _sobre("au"))
+	parte.botao.mouse_exited.connect(func() -> void: _sobre(""))
+	return item
+
+
 # --- Ações ---
+
+func _comprar_mega() -> void:
+	if GameState.comprar_grito_melhoria():
+		_piscar(_mega)
+	atualizar()
+
+
+func _comprar_material() -> void:
+	if GameState.comprar_material():
+		_piscar(_material)
+	atualizar()
+
+
+func _comprar_reforco(id: String) -> void:
+	if GameState.comprar_reforco(id):
+		_piscar(_refs[id])
+	atualizar()
+
+
+func _comprar_aula() -> void:
+	if GameState.dar_aula():
+		_piscar(_aula)
+	atualizar()
+
 
 func _comprar_metronomo() -> void:
 	if GameState.comprar_metronomo():
@@ -689,7 +804,15 @@ func _item_do_hover() -> Dictionary:
 		return _crew
 	if _hover == "m":
 		return _metro
+	if _hover == "mg":
+		return _mega
+	if _hover == "mt":
+		return _material
+	if _hover == "au":
+		return _aula
 	var id := _hover.substr(2)
+	if _hover.begins_with("r:"):
+		return _refs.get(id, {})
 	if _hover.begins_with("g:"):
 		return _gens.get(id, {})
 	if _hover.begins_with("p:"):
@@ -768,7 +891,21 @@ func _emitir_info() -> void:
 			var extra := GameState.texto_efeito_metronomo(def)
 			_emitir({"titulo": def.get("name", ""), "texto": def.get("description", ""), "extra": extra})
 		return
+	if _hover == "mg":
+		var up: Dictionary = GameState.grito_melhoria_proxima()
+		if up.is_empty():
+			up = _ultima_melhoria_grito()
+		_emitir({"titulo": up.get("name", ""), "texto": up.get("description", ""), "extra": str(up.get("effect_text", ""))})
+		return
+	if _hover == "mt" or _hover == "au":
+		var ei: Dictionary = GameState.material_info() if _hover == "mt" else GameState.aula_info()
+		_emitir({"titulo": ei.get("name", ""), "texto": ei.get("description", ""), "extra": str(ei.get("effect_text", ""))})
+		return
 	var id := _hover.substr(2)
+	if _hover.begins_with("r:"):
+		var rf: Dictionary = GameState.dados.reforco(id)
+		_emitir({"titulo": rf.get("name", id), "texto": rf.get("description", ""), "extra": str(rf.get("effect_text", ""))})
+		return
 	if _hover.begins_with("p:"):
 		var gp: Dictionary = GameState.lutas.gerador_pago(id)
 		_emitir({"titulo": gp.get("name", id), "texto": gp.get("description", ""),
@@ -781,6 +918,8 @@ func _emitir_info() -> void:
 		# Aparelho que ainda não chegou: nome, descrição e de onde ele vem.
 		var u: Dictionary = GameState.desbloqueio(id)
 		var extra := str(u.get("arrives_as", ""))
+		if GameState.texto_trunfo(id) != "":
+			extra = GameState.texto_trunfo(id) + "\n" + extra  # P1b: o trunfo vem primeiro (é o que o aparelho dá a mais)
 		var divisao := GameState.texto_divisao(id)
 		if divisao != "":
 			extra += "\n" + divisao  # aparelho da arte: como o treino se divide nos atributos
@@ -795,8 +934,11 @@ func _emitir_info() -> void:
 			var atual: Dictionary = ups[ups.size() - 1] if not ups.is_empty() else {}
 			_emitir({"titulo": atual.get("name", ap.get("name", id)), "texto": "", "extra": str(GameState.dados.ui.get("maxed", "MÁXIMO"))})
 		else:
+			var efeito_m := GameState.texto_efeito_melhoria(m)
+			if GameState.texto_trunfo(id) != "":
+				efeito_m = GameState.texto_trunfo(id) + "\n" + efeito_m  # P1b: o trunfo continua na dica do aparelho comprado
 			_emitir({"titulo": m.get("name", ""), "texto": m.get("description", ""),
-				"extra": GameState.texto_efeito_melhoria(m)})
+				"extra": efeito_m})
 
 
 # Pisca o cartão (compra feita ou item que acabou de ficar pagável).
@@ -821,6 +963,8 @@ func atualizar() -> void:
 		item.prod.text = "+%s/S CADA" % NumberFormat.fmt(float(g.production) * (1.0 + GameState.bonus_ativos().passive_bonus))
 		item.prod.position.x = 26.0 + UiTema.largura(item.qtd.text) + 6.0
 		_preco(item, GameState.custo_gerador(g.id), GameState.pode_comprar_gerador(g.id) and not bloqueado)
+	_atualizar_reforcos(bloqueado)
+	_atualizar_aula(bloqueado)
 	var existe_arte := false
 	for ap in GameState.dados.todos_aparelhos():
 		var item: Dictionary = _ups[ap.id]
@@ -877,6 +1021,10 @@ func atualizar() -> void:
 	_atualizar_luva(bloqueado)
 	_atualizar_metronomo(bloqueado)
 	_atualizar_crew(bloqueado)
+	_atualizar_mega(bloqueado)
+	_atualizar_material(bloqueado)
+	_reposicionar_loja()
+	_ajustar_rolagem(false)
 	_alerta_loja.visible = _loja_tem_compra() and _aba != ABA_LOJA
 	_alerta_loja.text = "!" if _alerta_loja.visible else ""
 	_fechar_no_dia()
@@ -914,6 +1062,24 @@ func _nome_que_cabe(nome: String, largura: float) -> String:
 		if UiTema.largura_visivel(curto + ".") <= largura:
 			return curto + "."
 	return curto
+
+
+## P1d: nome de gerador que cabe no cartão. Tirar o "DE" deixa erro de português (Diretor): se não cabe, fica a última palavra
+## ("PARCEIRO DE SPARRING" -> "SPARRING"); o nome inteiro continua na dica.
+func _nome_gerador(nome: String, largura: float) -> String:
+	if UiTema.largura_visivel(nome) <= largura:
+		return nome
+	var ultima: String = nome.split(" ", false)[-1]
+	if UiTema.largura_visivel(ultima) <= largura:
+		return ultima
+	return _nome_que_cabe(nome, largura)
+
+
+## Nome do pêndulo que cabe na linha do cartão (88 px): "PÊNDULO QUÂNTICO" (92 px) vira "PÊND. QUÂNTICO". O nome inteiro vai na dica.
+func _nome_pendulo(nome: String) -> String:
+	if UiTema.largura_visivel(nome) <= 88.0:
+		return nome
+	return nome.replace("PÊNDULO", "PÊND.")
 
 
 ## Cartão de técnica da arte: a linha do efeito perde o "...: PERA" (113 px não cabem em 92; o nome do aparelho está no ícone e no hover).
@@ -956,7 +1122,7 @@ func _rolar_para(cartao: Control) -> void:
 	if topo - _rolagem < 0.0:
 		_rolar_a(topo - 2.0)
 	elif base - _rolagem > ALTURA_JANELA:
-		_rolar_a(base - ALTURA_JANELA + 2.0)
+		_rolar_a(topo - 2.0)  # P1d: o cartão vai para o topo da janela (nenhum outro cartão fica cortado em cima)
 
 
 func _input(event: InputEvent) -> void:
@@ -1013,19 +1179,45 @@ func _texto_recolhido(id: String) -> String:
 	return GameState.preencher(GameState.texto_ui("hint_locked_item"), {"requisito": nome_req})
 
 
+## P1b: a dica do cartão recolhido, com a linha do trunfo (também no aparelho trancado) logo depois.
+func _linhas_recolhido(id: String) -> Array:
+	var linhas: Array = [{"texto": _texto_recolhido(id), "cor": UiTema.G3}]
+	var trunfo := GameState.texto_trunfo(id)
+	if trunfo != "":
+		linhas.append({"texto": trunfo, "cor": UiTema.Y1})
+	return linhas
+
+
 ## Empilha os cartões da aba TREINO na ordem do jogo: equipe, depois um cartão por aparelho (inteiro ou recolhido).
 func _reposicionar_treino() -> void:
 	# 8a2: a equipe do local (no centro, o 5º cartão: Alunos da Raízes), depois o título MELHORIAS e os aparelhos.
 	var y := 12.0
 	var do_local := {}
+	var ultimo := ""
 	for g in GameState.geradores_do_local():
 		do_local[g.id] = true
+		ultimo = str(g.id)
 	for id in _gens:
 		var cg: Control = _gens[id].cartao
 		cg.visible = do_local.has(id)
 		if cg.visible:
 			cg.position.y = y
 			y += PASSO
+		# P1d: os reforços do gerador (linha sob ele) que já chegaram na quantidade
+		for rid in _refs:
+			var ri: Dictionary = _refs[rid]
+			if str(GameState.dados.reforco(str(rid)).get("generator", "")) != str(id):
+				continue
+			var aqui: bool = cg.visible and bool(ri.mostrar)
+			ri.cartao.visible = aqui
+			if aqui:
+				ri.cartao.position.y = y
+				y += ri.cartao.size.y + 1.0
+		if str(id) == ultimo:
+			_aula.cartao.visible = bool(_aula.mostrar)
+			if _aula.cartao.visible:
+				_aula.cartao.position.y = y
+				y += _aula.cartao.size.y + 1.0
 	_rot_melhorias.position.y = y
 	_div_melhorias.position.y = y + 9.0
 	y += 12.0
@@ -1039,9 +1231,11 @@ func _reposicionar_treino() -> void:
 			cartao = _unl[ap.id].cartao
 		if cartao == null:
 			continue
+		_ups[ap.id].cartao.position.y = y  # o cartão de melhorias (ainda escondido) espera no mesmo lugar do cartão de compra
 		cartao.position.y = y
 		y += cartao.size.y + 1.0
 	_altura_treino = y
+	_aba_treino.size.y = maxf(ALTURA_JANELA, y)  # o conteúdo que rola fica dentro do retângulo do pai (títulos abaixo da dobra)
 
 
 ## O item comprável mais barato de cada aba ganha o contorno col_buyable (os outros, não).
@@ -1056,11 +1250,17 @@ func _destacar_mais_barato() -> void:
 	for id in _unl:
 		if _unl[id].cartao.visible and not _unl[id].colapsado:
 			treino.append(_unl[id])
+	for id in _refs:
+		if _refs[id].cartao.visible:
+			treino.append(_refs[id])
+	if _aula.cartao.visible:
+		treino.append(_aula)
 	var loja: Array = _pagos.values()
 	loja.append(_luva)
 	loja.append(_metro)
-	if not _crew.is_empty():
-		loja.append(_crew)
+	for it in [_crew, _mega, _material]:
+		if not it.is_empty() and it.cartao.visible:
+			loja.append(it)
 	# Fase 5.2: um destaque só. O cartão de aparelho novo já tem a borda de papelão (laranja): quando ele está
 	# comprável, é ele o destaque e o contorno do "mais barato" não aparece em mais nenhum cartão.
 	var aparelho_novo := false
@@ -1123,13 +1323,14 @@ func _atualizar_luva(bloqueado: bool) -> void:
 func _atualizar_metronomo(bloqueado: bool) -> void:
 	var prox: Dictionary = GameState.proximo_metronomo()
 	var item := _metro
-	var total: int = GameState.metronomo_niveis()
+	# P1d: o total mostrado é o que está à venda (nível 5 na loja de sempre; 6-8 só no centro, com os nós): nada de "5/8" na garagem.
+	var total: int = maxi(GameState.metronomo_cap(), GameState.nivel_metronomo + 1)
 	var def: Dictionary = prox if not prox.is_empty() else GameState.metronomo_atual()
 	var icone_nivel := clampi(int(def.get("level", total)), 1, 3)
 	item.icone_item.texture = UiTema.textura("icon_metronome_l%d" % icone_nivel)
-	item.nome.text = str(def.get("name", "")).to_upper()
+	item.nome.text = _nome_pendulo(str(def.get("name", "")).to_upper())
 	if prox.is_empty():
-		item.nivel.text = "%d/%d" % [total, total]
+		item.nivel.text = "%d/%d" % [GameState.nivel_metronomo, GameState.nivel_metronomo]
 		item.efeito.text = GameState.texto_efeito_metronomo(def).to_upper()
 		item.aviso.text = ""
 		_maximo(item)
@@ -1154,6 +1355,102 @@ func _atualizar_crew(bloqueado: bool) -> void:
 	var pode := GameState.pode_comprar_crew_click()
 	_preco(item, custo, pode and not bloqueado, true)
 	item.aviso.text = _aviso_loja(custo, pode)
+
+
+## Última melhoria do Grito dos dados (para mostrar COMPRADO quando já tem todas).
+func _ultima_melhoria_grito() -> Dictionary:
+	var lista: Array = GameState.lutas.crew_click.get("upgrades", [])
+	return lista[lista.size() - 1] if not lista.is_empty() else {}
+
+
+## P1d: Megafone. Aparece quando o Grito já foi comprado e o local vende (centro); depois de comprado fica como COMPRADO.
+func _atualizar_mega(bloqueado: bool) -> void:
+	if _mega.is_empty():
+		return
+	var prox: Dictionary = GameState.grito_melhoria_proxima()
+	var item := _mega
+	var comprado := prox.is_empty() and GameState.grito_melhorias > 0
+	item.cartao.visible = not prox.is_empty() or comprado
+	if prox.is_empty():
+		item.pode = false
+		if comprado:
+			var ult := _ultima_melhoria_grito()
+			item.nome.text = str(ult.get("name", "")).to_upper()
+			item.efeito.text = str(ult.get("effect_text", "")).to_upper()
+			item.aviso.text = ""
+			_botao_texto_central(item, UiTema.txt("shop_crew_click_bought", "COMPRADO"), UiTema.GR3)
+		return
+	item.nome.text = str(prox.get("name", "")).to_upper()
+	item.efeito.text = str(prox.get("effect_text", "")).to_upper()
+	var pode := GameState.pode_comprar_grito_melhoria()
+	_preco(item, float(prox.cost), pode and not bloqueado, true)
+	item.aviso.text = _aviso_loja(float(prox.cost), pode)
+
+
+## P1d: Material da escolinha. Some onde o local não vende (garagem).
+func _atualizar_material(bloqueado: bool) -> void:
+	if _material.is_empty():
+		return
+	var info: Dictionary = GameState.material_info()
+	var item := _material
+	item.cartao.visible = not info.is_empty()
+	if info.is_empty():
+		item.pode = false
+		return
+	item.nome.text = str(info.name).to_upper()
+	item.qtd.text = UiTema.txt("school_gear_count", "{n} COMPRADOS", {"n": int(info.count)})
+	item.efeito.text = UiTema.txt("school_gear_legacy", str(info.effect_text))
+	var pode := bool(info.can_buy)
+	_preco(item, float(info.cost), pode and not bloqueado, true)
+	item.aviso.text = _aviso_loja(float(info.cost), pode)
+
+
+## P1d: reforços de equipe: um cartão por reforço, só quando o gerador chegou na quantidade (`shown`).
+func _atualizar_reforcos(bloqueado: bool) -> void:
+	for id in _refs:
+		var item: Dictionary = _refs[id]
+		item.mostrar = false
+	for g in GameState.geradores_do_local():
+		for r in GameState.reforcos_do_gerador(str(g.id)):
+			var item: Dictionary = _refs[str(r.id)]
+			item.mostrar = bool(r.shown)
+			if not bool(r.shown):
+				item.pode = false
+				continue
+			if bool(r.owned):
+				_botao_texto_central(item, UiTema.txt("shop_crew_click_bought", "COMPRADO"), UiTema.GR3)
+			else:
+				_preco(item, float(r.cost), bool(r.can_buy) and not bloqueado)
+
+
+## P1d: Aula na escolinha (Treino): só da academia em diante (aula_info vazio na garagem).
+func _atualizar_aula(bloqueado: bool) -> void:
+	var info: Dictionary = GameState.aula_info()
+	var item := _aula
+	item.mostrar = not info.is_empty()
+	if info.is_empty():
+		item.pode = false
+		return
+	item.nome.text = str(info.name).to_upper()
+	item.qtd.text = UiTema.txt("school_class_count", "{n} AULAS", {"n": int(info.count)})
+	item.efeito.text = UiTema.txt("school_class_legacy", str(info.effect_text))
+	_preco(item, float(info.cost), bool(info.can_buy) and not bloqueado)
+
+
+## Empilha os cartões da LOJA que existem agora (Material some na garagem, Megafone só no centro) e põe a luva em uso embaixo.
+func _reposicionar_loja() -> void:
+	var y := 2.0
+	for it in _ordem_loja:
+		if it.cartao.visible:
+			it.cartao.position.y = y
+			y += ALTURA_CARTAO_LOJA + 3.0
+	y += -2.0
+	_luva_atual_icone.position.y = y - 1.0
+	_luva_atual.position.y = y + 3.0
+	_hov_luva.position = Vector2(4, y - 2)
+	_altura_loja = y + 18.0
+	_cartoes_loja.size.y = _altura_loja
+	_aba_loja.size.y = _altura_loja
 
 
 func _maximo(item: Dictionary) -> void:

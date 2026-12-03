@@ -111,6 +111,24 @@ const ESTADOS_TODOS := [
 	"f6d_balao_gerador", "f6d_balao_melhoria", "f6d_balao_melhoria_baixo", "f6d_balao_loja", "f6d_balao_loja_metronomo",
 	"f6d_balao_cantos", "f6d_balao_mapa", "f6d_balao_hall",
 	"f6d_numeros_bjj", "f6d_numeros_bjj_critico", "f6d_numeros_pera", "f6d_numeros_um_atributo",
+	"p1a_sala_sopa", "p1a_bjj_sopa", "p1a_luta_sopa",  # Polimento 1a: normal pequeno, só o crítico grande, sem sopa
+	"p1a_bjj_chao", "p1a_bjj_chao_l0", "p1a_bjj_chao_centro",  # Polimento 1: jogo de chão do Jiu-jitsu no boneco
+	"p1b_selo_ritmo_vazio", "p1b_selo_ritmo_cheio", "p1b_selo_pegada_vazia", "p1b_selo_pegada_meio", "p1b_selo_pegada_cheia",  # P1b: trunfo dos aparelhos das artes
+	"p1b_selo_canela_vazia", "p1b_selo_canela_2", "p1b_selo_canela_pronta", "p1b_rodado_momento", "p1b_selo_garagem_ritmo",
+	"p1b_selo_centro_pegada", "p1b_selo_centro_canela", "p1b_selo_some", "p1b_cartao_pera", "p1b_cartao_trancado",
+	"p1c_zoom_min", "p1c_zoom_max", "p1c_borda_noroeste", "p1c_borda_nordeste", "p1c_borda_sudoeste", "p1c_borda_sudeste",  # P1c: zoom e arrasto da árvore
+	"p1c_botoes_meio", "p1c_botoes_max", "p1c_zoom_cartao",
+	"p1c_nota_viva", "p1c_botao_selo", "p1c_botao_selo_dica", "p1c_dica_centralizar",  # P1c: compra no meio da campanha
+	"p1c_cartao_agora_min", "p1c_cartao_agora_max", "p1c_cartao_proximo_min", "p1c_cartao_proximo_max",
+	"p1c_selo_longo_min", "p1c_selo_longo_max", "p1c_compra_selo_min", "p1c_compra_selo_max",
+	"p1d_equipe_parceiro", "p1d_equipe_reforco", "p1d_equipe_reforco_falta", "p1d_equipe_reforco_comprado", "p1d_equipe_aula",  # P1d: mais coisa para comprar
+	"p1d_equipe_centro_cheio", "p1d_equipe_centro_fundo",
+	"p1d_loja_garagem", "p1d_loja_academia", "p1d_loja_centro", "p1d_loja_centro_fundo", "p1d_loja_megafone_comprado",
+	"p1d_loja_metro_6", "p1d_loja_metro_8", "p1d_loja_metro_max",
+	"p1d_dica_reforco", "p1d_dica_aula", "p1d_dica_material", "p1d_dica_megafone",
+	"p1d_premio_ronda_dinheiro", "p1d_premio_briga_dinheiro", "p1d_aposentar_escola",
+	"p1d_arvore_zoom_min", "p1d_arvore_zoom_max_metro", "p1d_arvore_zoom_max_gato", "p1d_arvore_borda_leste", "p1d_arvore_borda_norte",
+	"p1d_arvore_cartao_novo",
 	# Fase 6d2: tela C (sala larga, faixa de 30 px, painel pela direita, atalhos L/E/H, aparelho invisível até a caixa)
 	"f6d2_tela_fechada", "f6d2_painel_solto", "f6d2_so_sala", "f6d2_foco_trancado", "f6d2_aparelho_invisivel",
 	"f6d2_aparelho_caixa", "f6d2_aparelho_aberto", "f6d2_garagem_cheia", "f6d2_garagem_pequena", "f6d2_academia_cheia", "f6d2_academia_pequena",
@@ -197,6 +215,10 @@ var _f6b2_f6c1 = preload("res://tools/ui/audit/estados_f6b2_f6c1.gd").new(self)
 var _f6c2 = preload("res://tools/ui/audit/estados_f6c2.gd").new(self)
 var _f6d = preload("res://tools/ui/audit/estados_f6d.gd").new(self)
 var _f6d2 = preload("res://tools/ui/audit/estados_f6d2.gd").new(self)
+var _p1a = preload("res://tools/ui/audit/estados_p1a.gd").new(self)
+var _p1b = preload("res://tools/ui/audit/estados_p1b.gd").new(self)
+var _p1c = preload("res://tools/ui/audit/estados_p1c.gd").new(self)
+var _p1d = preload("res://tools/ui/audit/estados_p1d.gd").new(self)
 var _f7a1 = preload("res://tools/ui/audit/estados_f7a1.gd").new(self)
 var _f7a2 = preload("res://tools/ui/audit/estados_f7a2.gd").new(self)
 var _f7b1 = preload("res://tools/ui/audit/estados_f7b1.gd").new(self)
@@ -541,6 +563,10 @@ func _rodar() -> void:
 	await _f6c2._rodar_fase6c2()
 	await _f6d._rodar_fase6d()
 	await _f6d2._rodar_fase6d2()
+	await _p1a._rodar_p1a()
+	await _p1b._rodar_p1b()
+	await _p1c._rodar_p1c()
+	await _p1d._rodar_p1d()
 	await _f7a1._rodar_fase7a1()
 	await _f7a2._rodar_fase7a2()
 	await _f7b1._rodar_fase7b1()
@@ -1102,6 +1128,13 @@ func _regra_fora_e_corte(n: Control) -> void:
 	if n is Label and n.text == "":
 		return
 	var v := _visual(n)
+	var p := n.get_parent()
+	while p != null:  # P1d: só vale o que aparece: a parte de um cartão recortada por uma lista que rola não conta como fora da tela
+		if p is Control and p.clip_contents:
+			v = v.intersection(_rect(p))
+		p = p.get_parent()
+	if v.size.x <= 0.0 or v.size.y <= 0.0:
+		return
 	var tela := Rect2(Vector2.ZERO, BASE)
 	if v.position.x < -0.5 or v.position.y < -0.5 or v.end.x > BASE.x + 0.5 or v.end.y > BASE.y + 0.5:
 		if n is Label or n is Button or n is TextureRect or n is Panel or n is NinePatchRect or n is ColorRect:

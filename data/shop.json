@@ -21,7 +21,22 @@
 	"crew_click": {
 		"id": "crew_click", "cost": 1500, "crew_share": 1.0, "icon": "icon_crew_click",
 		"name": "Grito da equipe", "description": "Cada clique seu vale 1 s da equipe.",
-		"appears_as": "MEGAFONE NA PRATELEIRA"
+		"appears_as": "CAIXA DE SOM NA PRATELEIRA",
+		"upgrades": [
+			{ "id": "crew_click_2", "cost": 10000, "share": 0.5, "min_location": "center", "icon": "icon_megaphone",
+			  "name": "Megafone", "description": "Agora o bairro inteiro ouve o seu clique.",
+			  "effect_text": "GRITO +0,5 S POR CLIQUE", "appears_as": "MEGAFONE NA PRATELEIRA" }
+		]
+	},
+	"school_gear": {
+		"id": "school_gear", "base_cost": 2000, "growth": 1.5, "legacy": 25, "min_location": "gym", "icon": "icon_school_gear",
+		"name": "Kit da escolinha", "description": "Cones, coletes e uma bola murcha. Vira Legado.",
+		"effect_text": "+25 LEGADO NO FIM", "appears_as": "CAIXA DE CONES E COLETES NA PRATELEIRA"
+	},
+	"school_class": {
+		"id": "school_class", "base_cost": 500000, "growth": 1.15, "legacy": 15, "min_location": "gym", "icon": "icon_school_class",
+		"name": "Aula na escolinha", "description": "Você ensina. Eles ficam. O Legado cresce.",
+		"effect_text": "+15 LEGADO NO FIM"
 	},
 	"metronome": {
 		"id": "metronome",
@@ -42,7 +57,16 @@
 			  "appears_as": "Metrônomo de estúdio, pêndulo rápido" },
 			{ "id": "metronome_l5", "cost": 2000, "interval": 0.4,
 			  "name": "Pêndulo mestre", "description": "A sala inteira entra no compasso.",
-			  "appears_as": "Metrônomo de campeão, pêndulo quase invisível" }
+			  "appears_as": "Metrônomo de campeão, pêndulo quase invisível" },
+			{ "id": "metronome_l6", "cost": 10000, "interval": 0.36, "min_location": "center",
+			  "name": "Pêndulo de aço", "description": "Não balança. Corta o ar.",
+			  "appears_as": "Metrônomo de aço escovado, pêndulo que corta o ar" },
+			{ "id": "metronome_l7", "cost": 20000, "interval": 0.33, "min_location": "center",
+			  "name": "Pêndulo suíço", "description": "Importado, silencioso e caro. Muito caro.",
+			  "appears_as": "Metrônomo suíço de vitrine, pêndulo silencioso" },
+			{ "id": "metronome_l8", "cost": 35000, "interval": 0.3, "min_location": "center",
+			  "name": "Pêndulo lunar", "description": "Balança no ritmo da maré.",
+			  "appears_as": "Metrônomo de laboratório, pêndulo em dois lugares" }
 		]
 	}
 }

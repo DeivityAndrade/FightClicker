@@ -253,7 +253,8 @@
 				"requires": {
 					"legend_level": 5,
 					"all_bandits": true,
-					"regional_belts_min": 1
+					"regional_belts_min": 1,
+					"legend_min": 100
 				},
 				"_doc_requires": "As tres juntas: nivel da lenda >= 5, os 3 bandidos de 'bandits' com won >= 1 (o desafio deles nao conta) e permanent.regional_belts >= 1 (a linhagem ja ganhou o Cinturao do Vale). Chave desconhecida = chefe indisponivel (com aviso).",
 				"approach": {
@@ -412,7 +413,8 @@
 				"lock": "black_cat:3",
 				"neighbors": [
 					"cat_rooftop",
-					"cat_thanks"
+					"cat_thanks",
+					"cat_lantern"
 				],
 				"cost": 6000,
 				"effect": {
@@ -447,6 +449,21 @@
 				"description": "Estepe voltou ao dono. O dono veio treinar.",
 				"effect_text": "+{pct}% TREINO/S DA EQUIPE",
 				"icon": "skill_black_cat_thanks"
+			},
+			{
+				"id": "cat_lantern",
+				"region": "black_cat",
+				"kind": "milestone",
+				"pos": [15, 7],
+				"root": false,
+				"lock": "black_cat:5",
+				"neighbors": ["cat_watch"],
+				"cost": 12000,
+				"effect": { "type": "night_money", "value": 2000 },
+				"name": "Lanterna do gato",
+				"description": "A cada noite, um envelope na porta.",
+				"effect_text": "CADA NOITE DA RONDA PAGA $2.000",
+				"icon": "skill_black_cat_lantern"
 			}
 		],
 		"_doc_corte_2a1": "Ronda 2a1 (ronda2a-design §8, D3 da Ronda): cat_thanks passou de 0,4 para 0,2 (equipe x1,2; escolha do dono em 2026-11-26). Medido com tudo junto (7a2 + regiao + 2a): com 0,4 o pior trecho era 11,2%; com 0,2, 8,7%."

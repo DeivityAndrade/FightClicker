@@ -16,15 +16,19 @@ func _recalcular_bonus() -> void:
 	gs._bonus = bonus_de(ids, gs.arte_id)
 	# Fase 5: nós ESTILO valem só para a arte deles (`requires_art`).
 	gs._estilo = {}
+	gs._tier_mult = {}  # P1d: crew_tier_mult multiplica por gerador (não soma)
 	for id in ids:
 		var n: Dictionary = gs.lutas.no_da_arvore(str(id))
 		if not n.is_empty() and n.effect_type == "art_rule_bonus" and n.requires_art != "":
 			gs._estilo[n.requires_art] = float(gs._estilo.get(n.requires_art, 0.0)) + float(n.effect_value)
+		if not n.is_empty() and n.effect_type == "crew_tier_mult":
+			for g in n.effect_targets:
+				gs._tier_mult[g] = float(gs._tier_mult.get(g, 1.0)) * float(n.effect_value)
 
 
 ## Bônus (por tipo de efeito) de uma lista de ids de nós. Tipos: somas (click, passive, money, fame, defeat_share,
-## crew_click, gym_training, art_fight, legacy, prep_days, art_rule) e maior valor (metronome_start, preview_percent,
-## rope_installed). `arte` "*" = sem filtro de arte; senão só entram nós sem `requires_art` ou da arte dada.
+## crew_click, gym_training, art_fight, legacy, prep_days, art_rule, P1d: frenzy, sponsor_early, start_money, perk, night_money) e
+## maior valor (metronome_start, preview_percent, rope_installed, metronome_cap, arrival_generator). crew_tier_mult multiplica (`gs._tier_mult`). `arte` "*" = sem filtro de arte; senão só entram nós sem `requires_art` ou da arte dada.
 func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 	var b := {}
 	for t in FightData.TIPOS_EFEITO:
@@ -36,9 +40,9 @@ func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 		if arte != "*" and n.requires_art != "" and n.requires_art != arte:
 			continue
 		var t: String = n.effect_type
-		if t == "start_generator":
-			continue  # lido por _aplicar_inicio_da_arvore
-		if t == "metronome_start" or t == "preview_percent" or t == "rope_installed":
+		if t == "start_generator" or t == "crew_tier_mult":
+			continue  # lidos por _aplicar_inicio_da_arvore e por `gs._tier_mult` (_recalcular_bonus)
+		if t == "metronome_start" or t == "preview_percent" or t == "rope_installed" or t == "metronome_cap" or t == "arrival_generator":
 			b[t] = maxf(float(b[t]), float(n.effect_value))
 		else:
 			b[t] = float(b[t]) + float(n.effect_value)
@@ -165,6 +169,8 @@ func pode_abrir_arvore() -> bool:
 		return false
 	if not gs.fim.is_empty():
 		return true
+	if gs.treino_fora != "" or gs.ronda_ativa != "":  # P1c: minigame e Ronda/briga congelam o jogo
+		return false
 	if gs.no_dia_da_luta() or gs.escolha_arte_pendente():
 		return false
 	for b in gs.caixas_lista:
@@ -213,8 +219,9 @@ func _ids_a_vista() -> Array:
 	return r
 
 
-## Compra o nó: desconta o Legado exato, grava o nó e salva (um save só). Recusa (nada muda) com o mapa fechado,
-## nó já comprado, escondido ou Legado insuficiente. Os bônus valem a partir da PRÓXIMA campanha (`nos_ativos_ids`).
+## Compra o nó: desconta o Legado exato (só o GUARDADO), grava o nó e salva (um save só). Recusa (nada muda) com o
+## mapa fechado, nó já comprado, escondido ou Legado insuficiente. P1c: com a campanha viva (sem tela de fim) o nó
+## entra em `nos_ativos_ids` e vale na hora; com a tela de fim pendente vale só no próximo discípulo.
 func comprar_no(id: String) -> bool:
 	if not pode_comprar_no(id):
 		return false
@@ -228,6 +235,12 @@ func comprar_no(id: String) -> bool:
 	# O `fim` pendente mostra o Legado total: mantém igual ao disponível.
 	if not gs.fim.is_empty():
 		gs.fim["legacy_total"] = int(gs.permanente.legacy_total)
+	var efeito: Dictionary
+	if gs.fim.is_empty():
+		efeito = _aplicar_no_agora(n, false)
+	else:
+		efeito = _efeito(n, false, "tree_tag_next", "")
+	gs._ultimo_efeito = efeito
 	var novos: Array = []
 	for x in _ids_a_vista():
 		if not (x in antes):
@@ -237,7 +250,159 @@ func comprar_no(id: String) -> bool:
 	gs.permanente_mudou.emit()
 	if not novos.is_empty():
 		gs.no_revelado.emit(novos)
+	gs.no_aplicado.emit(id, efeito.duplicate(true))
 	return true
+
+
+## P1c: efeito da última compra (cópia). {} se ainda não comprou nada.
+func ultimo_efeito_no() -> Dictionary:
+	return gs._ultimo_efeito.duplicate(true)
+
+
+## P1c: o que a compra do nó daria agora, sem mudar nada (a prévia do selo). {} se o id não existe.
+func efeito_se_comprar(id: String) -> Dictionary:
+	var n: Dictionary = gs.lutas.no_da_arvore(id)
+	if n.is_empty():
+		return {}
+	if not gs.fim.is_empty():
+		return _efeito(n, false, "tree_tag_next", "")
+	return _aplicar_no_agora(n, true)
+
+
+# Monta o dicionário do efeito: {id, now, tag_key, tag, line_key, line} com os textos já preenchidos.
+func _efeito(n: Dictionary, agora: bool, tag_key: String, line_key: String, vars: Dictionary = {}) -> Dictionary:
+	var tag := gs.texto_ui(tag_key, "VALE AGORA" if agora else "VALE NO PRÓXIMO DISCÍPULO")
+	var linha := ""
+	if line_key == "tree_style_art_only":
+		linha = gs.preencher(gs.texto_ui(line_key, "SÓ VALE JOGANDO DE {nome}"), vars)
+	elif line_key != "":
+		linha = gs.preencher(gs.texto_ui(line_key, ""), vars)
+	return {"id": str(n.id), "now": agora, "tag_key": tag_key, "tag": tag, "line_key": line_key, "line": linha}
+
+
+func _agora(n: Dictionary, line_key: String = "", vars: Dictionary = {}) -> Dictionary:
+	return _efeito(n, true, "tree_tag_now", line_key, vars)
+
+
+func _proximo(n: Dictionary, line_key: String = "", vars: Dictionary = {}) -> Dictionary:
+	return _efeito(n, false, "tree_tag_next", line_key, vars)
+
+
+# Índice da próxima luta da liga a partir da escada (-1 se não há).
+func _proxima_luta_da_liga() -> int:
+	for i in range(gs.indice_escada, gs.lutas.adversarios.size()):
+		if str(gs.lutas.adversarios[i].get("league", "")) != "":
+			return i
+	return -1
+
+
+## P1c: aplica o efeito do nó na campanha viva (tabela do design §1.1). Com `so_calcula` só descreve, sem mudar nada.
+## Quem chama já garantiu a campanha viva (sem `fim`).
+func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
+	var t: String = n.effect_type
+	var valor := float(n.effect_value)
+	# Nó de outra arte (ou sem arte escolhida): vale no próximo discípulo; a foto ainda recebe o nó.
+	var fora_da_arte: bool = str(n.requires_art) != "" and str(n.requires_art) != gs.arte_id
+	var efeito: Dictionary = {}
+	var acao := ""  # o que fazer no mundo (só sem `so_calcula`)
+	var alvo := 0
+	if fora_da_arte:
+		efeito = _proximo(n, "tree_style_art_only", {"nome": str(gs.academia.arte(n.requires_art).get("name", "")).to_upper()})
+	else:
+		match t:
+			"metronome_start":
+				alvo = mini(int(valor), gs.metronomo_niveis())
+				if alvo > gs.nivel_metronomo:
+					efeito = _agora(n, "tree_line_metronome", {"n": alvo})
+					acao = "metronomo"
+				else:
+					efeito = _proximo(n, "tree_line_have")
+			"start_generator":
+				var g := str(n.effect_target)
+				alvo = int(valor)
+				if gs.geradores.has(g) and alvo > int(gs.geradores[g]):
+					var nome := gs.texto_ui("tree_crew_name_" + g, g.to_upper())
+					efeito = _agora(n, "tree_line_crew", {"n": alvo, "nome": nome})
+					acao = "gerador"
+				else:
+					efeito = _proximo(n, "tree_line_have")
+			"rope_installed":
+				if gs.dados.aparelho("jump_rope").is_empty() or gs.aparelho_montado("jump_rope"):
+					efeito = _proximo(n, "tree_line_have")
+				elif gs.tem_caixa("jump_rope"):
+					efeito = _proximo(n, "tree_line_rope_box")
+				else:
+					efeito = _agora(n, "tree_line_rope")
+					acao = "corda"
+			"prep_days_bonus":
+				if gs.estado_escada() == "end" or not gs._calendario.calendario_ligado():
+					efeito = _proximo(n, "tree_line_no_fights")
+				else:
+					efeito = _agora(n, "tree_line_prep", {"n": int(valor)})
+					acao = "dias"
+			"league_prep_days_bonus":
+				if _proxima_luta_da_liga() < 0:
+					efeito = _proximo(n, "tree_line_no_fights")
+				else:
+					efeito = _agora(n, "tree_line_league")
+					acao = "dias_liga"
+			"legacy_bonus":
+				efeito = _agora(n, "tree_line_legacy", {"pct": int(round(valor * 100.0))})
+			"gym_training_bonus":
+				efeito = _agora(n, "tree_line_outside_garage" if gs.local_id == gs.academia.local_padrao else "")
+			"crew_click_bonus":
+				efeito = _agora(n, "" if gs.crew_click_comprado else "tree_line_needs_shout")
+			"start_money":  # P1d: dá os $ uma vez por campanha (completa o que a campanha ainda não recebeu)
+				if gs.dinheiro_inicial_dado:
+					efeito = _proximo(n, "tree_line_have")
+				else:
+					efeito = _agora(n)
+					acao = "dinheiro"
+			"arrival_generator":  # P1d: academia aberta = vale agora (qtd = max); garagem = vale ao mudar
+				var g_ch := str(n.effect_target)
+				if not gs.local_alcanca("gym"):
+					efeito = _agora(n, "tree_line_outside_garage")
+				elif gs.geradores.has(g_ch) and int(valor) > int(gs.geradores[g_ch]):
+					efeito = _agora(n)
+					acao = "chegada"
+				else:
+					efeito = _proximo(n, "tree_line_have")
+			_:
+				efeito = _agora(n)
+	if so_calcula:
+		return efeito
+	# Aplica: a foto ganha o nó, os bônus e a passiva do motor são refeitos.
+	if not (str(n.id) in gs.nos_ativos_ids):
+		gs.nos_ativos_ids.append(str(n.id))
+	_recalcular_bonus()
+	gs._academia._atualizar_passiva()
+	match acao:
+		"metronomo":
+			gs.nivel_metronomo = alvo
+			gs._acc_metronomo = 0.0
+			gs.metronomo_mudou.emit(gs.nivel_metronomo)
+			gs._aparelhos._atualizar_estado_assist()
+		"gerador":
+			var g2 := str(n.effect_target)
+			gs.geradores[g2] = alvo
+			gs.gerador_mudou.emit(g2, alvo)
+		"corda":
+			gs.aparelhos_montados_ids.append("jump_rope")  # sem caixa e sem mudar o foco
+			gs.aparelho_comprado.emit("jump_rope")
+		"dias":
+			if gs.fight_day > 0 and gs.estado_escada() == "fight":
+				gs.fight_day += int(valor)
+		"dias_liga":
+			if gs.fight_day > 0 and gs.estado_escada() == "fight" and gs.indice_escada == _proxima_luta_da_liga():
+				gs.fight_day += int(valor)
+		"dinheiro":
+			gs._reforcos.completar_dinheiro_inicial()
+		"chegada":
+			gs._reforcos.aplicar_chegada()
+	gs._chave_melhor = ""
+	gs.economia_mudou.emit()
+	gs.carreira_mudou.emit()
+	return efeito
 
 
 ## Nós que valem na campanha atual (a foto de `career.active_nodes`).
@@ -260,7 +425,12 @@ func arvore_mapa() -> Array:
 		item["affordable"] = pode_pagar_no(n.id)
 		item["missing"] = maxi(0, int(n.cost) - legado_disponivel()) if estado == "visible" else 0
 		item["active"] = n.id in gs.nos_ativos_ids
-		item["next_campaign"] = estado == "owned" and not (n.id in gs.nos_ativos_ids)  # etiqueta VALE NA PRÓXIMA CAMPANHA
+		item["next_campaign"] = estado == "owned" and not (n.id in gs.nos_ativos_ids)  # etiqueta VALE NO PRÓXIMO DISCÍPULO
+		# P1c: selo da prévia (só nó à vista): o que a compra vai dar
+		var previa: Dictionary = efeito_se_comprar(n.id) if estado == "visible" else {}
+		item["buy_now"] = bool(previa.get("now", false))
+		item["buy_tag"] = str(previa.get("tag", ""))
+		item["buy_line"] = str(previa.get("line", ""))
 		item["sealed_name"] = gs.texto_ui("node_sealed_name", "???") if estado == "sealed" else ""
 		item["sealed_text"] = gs.preencher(gs.texto_ui("node_sealed", "PRECISA DA LENDA NÍVEL {n}"), {"n": str(n.lock).substr(10)}) if estado == "sealed" else ""
 		item["needs_shout"] = n.effect_type == "crew_click_bonus" and not gs.crew_click_comprado
@@ -277,4 +447,5 @@ func arvore_mapa_info() -> Dictionary:
 		regs.append({"id": r.id, "name": r.name, "icon": r.icon, "lock": r.lock, "open": trava_aberta(str(r.lock))})
 	var ultimo := str(gs.permanente.get("tree_last_node", ""))
 	return {"unit_px": float(gs.lutas.mapa_arvore.get("unit_px", 40.0)), "regions": regs, "last_node": ultimo,
-		"legacy": legado_disponivel(), "open": pode_abrir_arvore(), "can_buy_count": nos_compraveis()}
+		"legacy": legado_disponivel(), "open": pode_abrir_arvore(), "can_buy_count": nos_compraveis(),
+		"campaign_live": gs.fim.is_empty()}

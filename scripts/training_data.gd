@@ -62,6 +62,7 @@ var aparelhos: Array[Dictionary] = []
 ## Fase 5: aparelhos assinatura das artes (com `art`), na ordem do arquivo. Só existem na carreira dessa arte.
 var aparelhos_arte: Array[Dictionary] = []
 var geradores: Array[Dictionary] = []
+var reforcos: Array[Dictionary] = []  # P1d: `crew_upgrades` do generators.json
 var atributos: Array[String] = ATRIBUTOS.duplicate()
 var ui: Dictionary = {}
 
@@ -319,7 +320,7 @@ func _montar_aparelho(item: Dictionary, id: String, attr: String, ids_melhoria: 
 				continue
 			ids_melhoria[mid] = true
 			melhorias.append(_montar_melhoria(m, mid))
-	return {
+	var ap := {
 		"id": id,
 		"attribute": attr,
 		"split": split,
@@ -330,6 +331,33 @@ func _montar_aparelho(item: Dictionary, id: String, attr: String, ids_melhoria: 
 		"crit_texts": crit_ok,
 		"upgrades": melhorias,
 	}
+	var perk := _ler_perk(item.get("perk", null), id, str(ap.art) != "")
+	if not perk.is_empty():
+		ap["perk"] = perk  # P1b: só os aparelhos de arte têm a chave (os outros ficam como eram)
+	return ap
+
+
+## P1b: trunfo do aparelho da arte (`perk`). {} = sem trunfo (o jogo de antes). Fora da faixa é recortado, com aviso.
+const PERKS_TIPOS: Array[String] = ["rhythm", "grip", "marks"]
+
+
+func _ler_perk(v: Variant, id: String, tem_arte: bool) -> Dictionary:
+	if not (v is Dictionary) or v.is_empty():
+		return {}
+	if not tem_arte:
+		push_warning("TrainingData: perk em '%s' (aparelho sem arte) ignorado." % id)
+		return {}
+	var tipo := str(v.get("type", ""))
+	var p := "%s.perk." % id
+	if tipo == "rhythm":
+		return {"type": tipo, "max": int(_num(v, "max", 10.0, 1.0, 50.0, p)), "decay_s": _num(v, "decay_s", 0.6, 0.05, 600.0, p),
+			"bonus_max": _num(v, "bonus_max", 0.5, 0.0, 10.0, p)}
+	if tipo == "grip":
+		return {"type": tipo, "fill_s": _num(v, "fill_s", 60.0, 0.05, 600.0, p), "bonus_max": _num(v, "bonus_max", 0.65, 0.0, 10.0, p)}
+	if tipo == "marks":
+		return {"type": tipo, "marks_max": int(_num(v, "marks_max", 3.0, 1.0, 50.0, p)), "spin_mult": _num(v, "spin_mult", 12.0, 1.0, 100.0, p)}
+	push_warning("TrainingData: perk de '%s' com tipo '%s' desconhecido: sem trunfo." % [id, tipo])
+	return {}
 
 
 func _montar_melhoria(m: Dictionary, mid: String) -> Dictionary:
@@ -377,6 +405,7 @@ func _ler_geradores(dados: Dictionary) -> void:
 		push_warning("TrainingData: nenhum gerador válido, usando os padrões.")
 		for item in PADRAO_GERADORES:
 			geradores.append(_montar_gerador(item, item.id))
+	_ler_reforcos(dados.get("crew_upgrades", []))
 
 
 func _montar_gerador(item: Dictionary, id: String) -> Dictionary:
@@ -393,7 +422,39 @@ func _montar_gerador(item: Dictionary, id: String) -> Dictionary:
 		"name": _txt(item, "name", id),
 		"description": _txt(item, "description", ""),
 		"appears_as": _txt(item, "appears_as", ""),
+		# P1d: local mínimo onde o gerador aparece e produz (o JSON chama de `location`; "" = qualquer um; garagem < academia < centro)
+		"min_location": str(item.get("location", item.get("min_location", ""))),
+		"icon": _txt(item, "icon", ""),
 	}
+
+
+# P1d: reforços de equipe (compra única, em Treino): x`mult` na produção de `generator` a partir de `need` unidades dele.
+func _ler_reforcos(v: Variant) -> void:
+	reforcos = []
+	if not (v is Array):
+		return
+	var ids := {}
+	for item in v:
+		if not (item is Dictionary):
+			continue
+		var id := str(item.get("id", ""))
+		var custo = item.get("cost", null)
+		var precisa = item.get("need", null)
+		var mult = item.get("mult", null)
+		if id == "" or ids.has(id) or str(item.get("generator", "")) == "" 				or (typeof(custo) != TYPE_FLOAT and typeof(custo) != TYPE_INT) or not is_finite(float(custo)) or float(custo) <= 0.0 				or (typeof(precisa) != TYPE_FLOAT and typeof(precisa) != TYPE_INT) or float(precisa) < 1.0 or float(precisa) != floorf(float(precisa)) 				or (typeof(mult) != TYPE_FLOAT and typeof(mult) != TYPE_INT) or not is_finite(float(mult)) or float(mult) < 1.0:
+			push_warning("TrainingData: reforço de equipe '%s' inválido: ignorado." % id)
+			continue
+		ids[id] = true
+		reforcos.append({"id": id, "generator": str(item.generator), "need": int(precisa), "cost": float(custo), "mult": float(mult),
+			"icon": _txt(item, "icon", ""), "name": _txt(item, "name", id), "description": _txt(item, "description", ""),
+			"effect_text": _txt(item, "effect_text", "")})
+
+
+func reforco(id: String) -> Dictionary:
+	for r in reforcos:
+		if r.id == id:
+			return r
+	return {}
 
 
 # Lista de inteiros crescente, cada um >= 1. Senão [1].

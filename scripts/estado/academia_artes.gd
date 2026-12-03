@@ -100,6 +100,7 @@ func mudar() -> bool:
 		gs.permanente["arts_unlocked"] = gs.academia.ids_artes_iniciais()
 	# 6c1: a 1ª chegada à academia toca a cena. O marco entra no MESMO salvar() da mudança (fechar o jogo no meio não repete).
 	var cena_id := gs._casa._cena_da_chegada()
+	gs._reforcos.aplicar_chegada(false)  # P1d: nó Fila do sparring (qtd = max(qtd, 5)); a UI recebe tudo no economia_mudou abaixo
 	var chegou_centro: bool = gs._centro.ao_mudar_para(gs.local_id)  # 8a2: marco e fala da chegada ao centro (sem cena)
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)

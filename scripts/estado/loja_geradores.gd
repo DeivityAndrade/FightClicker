@@ -40,12 +40,12 @@ func multiplicador_aparelho(aparelho_id: String) -> float:
 
 ## Treino por clique MANUAL normal (sem crítico) com o foco atual: base x aparelho x luva x árvore x local x (1 + Boxe).
 func por_clique() -> float:
-	return _base_soco() * (1.0 + gs.bonus_arte_clique()) + bonus_crew_click()
+	return _base_soco() * gs.mult_trunfo(false) * (1.0 + gs.bonus_arte_clique()) + bonus_crew_click()
 
 
 ## Treino por auto-soco (Metrônomo e assistido): igual ao clique, mas sem o bônus do Boxe.
 func por_auto_soco() -> float:
-	return _base_soco()
+	return _base_soco() * gs.mult_trunfo(true)
 
 
 func _base_soco() -> float:
@@ -74,7 +74,9 @@ func producao_gerador(gerador_id: String) -> float:
 	var g := _def_gerador(gerador_id)
 	if g.is_empty() or (g.has("location") and str(g.location) != gs.local_id):  # 8a2: gerador de um local só produz nele
 		return 0.0
-	return float(g.production) * quantidade_gerador(gerador_id) * _fator_equipe()
+	if not gs._reforcos.local_alcanca(str(g.get("min_location", ""))):  # P1d: Parceiro de sparring só da academia em diante
+		return 0.0
+	return float(g.production) * quantidade_gerador(gerador_id) * _fator_equipe() * gs._reforcos.mult_gerador(gerador_id)
 
 
 ## Aceita id de gerador da garagem ou pago.
@@ -95,7 +97,7 @@ func _def_gerador(gerador_id: String) -> Dictionary:
 func _gerador_de_compra(gerador_id: String) -> Dictionary:
 	var g := gs.dados.gerador(gerador_id)
 	if not g.is_empty():
-		return g
+		return g if gs._reforcos.local_alcanca(str(g.get("min_location", ""))) else {}  # P1d: não se compra Parceiro na garagem
 	return gs.centro.gerador(gerador_id) if gs._centro.gerador_do_centro_vale(gerador_id) else {}
 
 
@@ -176,23 +178,33 @@ func auto_socar() -> Dictionary:
 
 
 func _socar(auto: bool) -> Dictionary:
+	gs._aparelhos._trunfo_conferir()  # P1b
 	var aparelho_id := gs.foco
 	var atributo := atributo_do_aparelho(aparelho_id)
 	# 7b1: Muay Thai (clique com picos) sobe a chance e o multiplicador do crítico, só no clique manual. Continua UM randf() aqui.
 	var cc := gs.bonus_arte_critico() if not auto else {"chance": gs.dados.crit_chance, "mult": gs.dados.crit_multiplier}
 	var critico := gs.rng.randf() < float(cc.chance)
+	var rodado: bool = not auto and gs._aparelhos.rodado_pronto()  # P1b: CHUTE RODADO (o sorteio acima é ignorado)
 	var ganho := (por_auto_soco() if auto else por_clique()) * (float(cc.mult) if critico else 1.0) * mult_frenesi()
 	var texto := ""
-	if critico:
+	var sorteado := critico
+	if rodado:
+		ganho = por_clique() * (float(gs._aparelhos._perk(aparelho_id).spin_mult) + gs._reforcos.perk_extra(aparelho_id)) * mult_frenesi()
+		critico = true
+		texto = gs._textos.texto_ui("perk_spin_text", "CHUTE RODADO!")
+	elif critico:
 		var textos: Array = gs.dados.aparelho(aparelho_id).crit_texts
 		texto = str(textos[gs.rng.randi() % textos.size()])
 	gs._ganhar(ganho)
+	gs._trunfo_depois(auto, sorteado, rodado)
 	var info := {"ganho": ganho, "critico": critico, "aparelho": aparelho_id,
-		"atributo": atributo, "texto_critico": texto, "auto": auto}
+		"atributo": atributo, "texto_critico": texto, "auto": auto, "rodado": rodado}
 	if auto:
 		gs.auto_socou.emit(ganho, critico, aparelho_id, atributo, texto)
 	else:
 		gs.clicou.emit(ganho, critico, aparelho_id, atributo, texto)
+		if rodado:
+			gs.trunfo_disparou.emit("rodado", aparelho_id)
 	return info
 
 
@@ -212,7 +224,7 @@ func pegar_evento_dourado() -> bool:
 		gs._ganhar(ganho)
 		gs.bolsa_paga.emit(ganho)
 		return true
-	gs.frenesi_restante = gs.FRENESI_DURACAO
+	gs.frenesi_restante = gs._reforcos.duracao_frenesi()  # P1d: + nó Segundo fôlego
 	gs.frenesi_mudou.emit(gs.frenesi_restante)
 	return true
 
@@ -231,12 +243,16 @@ func renda_sem_mao() -> float:
 func bonus_crew_click() -> float:
 	if not gs.crew_click_comprado or gs.lutas.crew_click.is_empty():
 		return 0.0
-	return crew_share_efetivo() * producao_total()
+	var g := crew_share_efetivo() * producao_total()
+	var a: Dictionary = gs.academia.arte(gs.arte_id)  # P1b/D1: o bônus do Jiu-jitsu pode não valer no Grito
+	if not a.is_empty() and a.rule.type == "crew_time_bonus" and not bool(a.rule.get("applies_to_shout", true)):
+		g /= 1.0 + gs.bonus_arte_equipe()
+	return g
 
 
 ## Segundos da equipe por clique com o Grito: loja + nó "Grito mais alto" (Fase 5.4).
 func crew_share_efetivo() -> float:
-	return float(gs.lutas.crew_click.get("crew_share", 0.0)) + gs._arvore._b("crew_click_bonus")
+	return float(gs.lutas.crew_click.get("crew_share", 0.0)) + gs._arvore._b("crew_click_bonus") + gs._reforcos.grito_extra()
 
 
 func pode_comprar_crew_click() -> bool:
@@ -279,6 +295,7 @@ func definir_foco(aparelho_id: String) -> bool:
 		return false
 	if aparelho_id != gs.foco:
 		gs.foco = aparelho_id
+		gs._aparelhos._trunfo_conferir()  # P1b: trocar de aparelho zera o trunfo
 		gs.foco_mudou.emit(gs.foco)
 		gs.economia_mudou.emit()
 	return true
@@ -387,7 +404,10 @@ func metronomo_atual() -> Dictionary:
 
 ## Próximo nível à venda: {id, level, cost, interval, name, description, appears_as}, ou {} se completo/sem Metrônomo.
 func proximo_metronomo() -> Dictionary:
-	return {} if gs.nivel_metronomo >= metronomo_niveis() else gs.lutas.metronomo.levels[gs.nivel_metronomo]
+	if gs.nivel_metronomo >= metronomo_niveis():
+		return {}
+	var n: Dictionary = gs.lutas.metronomo.levels[gs.nivel_metronomo]
+	return n if gs._reforcos.metronomo_a_venda(n) else {}  # P1d: os níveis 6-8 só na loja do centro, com o nó que libera
 
 
 ## Segundos entre auto-socos no nível atual (0 = sem Metrônomo).

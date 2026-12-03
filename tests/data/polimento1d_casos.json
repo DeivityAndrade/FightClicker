@@ -1,0 +1,581 @@
+{
+ "_doc": "P1d: casos exatos (docs/fases/polimento1-p1d-design.md; o Apito dourado foi cortado e nao aparece). Gerado por tools/sim/polimento1d_sim.py exportar. Valores do P1d = os do design; os de hoje vem de data/. 'socos_s' = 1 / interval. Locais: garage < gym < center.",
+ "metronomo": {
+  "niveis": [
+   {
+    "nivel": 1,
+    "interval": 1.2,
+    "custo": 80,
+    "socos_s": 0.833333,
+    "so_no_centro": false
+   },
+   {
+    "nivel": 2,
+    "interval": 0.9,
+    "custo": 150,
+    "socos_s": 1.111111,
+    "so_no_centro": false
+   },
+   {
+    "nivel": 3,
+    "interval": 0.65,
+    "custo": 300,
+    "socos_s": 1.538462,
+    "so_no_centro": false
+   },
+   {
+    "nivel": 4,
+    "interval": 0.5,
+    "custo": 700,
+    "socos_s": 2.0,
+    "so_no_centro": false
+   },
+   {
+    "nivel": 5,
+    "interval": 0.4,
+    "custo": 2000,
+    "socos_s": 2.5,
+    "so_no_centro": false
+   },
+   {
+    "nivel": 6,
+    "interval": 0.36,
+    "custo": 10000,
+    "socos_s": 2.777778,
+    "so_no_centro": true
+   },
+   {
+    "nivel": 7,
+    "interval": 0.33,
+    "custo": 20000,
+    "socos_s": 3.030303,
+    "so_no_centro": true
+   },
+   {
+    "nivel": 8,
+    "interval": 0.3,
+    "custo": 35000,
+    "socos_s": 3.333333,
+    "so_no_centro": true
+   }
+  ],
+  "venda": [
+   {
+    "local": "garage",
+    "nos": [],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "garage",
+    "nos": [
+     "ctr_metro_6"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "garage",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "garage",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7",
+     "ctr_metro_8"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "gym",
+    "nos": [],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "gym",
+    "nos": [
+     "ctr_metro_6"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "gym",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "gym",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7",
+     "ctr_metro_8"
+    ],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "center",
+    "nos": [],
+    "nivel_maximo_a_venda": 5
+   },
+   {
+    "local": "center",
+    "nos": [
+     "ctr_metro_6"
+    ],
+    "nivel_maximo_a_venda": 6
+   },
+   {
+    "local": "center",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7"
+    ],
+    "nivel_maximo_a_venda": 7
+   },
+   {
+    "local": "center",
+    "nos": [
+     "ctr_metro_6",
+     "ctr_metro_7",
+     "ctr_metro_8"
+    ],
+    "nivel_maximo_a_venda": 8
+   }
+  ]
+ },
+ "grito": [
+  {
+   "crew_click_bonus": 0.0,
+   "megafones": 0,
+   "share": 1.0,
+   "producao_s": 1000.0,
+   "grito_por_clique": 1000.0
+  },
+  {
+   "crew_click_bonus": 0.0,
+   "megafones": 1,
+   "share": 1.5,
+   "producao_s": 1000.0,
+   "grito_por_clique": 1500.0
+  },
+  {
+   "crew_click_bonus": 0.5,
+   "megafones": 0,
+   "share": 1.5,
+   "producao_s": 1000.0,
+   "grito_por_clique": 1500.0
+  },
+  {
+   "crew_click_bonus": 0.5,
+   "megafones": 1,
+   "share": 2.0,
+   "producao_s": 1000.0,
+   "grito_por_clique": 2000.0
+  }
+ ],
+ "luva_dourada": [
+  {
+   "frenzy_bonus": 0,
+   "wait_min": 60.0,
+   "wait_max": 100.0,
+   "frenzy_seconds": 6.0
+  },
+  {
+   "frenzy_bonus": 3,
+   "wait_min": 60.0,
+   "wait_max": 100.0,
+   "frenzy_seconds": 9.0
+  }
+ ],
+ "trunfo": {
+  "ritmo": [
+   {
+    "no": false,
+    "nivel": 0,
+    "mult": 1.0
+   },
+   {
+    "no": false,
+    "nivel": 1,
+    "mult": 1.05
+   },
+   {
+    "no": false,
+    "nivel": 5,
+    "mult": 1.25
+   },
+   {
+    "no": false,
+    "nivel": 10,
+    "mult": 1.5
+   },
+   {
+    "no": true,
+    "nivel": 0,
+    "mult": 1.0
+   },
+   {
+    "no": true,
+    "nivel": 1,
+    "mult": 1.085
+   },
+   {
+    "no": true,
+    "nivel": 5,
+    "mult": 1.425
+   },
+   {
+    "no": true,
+    "nivel": 10,
+    "mult": 1.85
+   }
+  ],
+  "pegada": [
+   {
+    "no": false,
+    "segundos": 0,
+    "mult": 1.0
+   },
+   {
+    "no": false,
+    "segundos": 30,
+    "mult": 1.325
+   },
+   {
+    "no": false,
+    "segundos": 60,
+    "mult": 1.65
+   },
+   {
+    "no": false,
+    "segundos": 90,
+    "mult": 1.65
+   },
+   {
+    "no": true,
+    "segundos": 0,
+    "mult": 1.0
+   },
+   {
+    "no": true,
+    "segundos": 30,
+    "mult": 1.45
+   },
+   {
+    "no": true,
+    "segundos": 60,
+    "mult": 1.9
+   },
+   {
+    "no": true,
+    "segundos": 90,
+    "mult": 1.9
+   }
+  ],
+  "rodado": [
+   {
+    "no": false,
+    "estilo": 0.0,
+    "spin_mult": 12,
+    "crit_chance": 0.2,
+    "crit_mult": 4.1,
+    "media_do_clique": 1.400463
+   },
+   {
+    "no": false,
+    "estilo": 0.5,
+    "spin_mult": 12,
+    "crit_chance": 0.2,
+    "crit_mult": 4.65,
+    "media_do_clique": 1.371026
+   },
+   {
+    "no": true,
+    "estilo": 0.0,
+    "spin_mult": 16,
+    "crit_chance": 0.2,
+    "crit_mult": 4.1,
+    "media_do_clique": 1.554784
+   },
+   {
+    "no": true,
+    "estilo": 0.5,
+    "spin_mult": 16,
+    "crit_chance": 0.2,
+    "crit_mult": 4.65,
+    "media_do_clique": 1.515535
+   }
+  ]
+ },
+ "sparring": {
+  "producao": 40,
+  "custos": [
+   {
+    "tem": 0,
+    "custo": 100000.0
+   },
+   {
+    "tem": 1,
+    "custo": 125000.0
+   },
+   {
+    "tem": 2,
+    "custo": 156250.0
+   },
+   {
+    "tem": 3,
+    "custo": 195312.5
+   },
+   {
+    "tem": 4,
+    "custo": 244140.62
+   },
+   {
+    "tem": 5,
+    "custo": 305175.78
+   }
+  ],
+  "a_venda": {
+   "garage": false,
+   "gym": true,
+   "center": true
+  }
+ },
+ "reforcos": [
+  {
+   "id": "crew_up_neighbor",
+   "gerador": "neighbor_kid",
+   "precisa": 25,
+   "custo": 300000,
+   "mult": 2
+  },
+  {
+   "id": "crew_up_uncle",
+   "gerador": "retired_uncle",
+   "precisa": 25,
+   "custo": 5000000,
+   "mult": 2
+  },
+  {
+   "id": "crew_up_students",
+   "gerador": "center_students",
+   "precisa": 10,
+   "custo": 500000000,
+   "mult": 2
+  },
+  {
+   "id": "crew_up_students_2",
+   "gerador": "center_students",
+   "precisa": 20,
+   "custo": 8000000000,
+   "mult": 2
+  }
+ ],
+ "escolinha": {
+  "legado_por_aula": 15,
+  "a_venda": {
+   "garage": false,
+   "gym": true,
+   "center": true
+  },
+  "aulas": [
+   {
+    "ja_deu": 0,
+    "custo_da_proxima": 500000.0,
+    "legado_no_pote": 0
+   },
+   {
+    "ja_deu": 1,
+    "custo_da_proxima": 575000.0,
+    "legado_no_pote": 15
+   },
+   {
+    "ja_deu": 2,
+    "custo_da_proxima": 661250.0,
+    "legado_no_pote": 30
+   },
+   {
+    "ja_deu": 5,
+    "custo_da_proxima": 1005678.59,
+    "legado_no_pote": 75
+   },
+   {
+    "ja_deu": 10,
+    "custo_da_proxima": 2022778.87,
+    "legado_no_pote": 150
+   },
+   {
+    "ja_deu": 20,
+    "custo_da_proxima": 8183268.7,
+    "legado_no_pote": 300
+   }
+  ],
+  "pote_exemplo": {
+   "fama": 500,
+   "legacy_per_fame": 2,
+   "cinturao": false,
+   "aulas": 10,
+   "pote": 1150
+  }
+ },
+ "material": {
+  "legado_por_unidade": 25,
+  "a_venda": {
+   "garage": false,
+   "gym": true,
+   "center": true
+  },
+  "compras": [
+   {
+    "ja_comprou": 0,
+    "custo_da_proxima": 2000.0,
+    "legado_no_pote": 0
+   },
+   {
+    "ja_comprou": 1,
+    "custo_da_proxima": 3000.0,
+    "legado_no_pote": 25
+   },
+   {
+    "ja_comprou": 2,
+    "custo_da_proxima": 4500.0,
+    "legado_no_pote": 50
+   },
+   {
+    "ja_comprou": 5,
+    "custo_da_proxima": 15187.5,
+    "legado_no_pote": 125
+   },
+   {
+    "ja_comprou": 10,
+    "custo_da_proxima": 115330.08,
+    "legado_no_pote": 250
+   }
+  ],
+  "pote_exemplo": {
+   "fama": 500,
+   "legacy_per_fame": 2,
+   "cinturao": false,
+   "aulas": 10,
+   "material": 4,
+   "pote": 1250
+  }
+ },
+ "chegada_academia": [
+  {
+   "no": false,
+   "tem_antes": 0,
+   "tem_depois": 0
+  },
+  {
+   "no": true,
+   "tem_antes": 0,
+   "tem_depois": 5
+  },
+  {
+   "no": true,
+   "tem_antes": 7,
+   "tem_depois": 7
+  }
+ ],
+ "mutirao": {
+  "alvos": [
+   "neighbor_kid",
+   "retired_uncle"
+  ],
+  "mult": 2,
+  "exemplo": {
+   "vizinhos": 10,
+   "tios": 2,
+   "producao_antes": 26,
+   "producao_depois": 52
+  }
+ },
+ "inicio": {
+  "start_money": 800
+ },
+ "noite": {
+  "night_money": 2000
+ },
+ "patrocinio": [
+  {
+   "no": false,
+   "cinturoes_regionais": 0,
+   "fama": 250,
+   "oferta": false
+  },
+  {
+   "no": true,
+   "cinturoes_regionais": 0,
+   "fama": 250,
+   "oferta": true
+  },
+  {
+   "no": true,
+   "cinturoes_regionais": 0,
+   "fama": 150,
+   "oferta": false
+  }
+ ],
+ "chefe": {
+  "requires": {
+   "legend_level": 5,
+   "all_bandits": true,
+   "regional_belts_min": 1,
+   "legend_min": 100
+  },
+  "exemplos": [
+   {
+    "cinturoes": 1,
+    "lenda": 64,
+    "abre": false
+   },
+   {
+    "cinturoes": 1,
+    "lenda": 99,
+    "abre": false
+   },
+   {
+    "cinturoes": 1,
+    "lenda": 100,
+    "abre": true
+   },
+   {
+    "cinturoes": 2,
+    "lenda": 64,
+    "abre": false
+   },
+   {
+    "cinturoes": 2,
+    "lenda": 99,
+    "abre": false
+   },
+   {
+    "cinturoes": 2,
+    "lenda": 100,
+    "abre": true
+   },
+   {
+    "cinturoes": 3,
+    "lenda": 64,
+    "abre": false
+   },
+   {
+    "cinturoes": 3,
+    "lenda": 99,
+    "abre": false
+   },
+   {
+    "cinturoes": 3,
+    "lenda": 100,
+    "abre": true
+   }
+  ]
+ }
+}

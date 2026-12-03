@@ -1563,3 +1563,21 @@ logo provisório, quadros da intro) em `assets/sprites/menu/`. Tudo em 1x, na pa
 Margens de 9-slice, os dois jogos de cor (sobre escuro e sobre claro), regras de contraste (nunca texto claro sobre `r2`), onde
 cada peça entra na UI atual, a lista de marcos da parede e os tempos da animação: `docs/arte/tema-c-spec.md`.
 
+
+## 39. Polimento 1, parte P1d (ícones dos nós novos, loja, equipe e o Parceiro de sparring)
+- **Ícones 16x16** no padrão de sempre (paleta fechada, contorno `ink` só por fora, 3 tons, luz de cima à direita; números e
+  ondas/rastros sem contorno ou com contorno próprio): 10 dos nós (`skill_body_second_wind`, `skill_career_agent`,
+  `skill_gar_mutirao`, `skill_camp_bank`, `skill_gym_sparring_crew`, `skill_box_tempo`, `skill_bjj_mount`, `skill_mt_spin`,
+  `skill_ctr_metro` para os 3 do Metrônomo, `skill_black_cat_lantern` com o carimbo do gato como os outros da Ronda), 2 da loja
+  (`icon_school_gear`, `icon_megaphone`, este com 3 ondas para não confundir com o `icon_crew_click`) e 3 da equipe
+  (`icon_gym_sparring` = recorte do rosto do sparring_1, `icon_crew_upgrade`, `icon_school_class`).
+- **Parceiro de sparring** (`gym_sparring`, `draw_thresholds` 1 e 10): `sparring_1` (capacete e luvas vermelhas) e
+  `sparring_2` (azuis), 48x72, 4 quadros, 5 fps, mesmo rig/proporção/luz dos alunos da 8a2 (skill `padrao-personagem`).
+  Capacete de sparring aberto desenhado no mapa de cabeça 3/4 (mesmo rosto nos mesmos pixels). Os dois **treinam juntos**
+  entre o Osmar e o alvo: 1 em (226,254) virado para a direita, 2 em (254,256) virado para a esquerda (pivô 25, folha espelhada).
+  Com o mesmo fps e o mesmo início, o direto dela cai no bloqueio dele (quadro 1) e o jab dele passa na esquiva dela (quadro 2).
+  Pontos conferidos pixel a pixel com todos os quadros na academia e no centro cheios (0 sobreposição, fora do alvo).
+- Gerador `tools/art/make_arte_p1d.gd` (headless, de uma pasta temporária), registro `tools/art/manifest_p1d.py`, prancha
+  `docs/arte/mockups/p1d_icones.png`. Para a versão final, um pixel artist humano deveria redesenhar à mão o capacete (volume e
+  costuras) e as luvas grandes em guarda, e dar acabamento aos ícones de 16 px (principalmente `skill_bjj_mount` e `skill_mt_spin`,
+  os de leitura mais difícil).

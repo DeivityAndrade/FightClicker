@@ -70,6 +70,7 @@
 		{
 			"id": "speed_bag",
 			"art": "boxing",
+			"perk": { "type": "rhythm", "max": 10, "decay_s": 0.6, "bonus_max": 0.5 },
 			"split": { "strength": 0.40, "agility": 0.45, "endurance": 0.15 },
 			"unlock": { "id": "unlock_speed_bag", "cost": 2500, "requires": "treadmill",
 			            "name": "Pera", "description": "Pequena, veloz e sem perdão pra distraído.",
@@ -88,6 +89,7 @@
 		{
 			"id": "grappling_dummy",
 			"art": "bjj",
+			"perk": { "type": "grip", "fill_s": 60, "bonus_max": 0.65 },
 			"split": { "strength": 0.25, "agility": 0.15, "endurance": 0.60 },
 			"unlock": { "id": "unlock_grappling_dummy", "cost": 2500, "requires": "treadmill",
 			            "name": "Boneco", "description": "Não reclama, não bate, não desiste.",
@@ -106,6 +108,7 @@
 		{
 			"id": "kick_bag",
 			"art": "muay_thai",
+			"perk": { "type": "marks", "marks_max": 3, "spin_mult": 12 },
 			"_doc": "Fase 7b1 (docs/fases/fase7b1-design.md §5). Saco comprido de chute, pendurado baixo. Textos provisórios (Roteirista).",
 			"split": { "strength": 0.50, "agility": 0.35, "endurance": 0.15 },
 			"unlock": { "id": "unlock_kick_bag", "cost": 2500, "requires": "treadmill",

@@ -16,6 +16,7 @@ func _linhas(sobe: bool) -> Array:
 	var venceu := bool(p.get("win", false))
 	var nivel := int(p.get("level", 0))
 	r.append({"h": 28.0, "f": func(y: float) -> void: _ganho(y, 2)})
+	r.append_array(_linha_dinheiro_noite())
 	if sobe:
 		var sube := str(p.get("level_up_line", "")).to_upper()
 		if sube != "":

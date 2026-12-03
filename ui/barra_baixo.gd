@@ -44,9 +44,13 @@ var _pulso_foco := false
 var _so_sala := false
 var _dica_livre := true  # há largura para a dica da primeira vez depois dos botões de foco
 var _tween_salvo: Tween
+var _clique_mudou_em := -10000  # P1c: o "+N" do clique mudou quando; e o pisca da compra na árvore
+var _pisca_ate := 0
+var _tw_pisca: Tween
 
 
 func _ready() -> void:
+	GameState.no_aplicado.connect(_ao_no_aplicado)
 	position = Vector2(0, Y0)
 	z_index = 1200
 	size = Vector2(640, ALTURA)
@@ -279,8 +283,32 @@ func atualizar() -> void:
 
 
 ## "+N" em 2x e "/CLIQUE" pequeno ao lado, na região x 4..88. Se o número é grande, o sufixo sai e, se ainda assim não cabe, o número vai a 1x.
+# P1c: nó da árvore que vale na hora e mexeu no "+N" do clique: o número pisca 1 vez.
+func _ao_no_aplicado(_id: String, efeito: Dictionary) -> void:
+	if not bool(efeito.get("now", false)):
+		return
+	_pisca_ate = Time.get_ticks_msec() + 1000
+	if Time.get_ticks_msec() - _clique_mudou_em < 500:
+		_piscar_clique()
+
+
+func _piscar_clique() -> void:
+	_pisca_ate = 0
+	if _tw_pisca != null and _tw_pisca.is_valid():
+		_tw_pisca.kill()
+	_por_clique.modulate = Color(2.0, 2.0, 1.4)
+	_tw_pisca = create_tween()
+	_tw_pisca.tween_property(_por_clique, "modulate", Color.WHITE, 0.25)
+	_tw_pisca.tween_property(_por_clique, "modulate", Color(2.0, 2.0, 1.4), 0.0)
+	_tw_pisca.tween_property(_por_clique, "modulate", Color.WHITE, 0.35)
+
+
 func _atualizar_por_clique() -> void:
 	var texto := "+%s" % NumberFormat.fmt(GameState.por_clique())
+	if _por_clique.text != texto and _por_clique.text != "":
+		_clique_mudou_em = Time.get_ticks_msec()
+		if Time.get_ticks_msec() < _pisca_ate:
+			_piscar_clique()
 	_por_clique.text = texto
 	var w2 := UiTema.largura_visivel(texto) * 2.0
 	var ws := UiTema.largura_visivel(_sufixo.text)

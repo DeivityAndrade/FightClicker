@@ -175,6 +175,7 @@ func _montar_arte(item: Dictionary, id: String) -> Dictionary:
 			if regra.start > regra.cap:
 				push_warning("GymData: rule.start de '%s' maior que o teto: igualado." % id)
 				regra["start"] = regra.cap
+			regra["applies_to_shout"] = bool(r.get("applies_to_shout", true))  # P1b/D1: false = o bônus não vale no Grito
 	else:
 		push_warning("GymData: arte '%s' sem regra válida (rule.type): arte sem regra." % id)
 	var passiva := _montar_passiva(item.get("passive", null), id)

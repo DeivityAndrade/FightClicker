@@ -10,7 +10,6 @@ const PONTO_PADRAO := Vector2(336, 222)
 const POOL_NUMEROS := 24
 const NUMEROS_FOLGA := 6.0  # 6d: espaço vertical entre os números de um mesmo clique
 const NUMEROS_MAX_POR_CLIQUE := 3  # 6d: no máximo 3 números por clique (um por atributo que subiu)
-const ESCALA_GRANDE_A_PARTIR := 0.75  # 6d: ganho >= 75% do maior sai grande (2x); abaixo disso, pequeno (1x)
 const POOL_FX := 6
 # Deslocamentos em x dos números sucessivos: espalham a coluna quando se clica rápido.
 const DESVIOS_X := [-30, 30, 0]
@@ -23,6 +22,7 @@ const ESTEIRA := "treadmill"
 const PERA := "speed_bag"  # Fase 5: aparelho do Boxe
 const BONECO := "grappling_dummy"  # Fase 5: aparelho do Jiu-jitsu
 const SACO_CHUTE := "kick_bag"  # 7b1: saco comprido do Muay Thai (o lutador chuta: fighter_low_kick, quadro 64x72, mesmo pivô do foco_saco)
+const SeloTrunfo := preload("res://ui/selo_trunfo.gd")  # P1b: selo do trunfo do aparelho da arte
 const BR0 := Color("3b2622")  # caneta da plaquinha de papelão (direcao-visual §3)
 
 ## Clique na sala que nao pegou nada (fora do alvo, de caixa e de aparelho): completa o balao que esta escrevendo (Fase 6a).
@@ -48,6 +48,7 @@ var _mural_chave := ""
 var dica_ativa := false  # mostra a seta que aponta o alvo (primeira vez)
 
 var _mundo: Node2D
+var _selo: Control  # P1b: selo do trunfo (RITMO / PEGADA / CANELA) abaixo do lutador
 var _corrente: Corrente
 var _seta: Seta
 var _lampada: AnimSprite
@@ -56,6 +57,11 @@ var _bg_nome := ""
 var _tubos: Array[AnimSprite] = []  # tubos da academia (a luz da garagem é a lâmpada)
 var _pera: AnimSprite  # speed_bag: na parede (descanso) ou em pé no centro (foco)
 var _boneco: AnimSprite  # grappling_dummy: no canto (descanso) ou sentado no centro (foco)
+# Polimento 1: jogo de chão do Jiu-jitsu no foco do boneco. O 1º clique faz a entrada (o lutador puxa o boneco sentado
+# para a guarda); cada clique depois faz UMA passagem e avança a posição. _lutador e _boneco tocam as folhas
+# fighter_jj_* / grappling_dummy_lN_jj_* (mesmo quadro, pivô em foco_boneco): o par de pé/sentado some sozinho.
+var _jj_entrou := false
+var _jj_pos := 0  # 0 guarda, 1 por cima na guarda dele, 2 cem quilos, 3 montada, 4 chave de braço
 var _chute: AnimSprite  # 7b1: kick_bag, saco comprido do Muay Thai: deitado no canto (descanso) ou pendurado no gancho do centro (foco)
 var _corrente_chute: Corrente  # corrente do saco comprido (da viga, y 33, ate o gancho em 336,190)
 var _local_anterior := ""
@@ -187,6 +193,7 @@ func _ready() -> void:
 	add_child(sfx)
 	_montar()
 	GameState.clicou.connect(_ao_clicar)
+	GameState.trunfo_disparou.connect(_ao_trunfo)
 	GameState.foco_mudou.connect(func(_a: String) -> void: _aplicar_layout())
 	GameState.melhoria_comprada.connect(_ao_melhorar)
 	GameState.gerador_mudou.connect(_ao_gerador)
@@ -322,6 +329,9 @@ func _montar() -> void:
 	cena = CenaSala.new()
 	cena.sala = self
 	_mundo.add_child(cena)
+	_selo = SeloTrunfo.new()
+	_selo.z_index = 600  # acima dos sprites (z até ~430) e abaixo dos números (1000+)
+	add_child(_selo)
 
 
 func _novo_estatico(nome: String, z: int) -> Sprite2D:
@@ -403,6 +413,9 @@ func _pose_repouso() -> void:
 	_corda_girando = false
 	_corda_giro.visible = false
 	_corda_costas.visible = false
+	if foco == BONECO and _jj_entrou and _jj_pronto():
+		_jj_parado()
+		return
 	match foco:
 		SACO, PERA, BONECO, SACO_CHUTE:  # a pera, o boneco e o saco de chute usam o fighter_idle no ponto do saco (303,272)
 			_lutador.definir(_f("fighter_idle"))
@@ -464,6 +477,9 @@ func _aplicar_local() -> void:
 ## Pera (Boxe) e boneco (Jiu-jitsu): só existem na carreira da arte e depois de comprados. No foco ficam no centro
 ## (em pé / sentado); fora dele, a pera na parede e o boneco deitado no canto. Aparelho de outra arte: nada é desenhado.
 func _aplicar_arte(id: String, foco: String) -> void:
+	if id == BONECO and foco != BONECO:  # P1: saiu do foco do boneco: na volta ele começa de pé de novo
+		_jj_entrou = false
+		_jj_pos = 0
 	var a: AnimSprite = _anim_do(id)
 	var base := "speed_bag" if id == PERA else ("kick_bag" if id == SACO_CHUTE else "grappling_dummy")
 	var existe := GameState.estado_aparelho(id) == "owned" or false
@@ -627,16 +643,46 @@ func _area_lateral(id: String) -> Rect2:
 func _ao_clicar(ganho: float, critico: bool, aparelho: String, atributo: String, texto: String) -> void:
 	var p := _pos_clique
 	_pos_clique = PONTO_PADRAO
+	var atraso := _reagir(aparelho, critico)
+	if atraso > 0.0:  # P1: no chão do Jiu-jitsu o número, a tremida e o som saem no quadro de contato
+		get_tree().create_timer(atraso).timeout.connect(_juice_clique.bind(p, ganho, critico, aparelho, atributo, texto))
+	else:
+		_juice_clique(p, ganho, critico, aparelho, atributo, texto)
+
+
+func _juice_clique(p: Vector2, ganho: float, critico: bool, aparelho: String, atributo: String, texto: String) -> void:
+	if critico and texto != "" and texto == UiTema.txt("perk_spin_text", "CHUTE RODADO!"):
+		texto = ""  # P1b: o CHUTE RODADO ganha o letreiro grande próprio (_ao_trunfo), não a frasezinha
 	var partes := ganhos_por_atributo(ganho, aparelho)
 	if partes.size() > 1:
 		_mostrar_numeros_divididos(p, partes, critico, texto)  # 6d: um número por atributo que subiu
 	else:
 		_mostrar_numero(p, ganho, critico, atributo, texto)
-	_reagir(aparelho, critico)
 	_tremer(2 if critico else 1, 0.16 if critico else 0.07)
 	sfx.golpe(aparelho, critico)
 	if critico:
 		_piscar_luz(true)
+
+
+## P1b: o CHUTE RODADO saiu (vem logo depois do `clicou` crítico). Momento próprio: letreiro grande (é crítico, então pode),
+## tremida maior, clarão da luz, estouros em volta do saco e clarão no selo.
+func _ao_trunfo(tipo: String, aparelho: String) -> void:
+	if tipo != "rodado":
+		return
+	var n := _pegar_numero()
+	_ordem += 1
+	n.definir_z(Z_NUMEROS + 1500 + _ordem % 900)
+	var alvo := _anim_do(aparelho)
+	var x := clampf(alvo.position.x, _area.position.x + 90.0, _area.end.x - 90.0)
+	n.iniciar(UiTema.txt("perk_spin_text", "CHUTE RODADO!"), UiTema.Y2, true, "", Vector2(x, 136.0), 1.1, 22.0)
+	_tremer(4, 0.34)
+	_piscar_luz(true)
+	_critico_fx(alvo.position + Vector2(-14, 40))
+	_critico_fx(alvo.position + Vector2(14, 60))
+	_critico_fx(alvo.position + Vector2(0, 80))
+	sfx.golpe_luta(true)
+	if _selo != null:
+		_selo.disparar()
 
 
 func _mostrar_numero(p: Vector2, ganho: float, critico: bool, atributo: String, texto: String) -> void:
@@ -683,20 +729,13 @@ static func ganhos_por_atributo(ganho: float, aparelho: String) -> Array:
 	return lista.slice(0, NUMEROS_MAX_POR_CLIQUE)
 
 
-## Escala (inteira, para não borrar o pixel art) de cada número: o maior e os quase iguais a ele saem grandes (2x),
-## os menores ficam pequenos (1x).
-static func escala_do_ganho(ganho: float, maior: float) -> float:
-	return 2.0 if maior > 0.0 and ganho / maior >= ESCALA_GRANDE_A_PARTIR else 1.0
-
-
 ## Aparelho de vários atributos (Jiu-jitsu etc.): um número por atributo, na cor dele, empilhados subindo do ponto do
 ## clique (o maior embaixo, perto do clique). No crítico o maior leva o vermelho, o "!" e a frase de sabor.
 func _mostrar_numeros_divididos(p: Vector2, partes: Array, critico: bool, texto: String) -> void:
-	var maior := float(partes[0].ganho)
 	var escalas: Array[float] = []
 	var altura_total := 0.0
 	for i in partes.size():
-		var e := escala_do_ganho(float(partes[i].ganho), maior)
+		var e := UiTema.escala_numero(critico and i == 0)  # P1a: mesmo padrão dos aparelhos comuns (só o crítico é grande)
 		escalas.append(e)
 		altura_total += 7.0 * e + (NUMEROS_FOLGA if i > 0 else 0.0)
 	var dx := float(DESVIOS_X[_desvio_i % DESVIOS_X.size()])
@@ -724,7 +763,7 @@ func _mostrar_numeros_divididos(p: Vector2, partes: Array, critico: bool, texto:
 			var cor := UiTema.cor_atributo(a).lerp(UiTema.WHITE, 0.55 if a == "strength" else 0.25)
 			# A frase do crítico fica no topo da pilha (a linha extra nasce acima do número que a leva).
 			var frase := texto if critico and i == partes.size() - 1 else ""
-			n.iniciar(rotulo, cor, false, frase, Vector2(xi, y_i), 0.6 if escalas[i] > 1.0 else 0.5, 30.0, 1.0, escalas[i])
+			n.iniciar(rotulo, cor, false, frase, Vector2(xi, y_i), 0.5, 30.0, 1.0)
 		_afastar_antigos(n, critico and i == 0)
 
 
@@ -736,6 +775,8 @@ func _afastar_antigos(novo: Numero, critico: bool) -> void:
 ## Mesma regra para a garagem e para a arena: o número novo fica por cima e os que estavam embaixo dele sobem
 ## (mais de um, em cascata, para nenhum ficar encavalado).
 static func afastar(numeros: Array, novo: Numero, critico: bool) -> void:
+	if not novo.grande:
+		UiTema.limitar_normais(numeros, novo)  # P1a: sem sopa; o crítico nunca é cortado
 	for _volta in 10:
 		var mexeu := false
 		for i in numeros.size():
@@ -796,6 +837,14 @@ func _ao_metronomo(nivel: int) -> void:
 func _ao_auto_socou(ganho: float, critico: bool, aparelho: String, atributo: String, _texto: String) -> void:
 	_acc_m = 0.0
 	_socos_m += 1
+	var atraso := _reagir(aparelho, false)
+	if atraso > 0.0:  # P1: o auto-soco no chão do Jiu-jitsu faz a mesma passagem; o número sai no contato
+		get_tree().create_timer(atraso).timeout.connect(_numero_auto.bind(ganho, critico, aparelho, atributo))
+	else:
+		_numero_auto(ganho, critico, aparelho, atributo)
+
+
+func _numero_auto(ganho: float, critico: bool, aparelho: String, atributo: String) -> void:
 	var n := _pegar_numero()
 	var dx := float([-26, 26, -12, 12][_desvio_auto % 4])
 	_desvio_auto += 1
@@ -807,9 +856,8 @@ func _ao_auto_socou(ganho: float, critico: bool, aparelho: String, atributo: Str
 	if critico:
 		texto += "!"
 		cor = UiTema.R3
-	n.iniciar(texto, cor, false, "", Vector2(x, PONTO_PADRAO.y - 14.0), 0.5, 22.0, 0.6)
-	_afastar_antigos(n, false)
-	_reagir(aparelho, false)
+	n.iniciar(texto, cor, critico, "", Vector2(x, PONTO_PADRAO.y - (18.0 if critico else 14.0)), 0.6 if critico else 0.5, 22.0, 0.85 if critico else 0.6)  # P1a: só o auto-soco crítico é grande
+	_afastar_antigos(n, critico)
 	sfx.golpe_auto(aparelho)
 
 
@@ -823,7 +871,8 @@ func _pegar_numero() -> Numero:
 	return melhor
 
 
-func _reagir(aparelho: String, critico: bool) -> void:
+## Reação da sala ao golpe. Devolve quanto falta (s) até o quadro de contato (0 = o contato é agora).
+func _reagir(aparelho: String, critico: bool) -> float:
 	if _gesto != null and _gesto.ativo():
 		_gesto.cancelar()
 		sfx.cortar_rip()
@@ -865,7 +914,9 @@ func _reagir(aparelho: String, critico: bool) -> void:
 			var hc: Array = UiTema.sprite(chute).get("hit_point", [326, 250])
 			_impacto(Vector2(float(hc[0]), float(hc[1])), critico)
 		BONECO:
-			# O boneco amassa, tomba e volta (3 quadros a 12 fps). Sem pose de grappling nesta fase: o lutador soca.
+			if _jj_pronto():
+				return _jj_passagem(critico)
+			# Sem as folhas do chão (lutador sem _disc ou manifest antigo): o lutador soca e o boneco amassa, tomba e volta.
 			var nd_ := GameState.nivel_visual(BONECO)
 			_lutador.definir(_f("fighter_punch"))
 			_lutador.tocar([1, 2, 3], 18.0, false, _pose_repouso)
@@ -892,6 +943,7 @@ func _reagir(aparelho: String, critico: bool) -> void:
 			_poeira(UiTema.pos("fx_dust", "esteira"))
 			if critico:
 				_critico_fx(Vector2(334, 232))
+	return 0.0
 
 
 ## Sequência dos golpes no saco: jab direita, jab esquerda, jab direita, jab esquerda, uppercut, jab direita,
@@ -1078,6 +1130,66 @@ func _pera_repouso() -> void:
 func _chute_repouso() -> void:
 	_chute.definir(_n("kick_bag_l%d_idle" % GameState.nivel_visual(SACO_CHUTE)))
 	_chute.tocar([0, 1, 2, 3], 3.0, true)
+
+
+# --- Polimento 1: jogo de chão do Jiu-jitsu (folhas fighter_jj_* e grappling_dummy_lN_jj_*) ---
+
+## As folhas do chão existem para o lutador e o boneco de agora? (o Jiu-jitsu é do discípulo: só há folhas _disc)
+func _jj_pronto() -> bool:
+	return not UiTema.sprite(_f("fighter_jj_ground")).is_empty() and not UiTema.sprite(_jj_nome_boneco("ground")).is_empty()
+
+
+func _jj_nome_boneco(folha: String) -> String:
+	return _n("grappling_dummy_l%d_jj_%s" % [GameState.nivel_visual(BONECO), folha])
+
+
+## Põe o par (boneco embaixo, lutador por cima) na folha `folha` (ground, entry ou hold).
+func _jj_definir(folha: String) -> void:
+	var nome := _f("fighter_jj_" + folha)
+	_lutador.definir(nome)
+	_lutador.position = UiTema.pos(nome, "foco_boneco")
+	_lutador.z_index = int(UiTema.sprite(nome).get("sort_y", _lutador.position.y + 1.0))
+	var nb := _jj_nome_boneco(folha)
+	_boneco.definir(nb)
+	_boneco.position = UiTema.pos(nb, "foco_boneco")
+	_boneco.z_index = int(UiTema.sprite(nb).get("sort_y", _boneco.position.y))
+	_sombra_lutador.visible = false  # o tatame do boneco já assenta os dois no chão
+
+
+## Parado na posição atual: a pose e a respiração dela, em loop lento.
+func _jj_parado() -> void:
+	_jj_definir("hold")
+	var q := [2 * _jj_pos, 2 * _jj_pos + 1]
+	var fps := float(UiTema.sprite(_lutador.nome_sprite).get("fps", 2.5))
+	_lutador.tocar(q, fps, true)
+	_boneco.tocar(q, fps, true)
+
+
+## Um clique no chão: o 1º é a entrada (de pé até a guarda); depois, a passagem que sai da posição atual.
+## O impacto sai no 3º quadro (contato); devolve o tempo até ele, para o número sair junto.
+func _jj_passagem(critico: bool) -> float:
+	var folha := "ground"
+	var seq: Array = []
+	var p: Array = []
+	if not _jj_entrou:
+		_jj_entrou = true
+		_jj_pos = 0
+		folha = "entry"
+		seq = [0, 1, 2]
+		p = UiTema.sprite(_f("fighter_jj_entry")).get("hit_point", [316, 257])
+	else:
+		var k := _jj_pos
+		seq = [3 * k, 3 * k + 1, 3 * k + 2]
+		var pts: Array = UiTema.sprite(_f("fighter_jj_ground")).get("contact_points", [])
+		p = pts[k] if k < pts.size() else [338, 262]
+		_jj_pos = (k + 1) % 5
+	_jj_definir(folha)
+	var fps := float(UiTema.sprite(_lutador.nome_sprite).get("fps", 24.0))
+	_lutador.tocar(seq, fps, false, _pose_repouso)
+	_boneco.tocar(seq, fps, false)
+	var atraso := 2.0 / fps
+	get_tree().create_timer(atraso).timeout.connect(_impacto.bind(Vector2(float(p[0]), float(p[1])), critico))
+	return atraso
 
 
 func _boneco_repouso() -> void:
@@ -2272,6 +2384,7 @@ func _process(delta: float) -> void:
 		_mundo.position = _cam_base()
 	_atualizar_mentor()
 	_ocultar_da_cena()
+	_selo.suprimido = _cena_ativa
 	UiTema.aplicar_visual_disc(_lutador)  # Fase 6b1: pele, cabelo e calção escolhidos (folha em camadas com troca de cor)
 
 	# Esteira: corre enquanto houver cliques recentes.
@@ -2392,7 +2505,8 @@ class Numero extends RefCounted:
 		_principal.text = texto
 		_principal.add_theme_color_override("font_color", cor)
 		self.grande = grande
-		_principal.scale = Vector2(escala, escala) if escala > 0.0 else (Vector2(2, 2) if grande else Vector2.ONE)
+		var esc := UiTema.escala_numero(grande)  # P1a: a regra é uma só (UiTema); o parâmetro `escala` não vale mais
+		_principal.scale = Vector2(esc, esc)
 		_extra.visible = linha_extra != ""
 		_extra.text = linha_extra
 		_extra.add_theme_color_override("font_color", UiTema.Y2)
@@ -2414,6 +2528,11 @@ class Numero extends RefCounted:
 		_principal.position = Vector2(-100, -7)
 		_extra.position = Vector2(-100, -7 - 15.0 - _alt)
 		_raiz.modulate.a = _alfa * (1.0 if p < 0.65 else 1.0 - (p - 0.65) / 0.35) * _sumir
+
+	## Some na hora (usado pela regra de números do UiTema quando há normais demais).
+	func encerrar() -> void:
+		ativo = false
+		_raiz.visible = false
 
 	## Letreiro de fim: `p` de 0 a 1 apaga o número (a 1 ele sai de cena). `gen` é o uso que estava na tela quando o fade começou.
 	func sumir_com(p: float, gen: int) -> void:

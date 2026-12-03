@@ -53,7 +53,7 @@ func _novo(nome: String, lenda: int = -1, bandidos: int = 3, cinturoes: int = 1)
 	gs.escola.milestones["black_cat_rumor_heard"] = {"campaign": 8, "version": 1}
 	gs.escola.milestones["regional_league_opened"] = {"campaign": 8, "version": 1}
 	if lenda < 0:
-		lenda = _LV(4)
+		lenda = maxi(_LV(4), 100)  # P1d: o chefe também pede lenda >= 100 (legend_min)
 	var alley := {}
 	var ids: Array = ["tire", "bike", "gate"]
 	for i in bandidos:
@@ -132,7 +132,7 @@ func _teste_dados() -> void:
 	checar(cfg.avisos.is_empty(), "ronda.json sem avisos do validador (%s)" % str(cfg.avisos))
 	var c: Dictionary = cfg.noites.alley.boss
 	checar(not c.is_empty() and c.id == CHEFE and c.disponivel, "chefe lido e disponivel")
-	checar_igual(c.requires, {"legend_level": 5, "all_bandits": true, "regional_belts_min": 1}, "requires do chefe")
+	checar_igual(c.requires, {"legend_level": 5, "all_bandits": true, "regional_belts_min": 1, "legend_min": 100}, "requires do chefe")
 	checar(float(c.strength) > 0.0 and float(c.agility) > 0.0 and float(c.endurance) > 0.0, "atributos positivos")
 	checar_igual(str(c.passive.id), "adv_slippery", "passiva adv_slippery da liga")
 	checar_igual(str(c.challenge.type), "surprise_early", "desafio surprise_early")

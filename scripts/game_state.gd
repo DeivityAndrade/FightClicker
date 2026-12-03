@@ -31,16 +31,20 @@ signal fim_de_carreira(fim: Dictionary)  # tela de fim pendente (derrota ou apos
 signal risco_proxima_mudou(adversario: String, rotulo: String)  # HUD "PRÓXIMA: nome + risco"
 signal permanente_mudou()
 # --- Fase 4 (contrato: docs/fases/fase4-api.md) ---
+signal trunfo_disparou(tipo: String, aparelho: String)  # P1b: "rodado" quando sai o CHUTE RODADO (o clicou também traz critico=true)
 signal auto_socou(ganho: float, critico: bool, aparelho: String, atributo: String, texto_critico: String)
 signal metronomo_mudou(nivel: int)  # compra, nova carreira, carga do save
 signal arvore_mudou()  # nó comprado (Legado e skill_nodes mudaram)
 signal no_revelado(ids: Array)  # Fase 5.4: nós que ficaram à vista com a última compra (a UI anima)
+signal no_aplicado(id: String, efeito: Dictionary)  # P1c: nó comprado; efeito = {id, now, tag_key, tag, line_key, line}
 signal nova_carreira_iniciada(cartao: Dictionary)  # só em NOVA CARREIRA (não na carga do save)
 signal aparelho_comprado(aparelho: String)  # Fase 4b: aparelho montado (a UI faz a chegada)
 signal evento_dourado(duracao: float)  # o cinturão dourado aparece na sala: clicar nele liga o FRENESI
 signal frenesi_mudou(restante: float)  # FRENESI ligado (segundos restantes) ou desligado (0)
 signal bolsa_paga(ganho: float)  # Fase 5.2: a bolsa da torcida foi clicada (treino já somado)
 signal crew_click_mudou(comprado: bool)  # Fase 5.2: Grito da equipe comprado, NOVA CARREIRA ou carga do save
+signal reforco_comprado(id: String)  # P1d: reforço de equipe comprado (em Treino)
+signal escolinha_mudou()  # P1d: aula ou material da escolinha comprado
 signal assistido_mudou(estado: String)  # "off" | "waiting" | "active" | "metronome"
 # --- Fase 5 (contrato: docs/fases/fase5-api.md) ---
 signal local_mudou(local: String)  # MUDAR, NOVA CARREIRA ou carga do save
@@ -130,6 +134,13 @@ var frenesi_restante := 0.0
 var evento_dourado_restante := 0.0  # > 0: o cinturão dourado está na sala esperando o clique
 var evento_dourado_tipo := "frenzy"  # Fase 5.2: "frenzy" (luva x7) | "crew" (bolsa da torcida), sorteado ao aparecer
 var crew_click_comprado := false  # Fase 5.2: career.crew_click (Grito da equipe)
+# P1d (campos opcionais de `career`; tudo da campanha, zera no próximo discípulo)
+var reforcos_comprados: Array = []  # career.crew_upgrades: ids dos reforços de equipe comprados
+var aulas_escolinha := 0  # career.school_classes: aulas dadas (+15 Legado no pote cada)
+var material_escolinha := 0  # career.school_gear: materiais comprados (+25 Legado no pote cada)
+var grito_melhorias := 0  # career.crew_click_upgrades: melhorias do Grito compradas (Megafone)
+var dinheiro_inicial_dado := false  # career.start_money_given: o nó start_money já pagou nesta campanha
+var _tier_mult: Dictionary = {}  # gerador -> multiplicador dos nós crew_tier_mult (derivado dos nós ativos; recalculado com o bônus)
 var _evento_espera := -1.0
 var _rng_evento := RandomNumberGenerator.new()  # próprio: não mexe nos sorteios de crítico (testes determinísticos)
 var nivel_metronomo := 0  # Fase 4: 0 = sem Metrônomo (career.metronome_level)
@@ -137,6 +148,12 @@ var local_id := ""  # Fase 5: career.location ("garage" | "gym")
 var arte_id := ""  # Fase 5: career.art ("" = sem arte)
 var passiva_carreira := 1  # 7b2: career.art_passive (1 = 1ª passiva da arte, 2 = a 2ª; vale a carreira inteira)
 var rival_spoke := {"before": false, "after": false}  # 8a1: career.rival_spoke (o James já falou antes / depois nesta campanha)
+# P1b: trunfo do aparelho da arte (efêmero: NÃO vai para o save; zera ao trocar de foco, em nova carreira e ao carregar)
+var trunfo_foco := ""
+var ritmo := 0  # Pera: nível do ritmo (0..max)
+var ritmo_t := 0.0  # Pera: tempo desde o último clique/queda
+var pegada_s := 0.0  # Boneco: segundos de sala com o foco nele
+var marcas := 0  # Saco de chute: críticos acumulados (0..marks_max)
 var arte_segundos := 0.0  # Fase 5: career.art_seconds, tempo de carreira desde a escolha da arte
 var patrocinio_estado := ""  # 8a2: career.sponsor ("" | "offered" | "signed"); só é gravado quando != ""
 var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, patrocínio); vazio/ausente = jogo da 8a1
@@ -191,6 +208,7 @@ var _morto_max := 0.0
 var _morto_total := 0.0
 var _perigoso_melhor := false
 var _chave_melhor := ""
+var _ultimo_efeito := {}  # P1c: efeito da última compra na árvore (só memória, fora do save)
 var _tempo_melhor := 0.0
 var segundos_campanha := 0.0  # Fase 5.3: career.campaign_seconds, relógio da campanha (só anda com sala_ativa)
 var fight_day := -1  # Fase 5.3: career.fight_day, data da próxima luta (-1 = sem próxima luta)
@@ -301,7 +319,9 @@ const _Centro := preload("res://scripts/estado/centro.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
+const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
 var _ronda := _Ronda.new(self)
+var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafone, Metrônomo 6-8, dinheiro do começo e da noite
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
@@ -402,6 +422,7 @@ func tick(delta: float) -> void:
 		# Fase 5.3: UMA condição (sala_ativa) liga relógio, equipe, Metrônomo, assistido, ouro e arte.
 		# `dt` é o tempo de sala deste quadro (menor que delta se o relógio travou no dia da luta).
 		var dt := _calendario._avancar_relogio(delta)
+		_aparelhos._trunfo_tick(delta, dt)  # P1b: ritmo cai, pegada enche (não sorteia)
 		_treino.tick(delta, dt)  # 7a2: relógio do convite (ou, no minigame, só a equipe produzindo)
 		_ronda.tick(dt)  # Ronda: relógio do capuz (só com a sala ativa)
 		if dt > 0.0:
@@ -763,6 +784,19 @@ func assistido_disponivel() -> bool: return _aparelhos.assistido_disponivel()
 func assistido_intervalo() -> float: return _aparelhos.assistido_intervalo()
 ## Caixas fechadas, na ordem da compra: [{item, kind, hits}]. Cópia (mexer nela não muda o jogo).
 func caixas() -> Array: return _aparelhos.caixas()
+
+## P1b: estado do trunfo do foco ({} sem trunfo): {type, mult, level, max, frac, full, marks, marks_max, ready, text}.
+func trunfo_do_foco() -> Dictionary: return _aparelhos.trunfo_do_foco()
+
+## P1b: multiplicador do trunfo do foco no soco (auto = Metrônomo/assistido: só a pegada vale).
+func mult_trunfo(auto: bool = false) -> float: return _aparelhos.mult_trunfo(auto)
+
+## P1b: linha do cartão/tooltip do trunfo de um aparelho da arte ("" se não tem).
+func texto_trunfo(aparelho_id: String) -> String: return _aparelhos.texto_trunfo(aparelho_id)
+
+func _trunfo_depois(auto: bool, critico: bool, rodado: bool) -> void: _aparelhos._trunfo_depois(auto, critico, rodado)
+
+func _trunfo_zerar() -> void: _aparelhos._trunfo_zerar()
 ## true se o item (id de aparelho ou de luva) está numa caixa fechada.
 func tem_caixa(item: String) -> bool: return _aparelhos.tem_caixa(item)
 ## A caixa do item ({item, kind, hits}) ou {} se não há.
@@ -841,6 +875,10 @@ func ha_no_compravel() -> bool: return _arvore.ha_no_compravel()
 func nos_compraveis() -> int: return _arvore.nos_compraveis()
 ## Compra o nó: desconta o Legado exato, grava o nó e salva (um save só). Recusa (nada muda) com o mapa fechado,
 func comprar_no(id: String) -> bool: return _arvore.comprar_no(id)
+## P1c: o que a compra do nó daria agora (sem mudar nada): {id, now, tag_key, tag, line_key, line}.
+func efeito_se_comprar(id: String) -> Dictionary: return _arvore.efeito_se_comprar(id)
+## P1c: efeito da última compra na árvore (vazio se nenhuma nesta sessão).
+func ultimo_efeito_no() -> Dictionary: return _arvore.ultimo_efeito_no()
 ## Nós que valem na campanha atual (a foto de `career.active_nodes`).
 func nos_ativos() -> Array: return _arvore.nos_ativos()
 ## Mapa inteiro para a UI (o `docs/fases/fase5.4-api.md` descreve cada chave). A UI desenha só o que não é "hidden".
@@ -963,6 +1001,27 @@ func crew_share_efetivo() -> float: return _loja.crew_share_efetivo()
 func pode_comprar_crew_click() -> bool: return _loja.pode_comprar_crew_click()
 ## Veja loja_geradores.gd.
 func comprar_crew_click() -> bool: return _loja.comprar_crew_click()
+## P1d (reforcos_escola.gd): próxima melhoria do Grito à venda (Megafone) ou {}; só no centro, depois do Grito.
+func grito_melhoria_proxima() -> Dictionary: return _reforcos.grito_melhoria_proxima()
+func pode_comprar_grito_melhoria() -> bool: return _reforcos.pode_comprar_grito_melhoria()
+func comprar_grito_melhoria() -> bool: return _reforcos.comprar_grito_melhoria()
+## P1d: Material da escolinha (loja em $; {} fora da academia/centro): {id, name, description, effect_text, icon, cost, count, legacy_each, legacy_total, state, can_buy}.
+func material_info() -> Dictionary: return _reforcos.material_info()
+func comprar_material() -> bool: return _reforcos.comprar_material()
+## P1d: Aula na escolinha (em Treino): mesmas chaves do material.
+func aula_info() -> Dictionary: return _reforcos.aula_info()
+func dar_aula() -> bool: return _reforcos.dar_aula()
+## P1d: reforços de equipe de um gerador ([{id, name, description, effect_text, icon, cost, need, mult, owned, shown, can_buy, state}]).
+func reforcos_do_gerador(gerador_id: String) -> Array: return _reforcos.reforcos_do_gerador(gerador_id)
+func pode_comprar_reforco(id: String) -> bool: return _reforcos.pode_comprar_reforco(id)
+func comprar_reforco(id: String) -> bool: return _reforcos.comprar_reforco(id)
+## P1d: nível máximo do Metrônomo à venda (padrão 5; os nós do centro sobem até 8) e Legado que a escolinha soma ao pote.
+func metronomo_cap() -> int: return _reforcos.metronomo_cap()
+func legado_da_escolinha() -> int: return _reforcos.legado_da_escolinha()
+## P1d: o local atual é `minimo` ("gym", "center") ou depois dele?
+func local_alcanca(minimo: String) -> bool: return _reforcos.local_alcanca(minimo)
+## P1d: duração do FRENESI com o nó Segundo fôlego.
+func duracao_frenesi() -> float: return _reforcos.duracao_frenesi()
 ## Troca o foco (grátis, instantâneo). Retorna false se o aparelho não existe.
 func definir_foco(aparelho_id: String) -> bool: return _loja.definir_foco(aparelho_id)
 ## Veja loja_geradores.gd.
@@ -1186,7 +1245,7 @@ func briga_lutar(tatica_id: String) -> Dictionary: return _beco.lutar(tatica_id)
 func briga_resultado() -> Dictionary: return _ronda_premio if ronda_ativa == "alley" else {}
 ## 2a2: o chefe da Ronda (Apagão) está aberto (lenda 5, os 3 bandidos e o Cinturão do Vale)?
 func chefe_aberto() -> bool: return _beco.chefe_aberto()
-## 2a2: o que falta para o chefe: "legend" | "bandits" | "belt" | "" e o texto pronto ("" se nada falta).
+## 2a2: o que falta para o chefe: "legend" | "bandits" | "belt" | "legend_min" | "" e o texto pronto ("" se nada falta).
 func chefe_falta() -> String: return _beco.chefe_falta()
 func chefe_falta_texto() -> String: return _beco.chefe_falta_texto()
 ## 2a1: o estilo da noite já foi ganho (desafio cumprido)?
