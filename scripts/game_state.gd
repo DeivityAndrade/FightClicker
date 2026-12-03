@@ -43,6 +43,8 @@ signal evento_dourado(duracao: float)  # o cinturão dourado aparece na sala: cl
 signal frenesi_mudou(restante: float)  # FRENESI ligado (segundos restantes) ou desligado (0)
 signal bolsa_paga(ganho: float)  # Fase 5.2: a bolsa da torcida foi clicada (treino já somado)
 signal crew_click_mudou(comprado: bool)  # Fase 5.2: Grito da equipe comprado, NOVA CARREIRA ou carga do save
+signal reforco_comprado(id: String)  # P1d: reforço de equipe comprado (em Treino)
+signal escolinha_mudou()  # P1d: aula ou material da escolinha comprado
 signal assistido_mudou(estado: String)  # "off" | "waiting" | "active" | "metronome"
 # --- Fase 5 (contrato: docs/fases/fase5-api.md) ---
 signal local_mudou(local: String)  # MUDAR, NOVA CARREIRA ou carga do save
@@ -132,6 +134,13 @@ var frenesi_restante := 0.0
 var evento_dourado_restante := 0.0  # > 0: o cinturão dourado está na sala esperando o clique
 var evento_dourado_tipo := "frenzy"  # Fase 5.2: "frenzy" (luva x7) | "crew" (bolsa da torcida), sorteado ao aparecer
 var crew_click_comprado := false  # Fase 5.2: career.crew_click (Grito da equipe)
+# P1d (campos opcionais de `career`; tudo da campanha, zera no próximo discípulo)
+var reforcos_comprados: Array = []  # career.crew_upgrades: ids dos reforços de equipe comprados
+var aulas_escolinha := 0  # career.school_classes: aulas dadas (+15 Legado no pote cada)
+var material_escolinha := 0  # career.school_gear: materiais comprados (+25 Legado no pote cada)
+var grito_melhorias := 0  # career.crew_click_upgrades: melhorias do Grito compradas (Megafone)
+var dinheiro_inicial_dado := false  # career.start_money_given: o nó start_money já pagou nesta campanha
+var _tier_mult: Dictionary = {}  # gerador -> multiplicador dos nós crew_tier_mult (derivado dos nós ativos; recalculado com o bônus)
 var _evento_espera := -1.0
 var _rng_evento := RandomNumberGenerator.new()  # próprio: não mexe nos sorteios de crítico (testes determinísticos)
 var nivel_metronomo := 0  # Fase 4: 0 = sem Metrônomo (career.metronome_level)
@@ -310,7 +319,9 @@ const _Centro := preload("res://scripts/estado/centro.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
+const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
 var _ronda := _Ronda.new(self)
+var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafone, Metrônomo 6-8, dinheiro do começo e da noite
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
@@ -990,6 +1001,27 @@ func crew_share_efetivo() -> float: return _loja.crew_share_efetivo()
 func pode_comprar_crew_click() -> bool: return _loja.pode_comprar_crew_click()
 ## Veja loja_geradores.gd.
 func comprar_crew_click() -> bool: return _loja.comprar_crew_click()
+## P1d (reforcos_escola.gd): próxima melhoria do Grito à venda (Megafone) ou {}; só no centro, depois do Grito.
+func grito_melhoria_proxima() -> Dictionary: return _reforcos.grito_melhoria_proxima()
+func pode_comprar_grito_melhoria() -> bool: return _reforcos.pode_comprar_grito_melhoria()
+func comprar_grito_melhoria() -> bool: return _reforcos.comprar_grito_melhoria()
+## P1d: Material da escolinha (loja em $; {} fora da academia/centro): {id, name, description, effect_text, icon, cost, count, legacy_each, legacy_total, state, can_buy}.
+func material_info() -> Dictionary: return _reforcos.material_info()
+func comprar_material() -> bool: return _reforcos.comprar_material()
+## P1d: Aula na escolinha (em Treino): mesmas chaves do material.
+func aula_info() -> Dictionary: return _reforcos.aula_info()
+func dar_aula() -> bool: return _reforcos.dar_aula()
+## P1d: reforços de equipe de um gerador ([{id, name, description, effect_text, icon, cost, need, mult, owned, shown, can_buy, state}]).
+func reforcos_do_gerador(gerador_id: String) -> Array: return _reforcos.reforcos_do_gerador(gerador_id)
+func pode_comprar_reforco(id: String) -> bool: return _reforcos.pode_comprar_reforco(id)
+func comprar_reforco(id: String) -> bool: return _reforcos.comprar_reforco(id)
+## P1d: nível máximo do Metrônomo à venda (padrão 5; os nós do centro sobem até 8) e Legado que a escolinha soma ao pote.
+func metronomo_cap() -> int: return _reforcos.metronomo_cap()
+func legado_da_escolinha() -> int: return _reforcos.legado_da_escolinha()
+## P1d: o local atual é `minimo` ("gym", "center") ou depois dele?
+func local_alcanca(minimo: String) -> bool: return _reforcos.local_alcanca(minimo)
+## P1d: duração do FRENESI com o nó Segundo fôlego.
+func duracao_frenesi() -> float: return _reforcos.duracao_frenesi()
 ## Troca o foco (grátis, instantâneo). Retorna false se o aparelho não existe.
 func definir_foco(aparelho_id: String) -> bool: return _loja.definir_foco(aparelho_id)
 ## Veja loja_geradores.gd.
@@ -1213,7 +1245,7 @@ func briga_lutar(tatica_id: String) -> Dictionary: return _beco.lutar(tatica_id)
 func briga_resultado() -> Dictionary: return _ronda_premio if ronda_ativa == "alley" else {}
 ## 2a2: o chefe da Ronda (Apagão) está aberto (lenda 5, os 3 bandidos e o Cinturão do Vale)?
 func chefe_aberto() -> bool: return _beco.chefe_aberto()
-## 2a2: o que falta para o chefe: "legend" | "bandits" | "belt" | "" e o texto pronto ("" se nada falta).
+## 2a2: o que falta para o chefe: "legend" | "bandits" | "belt" | "legend_min" | "" e o texto pronto ("" se nada falta).
 func chefe_falta() -> String: return _beco.chefe_falta()
 func chefe_falta_texto() -> String: return _beco.chefe_falta_texto()
 ## 2a1: o estilo da noite já foi ganho (desafio cumprido)?

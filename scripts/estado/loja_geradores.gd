@@ -74,7 +74,9 @@ func producao_gerador(gerador_id: String) -> float:
 	var g := _def_gerador(gerador_id)
 	if g.is_empty() or (g.has("location") and str(g.location) != gs.local_id):  # 8a2: gerador de um local só produz nele
 		return 0.0
-	return float(g.production) * quantidade_gerador(gerador_id) * _fator_equipe()
+	if not gs._reforcos.local_alcanca(str(g.get("min_location", ""))):  # P1d: Parceiro de sparring só da academia em diante
+		return 0.0
+	return float(g.production) * quantidade_gerador(gerador_id) * _fator_equipe() * gs._reforcos.mult_gerador(gerador_id)
 
 
 ## Aceita id de gerador da garagem ou pago.
@@ -95,7 +97,7 @@ func _def_gerador(gerador_id: String) -> Dictionary:
 func _gerador_de_compra(gerador_id: String) -> Dictionary:
 	var g := gs.dados.gerador(gerador_id)
 	if not g.is_empty():
-		return g
+		return g if gs._reforcos.local_alcanca(str(g.get("min_location", ""))) else {}  # P1d: não se compra Parceiro na garagem
 	return gs.centro.gerador(gerador_id) if gs._centro.gerador_do_centro_vale(gerador_id) else {}
 
 
@@ -187,7 +189,7 @@ func _socar(auto: bool) -> Dictionary:
 	var texto := ""
 	var sorteado := critico
 	if rodado:
-		ganho = por_clique() * float(gs._aparelhos._perk(aparelho_id).spin_mult) * mult_frenesi()
+		ganho = por_clique() * (float(gs._aparelhos._perk(aparelho_id).spin_mult) + gs._reforcos.perk_extra(aparelho_id)) * mult_frenesi()
 		critico = true
 		texto = gs._textos.texto_ui("perk_spin_text", "CHUTE RODADO!")
 	elif critico:
@@ -222,7 +224,7 @@ func pegar_evento_dourado() -> bool:
 		gs._ganhar(ganho)
 		gs.bolsa_paga.emit(ganho)
 		return true
-	gs.frenesi_restante = gs.FRENESI_DURACAO
+	gs.frenesi_restante = gs._reforcos.duracao_frenesi()  # P1d: + nó Segundo fôlego
 	gs.frenesi_mudou.emit(gs.frenesi_restante)
 	return true
 
@@ -250,7 +252,7 @@ func bonus_crew_click() -> float:
 
 ## Segundos da equipe por clique com o Grito: loja + nó "Grito mais alto" (Fase 5.4).
 func crew_share_efetivo() -> float:
-	return float(gs.lutas.crew_click.get("crew_share", 0.0)) + gs._arvore._b("crew_click_bonus")
+	return float(gs.lutas.crew_click.get("crew_share", 0.0)) + gs._arvore._b("crew_click_bonus") + gs._reforcos.grito_extra()
 
 
 func pode_comprar_crew_click() -> bool:
@@ -402,7 +404,10 @@ func metronomo_atual() -> Dictionary:
 
 ## Próximo nível à venda: {id, level, cost, interval, name, description, appears_as}, ou {} se completo/sem Metrônomo.
 func proximo_metronomo() -> Dictionary:
-	return {} if gs.nivel_metronomo >= metronomo_niveis() else gs.lutas.metronomo.levels[gs.nivel_metronomo]
+	if gs.nivel_metronomo >= metronomo_niveis():
+		return {}
+	var n: Dictionary = gs.lutas.metronomo.levels[gs.nivel_metronomo]
+	return n if gs._reforcos.metronomo_a_venda(n) else {}  # P1d: os níveis 6-8 só na loja do centro, com o nó que libera
 
 
 ## Segundos entre auto-socos no nível atual (0 = sem Metrônomo).

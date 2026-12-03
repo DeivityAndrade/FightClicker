@@ -8,7 +8,7 @@ const CAMINHO := "res://data/ronda.json"
 const KINDS := ["stealth_scare", "alley_fight"]  # lógicas de noite que existem (SUSTO e briga de beco da Ronda 2a1)
 const DESAFIOS := ["surprise", "early_finish", "clean_win", "surprise_early"]  # tipos de desafio dos bandidos
 const REQUISITOS := ["legend_level", "milestone"]  # chaves aceitas em `requires` da briga
-const REQUISITOS_CHEFE := ["legend_level", "all_bandits", "regional_belts_min"]  # chaves aceitas em `requires` do chefe (2a2)
+const REQUISITOS_CHEFE := ["legend_level", "all_bandits", "regional_belts_min", "legend_min"]  # chaves aceitas em `requires` do chefe (2a2)
 
 var vazio := true
 var abertura := {"requires_milestone": "black_cat_rumor_heard", "campaigns_after_rumor": 1, "min_campaign": 3, "no_rumor_from_campaign": 5}
@@ -238,7 +238,7 @@ func _chefe(item: Variant, p: String, vistos: Array[String]) -> Dictionary:
 	var d := _bandido(item, p, vistos)
 	if d.is_empty():
 		return {}
-	var rq := {"legend_level": 0, "all_bandits": false, "regional_belts_min": 0}
+	var rq := {"legend_level": 0, "all_bandits": false, "regional_belts_min": 0, "legend_min": 0}
 	var ok_rq := true
 	var rb = item.get("requires", null)
 	if rb is Dictionary:
@@ -247,7 +247,8 @@ func _chefe(item: Variant, p: String, vistos: Array[String]) -> Dictionary:
 				_aviso("%srequires.%s desconhecido: chefe indisponível." % [p, str(k)])
 				ok_rq = false
 		rq = {"legend_level": int(_quieto(rb, "legend_level", 0.0, 0.0, 99.0)), "all_bandits": bool(rb.get("all_bandits", false)),
-			"regional_belts_min": int(_quieto(rb, "regional_belts_min", 0.0, 0.0, 999.0))}
+			"regional_belts_min": int(_quieto(rb, "regional_belts_min", 0.0, 0.0, 999.0)),
+			"legend_min": int(_quieto(rb, "legend_min", 0.0, 0.0, 1.0e9))}  # P1d: lenda (o número) mínima do chefe
 	else:
 		ok_rq = false
 	d["requires"] = rq

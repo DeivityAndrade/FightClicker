@@ -3071,7 +3071,19 @@
 				"mt_rope": "skill_thai_rope",
 				"cat_rooftop": "skill_black_cat_roof",
 				"cat_watch": "skill_black_cat_watch",
-				"cat_thanks": "skill_black_cat_thanks"
+				"cat_thanks": "skill_black_cat_thanks",
+				"body_second_wind": "skill_body_second_wind",
+				"career_agent": "skill_career_agent",
+				"gar_mutirao": "skill_gar_mutirao",
+				"camp_bank": "skill_camp_bank",
+				"gym_sparring_crew": "skill_gym_sparring_crew",
+				"box_tempo": "skill_box_tempo",
+				"bjj_mount": "skill_bjj_mount",
+				"mt_spin": "skill_mt_spin",
+				"ctr_metro_6": "skill_ctr_metro",
+				"ctr_metro_7": "skill_ctr_metro",
+				"ctr_metro_8": "skill_ctr_metro",
+				"cat_lantern": "skill_black_cat_lantern"
 			},
 			"icon_rule": "Ícone 16x16 de um nó do mapa: icon_by_node[id] -> senão icon_by_effect[effect.type] (objeto: pela requires_art) -> senão o campo icon do nó. icon_by_node cobre os 39 nós do skill_tree.json v2: os 12 do centro com os skill_body_*/skill_career_*/skill_style_* de sempre, os pequenos novos com o ícone do tipo, os 6 marcos da 2ª passada com ícone próprio e as ligações com o ícone do tipo dentro da peça de ligação. O campo icon do JSON ainda aponta para icon_region_*/icon_legacy_16 nesses 6 marcos (dado do Designer); pela regra acima o manifest ganha.",
 			"milestone_icons": {
@@ -5194,6 +5206,14 @@
 			],
 			"profile": "RÁPIDO",
 			"scale": 1.1
+		},
+		"gym_sparring": {
+			"people": [
+				"sparring_1",
+				"sparring_2"
+			],
+			"icon": "icon_gym_sparring",
+			"_nota": "pessoa i aparece se GameState.pessoas_desenhadas('gym_sparring') > i (draw_thresholds 1, 10). Cada uma com floor_shadow nos pés. Na academia e no centro (o mesmo ponto nos dois)."
 		}
 	},
 	"palette_swap_glove": {
@@ -168030,6 +168050,258 @@
 			"sort_y": 281,
 			"frames_note": "Mesmos quadros de fighter_jj_hold_disc (tocar junto, quadro a quadro).",
 			"note": "Polimento 1: o boneco inteiro no jogo de chão do Jiu-jitsu, com o tatame comprido (104 px, pivô = meio da frente do tatame). versão do CENTRO: boneco de couro vermelho com faixa preta, tatame vermelho. O lutador (fighter_jj_hold*_disc) vai por cima. Gerador: tools/art/make_sprites_jj_chao.gd (+ manifest_jj_chao.py). Amostra: docs/arte/mockups/polimento1_jj_chao_amostra.png."
+		},
+		"icon_crew_upgrade": {
+			"file": "res://assets/sprites/ui/icon_crew_upgrade.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "EQUIPE: linha de reforço (crew_up_*): a camisa da equipe com o 2 e a seta dourada. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"icon_gym_sparring": {
+			"file": "res://assets/sprites/ui/icon_gym_sparring.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Retrato 16x16 do Parceiro de sparring para o painel EQUIPE (recorte do sparring_1, como o icon_students). Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"icon_megaphone": {
+			"file": "res://assets/sprites/ui/icon_megaphone.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "LOJA crew_click_2 'Megafone': megafone elétrico branco de boca vermelha, 3 ondas (o icon_crew_click tem 2). Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"icon_school_class": {
+			"file": "res://assets/sprites/ui/icon_school_class.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "EQUIPE school_class 'Aula na escolinha': o quadro-negro no cavalete com a matéria e o bonequinho de giz. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"icon_school_gear": {
+			"file": "res://assets/sprites/ui/icon_school_gear.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "LOJA school_gear 'Material da escolinha': caixa de papelão com a luvinha azul e o cone. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_bjj_mount": {
+			"file": "res://assets/sprites/ui/skill_bjj_mount.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó bjj_mount (pegada do boneco): quimono de frente com a faixa azul e o punho agarrando a gola. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_black_cat_lantern": {
+			"file": "res://assets/sprites/ui/skill_black_cat_lantern.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó cat_lantern ($2.000 por noite): o lampião aceso, a moeda e o carimbo do Gato Preto (o mesmo dos outros nós da Ronda). Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_body_second_wind": {
+			"file": "res://assets/sprites/ui/skill_body_second_wind.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó body_second_wind 'Segundo fôlego' (FRENESI mais longo): a luva dourada do evento soprada por 3 rajadas de vento. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_box_tempo": {
+			"file": "res://assets/sprites/ui/skill_box_tempo.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó box_tempo (ritmo da pera): a pera no estrado, balançando rápido. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_camp_bank": {
+			"file": "res://assets/sprites/ui/skill_camp_bank.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó camp_bank (começa com $800): cofrinho de porco com a moeda entrando. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_career_agent": {
+			"file": "res://assets/sprites/ui/skill_career_agent.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó career_agent (Patrocínio mais cedo): o envelope PROPOSTA do centro e a caneta do contrato. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_ctr_metro": {
+			"file": "res://assets/sprites/ui/skill_ctr_metro.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nós ctr_metro_6/7/8 (Metrônomo 6-8 na loja do centro): o metrônomo de aço do centro com o pêndulo em rastro. Um ícone para os 3. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_gar_mutirao": {
+			"file": "res://assets/sprites/ui/skill_gar_mutirao.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó gar_mutirao (Vizinho e Tio x2): o vizinho de boné e o tio de bigode lado a lado, com o x2 dourado. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_gym_sparring_crew": {
+			"file": "res://assets/sprites/ui/skill_gym_sparring_crew.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó gym_sparring_crew (5 Parceiros na chegada): o capacete vermelho de sparring e o 5 dourado. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"skill_mt_spin": {
+			"file": "res://assets/sprites/ui/skill_mt_spin.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Nó mt_spin (chute rodado): a canela esticada com a faixa vermelha e o rastro laranja de uma volta. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png."
+		},
+		"sparring_1": {
+			"file": "res://assets/sprites/characters/sparring_1_idle.png",
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"fps": 5,
+			"pivot": [
+				22,
+				67
+			],
+			"loop": true,
+			"pos": [
+				226,
+				254
+			],
+			"facing": "direita",
+			"note": "Parceiro de sparring (1ª pessoa, com 1): capacete e luvas vermelhas, camiseta de aço. 0 guarda, 1 bloqueia (cobre o rosto), 2 jab, 3 passo de volta. Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png.",
+			"pos_note": "P1d (Diretor de Arte): os dois treinam juntos entre o Osmar e o alvo (o 1 vira para a direita, o 2 para a esquerda, 28 px adiante). Conferido pixel a pixel com todos os quadros na academia e no centro cheios: 0 sobreposição, fora da zona do alvo. Mesmo fps e mesmo início = os golpes casam."
+		},
+		"sparring_2": {
+			"file": "res://assets/sprites/characters/sparring_2_idle.png",
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"fps": 5,
+			"pivot": [
+				25,
+				67
+			],
+			"loop": true,
+			"pos": [
+				254,
+				256
+			],
+			"facing": "esquerda",
+			"note": "Parceira de sparring (2ª pessoa, com 10): capacete e luvas azuis, regata ocre, rabo de cavalo. 0 guarda, 1 direto, 2 esquiva (pêndulo), 3 guarda. Treina com o 1 (mesmo fps: o direto dela cai no bloqueio dele, o jab dele passa na esquiva dela). Gerador: tools/art/make_arte_p1d.gd (+ manifest_p1d.py). Prancha: docs/arte/mockups/p1d_icones.png.",
+			"pos_note": "P1d (Diretor de Arte): os dois treinam juntos entre o Osmar e o alvo (o 1 vira para a direita, o 2 para a esquerda, 28 px adiante). Conferido pixel a pixel com todos os quadros na academia e no centro cheios: 0 sobreposição, fora da zona do alvo. Mesmo fps e mesmo início = os golpes casam."
 		}
 	},
 	"fight_layout": {

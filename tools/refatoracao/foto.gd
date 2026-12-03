@@ -51,6 +51,10 @@ func _save_sem_convite(gs: Node) -> Dictionary:
 		e["career"].erase("art_passive")
 		e["career"].erase("sponsor")  # 8a2
 		e["career"].erase("black_cat_hood")  # Ronda
+		for chave in ["crew_upgrades", "school_classes", "school_gear", "crew_click_upgrades", "start_money_given"]:
+			e["career"].erase(chave)  # P1d: campos opcionais novos
+		if e["career"].get("generators") is Dictionary and int(e["career"].generators.get("gym_sparring", 0)) == 0:
+			e["career"].generators.erase("gym_sparring")  # P1d: o Parceiro de sparring zerado não conta
 		e["career"].erase("rival_spoke")  # 8a1: campos opcionais novos  # 7b2: campos opcionais novos (a foto sem 2ª passiva tem de dar a da main)
 	if e.get("permanent") is Dictionary:
 		for chave in ["passive_wins", "passives_unlocked", "last_passive", "regional_belts", "first_regional_belt_campaign", "center_reached", "black_cat"]:

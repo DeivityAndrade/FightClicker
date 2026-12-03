@@ -64,7 +64,7 @@ func rodar_testes() -> void:
 
 func _teste_dados() -> void:
 	var d := FightData.carregar()
-	checar_igual(d.arvore.size(), 49, "49 nós no mapa (12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda)")
+	checar_igual(d.arvore.size(), 61, "61 nós no mapa (12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda + 12 do P1d)")
 	var total := 0
 	var ramos := {}
 	var barato_por_ramo := {}
@@ -76,7 +76,7 @@ func _teste_dados() -> void:
 			barato_por_ramo[n.branch] = true
 		if int(n.cost) <= 40:
 			ate40[n.branch] = true
-	checar_igual(total, 3175 - 200 + 2400 + 1200, "custo total: 5.375 dos antigos (5.4 baixou 2 preços em 100) + 1.200 do ESTILO do Muay Thai (7b1)")
+	checar_igual(total, 3175 - 200 + 2400 + 1200 + 4000, "custo total: 5.375 dos antigos + 4.000 (Segundo fôlego e Agente de bairro, P1d) (5.4 baixou 2 preços em 100) + 1.200 do ESTILO do Muay Thai (7b1)")
 	checar_igual(ramos.keys().size(), 3, "três ramos (Corpo, Carreira, Estilo)")
 	checar(ramos.has("body") and ramos.has("career") and ramos.has("style"), "ramos body, career e style")
 	checar(not d.no_da_arvore("body_muscle_memory").is_empty() and not d.no_da_arvore("career_scouting").is_empty(),
@@ -88,7 +88,7 @@ func _teste_dados() -> void:
 	checar_igual(d.carreira.legacy_per_fame, 2.0, "Legado x10: legacy_per_fame 2.0")
 	checar_igual(d.carreira.belt_legacy_bonus, 100.0, "Legado x10: belt_legacy_bonus 100")
 	checar_igual(d.adversario("opp_fast").prize_money, 800.0, "Dinho paga $800")
-	checar_igual(d.metronomo.levels.size(), 5, "Metrônomo com 5 níveis")
+	checar_igual(d.metronomo.levels.size(), 8, "Metrônomo com 8 níveis (5 + 3 do centro, P1d)")
 	checar_igual([d.metronomo.levels[0].cost, d.metronomo.levels[1].cost, d.metronomo.levels[2].cost], [80.0, 150.0, 300.0],
 		"Metrônomo: $80 / $150 / $300")
 	checar_igual([d.metronomo.levels[0].interval, d.metronomo.levels[1].interval, d.metronomo.levels[2].interval],
@@ -400,7 +400,7 @@ func _teste_metronomo_carreira() -> void:
 	checar_igual(g2.nivel_metronomo, 1, "e na carreira seguinte também")
 	# save com nível maior que o máximo é recortado
 	g2.aplicar_save({"career": {"metronome_level": 99}})
-	checar_igual(g2.nivel_metronomo, 5, "nível inválido recortado ao máximo")
+	checar_igual(g2.nivel_metronomo, 8, "nível inválido recortado ao máximo")
 	_liberar(g2)
 
 
@@ -726,7 +726,7 @@ func _teste_cartao_e_resumo() -> void:
 	checar_igual(c.nodes.size(), 2, "uma linha por nó")
 	checar_igual(c.nodes[0].effect_text, "+100% TREINO POR CLIQUE", "efeito do jab em número")
 	checar_igual(c.nodes[1].effect_text, "+50% DINHEIRO POR VITÓRIA", "efeito da bolsa em número")
-	checar_igual(gs.resumo_legado().label, "LEGADO: 2 NÓS", "rótulo do resumo")
+	checar_igual(gs.resumo_legado().label, "ÁRVORE: 2 NÓS", "rótulo do resumo")
 	var pasta: String = gs.store.pasta
 	_liberar(gs)
 	var g2 := _reabrir(pasta)

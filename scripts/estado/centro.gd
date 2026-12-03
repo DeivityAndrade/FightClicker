@@ -30,7 +30,10 @@ func ao_mudar_para(local: String) -> bool:
 # ---------------------------------------------------------------- geradores e melhorias (só no centro)
 ## Geradores de Treino da sala atual: os de sempre + os do local (Alunos da Raízes no centro).
 func geradores_do_local() -> Array:
-	var r: Array = gs.dados.geradores.duplicate()
+	var r: Array = []
+	for g0 in gs.dados.geradores:
+		if gs._reforcos.local_alcanca(str(g0.get("min_location", ""))):  # P1d: Parceiro de sparring só da academia em diante
+			r.append(g0)
 	for g in gs.centro.geradores:
 		if str(g.location) == gs.local_id:
 			r.append(g)
@@ -72,7 +75,7 @@ func _def() -> Dictionary:
 ## O patrocínio existe para esta linhagem? (definido nos dados e a linhagem já tem o Cinturão do Vale.)
 func _existe() -> bool:
 	var p := _def()
-	return not p.is_empty() and int(gs.permanente.get("regional_belts", 0)) >= int(p.requires_regional_belts)
+	return not p.is_empty() and int(gs.permanente.get("regional_belts", 0)) >= gs._reforcos.cinturoes_para_patrocinio(int(p.requires_regional_belts))  # P1d: nó Agente de bairro
 
 
 ## {state ("" | "offered" | "signed"), name, short_name, brand (sprite), win_line (modelo), bonus_line (modelo com a marca), offer_title,

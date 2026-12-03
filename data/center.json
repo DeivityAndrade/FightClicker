@@ -46,7 +46,7 @@
 		"region": { "id": "center", "name": "CENTRO", "lock": "center", "icon": "region_center" },
 		"nodes": [
 			{ "id": "ctr_door", "region": "center", "kind": "small", "pos": [12, -3], "root": true, "lock": "center",
-			  "neighbors": ["gym_league", "ctr_schedule", "ctr_floor"], "cost": 5000,
+			  "neighbors": ["gym_league", "ctr_schedule", "ctr_floor", "ctr_metro_6"], "cost": 5000,
 			  "effect": { "type": "click_bonus", "value": 0.5 },
 			  "name": "Porta aberta", "description": "Todo mundo te vê. Você treina melhor.",
 			  "effect_text": "+{pct}% TREINO POR CLIQUE", "icon": "skill_body_jab" },
@@ -59,7 +59,22 @@
 			  "neighbors": ["ctr_door", "ctr_schedule"], "cost": 10000,
 			  "effect": { "type": "gym_training_bonus", "value": 0.25 },
 			  "name": "Piso de borracha", "description": "Ninguém escorrega. Ninguém para.",
-			  "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" }
+			  "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" },
+			{ "id": "ctr_metro_6", "region": "center", "kind": "milestone", "pos": [14, -2], "root": false, "lock": "center",
+			  "neighbors": ["ctr_door", "ctr_metro_7"], "cost": 6000,
+			  "effect": { "type": "metronome_cap", "value": 6 },
+			  "name": "Relojoeiro", "description": "O homem da loja afina o pêndulo para você.",
+			  "effect_text": "LOJA VENDE O METRÔNOMO {n}", "icon": "skill_ctr_metro" },
+			{ "id": "ctr_metro_7", "region": "center", "kind": "small", "pos": [16, -2], "root": false, "lock": "center",
+			  "neighbors": ["ctr_metro_6", "ctr_metro_8"], "cost": 9000,
+			  "effect": { "type": "metronome_cap", "value": 7 },
+			  "name": "Mola de aço", "description": "Mais um aperto de parafuso. Só mais um.",
+			  "effect_text": "LOJA VENDE O METRÔNOMO {n}", "icon": "skill_ctr_metro" },
+			{ "id": "ctr_metro_8", "region": "center", "kind": "milestone", "pos": [18, -2], "root": false, "lock": "center",
+			  "neighbors": ["ctr_metro_7"], "cost": 13000,
+			  "effect": { "type": "metronome_cap", "value": 8 },
+			  "name": "Engrenagem fina", "description": "Cada tique cabe num fio de cabelo.",
+			  "effect_text": "LOJA VENDE O METRÔNOMO {n}", "icon": "skill_ctr_metro" }
 		]
 	}
 }

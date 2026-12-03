@@ -276,6 +276,7 @@ func ronda_concluir() -> Dictionary:
 		"shown_level": maxi(nivel, int(antes.shown_level)), "open_campaign": abre if abre > 0 else campanha_de_abertura()})
 	gs.capuz["open"] = ""
 	gs.capuz["next_at"] = float(gs.capuz.hood_s) + float(_cfg().capuz.interval_s)
+	var dinheiro_noite: float = gs._reforcos.pagar_noite()  # P1d: nó Lanterna do gato (no mesmo salvar)
 	gs.salvar()
 	var fim_tempo: bool = not j.historico.is_empty() and str(j.historico[-1][0]) == "fim_tempo"
 	var motivo := "exit" if j.saiu else ("time" if fim_tempo else "all")
@@ -292,7 +293,7 @@ func ronda_concluir() -> Dictionary:
 	var premio := {"night": gs.ronda_ativa, "scares": j.sustos, "seen": j.vistos, "done": j.sustos + j.vistos, "legend_gain": res.lenda,
 		"legend": nova, "level_before": int(antes.level), "level": nivel, "level_up": subiu, "clean": j.sustos >= total,
 		"left": total - j.sustos - j.vistos, "scares_total": _bc_num("scares"), "rounds": _bc_num("rounds"), "ended": motivo,
-		"line": texto, "level_up_line": str(linhas_nivel[nivel - 1]) if subiu and nivel >= 1 and nivel - 1 < linhas_nivel.size() else "",
+		"night_money": dinheiro_noite, "line": texto, "level_up_line": str(linhas_nivel[nivel - 1]) if subiu and nivel >= 1 and nivel - 1 < linhas_nivel.size() else "",
 		"max_level": nivel >= _cfg().niveis.size(), "next_level_at": lenda().next_level_at,
 		"clipping_text": gs.texto_ui(_cfg().chave_recorte(nivel), "")}
 	gs._ronda_premio = premio

@@ -197,6 +197,8 @@ func chefe_falta() -> String:
 				return "bandits"
 	if int(gs.permanente.get("regional_belts", 0)) < int(rq.get("regional_belts_min", 0)):
 		return "belt"
+	if int(gs._ronda.lenda().legend) < int(rq.get("legend_min", 0)):  # P1d: lenda (o número) mínima, a última a faltar
+		return "legend_min"
 	return ""
 
 
@@ -210,6 +212,8 @@ func chefe_falta_texto() -> String:
 	match chefe_falta():
 		"legend":
 			return gs.preencher(_t("dossier_missing_legend", "PRECISA DA LENDA {n}"), {"n": int(_chefe().requires.legend_level)})
+		"legend_min":  # P1d
+			return gs.preencher(_t("dossier_missing_legend_min", "PRECISA DE {n} DE LENDA"), {"n": int(_chefe().requires.get("legend_min", 0))})
 		"bandits":
 			return _t("dossier_missing_bandits", "VENÇA OS 3 DO BECO")
 		"belt":
@@ -616,6 +620,7 @@ func lutar(tatica_id: String) -> Dictionary:
 		"open_campaign": abre if abre > 0 else gs._ronda.campanha_de_abertura(), ("boss" if chefe else "alley"): al})
 	gs.capuz["open"] = ""
 	gs.capuz["next_at"] = float(gs.capuz.hood_s) + float(_cfg().capuz.interval_s)
+	var dinheiro_noite: float = gs._reforcos.pagar_noite()  # P1d: nó Lanterna do gato (no mesmo salvar)
 	gs.salvar()
 	# ---- o que a UI mostra
 	var novo_desafio: bool = venceu and feito and not tinha
@@ -627,7 +632,7 @@ func lutar(tatica_id: String) -> Dictionary:
 		trofeu = "normal"
 	var linhas_nivel := gs.lista_ui("ronda_level_up_line")
 	var premio := {"night": "alley", "bandit": id, "win": venceu, "ko": bool(res.ko), "finish": str(res.get("finish", "damage" if bool(res.ko) else "points")),
-		"round": int(res.round), "approach": str(_b.approach), "scare": sustou, "legend_gain": ganho, "legend": nova,
+		"night_money": dinheiro_noite, "round": int(res.round), "approach": str(_b.approach), "scare": sustou, "legend_gain": ganho, "legend": nova,
 		"level_before": int(antes.level), "level": nivel, "level_up": subiu,
 		"level_up_line": str(linhas_nivel[nivel - 1]) if subiu and nivel >= 1 and nivel - 1 < linhas_nivel.size() else "",
 		"max_level": nivel >= _cfg().niveis.size(), "next_level_at": gs._ronda.lenda().next_level_at,

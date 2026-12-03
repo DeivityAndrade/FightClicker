@@ -74,7 +74,8 @@ func pode_aposentar() -> bool:
 ## Legado em jogo (o "pote"): derivado da fama e do cinturão, não é salvo.
 func legado_em_jogo() -> int:
 	var c: Dictionary = gs.lutas.carreira
-	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0)
+	# P1d: + 15 por aula e + 25 por material da escolinha (valores do shop.json); o legacy_bonus entra depois, por cima
+	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0) + gs._reforcos.legado_da_escolinha()
 
 
 ## Legado que a derrota daria agora.
@@ -184,6 +185,7 @@ func _reiniciar_campanha() -> void:
 	gs.discipulo = {}
 	gs.mentor_cumprimentou = false
 	gs._arvore._aplicar_inicio_da_arvore()
+	gs._reforcos.aplicar_inicio()  # P1d: nó Vaquinha da rua
 	gs._honra._aplicar_inicio_do_hall()
 	gs.nivel_metronomo = mini(int(gs._arvore._b("metronome_start")), gs.metronomo_niveis())
 
@@ -234,6 +236,7 @@ func _zerar_carreira() -> void:
 	gs._arte_comentada = true  # sem arte ainda: o comentário volta a valer quando ela for escolhida
 	gs.nivel_luva = 0
 	gs.crew_click_comprado = false
+	gs._reforcos.zerar()  # P1d: reforços, escolinha, melhorias do Grito e o dinheiro do começo são da campanha
 	gs.dinheiro = 0.0
 	gs.fama = 0
 	gs.indice_escada = 0
