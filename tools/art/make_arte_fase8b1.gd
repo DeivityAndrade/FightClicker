@@ -20,7 +20,7 @@ extends SceneTree
 const TXT_LEAGUE := "LIGA NACIONAL"          # [ROT]
 const TXT_ARENA := "ARENA NACIONAL"          # [ROT] arena_nacional_name
 const TXT_TV := "TV NACIONAL"                # [ROT]
-const TXT_SPONSOR := "SONO BOM COLCHÕES"     # [ROT] patrocinador da saia do ringue (inventado)
+const TXT_SPONSOR := "COLCHÕES SONECA"       # patrocinador da saia do ringue (inventado, Roteirista)
 const TXT_COLD_READ := "LEU O CONTRA"        # fight_opp_block_adv_cold_read [ROT]
 const TXT_OAK_LEG := "PERNA DE PAU"          # fight_opp_block_adv_oak_leg [ROT]
 const TXT_SUB_ESCAPE := "SAIU DA CHAVE"      # sinal da finalização (campeão, James) [ROT]
