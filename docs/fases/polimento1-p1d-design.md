@@ -167,9 +167,9 @@ P1c (modos `fim_meio` = compra na tela de fim + no meio; `sala_p1c` = jogador da
 | 3d | Equipe ≥ Metrônomo no centro (Metrônomo / equipe) | ≤ 1 | últimos 5 min de cada estadia: **0,76**, equipe na frente em **82%** das estadias; média da estadia 1,09 (JJ 0,80–0,89; MT 1,02–1,34; Boxe 1,10–1,29) | últimos 5 min 1,57 (equipe na frente em 9%); estadia 1,83 | ok (§6.4) |
 | 4 | Mediana por arte (D1 do P1b: Treino em 25 min de centro, quem usa) | ≤ 15% | **11% (4/s) e 11% (3/s)** (16 jogadores) | 3% / 8% (P1b) | ok |
 | 5a | Apagão (pior de `fim_meio` e `sala_p1c`): mediana ≥ 8, p25 ≥ 6, nenhuma combinação < 6 | — | **8 / 7**; pior combinação **7** | 7 / 7 | ok |
-| 5b | Teto (7a2 + Ronda) | ≤ 10% | **9,7%** (pior trecho: MT Canela 3/s, centro vazio, Muralha), medido **com** o Apito e o Megafone +1 s (mais poder que o final) | ≤ 10% (Ronda 2a2) | ok; **[PENDENTE]** remedir com os números finais |
+| 5b | Teto (7a2 + Ronda) | ≤ 10% | **9,7%** com os números finais (sem o Apito, Megafone +0,5 s); pior trecho: MT Canela 3/s, centro vazio, Muralha (1ª luta, antes do conteúdo do P1d) | ≤ 10% (Ronda 2a2) | ok |
 | — | Tempo morto p90 por combinação | ≤ 10 min | **6,5–9,2** | 8,0–9,0 | ok |
-| — | Prova do centro a 3/s, mesmo save (usa × ignora o aparelho da arte) | usa > ignora | ritmo de Treino do centro até o fim da campanha, usa / ignora: **Boxe +24% a +28%, JJ +29% a +31%, MT +51% a +64%** (24–43 pares por linha) | — | ok; **[PENDENTE]** MT Clinch `sala_p1c` (11 de 12 linhas medidas) |
+| — | Prova do centro a 3/s, mesmo save (usa × ignora o aparelho da arte) | usa > ignora | ritmo de Treino do centro até o fim da campanha, usa / ignora: **Boxe +24% a +28%, JJ +29% a +31%, MT +51% a +64%** (24–43 pares por linha; 12 de 12 linhas, MT Clinch `sala_p1c` +62%) | — | ok |
 
 ### 6.2 Apagão por combinação (lenda ≥ 100 ligada; mediana / p25 / mais cedo da campanha em que abre; v = 1ª vitória, mediana)
 | Combinação | 4/s `fim_meio` | 4/s `sala_p1c` | 3/s `fim_meio` | 3/s `sala_p1c` |
@@ -295,5 +295,5 @@ Chip da sala **"LEGADO: N NÓS"** (`legacy_nodes_label`): proposta **"ÁRVORE: N
 - **Auto-clique:** só no centro, 2,5 → 3,33 socos/s em 3 passos; clique ≥ 50% da renda sem a mão; equipe na frente do Metrônomo
   no fim de 82% das estadias. Se a fase pesar, sai para um P1e.
 - **Apagão:** lenda ≥ 100 (`legend_min`) → mediana 8, p25 7, pior combinação 7. Trunfos, adversários e pera sem mudança.
-- **Números-chave:** espera p90 1,2–1,3 min (hoje 17–19); morto p90 ≤ 9,2; D1 11%/11%; teto 9,7% [PENDENTE remedir]; James
+- **Números-chave:** espera p90 1,2–1,3 min (hoje 17–19); morto p90 ≤ 9,2; D1 11%/11%; teto 9,7%; prova do centro a 3/s: quem usa o aparelho ganha +24% a +64% (12 de 12); James
   2–3 campanhas mais cedo (alavanca: Legado das aulas/material).
