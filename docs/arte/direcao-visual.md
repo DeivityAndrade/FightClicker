@@ -1581,3 +1581,29 @@ cada peça entra na UI atual, a lista de marcos da parede e os tempos da animaç
   `docs/arte/mockups/p1d_icones.png`. Para a versão final, um pixel artist humano deveria redesenhar à mão o capacete (volume e
   costuras) e as luvas grandes em guarda, e dar acabamento aos ícones de 16 px (principalmente `skill_bjj_mount` e `skill_mt_spin`,
   os de leitura mais difícil).
+
+## 40. Fase 8b1 (Liga Nacional: arena nacional com telão, cinturão nacional, convite no centro, passivas dos nacionais)
+- **Arena nacional** (`arena_nacional_*`, 640x360, mesmo contrato das outras): degrau acima do Clube Ferroviário. Em vez de tijolo e
+  madeira, concreto e aço: teto de treliça em arco, **2 anéis altos de arquibancada** com gente pequena (cabeça 2x2) e celulares acesos,
+  **faixa de LED** contornando o ginásio (TV NACIONAL / LIGA NACIONAL / estrelas), **telão** pendurado no meio com os 2 rostos e VS,
+  4 refletores com os fachos **cruzando em X** sobre o ringue, **grua da TV** à esquerda e a mesa da TV NACIONAL à direita.
+  Paleta: azul-marinho + ouro + vermelho da liga (o Vale era verde/tijolo). Mais claro que o clube (TV), mas o anel de cima cai no escuro.
+- **Mesmo ringue da regional** (lona, cordas, pés, chão livre e a camada `ropes_side` iguais): só muda a pele (lona creme mais
+  clara, emblema azul com estrela, saia azul-marinho, almofadas de ouro na frente). A entrada no ringue e o cinturão erguido valem igual.
+- **Telão:** moldura (226,52) 188x74, vagas de retrato 32x32 em (248,66) e (360,66). O fundo já tem silhuetas: sem código a arena
+  fica certa; com código, a tela põe `portrait_player` e o retrato do adversário (espelhado) e o `arena_nacional_screen_scan` por cima.
+- **Cinturão nacional:** mesmo formato e tamanhos do Vale (grande 120x52, erguido 40x22 com as mesmas pegadas, ícones 16 e 9).
+  Couro vinho com borda de ouro, 6 plaquinhas com estrela, escudo de ouro com esmalte azul-marinho, estrela grande e louros.
+  Escada dos 3: amador (pano vermelho, caixinha) → Vale (couro preto, octógono) → nacional (vinho e ouro, escudo).
+- **Convite da liga no centro:** 38x54 como o cartaz da regional, mas impresso caro (papel azul-marinho, borda de ouro, foto do
+  campeão em 2 tons de ouro). Ponto (84,92), parede de tijolo da ala esquerda, ao lado do recorte do Vale (o degrau vencido ao lado do
+  próximo). Zoom 112x148.
+- **Passivas dos nacionais** (escudinho de borda vermelha = dele, como na 8a1): `adv_cold_read` olho azul-gelo com floco;
+  `adv_oak_leg` canela em tora de madeira com broto; `adv_champion` olho de ouro com 6 pontos (os 6 jeitos) e coroinha na borda.
+  O James preparado usa a chapa do Blindado. **Sinais** (família da 8a1): LEU O CONTRA, PERNA DE PAU, SAIU DA CHAVE; o sinal sai pela
+  **trava** que segurou (`opp_passives.<id>.signals_by_lock`), então o campeão e o James reaproveitam os sinais de quem trava cada jeito.
+- Gerador `tools/art/make_arte_fase8b1.gd` (headless), registro `tools/art/manifest_8b1.py`, pranchas
+  `docs/arte/mockups/fase8b1_arena_nacional.png` e `fase8b1_arte.png`. Textos provisórios [ROT] nas constantes `TXT_*` (nome da
+  arena, TV, patrocinador da saia, sinais): trocar e rodar de novo. O cartaz usa `portrait_opp_nac_champ.png` quando o Artista entregar
+  (rodar de novo). Para a versão final, um pixel artist humano deveria refazer a torcida dos anéis de cima (hoje é ruído de 2x2), dar
+  volume ao telão e à grua e redesenhar a placa do cinturão grande à mão (louros e estrela).
