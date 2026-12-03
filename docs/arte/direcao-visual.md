@@ -1607,3 +1607,30 @@ cada peça entra na UI atual, a lista de marcos da parede e os tempos da animaç
   arena, TV, patrocinador da saia, sinais): trocar e rodar de novo. O cartaz usa `portrait_opp_nac_champ.png` quando o Artista entregar
   (rodar de novo). Para a versão final, um pixel artist humano deveria refazer a torcida dos anéis de cima (hoje é ruído de 2x2), dar
   volume ao telão e à grua e redesenhar a placa do cinturão grande à mão (louros e estrela).
+
+## 41. Fase 8b2 (Complexo Pico Azul: sala de elite, aparelhos _elite, Comissão técnica, cartaz do James assinado, região ELITE)
+Gerador: `tools/art/make_arte_fase8b2.gd` (headless; `-- --no-assets` só mockups). Manifest: `python tools/art/manifest_8b2.py`
+(ids que dependem do Designer nas constantes do topo). Mockups: `mockups/fase8b2_*.png`.
+
+**A sala (`elite_bg`, mesma caixa da 6d2/8a2):** mesma geometria, mesmos ganchos e mesmos pontos de gente, aparelhos e peças de
+parede do centro (center_*_spot: parede lisa embaixo, conferido). O que diz "elite" e não "centro":
+- **Material caro**: concreto liso em placas grandes em cima, **ripado de nogueira com filete de ouro** embaixo, pilares pretos com
+  sapata de latão, forro escuro com spots, luminárias lineares (`elite_light`). Garagem = cinza; academia = creme e verde; centro =
+  branco, azul e aço; **complexo = concreto, nogueira, preto e ouro**, com o azul da escola só em acentos.
+- **Lá em cima**: as paredes laterais são pano de vidro com a cidade embaixo; na ala esquerda, vidro interno para o salão do ringue.
+- **Piso**: borracha grafite com a **área de treino azul** (linha branca) em volta do alvo; tatame vermelho com borda de ouro.
+- **Parede direita**: placa PICO AZUL (marca original: pico azul com neve), **cartaz do James assinado** (482,58; 46x62) e nicho
+  iluminado com os 3 cinturões (nacional, Vale, amador).
+- A porta do centro virou parede: ali fica a **Comissão técnica** (gerador novo; 64x112, pés em 432,219, atrás de todo mundo).
+
+**Aparelhos `_elite`:** as mesmas folhas, quadros e pivôs; material novo: saco de laboratório branco com faixas azul-marinho; corda
+de cabo dourado; esteira preta com painel azul claro; pera de couro preto; boneco preto com costura dourada; saco de lona tripla
+azul-marinho com cintas de aço.
+
+**Mudança = crachá** (`icon_move_elite`, cartões 20x20, crachá grande 80x56). **Região ELITE**: pico com estrela de ouro, plaquinha
+de mármore, ladrilho de mármore, anel `marble` (cinza-claro com brilho de ouro, diferente do giz). Nós: Catraca, Laudo completo,
+Vestiário de mármore, Pico da forma.
+
+**Placeholder / precisa de pixel artist:** fundo montado por código (veio da nogueira e cidade são ruído); a Comissão técnica é uma
+bancada sem gente (as pessoas de colete são do Artista de Personagens); o halo do R e a assinatura são rabiscos por código; os
+ícones da Catraca e do Vestiário leem fraco em 1x. Textos pintados em `TXT_*` [ROT]: trocar e rodar de novo.
