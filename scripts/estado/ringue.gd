@@ -377,7 +377,8 @@ func _james_dado() -> Dictionary:
 
 
 func james_dito() -> bool:
-	return gs._ronda._bc().get("james_ringue_said", false) == true
+	var v = gs._ronda._bc().get("james_ringue_said", false)
+	return typeof(v) == TYPE_BOOL and v
 
 
 ## Puro: venceu o campeão, já teve o respeito do James e ainda não ouviu a fala.

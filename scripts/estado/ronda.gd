@@ -120,7 +120,8 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		# 8b4: a fala do James sobre o Ringue e a escolha do capuz de viseira só valem com o campeão vencido (e o desafio, no capuz)
 		var camp: Dictionary = gs._ringue.campeao()
 		var f_camp: Dictionary = ringue.get(str(camp.get("id", "")), {})
-		if v.get("james_ringue_said", false) == true:
+		var jrs = v.get("james_ringue_said", false)
+		if typeof(jrs) == TYPE_BOOL and jrs:
 			if int(f_camp.get("won", 0)) >= 1:
 				d["james_ringue_said"] = true
 			else:
