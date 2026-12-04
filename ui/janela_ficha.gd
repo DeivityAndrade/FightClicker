@@ -16,7 +16,8 @@ func abrir_com(f: Dictionary) -> void:
 	var rap := str(f.get("rap_sheet", "")).to_upper()
 	var manchete := str(f.get("headline", "")).to_upper()
 	var testemunha := str(f.get("witness", "")).to_upper()
-	var chefe := not f.has("bandit")
+	var ringue := f.has("fighter")  # 8b3: ficha do Ringue da Lua (`fighter` = opp_ringue_*)
+	var chefe := not f.has("bandit") and not ringue
 	var titulo := str(f.get("press_title", "")).to_upper()
 	var h := 18.0 + 6.0 + 36.0 + 8.0  # faixa do título + ar + retrato + ar
 	var n_rap := _linhas_de(rap)
@@ -31,7 +32,8 @@ func abrir_com(f: Dictionary) -> void:
 	moldura("ui_window", Rect2(152, topo, 336, h))
 	faixa_titulo("neutral", Rect2(154, topo + 2.0, 332, 16), str(f.get("name", "")).to_upper())
 	var y := topo + 24.0
-	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("opp_alley_" + str(f.get("id", "") if chefe else f.get("bandit", "")), {})
+	var id_info := str(f.get("fighter", "")) if ringue else "opp_alley_" + str(f.get("id", "") if chefe else f.get("bandit", ""))
+	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get(id_info, {})
 	var q := UiTema.textura_rect(painel, "c_retrato_moldura_ouro" if chefe else "c_retrato_moldura", X0, y)
 	UiTema.textura_rect(q, str(info.get("portrait", "")), 2, 2)
 	UiTema.rotulo(painel, str(f.get("nickname", "")).to_upper(), UiTema.R1, X0 + 42, y + 5)

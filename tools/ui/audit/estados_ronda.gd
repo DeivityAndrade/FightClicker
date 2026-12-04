@@ -373,8 +373,8 @@ func _premios() -> void:
 		await au._ver("ronda_premio_sem_susto")
 		_rodar_fim()
 	if au._quer("ronda_premio_max"):
-		var t3 = await _fechar_noite(85, 3, "ronda_premio_max")
-		au._exigir(t3 != null and bool(t3.premio.get("max_level", false)), au._estado, "nível 5: o prêmio mostra as OCORRÊNCIAS")
+		var t3 = await _fechar_noite(125, 3, "ronda_premio_max")  # 8b3: o nível máximo passou a ser o 6 (lenda 120)
+		au._exigir(t3 != null and bool(t3.premio.get("max_level", false)), au._estado, "nível 6 (o máximo): o prêmio mostra as OCORRÊNCIAS")
 		await au._ver("ronda_premio_max")
 		_rodar_fim()
 

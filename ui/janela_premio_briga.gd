@@ -7,6 +7,8 @@ extends JanelaPremioRonda
 
 
 func _titulo_da_janela(_sobe: bool) -> String:
+	if str(_premio.get("night", "")) == "ringue" and bool(_premio.get("win", false)):
+		return str(_premio.get("title", _premio.get("win_title", UiTema.txt("ringue_win_title", "DEGRAU VENCIDO")))).to_upper()
 	return str(_premio.get("title", UiTema.txt("alley_prize_title", "BRIGA GANHA"))).to_upper()
 
 
@@ -27,6 +29,9 @@ func _linhas(sobe: bool) -> Array:
 		if linha != "":
 			var n2 := _linhas_de(linha)
 			r.append({"h": 9.0 * float(n2) + 7.0, "f": func(y: float) -> void: _texto(linha, UiTema.G3, y, n2)})
+		if int(p.get("step_won", 0)) > 0:  # 8b3: a chave avançou (DEGRAU n DE 3)
+			var passo := UiTema.txt("ringue_key_step", "DEGRAU {n} DE 3", {"n": int(p.get("step_won", 0))}).to_upper()
+			r.append({"h": 12.0, "f": func(y: float) -> void: _linha_centrada(passo, UiTema.Y2, y)})
 		if bool(p.get("dossier_new", false)):
 			var d := str(p.get("dossier_line", "")).to_upper()
 			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(d, UiTema.Y1, y)})

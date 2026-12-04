@@ -15,6 +15,8 @@ extends Control
 var _botao_mapa: BotaoMapa
 var _balao: Balao
 var _convite: BalaoConvite  # 7a2: balão do convite do Osmar (IR)
+var _lenda_n := 0  # 8b3: o balão do Osmar da lenda que está na tela (0 = nenhum)
+var _lenda_espera := 0.0
 var _convite_espera := 0.0  # se o balão não coube sem cobrir alguém, tenta de novo daqui a pouco
 var _faixa: FaixaAviso
 var _cursor: AnimSprite
@@ -78,6 +80,35 @@ func _ready() -> void:
 
 ## 7a2: o balão do convite só existe com a sala livre e o estado pedindo; enquanto a caixa de equipamento anima abrindo ele espera
 ## (o estado abre a caixa de uma vez, só a UI sabe da animação).
+func _atualizar_lenda_fala(delta: float) -> void:
+	if _balao == null or not GameState.has_method("lenda_fala_pendente"):
+		return
+	if _lenda_n > 0:
+		if not (_balao.ativo() and _balao.id == "cl_lenda_%d" % _lenda_n):
+			var n := _lenda_n
+			_lenda_n = 0
+			GameState.lenda_fala_dita(n)  # fechou (4 s): grava legend_lines_said e zera a pendência
+		return
+	_lenda_espera -= delta
+	if _lenda_espera > 0.0 or _fluxo.ocupado() or _balao.ativo() or (_convite != null and _convite.ativo()) or _sala.caixa_abrindo() or cena_forcada:
+		return
+	var n2 := GameState.lenda_fala_pendente()
+	if n2 <= 0:
+		return
+	_lenda_espera = 3.0  # se não couber sem cobrir alguém, tenta de novo daqui a pouco
+	var texto := GameState.lenda_fala_texto(n2)
+	if texto == "":
+		return
+	var faixa_y := -1.0
+	if _faixa != null and _faixa.visible:
+		faixa_y = _faixa.position.y + _faixa.size.y
+	_balao.duracao_fixa = 4.0
+	var coube := _balao.mostrar("cl_lenda_%d" % n2, "coach", texto, _sala.ponto_cabeca("coach"), faixa_y, _sala.cabecas_a_evitar("coach"))
+	_balao.duracao_fixa = 0.0
+	if coube:
+		_lenda_n = n2
+
+
 func _atualizar_convite(delta: float) -> void:
 	if _convite == null:
 		return
@@ -140,6 +171,7 @@ func _process(delta: float) -> void:
 		_aplicar_so_sala()
 	_sala.janela_aberta = _fluxo.ocupado()  # caixa não recebe clique com janela, prévia ou luta por cima
 	_atualizar_convite(delta)
+	_atualizar_lenda_fala(delta)
 	_sala.dica_ativa = _barra.dica_ativa()
 	# Sobre a sala: esconde o cursor do sistema e desenha a luva (mesma arte da mão do lutador).
 	var sobre := get_viewport().gui_get_hovered_control() == _sala

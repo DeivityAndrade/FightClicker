@@ -24,6 +24,7 @@ static var _vozes: Dictionary = {}
 
 var id := ""
 var speaker := ""
+var nome_fala := ""  # 8b3: plaquinha com outro nome (o adversário do Ringue fala pela voz do rival, mas não é o James); vazio = o do speaker
 var corpo := Rect2()  # retângulo do balão (sem plaquinha nem rabicho), na base
 var _linhas: Array = []
 var _rotulos: Array[Label] = []
@@ -218,6 +219,8 @@ func _montar(w: float, h: float, ponta: Vector2) -> void:
 	var nome := str(p.get("short", speaker))
 	if speaker == "last":
 		nome = str(GameState.mentor_do_caixote().get("name", "")).split(" ")[0].to_lower()  # só o primeiro nome, minúsculo, como as outras plaquinhas
+	if nome_fala != "":
+		nome = nome_fala
 	var tw := UiTema.largura_visivel(nome) + 7.0  # tema C: largura da placa = largura visível do nome + 7 (folga 2/2)
 	var tag := UiTema.nine_patch(_raiz, "c_balao_placa_" + cor_nome,
 		Rect2(corpo.position.x + 6.0, corpo.position.y - 10.0, tw, 11.0))  # y -10 (antes -6): a placa fica 4 px mais alta e o texto da fala não encosta nela; 11: o verificador mede o texto com 7 px de altura (a placa tem 6 de miolo)

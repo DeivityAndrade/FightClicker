@@ -48,7 +48,7 @@ func _nivel(i: int) -> int:
 
 ## Lenda que abre o chefe: a do nível 5 da lenda e, desde o P1d, o `legend_min` do chefe (100) se for maior.
 func _lenda_chefe() -> int:
-	return maxi(_nivel(4), 100)  # legend_min do chefe em data/ronda.json
+	return maxi(_nivel(4), 110)  # legend_min do chefe em data/ronda.json (110 desde a 8b3, D9)
 
 
 func _ficha(venceu: int, perdeu: int, camp: int, desafio: bool) -> Dictionary:
