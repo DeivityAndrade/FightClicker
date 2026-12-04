@@ -295,6 +295,8 @@ no complexo), `ringue_falta_texto()`, `ringue_degrau() -> int` (1..3), `ronda_ir
 | D5 | Palavra "MORCEGO" no letreiro do Vampiro (critério 17 pede busca = 0) | **proponho trocar** a 1ª linha (Roteirista), ex.: "UMA ASA PRETA POUSA NO TELHADO" | o Diretor aceita a exceção que o Roteirista pediu (o "morcego" é o bicho, sem herói) |
 | D6 | Textos e arte que faltam | `black_cat_clipping_6` (Roteirista) e a camada de rua `whole_street` ([ART]; sem arte, a camada é ignorada) | recorte do 6 = texto do 5 |
 
+**Aprovado pelo dono em 2026-12-04: D1–D6 como propostos pelo Designer** (lenda 6 = 120; Apagão legend_min 110; Vampiro escala 0,7; desafio do Lobo fica em 2 rounds; trocar "MORCEGO" no letreiro; faltantes de texto/arte entram nesta fase).
+
 ## 14. Resumo
 - **Ringue da Lua** = 3º tipo de noite no Esconderijo, com as regras da briga de beco (opcional, relógio parado, `_rng_ronda`, atributos
   crus, lenda 1–4, perder só gasta o capuz). Nunca no complexo.
