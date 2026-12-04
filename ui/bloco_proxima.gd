@@ -401,10 +401,12 @@ func _montar_cartao_mudanca(d: Dictionary) -> void:
 	UiTema.nine_patch(c, nome_cartao, Rect2(0, 0, LARGURA_CARTAO, ALTURA_CARTAO))
 	var icone := _icone_mudanca(d, str(info.get("icon", "icon_move")))  # 8b2: o complexo usa o crachá (icon_move_elite)
 	UiTema.textura_rect(c, icone, 6, 5)
-	_a_esquerda(UiTema.rotulo(c, _titulo_equilibrado(str(d.title).to_upper(), 88.0), UiTema.INK, 26, 3, 88, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var titulo := _titulo_equilibrado(str(d.title).to_upper(), 88.0)
+	var y_titulo := 6.0 if titulo.count(" / ") > 0 or titulo.find(char(10)) >= 0 else 3.0  # 2 linhas: desce para não encostar na faixa vermelha do topo do cartão
+	_a_esquerda(UiTema.rotulo(c, titulo, UiTema.INK, 26, y_titulo, 88, HORIZONTAL_ALIGNMENT_LEFT, false))
 	# 6d2: a quebra é no "/", não no meio de "2 LUTAS DA CASA"
 	# 8a2: uma linha por trecho do efeito, de 10 em 10 px (um rotulo so com quebra de linha deixava a 2a linha em cima do FALTA do estado apagado).
-	var y_efeito := 27.0
+	var y_efeito := 27.0 if y_titulo < 5.0 else 29.0  # título de 2 linhas: o efeito desce 2 px
 	for trecho in str(d.effect_text).to_upper().split(" / ", false):
 		_a_esquerda(UiTema.rotulo(c, trecho, UiTema.GR0 if pronto else UiTema.INK, 7, y_efeito, 106, HORIZONTAL_ALIGNMENT_LEFT, false))
 		y_efeito += 10.0
