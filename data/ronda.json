@@ -15,7 +15,8 @@
 		"spot_by_location": {
 			"garage": "hood_spot",
 			"gym": "gym_hood_spot",
-			"center": "center_hood_spot"
+			"center": "center_hood_spot",
+			"elite": "center_hood_spot"
 		},
 		"hover_text": "hood_hover",
 		"night_choice": "first_available",
