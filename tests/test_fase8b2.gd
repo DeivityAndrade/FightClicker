@@ -23,6 +23,8 @@ func rodar_testes() -> void:
 	_teste_falas_depois_do_respeito()
 	_teste_saves()
 	_teste_nada_muda_antes()
+	_teste_sem_capuz_no_complexo()
+	_teste_pontos_do_complexo()
 	_teste_dialogos()
 
 
@@ -438,3 +440,43 @@ func _teste_dialogos() -> void:
 			checar(linha.length() <= DialogosData.COLUNAS_MAX, "%s: linha com %d <= 26 caracteres" % [id, linha.length()])
 	checar(not d.gatilho("james_respect").is_empty() and not d.gatilho("elite_arrival").is_empty(), "gatilhos novos")
 	checar(d.texto_objeto("elite_james_poster_text") != "" and d.texto_objeto("elite_james_poster_hover") != "", "textos do cartaz")
+
+
+## Decisao do Diretor (fase8b2-revisao.md): capuz e Esconderijo nao existem no complexo.
+func _teste_sem_capuz_no_complexo() -> void:
+	var gs := _no_complexo("f8b2_capuz")
+	gs.permanente["career_number"] = 5
+	gs.escola.milestones["black_cat_rumor_heard"] = {"campaign": 3, "version": 1}
+	checar(gs.ronda_aberta(), "a Ronda esta aberta na linhagem")
+	checar(gs.ronda_cfg.capuz.spot_by_location.has("elite") == false, "ronda.json nao tem ponto de capuz no complexo")
+	var h0: float = gs.capuz.hood_s
+	for _i in 600:
+		gs.tick(1.0)
+	checar(gs.capuz_visivel() == "" and gs.capuz_info().is_empty(), "600 s no complexo: nenhum capuz")
+	checar_igual(gs.capuz.hood_s, h0, "o relogio do capuz nao anda no complexo")
+	checar(gs.ronda_ir().is_empty() and gs.ronda_ir("alley", "").is_empty(), "ronda_ir recusa no complexo (susto e briga)")
+	# capuz que ja estava no prego (save de antes) tambem some no complexo
+	gs.capuz["open"] = "scare"
+	checar(gs.capuz_visivel() == "" and gs.ronda_ir().is_empty(), "capuz no prego do save nao aparece no complexo")
+	gs.local_id = "center"
+	checar(gs.capuz_visivel() == "scare", "de volta ao centro o capuz do save reaparece")
+	_liberar(gs)
+
+
+## Vulto e beco tem pontos proprios no complexo (os do centro caem atras do cartaz do James).
+func _teste_pontos_do_complexo() -> void:
+	var gs := _no_complexo("f8b2_pontos")
+	var lay: Dictionary = JSON.parse_string(ler("res://assets/sprites/manifest.json")).layout
+	checar(lay.has("elite_clipping_black_cat_spot") and lay.has("elite_alley_clipping_spot"), "manifest tem os pontos elite_* do vulto e do beco")
+	gs.permanente["career_number"] = 5
+	gs.escola.milestones["garage_saved"] = {"campaign": 1, "version": 1}
+	var rec: Dictionary = gs.recorte_gato_preto()
+	checar(not rec.is_empty() and rec.spot == lay.elite_clipping_black_cat_spot, "recorte do vulto no ponto proprio do complexo")
+	var cartaz: Array = lay.elite_james_poster_spot
+	var v: Array = lay.elite_clipping_black_cat_spot
+	var cr := Rect2(float(cartaz[0]), float(cartaz[1]), 46.0, 62.0)
+	checar(not cr.intersects(Rect2(float(v[0]), float(v[1]), 23.0, 28.0)), "vulto fora do cartaz do James")
+	for k in lay.elite_alley_clipping_spot:
+		var p: Array = lay.elite_alley_clipping_spot[k]
+		checar(not cr.intersects(Rect2(float(p[0]), float(p[1]), 15.0, 18.0)), "recorte do beco %s fora do cartaz do James" % k)
+	_liberar(gs)

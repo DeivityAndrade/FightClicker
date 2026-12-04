@@ -145,7 +145,7 @@ func _escolher_noite() -> String:
 
 
 func _fechada_para_o_capuz() -> bool:
-	return _cfg().vazio or gs.ronda_ativa != ""
+	return _cfg().vazio or gs.ronda_ativa != "" or gs._complexo.no_complexo()  # 8b2: sem capuz (nem Esconderijo) no complexo
 
 
 ## Chamado todo quadro dentro do bloco de tick da carreira. `dt` = tempo de sala deste quadro (0 com a sala parada).
@@ -203,6 +203,8 @@ func _ruas() -> Array:
 ## Clicou no capuz (ou no IR de um cartão do Esconderijo). NÃO grava nada (o capuz continua no prego do save); abre a Ronda
 ## e congela o jogo. Sem argumento (ou "scare") = o SUSTO de sempre; ("alley", bandido) = a aproximação da briga (2a1).
 func ronda_ir(noite_id: String = "", bandido_id: String = "") -> Dictionary:
+	if gs._complexo.no_complexo():  # 8b2: a noite não existe no complexo (decisão do Diretor)
+		return {}
 	if noite_id == "alley":
 		return gs._beco.ir(bandido_id)
 	if not _clicavel():

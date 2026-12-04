@@ -36,7 +36,7 @@ const GEN_FPS := 4.0
 const BENCH_DY := 8                            # bancada de pé (Artista de Personagens, 8b2)
 const GEN_PEOPLE := "tools/art/fonte_8b2/elite_staff_pessoas.png"   # camada das pessoas (make_sprites_fase8b2_comissao.gd)
 
-const JAMES_POS := Vector2i(482, 58)           # canto de cima à esquerda
+const JAMES_POS := Vector2i(340, 66)           # canto de cima à esquerda (parede livre entre o espelho e a TV, embaixo da placa PICO AZUL; a ala direita fica atrás do painel EQUIPE)
 const JAMES_SIZE := Vector2i(46, 62)
 
 var ROOT := ""
@@ -79,7 +79,8 @@ const P_CRATE := Vector2i(116, 234)
 const P_MENTOR2 := Vector2i(62, 256)
 const P_METRO := Vector2i(240, 118)
 const P_MURAL := Vector2i(176, 128)
-const P_CAT := Vector2i(340, 60)
+const P_CAT := Vector2i(482, 66)  # recorte do vulto: parede livre entre o pilar e o painel fixado (o cartaz do James ocupa 340,66)
+const ALLEY := {"tire": Vector2i(226, 58), "bike": Vector2i(246, 58), "gate": Vector2i(236, 74)}  # recortes do beco: parede livre entre o R e a porta de vidro
 const P_ENVELOPE := Vector2i(250, 302)
 const CREW_P := {"neighbor_1": Vector2i(72, 322), "neighbor_2": Vector2i(126, 322), "neighbor_3": Vector2i(590, 322),
 	"uncle_1": Vector2i(400, 324), "uncle_2": Vector2i(484, 262), "coach_1": Vector2i(548, 250)}
@@ -499,10 +500,10 @@ func paint_center_bay(img: Image) -> void:
 			L.P(img, x, y, c)
 	L.R(img, mr.position.x - 1, mr.end.y, mr.size.x + 2, 1, "st3")
 	# relógio de round (digital, dígitos azuis)
-	box(img, 372, 78, 24, 17, "d1")
-	L.text(img, "3:00", 373, 80, "b3", 1)
+	box(img, 408, 80, 24, 17, "d1")
+	L.text(img, "3:00", 409, 82, "b3", 1)
 	for i in 3:
-		L.R(img, 376 + i * 6, 90, 4, 2, ["gr2", "y1", "r2"][i])
+		L.R(img, 412 + i * 6, 92, 4, 2, ["gr2", "y1", "r2"][i])
 	# a porta do centro virou parede: aqui fica a área da Comissão técnica (sprite GEN_ID em GEN_POS)
 	# rodapé com tomada de piso (fica atrás da bancada)
 	L.R(img, 404, 206, 6, 6, "ink"); L.R(img, 405, 207, 4, 4, "g3")
@@ -517,12 +518,12 @@ func paint_center_bay(img: Image) -> void:
 	L.R(img, 230, 189, 5, 9, "ink"); L.R(img, 231, 190, 3, 8, "b2"); L.P(img, 231, 190, "white")
 
 func paint_right_bay(img: Image) -> void:
-	# placa iluminada PICO AZUL (x 482..566, y 36..52)
-	box(img, 482, 36, 84, 17, "d1")
-	L.R(img, 483, 37, 82, 1, "d2")
-	peak(img, 486, 39, 14, 11)
+	# placa iluminada PICO AZUL (x 340..410, y 47..63): na parede livre, acima do cartaz do James
+	box(img, 340, 47, 70, 17, "d1")
+	L.R(img, 341, 48, 68, 1, "d2")
+	peak(img, 344, 50, 14, 11)
 	var tw: int = L.text_w(TXT_BRAND, 1)
-	L.text(img, TXT_BRAND, 504 + (60 - tw) / 2, 41, "white", 1)
+	L.text(img, TXT_BRAND, 362 + (44 - tw) / 2, 52, "white", 1)
 	# o cartaz do James assinado entra por cima em JAMES_POS (parede lisa embaixo)
 	# nicho iluminado dos cinturões (x 534..566, y 58..142): nacional, Vale e amador
 	box(img, 534, 58, 33, 85, "br1")
@@ -1040,9 +1041,9 @@ func items(state: Dictionary) -> Array:
 	add.call("recorte_emoldurado", "wall_clipping_regional_framed", lpt("center_clipping_spot"), "parede", -45.0)
 	add.call("convite_nacional", "wall_poster_league_national_center", lpt("center_league_poster_spot"), "parede", -45.0)
 	add.call("recorte_vulto", "wall_clipping_black_cat_gym", P_CAT, "parede", -45.0)
-	add.call("capuz", "hood_on_nail_center", lpt("center_hood_spot"), "parede", -44.0, [0])
-	var ac: Array = LY["center_alley_clipping_spot_info"]["click_rect"]
-	add.call("recorte_beco", "wall_clipping_alley_tire_gym", Vector2i(int(ac[0]), int(ac[1])) + pivot_of("wall_clipping_alley_tire_gym"), "parede", -44.0, [0])
+	# (sem capuz no complexo: decisão do Diretor, fase8b2-revisao.md)
+	for bid in ["tire", "bike", "gate"]:
+		add.call("recorte_beco_" + bid, "wall_clipping_alley_%s_gym" % bid, ALLEY[bid], "parede", -44.0, [0])
 	if state.get("james", true):
 		add.call("cartaz_james", "wall_poster_james_signed_elite", JAMES_POS, "parede", -45.0)
 	if art == "boxing":
@@ -1219,7 +1220,7 @@ func check_sala() -> void:
 		CHECKS.append("comissão (%s): %d de %d px cobertos por gente (sala cheia)" % [st.art, hidden, gm.size()])
 	# parede lisa atrás das peças de parede (as do centro e as novas)
 	var spots := [[JAMES_POS, JAMES_SIZE], [lpt("center_photo_spot"), Vector2i(18, 21)], [lpt("center_clipping_spot"), Vector2i(36, 36)],
-		[lpt("center_league_poster_spot"), Vector2i(38, 54)], [P_CAT, Vector2i(23, 28)], [Vector2i(342, 94), Vector2i(20, 24)], [Vector2i(365, 103), Vector2i(28, 36)]]
+		[lpt("center_league_poster_spot"), Vector2i(38, 54)], [P_CAT, Vector2i(23, 28)], [ALLEY.tire, Vector2i(15, 18)], [ALLEY.bike, Vector2i(15, 18)], [ALLEY.gate, Vector2i(15, 18)]]
 	for p in spots:
 		var other := 0
 		for y in range(p[0].y, p[0].y + p[1].y):

@@ -2393,8 +2393,10 @@ func _atualizar_recortes_beco() -> void:
 	var chave := "alley_clipping_spot"
 	if GameState.local_id == "gym":
 		chave = "gym_alley_clipping_spot"
-	elif GameState.local_id == "center" or GameState.local_id == "elite":
+	elif GameState.local_id == "center":
 		chave = "center_alley_clipping_spot"
+	elif GameState.local_id == "elite":
+		chave = "elite_alley_clipping_spot"  # 8b2: pontos próprios (os do centro caem atrás do cartaz do James)
 	var lay: Dictionary = UiTema.manifest().get("layout", {})
 	var info = lay.get(chave + "_info", {})
 	var pontos = lay.get(chave, {})

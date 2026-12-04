@@ -367,7 +367,7 @@ func _cartaz() -> void:
 		au._estado = q[0]
 		var sala := _sala()
 		au._exigir(sala._assinado.visible and sala._assinado.nome_sprite == "wall_poster_james_signed_elite", au._estado, "depois do respeito o cartaz assinado aparece (%s)" % str(sala._assinado.nome_sprite))
-		au._exigir(sala._assinado.position.is_equal_approx(Vector2(482, 58)), au._estado, "no ponto do manifest (482, 58): %s" % str(sala._assinado.position))
+		au._exigir(sala._assinado.position.is_equal_approx(Vector2(340, 66)), au._estado, "no ponto do manifest (340, 66): %s" % str(sala._assinado.position))
 		var tip: String = sala._texto_parede(sala._assinado_rect.get_center())
 		au._exigir(tip.contains("CARTAZ ASSINADO") and tip.contains("RECONHECE"), au._estado, "o hover diz CARTAZ ASSINADO...: %s" % tip.replace("\n", " / "))
 		if q[1]:

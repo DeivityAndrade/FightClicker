@@ -26,7 +26,7 @@ NODE_ICONS = {"elt_catraca": "skill_elt_catraca", "elt_laudo": "skill_elt_laudo"
 
 # pontos (iguais aos do gerador)
 GEN_POS = [432, 219]
-JAMES_POS = [482, 58]
+JAMES_POS = [340, 66]
 JAMES_SIZE = [46, 62]
 LIGHTS = {"light_1": [118, 46], "light_2": [230, 40], "light_3": [392, 40], "light_4": [522, 46]}
 
@@ -138,6 +138,17 @@ def main():
         "_nota": ("Fase 8b2: parede da ala direita, embaixo da placa PICO AZUL e ao lado do nicho dos cinturões. Parede lisa embaixo "
                   "(conferido). Com o painel fixado, a metade da direita fica atrás dele (como a vitrine do centro)."),
     }
+    # recorte do vulto e recortes do beco: pontos PRÓPRIOS (os do centro caem atrás do cartaz do James); sem capuz no complexo
+    LY["elite_clipping_black_cat_spot"] = [482, 66]
+    cc = copy.deepcopy(LY["center_clipping_black_cat_spot_info"])
+    cc.update({"location": LOCATION_ID, "click_rect": [482, 66, 23, 28],
+               "_nota": "Fase 8b2: parede livre entre o pilar (x 478) e o painel fixado (x 506). Parede lisa (conferido no gerador)."})
+    LY["elite_clipping_black_cat_spot_info"] = cc
+    LY["elite_alley_clipping_spot"] = {"tire": [226, 58], "bike": [246, 58], "gate": [236, 74]}
+    ca = copy.deepcopy(LY["center_alley_clipping_spot_info"])
+    ca.update({"location": LOCATION_ID, "click_rect": [226, 58, 35, 34],
+               "_nota": "Fase 8b2: parede livre entre o R e a porta de vidro, acima do metrônomo. Parede lisa (conferido no gerador)."})
+    LY["elite_alley_clipping_spot_info"] = ca
     LY["elite_staff_spot"] = GEN_POS
     LY["elite_staff_spot_info"] = {
         "location": LOCATION_ID, "sprite": GEN_ID, "pivot": "meio da base", "sort_y": GEN_POS[1],
@@ -151,13 +162,13 @@ def main():
         "icon": "icon_location_elite", "suffix": SUFFIX,
         "sprite_rule": ("nome do sprite + %s (bag_l1_idle -> bag_l1_idle%s); sem %s no manifest = usa o da garagem. Os 6 aparelhos "
                         "têm %s em TODAS as folhas. Osmar, caixote, mural, foto e recorte do vulto têm entradas %s que apontam para "
-                        "os arquivos da academia; recorte do Vale, convite nacional, capuz e recortes do beco usam os sprites e os "
-                        "pontos center_* (mesma parede lisa no complexo, conferido)." % (SUFFIX, SUFFIX, SUFFIX, SUFFIX, SUFFIX)),
+                        "os arquivos da academia; recorte do Vale e convite nacional usam os sprites e os pontos center_* (sem capuz no complexo; vulto e beco têm pontos elite_*)." % (SUFFIX, SUFFIX, SUFFIX, SUFFIX, SUFFIX)),
         "fighter": copy.deepcopy(B["center"]["fighter"]),
         "metronome": {"pos": [240, 118], "note": "Mesmo ponto: prateleira flutuante de nogueira."},
         "people_pos": copy.deepcopy(B["center"]["people_pos"]),
         "students_pos": copy.deepcopy(B["center"]["students_pos"]),
-        "points": dict(copy.deepcopy(B["center"]["points"]), james_poster="elite_james_poster_spot", staff="elite_staff_spot"),
+        "points": dict(copy.deepcopy(B["center"]["points"]), james_poster="elite_james_poster_spot", staff="elite_staff_spot",
+                      black_cat_clipping="elite_clipping_black_cat_spot", alley_clipping="elite_alley_clipping_spot"),
         "chain": "bag_chain_tile (o mesmo): ganchos da viga em x 336 e 258, a corrente começa em y 33.",
         "no_scenes": "Sem cena no complexo (escopo §3.2): não há porta; a chegada é 1 balão do Osmar.",
         "move_arrive": "Ao mudar: corte seco para elite_bg + sprites %s (como o centro). Nenhuma caixa nova." % SUFFIX,
