@@ -279,3 +279,11 @@ Troféu, título, marco, capuz e recorte do James são **derivados** (nada grava
   BALCÃO + capuz de viseira. James: 1 fala fixa + recorte, só com o campeão vencido **e** o respeito. Osmar: 2 balões no canal da lenda.
 - **Dados:** `nights.ringue.fighters[2]` gravado com `hidden: true` (o Programador troca para false ao ligar a 8b4); `test_fase8b3` segue
   183/183 com o bloco novo. Critérios 11, 12, 15, 16, 18 cumprem no design; 14 cumpre (sem arte 14%); 13 cumpre (corrida inteira com 24 jogadores, pior trecho 8,1%).
+
+## Aprovação do dono (2026-12-04)
+- D1: aceitar os 27% de "nunca até a 20ª" (força 7,7B fica).
+- D2: desafio em 80% da vida.
+- D3: id novo `adv_acougueiro` (padrão do Designer).
+- D4: momento na virada do round 1.
+- D5: **MUDOU** — o capuz de viseira é **escolha**: quem ganhou pode ligar/desligar na personalização (padrão ligado ao ganhar). Campo opcional no save.
+- D6: lenda 6 e Vampiro sem mudança.
