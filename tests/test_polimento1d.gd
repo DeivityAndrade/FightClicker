@@ -494,7 +494,7 @@ func _teste_chefe() -> void:
 	var rq: Dictionary = gs0._beco._chefe().requires
 	checar_igual(rq.legend_level, int(cfg.requires.legend_level), "chefe: lenda nível 5")
 	checar_igual(rq.regional_belts_min, int(cfg.requires.regional_belts_min), "chefe: 1 cinturão")
-	checar_igual(rq.legend_min, int(cfg.requires.legend_min), "chefe: legend_min 100")
+	checar_igual(rq.legend_min, int(cfg.requires.legend_min), "chefe: legend_min 110")
 	_liberar(gs0)
 	for ex in cfg.exemplos:
 		var gs := _novo("p1d_chefe")
@@ -507,7 +507,7 @@ func _teste_chefe() -> void:
 		var falta: String = gs.chefe_falta()
 		checar_igual(falta == "", bool(ex.abre), "Apagão com %d cinturões e lenda %d: abre %s (falta '%s')" % [ex.cinturoes, lenda, ex.abre, falta])
 		if not bool(ex.abre):
-			checar(falta == "legend_min" and gs.chefe_falta_texto() == "PRECISA DE 100 DE LENDA", "falta só a lenda: texto 'PRECISA DE 100 DE LENDA'")
+			checar(falta == "legend_min" and gs.chefe_falta_texto() == "PRECISA DE 110 DE LENDA", "falta só a lenda: texto 'PRECISA DE 110 DE LENDA'")
 		_liberar(gs)
 	# a ordem: nível da lenda, bandidos, cinturão, e por último o número da lenda
 	var g := _novo("p1d_chefe_ordem")

@@ -42,7 +42,7 @@ Obs: "D'ÁGUA" usa apóstrofo. Se a fonte não tiver, escrever CAIXA DE ÁGUA (s
 | Apelido | O POETA DO SERENO |
 | Anônimo (antes de vencer) | O HOMEM DE CAPA |
 | Ficha (Dossiê) | O QUE FAZ: CHEGA VOANDO, DECLAMA E SÓ LUTA DEPOIS DO TERCEIRO VERSO. MANIA: DELINEADOR PRETO ATÉ NA TERÇA DE MANHÃ. |
-| Entrada (letreiro, 2 linhas) | UM MORCEGO POUSA NO TELHADO / E DEIXA A CAPA CUIDAR DO RESTO |
+| Entrada (letreiro, 2 linhas) | UMA ASA PRETA POUSA NO TELHADO / E DEIXA A CAPA CUIDAR DO RESTO | **FINAL (D5)**; sem "morcego"
 | Fala ao transformar (balão, ele) | a noite é longa,\nmas eu sou pior. |
 | Vitória dele (balão) | escrevi um poema pra isso.\nnão te dou. |
 | Derrota dele (balão) | que final tão\nsem rima. |
@@ -107,4 +107,6 @@ Alternativa para o 6 se o dono achar claro demais: "vi luz num telhado, ontem.\n
 ## Para o Programador
 - Chaves novas em `ui_texts`, bloco após `alley_*`. `cl_lenda_6` entra em `dialogos.json` (gatilho `legend_level_up`, condição `legend_level` = 6).
 - O letreiro de entrada é de duas linhas separadas por `\n`, cada uma ≤ 40 caracteres (letreiro, não balão).
-- O "morcego" e a "capa" são palavras de narrativa de lenda urbana; a busca de originalidade (batman/morcego/gotham) deve ignorar as entradas desta lista (revisar com o Diretor: o "morcego" aqui é só o bicho que vira o homem, sem herói).
+- D5 (FINAL): "morcego" foi removido de todo texto da 8b3; a busca por "morcego" no jogo deve dar 0 (critério 17). Não precisa mais de exceção.
+- D6 (FINAL): recorte do nível 6, chave `black_cat_clipping_6` em `ui_texts` (após `black_cat_clipping_5`):
+  `GATO PRETO CONVIDOU A LUA PRO TELHADO. O BAIRRO JURA QUE ELA FOI` (mesmo tom e tamanho dos 1 a 5)

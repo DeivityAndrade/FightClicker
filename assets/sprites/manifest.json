@@ -5100,7 +5100,8 @@
 				"graffiti": "ronda_layer_graffiti",
 				"banner": "ronda_layer_banner",
 				"kid_ears": "ronda_layer_kid_ears",
-				"whole_street": "ronda_layer_whole_street"
+				"whole_street": "ronda_layer_whole_street",
+				"moon_vigil": "ronda_layer_moon_vigil"
 			},
 			"color_rule": "cor da Ronda = NOITE: azul-marinho b0/b1 + o creme da lua; ouro só no PERTO/SUSTO (conquista sua). Nunca o roxo do Legado nem o azul vivo do Jiu-jitsu.",
 			"note": "Ronda (Diretor de Arte). direcao-visual.md §36, docs/arte/ronda-manifest.md."
@@ -182201,6 +182202,26 @@
 				56,
 				98
 			]
+		},
+		"ronda_layer_moon_vigil": {
+			"file": "res://assets/sprites/minigame/ronda_layer_moon_vigil.png",
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Ronda, nível 6 (8b3): a rua faz vigília para o RINGUE DA LUA: estêncil da lua vermelha com o capuz + RINGUE / DA LUA na porta de enrolar 07, 2 lambe-lambes da lua no muro do terreno, 6 velas em lata na base das fachadas e 3 vizinhos de capuz na laje do sobrado olhando a lua. Vai POR CIMA das 4 camadas do nível 5 (cumulativa). 640x360 em 0,0. 0 px no HUD, no asfalto, na lua, na pose do telhado, no caminho do vulto e nos pés/queda dos ladrões. Gerador: tools/art/make_arte_fase8b3_rua.gd (+ manifest_8b3_rua.py). direcao-visual.md §42.",
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -90
 		}
 	},
 	"fight_layout": {
@@ -182920,7 +182941,8 @@
 				"graffiti": "ronda_layer_graffiti",
 				"banner": "ronda_layer_banner",
 				"kid_ears": "ronda_layer_kid_ears",
-				"whole_street": "ronda_layer_whole_street"
+				"whole_street": "ronda_layer_whole_street",
+				"moon_vigil": "ronda_layer_moon_vigil"
 			},
 			"layers_rule": "desenhar por cima do ronda_bg, na ordem de street_layers_by_level do ronda.json (cumulativas); todas em 0,0, z -90",
 			"hud_band": [

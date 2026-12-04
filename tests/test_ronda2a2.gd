@@ -53,7 +53,7 @@ func _novo(nome: String, lenda: int = -1, bandidos: int = 3, cinturoes: int = 1)
 	gs.escola.milestones["black_cat_rumor_heard"] = {"campaign": 8, "version": 1}
 	gs.escola.milestones["regional_league_opened"] = {"campaign": 8, "version": 1}
 	if lenda < 0:
-		lenda = maxi(_LV(4), 100)  # P1d: o chefe também pede lenda >= 100 (legend_min)
+		lenda = maxi(_LV(4), 110)  # P1d/8b3 D9: o chefe também pede lenda >= 110 (legend_min)
 	var alley := {}
 	var ids: Array = ["tire", "bike", "gate"]
 	for i in bandidos:
@@ -132,7 +132,7 @@ func _teste_dados() -> void:
 	checar(cfg.avisos.is_empty(), "ronda.json sem avisos do validador (%s)" % str(cfg.avisos))
 	var c: Dictionary = cfg.noites.alley.boss
 	checar(not c.is_empty() and c.id == CHEFE and c.disponivel, "chefe lido e disponivel")
-	checar_igual(c.requires, {"legend_level": 5, "all_bandits": true, "regional_belts_min": 1, "legend_min": 100}, "requires do chefe")
+	checar_igual(c.requires, {"legend_level": 5, "all_bandits": true, "regional_belts_min": 1, "legend_min": 110}, "requires do chefe")
 	checar(float(c.strength) > 0.0 and float(c.agility) > 0.0 and float(c.endurance) > 0.0, "atributos positivos")
 	checar_igual(str(c.passive.id), "adv_slippery", "passiva adv_slippery da liga")
 	checar_igual(str(c.challenge.type), "surprise_early", "desafio surprise_early")
@@ -187,7 +187,7 @@ func _teste_destrave() -> void:
 	for g in [a, b, c]:
 		checar(g.ronda_ir("alley", CHEFE).is_empty() and g.ronda_ativa == "", "trancado: ronda_ir(alley, apagao) devolve {}")
 	checar(d.chefe_aberto() and d.chefe_falta() == "" and d.chefe_falta_texto() == "", "(d) tudo junto: aberto")
-	var q: Array = d.quadro_noite()
+	var q: Array = d.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night != "ringue")  # 8b3: o cartão do Ringue é outro assunto
 	checar(q.size() == 2 and q[1].night == "boss" and q[1].boss == CHEFE and not q[1].locked, "(d) cartao do chefe aberto no quadro")
 	var i: Dictionary = d.ronda_ir("alley", CHEFE)
 	checar(not i.is_empty() and i.boss and i.arena == "arena_apagao" and float(i.entrance_s) > 0.0 and str(i.entrance_banner) != "" and d.ronda_ativa == "alley", "(d) ronda_ir devolve boss, arena, letreiro e apagao")
@@ -217,7 +217,7 @@ func _teste_quadro_e_esconderijo() -> void:
 	checar(gs.quadro_noite()[1].revenge and gs.esconderijo().boss.revenge and not gs.esconderijo().boss.known, "perdeu: REVANCHE no cartao e na ficha")
 	# venceu sem desafio: volta o "quieto" e entra o DESAFIO no fim
 	gs.permanente.black_cat["boss"] = {CHEFE: {"won": 1, "lost": 1, "first_win_campaign": 9, "challenge": false}}
-	var q: Array = gs.quadro_noite()
+	var q: Array = gs.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night != "ringue")
 	checar(q.size() == 3 and q[1].night == "quiet" and q[2].night == "boss" and q[2].challenge_only and q[2].name != "???", "vencido sem desafio: BECO QUIETO + cartao DESAFIO do chefe")
 	var eb: Dictionary = gs.esconderijo().boss
 	checar(eb.known and eb.name != "???" and str(eb.rap_sheet) != "" and str(eb.headline) != "" and str(eb.witness) != "" and str(eb.press_title) != "" and str(eb.stamp).contains("9"), "ficha aberta: textos, titulo e carimbo da campanha")
@@ -225,7 +225,7 @@ func _teste_quadro_e_esconderijo() -> void:
 	checar(t0.state == "normal" and t0.sprite == "trophy_apagao" and t0.slot == 0 and str(t0.name) != "", "prateleira: capacete normal no lugar 1")
 	# venceu com desafio: o raro troca no mesmo lugar e nao sobra cartao
 	gs.permanente.black_cat["boss"][CHEFE]["challenge"] = true
-	q = gs.quadro_noite()
+	q = gs.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night != "ringue")
 	checar(q.size() == 2 and q[1].night == "quiet", "vencido com desafio: so o BECO QUIETO")
 	var t1: Dictionary = gs.esconderijo().trophies[0]
 	checar(t1.state == "rare" and t1.sprite == "trophy_apagao_rare" and t1.slot == t0.slot and gs.esconderijo().trophies.size() == 4, "raro troca o normal no mesmo lugar (ainda 4 lugares)")
@@ -376,7 +376,7 @@ func _teste_derrota_e_vitoria() -> void:
 	checar(int(fw.won) == 1 and int(fw.lost) == 2 and int(fw.first_win_campaign) == 9 and not bool(fw.challenge), "ficha: venceu na campanha 9, sem desafio")
 	var t0: Dictionary = gs.esconderijo().trophies[0]
 	checar(t0.state == "normal" and gs.esconderijo().boss.known and gs._menu._requisito_ok({"black_cat_boss_won": CHEFE}), "prateleira normal, ficha aberta e cartaz do menu")
-	checar(gs.quadro_noite().size() == 3 and gs.quadro_noite()[2].challenge_only, "cartao DESAFIO do chefe no fim do quadro")
+	checar(gs.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night != "ringue").size() == 3 and gs.quadro_noite()[2].challenge_only, "cartao DESAFIO do chefe no fim do quadro")
 	# vencer de novo sem cumprir so da a lenda
 	var info4: Dictionary = _noite_chefe(gs, "time", GRANDE)
 	var p4: Dictionary = info4.night_prize
@@ -402,7 +402,7 @@ func _teste_desafio_raro_e_estilo() -> void:
 	checar(t.state == "rare" and t.sprite == "trophy_apagao_rare" and gs.esconderijo().trophies.filter(func(x): return x.state != "empty").size() == 1, "capacete raro no mesmo lugar")
 	var cores: Array = gs.disciples.opcoes_ativas("shorts_color")
 	checar(cores[-1] == "live_wire" and cores[-2] == "night" or cores[-1] == "live_wire", "live_wire no fim da lista de cor do calcao")
-	checar(gs.quadro_noite().size() == 2 and gs.quadro_noite()[1].night == "quiet", "com o desafio feito nao sobra cartao")
+	checar(gs.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night != "ringue").size() == 2 and gs.quadro_noite()[1].night == "quiet", "com o desafio feito nao sobra cartao")
 	# persiste
 	gs.salvar()
 	var g2: Node = GameStateScript.new()

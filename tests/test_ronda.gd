@@ -75,7 +75,7 @@ func _teste_dados() -> void:
 	var iguais: bool = gs.ronda_cfg.niveis.size() == casos.levels.size()
 	for i in mini(gs.ronda_cfg.niveis.size(), casos.levels.size()):
 		iguais = iguais and int(gs.ronda_cfg.niveis[i]) == int(casos.levels[i])
-	checar(iguais and gs.ronda_cfg.niveis.size() == 5, "niveis da lenda = os dos casos (ronda.json)")
+	checar(iguais and gs.ronda_cfg.niveis.size() == 6, "niveis da lenda = os dos casos (ronda.json)")
 	checar_igual(int(gs.ronda_cfg.capuz.interval_s), 300, "capuz a cada 300 s (2a2)")
 	checar_igual(int(gs.ronda_cfg.capuz.first_after_s), 180, "1o capuz aos 180 s")
 	checar(gs.ronda_cfg.avisos.is_empty(), "ronda.json sem avisos do validador")
@@ -380,13 +380,13 @@ func _teste_concluir_e_sair() -> void:
 	gs.ronda_jogo().sustos = 3
 	gs.ronda_jogo().fase = "fim"
 	var r5: Dictionary = gs.ronda_concluir()
-	checar(r5.level == 5 and r5.max_level and r5.level_up, "nivel 5 alcancado")
+	checar(r5.level == 5 and not r5.max_level and r5.level_up, "nivel 5 alcancado")
 	gs.ronda_voltar()
 	_andar(gs, _iv(gs))
 	gs.ronda_ir()
 	gs.ronda_jogo().sair()
 	var r6: Dictionary = gs.ronda_concluir()
-	checar(not r6.level_up and r6.max_level and gs.lenda().legend > _lv(gs, 4) and gs.lenda().next_level_at == 0, "depois do nivel 5: segue contando, sem aviso novo")
+	checar(not r6.level_up and not r6.max_level and gs.lenda().legend > _lv(gs, 4) and gs.lenda().next_level_at == _lv(gs, 5), "depois do nivel 5: segue contando, sem aviso novo (8b3: o nivel 6 e o maximo, em 120)")
 	_liberar(gs)
 
 

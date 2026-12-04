@@ -35,7 +35,7 @@ func _novo(nome: String, lenda: int = -1, bandidos: int = 3, cinturoes: int = 1)
 	gs.escola.milestones["black_cat_rumor_heard"] = {"campaign": 8, "version": 1}
 	gs.escola.milestones["regional_league_opened"] = {"campaign": 8, "version": 1}
 	if lenda < 0:
-		lenda = maxi(int(RondaData.carregar().niveis[4]), 100)  # P1d: legend_min do chefe
+		lenda = maxi(int(RondaData.carregar().niveis[4]), 110)  # P1d/8b3: legend_min do chefe
 	var alley := {}
 	var ids: Array = ["tire", "bike", "gate"]
 	for i in bandidos:
@@ -233,7 +233,7 @@ func _b7_varredura() -> void:
 
 func _b5_destrave() -> void:
 	var lv: Array = RondaData.carregar().niveis
-	var casos := [["a lenda 63", int(lv[4]) - 1, 3, 1, "legend"], ["b 2 bandidos", int(lv[4]), 2, 1, "bandits"], ["c sem cinturao", int(lv[4]), 3, 0, "belt"], ["d tudo", maxi(int(lv[4]), 100), 3, 1, ""]]
+	var casos := [["a lenda 63", int(lv[4]) - 1, 3, 1, "legend"], ["b 2 bandidos", int(lv[4]), 2, 1, "bandits"], ["c sem cinturao", int(lv[4]), 3, 0, "belt"], ["d tudo", maxi(int(lv[4]), 110), 3, 1, ""]]
 	for c in casos:
 		var gs := _novo("qa2_b5", c[1], c[2], c[3])
 		var q: Array = gs.quadro_noite()

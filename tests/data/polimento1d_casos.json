@@ -528,7 +528,7 @@
    "legend_level": 5,
    "all_bandits": true,
    "regional_belts_min": 1,
-   "legend_min": 100
+   "legend_min": 110
   },
   "exemplos": [
    {
@@ -538,12 +538,12 @@
    },
    {
     "cinturoes": 1,
-    "lenda": 99,
+    "lenda": 109,
     "abre": false
    },
    {
     "cinturoes": 1,
-    "lenda": 100,
+    "lenda": 110,
     "abre": true
    },
    {
@@ -553,12 +553,12 @@
    },
    {
     "cinturoes": 2,
-    "lenda": 99,
+    "lenda": 109,
     "abre": false
    },
    {
     "cinturoes": 2,
-    "lenda": 100,
+    "lenda": 110,
     "abre": true
    },
    {
@@ -568,12 +568,12 @@
    },
    {
     "cinturoes": 3,
-    "lenda": 99,
+    "lenda": 109,
     "abre": false
    },
    {
     "cinturoes": 3,
-    "lenda": 100,
+    "lenda": 110,
     "abre": true
    }
   ]

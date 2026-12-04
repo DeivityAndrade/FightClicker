@@ -5,9 +5,10 @@ extends RefCounted
 ## Número fora da faixa volta ao padrão com aviso; tipo de noite com `kind` desconhecido sai com aviso.
 
 const CAMINHO := "res://data/ronda.json"
-const KINDS := ["stealth_scare", "alley_fight"]  # lógicas de noite que existem (SUSTO e briga de beco da Ronda 2a1)
+const KINDS := ["stealth_scare", "alley_fight", "ringue_fight"]  # lógicas de noite que existem (SUSTO, briga de beco 2a1, Ringue da Lua 8b3)
 const DESAFIOS := ["surprise", "early_finish", "clean_win", "surprise_early"]  # tipos de desafio dos bandidos
 const REQUISITOS := ["legend_level", "milestone"]  # chaves aceitas em `requires` da briga
+const REQUISITOS_RINGUE := ["legend_level", "boss_won", "national_belts_min"]  # chaves aceitas em `requires` do Ringue (8b3)
 const REQUISITOS_CHEFE := ["legend_level", "all_bandits", "regional_belts_min", "legend_min"]  # chaves aceitas em `requires` do chefe (2a2)
 
 var vazio := true
@@ -15,7 +16,7 @@ var abertura := {"requires_milestone": "black_cat_rumor_heard", "campaigns_after
 var capuz := {"first_after_s": 180.0, "interval_s": 300.0, "spot_by_location": {}, "hover_text": "hood_hover", "night_choice": "first_available", "hideout_from": ""}
 var ordem: Array[String] = []  # night_order (só as noites válidas)
 var noites: Dictionary = {}  # id -> bloco (números já validados)
-var niveis: Array[int] = [1, 10, 24, 42, 64]
+var niveis: Array[int] = [1, 10, 24, 42, 64, 120]
 var recortes: Array[String] = []  # chave de texto por nível (0..5)
 var camadas: Array = []  # camadas da rua por nível (0..5)
 var avisos: Array[String] = []
@@ -91,7 +92,7 @@ func _ler(d: Dictionary) -> void:
 		if not ok.is_empty():
 			niveis = ok
 		else:
-			_aviso("legend.levels inválido (precisa crescer): padrão 1/10/24/42/64.")
+			_aviso("legend.levels inválido (precisa crescer): padrão 1/10/24/42/64/120.")
 		var rc = lg.get("clipping_text_by_level", [])
 		for x in (rc if rc is Array else []):
 			recortes.append(str(x))
@@ -104,6 +105,8 @@ func _noite(id: String, b: Dictionary, todas: Dictionary = {}) -> Dictionary:
 	if not (kind in KINDS):
 		_aviso("noite '%s' com kind desconhecido ('%s'): ignorada." % [id, kind])
 		return {}
+	if kind == "ringue_fight":
+		return _noite_ringue(id, b)
 	if kind == "alley_fight":
 		return _noite_beco(id, b, todas.get("scare", {}) if todas.get("scare", {}) is Dictionary else {})
 	var p := "nights.%s." % id
@@ -195,6 +198,64 @@ func _noite_beco(id: String, b: Dictionary, scare_b: Dictionary) -> Dictionary:
 	return r
 
 
+## Ringue da Lua (8b3): a noite da briga (tempos e lenda herdados da `alley` já lida) em chave de degraus. Sem a `alley` ou sem lutador = ignorada.
+func _noite_ringue(id: String, b: Dictionary) -> Dictionary:
+	var p := "nights.%s." % id
+	var beco: Dictionary = noites.get("alley", {})
+	if beco.is_empty():
+		_aviso("%s: precisa da noite 'alley' antes dela em night_order: ignorada." % p)
+		return {}
+	var rq := {"legend_level": 0, "boss_won": "", "national_belts_min": 0}
+	var ok_rq := true
+	var rb = b.get("requires", null)
+	if rb is Dictionary:
+		for k in rb:
+			if not (str(k) in REQUISITOS_RINGUE):
+				_aviso("%srequires.%s desconhecido: Ringue indisponível." % [p, str(k)])
+				ok_rq = false
+		rq = {"legend_level": int(_quieto(rb, "legend_level", 0.0, 0.0, 99.0)), "boss_won": str(rb.get("boss_won", "")),
+			"national_belts_min": int(_quieto(rb, "national_belts_min", 0.0, 0.0, 999.0))}
+	else:
+		ok_rq = false
+	var r := beco.duplicate(true)
+	r.erase("bandits")
+	r.erase("boss")
+	r.merge({"id": id, "kind": "ringue_fight", "name": str(b.get("name", "")), "arena": str(b.get("arena", "arena_ringue")), "requires": rq,
+		"disponivel": ok_rq, "entrance_s": _quieto(b, "entrance_s", 1.5, 0.0, 30.0), "tip": str(b.get("tip", beco.get("tip", "")))}, true)
+	var lutadores: Array = []
+	var vistos: Array[String] = []
+	var lista = b.get("fighters", [])
+	for item in (lista if lista is Array else []):
+		if not (item is Dictionary) or str(item.get("id", "")) == "":
+			_aviso("%sfighters: lutador sem id: ignorado." % p)
+			continue
+		var passo := int(_quieto(item, "step", 0.0, 0.0, 99.0))
+		var d: Dictionary
+		if item.get("hidden", false) == true:
+			d = {"id": str(item.id), "hidden": true, "style": {}, "challenge": {}, "passive": {}}
+		else:
+			d = _bandido(item, p + "fighters.", vistos)
+			if d.is_empty():
+				continue
+			d["hidden"] = false
+			d["anon"] = str(item.get("anon", ""))
+			d["entrance_banner"] = str(item.get("entrance_banner", ""))
+			d["transform_line"] = str(item.get("transform_line", ""))
+		d["step"] = passo if passo > 0 else lutadores.size() + 1
+		vistos.append(str(d.id))
+		lutadores.append(d)
+	lutadores.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x.step) < int(y.step))
+	var tem_lutador := false
+	for d in lutadores:
+		tem_lutador = tem_lutador or not bool(d.hidden)
+	if not tem_lutador:
+		_aviso("noite '%s' sem lutador válido: ignorada." % id)
+		return {}
+	r["fighters"] = lutadores
+	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
+	return r
+
+
 func _bandido(item: Variant, p: String, vistos: Array[String]) -> Dictionary:
 	if not (item is Dictionary) or str(item.get("id", "")) == "" or str(item.id) in vistos:
 		_aviso("%s: bandido sem id ou repetido: ignorado." % p)
@@ -275,6 +336,9 @@ func validar_com(lutas: FightData, disc: DiscipulosData) -> void:
 	var todos: Array = beco.get("bandits", []).duplicate()
 	if not beco.get("boss", {}).is_empty():
 		todos.append(beco.boss)
+	for rf in noites.get("ringue", {}).get("fighters", []):
+		if not bool(rf.hidden):
+			todos.append(rf)
 	for b in todos:
 		if not b.passive.is_empty() and lutas != null:
 			b["passive"] = lutas._validar_passiva_adv(b.passive, str(b.id))
@@ -293,6 +357,9 @@ func cfg_aproximacao(bandido_id: String) -> Dictionary:
 	var todos: Array = beco.get("bandits", []).duplicate()
 	if not beco.get("boss", {}).is_empty():
 		todos.append(beco.boss)
+	for rf in noites.get("ringue", {}).get("fighters", []):
+		if not bool(rf.hidden):
+			todos.append(rf)
 	for b in todos:
 		if str(b.id) == bandido_id:
 			var c := beco.duplicate()

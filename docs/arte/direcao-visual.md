@@ -1656,6 +1656,12 @@ Gerador: `tools/art/make_arte_fase8b3.gd` (headless; `-- --no-assets` só o mock
 - **Dossiê** (padrão da 2a: retrato 32x32 + silhueta com 1 pista): `portrait_opp_ringue_lobo` (+ `_silhouette`: só o **crachá**) e
   `portrait_opp_ringue_vampiro` (+ `_silhouette`: só o **forro vinho** da gola). **Provisórios**: o Artista de Personagens troca pelo
   recorte do sprite de luta (o manifest_8b3 não sobrescreve retrato que não seja provisório). Sem sangue em nada.
+- **Rua da Ronda na lenda 6 (D6):** o `whole_street` já é a camada do nível 5 (§36.4), então o 6 ganha a camada nova **`moon_vigil`**
+  (`ronda_layer_moon_vigil`, 640x360 em 0,0, por cima das do 5): lua vermelha com o capuz + RINGUE / DA LUA a estêncil na porta 07, 2
+  lambe-lambes da lua no muro do terreno, 6 velas em lata na base das fachadas, 3 vizinhos de capuz na laje do sobrado olhando a lua.
+  0 px no HUD, asfalto, lua, pose do telhado, caminho do vulto e pés/queda dos ladrões (conferido no gerador). Gerador
+  `tools/art/make_arte_fase8b3_rua.gd`, registro `python tools/art/manifest_8b3_rua.py`, prancha `mockups/fase8b3_whole_street.png`.
+  **Dados (Programador):** `street_layers_by_level[6]` = as do 5 + `"moon_vigil"`.
 - **Placeholder / precisa de pixel artist:** a cidade e as estrelas são ruído; a lua pede relevo à mão; o público é a mesma figura
   repetida (à mão: corpos variados, gente sentada na platibanda, alguém na escada da caixa); as cordas de varal não balançam;
   os ícones de estilo leem fraco em 1x (a faixa principalmente); os retratos são bustos de 32 px por código.

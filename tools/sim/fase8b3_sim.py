@@ -414,24 +414,46 @@ def sec_aprox(n):
 
 # =================================================================== exportar
 def sec_exportar():
-    """Lutas exatas contra os 2 do Ringue para o Godot (mesmo formato do ronda2a_casos: previa de 200 sementes e uma luta registrada)."""
+    """tests/data/fase8b3_casos.json: lutas contra os 2 do Ringue (sem arte e 6 combinacoes) com SORTEIOS EXPLICITOS (a mesma lista
+    de numeros e consumida pelo Python e pelo GDScript, golpe a golpe), no formato do ronda2a_casos.json. Atributos do jogador em 3
+    tamanhos, todas as taticas, semente 77 (o Python sorteia com ela; o Godot recebe os `draws`)."""
+    import types
     b1._init8b(True)
+    r2.RL = f5.DADOS[0].c["round_length"]
+    G = f8.f7c.Gravador
+    shim = types.SimpleNamespace(Random=G)
+    velhos = (f8.f3.random, f8.f7.random, f8.f7b.random)
+    f8.f3.random = f8.f7.random = f8.f7b.random = shim
+    f8.f7c.RNG = G
+    fim = {"dano": "damage", "dano_dele": "damage", "pontos": "points", "nocaute": "knockout", "finalizacao": "submission",
+           "chute_rodado": "spin_kick"}
+    fim.update(f8.f7c.FINISH_JOGO)
     casos = []
-    for (a, k) in [(None, 0)] + list(f8.COMBOS):
-        R = f8.regras(a, k) if a else f8.regras(None, 0)
-        for f in FIG:
-            adv = r2.adv_de(f)
-            for jog in ((2.0e9, 2.0e9, 4.0e9), (4.0e9, 4.0e9, 8.0e9), (8.0e9, 8.0e9, 16.0e9)):
-                for t in R.tac_ids:
-                    r = R.lutar(jog, adv, t, 77)
-                    casos.append({"arte": a or "", "passiva": k, "lutador": f["id"], "jog": list(jog), "tatica": t, "semente": 77,
-                                  "win": bool(r["win"]), "ko": bool(r["ko"]), "t_ko": r["t_ko"], "pct": list(r["pct"]),
-                                  "chance_200": R.chance(jog, adv, t, 200)})
+    try:
+        for (a, k) in [(None, 0)] + list(f8.COMBOS):
+            R = f8.regras(a, k) if a else f8.regras(None, 0)
+            for f in FIG:
+                adv = r2.adv_de(f)
+                for jog in ((2.0e9, 2.0e9, 4.0e9), (4.0e9, 4.0e9, 8.0e9), (8.0e9, 8.0e9, 16.0e9)):
+                    for t in R.tac_ids:
+                        r = R.lutar(jog, adv, t, 77, registro=True)
+                        ev = [[e["t"], e["who"], e["type"], bool(e.get("counter", False)), e.get("damage", 0.0),
+                               e.get("life_after", 0.0)] for e in r["ev"]]
+                        casos.append({"arte": a or "", "passiva": k, "lutador": f["id"], "jog": list(jog), "tatica": t, "semente": 77,
+                                      "draws": list(G.ultimo.sorteados), "win": bool(r["win"]), "ko": bool(r["ko"]),
+                                      "t_ko": r["t_ko"] if r["t_ko"] is not None else -1.0, "t_end": r["t"], "pct": list(r["pct"]),
+                                      "events": ev, "finish": fim[r.get("metodo", ("dano" if r["win"] else "dano_dele") if r["ko"] else "pontos")],
+                                      "chance_200": R.chance(jog, adv, t, 200),
+                                      "challenge_done": bool(r2.desafio(f, r, False))})
+    finally:
+        f8.f3.random, f8.f7.random, f8.f7b.random = velhos
+        f8.f7c.RNG = random.Random
     destino = os.path.join(RAIZ, "tests", "data", "fase8b3_casos.json")
     with open(destino, "w", encoding="utf-8") as fh:
-        json.dump({"_doc": "Fase 8b3: lutas contra os 2 do Ringue (sem arte e 6 combinacoes; nos 0). chance_200 = previa (sementes "
-                           "1..200). Destrave: lenda >= legend.levels[5], Apagao vencido, cinturao nacional. Gerado por "
-                           "tools/sim/fase8b3_sim.py exportar.", "l6": L6, "exatos": casos}, fh, ensure_ascii=False)
+        json.dump({"_doc": "Fase 8b3: lutas contra os 2 do Ringue (sem arte e 6 combinacoes; nos 0). draws = todos os sorteios na ordem; "
+                           "chance_200 = previa do Python (sementes 1..200); challenge_done = o desafio do lutador cumprido naquela luta. "
+                           "Destrave: lenda >= legend.levels[5], Apagao vencido, cinturao nacional. Gerado por tools/sim/fase8b3_sim.py exportar.",
+                   "l6": L6, "exatos": casos}, fh, ensure_ascii=False)
     print("gravado %s: %d casos" % (destino, len(casos)))
 
 

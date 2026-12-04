@@ -26,7 +26,8 @@
 	},
 	"night_order": [
 		"scare",
-		"alley"
+		"alley",
+		"ringue"
 	],
 	"nights": {
 		"_doc": "Gancho do futuro: cada tipo de noite tem id, kind (qual logica/tela roda), requires (quando fica disponivel), duracao e a regra de lenda. Tipo novo = bloco novo aqui + logica nova; o capuz, o relogio, a lenda, o save e a tela de premio ja servem. Hoje so 'scare' (Estatua no telhado).",
@@ -487,7 +488,8 @@
 				"graffiti",
 				"banner",
 				"kid_ears",
-				"whole_street"
+				"whole_street",
+				"moon_vigil"
 			]
 		],
 		"_doc_2a2": "Ronda 2a2 (ronda2a2-design §A): com o capuz a cada 300 s (era 240) cabem ~0,8x as noites por campanha. Os limiares foram de 1/12/30/52/80 para 1/10/24/42/64 (x0,8) para o nivel 3 e o 5 chegarem na mesma campanha de antes. Save com lenda antiga: so sobe de nivel (shown_level mostra a subida uma vez)."
