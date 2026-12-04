@@ -232,10 +232,27 @@
 				57,
 				69
 			]
+		},
+		{
+			"file": "res://assets/sprites/menu/menu_item_ringue.png",
+			"id": "ringue",
+			"note": "cartaz FECHOU O AÇOUGUE DA LUA (campeão do Ringue da Lua vencido). Canto livre de baixo à esquerda, espelho do Apagão; luz do menu já pintada. Gerador: tools/art/make_arte_fase8b4.gd (confere a folga).",
+			"pos": [
+				139,
+				276
+			],
+			"requires": {
+				"black_cat_ringue_won": "opp_ringue_campeao"
+			},
+			"size": [
+				57,
+				69
+			]
 		}
 	],
 	"requires_legenda": {
 		"black_cat_rounds_min": "GameState.lenda().rounds >= n (permanent.black_cat.rounds)",
-		"milestone": "GameState.marco(id) (school.milestones no save)"
+		"milestone": "GameState.marco(id) (school.milestones no save)",
+		"black_cat_ringue_won": "permanent.black_cat.ringue.<id>.won >= 1 (8b4; o menu_opcoes._requisito_ok precisa do caso novo: até lá a camada não aparece)"
 	}
 }

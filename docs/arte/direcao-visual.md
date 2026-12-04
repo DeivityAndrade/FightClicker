@@ -1665,3 +1665,35 @@ Gerador: `tools/art/make_arte_fase8b3.gd` (headless; `-- --no-assets` só o mock
 - **Placeholder / precisa de pixel artist:** a cidade e as estrelas são ruído; a lua pede relevo à mão; o público é a mesma figura
   repetida (à mão: corpos variados, gente sentada na platibanda, alguém na escada da caixa); as cordas de varal não balançam;
   os ícones de estilo leem fraco em 1x (a faixa principalmente); os retratos são bustos de 32 px por código.
+
+## 43. Fase 8b4 (Ringue da Lua, o campeão: troféus, fita CAMPEÃO, marco do menu, CAPUZ DE VISEIRA EMBAÇADA)
+Gerador: `tools/art/make_arte_fase8b4.gd` (headless; `-- --no-assets` só a prancha). Registro: `python tools/art/manifest_8b4.py`
+(idempotente; também põe a camada `ringue` no `menu/parede.json`). Prancha: `mockups/fase8b4_premios.png`. Textos = Roteirista
+(`docs/fases/fase8b4-textos.md`) nas constantes `TXT_*` [ROT]. **Sem sangue em nenhum prêmio** (o sangue é só do visual do campeão).
+- **Troféus** (44x30, pivô 22,29, no nicho 64x38 em (10,7), a mesma escala e a mesma luz de cima à direita do capacete do Apagão):
+  `trophy_ringue_gancho` = GANCHO DA CÂMARA FRIA: um pedaço do **trilho da câmara fria** num **cavalete de 2 pés** (baixo, largo e
+  simétrico: lê como suporte de balcão, nunca como forca), carrinho no meio e o gancho em S de aço (`st`) pendurado, **geada** em
+  pontos brancos e 3 pingos de gelo `b3`, sobre a tábua de corte clara com marcas de faca e plaquinha de latão.
+  `trophy_ringue_corrente` = CORRENTE DO BALCÃO (raro, troca o normal no mesmo lugar): o mesmo cavalete em **latão polido**, a
+  **corrente de ouro** do carrinho até o gancho de ouro e o resto enrolado na tábua escura com filete de latão, 2 brilhos brancos.
+  A regra da prateleira continua: normal = gasto/frio, raro = polido e dourado.
+- **Chave com o campeão vencido:** sem arte nova para o retrato (é o `portrait_opp_ringue_campeao` do Artista, em vaga+(2,2) no
+  lugar do `???`). Arte nova só a fita **`ui_ringue_slot_champ`** (48x36, em vaga-(6,0), como a VENCIDO): fita de ouro CAMPEÃO com
+  as pontas em V, lua cheia pequena e o carimbo do gato. Pontos: `by_data_id.ringue_lua.champion_art`.
+- **Marco do menu** `menu_item_ringue` (57x69 em **(139,276)**, o espelho do cartaz do Apagão em (444,276); conferido no gerador:
+  0 encostos com 2 px de folga, fora da coluna dos botões, acima do piso y 348; luz do menu já pintada). Mesma família do cartaz do
+  Apagão (papel creme, fita nos cantos, foto com moldura, canto rasgado, agora o da direita): FECHOU O / foto do telhado (lua, caixa-
+  d'água, gambiarra com o gancho pendurado, o vulto de braço erguido na platibanda) / AÇOUGUE / **tarja azul-noite `b0`** com DA LUA
+  em creme (o Apagão tem a tarja vermelha: o Ringue é da noite) e o carimbo vermelho do gato. Requisito novo no `parede.json`:
+  `black_cat_ringue_won` (o `_requisito_ok` do menu precisa do caso; até lá a camada fica escondida, nunca aparece por engano).
+- **CAPUZ DE VISEIRA EMBAÇADA** (prêmio raro, só visual). Uma regra aplicada por código a **todas** as cabeças do vulto (28 folhas
+  da luta + 6 da Ronda, 4 cortes; retrato): a faixa dos olhos (o maior pedaço vermelho ligado do quadro; pontas e nó ficam) recebe
+  um **plástico embaçado** em xadrez de 1 px que mistura o vermelho com a névoa (`r2`→`white/r3`, `r1`→`g3/r2`: a faixa da escola
+  continua aparecendo por trás), a viseira sobe 1 linha por cima do capuz (`b3/g3`) e fecha com o **aro de aço frio `st3`**; o
+  olho que brilha vira branco. Forma, orelhas e contorno iguais aos do capuz aprovado; o rosto continua escondido. Arquivos
+  `<cabeça>_viseira.png` ao lado de cada cabeça (mesmo quadro, pivô e ordem), listados em `layers.head_viseira` de cada folha, e
+  `portrait_vulto_viseira`. Lê na luta e na Ronda em 1x como uma faixa clara com aro (prancha, seção 4). O capuz no prego e o
+  `menu_item_capuz` não mudam.
+- **Placeholder / precisa de pixel artist:** os troféus são montagem por código (à mão: volume do gancho, elos de corrente de
+  verdade, veio da madeira); a viseira é um filtro sobre as cabeças (à mão: reflexo do plástico e a névoa variando no golpe); o
+  cartaz tem foto de 50x22. Tamanhos, pivôs e pontos fixos: trocar o PNG não muda nada no código.

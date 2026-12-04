@@ -1,0 +1,2280 @@
+{
+	"by_data_id": {
+		"opp_ringue_campeao": {
+			"_nota": "Fase 8b4 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = o cutelo (poses em tools/art/poses_8b4.py); a entrada e o momento (folhas maiores 128x136) estão em actions.entrance / actions.transform. Corpo em tools/art/acougueiro_lib.gd. Sangue só no visual dele.",
+			"actions": {
+				"block": "opp_ringue_campeao_block",
+				"chains": "opp_ringue_campeao_chains",
+				"cleaver": "opp_ringue_campeao_cleaver",
+				"dodge": "opp_ringue_campeao_dodge",
+				"entrance": "opp_ringue_campeao_entrance",
+				"fall": "opp_ringue_campeao_fall",
+				"fall_spin": "opp_ringue_campeao_fall_spin",
+				"ground_bottom_idle": "opp_ringue_campeao_ground_bottom_idle",
+				"ground_hit": "opp_ringue_campeao_ground_hit",
+				"ground_punch": "opp_ringue_campeao_ground_punch",
+				"heavy": "opp_ringue_campeao_heavy",
+				"held_clinch": "opp_ringue_campeao_held_clinch",
+				"hit": "opp_ringue_campeao_hit",
+				"hit_body": "opp_ringue_campeao_hit_body",
+				"hit_clinch": "opp_ringue_campeao_hit_clinch",
+				"hit_head": "opp_ringue_campeao_hit_head",
+				"hit_leg": "opp_ringue_campeao_hit_leg",
+				"hit_spin": "opp_ringue_campeao_hit_spin",
+				"hit_up": "opp_ringue_campeao_hit_up",
+				"idle": "opp_ringue_campeao_idle",
+				"jab": "opp_ringue_campeao_jab",
+				"ko": "opp_ringue_campeao_ko",
+				"ko_back": "opp_ringue_campeao_ko_back",
+				"ko_knees": "opp_ringue_campeao_ko_knees",
+				"limp": "opp_ringue_campeao_limp",
+				"limp_heavy": "opp_ringue_campeao_limp_heavy",
+				"signature": "opp_ringue_campeao_cleaver",
+				"tap_out": "opp_ringue_campeao_tap_out",
+				"tired": "opp_ringue_campeao_tired",
+				"transform": "opp_ringue_campeao_transform",
+				"victory": "opp_ringue_campeao_victory"
+			},
+			"color": "st3",
+			"facing": "esquerda",
+			"name_hint": "Dermeval Nogueira",
+			"portrait": "portrait_opp_ringue_campeao",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346.0,
+				318.0
+			],
+			"profile": "FORTE",
+			"scale": 1.2
+		}
+	},
+	"sprites": {
+		"opp_ringue_campeao_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_block.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-84.0
+					],
+					"hand_front": [
+						-13.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-83.0
+					],
+					"hand_front": [
+						-11.0,
+						-79.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-84.0
+					],
+					"hand_front": [
+						-12.0,
+						-80.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'block' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_chains": {
+			"action": "chains",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_chains.png",
+			"fps": 6.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"loop": false,
+			"note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 4 quadros (descem, balançam, assentam); segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2). Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (18 px). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_campeao_cleaver": {
+			"action": "cleaver",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_cleaver.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-22.0,
+						-66.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-52.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-68.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-79.0
+					],
+					"hand_front": [
+						-26.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-79.0
+					],
+					"hand_front": [
+						-26.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-79.0
+					],
+					"hand_front": [
+						-26.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-62.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-66.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro (assinatura): puxa o cutelo do cordão com a mão de trás, ergue ao lado da cabeça e INCLINA A CABEÇA devagar olhando o vulto (pico = quadro 4, segura no 5), guarda o cutelo e volta à guarda. O cutelo é só cena: nunca acerta ninguém, nenhum golpe faz sangue.",
+			"peak_frame": 4.0,
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_dodge.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-71.0
+					],
+					"hand_front": [
+						-14.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-67.0
+					],
+					"hand_front": [
+						-10.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-11.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-72.0
+					],
+					"hand_front": [
+						-16.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_entrance.png",
+			"fps": 3.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"loop": true,
+			"note": "Fase 8b4: ENTRADA do Açougueiro (Dermeval Nogueira): anda devagar no lugar arrastando a corrente com o gancho de carne, o cutelo pendurado na mão, bafo frio saindo da viseira. Loop enquanto o letreiro 'UMA CORRENTE ARRASTA NO ESCURO / E A VISEIRA EMBAÇA A LUA INTEIRA' passa; depois vem actions.transform. Sangue só no visual dele. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_campeao_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-19.0,
+						-55.0
+					],
+					"hand_front": [
+						-24.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-65.0
+					],
+					"hand_front": [
+						-22.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-72.0
+					],
+					"hand_front": [
+						8.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-43.0
+					],
+					"hand_front": [
+						21.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-5.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-12.0
+					],
+					"hand_front": [
+						6.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-15.0
+					],
+					"hand_front": [
+						5.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-21.0
+					],
+					"hand_front": [
+						2.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 10.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-74.0
+					],
+					"hand_front": [
+						-5.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-67.0
+					],
+					"hand_front": [
+						2.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-53.0
+					],
+					"hand_front": [
+						0.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						22.0,
+						-36.0
+					],
+					"hand_front": [
+						7.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						38.0,
+						-14.0
+					],
+					"hand_front": [
+						17.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-7.0
+					],
+					"hand_front": [
+						19.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-10.0
+					],
+					"hand_front": [
+						19.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-7.0
+					],
+					"hand_front": [
+						19.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-7.0
+					],
+					"hand_front": [
+						19.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-7.0
+					],
+					"hand_front": [
+						19.0,
+						-13.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-25.0
+					],
+					"hand_front": [
+						0.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-25.0
+					],
+					"hand_front": [
+						0.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-29.0
+					],
+					"hand_front": [
+						-4.0,
+						-26.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-28.0
+					],
+					"hand_front": [
+						-3.0,
+						-25.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-27.0
+					],
+					"hand_front": [
+						-3.0,
+						-25.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-26.0
+					],
+					"hand_front": [
+						-1.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-25.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						-13.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						-15.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-22.0
+					],
+					"hand_front": [
+						-15.0,
+						-41.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-22.0
+					],
+					"hand_front": [
+						-15.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-23.0
+					],
+					"hand_front": [
+						-12.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-15.0,
+				-41.0
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_heavy.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-74.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-74.0
+					],
+					"hand_front": [
+						-14.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-43.0,
+						-74.0
+					],
+					"hand_front": [
+						-20.0,
+						-77.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-74.0
+					],
+					"hand_front": [
+						-19.0,
+						-77.0
+					]
+				},
+				{
+					"hand_back": [
+						-19.0,
+						-77.0
+					],
+					"hand_front": [
+						-22.0,
+						-71.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-43.0,
+				-74.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-70.0
+					],
+					"hand_front": [
+						-17.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-62.0
+					],
+					"hand_front": [
+						-18.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-59.0
+					],
+					"hand_front": [
+						-18.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-56.0
+					],
+					"hand_front": [
+						-13.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-56.0
+					],
+					"hand_front": [
+						-13.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-59.0
+					],
+					"hand_front": [
+						-18.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-13.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-69.0
+					],
+					"hand_front": [
+						-15.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-73.0
+					],
+					"hand_front": [
+						-8.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-72.0
+					],
+					"hand_front": [
+						-11.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-13.0,
+						-73.0
+					],
+					"hand_front": [
+						-18.0,
+						-71.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-51.0
+					],
+					"hand_front": [
+						-9.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-46.0
+					],
+					"hand_front": [
+						-6.0,
+						-41.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-46.0
+					],
+					"hand_front": [
+						-6.0,
+						-41.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-53.0
+					],
+					"hand_front": [
+						-10.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-64.0
+					],
+					"hand_front": [
+						-16.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-68.0
+					],
+					"hand_front": [
+						-8.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-67.0
+					],
+					"hand_front": [
+						-5.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-70.0
+					],
+					"hand_front": [
+						-8.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-72.0
+					],
+					"hand_front": [
+						-12.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-73.0
+					],
+					"hand_front": [
+						-14.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-72.0
+					],
+					"hand_front": [
+						-7.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-72.0
+					],
+					"hand_front": [
+						-5.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-72.0
+					],
+					"hand_front": [
+						-8.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-73.0
+					],
+					"hand_front": [
+						-12.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-73.0
+					],
+					"hand_front": [
+						-14.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-58.0
+					],
+					"hand_front": [
+						-12.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-58.0
+					],
+					"hand_front": [
+						-12.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-61.0
+					],
+					"hand_front": [
+						-13.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-74.0
+					],
+					"hand_front": [
+						-5.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-67.0
+					],
+					"hand_front": [
+						2.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-67.0
+					],
+					"hand_front": [
+						2.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-67.0
+					],
+					"hand_front": [
+						2.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-67.0
+					],
+					"hand_front": [
+						-6.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-72.0
+					],
+					"hand_front": [
+						-10.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-70.0
+					],
+					"hand_front": [
+						-6.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-69.0
+					],
+					"hand_front": [
+						-4.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-70.0
+					],
+					"hand_front": [
+						-7.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-72.0
+					],
+					"hand_front": [
+						-12.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-17.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_idle.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-22.0,
+						-66.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-67.0
+					],
+					"hand_front": [
+						-29.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-67.0
+					],
+					"hand_front": [
+						-29.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-66.0
+					],
+					"hand_front": [
+						-29.0,
+						-61.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro (substitui o idle do rig): guarda baixa e pesada, punhos nus sujos na altura do peito; respira devagar (o peito sobe 1 px) e solta o bafo frio pela viseira.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_jab.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-13.0,
+						-73.0
+					],
+					"hand_front": [
+						-14.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-73.0
+					],
+					"hand_front": [
+						-37.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-73.0
+					],
+					"hand_front": [
+						-30.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-73.0
+					],
+					"hand_front": [
+						-20.0,
+						-71.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-37.0,
+				-73.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko.png",
+			"fps": 8.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-48.0
+					],
+					"hand_front": [
+						-7.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-40.0
+					],
+					"hand_front": [
+						-7.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						42.0,
+						-56.0
+					],
+					"hand_front": [
+						10.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						47.0,
+						-19.0
+					],
+					"hand_front": [
+						6.0,
+						-4.0
+					]
+				},
+				{
+					"hand_back": [
+						47.0,
+						-18.0
+					],
+					"hand_front": [
+						6.0,
+						-2.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-76.0
+					],
+					"hand_front": [
+						-3.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-77.0
+					],
+					"hand_front": [
+						9.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						35.0,
+						-66.0
+					],
+					"hand_front": [
+						27.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-42.0
+					],
+					"hand_front": [
+						43.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-7.0
+					],
+					"hand_front": [
+						19.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-10.0
+					],
+					"hand_front": [
+						19.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						53.0,
+						-5.0
+					],
+					"hand_front": [
+						19.0,
+						-11.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-2.0,
+						-49.0
+					],
+					"hand_front": [
+						-8.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-38.0
+					],
+					"hand_front": [
+						-8.0,
+						-34.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-24.0
+					],
+					"hand_front": [
+						-7.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-23.0
+					],
+					"hand_front": [
+						-9.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-37.0,
+						-23.0
+					],
+					"hand_front": [
+						-42.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-48.0,
+						-11.0
+					],
+					"hand_front": [
+						-17.0,
+						-7.0
+					]
+				},
+				{
+					"hand_back": [
+						-48.0,
+						-10.0
+					],
+					"hand_front": [
+						-17.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-65.0
+					],
+					"hand_front": [
+						-14.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-65.0
+					],
+					"hand_front": [
+						-14.0,
+						-55.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-61.0
+					],
+					"hand_front": [
+						-10.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-61.0
+					],
+					"hand_front": [
+						-10.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-60.0
+					],
+					"hand_front": [
+						-10.0,
+						-34.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-60.0
+					],
+					"hand_front": [
+						-10.0,
+						-34.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						9.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						11.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						11.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-18.0
+					],
+					"hand_front": [
+						14.0,
+						-6.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_tired.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-60.0
+					],
+					"hand_front": [
+						-18.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-18.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-18.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-60.0
+					],
+					"hand_front": [
+						-18.0,
+						-62.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b4.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_ringue_campeao_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_transform.png",
+			"fps": 6.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 18 px mais LONGE do vulto dentro do quadro; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 a luz volta nele com as correntes penduradas em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id).",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_campeao_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_victory.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						1.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-66.0
+					],
+					"hand_front": [
+						-16.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-66.0
+					],
+					"hand_front": [
+						-16.0,
+						-38.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro vence (substitui o victory do rig): 'fechei o caixa' - o cutelo apoiado no ombro (mão de trás), limpa a mão da frente no avental de cima para baixo, cabeça baixa; no fim levanta a viseira para o vulto e solta o bafo. Cabe no quadro.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"portrait_opp_ringue_campeao": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_campeao.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo frio de câmara fria), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave do Ringue. Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		},
+		"portrait_opp_ringue_campeao_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_campeao_silhouette.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Fase 8b4 (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno de lua em cima e UMA pista: a VISEIRA de câmara fria embaçada com o brilho do olho ('o homem da viseira'). A touca de rede e os ombros enormes dão a forma.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		}
+	}
+}

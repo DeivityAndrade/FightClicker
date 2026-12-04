@@ -40,7 +40,7 @@ const PORTRAIT_BG := {"opp_warmup": ["gr0", "gr1"], "opp_strong": ["r0", "r1"], 
 	"opp_reg_1": ["r0", "st1"], "opp_reg_2": ["g0", "g2"], "opp_reg_3": ["b0", "b2"], "opp_james": ["d1", "y0"],
 	"opp_alley_tire": ["gr0", "gr1"], "opp_alley_bike": ["p0", "p1"], "opp_alley_gate": ["st0", "st1"],
 	"opp_nac_1": ["br1", "y0"], "opp_nac_2": ["gr0", "gr1"], "opp_nac_champ": ["p0", "y0"],
-	"opp_ringue_lobo": ["b0", "b1"], "opp_ringue_vampiro": ["p0", "p1"]}
+	"opp_ringue_lobo": ["b0", "b1"], "opp_ringue_vampiro": ["p0", "p1"], "opp_ringue_campeao": ["st0", "st1"]}
 
 var L
 var P
@@ -238,6 +238,7 @@ const REG_NOTE := {
 	"opp_nac_champ": "Aurélio Soberano 'O Campeão de Todos' (equilibrado, campeão nacional): alto e proporcional, reto, queixo nivelado, grisalho penteado para trás com entradas, barba curta grisalha bem aparada, sem camisa, calção roxo-real com cós dourado, bota preta com cadarço dourado, luvas roxas com listra dourada.",
 	"opp_ringue_lobo": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue.",
 	"opp_ringue_vampiro": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue.",
+	"opp_ringue_campeao": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original.",
 	"opp_james_nac": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola.",
 }
 
@@ -311,6 +312,13 @@ const FITA_LEG := {"x": "ink", "D": "d1", "M": "d2", "w": "white", "r": "r2"}
 const OPPS_NAC := ["opp_nac_1", "opp_nac_2", "opp_nac_champ"]
 const OPPS_RINGUE := ["opp_ringue_lobo", "opp_ringue_vampiro"]   # 8b3 (modo "ringue")
 var RL = null   # ringue_lua_lib.gd (só no modo ringue)
+const OPPS_CAMPEAO := ["opp_ringue_campeao"]   # 8b4 (modo "campeao")
+const RINGUE_ALL := ["opp_ringue_lobo", "opp_ringue_vampiro", "opp_ringue_campeao"]
+var AL = null   # acougueiro_lib.gd (só no modo campeao)
+
+## Biblioteca do corpo de quem é do Ringue da Lua (8b3: ringue_lua_lib; 8b4: acougueiro_lib). Mesma interface.
+func lib_of(oid: String):
+	return AL if oid in OPPS_CAMPEAO else RL
 
 ## ---------------------------------------------------------------- Ronda 2a1: os 3 bandidos do beco (modo "alley")
 ## Cabeças = as dos ladrões da Ronda 1 (make_sprites_ronda.gd TH_HEAD), mesma grade do HEAD_SIDE. C/c/k = gorro/boné,
@@ -686,11 +694,15 @@ func opp_def(oid: String) -> Dictionary:
 		"opp_ringue_vampiro":   # alto e magro, reto, queixo um pouco erguido
 			return {"s": 1.1, "am": 1.0, "lean": -0.5, "head_d": V(1, -1), "neck_k": 1.05, "shk": 1.0, "stance": [1, -1],
 				"toes": false, "fps_k": 0.95, "build": {}}
+		# ---------------- Fase 8b4 (campeão do Ringue). Corpo, cabeça, avental, cutelo e sangue em acougueiro_lib.gd.
+		"opp_ringue_campeao":   # pesado: inclinado para a frente, base baixa e larga, cabeça afundada entre os ombros; devagar
+			return {"s": 1.2, "am": 1.0, "lean": 4.0, "crouch": 3.0, "head_d": V(4, 2), "neck_k": 1.0, "shk": 1.3, "stance": [2, -6],
+				"toes": false, "fps_k": 0.85, "build": {}}
 	return {}
 
 func make_opp_build(oid: String) -> Dictionary:
-	if oid in OPPS_RINGUE:
-		return RL.build_fight(oid)
+	if oid in RINGUE_ALL:
+		return lib_of(oid).build_fight(oid)
 	var d := opp_def(oid)
 	var o: Dictionary = d.build.duplicate()
 	var s: float = d.s
@@ -945,12 +957,12 @@ func gen_fight(oid: String, b: Dictionary, action: String) -> Array:
 			p["after_near_leg"] = func(lib, O: Vector2, ctx: Dictionary) -> void:
 				ctx["b"] = b
 				hook_belt(lib, O, ctx)
-		if oid in OPPS_RINGUE:
-			RL.prep(oid, p, action, i, fs, gpiv)
+		if oid in RINGUE_ALL:
+			lib_of(oid).prep(oid, p, action, i, fs, gpiv)
 		var im: Image = P.fight_frame(b, p, "%s[%d]" % [id, i], fs, gpiv)
 		var hfp: Vector2 = gpiv + p.hf
-		if oid in OPPS_RINGUE:
-			im = RL.post(oid, im)
+		if oid in RINGUE_ALL:
+			im = lib_of(oid).post(oid, im)
 		var idf: int = P.ids[int(hfp.y) * fs.x + int(hfp.x)]
 		if idf != P.NEAR_GLOVE:
 			report.append("AVISO %s[%d]: mão da frente %s não cai na luva (id %d)" % [id, i, str(p.hf), idf])
@@ -979,14 +991,20 @@ func make_portrait(oid: String, b: Dictionary) -> Image:
 	var p := opp_pose(oid, "idle", 0, player_poses("idle")[0])
 	p["hf"] = V(16, -55) * s
 	p["hb"] = V(12, -53) * s
-	if oid in OPPS_RINGUE:   # 8b3: as garras/punhos baixos não entram no recorte; a cabeça é a do bicho
+	if oid in OPPS_CAMPEAO:   # 8b4: guarda baixa dele (os punhos sujos ficam abaixo do queixo, fora do recorte)
+		p["hf"] = V(24, -51) * s
+		p["hb"] = V(18, -55) * s
+		AL.prep(oid, p, "idle", 0, Vector2i(112, 104), V(55, 98))
+	elif oid in OPPS_RINGUE:   # 8b3: as garras/punhos baixos não entram no recorte; a cabeça é a do bicho
 		p["hf"] = V(24, -34) * s if oid == "opp_ringue_lobo" else p.hf
 		p["hb"] = V(18, -38) * s if oid == "opp_ringue_lobo" else p.hb
 		RL.prep(oid, p, "idle", 0, Vector2i(112, 104), V(56, 98))
 	var fr: Image = P.fight_frame(b, p, "retrato " + oid)
-	if oid in OPPS_RINGUE:
-		fr = RL.post(oid, fr)
+	if oid in RINGUE_ALL:
+		fr = lib_of(oid).post(oid, fr)
 	var hc := V(56, 98) + (p.head as Vector2)
+	if oid == "opp_ringue_campeao":   # 8b4: a cabeça é mais alta (touca) e o rosto (viseira) fica à frente da âncora
+		hc += V(2, -1)
 	if oid == "opp_ringue_vampiro":   # 8b3: o rosto dele fica à frente da âncora (franja + nariz); centra o rosto, não a nuca
 		hc += V(3, -1)
 	var crop: Image = fr.get_region(Rect2i(int(hc.x) - 15, int(hc.y) - 13, 32, 32))
@@ -1012,14 +1030,16 @@ func make_silhouette(oid: String) -> Image:
 	L.R(bg, 0, 24, 32, 8, cb[0])
 	L.dither(bg, 0, 28, 32, 4, cb[1], 1)
 	var keep: Array = ["y1", "y2", "y3"] if oid == "opp_ringue_lobo" else ["r0", "r1", "r2", "r3"]
+	if oid == "opp_ringue_campeao":   # 8b4: a pista é a VISEIRA embaçada com o brilho do olho ('o homem da viseira')
+		keep = ["st2", "st3", "white"]
 	var sil: Image = L.blank(32, 32)
 	for y in 32:
 		for x in 32:
 			var c := last_crop.get_pixel(x, y)
 			if c.a < 0.5:
 				continue
-			var nm: String = RL.cn(c)
-			if nm in keep:
+			var nm: String = lib_of(oid).cn(c)
+			if nm in keep and (oid != "opp_ringue_campeao" or x >= 12):   # 8b4: a fivela da alça (atrás) não conta
 				sil.set_pixel(x, y, c)
 			else:
 				var top_edge := y == 0 or last_crop.get_pixel(x, y - 1).a < 0.5
@@ -1650,11 +1670,11 @@ func gen_reacao(oid: String, b: Dictionary, nome: String, rea: Dictionary, base:
 			p["after_near_leg"] = func(lib, O: Vector2, ctx: Dictionary) -> void:
 				ctx["b"] = b
 				hook_belt(lib, O, ctx)
-		if oid in OPPS_RINGUE:
-			RL.prep(oid, p, nome, i, fs, gpiv)
+		if oid in RINGUE_ALL:
+			lib_of(oid).prep(oid, p, nome, i, fs, gpiv)
 		var im: Image = P.fight_frame(b, p, "%s_%s[%d]" % [oid, nome, i], fs, gpiv)
-		if oid in OPPS_RINGUE:
-			im = RL.post(oid, im)
+		if oid in RINGUE_ALL:
+			im = lib_of(oid).post(oid, im)
 		_check_bounds(im, oid + "_" + nome, i)
 		im.flip_x()
 		frames.append(im)
@@ -2153,6 +2173,69 @@ func run_ringue(args: Array) -> void:
 	f.close()
 	print("ok ringue: %d entradas" % entradas.size())
 
+# ================================================================ Fase 8b4: o CAMPEÃO do Ringue da Lua (modo "campeao")
+## Uso: ... make_sprites_elenco.gd -- <saida> <antigos> campeao <exp_golpes> <exp_7a1> <exp_7b1> <exp_8a1> <exp_8b4>
+##          <golpes_8a1_adv.json> <golpes_8b4_adv.json>
+## Igual ao modo ringue, só para Dermeval Nogueira "O Açougueiro" (opp_ringue_campeao): as 9 ações do rig, as 16 reações
+## de sempre e as poses do golpes_8b4_adv.json (acoug_idle -> idle, acoug_victory -> victory, cleaver = assinatura). O
+## corpo vem de acougueiro_lib.gd. Grava <saida>/opponents/..., retrato, silhueta e <saida>/fase8b4_campeao.json (quem
+## registra é manifest_8b4_campeao.py). A entrada e o "momento" (folhas maiores) são do make_sprites_fase8b4.gd.
+const CAMPEAO_INFO := {"name_hint": "Dermeval Nogueira", "profile": "FORTE", "color": "st3", "frame": "ui_portrait_frame"}
+const CAMPEAO_NOTA := "Fase 8b4 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = o cutelo (poses em tools/art/poses_8b4.py); a entrada e o momento (folhas maiores 128x136) estão em actions.entrance / actions.transform. Corpo em tools/art/acougueiro_lib.gd. Sangue só no visual dele."
+
+func run_campeao(args: Array) -> void:
+	var base: String = get_script().resource_path.get_base_dir()
+	AL = load(base + "/acougueiro_lib.gd").new(L, P, ROOT)
+	var listas := []
+	for i in range(3, 8):
+		listas.append(JSON.parse_string(FileAccess.get_file_as_string(args[i])))
+	var src8: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[8])) as Dictionary).reactions
+	var srcN: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[9])) as Dictionary).reactions
+	var entradas := {}
+	var by := {}
+	for oid in OPPS_CAMPEAO:
+		var b := make_opp_build(oid)
+		var acoes := {}
+		var newf := {}
+		for a in ACTIONS:
+			var id: String = oid + "_" + a
+			REG[id] = reg_entry(oid, a)
+			REG[id]["note"] = str(REG[id].note).replace("Fase 8a1.", "Fase 8b4.")
+			var fr := gen_fight(oid, b, a)
+			save_sheet(out_dir + res_to_rel(spr(id).file), id, fr)
+			entradas[id] = REG[id]
+			acoes[a] = id
+		for li in 5:
+			var sx: Dictionary = {}
+			if li == 3:
+				sx = src8
+			elif li == 4:
+				sx = srcN
+			reg_reacoes(oid, b, listas[li], sx, entradas, acoes, newf)
+		for id in entradas:
+			if str(id).begins_with(oid + "_"):
+				entradas[id]["note"] = str(entradas[id].get("note", "")).replace("Fase 8a1.", "Fase 8b4.")
+		var por := make_portrait(oid, b)
+		por.save_png(out_dir + "opponents/portrait_%s.png" % oid)
+		make_silhouette(oid).save_png(out_dir + "opponents/portrait_%s_silhouette.png" % oid)
+		var ps: Dictionary = (M.sprites["portrait_opp_ringue_lobo_silhouette"] as Dictionary).duplicate(true)
+		ps["file"] = "res://assets/sprites/opponents/portrait_%s_silhouette.png" % oid
+		ps["note"] = "Fase 8b4 (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno de lua em cima e UMA pista: a VISEIRA de câmara fria embaçada com o brilho do olho ('o homem da viseira'). A touca de rede e os ombros enormes dão a forma."
+		entradas["portrait_%s_silhouette" % oid] = ps
+		var pe: Dictionary = (M.sprites["portrait_" + REG_TEMPLATE] as Dictionary).duplicate(true)
+		pe["file"] = "res://assets/sprites/opponents/portrait_%s.png" % oid
+		pe["facing"] = "direita"
+		pe["note"] = "Retrato 32x32 (recorte do próprio sprite de luta, fundo frio de câmara fria), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave do Ringue. " + REG_NOTE[oid]
+		entradas["portrait_" + oid] = pe
+		acoes["signature"] = oid + "_cleaver"
+		by[oid] = {"actions": acoes, "portrait": "portrait_" + oid, "portrait_frame": CAMPEAO_INFO.frame, "pos": [346, 318],
+			"facing": "esquerda", "name_hint": CAMPEAO_INFO.name_hint, "profile": CAMPEAO_INFO.profile, "color": CAMPEAO_INFO.color,
+			"scale": float(opp_def(oid).s), "_nota": CAMPEAO_NOTA}
+	var f := FileAccess.open(out_dir + "fase8b4_campeao.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"sprites": entradas, "by_data_id": by}, "	"))
+	f.close()
+	print("ok campeao: %d entradas" % entradas.size())
+
 # ================================================================ main
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -2174,6 +2257,11 @@ func _init() -> void:
 		return
 	if args.size() > 9 and args[2] == "alley":
 		run_alley(args)
+		_write_report()
+		quit()
+		return
+	if args.size() > 9 and args[2] == "campeao":
+		run_campeao(args)
 		_write_report()
 		quit()
 		return

@@ -438,7 +438,105 @@
 					"id": "opp_ringue_campeao",
 					"step": 3,
 					"hidden": true,
-					"_doc": "8b4. Nesta fase so o cartao '???' (ringue_champ_hidden) e a ficha fechada (VENCA {anterior} PRIMEIRO). Sem atributos: nao luta."
+					"_doc": "8b4 (docs/fases/fase8b4-design.md). O ACOUGUEIRO. Valores do Designer ja gravados; 'hidden' fica true ate o Programador ligar a 8b4 (ai vira false e o campeao luta). Sem sangue em golpe: so no visual dele.",
+					"approach": {
+						"id": "ringue_campeao",
+						"name": "ringue_occ_campeao",
+						"spot": "telhado_corrente",
+						"gap_min": 0.9,
+						"gap_max": 1.4,
+						"warn_s": 0.38,
+						"look_s": 1.9,
+						"fake_warn": 0.3
+					},
+					"name": "ringue_campeao_name",
+					"nickname": "ringue_campeao_nick",
+					"anon": "ringue_campeao_anon",
+					"profile": "FORTE",
+					"strength": 2770000000,
+					"agility": 1540000000,
+					"endurance": 3390000000,
+					"passive": {
+						"id": "adv_acougueiro",
+						"guard": {
+							"rounds": 1,
+							"taken_mult": 0.6
+						},
+						"locks": {
+							"fast_hands": {
+								"ko_per_streak": 0.5,
+								"ko_cap": 0.5
+							},
+							"counter_punch": {
+								"ko_per_charge": 0.5,
+								"ko_cap": 0.5
+							},
+							"submission": {
+								"sub_base": 0.5,
+								"sub_cap": 0.5
+							},
+							"top_control": {
+								"td_base": 0.5,
+								"td_cap": 0.5
+							},
+							"shin": {
+								"spin_ko": 0.5
+							},
+							"thai_clinch": {
+								"clinch_base": 0.5,
+								"clinch_cap": 0.5
+							}
+						}
+					},
+					"_doc_passive": "So pecas que ja existem: a guarda do Blindado (1o round, 60% do dano) + as travas do Campeao nacional (adv_champion, metade de cada jeito). O motor ja le guard e locks juntos.",
+					"challenge": {
+						"type": "clean_win",
+						"min_life": 0.8,
+						"text": "ringue_ch_campeao"
+					},
+					"dossier": {
+						"portrait": "ringue_campeao_portrait",
+						"rap_sheet": "ringue_campeao_rap",
+						"headline": "ringue_campeao_headline",
+						"witness": "ringue_campeao_witness"
+					},
+					"clipping": "ringue_campeao_clipping",
+					"entrance_banner": "ringue_campeao_entrance",
+					"transform_line": "ringue_campeao_transform",
+					"win_line": "ringue_campeao_win",
+					"lose_line": "ringue_campeao_lose",
+					"blackout": {
+						"after_round": 1,
+						"dark_s": 1.2,
+						"visual_only": true,
+						"chains": true,
+						"closer": true
+					},
+					"_doc_blackout": "O 'momento' (so apresentacao, como o apagao do Apagao): na virada do round 1, se a luta nao acabou, a luz apaga dark_s, as correntes com gancho descem e ele volta mais perto. Nao muda evento, sorteio, dano nem chance.",
+					"trophy": {
+						"id": "ringue_gancho",
+						"slot": 1,
+						"sprite": "trophy_ringue_gancho",
+						"sprite_rare": "trophy_ringue_corrente",
+						"name": "trophy_ringue_name",
+						"name_rare": "trophy_ringue_rare_name"
+					},
+					"press_title": "press_title_ringue",
+					"menu_layer": "ringue",
+					"hood_variant": {
+						"id": "capuz_viseira",
+						"sprite_suffix": "viseira",
+						"text": "ringue_hood_viseira"
+					},
+					"osmar_lines": {
+						"win": 7,
+						"challenge": 8
+					},
+					"james_line": {
+						"line": "rival_jr_ringue",
+						"clipping_headline": "ringue_james_headline",
+						"clipping_source": "ringue_james_source"
+					}
 				}
 			]
 		}
