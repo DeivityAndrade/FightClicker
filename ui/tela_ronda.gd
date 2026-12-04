@@ -95,6 +95,7 @@ static func retangulo(a: Array) -> Rect2:
 
 
 func abrir(info_: Dictionary) -> void:
+	CapuzViseira.esquecer()  # 8b4
 	info = info_
 	_alley = str(info_.get("night", "")) in ["alley", "ringue"]  # 8b3: o Ringue é a mesma noite da briga
 	position = Vector2.ZERO

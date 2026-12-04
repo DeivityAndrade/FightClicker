@@ -15,6 +15,7 @@ const LINHAS_POR_COLUNA := 6
 const ALT_LINHA := 18.0
 const PASSO_LINHA := 24.0
 const LARG_VALOR := 119.0
+const CAPUZ_CAMPO := "hood"  # 8b4: a linha CAPUZ (VISEIRA | COMUM); lê e grava pelo CapuzViseira, não pelo rascunho
 
 var sfx: Sfx
 var _origem := Vector2.ZERO
@@ -37,6 +38,8 @@ func abrir_com() -> void:
 		var k := str(l.get("kind", ""))
 		if k != "" and (l.get("opcoes", []) as Array).size() > 1:
 			ativos.append(l)
+	if CapuzViseira.ganhou():  # 8b4: quem cumpriu o desafio do campeão liga/desliga o CAPUZ DE VISEIRA (do vulto; não é estilo de discípulo)
+		ativos.append({"field": CAPUZ_CAMPO, "label": "disc_label_hood", "kind": "text", "chips": 0, "opcoes": [CapuzViseira.VARIANTE, "plain"], "apagada": false})
 	var linhas := 1 + ativos.size()  # nome + campos
 	var colunas := ceili(float(linhas) / float(LINHAS_POR_COLUNA))
 	var linhas_col := mini(linhas, LINHAS_POR_COLUNA)
@@ -207,6 +210,11 @@ func _linha_apagada(campo: String) -> bool:
 
 
 func _trocar(campo: String, passo: int) -> void:
+	if campo == CAPUZ_CAMPO:
+		sfx.foco()
+		CapuzViseira.definir(not CapuzViseira.ligado())
+		_atualizar()
+		return
 	var ids: Array = GameState.disciples.opcoes_ativas(campo)
 	if ids.is_empty() or _linha_apagada(campo):
 		return
@@ -240,6 +248,9 @@ func _atualizar() -> void:
 		apagadas[str(l.field)] = bool(l.apagada)
 	for c in _campos:
 		var campo := str(c.campo)
+		if campo == CAPUZ_CAMPO:
+			_atualizar_capuz(c)
+			continue
 		var ids: Array = GameState.disciples.opcoes_ativas(campo)
 		var atual := str(look.get(campo, ""))
 		var pos := ids.find(atual) + 1
@@ -281,6 +292,22 @@ func _atualizar() -> void:
 			UiTema.escurecer(b, not apagada)
 	if _previa != null:
 		_previa.texture = DiscVisual.textura("fighter_idle_disc_layered", look)
+
+
+## 8b4: a linha CAPUZ: VISEIRA (ligado, com o gato dourado da marca rara) ou COMUM.
+func _atualizar_capuz(c: Dictionary) -> void:
+	var liga := CapuzViseira.ligado()
+	var cont: Label = c.contador
+	var gato: TextureRect = c.gato
+	var nome := UiTema.txt("disc_opt_hood_viseira", "VISEIRA") if liga else UiTema.txt("disc_opt_hood_plain", "COMUM")
+	var extra := 12.0 if liga else 0.0
+	gato.visible = liga
+	gato.texture = UiTema.textura("icon_region_black_cat_9_gold")
+	gato.position.y = UiTema.y_imagem(Rect2(0, 0, 1, ALT_LINHA), 9.0)
+	var gx := roundf((LARG_VALOR - UiTema.largura_visivel(nome) - extra) / 2.0)
+	gato.position.x = gx
+	cont.text = nome
+	cont.position = Vector2(gx + extra, UiTema.y_texto(Rect2(0, 0, 1, ALT_LINHA)))
 
 
 func _confirmar() -> void:

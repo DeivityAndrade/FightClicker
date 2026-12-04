@@ -41,7 +41,7 @@ func _linhas(sobe: bool) -> Array:
 			if manchete != "":
 				var n3 := _linhas_de(manchete)
 				r.append({"h": 9.0 * float(n3) + 8.0, "f": func(y: float) -> void: _texto(manchete, UiTema.G3, y, n3)})
-		if bool(p.get("boss", false)):
+		if bool(p.get("boss", false)) or str(p.get("trophy_new", "")) != "" or bool(p.get("hood_new", false)):  # 8b4: o campeão do Ringue também dá troféu, título e capuz
 			r.append_array(_linhas_chefe())
 		if bool(p.get("challenge_done", false)):
 			r.append({"h": 19.0, "f": func(y: float) -> void: _faixa_desafio(y)})
@@ -70,12 +70,19 @@ func _linhas_chefe() -> Array:
 	var trofeu := str(p.get("trophy_new", ""))
 	if trofeu != "":
 		var spr := ""
+		var meu := _id_do_trofeu()
+		var nome_t := ""
 		for t in GameState.esconderijo().get("trophies", []):
-			if str(t.get("state", "empty")) != "empty":
+			if str(t.get("state", "empty")) != "empty" and (str(t.get("id", "")) == meu or spr == ""):  # 8b4: o do id novo (a prateleira tem 2 lugares ocupados)
 				spr = str(t.get("sprite", ""))
+				nome_t = str(t.get("name", "")).to_upper()
+				if meu != "" and str(t.get("id", "")) == meu:
+					break
 		if spr != "" and not UiTema.sprite(spr).is_empty():
 			r.append({"h": UiTema.tamanho_quadro(spr).y + 4.0, "f": func(y: float) -> void: _capacete(spr, y)})
-	for k in ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line"]:
+			if nome_t != "" and meu != "":  # 8b4: o nome do troféu do Ringue embaixo dele
+				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(nome_t, UiTema.Y2, y)})
+	for k in ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line", "menu_mark_text", "hood_line"]:
 		var tx := str(p.get(k, "")).to_upper()
 		if tx == "":
 			continue
@@ -85,6 +92,16 @@ func _linhas_chefe() -> Array:
 	if not r.is_empty():
 		r.append({"h": 4.0, "f": func(_y: float) -> void: pass})  # ar entre o bloco do chefe e as bolinhas da lenda
 	return r
+
+
+## 8b4: o id do troféu do lutador desta noite (o campeão do Ringue tem o dele no ronda.json); "" = o do chefe do beco.
+func _id_do_trofeu() -> String:
+	if str(_premio.get("night", "")) != "ringue":
+		return ""
+	for b in (GameState.ronda_cfg.noites.get("ringue", {}).get("fighters", []) as Array):
+		if str(b.id) == str(_premio.get("fighter", "")) and b.get("trophy", {}) is Dictionary:
+			return str((b.trophy as Dictionary).get("id", ""))
+	return ""
 
 
 func _capacete(spr: String, y: float) -> void:

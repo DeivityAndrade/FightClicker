@@ -69,6 +69,14 @@ var _t := 0.0
 var _opp_id := ""
 var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena do beco; nada vai para a carreira)
 var _ringue := false  # 8b3: a noite é o Ringue da Lua (`night == "ringue"`; também conta como `_alley`): arena do telhado, entrada com transformação
+var _mm_ativo := false  # 8b4: o "momento" do campeão (a luz apaga, as correntes descem, ele volta mais perto); só visual
+var _mm_id := 0
+var _mm_ov: AnimSprite  # a folha `transform` do campeão (o momento), por cima do véu
+var _mm_chains: AnimSprite  # as correntes (`chains`) atrás dele
+var _mm_veu: ColorRect
+var _mm_cone: Polygon2D
+var _mm_final := Vector2.ZERO
+const MOMENTO_RECUO := 18.0  # px: ele começa 18 px mais longe e, depois do momento, luta mais perto (a folha `transform` já desenha assim)
 var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
 var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
 var _rg_arte: Dictionary = {}
@@ -220,7 +228,7 @@ func _montar(opp_id: String) -> void:
 	_opp_icone = null
 	_opp_sinais.clear()
 	_tween_sinais.clear()
-	_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"
+	_guarda_fechada = _guarda_do_adv()
 	_streak_ant = 0
 	_pre = ""
 	_pre_t = 0.0
@@ -294,6 +302,8 @@ func _montar(opp_id: String) -> void:
 
 	var pos_j := _vetor(lay.get("player_pos", [296, 318]))
 	var pos_o := _vetor(lay.get("opponent_pos", [346, 318]))
+	if _e_momento():
+		pos_o += Vector2(MOMENTO_RECUO, 0)  # 8b4: o campeão começa mais longe; o momento o traz para o lugar de sempre
 	_l.append(_novo_lutador(0, pos_j, 1.0))
 	_l.append(_novo_lutador(1, pos_o, _escala_opp))
 	_montar_telao(lay)
@@ -438,8 +448,13 @@ func _montar_letreiros_2() -> void:
 
 
 ## Nome do ícone 9x9 da passiva dele (aberta = a chapa aberta do Blindado depois dos 5,33 s).
+## 8b4: o adversário tem a guarda do 1º round (o Blindado; o Açougueiro soma essa guarda com as travas do Campeão).
+func _guarda_do_adv() -> bool:
+	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro"]
+
+
 func _icone_passiva_adv(aberta: bool) -> String:
-	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("opp_passives", {}).get(str(_opp_pass.get("id", "")), {})
+	var info: Dictionary = UiTema.info_passiva_adv(str(_opp_pass.get("id", "")))
 	if aberta and str(info.get("icon_open_9", "")) != "":
 		return str(info.get("icon_open_9", ""))
 	return str(info.get("icon_9", ""))
@@ -449,7 +464,7 @@ func _icone_passiva_adv(aberta: bool) -> String:
 func _montar_sinais_adversario() -> void:
 	if _opp_pass.is_empty():
 		return
-	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("opp_passives", {}).get(str(_opp_pass.get("id", "")), {})
+	var info: Dictionary = UiTema.info_passiva_adv(str(_opp_pass.get("id", "")))
 	var nomes := {"block": str(info.get("signal", "")), "closed": str(info.get("signal_closed", "")), "open": str(info.get("signal_open", ""))}
 	for chave in nomes:
 		var nome := str(nomes[chave])
@@ -566,7 +581,7 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var pf: Array = lay.get("player_portrait_frame", [6, 6])
 	var quadro_j := UiTema.textura_rect(hud, "c_retrato_moldura", float(pf[0]), float(pf[1]))
 	if _alley:  # o vulto: retrato sem rosto e nome escondido
-		UiTema.textura_rect(quadro_j, str(by.get(str(_arte_noite.get("vulto", "vulto_fight")), {}).get("portrait", "portrait_vulto")), 2, 2)
+		UiTema.textura_rect(quadro_j, CapuzViseira.retrato(str(by.get(str(_arte_noite.get("vulto", "vulto_fight")), {}).get("portrait", "portrait_vulto"))), 2, 2)
 	else:
 		UiTema.textura_rect(quadro_j, UiTema.nome_retrato_jogador(), 2, 2).texture = UiTema.textura_disc(UiTema.nome_retrato_jogador())  # o retrato fica dentro da moldura
 	var pn: Array = lay.get("player_name", [46, 6])
@@ -820,6 +835,7 @@ func _cor_tatica(nome_cor: String) -> Color:
 
 ## Começa a animação da luta decidida (formato de `GameState.lutar()`).
 func iniciar(dados: Dictionary) -> void:
+	CapuzViseira.esquecer()  # 8b4: o capuz de viseira (liga/desliga) vale desde o primeiro quadro
 	luta = dados
 	finalizada = false
 	_alley = str(dados.get("night", "")) in ["alley", "ringue"]
@@ -860,6 +876,7 @@ func _agendar_tudo() -> void:
 	var res: Dictionary = luta.result
 	_combo = 0
 	_agendar_apagao()
+	_agendar_momento()
 	# Abertura: "1º ROUND", depois "LUTEM!" com o sino.
 	_cue(-intro + 0.05, func() -> void:
 		_texto_banner(UiTema.txt("fight_round", "{n}º ROUND", {"n": 1}), UiTema.WHITE, 2)
@@ -1571,6 +1588,149 @@ func _agendar_apagao() -> void:
 	_cue(t + dur, func() -> void: _apagar(false))
 
 
+## 8b4: o campeão do Ringue tem `blackout.chains` (o momento é a folha `transform` + `chains`; só visual).
+func _e_momento() -> bool:
+	var b: Variant = luta.get("blackout", {})
+	return _ringue and b is Dictionary and bool((b as Dictionary).get("chains", false))
+
+
+## O momento: na virada do round (`blackout.t`, ou `after_round` x duração do round) a luz apaga por `dark_s`: as correntes descem atrás
+## dele, a arena escurece nos quadros 1 a 4, a luz volta SÓ nele no quadro 5 e ele luta mais perto. Não mexe em evento nem em resultado.
+func _agendar_momento() -> void:
+	if not _e_momento():
+		return
+	var b: Dictionary = luta.blackout
+	var folha := _nome(1, "transform")
+	if UiTema.sprite(folha).is_empty():
+		return
+	var t := float(b.get("t", float(b.get("after_round", 1)) * float(GameState.lutas.combate.round_length)))
+	var res: Dictionary = luta.result
+	var fim_real := float(res.t_ko) if bool(res.ko) else float(res.t_end)
+	if t >= fim_real - 0.5:
+		return  # a luta acaba antes: ele fica onde estava (quase ninguém perde o momento)
+	var dur := maxf(float(b.get("dark_s", 1.2)), 0.4)
+	_cue(t, func() -> void: _momento_comeca(dur))
+
+
+func _mm_vivo(id: int) -> bool:
+	return _mm_ativo and id == _mm_id
+
+
+func _momento_comeca(dur: float) -> void:
+	_mm_id += 1
+	var id := _mm_id
+	_mm_ativo = true
+	var q := dur / 5.0  # 1 quadro da folha: escuro nos quadros 1 a 5 = dark_s
+	var l: Dictionary = _l[1]
+	_mm_final = (l.base as Vector2) - Vector2(MOMENTO_RECUO, 0)
+	(l.spr as AnimSprite).visible = false
+	var folha := _nome(1, "transform")
+	var n := int(UiTema.sprite(folha).get("frames", 8))
+	_mm_ov = AnimSprite.new()
+	_mm_ov.definir(folha)
+	_mm_ov.position = _mm_final
+	_mm_ov.z_index = 365  # acima do véu (360): o quadro aceso é dele
+	_mundo.add_child(_mm_ov)
+	var seq: Array = []
+	for k in n:
+		seq.append(k)
+	_mm_ov.tocar(seq, 1.0 / q, false, func() -> void: _momento_fim(id))
+	sfx.por_id("chain_creak", 0.9)
+	_mm_veu = ColorRect.new()
+	_mm_veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mm_veu.color = Color(0.02, 0.03, 0.08, 0.0)
+	_mm_veu.size = TELA
+	_mm_veu.z_index = 360
+	_mundo.add_child(_mm_veu)
+	# quadro 1: a luz apaga (véu), as correntes começam a descer, ele já está no lugar novo (a folha desenha o resto)
+	_apos(q, func() -> void:
+		if not _mm_vivo(id):
+			return
+		create_tween().tween_property(_mm_veu, "color:a", 0.82, 0.08)
+		_tremer(1, 0.15)
+		_mm_posicionar()
+		var cf := _nome(1, "chains")
+		if not UiTema.sprite(cf).is_empty():
+			_mm_chains = AnimSprite.new()
+			_mm_chains.definir(cf)
+			_mm_chains.position = _mm_final
+			_mm_chains.z_index = 364
+			_mundo.add_child(_mm_chains)
+			var nc := int(UiTema.sprite(cf).get("frames", 4))
+			var sc: Array = []
+			for k in nc:
+				sc.append(k)
+			_mm_chains.tocar(sc, float(nc) / (2.0 * q), false))
+	# quadro 5: a luz volta só nele (um facho) e a folha traz as próprias correntes penduradas
+	_apos(5.0 * q, func() -> void:
+		if not _mm_vivo(id):
+			return
+		if _mm_chains != null:
+			_mm_chains.visible = false
+		_mm_cone = Polygon2D.new()
+		_mm_cone.polygon = PackedVector2Array([Vector2(_mm_final.x - 7.0, 0), Vector2(_mm_final.x + 7.0, 0),
+			Vector2(_mm_final.x + 50.0, _mm_final.y + 2.0), Vector2(_mm_final.x - 50.0, _mm_final.y + 2.0)])
+		_mm_cone.color = Color(1.0, 0.96, 0.8, 0.16)
+		_mm_cone.z_index = 362
+		_mundo.add_child(_mm_cone)
+		sfx.por_id("lamp_hum", 0.5))
+	# quadro 6: a luz da arena volta
+	_apos(6.0 * q, func() -> void:
+		if not _mm_vivo(id):
+			return
+		_mm_luz_volta())
+
+
+## Chama `fn` daqui a `seg` (preso a esta tela: se ela fechar antes, nada roda).
+func _apos(seg: float, fn: Callable) -> void:
+	var tw := create_tween()
+	tw.tween_interval(seg)
+	tw.tween_callback(fn)
+
+
+func _mm_posicionar() -> void:
+	var l: Dictionary = _l[1]
+	l.base = _mm_final
+	(l.spr as AnimSprite).position = _mm_final
+	_ajustar_sombra(1)
+
+
+func _mm_luz_volta() -> void:
+	if _mm_veu != null and is_instance_valid(_mm_veu):
+		create_tween().tween_property(_mm_veu, "color:a", 0.0, 0.2)
+	if _mm_cone != null and is_instance_valid(_mm_cone):
+		_mm_cone.queue_free()
+		_mm_cone = null
+
+
+func _momento_fim(id: int) -> void:
+	if not _mm_vivo(id):
+		return
+	_mm_ativo = false
+	_mm_posicionar()
+	_mm_luz_volta()
+	var lixo: Array = [_mm_ov, _mm_chains]
+	_mm_ov = null
+	_mm_chains = null
+	for n in lixo:
+		if n != null and is_instance_valid(n):
+			(n as Node).queue_free()
+	var veu := _mm_veu
+	if veu != null and is_instance_valid(veu):
+		var tw_veu := veu.create_tween()  # preso ao próprio véu: some com ele, sem lambda solta
+		tw_veu.tween_interval(0.35)
+		tw_veu.tween_callback(veu.queue_free)
+	_mm_veu = null
+	(_l[1].spr as AnimSprite).visible = true
+	_repouso(1)
+
+
+## Clique, espaço ou ESC segurado durante o momento: pula (a luz volta e ele já fica no lugar novo).
+func _pular_momento() -> void:
+	if _mm_ativo:
+		_momento_fim(_mm_id)
+
+
 func _apagar(escuro: bool) -> void:
 	var fundo := _arena_pre + "_dark_bg"
 	if _bg_spr != null and not UiTema.sprite(fundo).is_empty():
@@ -1618,7 +1778,7 @@ func _esp_definir(n: int) -> void:
 	_esp_cheio.modulate = Color.WHITE
 	_esp_cheio.color = UiTema.Y1 if n < GameState.lutas.golpes_especial - 1 else UiTema.Y2
 	_tween_esp = create_tween()
-	_tween_esp.tween_property(_esp_cheio, "size:x", alvo_w, 0.12)
+	_tween_esp.tween_method(func(v: float) -> void: _esp_cheio.size.x = roundf(v), _esp_cheio.size.x, alvo_w, 0.12)  # largura sempre inteira (pixel art)
 	_esp_rotulo.text = ""
 
 
@@ -2158,6 +2318,9 @@ func _iniciar_entrada_ringue(dados: Dictionary) -> void:
 
 
 func _iniciar_transformacao() -> void:
+	if _e_momento():  # 8b4: o campeão não se transforma (a folha `transform` é o momento da luta): segue a entrada e fala
+		_rg_pico()
+		return
 	var folha_t := str(_rg_arte.get("transform", ""))
 	if _rg_ov == null or folha_t == "" or UiTema.sprite(folha_t).is_empty():
 		_rg_pico()
@@ -2213,8 +2376,11 @@ func _rg_terminar() -> void:
 	_rg_fase = "fim"
 	if _pre == "ringue":  # sem balão: a entrada acaba aqui (com balão, o `_fim_falas` já soltou o relógio)
 		_pre = ""
-		_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"
+		_guarda_fechada = _guarda_do_adv()
 		_soltar_gesto()
+	if _e_momento():  # 8b4: sem quadros de transformação a terminar: entrega o lugar ao idle
+		_rg_entregar()
+		return
 	var folha_t := str(_rg_arte.get("transform", ""))
 	var s := UiTema.sprite(folha_t)
 	var n := int(s.get("frames", 1))
@@ -2248,7 +2414,7 @@ func _pular_entrada_ringue() -> void:
 		_rg_tween.kill()
 	_rg_fase = "fim"
 	_rg_entregar()
-	_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"
+	_guarda_fechada = _guarda_do_adv()
 	_soltar_gesto()
 
 
@@ -2412,7 +2578,7 @@ func _fim_falas() -> void:
 		_pre = ""
 		if _rg_fase == "pico":
 			_rg_terminar()  # 8b3: o balão da transformação fechou: a folha termina e entrega o lugar ao idle
-		_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"  # J3: volta à guarda fechada, a passiva anunciada sem texto
+		_guarda_fechada = _guarda_do_adv()  # J3: volta à guarda fechada, a passiva anunciada sem texto
 		if str(_l[1].estado) == "idle":
 			_repouso(1)
 		_soltar_gesto()
@@ -2481,7 +2647,9 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _clique_geral() -> void:
-	if _pre == "ringue":
+	if _mm_ativo:
+		_pular_momento()
+	elif _pre == "ringue":
 		_pular_entrada_ringue()
 	elif _pre == "letreiro":
 		_finalizar_letreiro()
@@ -2495,10 +2663,10 @@ func _input(event: InputEvent) -> void:
 	if not ativa or not visible or not (event is InputEventKey):
 		return
 	var ek := event as InputEventKey
-	if ek.keycode == KEY_SPACE and ek.pressed and not ek.echo and (_pre != "" or _falando_apresentacao()):
+	if ek.keycode == KEY_SPACE and ek.pressed and not ek.echo and (_pre != "" or _falando_apresentacao() or _mm_ativo):
 		_clique_geral()
 		get_viewport().set_input_as_handled()
-	elif ek.keycode == KEY_ESCAPE and (_pre != "" or _falando_apresentacao()):
+	elif ek.keycode == KEY_ESCAPE and (_pre != "" or _falando_apresentacao() or _mm_ativo):
 		if ek.pressed and not ek.echo:
 			_esc_segurando = true
 			_esc_t = 0.0
@@ -2526,6 +2694,7 @@ func _tick_esc(delta: float) -> void:
 			_finalizar_letreiro()
 		if _pre == "entrada":
 			_finalizar_entrada()
+		_pular_momento()
 		_encerrar_falas()
 
 # --- Efeitos ---

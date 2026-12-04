@@ -12,6 +12,7 @@ static var _paleta: Dictionary = {}
 
 
 static func limpar() -> void:
+	CapuzViseira.esquecer()
 	_cache.clear()
 	_paleta = {}
 
@@ -27,7 +28,8 @@ static func textura(nome: String, look: Dictionary, simbolo: bool = false) -> Te
 	var faixa := str(look.get("headband", "none"))
 	var meiao := str(look.get("socks", "none"))
 	var marca := GameState.patrocinio_estado == "signed"  # 8a2: a marca do patrocinador no calção (só com o contrato assinado)
-	var chave := "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s" % [nome, look.get("skin", ""), look.get("hair_color", ""), look.get("shorts_color", ""),
+	var viseira := CapuzViseira.e_folha_do_vulto(nome) and cam.get("head_viseira", {}) is Dictionary and not (cam.get("head_viseira", {}) as Dictionary).is_empty() and CapuzViseira.ligado()  # 8b4: troca só o corte da cabeça
+	var chave := "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s" % ["vis" if viseira else "-", nome, look.get("skin", ""), look.get("hair_color", ""), look.get("shorts_color", ""),
 		estilo, top, look.get("top_color", ""), faixa, look.get("headband_color", ""), meiao, "sym" if simbolo else "-", "pat" if marca else "-"]
 	if _cache.has(chave):
 		return _cache[chave]
@@ -60,7 +62,8 @@ static func textura(nome: String, look: Dictionary, simbolo: bool = false) -> Te
 					if marca:
 						_remendo(base, s)  # o remendo fica na base: a máscara da frente (braço, luva) passa por cima dele
 					saida = _copia(base)
-				var cortes: Dictionary = cam.get("head", {}) if cam.get("head", {}) is Dictionary else {}
+				var chave_cabeca := "head_viseira" if viseira else "head"
+				var cortes: Dictionary = cam.get(chave_cabeca, {}) if cam.get(chave_cabeca, {}) is Dictionary else {}
 				var caminho := str(cortes.get(estilo, ""))
 				if caminho == "" and not cortes.is_empty():
 					caminho = str(cortes.values()[0])

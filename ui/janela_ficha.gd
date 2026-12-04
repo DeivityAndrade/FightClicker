@@ -40,7 +40,7 @@ func abrir_com(f: Dictionary) -> void:
 	UiTema.rotulo(painel, str(f.get("profile", "")).to_upper(), UiTema.cor_nome(str(info.get("color", "g3"))), X0 + 42, y + 17)
 	var p: Dictionary = f.get("passive", {})
 	if not p.is_empty():
-		var ic := str(UiTema.manifest().get("by_data_id", {}).get("opp_passives", {}).get(str(p.get("id", "")), {}).get("icon_9", ""))
+		var ic := str(UiTema.info_passiva_adv(str(p.get("id", ""))).get("icon_9", ""))
 		var px := X0 + 42.0
 		if ic != "" and not UiTema.sprite(ic).is_empty():
 			UiTema.textura_rect(painel, ic, px, y + 27)
