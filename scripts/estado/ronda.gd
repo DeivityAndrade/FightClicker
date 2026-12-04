@@ -93,7 +93,7 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		var rodadas: int = gs._inteiro_valido(v.get("rounds", 0), float(_TETO))
 		var nivel := _cfg().nivel_de(lenda_v) if not _cfg().vazio else 0
 		var d := {"legend": lenda_v, "rounds": rodadas, "scares": mini(gs._inteiro_valido(v.get("scares", 0), float(_TETO)), 3 * rodadas),
-			"shown_level": mini(gs._inteiro_valido(v.get("shown_level", 0), 5.0), nivel),
+			"shown_level": mini(gs._inteiro_valido(v.get("shown_level", 0), float(_cfg().niveis.size())), nivel),
 			"open_campaign": gs._inteiro_valido(v.get("open_campaign", 0), 999.0)}
 		var beco: Dictionary = gs._beco.validar(v.get("alley", null), r)  # 2a1: brigas de beco (opcional)
 		if not beco.is_empty():
@@ -101,7 +101,22 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		var chefe: Dictionary = gs._beco.validar_chefe(v.get("boss", null), r, beco)  # 2a2: o chefe (opcional)
 		if not chefe.is_empty():
 			d["boss"] = chefe
-		if rodadas > 0 or d.open_campaign > 0 or lenda_v > 0 or not beco.is_empty() or not chefe.is_empty():
+		var ringue: Dictionary = gs._beco.validar_ringue(v.get("ringue", null), r, chefe, nivel)  # 8b3: a chave do Ringue (opcional)
+		if not ringue.is_empty():
+			d["ringue"] = ringue
+		# 8b3 §7: falas do Osmar sobre a lenda (canal próprio): devida 1..6 (fora = nada) e as já ditas (1..6, sem repetir)
+		var devida: int = gs._inteiro_valido(v.get("legend_line_due", 0), 99.0)
+		if devida >= 1 and devida <= _cfg().niveis.size():
+			d["legend_line_due"] = devida
+		var ditas: Array = []
+		var bruto = v.get("legend_lines_said", [])
+		for x in (bruto if bruto is Array else []):
+			if (typeof(x) == TYPE_INT or typeof(x) == TYPE_FLOAT) and is_finite(float(x)) and float(int(x)) == float(x) and int(x) >= 1 					and int(x) <= _cfg().niveis.size() and not (int(x) in ditas):
+				ditas.append(int(x))
+		if not ditas.is_empty():
+			ditas.sort()
+			d["legend_lines_said"] = ditas
+		if rodadas > 0 or d.open_campaign > 0 or lenda_v > 0 or not beco.is_empty() or not chefe.is_empty() or not ringue.is_empty():
 			r["black_cat"] = d
 	var nivel_r := _cfg().nivel_de(int(r.get("black_cat", {}).get("legend", 0))) if not _cfg().vazio else 0
 	for id in r.get("skill_nodes", []):
@@ -205,7 +220,9 @@ func _ruas() -> Array:
 func ronda_ir(noite_id: String = "", bandido_id: String = "") -> Dictionary:
 	if gs._complexo.no_complexo():  # 8b2: a noite não existe no complexo (decisão do Diretor)
 		return {}
-	if noite_id == "alley":
+	if noite_id == "alley" or noite_id == "ringue":
+		if gs._beco.e_ringue(bandido_id) != (noite_id == "ringue"):  # o tipo da noite tem de bater com o lutador
+			return {}
 		return gs._beco.ir(bandido_id)
 	if not _clicavel():
 		return {}
@@ -243,7 +260,7 @@ func tick_jogo(delta: float) -> void:
 	var j = gs._ronda_jogo
 	if j == null:
 		return
-	if gs.ronda_ativa == "alley":
+	if gs.ronda_ativa == "alley" or gs.ronda_ativa == "ringue":
 		gs._beco.tick(delta)  # briga de beco: aproximação, prévia (sem relógio) e prêmio
 		return
 	j.avancar(delta)
@@ -262,7 +279,7 @@ func ronda_concluir() -> Dictionary:
 		return {}
 	if not gs._ronda_premio.is_empty():
 		return gs._ronda_premio
-	if gs.ronda_ativa == "alley":
+	if gs.ronda_ativa == "alley" or gs.ronda_ativa == "ringue":
 		return gs._beco.sair()  # SAIR da aproximação/prévia: nada gravado, o capuz fica no prego
 	var j: RondaLogica = gs._ronda_jogo
 	if j.fase != "fim":
@@ -275,7 +292,7 @@ func ronda_concluir() -> Dictionary:
 	var subiu: bool = nivel > int(antes.shown_level)
 	var abre := _bc_num("open_campaign")
 	_bc_gravar({"legend": nova, "rounds": mini(int(antes.rounds) + 1, _TETO), "scares": mini(int(antes.scares) + j.sustos, _TETO),
-		"shown_level": maxi(nivel, int(antes.shown_level)), "open_campaign": abre if abre > 0 else campanha_de_abertura()})
+		"shown_level": maxi(nivel, int(antes.shown_level)), "open_campaign": abre if abre > 0 else campanha_de_abertura()}.merged(campos_lenda_devida(nivel, subiu)))
 	gs.capuz["open"] = ""
 	gs.capuz["next_at"] = float(gs.capuz.hood_s) + float(_cfg().capuz.interval_s)
 	var dinheiro_noite: float = gs._reforcos.pagar_noite()  # P1d: nó Lanterna do gato (no mesmo salvar)
@@ -323,3 +340,43 @@ func ronda_voltar() -> void:
 ## Chave de texto do recorte agora (nível 0 = a de sempre). O nome GATO PRETO só aparece do nível 1 em diante.
 func chave_recorte() -> String:
 	return _cfg().chave_recorte(nivel_lenda()) if not _cfg().vazio else ""
+
+
+# ---------------------------------------------------------------- 8b3 §7: o Osmar desconfia da lenda (cl_lenda_1..6), sem sorteio
+## Campos do save que marcam a fala devida quando o prêmio de QUALQUER noite sobe o nível (vão no mesmo salvar()). {} se não subiu.
+func campos_lenda_devida(nivel: int, subiu: bool) -> Dictionary:
+	if not subiu or nivel < 1 or nivel in lenda_falas_ditas():
+		return {}
+	return {"legend_line_due": nivel}
+
+
+func lenda_falas_ditas() -> Array:
+	var l = _bc().get("legend_lines_said", [])
+	return l if l is Array else []
+
+
+## Nível 1..6 com balão devido (0 = nenhum). Só com a sala livre (depois da janela de prêmio) e fora do complexo.
+func lenda_fala_pendente() -> int:
+	if gs.ronda_ativa != "" or gs._complexo.no_complexo():
+		return 0
+	var n := _bc_num("legend_line_due")
+	return n if n >= 1 and n <= _cfg().niveis.size() and not (n in lenda_falas_ditas()) else 0
+
+
+func lenda_fala_texto(nivel: int) -> String:
+	return gs.texto_ui("cl_lenda_%d" % nivel, "")
+
+
+## A UI fecha o balão: grava a fala como dita e zera a pendência. Não toca em `lines_seen`, `_rng_fala` nem na ociosidade.
+func lenda_fala_dita(nivel: int) -> void:
+	if nivel < 1 or nivel > _cfg().niveis.size():
+		return
+	var ditas: Array = lenda_falas_ditas().duplicate()
+	if not (nivel in ditas):
+		ditas.append(nivel)
+		ditas.sort()
+	var campos := {"legend_lines_said": ditas}
+	if _bc_num("legend_line_due") == nivel:
+		campos["legend_line_due"] = 0
+	_bc_gravar(campos)
+	gs.salvar()

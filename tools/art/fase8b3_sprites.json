@@ -1,0 +1,184 @@
+{
+	"arena_ringue_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/arena_ringue_bg.png"
+	},
+	"arena_ringue_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/arena_ringue_crowd_back.png"
+	},
+	"arena_ringue_crowd_front": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/arena_ringue_crowd_front.png"
+	},
+	"arena_ringue_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/arena_ringue_ropes_side.png"
+	},
+	"icon_style_ringue_rasgado": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_ringue_rasgado.png"
+	},
+	"icon_style_ringue_vinho": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_ringue_vinho.png"
+	},
+	"portrait_opp_ringue_lobo": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "opponents/portrait_opp_ringue_lobo.png"
+	},
+	"portrait_opp_ringue_lobo_silhouette": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "opponents/portrait_opp_ringue_lobo_silhouette.png"
+	},
+	"portrait_opp_ringue_vampiro": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "opponents/portrait_opp_ringue_vampiro.png"
+	},
+	"portrait_opp_ringue_vampiro_silhouette": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "opponents/portrait_opp_ringue_vampiro_silhouette.png"
+	},
+	"ui_ringue_bracket": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/ui_ringue_bracket.png"
+	},
+	"ui_ringue_slot_lock": {
+		"fps": 0.0,
+		"frame_size": [
+			36,
+			36
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/ui_ringue_slot_lock.png"
+	},
+	"ui_ringue_slot_mystery": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/ui_ringue_slot_mystery.png"
+	},
+	"ui_ringue_slot_won": {
+		"fps": 0.0,
+		"frame_size": [
+			48,
+			36
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/ui_ringue_slot_won.png"
+	}
+}

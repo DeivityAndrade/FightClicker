@@ -31,7 +31,8 @@ OCC = {
              "prop_rule": "na mão do ladrão, forçando o portão; no SUSTO voa", "walk_on": "capa do muro verde da casa 15", "light": [590, 306]},
 }
 LAYERS = {"graffiti": "ronda_layer_graffiti", "banner": "ronda_layer_banner", "kid_ears": "ronda_layer_kid_ears",
-          "whole_street": "ronda_layer_whole_street"}
+          "whole_street": "ronda_layer_whole_street",
+          "moon_vigil": "ronda_layer_moon_vigil"}  # moon_vigil = nível 6 (8b3, manifest_8b3_rua.py)
 
 NOTES = {
     "ronda_bg": ("Ronda: a rua da borracharia à noite (640x360 em 0,0). Da esquerda para a direita: muro do terreno baldio (trecho 1), "

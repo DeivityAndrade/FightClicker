@@ -36,7 +36,29 @@ func abrir_com(dados: Dictionary) -> void:
 	animar_entrada()
 
 
+func _ringue() -> bool:
+	return str(_dados.get("night", "")) == "ringue"
+
+
+## 8b3: o id do lutador da noite (`fighter` no Ringue, `bandit` na briga).
+func _rid() -> String:
+	return str(_dados.get("fighter", "")) if _ringue() else str(_dados.get("bandit", ""))
+
+
+## 8b3: o nome que a prévia mostra antes da 1ª vitória no Ringue (O HOMEM DO CRACHÁ / O HOMEM DE CAPA), lido do cartão do quadro.
+func _anonimo_ringue(padrao: String) -> String:
+	for c in GameState.quadro_noite():
+		if str(c.get("night", "")) == "ringue" and str(c.get("fighter", "")) == _rid() and str(c.get("name", "")) != "":
+			return str(c.name)
+	return padrao
+
+
 func _conhecido(id: String) -> bool:
+	if _ringue():
+		for f in GameState.dossie_ringue():
+			if str(f.get("fighter", "")) == id:
+				return bool(f.get("known", false))
+		return false
 	if bool(_dados.get("boss", false)):  # 2a2: a ficha do chefe está em esconderijo().boss
 		return bool(GameState.esconderijo().get("boss", {}).get("known", false))
 	for f in GameState.dossie():
@@ -49,7 +71,13 @@ func _montar() -> void:
 	var opp: Dictionary = _dados.opponent
 	var topo := floorf((360.0 - (ALTURA + SOMBRA)) / 2.0)
 	moldura("ui_window", Rect2(152, topo, 336, ALTURA))
-	faixa_titulo("neutral", Rect2(154, topo + 2.0, 332, 16), UiTema.txt("night_alley_name", "BRIGA NO BECO"))
+	var titulo := UiTema.txt("night_alley_name", "BRIGA NO BECO")
+	if _ringue():
+		titulo = UiTema.txt("ringue_name", "RINGUE DA LUA")
+		var passo := str(_dados.get("steps_text", ""))
+		if passo != "":
+			titulo += "  -  " + passo
+	faixa_titulo("neutral", Rect2(154, topo + 2.0, 332, 16), titulo)
 	var y := topo + 24.0
 	# Como a aproximação terminou (PEGOU DE SURPRESA / ELE VIROU / ELE PERCEBEU), num chip escuro no meio.
 	var ap := str(_dados.get("approach", {}).get("text", "")).to_upper()
@@ -65,19 +93,23 @@ func _montar() -> void:
 
 	# --- Retratos: ele (silhueta até vencer) à esquerda, o vulto à direita ---
 	var by: Dictionary = UiTema.manifest().get("by_data_id", {})
-	var info_opp: Dictionary = by.get("opp_alley_" + str(_dados.get("bandit", "")), {})
+	var info_opp: Dictionary = by.get(_rid() if _ringue() else "opp_alley_" + _rid(), {})
 	var chefe := bool(_dados.get("boss", false))
 	var quadro := UiTema.textura_rect(painel, "c_retrato_moldura_ouro" if chefe else "c_retrato_moldura", X0, y)
 	var ret := UiTema.textura_rect(quadro, str(info_opp.get("portrait", "")), 2, 2)
-	if not _conhecido(str(_dados.get("bandit", ""))):
+	if not _conhecido(_rid()):
 		var sil := str(info_opp.get("portrait_silhouette", ""))
-		if chefe and sil != "" and not UiTema.sprite(sil).is_empty():
+		if _ringue():
+			sil = str(GameState.ringue_arte(_rid()).get("silhouette", sil))
+		if (chefe or _ringue()) and sil != "" and not UiTema.sprite(sil).is_empty():
 			ret.texture = UiTema.textura(sil)  # o chefe é a silhueta feita à mão até vencer
 		else:
 			ret.modulate = UiTema.INK  # silhueta: ele ainda não tem ficha
 	UiTema.rotulo(painel, UiTema.txt("preview_him", "ELE"), UiTema.G2, X0 + 42, y + 2)
 	var apelido := str(opp.get("nickname", ""))
-	if not _conhecido(str(_dados.get("bandit", ""))):
+	if _ringue() and not _conhecido(_rid()):
+		apelido = _anonimo_ringue(apelido)
+	elif not _conhecido(_rid()):
 		apelido = UiTema.txt("alley_%s_anon" % str(_dados.get("bandit", "")), apelido)  # 2a1 B2: sem nome até a 1ª vitória
 		if UiTema.largura(apelido.to_upper()) > 94.0:  # "O LADRÃO DO ESTEPE" (101 px) bate no selo VS: cai para a versão curta do HUD
 			apelido = UiTema.txt("alley_occ_%s_anon" % str(_dados.get("bandit", "")), apelido)

@@ -28,10 +28,18 @@ const Y_PRATELEIRA := 250.0
 const ALTURA_QUADRO := 204.0  # do topo dos cartões (Y0) até a prateleira, sem o último respiro
 const ALT_FICHA := 44.0
 const GAP := 4.0
+const ALT_RINGUE := 68.0  # 8b3: cartão do próximo degrau do Ringue
+const ALT_RINGUE_TRANC := 52.0
+const ALT_RINGUE_OCULTO := 56.0
+const ALT_FICHA_R := 68.0
+const Y_FICHAS := 242.0
 
 var sfx: Sfx
 var _d: Dictionary = {}
 var _compacto := false  # o chefe está no quadro: cartões mais baixos e respiro de 2 px
+var _pagina: Control  # 8b3: o conteúdo da página ativa (BECO ou RINGUE DA LUA); a troca de aba refaz tudo aqui
+var _aba := "beco"
+var _abas: Dictionary = {}  # "beco" | "ringue" -> botão da aba
 
 
 func abrir_com(dados: Dictionary = {}) -> void:
@@ -47,12 +55,60 @@ func abrir_com(dados: Dictionary = {}) -> void:
 	f.set_meta("ui_fundo_escuro", true)
 	_dim.add_child(f)
 	UiTema.rotulo_centrado(painel, Rect2(0, 8, 640, 14), UiTema.txt("hideout_title", "ESCONDERIJO"), UiTema.CREAM, 2, false, "center_h").set_meta("ui_fundo_escuro", true)
-	_montar_quadro()
-	_montar_dossie()
-	_montar_prateleira()
+	_montar_abas()
+	var rg: Dictionary = _d.get("ringue", {})
+	_aba = "ringue" if bool(rg.get("open", false)) else "beco"
+	_montar_pagina()
 	var b := botao_texto(Rect2(260, 318, 120, 22), UiTema.txt("hideout_back", "VOLTAR"))
 	b.pressed.connect(func() -> void: voltar_pedido.emit())
 	animar_entrada()
+
+
+## 8b3: com o Ringue à vista (o Apagão já abriu) o Esconderijo ganha 2 abas no alto: BECO (a tela de sempre) e RINGUE DA LUA.
+func _montar_abas() -> void:
+	if not bool(_d.get("ringue", {}).get("visible", false)):
+		return
+	var x := 12.0
+	var w := 0.0  # as 2 abas têm a mesma largura (a do texto mais comprido)
+	for t in [UiTema.txt("hideout_tab_alley", "BECO"), UiTema.txt("ringue_name", "RINGUE DA LUA")]:
+		w = maxf(w, roundf(UiTema.largura_visivel(t)) + 20.0)
+	if int(w) % 2 != 0:
+		w += 1.0
+	for k in ["beco", "ringue"]:
+		var texto := UiTema.txt("hideout_tab_alley", "BECO") if k == "beco" else UiTema.txt("ringue_name", "RINGUE DA LUA")
+		var b := UiTema.botao(painel, Rect2(x, 4, w, 20), "c_btn_normal")
+		UiTema.botao_conteudo(b, texto, UiTema.CREAM)
+		var chave: String = k
+		b.pressed.connect(func() -> void:
+			sfx.foco()
+			_ir_pagina(chave))
+		_abas[k] = b
+		x += w + 4.0
+
+
+func _ir_pagina(aba: String) -> void:
+	if aba == _aba or not _abas.has(aba):
+		return
+	_aba = aba
+	_montar_pagina()
+
+
+func _montar_pagina() -> void:
+	if _pagina != null:
+		_pagina.queue_free()
+		_pagina.get_parent().remove_child(_pagina)
+	_pagina = Control.new()
+	_pagina.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pagina.size = TELA
+	painel.add_child(_pagina)
+	for k in _abas:
+		UiTema.aplicar_estilo_botao(_abas[k], "c_btn_foco" if k == _aba else "c_btn_normal")
+	if _aba == "ringue":
+		_montar_ringue()
+	else:
+		_montar_quadro()
+		_montar_dossie()
+		_montar_prateleira()
 
 
 # ---------------------------------------------------------------- peças
@@ -66,11 +122,11 @@ func _chip(pai: Node, texto: String, x: float, y: float) -> NinePatchRect:
 
 ## Cabeçalho de coluna: chip escuro com o título, colado na esquerda da coluna.
 func _cabecalho(texto: String, x: float) -> void:
-	_chip(painel, texto, x, 28.0)
+	_chip(_pagina, texto, x, 28.0)
 
 
 func _cartao(x: float, y: float, w: float, h: float) -> Panel:
-	return UiTema.painel(painel, "c_cartao", Rect2(x, y, w, h + 2.0))  # +2: a sombra do cartão
+	return UiTema.painel(_pagina, "c_cartao", Rect2(x, y, w, h + 2.0))  # +2: a sombra do cartão
 
 
 ## Texto de 1 linha dentro de um cartão; `gy` = topo do glifo (o rótulo sobe 2 px).
@@ -263,8 +319,9 @@ func _cartao_desafio(c: Dictionary, y: float, chefe: bool = false) -> float:
 	var chip := _chip(card, UiTema.txt("hideout_kind_challenge", "DESAFIO"), 6, 5 if _compacto else 6)
 	_txt(card, str(c.get("nickname", "")).to_upper(), UiTema.INK, 6.0 + chip.size.x + 6.0, 8.0 if _compacto else 9.0)
 	_txt(card, _desafio_txt(c, chefe), UiTema.R1, 6.0, 21.0 if _compacto else 26.0)
-	var bandido := str(c.get("bandit", ""))
-	_botao_ir(card, LARG_E - 6.0 - 40.0, 7.0 if _compacto else 9.0, true, func() -> void: ir_pedido.emit("alley", bandido))
+	var bandido := str(c.get("fighter", c.get("bandit", "")))
+	var noite := "ringue" if str(c.get("night", "")) == "ringue" else "alley"
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 7.0 if _compacto else 9.0, true, func() -> void: ir_pedido.emit(noite, bandido))
 	return alt + 2.0
 
 
@@ -364,6 +421,222 @@ func _ficha(f: Dictionary, y: float, chefe: bool = false) -> void:
 ## A 4ª ficha: o chefe (silhueta, "???" e o que falta até vencer; depois, a ficha de verdade com LER).
 func _ficha_chefe(boss: Dictionary, y: float) -> void:
 	_ficha(boss, y, true)
+
+
+# ---------------------------------------------------------------- 8b3: página RINGUE DA LUA
+## Quantas linhas o texto ocupa na largura `w` (o rótulo quebra por palavra).
+func _n_linhas(texto: String, w: float) -> int:
+	if texto == "":
+		return 0
+	var fonte := UiTema.fonte()
+	var tam := fonte.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, w, UiTema.TAMANHO_FONTE)
+	return maxi(1, int(roundf(tam.y / fonte.get_height(UiTema.TAMANHO_FONTE))))
+
+
+## Texto que quebra em várias linhas (cor, posição do glifo `gy`, largura `w`); devolve o rótulo.
+func _txt_quebra(pai: Node, texto: String, cor: Color, x: float, gy: float, w: float) -> Label:
+	var fonte := UiTema.fonte()
+	while w > 60.0 and fonte.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, w, UiTema.TAMANHO_FONTE).x > w - 4.0:
+		w -= 2.0  # a linha mais larga precisa de 4 px de folga (um caractere a mais não pode quebrar o texto)
+	var l := UiTema.rotulo(pai, texto, cor, x, gy - 2.0, w)
+	l.size.y = 9.0 * float(_n_linhas(texto, w))
+	l.set_meta("ui_texto_dinamico", true)
+	UiTema.alinhar(l, "left")
+	return l
+
+
+func _arte_ringue() -> Dictionary:
+	var r = UiTema.manifest().get("by_data_id", {}).get("ringue_lua", {})
+	return r if r is Dictionary else {}
+
+
+## Retrato 32x32 do lutador do Ringue na moldura 36x36: a silhueta feita à mão até a 1ª vitória.
+func _retrato_ringue(pai: Node, lutador: String, x: float, y: float, conhecido: bool, ouro: bool = false) -> void:
+	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get(lutador, {})
+	var q := UiTema.textura_rect(pai, "c_retrato_moldura_ouro" if ouro else "c_retrato_moldura", x, y)
+	var sil := str(info.get("portrait_silhouette", ""))
+	if sil == "":
+		sil = "portrait_%s_silhouette" % lutador  # a silhueta feita à mão existe para todo lutador do Ringue
+	if conhecido or UiTema.sprite(sil).is_empty():
+		var t := UiTema.textura_rect(q, str(info.get("portrait", "")), 2, 2)
+		if not conhecido:
+			t.modulate = UiTema.INK
+	else:
+		UiTema.textura_rect(q, sil, 2, 2)
+
+
+func _montar_ringue() -> void:
+	var rg: Dictionary = _d.get("ringue", {})
+	_cabecalho(UiTema.txt("hideout_board_title", "ESTA NOITE"), COL_E)
+	_cabecalho(UiTema.txt("ringue_name", "RINGUE DA LUA"), COL_D)
+	var y := Y0
+	for c in _d.get("board", []):
+		match str(c.get("night", "")):
+			"scare":
+				y += _cartao_susto(c, y) + GAP
+			"ringue":
+				if bool(c.get("challenge_only", false)):
+					y += _cartao_desafio(c, y) + GAP
+				elif bool(c.get("hidden", false)):
+					y += _cartao_ringue_oculto(c, y) + GAP
+				elif bool(c.get("locked", false)):
+					y += _cartao_ringue_trancado(c, y) + GAP
+				else:
+					y += _cartao_ringue(c, y) + GAP
+	_montar_chave(rg)
+	var f: Array = rg.get("dossier", [])
+	var w := roundf((616.0 - 2.0 * GAP * 2.0) / 3.0)
+	for i in f.size():
+		_ficha_ringue(f[i], 12.0 + float(i) * (w + GAP * 2.0), Y_FICHAS, w, ALT_FICHA_R)
+
+
+func _cartao_ringue_trancado(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_RINGUE_TRANC)
+	var chip := _chip(card, UiTema.txt("hideout_kind_ringue", "RINGUE"), 6, 5)
+	_txt(card, str(c.get("name", UiTema.txt("node_sealed_name", "???"))).to_upper(), UiTema.G0, 6.0 + chip.size.x + 6.0, 8.0)
+	_cadeado(card, 6.0, 23.0)
+	_txt_quebra(card, str(c.get("missing_text", "")).to_upper(), UiTema.R1, 18.0, 23.0, 224.0)
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 6.0, false, func() -> void: pass)
+	return ALT_RINGUE_TRANC + 2.0
+
+
+func _cartao_ringue_oculto(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_RINGUE_OCULTO)
+	var q := UiTema.textura_rect(card, "c_retrato_moldura_ouro", 6, 10)
+	UiTema.textura_rect(q, str(_arte_ringue().get("bracket", {}).get("mystery", "ui_ringue_slot_mystery")), 2, 2)
+	var chip := _chip(card, UiTema.txt("hideout_kind_ringue", "RINGUE"), 48, 6)
+	_txt(card, str(c.get("steps_text", UiTema.txt("ringue_key_step", "DEGRAU {n} DE 3", {"n": 3}))).to_upper(), UiTema.G0, 48.0 + chip.size.x + 6.0, 9.0)
+	_txt_quebra(card, str(c.get("hidden_text", c.get("missing_text", ""))).to_upper(), UiTema.R1, 48.0, 25.0, 190.0)
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 18.0, false, func() -> void: pass)
+	return ALT_RINGUE_OCULTO + 2.0
+
+
+func _cartao_ringue(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_RINGUE)
+	var revenge := bool(c.get("revenge", false))
+	var sabe := bool(c.get("known", false))
+	var lutador := str(c.get("fighter", ""))
+	_retrato_ringue(card, lutador, 6, 16, sabe, true)
+	var x := 48.0
+	var rotulo := UiTema.txt("hideout_kind_revenge", "REVANCHE") if revenge else UiTema.txt("hideout_kind_ringue", "RINGUE")
+	if revenge:
+		_carimbo(card, rotulo, x, 6.0)
+	else:
+		_chip(card, rotulo, x, 6)
+	var larg_marca := UiTema.largura_visivel(rotulo) + 14.0
+	var nome := str(c.get("nickname", "")) if sabe else str(c.get("name", ""))
+	_txt(card, nome.to_upper(), UiTema.INK, x + roundf(larg_marca) + 6.0, 10.0 if not revenge else 12.0)
+	var perfil := str(c.get("profile", "")).to_upper()
+	_txt(card, perfil, UiTema.G0, x, 29.0)
+	_passiva_linha(card, c.get("passive", {}), x + UiTema.largura(perfil) + 8.0, 29.0)
+	_txt(card, str(c.get("challenge_text", "")).to_upper(), UiTema.R1, x, 41.0)
+	UiTema.alinhar(_txt(card, str(c.get("steps_text", "")).to_upper(), UiTema.G0, x, 53.0), "left")  # DEGRAU n DE 3 colado na coluna do texto
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 24.0, true, func() -> void: ir_pedido.emit("ringue", lutador))
+	return ALT_RINGUE + 2.0
+
+
+## A chave de 3 degraus (arte `ui_ringue_bracket` 300x160): retrato, "VENCIDO", cadeado e a plaquinha com o nome.
+func _montar_chave(rg: Dictionary) -> void:
+	var br: Dictionary = _arte_ringue().get("bracket", {})
+	if br.is_empty() or UiTema.sprite(str(br.get("sprite", ""))).is_empty():
+		return
+	var x0 := COL_D + roundf((LARG_D - 300.0) / 2.0)
+	var y0 := Y0
+	var base := UiTema.textura_rect(_pagina, str(br.sprite), x0, y0)
+	UiTema.ignorar(base, "quadro de arte pronta (300x160) com vagas em posições fixas do manifest")
+	var key: Array = rg.get("key", [])
+	var dossie: Array = rg.get("dossier", [])
+	var slots: Array = br.get("slots", [])
+	var passos: Array = _arte_ringue().get("steps", [])
+	var po: Array = br.get("portrait_offset", [2, 2])
+	var wo: Array = br.get("won_offset", [-6, 0])
+	var no: Array = br.get("name_plate_offset", [-17, 39])
+	var ns: Array = br.get("name_plate_size", [70, 11])
+	for i in mini(3, slots.size()):
+		var sl := Vector2(float(slots[i][0]) + x0, float(slots[i][1]) + y0)
+		var k: Dictionary = key[i] if i < key.size() else {}
+		var estado := str(k.get("state", "hidden" if i == 2 else "next"))
+		var passo: Dictionary = passos[i] if i < passos.size() else {}
+		var atual := estado == "current" and not bool(rg.get("locked", false))
+		var spr := ""
+		if bool(k.get("hidden", false)):
+			estado = "hidden"  # o 3º degrau é "???" mesmo quando é o atual
+		match estado:
+			"won":
+				spr = str(passo.get("portrait", k.get("portrait", "")))
+			"hidden":
+				spr = str(br.get("mystery", "ui_ringue_slot_mystery"))
+			_:
+				spr = str(passo.get("portrait_silhouette", k.get("silhouette", "")))
+		if spr != "" and not UiTema.sprite(spr).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, spr, sl.x + float(po[0]), sl.y + float(po[1])), "retrato dentro da vaga fixa da chave")
+		if estado == "won" and not UiTema.sprite(str(br.get("won_overlay", ""))).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.won_overlay), sl.x + float(wo[0]), sl.y + float(wo[1])), "carimbo VENCIDO sobre a vaga")
+		var trancado := estado == "next" or (bool(rg.get("locked", false)) and estado != "hidden")
+		if trancado and not UiTema.sprite(str(br.get("lock_overlay", ""))).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.lock_overlay), sl.x, sl.y), "cadeado sobre a vaga")
+		var ovs: Array = br.get("current_overlays", [])
+		if atual and i < ovs.size() and not UiTema.sprite(str(ovs[i])).is_empty():  # ouro só no degrau atual
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(ovs[i]), x0, y0), "moldura e rótulo dourados do degrau atual (arte pronta 300x160)")
+		# Plaquinha: o nome (1ª palavra) de quem já caiu; "???" para o resto.
+		var nome := "???"
+		if estado == "won" and i < dossie.size():
+			nome = str(dossie[i].get("name", "???")).get_slice(" ", 0)
+		var pr := Rect2(sl.x + float(no[0]), sl.y + float(no[1]), float(ns[0]), float(ns[1]))
+		var plaq := UiTema.nine_patch(_pagina, "c_chip", pr)
+		plaq.set_meta("ui_fundo_escuro", true)
+		UiTema.rotulo_centrado(plaq, UiTema.area_nove("c_chip", pr.size), nome.to_upper(), UiTema.CREAM)
+	if bool(rg.get("open", false)):
+		var card := _cartao(COL_D, Y0 + 160.0 + 6.0, LARG_D, 24.0)
+		var l := UiTema.rotulo_centrado(card, UiTema.area_nove("c_cartao", Vector2(LARG_D, 26.0)), str(rg.get("missing_text", "")).to_upper(), UiTema.G0, 1, false, "center_h")
+		l.set_meta("ui_texto_dinamico", true)
+
+
+## Ficha do Dossiê do Ringue (a parede de baixo): obtida (carimbo e LER), com o que falta ou a ficha fechada do 3º degrau.
+func _ficha_ringue(f: Dictionary, x: float, y: float, w: float, h: float) -> void:
+	var card := _cartao(x, y, w, h)
+	var sabe := bool(f.get("known", false))
+	var oculta := bool(f.get("hidden", false))
+	var id := str(f.get("fighter", ""))
+	if oculta:
+		var q := UiTema.textura_rect(card, "c_retrato_moldura_ouro", 4, 10)
+		UiTema.textura_rect(q, str(_arte_ringue().get("bracket", {}).get("mystery", "ui_ringue_slot_mystery")), 2, 2)
+	else:
+		_retrato_ringue(card, id, 4, 10, sabe)
+	var tx := 44.0
+	var nome := str(f.get("name", "???")).to_upper()
+	_txt(card, nome, UiTema.INK if sabe else UiTema.G0, tx, 7.0)
+	if sabe:
+		_txt(card, str(f.get("nickname", "")).to_upper(), UiTema.R1, tx, 17.0)
+		_txt(card, str(f.get("stamp", "")).to_upper(), UiTema.G0, tx, 27.0)
+	else:
+		_cadeado(card, tx, 17.0)
+		var falta := str(f.get("missing_text", ""))
+		if falta == "":
+			falta = UiTema.txt("dossier_not_faced", "AINDA NÃO ENFRENTADO")
+		_txt_quebra(card, falta.to_upper(), UiTema.R1, tx + 10.0, 17.0, w - tx - 10.0 - 6.0)
+	if oculta:
+		return
+	var feito := bool(f.get("challenge", false))
+	var cy := 41.0 if sabe else 53.0  # o texto do que falta pode ocupar 3 linhas: o desafio desce
+	if feito:
+		for k in 2:
+			var selo := ColorRect.new()
+			selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			selo.color = UiTema.INK if k == 0 else UiTema.Y1
+			selo.position = Vector2(tx - 1.0 + float(k), cy - 3.0 + float(k))
+			selo.size = Vector2(11 - 2 * k, 11 - 2 * k)
+			selo.set_meta("ui_align", "ignore")
+			card.add_child(selo)
+	var ic := UiTema.textura_rect(card, "icon_region_black_cat_9", tx, cy - 2.0)
+	ic.modulate = Color.WHITE if feito else Color(1, 1, 1, 0.3)
+	_txt(card, str(f.get("challenge_text", "")).to_upper(), UiTema.INK if feito else Color(UiTema.G0, 0.55), tx + 14.0, cy)
+	if sabe:
+		var b := UiTema.botao(card, Rect2(w - 6.0 - 36.0, 6.0, 36, 16), "c_btn_papel_normal")
+		UiTema.botao_conteudo(b, UiTema.txt("hideout_read", "LER"), UiTema.INK)
+		b.pressed.connect(func() -> void:
+			sfx.foco()
+			ficha_pedida.emit(id))
 
 
 # ---------------------------------------------------------------- prateleira de troféus

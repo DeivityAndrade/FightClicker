@@ -33,6 +33,7 @@ const CONFIG := "res://data/config.json"
 
 const _F8B1 := preload("res://tools/ui/audit/estados_f8b1.gd")
 const _F8B2 := preload("res://tools/ui/audit/estados_f8b2.gd")
+const _F8B3 := preload("res://tools/ui/audit/estados_8b3.gd")
 const ESTADOS_TODOS := [
 	"garagem_treino", "garagem_dica", "garagem_loja", "garagem_maximo", "garagem_numeros_grandes", "hud_legado_grande",
 	"f12",
@@ -194,7 +195,7 @@ const ESTADOS_TODOS := [
 	"r2b_esc_vencido", "r2b_esc_raro", "r2b_ficha_chefe", "r2b_previa_susto", "r2b_previa_perdido", "r2b_entrada", "r2b_luta_arena",
 	"r2b_apagao", "r2b_premio_normal", "r2b_premio_raro", "r2b_menu_cartaz", "r2b_personalizacao", "r2b_capuz_convite",
 	# Fase 8b1: liga nacional (telão ao vivo da arena nacional, HUD, prévias, sinais, vitória e fim com o cinturão nacional, cartaz)
-] + _F8B1.NOMES + _F8B2.NOMES
+] + _F8B1.NOMES + _F8B2.NOMES + _F8B3.NOMES
 
 const NOS_MISTA := ["body_jab", "career_purse", "career_scouting"]
 const NOS_TODOS := ["body_jab", "body_muscle_memory", "body_heavy_hands", "body_crew", "body_crew_2", "career_purse",
@@ -234,6 +235,7 @@ var _menu = preload("res://tools/ui/audit/estados_menu.gd").new(self)
 var _ronda = preload("res://tools/ui/audit/estados_ronda.gd").new(self)
 var _ronda2a = preload("res://tools/ui/audit/estados_ronda2a.gd").new(self)
 var _ronda2a2 = preload("res://tools/ui/audit/estados_ronda2a2.gd").new(self)
+var _f8b3 = preload("res://tools/ui/audit/estados_8b3.gd").new(self)
 var _estr = preload("res://tools/ui/audit/regras_estritas.gd").new(self)  # regras da fase Identidade (--estrito)
 var achados_arquivo := ""  # --achados <arquivo>: grava os achados das regras estritas (TSV)
 var modo_torta := false  # --torta: audita a cena torta de propósito e confere que cada regra reprova
@@ -583,6 +585,7 @@ func _rodar() -> void:
 	await _ronda._rodar_fase_ronda()
 	await _ronda2a._rodar_fase_ronda2a()
 	await _ronda2a2._rodar_fase_ronda2a2()
+	await _f8b3._rodar_fase8b3()
 	await _menu._rodar_menu()
 	_fechar_cena()
 

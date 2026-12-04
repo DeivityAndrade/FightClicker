@@ -26,7 +26,8 @@
 	},
 	"night_order": [
 		"scare",
-		"alley"
+		"alley",
+		"ringue"
 	],
 	"nights": {
 		"_doc": "Gancho do futuro: cada tipo de noite tem id, kind (qual logica/tela roda), requires (quando fica disponivel), duracao e a regra de lenda. Tipo novo = bloco novo aqui + logica nova; o capuz, o relogio, a lenda, o save e a tela de premio ja servem. Hoje so 'scare' (Estatua no telhado).",
@@ -254,7 +255,7 @@
 					"legend_level": 5,
 					"all_bandits": true,
 					"regional_belts_min": 1,
-					"legend_min": 100
+					"legend_min": 110
 				},
 				"_doc_requires": "As tres juntas: nivel da lenda >= 5, os 3 bandidos de 'bandits' com won >= 1 (o desafio deles nao conta) e permanent.regional_belts >= 1 (a linhagem ja ganhou o Cinturao do Vale). Chave desconhecida = chefe indisponivel (com aviso).",
 				"approach": {
@@ -322,6 +323,124 @@
 				},
 				"_doc_challenge": "ANTES DO APAGAO (ronda2a2-design §3.3): surprise_early = SUSTO na aproximacao E venceu por K.O./finalizacao ate o fim do round max_round (round = floor(t_ko / round_length) + 1). Previa: sem SUSTO = DESAFIO: PERDIDO (sem %); com SUSTO = CHANCE DO DESAFIO: N% por tatica (as mesmas 200 lutas). Alternativa (se o dono preferir): type early_finish (so o K.O. ate o round 2)."
 			}
+		},
+		"ringue": {
+			"_doc": "Fase 8b3 (docs/fases/fase8b3-design.md). RINGUE DA LUA: chave de 3 degraus no Telhado da Caixa. Mesma noite da briga de beco (aproximacao de 1 ocorrencia + luta no motor, previa honesta, relogio parado, _rng_ronda, atributos crus, passivas que ja existem). Degrau vencido fica salvo para a linhagem; perder so gasta o capuz e marca REVANCHE. Nada da poder: premio = ficha no Dossie + 1 estilo por desafio. O 3o degrau (campeao, 8b4) aparece como '???' e nao luta nesta fase. O capuz nao aparece no complexo (local elite).",
+			"id": "ringue",
+			"kind": "ringue_fight",
+			"name": "ringue_name",
+			"arena": "arena_ringue",
+			"requires": {
+				"legend_level": 6,
+				"boss_won": "apagao",
+				"national_belts_min": 1
+			},
+			"_doc_requires": "As tres juntas: nivel da lenda >= 6 (legend.levels[5]), permanent.black_cat.boss.apagao.won >= 1 e cinturao nacional na linhagem (o mesmo teste do botao MUDAR da 8b2). O que falta aparece UMA coisa por vez, nesta ordem: legend_level (ringue_lock_legend), boss_won (ringue_lock_apagao), national_belts_min (ringue_lock_belt). Chave desconhecida = Ringue indisponivel (com aviso).",
+			"entrance_s": 1.5,
+			"fighters": [
+				{
+					"id": "opp_ringue_lobo",
+					"step": 1,
+					"approach": {
+						"id": "ringue_lobo",
+						"name": "ringue_occ_lobo",
+						"spot": "telhado_caixa",
+						"gap_min": 1.4,
+						"gap_max": 2.4,
+						"warn_s": 0.5,
+						"look_s": 1.8,
+						"fake_warn": 0.4
+					},
+					"name": "ringue_lobo_name",
+					"nickname": "ringue_lobo_nick",
+					"anon": "ringue_lobo_anon",
+					"profile": "FORTE",
+					"strength": 2000000000,
+					"agility": 1000000000,
+					"endurance": 3000000000,
+					"passive": {
+						"id": "adv_wide_base",
+						"locks": {
+							"top_control": {
+								"td_base": 0.25,
+								"td_cap": 0.25
+							}
+						}
+					},
+					"challenge": {
+						"type": "early_finish",
+						"max_round": 2,
+						"text": "ringue_ch_lobo"
+					},
+					"dossier": {
+						"portrait": "ringue_lobo_portrait",
+						"rap_sheet": "ringue_lobo_rap",
+						"headline": "ringue_lobo_headline",
+						"witness": "ringue_lobo_witness"
+					},
+					"clipping": "ringue_lobo_clipping",
+					"entrance_banner": "ringue_lobo_entrance",
+					"transform_line": "ringue_lobo_transform",
+					"style": {
+						"id": "ringue_rasgado",
+						"field": "shorts_color",
+						"option": "ringue_rasgado"
+					}
+				},
+				{
+					"id": "opp_ringue_vampiro",
+					"step": 2,
+					"approach": {
+						"id": "ringue_vampiro",
+						"name": "ringue_occ_vampiro",
+						"spot": "telhado_antena",
+						"gap_min": 1.0,
+						"gap_max": 1.6,
+						"warn_s": 0.4,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "ringue_vampiro_name",
+					"nickname": "ringue_vampiro_nick",
+					"anon": "ringue_vampiro_anon",
+					"profile": "RÁPIDO",
+					"strength": 1225000000,
+					"agility": 2450000000,
+					"endurance": 2275000000,
+					"passive": {
+						"id": "adv_blindado",
+						"guard": {
+							"rounds": 1,
+							"taken_mult": 0.6
+						}
+					},
+					"challenge": {
+						"type": "clean_win",
+						"min_life": 0.7,
+						"text": "ringue_ch_vampiro"
+					},
+					"dossier": {
+						"portrait": "ringue_vampiro_portrait",
+						"rap_sheet": "ringue_vampiro_rap",
+						"headline": "ringue_vampiro_headline",
+						"witness": "ringue_vampiro_witness"
+					},
+					"clipping": "ringue_vampiro_clipping",
+					"entrance_banner": "ringue_vampiro_entrance",
+					"transform_line": "ringue_vampiro_transform",
+					"style": {
+						"id": "ringue_vinho",
+						"field": "headband_color",
+						"option": "ringue_vinho"
+					}
+				},
+				{
+					"id": "opp_ringue_campeao",
+					"step": 3,
+					"hidden": true,
+					"_doc": "8b4. Nesta fase so o cartao '???' (ringue_champ_hidden) e a ficha fechada (VENCA {anterior} PRIMEIRO). Sem atributos: nao luta."
+				}
+			]
 		}
 	},
 	"legend": {
@@ -331,15 +450,18 @@
 			10,
 			24,
 			42,
-			64
+			64,
+			120
 		],
+		"_doc_8b3": "Fase 8b3 (fase8b3-design §2): nivel 6 = lenda >= levels[5] (uma das 3 travas do Ringue da Lua). Recorte e rua do nivel 6 = os do 5 (sem arte nova); o recorte ganha so o texto black_cat_clipping_6.",
 		"clipping_text_by_level": [
 			"black_cat_clipping",
 			"black_cat_clipping_1",
 			"black_cat_clipping_2",
 			"black_cat_clipping_3",
 			"black_cat_clipping_4",
-			"black_cat_clipping_5"
+			"black_cat_clipping_5",
+			"black_cat_clipping_6"
 		],
 		"street_layers_by_level": [
 			[],
@@ -361,6 +483,13 @@
 				"banner",
 				"kid_ears",
 				"whole_street"
+			],
+			[
+				"graffiti",
+				"banner",
+				"kid_ears",
+				"whole_street",
+				"moon_vigil"
 			]
 		],
 		"_doc_2a2": "Ronda 2a2 (ronda2a2-design §A): com o capuz a cada 300 s (era 240) cabem ~0,8x as noites por campanha. Os limiares foram de 1/12/30/52/80 para 1/10/24/42/64 (x0,8) para o nivel 3 e o 5 chegarem na mesma campanha de antes. Save com lenda antiga: so sobe de nivel (shown_level mostra a subida uma vez)."

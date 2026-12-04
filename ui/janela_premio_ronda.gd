@@ -144,14 +144,17 @@ func _ganho(y: float, escala: int) -> void:
 ## 5 bolinhas do nível da lenda e, embaixo, o nível (ou as OCORRÊNCIAS depois do 5).
 func _bolinhas(y: float, nivel: int, sobe: bool) -> void:
 	var passo := 11.0
-	var gw := 7.0 + 4.0 * passo + 1.0  # largura par: o grupo cai no meio da janela
+	var n_pips := maxi(5, GameState.ronda_cfg.niveis.size())  # 8b3: o nível 6 ganha a 6ª bolinha
+	var gw := 7.0 + float(n_pips - 1) * passo + 1.0
+	if int(gw) % 2 != 0:
+		gw += 1.0  # largura par: o grupo cai no meio da janela
 	var grupo := Control.new()
 	grupo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	grupo.position = Vector2(320.0 - gw / 2.0, y)
 	grupo.size = Vector2(gw, 9.0)
 	UiTema.alinhar(grupo, "center_h")
 	painel.add_child(grupo)
-	for i in 5:
+	for i in n_pips:
 		var quadro := 1 if i < nivel else 0
 		if sobe and i == nivel - 1:
 			quadro = 2

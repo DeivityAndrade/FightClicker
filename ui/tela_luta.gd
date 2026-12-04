@@ -68,6 +68,11 @@ var _ultimo_publico := -10.0
 var _t := 0.0
 var _opp_id := ""
 var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena do beco; nada vai para a carreira)
+var _ringue := false  # 8b3: a noite é o Ringue da Lua (`night == "ringue"`; também conta como `_alley`): arena do telhado, entrada com transformação
+var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
+var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
+var _rg_arte: Dictionary = {}
+var _rg_tween: Tween
 var _arte_noite: Dictionary = {}  # luta.art = {opponent, vulto, arena, portrait}
 # Ronda 2a2: o chefe Apagão. Letreiro de entrada, o apagão (só visual, 1 s, sem tocar nos eventos) e o choque do golpe forte.
 var _bg_spr: Sprite2D
@@ -609,7 +614,9 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	ret.flip_h = true
 	if _alley and not _bandido_conhecido():
 		var sil := str(info_o.get("portrait_silhouette", ""))
-		if bool(luta.get("boss", false)) and sil != "" and not UiTema.sprite(sil).is_empty():
+		if _ringue:
+			sil = str(_arte_noite.get("silhouette", sil))
+		if (bool(luta.get("boss", false)) or _ringue) and sil != "" and not UiTema.sprite(sil).is_empty():
 			ret.texture = UiTema.textura(sil)  # 2a2: o chefe é a silhueta feita à mão até vencer
 		else:
 			ret.modulate = UiTema.INK  # silhueta, igual à prévia: ele ainda não tem ficha
@@ -653,6 +660,11 @@ func _bandido_conhecido() -> bool:
 	var id := str(luta.get("bandit", ""))
 	var conhecido := false
 	var premio: Dictionary = luta.get("night_prize", {})
+	if _ringue:  # 8b3: a ficha do Ringue nasce ao LUTAR; antes da 1ª vitória ele é silhueta e "O HOMEM DE ..."
+		for f in GameState.dossie_ringue():
+			if str(f.get("fighter", "")) == str(luta.get("fighter", "")):
+				conhecido = bool(f.get("known", false))
+		return conhecido and not bool(premio.get("dossier_new", false))
 	if bool(luta.get("boss", false)):  # 2a2: a ficha do chefe nasce ao LUTAR; só aparece no prêmio
 		conhecido = bool(GameState.esconderijo().get("boss", {}).get("known", false)) and not bool(premio.get("press_title_new", false))
 		return conhecido
@@ -666,6 +678,13 @@ func _bandido_conhecido() -> bool:
 
 ## Noite de briga: o que o HUD mostra do bandido (o apelido e o perfil; o nome verdadeiro só vem com a vitória, no Dossiê).
 func _dados_bandido() -> Dictionary:
+	if _ringue:  # 8b3: apelido depois de vencer; antes, o anônimo (O HOMEM DO CRACHÁ / O HOMEM DE CAPA)
+		for b in (GameState.ronda_cfg.noites.get("ringue", {}).get("fighters", []) as Array):
+			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
+				var sabe := _bandido_conhecido()
+				var nome_r := UiTema.txt(str(b.nickname), "???") if sabe else UiTema.txt(str(b.anon), UiTema.txt(str(b.nickname), "???"))
+				return {"name": nome_r, "profile": str(b.profile)}
+		return {"name": UiTema.txt("fighter_name_hidden", "???"), "profile": ""}
 	var todos: Array = (GameState.ronda_cfg.noites.get("alley", {}).get("bandits", []) as Array).duplicate()
 	var chefe: Variant = GameState.ronda_cfg.noites.get("alley", {}).get("boss", {})
 	if chefe is Dictionary and not (chefe as Dictionary).is_empty():
@@ -803,7 +822,10 @@ func _cor_tatica(nome_cor: String) -> Color:
 func iniciar(dados: Dictionary) -> void:
 	luta = dados
 	finalizada = false
-	_alley = str(dados.get("night", "")) == "alley"
+	_alley = str(dados.get("night", "")) in ["alley", "ringue"]
+	_ringue = str(dados.get("night", "")) == "ringue"
+	_rg_ov = null
+	_rg_fase = ""
 	_arte_noite = dados.get("art", {}) if _alley and dados.get("art", {}) is Dictionary else {}
 	_montar(str(_arte_noite.get("opponent", "opp_alley_" + str(dados.get("bandit", "")))) if _alley else str(dados.opponent))
 	_clock = -float(dados.intro_seconds)
@@ -2033,6 +2055,9 @@ func _info_entrada() -> Dictionary:
 
 
 func _iniciar_pre(dados: Dictionary) -> void:
+	if _ringue and float(dados.get("entrance_s", 0.0)) > 0.0 and str(dados.get("entrance_banner", "")) != "" and not pular_entrada:
+		_iniciar_entrada_ringue(dados)
+		return
 	if bool(dados.get("boss", false)) and float(dados.get("entrance_s", 0.0)) > 0.0 and str(dados.get("entrance_banner", "")) != "":
 		_iniciar_letreiro(dados)
 		return
@@ -2098,7 +2123,143 @@ func _finalizar_letreiro() -> void:
 	_soltar_gesto()
 
 
+# --- 8b3: entrada do Ringue da Lua (letreiro de 2 linhas + transformação; só visual, não mexe na luta) ---
+
+## Letreiro (`entrance_banner`, 2 linhas) com a folha de entrada em loop no lugar do adversário (alinhada pelo pivô 64,130 ao mesmo
+## ponto de chão dele). Na 2ª metade dos `entrance_s` a folha de transformação roda até o `peak_frame` e SEGURA ali enquanto o balão
+## (`transform_line`) está na tela; fechou o balão, ela termina e o último quadro casa com o idle da luta.
+func _iniciar_entrada_ringue(dados: Dictionary) -> void:
+	_pre = "ringue"
+	_pre_t = 0.0
+	sfx.publico(-16.0)
+	var linhas := str(dados.entrance_banner).to_upper().split("\n")
+	_texto_banner(linhas[0], UiTema.Y2, 2)
+	if linhas.size() > 1:
+		_texto_sub(linhas[1], UiTema.CREAM)
+	_rg_arte = GameState.ringue_arte(str(dados.get("fighter", ""))) if GameState.has_method("ringue_arte") else {}
+	var folha_e := str(_rg_arte.get("entrance", ""))
+	var l: Dictionary = _l[1]
+	if folha_e != "" and not UiTema.sprite(folha_e).is_empty():
+		(l.spr as AnimSprite).visible = false
+		_rg_ov = AnimSprite.new()
+		_rg_ov.definir(folha_e)
+		_rg_ov.position = l.base
+		_rg_ov.z_index = Z_LUTADOR
+		_mundo.add_child(_rg_ov)
+		_rg_ov.tocar([0, 1], float(UiTema.sprite(folha_e).get("fps", 4.0)), true)
+		_rg_fase = "humano"
+		if str(dados.get("fighter", "")).contains("vampiro"):  # o morcego cruza a tela até o ponto do chão (a folha fica no lugar)
+			var alvo: Vector2 = l.base
+			_rg_ov.position = alvo + Vector2(220.0, -30.0)
+			_rg_tween = create_tween()
+			_rg_tween.tween_property(_rg_ov, "position", alvo, float(dados.get("entrance_s", 1.5)) * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	else:
+		_rg_fase = ""
+
+
+func _iniciar_transformacao() -> void:
+	var folha_t := str(_rg_arte.get("transform", ""))
+	if _rg_ov == null or folha_t == "" or UiTema.sprite(folha_t).is_empty():
+		_rg_pico()
+		return
+	_rg_fase = "vira"
+	_rg_ov.position = (_l[1].base as Vector2)
+	if _rg_tween != null and _rg_tween.is_valid():
+		_rg_tween.kill()
+	_rg_ov.definir(folha_t)
+	var s := UiTema.sprite(folha_t)
+	var pico := clampi(int(s.get("peak_frame", int(s.get("frames", 1)) - 1)), 0, int(s.get("frames", 1)) - 1)
+	var seq: Array = []
+	for k in pico + 1:
+		seq.append(k)
+	_rg_ov.tocar(seq, float(s.get("fps", 6.0)), false, _rg_pico)
+	_tremer(2, 0.25)
+	sfx.por_id("punch_crit", 0.5)
+
+
+## Chegou ao quadro de pico: segura nele e abre o balão da transformação; o relógio da luta segue parado.
+func _rg_pico() -> void:
+	if _pre != "ringue":
+		return
+	_rg_fase = "pico"
+	_esconder_banner()
+	_banner_sub.visible = false
+	var linha := str(luta.get("transform_line", ""))
+	if linha != "":
+		_ap_falas = [{"id": "rival_ringue_transform", "speaker": "rival", "text": linha.replace("\\n", "\n"), "name": _nome_balao_ringue()}]
+		_iniciar_falas("intro")  # _pre = "falas": a mesma caixa pulável da apresentação do James
+	else:
+		get_tree().create_timer(0.4).timeout.connect(_rg_terminar)
+
+
+## Plaquinha do balão da transformação: "???" até a 1ª vitória; depois o 1º nome em minúsculas (clóvis, lúcio).
+func _nome_balao_ringue() -> String:
+	if not _bandido_conhecido():
+		return UiTema.txt("fighter_name_hidden", "???").to_lower()
+	for f in GameState.dossie_ringue():
+		if str(f.get("fighter", "")) == str(luta.get("fighter", "")):
+			return str(f.get("name", "")).get_slice(" ", 0).to_lower()
+	return ""
+
+
+## O balão fechou (ou foi pulado): a folha termina os quadros que faltam e entrega o lugar ao sprite da luta.
+func _rg_terminar() -> void:
+	if _rg_ov == null or _rg_fase == "fim" or not is_instance_valid(_rg_ov):
+		if _pre == "ringue":
+			_pre = ""
+			_soltar_gesto()
+		_rg_fase = "fim"
+		return
+	_rg_fase = "fim"
+	if _pre == "ringue":  # sem balão: a entrada acaba aqui (com balão, o `_fim_falas` já soltou o relógio)
+		_pre = ""
+		_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"
+		_soltar_gesto()
+	var folha_t := str(_rg_arte.get("transform", ""))
+	var s := UiTema.sprite(folha_t)
+	var n := int(s.get("frames", 1))
+	var pico := clampi(int(s.get("peak_frame", n - 1)), 0, n - 1)
+	var seq: Array = []
+	for k in range(pico + 1, n):
+		seq.append(k)
+	if seq.is_empty():
+		_rg_entregar()
+		return
+	_rg_ov.tocar(seq, float(s.get("fps", 6.0)), false, _rg_entregar)
+
+
+func _rg_entregar() -> void:
+	if _rg_ov != null and is_instance_valid(_rg_ov):
+		_rg_ov.queue_free()
+	_rg_ov = null
+	if _l.size() > 1 and _l[1].get("spr", null) != null:
+		(_l[1].spr as AnimSprite).visible = true
+		_repouso(1)
+
+
+## Clique, espaço ou ESC segurado: pula a entrada inteira (o adversário já aparece no idle).
+func _pular_entrada_ringue() -> void:
+	if _pre != "ringue":
+		return
+	_pre = ""
+	_esconder_banner()
+	_banner_sub.visible = false
+	if _rg_tween != null and _rg_tween.is_valid():
+		_rg_tween.kill()
+	_rg_fase = "fim"
+	_rg_entregar()
+	_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"
+	_soltar_gesto()
+
+
 func _passo_pre(delta: float) -> void:
+	if _pre == "ringue":
+		_pre_t += delta
+		if _rg_fase == "humano" and _pre_t >= float(luta.get("entrance_s", 1.5)) * 0.5:
+			_iniciar_transformacao()
+		elif _rg_fase == "":
+			_rg_pico()
+		return
 	if _pre == "letreiro":
 		_pre_t += delta
 		if _pre_t >= float(luta.get("entrance_s", 1.5)):
@@ -2195,7 +2356,9 @@ func _proxima_fala() -> void:
 	var texto := str(f.get("text", ""))
 	# 8b2: o respeito do James (5 balões, pulável): cada balão dura 3,5 s e fecha sozinho (clique avança, PULAR fecha tudo).
 	_balao.duracao_fixa = float(luta.get("respect_seconds", DURACAO_RESPEITO)) if str(f.get("id", "")).begins_with("rival_jn_respect") else 0.0
+	_balao.nome_fala = str(f.get("name", ""))
 	var coube := _balao.mostrar(str(f.get("id", "")), str(f.get("speaker", "rival")), texto, _cabeca_da_fala(), 46.0, [])
+	_balao.nome_fala = ""
 	_balao.duracao_fixa = 0.0
 	if not coube:
 		_ap_espera = 0.0  # não coube sem cobrir alguém: pula a fala
@@ -2247,6 +2410,8 @@ func _fim_falas() -> void:
 	_mostrar_pular(false)
 	if _ap_tipo == "intro":
 		_pre = ""
+		if _rg_fase == "pico":
+			_rg_terminar()  # 8b3: o balão da transformação fechou: a folha termina e entrega o lugar ao idle
 		_guarda_fechada = str(_opp_pass.get("id", "")) == "adv_blindado"  # J3: volta à guarda fechada, a passiva anunciada sem texto
 		if str(_l[1].estado) == "idle":
 			_repouso(1)
@@ -2316,7 +2481,9 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _clique_geral() -> void:
-	if _pre == "letreiro":
+	if _pre == "ringue":
+		_pular_entrada_ringue()
+	elif _pre == "letreiro":
 		_finalizar_letreiro()
 	elif _pre == "entrada":
 		_finalizar_entrada()
@@ -2353,6 +2520,8 @@ func _tick_esc(delta: float) -> void:
 	if _esc_t >= alvo:
 		_esc_segurando = false
 		_esc_t = 0.0
+		if _pre == "ringue":
+			_pular_entrada_ringue()
 		if _pre == "letreiro":
 			_finalizar_letreiro()
 		if _pre == "entrada":
@@ -2548,7 +2717,7 @@ func _finalizar() -> void:
 	_mostrar_pular(false)
 	if _alley:
 		# Noite de briga: o resultado já foi gravado no LUTAR (GameState.briga_lutar); a carreira não sabe da luta.
-		terminou.emit({"night": "alley", "win": bool(luta.result.get("win", false)), "prize": luta.get("night_prize", {})})
+		terminou.emit({"night": "ringue" if _ringue else "alley", "win": bool(luta.result.get("win", false)), "prize": luta.get("night_prize", {})})
 		return
 	var resumo := GameState.concluir_luta()  # aplica o resultado UMA vez e salva
 	terminou.emit(resumo)

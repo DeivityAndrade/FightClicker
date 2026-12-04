@@ -96,7 +96,7 @@ static func retangulo(a: Array) -> Rect2:
 
 func abrir(info_: Dictionary) -> void:
 	info = info_
-	_alley = str(info_.get("night", "")) == "alley"
+	_alley = str(info_.get("night", "")) in ["alley", "ringue"]  # 8b3: o Ringue é a mesma noite da briga
 	position = Vector2.ZERO
 	size = TELA
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -283,7 +283,7 @@ func _montar_hud() -> void:
 	var lp: Array = HS.get("legend_pips", [28, 18])
 	var passo := float(HS.get("pip_step", 9))
 	var nivel := int(info.get("level", 0))
-	for i in 5:
+	for i in maxi(5, GameState.ronda_cfg.niveis.size()):  # 8b3: o nível 6 ganha a 6ª bolinha
 		var pip := TelaTreino.imagem_quadro(_hud, "ui_legend_pip", 1 if i < nivel else 0, float(lp[0]) + passo * float(i), float(lp[1]))
 		UiTema.alinhar(pip, "left")
 		_pips_lenda.append(pip)
@@ -590,7 +590,15 @@ func _atualizar_hud(e: Dictionary) -> void:
 	var nomes: Array = info.get("occurrence_names", [])
 	var i := mini(int(e.ocorrencia), ids.size() - 1)
 	var nome := str(nomes[i]) if i < nomes.size() else UiTema.txt("ronda_occ_" + str(ids[i]), str(ids[i]).to_upper())
-	if _alley and not _bandido_conhecido(str(info.get("bandit", ""))):
+	if str(info.get("night", "")) == "ringue":  # 8b3: "CLÓVIS, NA BEIRADA DO TELHADO" entrega o nome: antes da 1ª vitória vale a versão anônima
+		var quem := str(info.get("fighter", ""))
+		var sabe := false
+		for f in GameState.dossie_ringue():
+			if str(f.get("fighter", "")) == quem:
+				sabe = bool(f.get("known", false))
+		if not sabe:
+			nome = UiTema.txt("ringue_occ_%s_anon" % quem.replace("opp_ringue_", ""), nome)
+	elif _alley and str(info.get("night", "")) == "alley" and not _bandido_conhecido(str(info.get("bandit", ""))):
 		nome = UiTema.txt("alley_occ_%s_anon" % str(info.get("bandit", "")), nome)  # 2a1 B2: sem nome até a 1ª vitória
 	if _rotulo_ocorrencia.text != nome.to_upper():
 		_rotulo_ocorrencia.text = nome.to_upper()

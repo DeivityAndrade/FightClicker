@@ -208,7 +208,7 @@ func _ao_ronda(id: String) -> void:
 	if id == "":
 		_fechar_ronda()
 		# 2a1: a noite de briga acabou por baixo (a trava de 120 s no prêmio devolveu a sala): a arena e a janela saem junto.
-		if janela is JanelaPremioBriga or (tela.visible and str(tela.luta.get("night", "")) == "alley"):
+		if janela is JanelaPremioBriga or (tela.visible and str(tela.luta.get("night", "")) in ["alley", "ringue"]):
 			_fechar_tudo()
 	elif ronda == null and not _esperando_info_ronda:
 		_abrir_ronda({})  # a Ronda abriu por outro caminho (teste, atalho): a tela abre igual, com a rua do nível
@@ -245,8 +245,12 @@ func _abrir_ficha(bandido: String) -> void:
 	var chefe: Dictionary = GameState.esconderijo().get("boss", {})
 	if not chefe.is_empty() and bool(chefe.get("known", false)):
 		fichas.append(chefe)  # 2a2: a ficha do chefe (id no lugar de bandit)
+	if GameState.has_method("dossie_ringue"):
+		for fr in GameState.dossie_ringue():
+			if bool(fr.get("known", false)):
+				fichas.append(fr)  # 8b3: as fichas do Ringue da Lua (`fighter`)
 	for f in fichas:
-		if str(f.get("bandit", f.get("id", ""))) == bandido:
+		if str(f.get("bandit", f.get("fighter", f.get("id", "")))) == bandido:
 			var j := JanelaFicha.new()
 			_abrir(j)
 			j.abrir_com(f)
@@ -416,7 +420,7 @@ func _ao_luta_iniciada(info: Dictionary) -> void:
 
 
 func _ao_terminar_luta(resumo: Dictionary) -> void:
-	if str(resumo.get("night", "")) == "alley":
+	if str(resumo.get("night", "")) in ["alley", "ringue"]:
 		_abrir_premio_briga(resumo.get("prize", {}))  # noite de briga: vitória ou derrota, a janela do prêmio da noite
 		return
 	if bool(resumo.get("win", false)):

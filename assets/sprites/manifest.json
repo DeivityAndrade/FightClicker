@@ -5100,7 +5100,8 @@
 				"graffiti": "ronda_layer_graffiti",
 				"banner": "ronda_layer_banner",
 				"kid_ears": "ronda_layer_kid_ears",
-				"whole_street": "ronda_layer_whole_street"
+				"whole_street": "ronda_layer_whole_street",
+				"moon_vigil": "ronda_layer_moon_vigil"
 			},
 			"color_rule": "cor da Ronda = NOITE: azul-marinho b0/b1 + o creme da lua; ouro só no PERTO/SUSTO (conquista sua). Nunca o roxo do Legado nem o azul vivo do Jiu-jitsu.",
 			"note": "Ronda (Diretor de Arte). direcao-visual.md §36, docs/arte/ronda-manifest.md."
@@ -5746,6 +5747,170 @@
 			],
 			"no_shadow": true,
 			"note": "Fase 8b2: Comissão técnica (id elite_staff, D8). people = a área inteira aparece com 1+ unidade (UI/UX); sem sombra no chão."
+		},
+		"ringue_lua": {
+			"arena": "arena_ringue",
+			"bracket": {
+				"sprite": "ui_ringue_bracket",
+				"size": [
+					300,
+					160
+				],
+				"slots": [
+					[
+						22,
+						98
+					],
+					[
+						132,
+						62
+					],
+					[
+						242,
+						26
+					]
+				],
+				"slot_frame": [
+					36,
+					36
+				],
+				"portrait_offset": [
+					2,
+					2
+				],
+				"name_plate_offset": [
+					-17,
+					39
+				],
+				"name_plate_size": [
+					70,
+					11
+				],
+				"won_overlay": "ui_ringue_slot_won",
+				"won_offset": [
+					-6,
+					0
+				],
+				"lock_overlay": "ui_ringue_slot_lock",
+				"mystery": "ui_ringue_slot_mystery",
+				"current_overlays": ["ui_ringue_atual_1", "ui_ringue_atual_2", "ui_ringue_atual_3"],
+				"_nota": "Coordenadas relativas ao canto do ui_ringue_bracket (1x; pode ampliar 2x inteiro). Vaga i: retrato do lutador (ou portrait_<id>_silhouette antes de vencer) em slot+portrait_offset; degrau vencido: won_overlay em slot+won_offset; degrau ainda fechado: lock_overlay em slot. Degrau 3 = mystery até a 8b4. 'DEGRAU n' e o título já vêm pintados [ROT]."
+			},
+			"steps": [
+				{
+					"opp": "opp_ringue_lobo",
+					"portrait": "portrait_opp_ringue_lobo",
+					"portrait_silhouette": "portrait_opp_ringue_lobo_silhouette",
+					"style_icon": "icon_style_ringue_rasgado"
+				},
+				{
+					"opp": "opp_ringue_vampiro",
+					"portrait": "portrait_opp_ringue_vampiro",
+					"portrait_silhouette": "portrait_opp_ringue_vampiro_silhouette",
+					"style_icon": "icon_style_ringue_vinho"
+				},
+				{
+					"opp": "???",
+					"portrait": "ui_ringue_slot_mystery"
+				}
+			],
+			"style_icons": {
+				"shorts_ringue_rasgado": "icon_style_ringue_rasgado",
+				"headband_ringue_vinho": "icon_style_ringue_vinho"
+			},
+			"_nota": "Fase 8b3 (Diretor de Arte): ids provisórios do Roteirista (fase8b3-textos.md). direcao-visual.md §42."
+		},
+		"opp_ringue_lobo": {
+			"_nota": "Fase 8b3 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose de ameaça dele (poses em tools/art/poses_8b3.py); a entrada e a transformação (folhas maiores) estão em actions.entrance / actions.transform. Corpo em tools/art/ringue_lua_lib.gd.",
+			"actions": {
+				"block": "opp_ringue_lobo_block",
+				"dodge": "opp_ringue_lobo_dodge",
+				"entrance": "opp_ringue_lobo_entrance",
+				"fall": "opp_ringue_lobo_fall",
+				"fall_spin": "opp_ringue_lobo_fall_spin",
+				"ground_bottom_idle": "opp_ringue_lobo_ground_bottom_idle",
+				"ground_hit": "opp_ringue_lobo_ground_hit",
+				"ground_punch": "opp_ringue_lobo_ground_punch",
+				"heavy": "opp_ringue_lobo_heavy",
+				"held_clinch": "opp_ringue_lobo_held_clinch",
+				"hit": "opp_ringue_lobo_hit",
+				"hit_body": "opp_ringue_lobo_hit_body",
+				"hit_clinch": "opp_ringue_lobo_hit_clinch",
+				"hit_head": "opp_ringue_lobo_hit_head",
+				"hit_leg": "opp_ringue_lobo_hit_leg",
+				"hit_spin": "opp_ringue_lobo_hit_spin",
+				"hit_up": "opp_ringue_lobo_hit_up",
+				"idle": "opp_ringue_lobo_idle",
+				"jab": "opp_ringue_lobo_jab",
+				"ko": "opp_ringue_lobo_ko",
+				"ko_back": "opp_ringue_lobo_ko_back",
+				"ko_knees": "opp_ringue_lobo_ko_knees",
+				"limp": "opp_ringue_lobo_limp",
+				"limp_heavy": "opp_ringue_lobo_limp_heavy",
+				"roar": "opp_ringue_lobo_roar",
+				"signature": "opp_ringue_lobo_roar",
+				"tap_out": "opp_ringue_lobo_tap_out",
+				"tired": "opp_ringue_lobo_tired",
+				"transform": "opp_ringue_lobo_transform",
+				"victory": "opp_ringue_lobo_victory"
+			},
+			"color": "y1",
+			"facing": "esquerda",
+			"name_hint": "Clóvis Barreto",
+			"portrait": "portrait_opp_ringue_lobo",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.18
+		},
+		"opp_ringue_vampiro": {
+			"_nota": "Fase 8b3 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose de ameaça dele (poses em tools/art/poses_8b3.py); a entrada e a transformação (folhas maiores) estão em actions.entrance / actions.transform. Corpo em tools/art/ringue_lua_lib.gd.",
+			"actions": {
+				"block": "opp_ringue_vampiro_block",
+				"declaim": "opp_ringue_vampiro_declaim",
+				"dodge": "opp_ringue_vampiro_dodge",
+				"entrance": "opp_ringue_vampiro_entrance",
+				"fall": "opp_ringue_vampiro_fall",
+				"fall_spin": "opp_ringue_vampiro_fall_spin",
+				"ground_bottom_idle": "opp_ringue_vampiro_ground_bottom_idle",
+				"ground_hit": "opp_ringue_vampiro_ground_hit",
+				"ground_punch": "opp_ringue_vampiro_ground_punch",
+				"heavy": "opp_ringue_vampiro_heavy",
+				"held_clinch": "opp_ringue_vampiro_held_clinch",
+				"hit": "opp_ringue_vampiro_hit",
+				"hit_body": "opp_ringue_vampiro_hit_body",
+				"hit_clinch": "opp_ringue_vampiro_hit_clinch",
+				"hit_head": "opp_ringue_vampiro_hit_head",
+				"hit_leg": "opp_ringue_vampiro_hit_leg",
+				"hit_spin": "opp_ringue_vampiro_hit_spin",
+				"hit_up": "opp_ringue_vampiro_hit_up",
+				"idle": "opp_ringue_vampiro_idle",
+				"jab": "opp_ringue_vampiro_jab",
+				"ko": "opp_ringue_vampiro_ko",
+				"ko_back": "opp_ringue_vampiro_ko_back",
+				"ko_knees": "opp_ringue_vampiro_ko_knees",
+				"limp": "opp_ringue_vampiro_limp",
+				"limp_heavy": "opp_ringue_vampiro_limp_heavy",
+				"signature": "opp_ringue_vampiro_declaim",
+				"tap_out": "opp_ringue_vampiro_tap_out",
+				"tired": "opp_ringue_vampiro_tired",
+				"transform": "opp_ringue_vampiro_transform",
+				"victory": "opp_ringue_vampiro_victory"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "Lúcio Vespertino",
+			"portrait": "portrait_opp_ringue_vampiro",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RÁPIDO",
+			"scale": 1.1
 		}
 	},
 	"palette_swap_glove": {
@@ -177420,6 +177585,4686 @@
 				0
 			],
 			"note": "Fase 8b2: no complexo usa o mesmo arquivo de icon_region_elite_9. Gerador: tools/art/make_arte_fase8b2.gd (+ manifest_8b2.py). direcao-visual.md §41."
+		},
+		"arena_ringue_bg": {
+			"file": "res://assets/sprites/ringue/arena_ringue_bg.png",
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -100,
+			"note": "Fase 8b3: TELHADO DA CAIXA [ROT] (arena do RINGUE DA LUA), telhado de prédio à noite. Céu escuro com estrelas, LUA CHEIA enorme (centro 470,116, raio 54), cidade ao fundo, CAIXA-D'ÁGUA em torre de cano à esquerda pichada 'RINGUE DA LUA', casinha da escada com a porta acesa à direita, gambiarra de lâmpadas (y 132..178), platibanda, laje com poças. Ringue IMPROVISADO na mesma geometria da regional/nacional: lona azul de caminhão remendada (y 262..342), estrado de palete no lugar da saia (até 357), postes de cano (fita azul = você, vermelha = ele; frente com cobertor amarrado), 3 cordas de varal com pregadores. y 0..45 ink liso; pés em y 318; chão livre x 200..440. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_crowd_back": {
+			"file": "res://assets/sprites/ringue/arena_ringue_crowd_back.png",
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			],
+			"layer": "fundo",
+			"z": -60,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b3: gente de capuz e sombras em pé entre a platibanda e o ringue, sem rosto, borda pegando a lua; algumas com lanterna. Recortada onde o ringue fica na frente. 0 parado, 1 vibrando (braços erguidos). Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_crowd_front": {
+			"file": "res://assets/sprites/ringue/arena_ringue_crowd_front.png",
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			],
+			"layer": "frente",
+			"z": 50,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b3: silhuetas grandes de capuz nos cantos. 0 px em x 138..502. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_ropes_side": {
+			"file": "res://assets/sprites/ringue/arena_ringue_ropes_side.png",
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			],
+			"layer": "frente",
+			"z": 40,
+			"note": "Fase 8b3 (opcional, como a regional): cordas de varal laterais e os 2 postes da frente (cobertor), por cima dos lutadores (z 40). Mesmos pixels do fundo. 0 px em x 200..440. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"icon_style_ringue_rasgado": {
+			"file": "res://assets/sprites/ui/icon_style_ringue_rasgado.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: estilo CALÇÃO RASGADO [ROT] (Clóvis Barreto, disc_opt_shorts_ringue_rasgado) 16x16: calção com 3 rasgos de garra e o carimbo do gato. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"icon_style_ringue_vinho": {
+			"file": "res://assets/sprites/ui/icon_style_ringue_vinho.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: estilo FAIXA VINHO [ROT] (Lúcio Vespertino, disc_opt_headband_ringue_vinho) 16x16: faixa vinho com nó e pontas, carimbo do gato. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"portrait_opp_ringue_lobo": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_lobo.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da chave do Ringue. Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_ringue_lobo_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_lobo_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 8b3 (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno de lua em cima e UMA pista: o olho amarelo aceso e o CRACHÁ no cordão azul ('o homem do crachá'). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_ringue_vampiro": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_vampiro.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo na cor dele), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da chave do Ringue. Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_ringue_vampiro_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_vampiro_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 8b3 (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno de lua em cima e UMA pista: o olho vermelho e o forro VINHO da gola ('o homem de capa'). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_ringue_atual_1": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_1.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 1 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
+		},
+		"ui_ringue_atual_2": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_2.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 2 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
+		},
+		"ui_ringue_atual_3": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_3.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 3 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
+		},
+		"ui_ringue_bracket": {
+			"file": "res://assets/sprites/ringue/ui_ringue_bracket.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: a CHAVE do Ringue (300x160): quadro de compensado pregado, lua no canto, fita com RINGUE DA LUA [ROT], 3 vagas em escada ligadas a giz (moldura 36x36; retrato 32x32 em vaga+2): DEGRAU 1 embaixo à esquerda, 2 no meio, 3 no alto à direita com moldura de ouro. Embaixo de cada vaga, plaquinha 70x11 para o nome (texto da UI). Pontos em by_data_id.ringue_lua.bracket. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_lock": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_lock.png",
+			"frame_size": [
+				36,
+				36
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: vaga ainda trancada (36x36, por cima da moldura): escurece em dither e cadeado. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_mystery": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_mystery.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: '???' do degrau 3 (campeão escondido, 32x32): silhueta sem rosto com a lua vermelha atrás. Vai na vaga 3 até vencer. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_won": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_won.png",
+			"frame_size": [
+				48,
+				36
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: fita VENCIDO [ROT] + carimbo do gato por cima da vaga vencida (48x36: desenhar em vaga - (6,0); a fita passa 6 px para cada lado da moldura). Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"opp_ringue_lobo_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_block.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-83
+					],
+					"hand_front": [
+						-13,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-81
+					],
+					"hand_front": [
+						-11,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-83
+					],
+					"hand_front": [
+						-12,
+						-79
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'block' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_dodge.png",
+			"fps": 12.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-70
+					],
+					"hand_front": [
+						-14,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-9,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-71
+					],
+					"hand_front": [
+						-15,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"loop": true,
+			"note": "Fase 8b3: ENTRADA do Clóvis Barreto (humano, síndico): parado de crachá no cordão azul, mãos para trás, respira (1 px). Toca em loop enquanto o letreiro de entrada passa; depois vem actions.transform. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_lobo_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-19,
+						-54
+					],
+					"hand_front": [
+						-24,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-64
+					],
+					"hand_front": [
+						-21,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-71
+					],
+					"hand_front": [
+						8,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						27,
+						-42
+					],
+					"hand_front": [
+						20,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-5
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-12
+					],
+					"hand_front": [
+						6,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-15
+					],
+					"hand_front": [
+						5,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-21
+					],
+					"hand_front": [
+						2,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-73
+					],
+					"hand_front": [
+						-5,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-66
+					],
+					"hand_front": [
+						2,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-52
+					],
+					"hand_front": [
+						0,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						21,
+						-35
+					],
+					"hand_front": [
+						7,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						38,
+						-14
+					],
+					"hand_front": [
+						17,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-7
+					],
+					"hand_front": [
+						19,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-9
+					],
+					"hand_front": [
+						19,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-7
+					],
+					"hand_front": [
+						19,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-7
+					],
+					"hand_front": [
+						19,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-7
+					],
+					"hand_front": [
+						19,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-25
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-25
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-28
+					],
+					"hand_front": [
+						-4,
+						-26
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-27
+					],
+					"hand_front": [
+						-3,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-27
+					],
+					"hand_front": [
+						-3,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-25
+					],
+					"hand_front": [
+						-2,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						-13,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						-15,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-22
+					],
+					"hand_front": [
+						-12,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-40
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_heavy.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-73
+					],
+					"hand_front": [
+						-14,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-42,
+						-73
+					],
+					"hand_front": [
+						-20,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-39,
+						-73
+					],
+					"hand_front": [
+						-19,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-19,
+						-76
+					],
+					"hand_front": [
+						-21,
+						-70
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-42,
+				-73
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-68
+					],
+					"hand_front": [
+						-17,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-61
+					],
+					"hand_front": [
+						-18,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-58
+					],
+					"hand_front": [
+						-18,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-55
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-55
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-58
+					],
+					"hand_front": [
+						-18,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-65
+					],
+					"hand_front": [
+						-13,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-68
+					],
+					"hand_front": [
+						-14,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit.png",
+			"fps": 11,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-72
+					],
+					"hand_front": [
+						-8,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-71
+					],
+					"hand_front": [
+						-11,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-72
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-50
+					],
+					"hand_front": [
+						-9,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-6,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-6,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-52
+					],
+					"hand_front": [
+						-10,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-63
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-67
+					],
+					"hand_front": [
+						-8,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-66
+					],
+					"hand_front": [
+						-5,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-68
+					],
+					"hand_front": [
+						-8,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-71
+					],
+					"hand_front": [
+						-12,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-71
+					],
+					"hand_front": [
+						-14,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-71
+					],
+					"hand_front": [
+						-7,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-70
+					],
+					"hand_front": [
+						-4,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-71
+					],
+					"hand_front": [
+						-8,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-72
+					],
+					"hand_front": [
+						-12,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-72
+					],
+					"hand_front": [
+						-14,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-73
+					],
+					"hand_front": [
+						-5,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-66
+					],
+					"hand_front": [
+						2,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-66
+					],
+					"hand_front": [
+						2,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-66
+					],
+					"hand_front": [
+						2,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-65
+					],
+					"hand_front": [
+						-6,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-71
+					],
+					"hand_front": [
+						-10,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-69
+					],
+					"hand_front": [
+						-6,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-67
+					],
+					"hand_front": [
+						-4,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-69
+					],
+					"hand_front": [
+						-7,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-70
+					],
+					"hand_front": [
+						-12,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-72
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-21,
+						-39
+					],
+					"hand_front": [
+						-28,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-40
+					],
+					"hand_front": [
+						-28,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-39
+					],
+					"hand_front": [
+						-29,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-38
+					],
+					"hand_front": [
+						-28,
+						-34
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Lobo (substitui o idle do rig): curvado, garras abertas baixas na frente, respira pesado (o dorso sobe 1 px). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_jab.png",
+			"fps": 12.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-72
+					],
+					"hand_front": [
+						-14,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-72
+					],
+					"hand_front": [
+						-37,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-72
+					],
+					"hand_front": [
+						-29,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-72
+					],
+					"hand_front": [
+						-20,
+						-70
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-37,
+				-72
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ko.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-47
+					],
+					"hand_front": [
+						-7,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-39
+					],
+					"hand_front": [
+						-7,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						41,
+						-55
+					],
+					"hand_front": [
+						9,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-19
+					],
+					"hand_front": [
+						6,
+						-4
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-18
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-75
+					],
+					"hand_front": [
+						-3,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-75
+					],
+					"hand_front": [
+						9,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						34,
+						-65
+					],
+					"hand_front": [
+						27,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-41
+					],
+					"hand_front": [
+						42,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-7
+					],
+					"hand_front": [
+						19,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-10
+					],
+					"hand_front": [
+						19,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-5
+					],
+					"hand_front": [
+						19,
+						-11
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-48
+					],
+					"hand_front": [
+						-7,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-38
+					],
+					"hand_front": [
+						-8,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-24
+					],
+					"hand_front": [
+						-7,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-22
+					],
+					"hand_front": [
+						-9,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-37,
+						-23
+					],
+					"hand_front": [
+						-41,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-47,
+						-11
+					],
+					"hand_front": [
+						-17,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-47,
+						-10
+					],
+					"hand_front": [
+						-17,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-60
+					],
+					"hand_front": [
+						-9,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60
+					],
+					"hand_front": [
+						-9,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-59
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-59
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_roar": {
+			"action": "roar",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_roar.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-17,
+						-40
+					],
+					"hand_front": [
+						-24,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-76
+					],
+					"hand_front": [
+						-35,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-83
+					],
+					"hand_front": [
+						-39,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-81
+					],
+					"hand_front": [
+						-39,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-83
+					],
+					"hand_front": [
+						-39,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-52
+					],
+					"hand_front": [
+						-29,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-45
+					],
+					"hand_front": [
+						-29,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-39
+					],
+					"hand_front": [
+						-28,
+						-35
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Lobo (assinatura): agacha, abre os braços com as garras e ruge para o vulto (pico = quadro 2), a cabeça treme 1 px e volta à guarda baixa. Sem sangue. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"peak_frame": 2,
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						9,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						11,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						11,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-59
+					],
+					"hand_front": [
+						-18,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-59
+					],
+					"hand_front": [
+						-18,
+						-61
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_lobo_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_transform.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "Fase 8b3: TRANSFORMAÇÃO do Clóvis em lobisomem (só visual, não mexe na luta): 0 olha para a lua; 1-2 a dor (dobra, treme, a pele escurece); 3 a roupa rasga (garras e focinho); 4 cresce e curva; 5 UIVA para a lua (peak_frame 5 = balão 'agora eu estou de folga.' e o som; segurar este quadro enquanto o balão estiver na tela); 6 curva de volta para a guarda; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sem sangue: farrapos de pano, dentes e garras creme. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_lobo_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_lobo/opp_ringue_lobo_victory.png",
+			"fps": 4.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						19,
+						-78
+					],
+					"hand_front": [
+						-37,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-80
+					],
+					"hand_front": [
+						-38,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-81
+					],
+					"hand_front": [
+						-38,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-79
+					],
+					"hand_front": [
+						-37,
+						-55
+					]
+				}
+			],
+			"loop": true,
+			"note": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue. Lobo vence (substitui o victory do rig): curvado, braços abertos na altura do ombro com as garras, uiva para a lua. Cabe no quadro. Sem sangue. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_block.png",
+			"fps": 11.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-77
+					],
+					"hand_front": [
+						-12,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-76
+					],
+					"hand_front": [
+						-10,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-77
+					],
+					"hand_front": [
+						-11,
+						-74
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'block' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_declaim": {
+			"action": "declaim",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_declaim.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-61
+					],
+					"hand_front": [
+						-18,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-61
+					],
+					"hand_front": [
+						-20,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-61
+					],
+					"hand_front": [
+						-20,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-61
+					],
+					"hand_front": [
+						-20,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-61
+					],
+					"hand_front": [
+						-18,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-63
+					],
+					"hand_front": [
+						-17,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-66
+					],
+					"hand_front": [
+						-17,
+						-63
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Lúcio (assinatura): endireita, leva a mão de trás ao peito e ergue a da frente para a lua, declama de boca aberta (presas à mostra, pico = quadro 3) com a capa voando, curva a cabeça no fim do verso e volta à guarda. Sem sangue. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"peak_frame": 3,
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_dodge.png",
+			"fps": 13.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-65
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-62
+					],
+					"hand_front": [
+						-9,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-63
+					],
+					"hand_front": [
+						-10,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_entrance.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"loop": true,
+			"note": "Fase 8b3: ENTRADA do Lúcio Vespertino: o morcego (roxo-escuro, olho vermelho) batendo asa no alto do quadro. Loop enquanto o letreiro passa; depois vem actions.transform. Para cruzar a tela, mover o nó (a folha fica no lugar). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_vampiro_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-51
+					],
+					"hand_front": [
+						-22,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-59
+					],
+					"hand_front": [
+						-20,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-66
+					],
+					"hand_front": [
+						7,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						25,
+						-40
+					],
+					"hand_front": [
+						18,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-4
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-11
+					],
+					"hand_front": [
+						5,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-19
+					],
+					"hand_front": [
+						1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-48
+					],
+					"hand_front": [
+						0,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-33
+					],
+					"hand_front": [
+						7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-13
+					],
+					"hand_front": [
+						15,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-26
+					],
+					"hand_front": [
+						-5,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-25
+					],
+					"hand_front": [
+						-4,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-25
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-24
+					],
+					"hand_front": [
+						-2,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-13,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-12,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-37
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_heavy.png",
+			"fps": 11.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-68
+					],
+					"hand_front": [
+						-19,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-36,
+						-68
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-70
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-40,
+				-68
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-13,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit.png",
+			"fps": 11.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-8,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-10,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-17,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-47
+					],
+					"hand_front": [
+						-9,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-49
+					],
+					"hand_front": [
+						-9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-58
+					],
+					"hand_front": [
+						-15,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-63
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-62
+					],
+					"hand_front": [
+						-4,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-64
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-66
+					],
+					"hand_front": [
+						-4,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-56
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-61
+					],
+					"hand_front": [
+						-6,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-66
+					],
+					"hand_front": [
+						-9,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-64
+					],
+					"hand_front": [
+						-6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-63
+					],
+					"hand_front": [
+						-4,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-64
+					],
+					"hand_front": [
+						-7,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_idle.png",
+			"fps": 5.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-67
+					],
+					"hand_front": [
+						-18,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-67
+					],
+					"hand_front": [
+						-18,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-65
+					],
+					"hand_front": [
+						-18,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-65
+					],
+					"hand_front": [
+						-18,
+						-63
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'idle' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_jab.png",
+			"fps": 13.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-67
+					],
+					"hand_front": [
+						-34,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-67
+					],
+					"hand_front": [
+						-28,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-67
+					],
+					"hand_front": [
+						-19,
+						-65
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-34,
+				-67
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ko.png",
+			"fps": 9.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						-7,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						39,
+						-52
+					],
+					"hand_front": [
+						9,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-70
+					],
+					"hand_front": [
+						-3,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-70
+					],
+					"hand_front": [
+						8,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						32,
+						-60
+					],
+					"hand_front": [
+						25,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-38
+					],
+					"hand_front": [
+						39,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-7,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-35
+					],
+					"hand_front": [
+						-7,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-7,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-34,
+						-21
+					],
+					"hand_front": [
+						-39,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-10
+					],
+					"hand_front": [
+						-15,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-9
+					],
+					"hand_front": [
+						-15,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						7,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-53
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-53
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_vampiro_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_transform.png",
+			"fps": 8,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "Fase 8b3: TRANSFORMAÇÃO do Lúcio (só visual): 0 o morcego mergulha no telhado; 1-2 vira revoada e o corpo aparece no meio dela; 3 envolto na capa; 4-5 ABRE a capa como asas (peak_frame 5 = balão 'a noite é longa, mas eu sou pior.'); 6 fecha na guarda; 7 = idle[0] da luta no mesmo pivô. Sem sangue: o vermelho é o forro, a camisa e o olho. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_vampiro_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_vampiro/opp_ringue_vampiro_victory.png",
+			"fps": 7.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						1,
+						-90
+					],
+					"hand_front": [
+						-10,
+						-91
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-90
+					],
+					"hand_front": [
+						-10,
+						-91
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-90
+					],
+					"hand_front": [
+						-14,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-90
+					],
+					"hand_front": [
+						-10,
+						-91
+					]
+				}
+			],
+			"loop": true,
+			"note": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue. Ação 'victory' do rig comum, virado para a esquerda. Fase 8b3. Gerador: tools/art/make_sprites_elenco.gd (modo ringue) + poses_8b3.py + ringue_lua_lib.gd + make_sprites_fase8b3.gd; registro: manifest_8b3_lutadores.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"ronda_layer_moon_vigil": {
+			"file": "res://assets/sprites/minigame/ronda_layer_moon_vigil.png",
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Ronda, nível 6 (8b3): a rua faz vigília para o RINGUE DA LUA: estêncil da lua vermelha com o capuz + RINGUE / DA LUA na porta de enrolar 07, 2 lambe-lambes da lua no muro do terreno, 6 velas em lata na base das fachadas e 3 vizinhos de capuz na laje do sobrado olhando a lua. Vai POR CIMA das 4 camadas do nível 5 (cumulativa). 640x360 em 0,0. 0 px no HUD, no asfalto, na lua, na pose do telhado, no caminho do vulto e nos pés/queda dos ladrões. Gerador: tools/art/make_arte_fase8b3_rua.gd (+ manifest_8b3_rua.py). direcao-visual.md §42.",
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -90
 		}
 	},
 	"fight_layout": {
@@ -177650,6 +182495,29 @@
 					"z": -99,
 					"note": "Fase 8b1 (opcional, o 'telão com o rosto dos lutadores'): o fundo já traz 2 silhuetas nas vagas, então sem código a arena fica certa. Ligado: TextureRect 32x32 com o retrato em cada vaga (1x, nearest) e o scan por cima. O telão fica em y 52..125, abaixo do HUD (y 0..45). Mockup: docs/arte/mockups/fase8b1_arena_nacional.png."
 				}
+			},
+			"arena_ringue": {
+				"lugar": "Ringue da Lua, TELHADO DA CAIXA [ROT] (telhado à noite, caixa-d'água, lua enorme, ringue improvisado, sem TV)",
+				"lamp": false,
+				"ring_canvas": {
+					"top_y": 262,
+					"top_x": [
+						151,
+						489
+					],
+					"bottom_y": 342,
+					"bottom_x": [
+						104,
+						536
+					],
+					"skirt_bottom_y": 357
+				},
+				"ground_free_x": [
+					200,
+					440
+				],
+				"ropes_overlay": "arena_ringue_ropes_side",
+				"note": "Fase 8b3: mesmas camadas e posições das outras arenas (_bg, _crowd_back em 0,180, _crowd_front em 0,312, _ropes_side em 0,196). Sem _lamp e sem telão. A entrada no ringue pode usar a mesma da regional (corda em x ~118)."
 			}
 		}
 	},
@@ -178116,7 +182984,8 @@
 				"graffiti": "ronda_layer_graffiti",
 				"banner": "ronda_layer_banner",
 				"kid_ears": "ronda_layer_kid_ears",
-				"whole_street": "ronda_layer_whole_street"
+				"whole_street": "ronda_layer_whole_street",
+				"moon_vigil": "ronda_layer_moon_vigil"
 			},
 			"layers_rule": "desenhar por cima do ronda_bg, na ordem de street_layers_by_level do ronda.json (cumulativas); todas em 0,0, z -90",
 			"hud_band": [
