@@ -116,6 +116,7 @@ var _bloqueio_ate := -10.0  # fim da queda (takedown + fall) em andamento: o pr�
 const ZSINAL_OPP := 1500  # dentro do mundo: acima dos números de dano (até ~1100) e abaixo dos letreiros de fim (3000)
 const PULAR_BOTAO := Rect2(570, 334, 62, 18)
 const ESPERA_ENTRE_FALAS := 0.3
+const DURACAO_RESPEITO := 3.5  # 8b2: segundos de cada balão do respeito do James (5 balões = 17,5 s, abaixo dos 20 s do design)
 const ZONA_CABECA_JOGADOR := Rect2(282, 222, 36, 38)  # o balão nunca cobre a cabeça do jogador
 const ZONA_CORPO_JOGADOR := Rect2(262, 226, 70, 96)  # nem o corpo dele (fala de depois com o James no chão)
 var _opp_pass: Dictionary = {}  # luta.opp_passive ({} = sem passiva)
@@ -2192,7 +2193,11 @@ func _proxima_fala() -> void:
 	# De pé (apresentação, venceu, perdeu por pontos) o balão só evita a cabeça do jogador; com ele no chão, o corpo todo.
 	_balao.zona = ZONA_CORPO_JOGADOR if (_ap_tipo == "outro" and bool(luta.result.get("win", false)) and bool(luta.result.get("ko", false))) else ZONA_CABECA_JOGADOR
 	var texto := str(f.get("text", ""))
-	if not _balao.mostrar(str(f.get("id", "")), str(f.get("speaker", "rival")), texto, _cabeca_da_fala(), 46.0, []):
+	# 8b2: o respeito do James (5 balões, pulável): cada balão dura 3,5 s e fecha sozinho (clique avança, PULAR fecha tudo).
+	_balao.duracao_fixa = float(luta.get("respect_seconds", DURACAO_RESPEITO)) if str(f.get("id", "")).begins_with("rival_jn_respect") else 0.0
+	var coube := _balao.mostrar(str(f.get("id", "")), str(f.get("speaker", "rival")), texto, _cabeca_da_fala(), 46.0, [])
+	_balao.duracao_fixa = 0.0
+	if not coube:
 		_ap_espera = 0.0  # não coube sem cobrir alguém: pula a fala
 		return
 	# O gesto de desprezo: 1 vez por apresentação, quando aparece a palavra-gatilho; na fala de depois, se ele venceu, nas últimas 0,9 s.
@@ -2231,7 +2236,7 @@ func _gesto_desprezo() -> void:
 
 
 func _ao_balao_fechou(id: String, _quem: String) -> void:
-	if not id.begins_with("rival_james") or not _falando_apresentacao():
+	if not id.begins_with("rival_") or not _falando_apresentacao():
 		return
 	_ap_espera = ESPERA_ENTRE_FALAS
 
@@ -2272,7 +2277,14 @@ func _clique_fala() -> void:
 
 func _iniciar_outro() -> void:
 	var f: Variant = luta.get("outro_fala", {})
-	if not (f is Dictionary) or (f as Dictionary).is_empty() or str((f as Dictionary).get("text", "")) == "":
+	# 8b2: o respeito do James vem como lista (`respect_falas`: [{id, speaker, text}], 5 balões) no lugar da fala de depois.
+	var lista: Variant = luta.get("respect_falas", [])
+	var varias: Array = []
+	if lista is Array:
+		for item in lista:
+			if item is Dictionary and str((item as Dictionary).get("text", "")) != "":
+				varias.append(item)
+	if varias.is_empty() and (not (f is Dictionary) or (f as Dictionary).is_empty() or str((f as Dictionary).get("text", "")) == ""):
 		_outro = 2
 		return
 	_apagar_letreiros_do_fim()
@@ -2281,7 +2293,7 @@ func _iniciar_outro() -> void:
 	for tw in _tween_sinais.values():
 		if (tw as Tween).is_valid():
 			(tw as Tween).kill()
-	_ap_falas = [f]
+	_ap_falas = varias if not varias.is_empty() else [f]
 	_iniciar_falas("outro")
 
 

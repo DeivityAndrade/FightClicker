@@ -960,8 +960,11 @@ func atualizar() -> void:
 	for g in GameState.geradores_do_local():
 		var item: Dictionary = _gens[g.id]
 		item.qtd.text = "X%d" % GameState.quantidade_gerador(g.id)
-		item.prod.text = "+%s/S CADA" % NumberFormat.fmt(float(g.production) * (1.0 + GameState.bonus_ativos().passive_bonus))
+		var taxa := NumberFormat.fmt(float(g.production) * (1.0 + GameState.bonus_ativos().passive_bonus))
 		item.prod.position.x = 26.0 + UiTema.largura(item.qtd.text) + 6.0
+		item.prod.text = "+%s/S CADA" % taxa
+		if UiTema.largura(item.prod.text) > item.cartao.size.x - 10.0 - item.prod.position.x:
+			item.prod.text = "+%s/S" % taxa  # número grande (Comissão): sem o "CADA" para não colar na borda
 		_preco(item, GameState.custo_gerador(g.id), GameState.pode_comprar_gerador(g.id) and not bloqueado)
 	_atualizar_reforcos(bloqueado)
 	_atualizar_aula(bloqueado)

@@ -18,7 +18,7 @@ GEN = "Gerador: tools/art/make_arte_fase8b2.gd (+ manifest_8b2.py). direcao-visu
 LOCATION_ID = "elite"          # id do local em data/locations.json
 SUFFIX = "_elite"              # apparatus_suffix
 GEN_ID = "elite_staff"         # sprite da área da Comissão técnica (= GEN_ID do gerador)
-GEN_DATA_ID = "staff"          # [Designer] id do gerador em data/generators.json (provisório)
+GEN_DATA_ID = "elite_staff"    # id do gerador (design 8b2 D8: igual ao do sprite)
 REGION_ID = "elite"
 TONE = "marble"
 NODE_ICONS = {"elt_catraca": "skill_elt_catraca", "elt_laudo": "skill_elt_laudo",
@@ -168,8 +168,9 @@ def main():
                  "(elite_staff_spot) e cartaz do James assinado (elite_james_poster_spot). Conferência no gerador: 0 problemas. "
                  "direcao-visual.md §41."),
     }
-    B[GEN_DATA_ID] = {"sprite": GEN_ID, "icon": "icon_" + GEN_ID, "spot": "elite_staff_spot",
-                      "note": "Fase 8b2: Comissão técnica (id provisório; acompanhar o data/generators.json do Designer)."}
+    B[GEN_DATA_ID] = {"sprite": GEN_ID, "icon": "icon_" + GEN_ID, "spot": "elite_staff_spot", "people": [GEN_ID], "no_shadow": True,
+                      "note": "Fase 8b2: Comissão técnica (id elite_staff, D8). people = a área inteira aparece com 1+ unidade (UI/UX); sem sombra no chão."}
+    B.pop("staff", None)  # nome provisório de antes do design
     sm = B["skill_map"]
     sm["node"]["tone_by_branch_or_region"][REGION_ID] = TONE
     for k, kk in (("small", "s"), ("milestone", "b")):

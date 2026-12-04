@@ -24,7 +24,7 @@ const NIVEIS_NEBLINA := [40.0, 48.0, 56.0, 64.0]  # distância -> nível 0..3; a
 const KIND_SUFIXO := {"small": "s", "milestone": "b", "link": "l"}
 const RAIO_POR_KIND := {"small": 12.0, "milestone": 19.0, "link": 14.0}
 const METADE_ALTURA := {"small": 12.0, "milestone": 19.0, "link": 12.0}
-const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat"]  # 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO)
+const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite"]  # 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
 const CENTRO := ["body", "career", "style"]
 
 var sfx: Sfx
@@ -240,6 +240,7 @@ func _pintar_fundo() -> void:
 	_tiles["miolo"] = _imagem("map_tile_center")
 	_tiles["center"] = _imagem("map_tile_center_region")
 	_tiles["black_cat"] = _imagem("map_tile_black_cat_region")  # Ronda: telhado de telha à noite
+	_tiles["elite"] = _imagem("map_tile_elite_region")  # 8b2: mármore cinza com veios (a região ELITE)
 	var aberta := {}
 	for r in _info.regions:
 		aberta[str(r.id)] = bool(r.open)
@@ -542,6 +543,8 @@ func _icone(it: Dictionary) -> String:
 	var mapa: Dictionary = UiTema.manifest().get("by_data_id", {}).get("skill_map", {})
 	var nome := str(mapa.get("icon_by_node", {}).get(str(it.id), ""))
 	if nome == "" or UiTema.sprite(nome).is_empty():
+		nome = str(mapa.get("elite_node_icons", {}).get(str(it.id), ""))  # 8b2: Catraca, Laudo, Vestiário e Pico da forma
+	if nome == "" or UiTema.sprite(nome).is_empty():
 		var por_efeito = mapa.get("icon_by_effect", {}).get(str(it.effect_type), "")
 		if por_efeito is Dictionary:
 			nome = str(por_efeito.get(str(it.requires_art), ""))
@@ -696,9 +699,13 @@ func _desenhar_placas() -> void:
 		placa.name = "Placa_" + rid
 		_camada_placas.add_child(placa)
 		placa.set_meta("ui_texto_dinamico", true)  # o nome da região vem do Roteirista e a plaquinha nasce quando a região é revelada
-		UiTema.nine_patch(placa, "c_mapa_aba_" + rid, Rect2(0, 0, w, 13))
+		var aba := "c_mapa_aba_" + rid
+		var escura := UiTema.sprite(aba).is_empty()
+		if escura:
+			aba = "ui_map_region_label_" + rid  # 8b2: a plaquinha de mármore escuro da região ELITE (9-slice 16x13): texto claro
+		UiTema.nine_patch(placa, aba, Rect2(0, 0, w, 13))
 		UiTema.textura_rect(placa, "icon_region_%s_9" % rid, 5, 2)
-		var ln := UiTema.rotulo(placa, nome, UiTema.INK, 17, 1, 0.0, HORIZONTAL_ALIGNMENT_LEFT, false)
+		var ln := UiTema.rotulo(placa, nome, UiTema.COL_TEXT_1 if escura else UiTema.INK, 17, 3 if escura else 1, 0.0, HORIZONTAL_ALIGNMENT_LEFT, false)
 		UiTema.alinhar_motivo(ln, "left", "nome da região ao lado do ícone, na aba")
 		_placas.append({"id": rid, "rect": escolhido})
 

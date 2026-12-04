@@ -348,6 +348,10 @@ func _mostrar_sem_luta(estado: String, mud: Dictionary, completa: bool = false) 
 		_nome.text = str(mud.get("hud_next_text", "")) if str(mud.get("hud_next_text", "")) != "" else UiTema.txt("hud_next_move", "PRÓXIMA: MUDE PARA A ACADEMIA")
 		_nome.custom_minimum_size.x = 116.0  # "MUDE PARA A ACADEMIA" mede 112 px: 4 px de folga para não quebrar por um caractere
 		_nome.size.x = 116.0
+		if UiTema.largura_visivel(_nome.text.to_upper()) > 112.0:
+			# 8b2: "MUDE PARA O COMPLEXO" mede 114 px (sem folga de 4 px): quebra de propósito em 2 linhas (MUDE PARA O / COMPLEXO)
+			_nome.custom_minimum_size.x = 100.0
+			_nome.size.x = 100.0
 		_nome.add_theme_color_override("font_color", UiTema.COL_TEXT_CLARO)
 		# 8a2: no centro não há luta nova: o aviso curto fica entre o título e o cartão (a academia não tem esse texto).
 		_premio.visible = str(mud.get("no_fights_text", "")) != ""
@@ -395,8 +399,9 @@ func _montar_cartao_mudanca(d: Dictionary) -> void:
 	_cartao_area.add_child(c)
 	_cartao = c
 	UiTema.nine_patch(c, nome_cartao, Rect2(0, 0, LARGURA_CARTAO, ALTURA_CARTAO))
-	UiTema.textura_rect(c, str(info.get("icon", "icon_move")), 6, 5)
-	_a_esquerda(UiTema.rotulo(c, str(d.title).to_upper(), UiTema.INK, 26, 3, 88, HORIZONTAL_ALIGNMENT_LEFT, false))
+	var icone := _icone_mudanca(d, str(info.get("icon", "icon_move")))  # 8b2: o complexo usa o crachá (icon_move_elite)
+	UiTema.textura_rect(c, icone, 6, 5)
+	_a_esquerda(UiTema.rotulo(c, _titulo_equilibrado(str(d.title).to_upper(), 88.0), UiTema.INK, 26, 3, 88, HORIZONTAL_ALIGNMENT_LEFT, false))
 	# 6d2: a quebra é no "/", não no meio de "2 LUTAS DA CASA"
 	# 8a2: uma linha por trecho do efeito, de 10 em 10 px (um rotulo so com quebra de linha deixava a 2a linha em cima do FALTA do estado apagado).
 	var y_efeito := 27.0
@@ -407,11 +412,34 @@ func _montar_cartao_mudanca(d: Dictionary) -> void:
 		_a_esquerda(UiTema.rotulo(c, UiTema.txt("move_no_money", "FALTA ${n}", {"n": NumberFormat.fmt(maxf(0.0, float(d.get("cost", 0.0)) - GameState.dinheiro))}), UiTema.INK, 7, 47, 106, HORIZONTAL_ALIGNMENT_LEFT, false))
 	var b := UiTema.botao(c, Rect2(7, 59, 106, 26), "c_btn_foco")
 	b.disabled = not pronto
-	_conteudo_botao_mudar(b, str(d.button).to_upper(), str(d.price_text), pronto)
+	_conteudo_botao_mudar(b, str(d.button).to_upper(), str(d.price_text), pronto, icone)
 	b.pressed.connect(func() -> void:
 		GameState.mudar()
 		atualizar())
 	UiTema.alinhar(b, "center")
+
+
+## 8b2: título que não cabe em 1 linha (COMPLEXO PICO AZUL) quebra no meio das palavras, não no limite da caixa (COMPLEXO / PICO AZUL).
+func _titulo_equilibrado(titulo: String, largura_: float) -> String:
+	if UiTema.largura_visivel(titulo) <= largura_:
+		return titulo
+	var palavras := titulo.split(" ", false)
+	var melhor := titulo
+	var pior_lado := INF
+	for i in range(1, palavras.size()):
+		var a_ := " ".join(palavras.slice(0, i))
+		var b_ := " ".join(palavras.slice(i))
+		var lado := maxf(UiTema.largura_visivel(a_), UiTema.largura_visivel(b_))
+		if lado < pior_lado:
+			pior_lado = lado
+			melhor = a_ + "\n" + b_
+	return melhor
+
+
+## 8b2: ícone da mudança por destino (manifest.by_data_id[local].move_icon: o complexo tem o crachá); sem ele, o de sempre.
+func _icone_mudanca(d: Dictionary, padrao: String) -> String:
+	var nome := str(UiTema.manifest().get("by_data_id", {}).get(str(d.get("location", "")), {}).get("move_icon", ""))
+	return nome if nome != "" and not UiTema.sprite(nome).is_empty() else padrao
 
 
 ## Linha de lista do cartão da mudança: começa na margem esquerda do cartão, de propósito (título ao lado do ícone, efeitos e falta embaixo).
@@ -420,15 +448,15 @@ func _a_esquerda(l: Label) -> void:
 
 
 ## Ícone + "MUDAR" + preço como um grupo centralizado na face do botão (o preço em dourado; apagado: texto cinza, preço vermelho).
-func _conteudo_botao_mudar(b: Button, texto: String, preco: String, pronto: bool) -> void:
+func _conteudo_botao_mudar(b: Button, texto: String, preco: String, pronto: bool, icone: String = "icon_move") -> void:
 	var a := UiTema.area_botao(b)
-	var iw := UiTema.tamanho_quadro("icon_move").x
-	var ih := UiTema.tamanho_quadro("icon_move").y
+	var iw := UiTema.tamanho_quadro(icone).x
+	var ih := UiTema.tamanho_quadro(icone).y
 	var lt := UiTema.largura_visivel(texto)
 	var lp := UiTema.largura_visivel(preco)
 	var total := iw + 4.0 + lt + 8.0 + lp
 	var x0 := roundf(a.position.x + (a.size.x - total) / 2.0)
-	UiTema.textura_rect(b, "icon_move", x0, UiTema.y_imagem(a, ih))
+	UiTema.textura_rect(b, icone, x0, UiTema.y_imagem(a, ih))
 	UiTema.rotulo(b, texto, UiTema.CREAM if pronto else UiTema.G2, x0 + iw + 4.0, UiTema.y_texto(a))
 	UiTema.rotulo(b, preco, UiTema.Y1 if pronto else UiTema.G2, x0 + iw + 4.0 + lt + 8.0, UiTema.y_texto(a))
 

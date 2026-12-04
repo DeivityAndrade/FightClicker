@@ -63,6 +63,9 @@ func _aparelhos(arte: String) -> Array:
 func _montar(arte: String, local: String, dinheiro: float, alunos: int = 0, treino: float = 4.0e8, foco: String = "punching_bag") -> void:
 	au._novo_jogo()
 	au._academia(arte, _aparelhos(arte), treino, foco, au.gs.lutas.adversarios.size())
+	var ncin: int = au.gs.lutas.indice_cinturao_nacional()
+	if ncin >= 0:
+		au.gs.indice_escada = mini(au.gs.indice_escada, ncin)  # 8b2: a escada vai até o James, sem o cinturão nacional (senão o MUDAR do complexo aparece)
 	au.gs.permanente["arts_unlocked"] = ["boxing", "bjj", "muay_thai"]
 	au.gs.permanente["regional_belts"] = 1
 	au.gs.permanente["first_regional_belt_campaign"] = 1

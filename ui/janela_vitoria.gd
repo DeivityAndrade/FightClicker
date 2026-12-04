@@ -317,7 +317,7 @@ func _montar_cinturao_regional(r: Dictionary, nacional: bool = false) -> void:
 	UiTema.textura_rect(caixa, "icon_belt_national_9" if nacional else "icon_belt_regional_9", 8, 6)
 	var t1 := UiTema.txt("belt_national_unlock", "COMPLEXO DE ELITE LIBERADO") if nacional else 		UiTema.txt("belt_regional_unlock_done" if bool(GameState.permanente.get("center_reached", false)) else "belt_regional_unlock", "CENTRO DE TREINAMENTO LIBERADO")
 	# 8b1: com a liga nacional no jogo, o aviso de baixo vira o convite dela (no lugar de "o centro espera").
-	var t2 := UiTema.txt("belt_national_soon", "A MUDANÇA CHEGA NA PRÓXIMA VERSÃO") if nacional else 		(UiTema.txt("league_national_invite_title", "CONVITE: LIGA NACIONAL") if GameState.lutas.indice_cinturao_nacional() >= 0 else UiTema.txt("belt_regional_soon", "O CENTRO ESPERA: USE O MUDAR"))
+	var t2 := UiTema.txt("belt_national_soon", "A VAGA NO COMPLEXO ESPERA VOCÊ") if nacional else 		(UiTema.txt("league_national_invite_title", "CONVITE: LIGA NACIONAL") if GameState.lutas.indice_cinturao_nacional() >= 0 else UiTema.txt("belt_regional_soon", "O CENTRO ESPERA: USE O MUDAR"))
 	var l1 := UiTema.rotulo(caixa, t1.to_upper(), UiTema.Y1, 22, 6, 280)
 	var l2 := UiTema.rotulo(caixa, t2.to_upper(), UiTema.G3, 22, 17, 280)
 	UiTema.alinhar_motivo(l1, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")
