@@ -157,6 +157,7 @@ var marcas := 0  # Saco de chute: críticos acumulados (0..marks_max)
 var arte_segundos := 0.0  # Fase 5: career.art_seconds, tempo de carreira desde a escolha da arte
 var patrocinio_estado := ""  # 8a2: career.sponsor ("" | "offered" | "signed"); só é gravado quando != ""
 var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, patrocínio); vazio/ausente = jogo da 8a1
+var elite := EliteData.new()  # 8b2: data/elite.json (Comissão técnica, reforços, 6ª melhoria, respeito do James); vazio/ausente = jogo da 8b1
 # Bloco `permanent` do save
 var permanente: Dictionary = {}
 # `ending` do save: tela de fim pendente ({} = nenhuma)
@@ -317,6 +318,7 @@ const _TreinoFora := preload("res://scripts/estado/treino_fora.gd")
 const _LigaRegional := preload("res://scripts/estado/liga_regional.gd")
 const _LigaNacional := preload("res://scripts/estado/liga_nacional.gd")
 const _Centro := preload("res://scripts/estado/centro.gd")
+const _Complexo := preload("res://scripts/estado/complexo.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
@@ -326,6 +328,7 @@ var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafon
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
+var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
 var _liga := _LigaRegional.new(self)
 var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
 var _treino := _TreinoFora.new(self)
@@ -393,6 +396,9 @@ func inicializar(pasta_save: String, caminho_config: String,
 	academia.validar_aparelhos(dados)
 	centro = CentroData.carregar()  # 8a2
 	centro.validar(dados, academia)
+	elite = EliteData.carregar_elite()  # 8b2
+	elite.validar_elite(dados, academia)
+	_complexo.absorver()  # junta Comissão, 6ª melhoria e reforços às listas do centro e dos dados
 	local_id = academia.local_padrao
 	lutas = dados_lutas if dados_lutas != null else FightData.carregar()
 	motor = Luta.new(lutas)
@@ -1231,6 +1237,18 @@ func patrocinio() -> Dictionary: return _centro.patrocinio()
 func assinar_patrocinio() -> bool: return _centro.assinar_patrocinio()
 ## Cartaz vencido e recorte do Cinturão do Vale ({} antes do 1º da linhagem): {campaign, name, poster, clipping, brand, text}.
 func recorte_do_vale() -> Dictionary: return _centro.recorte_do_vale()
+
+
+# ===== 8b2: repasses para scripts/estado/complexo.gd =====
+## O jogador está no Complexo Pico Azul (local 4)?
+func no_complexo() -> bool: return _complexo.no_complexo()
+## O James já reconheceu a escola (marco `rival_respect`)? Depois disso: falas `rival_jr_*` e cartaz assinado no complexo.
+func james_respeita() -> bool: return _complexo.respeitado()
+## Dados fixos do respeito: {lines, falas [{id, speaker, text}], balloon_seconds (3,5), max_seconds (20)} ({} sem o dado). `lutar()` traz
+## `respect_lines|respect_falas|respect_seconds|respect_max_seconds` só na vitória que dispara o respeito (no lugar de `outro_line`).
+func respeito_do_james() -> Dictionary: return _complexo.respeito_info()
+## Cartaz assinado do James no complexo: {spot, text, hover} depois do respeito; {} antes.
+func cartaz_do_james() -> Dictionary: return _complexo.cartaz_do_james()
 
 
 # ===== Ronda Noturna do Gato Preto: repasses para scripts/estado/ronda.gd =====

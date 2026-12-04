@@ -15,6 +15,12 @@
 		  "name": "Centro de Treinamento Raízes",
 		  "ambience": "Pé-direito alto, piso de borracha e a foto da garagem pendurada torta, de propósito.",
 		  "move_button": "MUDAR",
-		  "move_description": "Sai da academia. Mais treino, alunos novos e aparelhos de verdade." }
+		  "move_description": "Sai da academia. Mais treino, alunos novos e aparelhos de verdade." },
+		{ "id": "elite", "training_mult": 8.0, "apparatus_suffix": "_elite", "fight_arena": "arena_nacional",
+		  "move": { "id": "move_elite", "cost": 100000, "currency": "money", "requires": "national_belt" },
+		  "name": "Complexo Pico Azul",
+		  "ambience": "Tem catraca, elevador e gente de jaleco.",
+		  "move_button": "MUDAR",
+		  "move_description": "Sai do centro. Mais treino, comissão técnica e aparelhos de laboratório." }
 	]
 }

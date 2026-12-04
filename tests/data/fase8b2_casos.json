@@ -1,0 +1,431 @@
+{
+ "_doc": "Fase 8b2 (docs/fases/fase8b2-design.md). Gerado por tools/sim/fase8b2_sim.py exportar a partir de data/elite.json.",
+ "move": {
+  "cost": 100000,
+  "requires": "national_belt",
+  "training_mult": 8.0
+ },
+ "mult_local": [
+  {
+   "gym_training_bonus": 0.0,
+   "mult": 8.0
+  },
+  {
+   "gym_training_bonus": 0.25,
+   "mult": 10.0
+  },
+  {
+   "gym_training_bonus": 0.5,
+   "mult": 12.0
+  },
+  {
+   "gym_training_bonus": 0.75,
+   "mult": 14.0
+  },
+  {
+   "gym_training_bonus": 1.0,
+   "mult": 16.0
+  },
+  {
+   "gym_training_bonus": 1.25,
+   "mult": 18.0
+  }
+ ],
+ "staff_cost": [
+  {
+   "n": 0,
+   "cost": 500000000.0
+  },
+  {
+   "n": 1,
+   "cost": 625000000.0
+  },
+  {
+   "n": 2,
+   "cost": 782000000.0
+  },
+  {
+   "n": 3,
+   "cost": 977000000.0
+  },
+  {
+   "n": 4,
+   "cost": 1230000000.0
+  },
+  {
+   "n": 5,
+   "cost": 1530000000.0
+  },
+  {
+   "n": 6,
+   "cost": 1910000000.0
+  },
+  {
+   "n": 7,
+   "cost": 2390000000.0
+  },
+  {
+   "n": 8,
+   "cost": 2990000000.0
+  },
+  {
+   "n": 9,
+   "cost": 3730000000.0
+  },
+  {
+   "n": 10,
+   "cost": 4660000000.0
+  },
+  {
+   "n": 11,
+   "cost": 5830000000.0
+  },
+  {
+   "n": 12,
+   "cost": 7280000000.0
+  },
+  {
+   "n": 13,
+   "cost": 9100000000.0
+  },
+  {
+   "n": 14,
+   "cost": 11400000000.0
+  },
+  {
+   "n": 15,
+   "cost": 14300000000.0
+  },
+  {
+   "n": 16,
+   "cost": 17800000000.0
+  },
+  {
+   "n": 17,
+   "cost": 22300000000.0
+  },
+  {
+   "n": 18,
+   "cost": 27800000000.0
+  },
+  {
+   "n": 19,
+   "cost": 34700000000.0
+  },
+  {
+   "n": 20,
+   "cost": 43400000000.0
+  },
+  {
+   "n": 21,
+   "cost": 54300000000.0
+  },
+  {
+   "n": 22,
+   "cost": 67800000000.0
+  },
+  {
+   "n": 23,
+   "cost": 84800000000.0
+  },
+  {
+   "n": 24,
+   "cost": 106000000000.0
+  },
+  {
+   "n": 25,
+   "cost": 133000000000.0
+  },
+  {
+   "n": 26,
+   "cost": 166000000000.0
+  },
+  {
+   "n": 27,
+   "cost": 207000000000.0
+  },
+  {
+   "n": 28,
+   "cost": 259000000000.0
+  },
+  {
+   "n": 29,
+   "cost": 324000000000.0
+  },
+  {
+   "n": 30,
+   "cost": 404000000000.0
+  },
+  {
+   "n": 31,
+   "cost": 505000000000.0
+  },
+  {
+   "n": 32,
+   "cost": 632000000000.0
+  },
+  {
+   "n": 33,
+   "cost": 789000000000.0
+  },
+  {
+   "n": 34,
+   "cost": 987000000000.0
+  },
+  {
+   "n": 35,
+   "cost": 1240000000000.0
+  },
+  {
+   "n": 36,
+   "cost": 1550000000000.0
+  },
+  {
+   "n": 37,
+   "cost": 1930000000000.0
+  },
+  {
+   "n": 38,
+   "cost": 2410000000000.0
+  },
+  {
+   "n": 39,
+   "cost": 3010000000000.0
+  },
+  {
+   "n": 40,
+   "cost": 3770000000000.0
+  }
+ ],
+ "staff_production": [
+  {
+   "qtd": 1,
+   "refs": 0,
+   "base_s": 5000
+  },
+  {
+   "qtd": 1,
+   "refs": 1,
+   "base_s": 10000
+  },
+  {
+   "qtd": 1,
+   "refs": 2,
+   "base_s": 20000
+  },
+  {
+   "qtd": 1,
+   "refs": 3,
+   "base_s": 40000
+  },
+  {
+   "qtd": 1,
+   "refs": 4,
+   "base_s": 80000
+  },
+  {
+   "qtd": 1,
+   "refs": 5,
+   "base_s": 160000
+  },
+  {
+   "qtd": 5,
+   "refs": 0,
+   "base_s": 25000
+  },
+  {
+   "qtd": 5,
+   "refs": 1,
+   "base_s": 50000
+  },
+  {
+   "qtd": 5,
+   "refs": 2,
+   "base_s": 100000
+  },
+  {
+   "qtd": 5,
+   "refs": 3,
+   "base_s": 200000
+  },
+  {
+   "qtd": 5,
+   "refs": 4,
+   "base_s": 400000
+  },
+  {
+   "qtd": 5,
+   "refs": 5,
+   "base_s": 800000
+  },
+  {
+   "qtd": 10,
+   "refs": 0,
+   "base_s": 50000
+  },
+  {
+   "qtd": 10,
+   "refs": 1,
+   "base_s": 100000
+  },
+  {
+   "qtd": 10,
+   "refs": 2,
+   "base_s": 200000
+  },
+  {
+   "qtd": 10,
+   "refs": 3,
+   "base_s": 400000
+  },
+  {
+   "qtd": 10,
+   "refs": 4,
+   "base_s": 800000
+  },
+  {
+   "qtd": 10,
+   "refs": 5,
+   "base_s": 1600000
+  },
+  {
+   "qtd": 20,
+   "refs": 0,
+   "base_s": 100000
+  },
+  {
+   "qtd": 20,
+   "refs": 1,
+   "base_s": 200000
+  },
+  {
+   "qtd": 20,
+   "refs": 2,
+   "base_s": 400000
+  },
+  {
+   "qtd": 20,
+   "refs": 3,
+   "base_s": 800000
+  },
+  {
+   "qtd": 20,
+   "refs": 4,
+   "base_s": 1600000
+  },
+  {
+   "qtd": 20,
+   "refs": 5,
+   "base_s": 3200000
+  }
+ ],
+ "staff_upgrades": [
+  {
+   "id": "staff_up_1",
+   "need": 1,
+   "cost": 1000000000,
+   "mult": 2
+  },
+  {
+   "id": "staff_up_2",
+   "need": 3,
+   "cost": 3000000000,
+   "mult": 2
+  },
+  {
+   "id": "staff_up_3",
+   "need": 6,
+   "cost": 8000000000,
+   "mult": 2
+  },
+  {
+   "id": "staff_up_4",
+   "need": 10,
+   "cost": 20000000000,
+   "mult": 2
+  },
+  {
+   "id": "staff_up_5",
+   "need": 15,
+   "cost": 50000000000,
+   "mult": 2
+  }
+ ],
+ "apparatus_upgrades": [
+  {
+   "apparatus": "punching_bag",
+   "id": "bag_elite",
+   "cost": 2000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "treadmill",
+   "id": "treadmill_elite",
+   "cost": 2000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "jump_rope",
+   "id": "rope_elite",
+   "cost": 2000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "speed_bag",
+   "id": "tech_boxing_elite",
+   "cost": 4000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "grappling_dummy",
+   "id": "tech_bjj_elite",
+   "cost": 4000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "kick_bag",
+   "id": "tech_mt_elite",
+   "cost": 4000000000,
+   "multiplier": 3
+  }
+ ],
+ "elite_nodes": [
+  {
+   "id": "elt_catraca",
+   "cost": 8000,
+   "effect": {
+    "type": "gym_training_bonus",
+    "value": 0.25
+   },
+   "root": true
+  },
+  {
+   "id": "elt_laudo",
+   "cost": 14000,
+   "effect": {
+    "type": "click_bonus",
+    "value": 0.5
+   },
+   "root": false
+  },
+  {
+   "id": "elt_vestiario",
+   "cost": 14000,
+   "effect": {
+    "type": "passive_bonus",
+    "value": 0.5
+   },
+   "root": false
+  },
+  {
+   "id": "elt_pico",
+   "cost": 24000,
+   "effect": {
+    "type": "gym_training_bonus",
+    "value": 0.5
+   },
+   "root": false
+  }
+ ],
+ "elite_region_total": 60000
+}

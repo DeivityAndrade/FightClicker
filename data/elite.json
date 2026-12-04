@@ -1,0 +1,87 @@
+{
+	"_doc": "Fase 8b2 (docs/fases/fase8b2-design.md). Conteudo do complexo de elite (local 4, 'elite'): o local (mudanca), o gerador que so existe no complexo e os 5 reforcos dele, a 6a melhoria dos aparelhos (so compravel no complexo), a regiao ELITE da arvore e o respeito do James. Arquivo ausente = jogo da 8b1. Valores do Designer; nomes e textos do Roteirista (fase8b2-textos.md).",
+	"location": "elite",
+	"location_data": {
+		"id": "elite", "training_mult": 8.0, "apparatus_suffix": "_elite", "fight_arena": "arena_nacional",
+		"move": { "id": "move_elite", "cost": 100000, "currency": "money", "requires": "national_belt" },
+		"name": "Complexo Pico Azul",
+		"short_name": "PICO AZUL",
+		"ambience": "Tem catraca, elevador e gente de jaleco.",
+		"move_button": "MUDAR",
+		"move_description": "Sai do centro. Mais treino, comissão técnica e aparelhos de laboratório."
+	},
+	"generators": [
+		{
+			"id": "elite_staff",
+			"location": "elite",
+			"base_cost": 500000000,
+			"growth": 1.25,
+			"production": 5000,
+			"draw_thresholds": [1, 5, 12, 25],
+			"name": "Comissão técnica",
+			"short_name": "COMISSÃO",
+			"description": "Prancheta, cronômetro e opinião sobre tudo.",
+			"appears_as": "Gente de colete com prancheta, cercando o ringue"
+		}
+	],
+	"crew_upgrades": [
+		{ "id": "staff_up_1", "generator": "elite_staff", "need": 1, "cost": 1000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Prancheta de aço", "description": "Não amassa. Os planos amassam.", "effect_text": "COMISSÃO RENDE x2" },
+		{ "id": "staff_up_2", "generator": "elite_staff", "need": 3, "cost": 3000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Fisio de plantão", "description": "Estala tudo no lugar. Tudo mesmo.", "effect_text": "COMISSÃO RENDE x2" },
+		{ "id": "staff_up_3", "generator": "elite_staff", "need": 6, "cost": 8000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Replay em câmera lenta", "description": "Seu erro, em 4 ângulos.", "effect_text": "COMISSÃO RENDE x2" },
+		{ "id": "staff_up_4", "generator": "elite_staff", "need": 10, "cost": 20000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Nutri de bolso", "description": "Marmita com planilha. Vem até o molho.", "effect_text": "COMISSÃO RENDE x2" },
+		{ "id": "staff_up_5", "generator": "elite_staff", "need": 15, "cost": 50000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Sala de vídeo com café", "description": "Estuda o adversário. O café estuda você.", "effect_text": "COMISSÃO RENDE x2" }
+	],
+	"apparatus_upgrades": [
+		{ "apparatus": "punching_bag", "id": "bag_elite", "location": "elite", "cost": 2000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Saco de laboratório", "description": "Enchimento calculado. Dá soco de planilha." },
+		{ "apparatus": "treadmill", "id": "treadmill_elite", "location": "elite", "cost": 2000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Esteira com telemetria", "description": "Mede passo, pulso e arrependimento." },
+		{ "apparatus": "jump_rope", "id": "rope_elite", "location": "elite", "cost": 2000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Corda cronometrada", "description": "Conta cada volta. Conta a que você pulou." },
+		{ "apparatus": "speed_bag", "id": "tech_boxing_elite", "location": "elite", "cost": 4000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Pera com sensor", "description": "Placar na parede. O eco ficou para trás." },
+		{ "apparatus": "grappling_dummy", "id": "tech_bjj_elite", "location": "elite", "cost": 4000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Boneco articulado de elite", "description": "Dobra em seis lugares. Reclama em todos." },
+		{ "apparatus": "kick_bag", "id": "tech_mt_elite", "location": "elite", "cost": 4000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Saco de lona tripla", "description": "Corrente de navio. Agora com seguro." }
+	],
+	"rival_respect": {
+		"rival": "james",
+		"opponent": "opp_james_nac",
+		"requires": "elite_reached",
+		"milestone": "rival_respect",
+		"lines": ["rival_jn_respect_1", "rival_jn_respect_2", "rival_jn_respect_3", "rival_jn_respect_4", "rival_jn_respect_5"],
+		"max_seconds": 20, "balloon_seconds": 3.5,
+		"poster": { "spot": "elite_james_poster_spot", "text_key": "elite_james_poster_text", "hover_key": "elite_james_poster_hover" }
+	},
+	"skill_tree": {
+		"region": { "id": "elite", "name": "ELITE", "lock": "elite", "icon": "region_elite" },
+		"nodes": [
+			{ "id": "elt_catraca", "region": "elite", "kind": "small", "pos": [20, -2], "root": true, "lock": "elite",
+			  "neighbors": ["ctr_metro_8", "elt_laudo", "elt_vestiario"], "cost": 8000,
+			  "effect": { "type": "gym_training_bonus", "value": 0.25 },
+			  "name": "Catraca", "description": "Só entra quem tem crachá. Você tem.",
+			  "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" },
+			{ "id": "elt_laudo", "region": "elite", "kind": "small", "pos": [22, -4], "root": false, "lock": "elite",
+			  "neighbors": ["elt_catraca", "elt_pico"], "cost": 14000,
+			  "effect": { "type": "click_bonus", "value": 0.5 },
+			  "name": "Laudo completo", "description": "Mediram tudo. Só falta o jeito.",
+			  "effect_text": "+{pct}% TREINO POR CLIQUE", "icon": "skill_body_jab" },
+			{ "id": "elt_vestiario", "region": "elite", "kind": "small", "pos": [22, 0], "root": false, "lock": "elite",
+			  "neighbors": ["elt_catraca", "elt_pico"], "cost": 14000,
+			  "effect": { "type": "passive_bonus", "value": 0.5 },
+			  "name": "Vestiário", "description": "Ninguém mais briga por armário.",
+			  "effect_text": "+{pct}% TREINO/S DA EQUIPE", "icon": "skill_body_crew" },
+			{ "id": "elt_pico", "region": "elite", "kind": "milestone", "pos": [24, -2], "root": false, "lock": "elite",
+			  "neighbors": ["elt_laudo", "elt_vestiario"], "cost": 24000,
+			  "effect": { "type": "gym_training_bonus", "value": 0.5 },
+			  "name": "Pico da forma", "description": "O auge tem hora marcada. A sua é agora.",
+			  "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" }
+		]
+	}
+}

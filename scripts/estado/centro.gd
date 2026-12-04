@@ -35,7 +35,7 @@ func geradores_do_local() -> Array:
 		if gs._reforcos.local_alcanca(str(g0.get("min_location", ""))):  # P1d: Parceiro de sparring só da academia em diante
 			r.append(g0)
 	for g in gs.centro.geradores:
-		if str(g.location) == gs.local_id:
+		if gs._reforcos.local_alcanca(str(g.location)):  # 8b2: os Alunos seguem no complexo (a Comissão só nele)
 			r.append(g)
 	return r
 
@@ -43,7 +43,7 @@ func geradores_do_local() -> Array:
 ## O gerador do centro existe e vale no local atual? (false para os geradores de sempre.)
 func gerador_do_centro_vale(gerador_id: String) -> bool:
 	var g: Dictionary = gs.centro.gerador(gerador_id)
-	return not g.is_empty() and str(g.location) == gs.local_id
+	return not g.is_empty() and gs._reforcos.local_alcanca(str(g.location))  # 8b2: "a partir do local" (centro e complexo)
 
 
 ## Melhorias que o aparelho tem AGORA: as 4 de sempre + as extras do local (a 5ª só no centro).
@@ -57,7 +57,7 @@ func melhorias_do_aparelho(aparelho_id: String) -> Array:
 func extras_validas(aparelho_id: String) -> Array:
 	var r: Array = []
 	for m in gs.centro.melhorias_do(aparelho_id):
-		if str(m.location) == gs.local_id:
+		if gs._reforcos.local_alcanca(str(m.location)):  # 8b2: a 5ª segue no complexo, onde vem a 6ª
 			r.append(m)
 	return r
 

@@ -56,7 +56,9 @@
 		"national_league_opened": { "priority": 9, "defer": true },
 		"national_belt_first": { "priority": 9, "defer": true },
 		"james_nac_intro": { "priority": 10, "defer": false },
-		"james_nac_after": { "priority": 10, "defer": true }
+		"james_nac_after": { "priority": 10, "defer": true },
+		"elite_arrival": { "priority": 6, "defer": true, "campaign_cap": 1 },
+		"james_respect": { "priority": 10, "defer": false }
 	},
 	"opening": {
 		"max_seconds": 20, "skip_hold_seconds": 0.5, "gap_between": 0.3, "first_line_at": 1.5,
@@ -131,6 +133,10 @@
 		{ "id": "cl_ac_chegada_2", "speaker": "coach", "text": "reta agora. casa nova.", "trigger": "gym_arrival", "repeat": "rest", "group": "academia_chegada", "conditions": { "location": "gym", "after_line": "cl_primeira_academia" } },
 		{ "id": "cl_ac_chegada_3", "speaker": "coach", "text": "esse lugar é nosso.", "trigger": "gym_arrival", "repeat": "rest", "group": "academia_chegada", "conditions": { "location": "gym", "after_line": "cl_primeira_academia" } },
 
+		{ "id": "cl_primeiro_complexo", "speaker": "coach", "text": "isso aqui tem elevador.\neu moro no térreo mesmo.", "trigger": "elite_arrival", "repeat": "once", "conditions": { "location": "elite", "milestone_present": ["elite_arrival"] } },
+		{ "id": "complexo_volta_1", "speaker": "coach", "text": "catraca de novo.\npassa o crachá.", "trigger": "elite_arrival", "repeat": "rest", "group": "complexo_volta", "conditions": { "location": "elite", "after_line": "cl_primeiro_complexo" } },
+		{ "id": "complexo_volta_2", "speaker": "coach", "text": "o elevador sobe.\no suor também.", "trigger": "elite_arrival", "repeat": "rest", "group": "complexo_volta", "conditions": { "location": "elite", "after_line": "cl_primeiro_complexo" } },
+		{ "id": "complexo_volta_3", "speaker": "coach", "text": "jaleco pra todo lado.\neu, de camiseta.", "trigger": "elite_arrival", "repeat": "rest", "group": "complexo_volta", "conditions": { "location": "elite", "after_line": "cl_primeiro_complexo" } },
 		{ "id": "cl_primeiro_centro", "speaker": "coach", "text": "pendura a foto ali, torta.\npra lembrar da garagem.", "trigger": "center_arrival", "repeat": "once", "conditions": { "location": "center", "milestone_present": ["center_arrival"] } },
 		{ "id": "cl_centro_volta_1", "speaker": "coach", "text": "casa grande. a foto torta\ncontinua na parede.", "trigger": "center_arrival", "repeat": "rest", "group": "centro_volta", "conditions": { "location": "center", "after_line": "cl_primeiro_centro" } },
 		{ "id": "cl_centro_volta_2", "speaker": "coach", "text": "tem lugar pra todo mundo.\nmenos pra desculpa.", "trigger": "center_arrival", "repeat": "rest", "group": "centro_volta", "conditions": { "location": "center", "after_line": "cl_primeiro_centro" } },
@@ -186,7 +192,20 @@
 		{ "id": "rival_jn_after_win_first_1", "speaker": "rival", "text": "estudar valeu a pena.\nvocês quase incomodam.", "trigger": "james_nac_after", "repeat": "rest", "group": "jn_after_win_first" },
 		{ "id": "rival_jn_after_win_many_1", "speaker": "rival", "text": "de novo no meu caderno.\nvocês ensinam. só isso.", "trigger": "james_nac_after", "repeat": "rest", "group": "jn_after_win_many" },
 		{ "id": "rival_jn_after_lose_first_1", "speaker": "rival", "text": "isso eu não anotei.\nnão foi só sorte, vá.", "trigger": "james_nac_after", "repeat": "rest", "group": "jn_after_lose_first" },
-		{ "id": "rival_jn_after_lose_many_1", "speaker": "rival", "text": "vou reescrever o caderno.\nnão se acostume.", "trigger": "james_nac_after", "repeat": "rest", "group": "jn_after_lose_many" }
+		{ "id": "rival_jn_after_lose_many_1", "speaker": "rival", "text": "vou reescrever o caderno.\nnão se acostume.", "trigger": "james_nac_after", "repeat": "rest", "group": "jn_after_lose_many" },
+		{ "id": "rival_jn_respect_1", "speaker": "rival", "text": "estudei a escola o ano\ninteiro. achei defeito.", "trigger": "james_respect", "repeat": "once", "group": "jn_respect" },
+		{ "id": "rival_jn_respect_2", "speaker": "rival", "text": "só que o defeito era eu.\nvocês aprendem rápido.", "trigger": "james_respect", "repeat": "once", "group": "jn_respect" },
+		{ "id": "rival_jn_respect_3", "speaker": "rival", "text": "eu vim aqui pra rir\nda raízes. não ri.", "trigger": "james_respect", "repeat": "once", "group": "jn_respect" },
+		{ "id": "rival_jn_respect_4", "speaker": "rival", "text": "a escola de vocês é\nde verdade. eu vi.", "trigger": "james_respect", "repeat": "once", "group": "jn_respect" },
+		{ "id": "rival_jn_respect_5", "speaker": "rival", "text": "continuo querendo ganhar.\nmas agora com respeito.", "trigger": "james_respect", "repeat": "once", "group": "jn_respect" },
+		{ "id": "rival_jr_intro_1", "speaker": "rival", "text": "sem deboche hoje.\nvou lutar de verdade.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jr_intro", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_intro_2", "speaker": "rival", "text": "me mostra o que mudou.\nanoto com respeito.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jr_intro", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_intro_studied_1", "speaker": "rival", "text": "estudei de novo. por\nrespeito, não por medo.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jr_intro_studied", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_intro_studied_2", "speaker": "rival", "text": "o caderno cresceu.\nvocês também. vamos ver.", "trigger": "james_nac_intro", "repeat": "rest", "group": "jr_intro_studied", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_after_win_1", "speaker": "rival", "text": "foi justo. não comemoro\nmuito. vocês voltam.", "trigger": "james_nac_after", "repeat": "rest", "group": "jr_after_win", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_after_win_many_1", "speaker": "rival", "text": "de novo eu. mas sei que\nvocês chegam lá.", "trigger": "james_nac_after", "repeat": "rest", "group": "jr_after_win_many", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_after_lose_1", "speaker": "rival", "text": "boa luta. a raízes\nmerece o cinturão.", "trigger": "james_nac_after", "repeat": "rest", "group": "jr_after_lose", "conditions": { "milestone_present": ["rival_respect"] } },
+		{ "id": "rival_jr_after_lose_many_1", "speaker": "rival", "text": "perdi de novo e aprendi.\nobrigado. não conta.", "trigger": "james_nac_after", "repeat": "rest", "group": "jr_after_lose_many", "conditions": { "milestone_present": ["rival_respect"] } }
 	],
 	"objects": {
 		"debt_notice": { "title": "AVISO DE COBRANÇA", "title_alt": "AVISO FINAL", "text": "Aluguel em atraso. Regularize ou desocupe." },
@@ -197,6 +216,8 @@
 		"regional_poster_won": { "title": "LIGA REGIONAL DO VALE", "text": "RAÍZES LEVA O CINTURÃO DO VALE\nCOM {nome}" },
 		"regional_poster_sponsor": { "text": "APOIO: {marca}" },
 		"regional_clipping": { "title": "ESCOLA DE GARAGEM DERRUBA O BLINDADO", "text": "O cinturão do Vale agora mora na Raízes.", "footer": "Dessa vez acertaram: {school}." },
+		"elite_james_poster_text": { "text": "O VALE TEM UMA ESCOLA.\nEU CONFIRMO.\n- J. BLINDADO" },
+		"elite_james_poster_hover": { "text": "CARTAZ ASSINADO: O BLINDADO RECONHECE A RAÍZES" },
 		"mural": { "title": "MURAL DA ESCOLA", "text": "Todo mundo que vestiu a camisa." },
 		"entry_form_before": { "text": "ESCOLA: NENHUMA" },
 		"entry_form_after": { "text": "ESCOLA: RAÍZES FIGHT CLUB", "text_alt": "ESCOLA: RAIZES FIGHT CLUB" },

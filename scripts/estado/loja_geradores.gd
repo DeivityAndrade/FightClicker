@@ -72,7 +72,7 @@ func producao_total() -> float:
 ## Aceita id de gerador da garagem ou pago.
 func producao_gerador(gerador_id: String) -> float:
 	var g := _def_gerador(gerador_id)
-	if g.is_empty() or (g.has("location") and str(g.location) != gs.local_id):  # 8a2: gerador de um local só produz nele
+	if g.is_empty() or (g.has("location") and not gs._reforcos.local_alcanca(str(g.location))):  # 8a2: gerador de um local só produz nele (8b2: e nos seguintes)
 		return 0.0
 	if not gs._reforcos.local_alcanca(str(g.get("min_location", ""))):  # P1d: Parceiro de sparring só da academia em diante
 		return 0.0

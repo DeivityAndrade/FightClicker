@@ -128,6 +128,10 @@ var _cartaz_zoom: TextureRect
 var _clipvale: AnimSprite  # 8a2: o recorte do Vale emoldurado (parede do centro)
 var _clipvale_rect := Rect2()
 var _clipvale_zoom: TextureRect
+var _assinado: AnimSprite  # 8b2: o cartaz do James ASSINADO na parede do complexo (só depois do respeito: marco rival_respect)
+var _assinado_rect := Rect2()
+var _assinado_zoom: TextureRect
+var _cracha: TextureRect  # 8b2: o crachá grande que aparece 1,8 s na chegada ao complexo
 var _envelope: AnimSprite  # 8a2: envelope PROPOSTA no chão (garagem, academia e centro) enquanto o patrocínio está "offered"
 var _envelope_rect := Rect2()
 var _capuz: AnimSprite  # Ronda: o capuz no prego (parede; hover com o texto do capuz; clique abre a Ronda)
@@ -309,6 +313,8 @@ func _montar() -> void:
 			_mundo.add_child(sombra)
 			sp.visible = false
 			sombra.visible = false
+			if bool(UiTema.manifest().get("by_data_id", {}).get(gid, {}).get("no_shadow", false)):
+				sombra.texture = null  # 8b2: a Comissão é uma área de parede (bancada e TV), sem sombra de gente no chão
 			lista.append({"sprite": sp, "sombra": sombra, "visivel": false})
 		_pessoas[gid] = lista
 
@@ -1318,8 +1324,8 @@ func _ao_carreira() -> void:
 
 ## Luz da sala: lâmpada da garagem (crítico: balança; de vez em quando pisca) ou tubo da direita da academia (falha).
 func _piscar_luz(forte: bool) -> void:
-	if GameState.local_id == "center":
-		return  # 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita)
+	if GameState.local_id == "center" or GameState.local_id == "elite":
+		return  # 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita); 8b2: o complexo também não
 	if GameState.local_id != "gym" or _tubos.is_empty():
 		if not _lampada.esta_tocando():
 			_lampada.tocar([1, 0, 1, 0] if forte else [2, 0], 10.0 if forte else 12.0)
@@ -1343,6 +1349,10 @@ func _ao_local(local: String) -> void:
 	_atualizar_pessoas(false)
 	if antes == "gym" and local == "center" and GameState.cena_sala == "":  # 8a2: o centro não tem cena: corte seco, poeira e o letreiro
 		_festa_academia("move_arrived_center", "BEM-VINDO AO CENTRO RAÍZES!")
+		return
+	if antes == "center" and local == "elite" and GameState.cena_sala == "":  # 8b2: o complexo também não tem cena: corte seco, o letreiro e o crachá
+		_festa_academia("move_arrived_elite", "BEM-VINDO AO COMPLEXO PICO AZUL!")
+		_mostrar_cracha()
 		return
 	if antes != "gym" and local == "gym" and GameState.cena_sala == "":  # 6c1: a cena da 1ª chegada já é a festa da academia
 		_chegada_pendente = true
@@ -1397,6 +1407,7 @@ func _hover_em(p: Vector2) -> void:
 	_zoom_cartaz(_cartaz != null and _cartaz.visible and _cartaz_rect.has_point(p) and cx == "")
 	_zoom_cartaz_nac(_cartaz_n != null and _cartaz_n.visible and _cartaz_n_rect.has_point(p) and cx == "")
 	_zoom_clipvale(_clipvale != null and _clipvale.visible and _clipvale_rect.has_point(p) and cx == "")
+	_zoom_assinado(_assinado != null and _assinado.visible and _assinado_rect.has_point(p) and cx == "")
 	if tip != "":
 		Dica.pedir(tip)
 	else:
@@ -1421,6 +1432,7 @@ func _sair_hover() -> void:
 	_zoom_cartaz(false)
 	_zoom_cartaz_nac(false)
 	_zoom_clipvale(false)
+	_zoom_assinado(false)
 	_ancorar_dica_mentor2(false)
 	Dica.limpar()
 
@@ -1945,6 +1957,10 @@ func _montar_parede() -> void:
 	_clipvale.visible = false
 	_clipvale.z_index = -45 + ordem.find("photo_old")
 	_mundo.add_child(_clipvale)
+	_assinado = AnimSprite.new()  # 8b2: cartaz do James assinado (complexo)
+	_assinado.visible = false
+	_assinado.z_index = -45 + ordem.find("photo_old")
+	_mundo.add_child(_assinado)
 	_envelope = AnimSprite.new()
 	_envelope.visible = false
 	_envelope.z_index = -10
@@ -1994,8 +2010,8 @@ func _info_recorte() -> Dictionary:
 	var chave := "clipping_spot_info"
 	if GameState.local_id == "gym":
 		chave = "gym_clipping_spot_info"
-	elif GameState.local_id == "center":
-		chave = "center_clipping_black_cat_spot_info"
+	elif GameState.local_id == "center" or GameState.local_id == "elite":
+		chave = "center_clipping_black_cat_spot_info"  # 8b2: o complexo usa os sprites e os pontos do centro (mesma parede lisa)
 	var d = UiTema.manifest().get("layout", {}).get(chave, {})
 	return d if d is Dictionary else {}
 
@@ -2117,7 +2133,7 @@ func _atualizar_cartaz_nac() -> void:
 	var info: Dictionary = lay.get("center_league_poster_spot_info", {})
 	var spot: Array = lay.get("center_league_poster_spot", [])
 	var nome := str(info.get("sprite", "wall_poster_league_national_center"))
-	var ver := GameState.local_id == str(info.get("location", "center")) and GameState.marco(str(info.get("requires_milestone", "national_league_opened"))) 		and not ("wall_objects" in _cena_oculta) and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	var ver := (GameState.local_id == str(info.get("location", "center")) or GameState.local_id == "elite") and GameState.marco(str(info.get("requires_milestone", "national_league_opened"))) 		and not ("wall_objects" in _cena_oculta) and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
 	_cartaz_n.visible = ver
 	if not ver:
 		_cartaz_n_rect = Rect2()
@@ -2203,7 +2219,7 @@ func _atualizar_clipvale() -> void:
 	var info: Dictionary = UiTema.manifest().get("layout", {}).get("center_clipping_spot_info", {})
 	var spot: Array = UiTema.manifest().get("layout", {}).get("center_clipping_spot", [])
 	var nome := str(info.get("sprite", "wall_clipping_regional_framed"))
-	var ver := GameState.local_id == "center" and not GameState.recorte_do_vale().is_empty() and not ("wall_objects" in _cena_oculta) 		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	var ver := (GameState.local_id == "center" or GameState.local_id == "elite") and not GameState.recorte_do_vale().is_empty() and not ("wall_objects" in _cena_oculta) 		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
 	_clipvale.visible = ver
 	if not ver:
 		_clipvale_rect = Rect2()
@@ -2237,6 +2253,98 @@ func _zoom_clipvale(sobre: bool) -> void:
 		x = _clipvale_rect.position.x - 6.0 - q.x
 	_clipvale_zoom.position = Vector2(x, y) - position
 	_clipvale_zoom.visible = true
+
+
+## 8b2: o cartaz do James ASSINADO na parede do complexo (layout.elite_james_poster_spot[_info]); só depois do respeito (marco rival_respect).
+func _atualizar_assinado() -> void:
+	if _assinado == null:
+		return
+	var lay: Dictionary = UiTema.manifest().get("layout", {})
+	var info: Dictionary = lay.get("elite_james_poster_spot_info", {})
+	var spot: Array = lay.get("elite_james_poster_spot", [])
+	var nome := str(info.get("sprite", "wall_poster_james_signed_elite"))
+	var ver := GameState.local_id == "elite" and GameState.james_respeita() and not ("wall_objects" in _cena_oculta) \
+		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	_assinado.visible = ver
+	if not ver:
+		_assinado_rect = Rect2()
+		return
+	_assinado.definir(nome)
+	_assinado.position = Vector2(float(spot[0]), float(spot[1]))
+	_assinado.parar(0)
+	_assinado_rect = Rect2(_assinado.position, UiTema.tamanho_quadro(nome))
+
+
+## 8b2: o cartaz assinado grande (112x148) ao lado dele, só com o mouse em cima; sem espaço à direita, vai para a esquerda.
+func _zoom_assinado(sobre: bool) -> void:
+	var info: Dictionary = UiTema.manifest().get("layout", {}).get("elite_james_poster_spot_info", {})
+	var nome := str(info.get("zoom", "ui_poster_james_signed_zoom"))
+	if not sobre or _assinado_rect.size == Vector2.ZERO or UiTema.sprite(nome).is_empty():
+		if _assinado_zoom != null:
+			_assinado_zoom.visible = false
+		return
+	if _assinado_zoom == null:
+		_assinado_zoom = TextureRect.new()
+		_assinado_zoom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_assinado_zoom.stretch_mode = TextureRect.STRETCH_KEEP
+		_assinado_zoom.texture = UiTema.textura(nome)
+		_assinado_zoom.size = UiTema.tamanho_quadro(nome)
+		_assinado_zoom.z_index = 3000
+		add_child(_assinado_zoom)
+		UiTema.ignorar(_assinado_zoom, "cartaz assinado ampliado: posição calculada a partir do cartaz, por cima da sala")
+	var q := UiTema.tamanho_quadro(nome)
+	var x := _assinado_rect.end.x + 6.0
+	var y := clampf(_assinado_rect.position.y - 8.0, 22.0, 178.0 - q.y)
+	if x + q.x > 636.0:
+		x = _assinado_rect.position.x - 6.0 - q.x
+	_assinado_zoom.position = Vector2(x, y) - position
+	_assinado_zoom.visible = true
+
+
+## 8b2: dica da Comissão técnica (só no complexo, com 1+ unidade): o nome, a descrição e quantos são.
+func _texto_comissao(p: Vector2) -> String:
+	if GameState.local_id != "elite" or not _pessoas.has("elite_staff"):
+		return ""
+	var lista: Array = _pessoas["elite_staff"]
+	if lista.is_empty() or not bool(lista[0].visivel):
+		return ""
+	var sp: AnimSprite = lista[0].sprite
+	var q := UiTema.tamanho_quadro(sp.nome_sprite)
+	if not Rect2(sp.position - Vector2(q.x / 2.0, q.y), q).has_point(p):
+		return ""
+	for g in GameState.centro.geradores:
+		if str(g.id) == "elite_staff":
+			return "%s\n%s" % [str(g.get("name", "Comissão técnica")), str(g.get("description", ""))]
+	return ""
+
+
+## 8b2: o crachá grande da chegada ao complexo (80x56, em 2x): entra com um "pop", fica 1,3 s e some. Nunca recebe clique.
+func _mostrar_cracha() -> void:
+	var nome := str(UiTema.manifest().get("by_data_id", {}).get("elite", {}).get("move_zoom", "ui_badge_elite_zoom"))
+	if UiTema.sprite(nome).is_empty():
+		return
+	if _cracha == null:
+		_cracha = TextureRect.new()
+		_cracha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_cracha.stretch_mode = TextureRect.STRETCH_KEEP
+		_cracha.texture = UiTema.textura(nome)
+		_cracha.size = UiTema.tamanho_quadro(nome)
+		_cracha.z_index = 3100
+		add_child(_cracha)
+		UiTema.ignorar(_cracha, "crachá da chegada: efeito passageiro posicionado sobre o centro da sala")
+	var q := UiTema.tamanho_quadro(nome)
+	_cracha.pivot_offset = q / 2.0
+	_cracha.position = Vector2(336.0, 218.0) - q / 2.0 - position
+	_cracha.scale = Vector2(1.5, 1.5)
+	_cracha.modulate = Color(1, 1, 1, 0)
+	_cracha.visible = true
+	var tw := _cracha.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(_cracha, "modulate:a", 1.0, 0.12)
+	tw.tween_property(_cracha, "scale", Vector2(2, 2), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.chain().tween_interval(1.3)
+	tw.chain().tween_property(_cracha, "modulate:a", 0.0, 0.3)
+	tw.chain().tween_callback(func() -> void: _cracha.visible = false)
 
 
 ## 8a2: o patrocínio mudou. Quando a proposta chega (de "" para "offered", jogando) sai um aviso curto sobre o alvo, 1 vez, sem travar o
@@ -2287,6 +2395,8 @@ func _atualizar_recortes_beco() -> void:
 		chave = "gym_alley_clipping_spot"
 	elif GameState.local_id == "center":
 		chave = "center_alley_clipping_spot"
+	elif GameState.local_id == "elite":
+		chave = "elite_alley_clipping_spot"  # 8b2: pontos próprios (os do centro caem atrás do cartaz do James)
 	var lay: Dictionary = UiTema.manifest().get("layout", {})
 	var info = lay.get(chave + "_info", {})
 	var pontos = lay.get(chave, {})
@@ -2321,6 +2431,7 @@ func _atualizar_parede() -> void:
 	_atualizar_cartaz()
 	_atualizar_cartaz_nac()
 	_atualizar_clipvale()
+	_atualizar_assinado()
 	_atualizar_envelope()
 	_atualizar_mural()
 	_atualizar_recorte()
@@ -2339,7 +2450,7 @@ func _atualizar_parede() -> void:
 			if not foto.is_empty():
 				var fp: Array = foto.spot
 				s.position = Vector2(float(fp[0]), float(fp[1]))
-				s.parar(1 if (bool(foto.get("tilted", true)) or GameState.local_id == "center") else 0)  # 8a2: no centro ela está sempre torta, de propósito
+				s.parar(1 if (bool(foto.get("tilted", true)) or GameState.local_id == "center" or GameState.local_id == "elite") else 0)  # 8a2: no centro ela está sempre torta, de propósito
 			continue
 		match k:
 			"notice_debt":
@@ -2355,6 +2466,12 @@ func _atualizar_parede() -> void:
 
 ## Texto da dica de um objeto da parede sob o ponto (coordenadas da tela base), ou "".
 func _texto_parede(p: Vector2) -> String:
+	if _assinado != null and _assinado.visible and _assinado_rect.has_point(p):
+		var cj: Dictionary = GameState.cartaz_do_james()  # 8b2: {spot, text, hover}
+		return str(cj.get("hover", "")) + "\n" + str(cj.get("text", ""))
+	var staff := _texto_comissao(p)
+	if staff != "":
+		return staff
 	if _cartaz_n != null and _cartaz_n.visible and _cartaz_n_rect.has_point(p):
 		return GameState.texto_ui("national_poster_hover", "CONVITE: LIGA NACIONAL")  # 8b1
 	if _cartaz != null and _cartaz.visible and _cartaz_rect.has_point(p):

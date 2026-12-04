@@ -249,7 +249,7 @@ func intro_pendente() -> bool:
 
 
 func ids_intro() -> Array:
-	return gs._liga._falas_em_ordem("rival_jn_intro_" + situacao_intro()).map(func(f: Dictionary) -> String: return str(f.id))
+	return gs._liga._falas_em_ordem(gs._complexo.prefixo_intro_nacional(situacao_intro())).map(func(f: Dictionary) -> String: return str(f.id))
 
 
 ## Id da fala de depois ("" se já falou nesta campanha). `ganhou` = o jogador venceu (a fala é do ponto de vista do James).
@@ -257,6 +257,9 @@ func id_depois(ganhou: bool) -> String:
 	if bool(gs.rival_spoke.get("after_nac", false)):
 		return ""
 	var sit := "first" if int(_rival_bruto().get("nac_met", 0)) == 0 else "many"
+	var jr: String = gs._complexo.id_depois_respeito(ganhou, sit == "first")  # 8b2: depois do respeito, as falas `rival_jr_*`
+	if jr != "":
+		return jr
 	var id := "rival_jn_after_%s_%s_1" % ["lose" if ganhou else "win", sit]
 	return id if not gs.dialogos.linha(id).is_empty() else ""
 
@@ -265,10 +268,19 @@ func id_depois(ganhou: bool) -> String:
 func falas_da_luta(ganhou: bool) -> Dictionary:
 	var r := {"intro_lines": [], "intro_falas": [], "outro_line": "", "outro_fala": {}}
 	if intro_pendente():
-		var falas: Array = gs._liga._falas_em_ordem("rival_jn_intro_" + situacao_intro())
+		var falas: Array = gs._liga._falas_em_ordem(gs._complexo.prefixo_intro_nacional(situacao_intro()))
 		r["intro_falas"] = falas
 		r["intro_lines"] = falas.map(func(f: Dictionary) -> String: return str(f.id))
 		gs.rival_spoke["before_nac"] = true
+	# 8b2: a 1ª vitória sobre o James preparado com o complexo já alcançado: os 5 balões do respeito NO LUGAR da fala de depois
+	var resp: Dictionary = gs._complexo.gravar_respeito(gs.proximo_adversario()) if ganhou else {}
+	if not resp.is_empty():
+		r["respect_lines"] = resp.lines
+		r["respect_falas"] = resp.falas
+		r["respect_seconds"] = resp.balloon_seconds
+		r["respect_max_seconds"] = resp.max_seconds
+		gs.rival_spoke["after_nac"] = true
+		return r
 	var id := id_depois(ganhou)
 	if id != "":
 		var l: Dictionary = gs.dialogos.linha(id)

@@ -49,6 +49,8 @@ var _cps_voz := 0.0
 var zona := NO_COVER
 ## 8a1: modo de cena (apresentação do James): quando a fala termina de escrever aparece a seta ui_balloon_next no canto do balão.
 var modo_cena := false
+## 8b2: duração total fixa (s) da próxima fala (escrever + ler); 0 = a conta de sempre. O respeito do James usa 3,5 s por balão.
+var duracao_fixa := 0.0
 var _seta_anim: AnimSprite
 
 
@@ -288,6 +290,8 @@ func _preparar_tempos(texto: String) -> void:
 	_escreve = acum
 	var leitura := maxf(float(tp.get("hold_min", 1.2)), float(tp.get("hold_per_char", 0.06)) * float(_total_chars))
 	_total = _escreve + leitura
+	if duracao_fixa > 0.0:
+		_total = maxf(duracao_fixa, _escreve + 0.4)  # nunca corta a escrita: o texto termina antes de fechar
 	if plano.ends_with("?") and lista_blips.size() > 0:
 		var n := mini(3, lista_blips.size())
 		for k in n:
