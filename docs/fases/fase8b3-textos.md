@@ -80,7 +80,7 @@ Cartão do campeão (degrau 3):
 |---|---|
 | Nome | ??? |
 | Apelido | ??? |
-| Prévia | `ringue_champ_hidden` : ALGO DESCE QUANDO A LUZ APAGA. VENÇA OS DOIS PRIMEIRO |
+| Prévia | `ringue_champ_hidden` : ALGO DESCE QUANDO A LUZ APAGA. AINDA NÃO É ESTA LUA | (troca do QA 8b3: só aparece com os dois vencidos)
 | Ficha no Dossiê (fechada) | `dossier_missing_prev` já existe: VENÇA {nome} PRIMEIRO |
 (O Açougueiro tem nome definitivo na 8b4; aqui nada o nomeia.)
 

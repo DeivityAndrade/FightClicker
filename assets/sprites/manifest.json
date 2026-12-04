@@ -5793,6 +5793,7 @@
 				],
 				"lock_overlay": "ui_ringue_slot_lock",
 				"mystery": "ui_ringue_slot_mystery",
+				"current_overlays": ["ui_ringue_atual_1", "ui_ringue_atual_2", "ui_ringue_atual_3"],
 				"_nota": "Coordenadas relativas ao canto do ui_ringue_bracket (1x; pode ampliar 2x inteiro). Vaga i: retrato do lutador (ou portrait_<id>_silhouette antes de vencer) em slot+portrait_offset; degrau vencido: won_overlay em slot+won_offset; degrau ainda fechado: lock_overlay em slot. Degrau 3 = mystery até a 8b4. 'DEGRAU n' e o título já vêm pintados [ROT]."
 			},
 			"steps": [
@@ -177774,6 +177775,48 @@
 				0,
 				0
 			]
+		},
+		"ui_ringue_atual_1": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_1.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 1 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
+		},
+		"ui_ringue_atual_2": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_2.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 2 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
+		},
+		"ui_ringue_atual_3": {
+			"file": "res://assets/sprites/ringue/ui_ringue_atual_3.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "8b3 (correção do QA): overlay 300x160 transparente com a moldura e o rótulo DEGRAU 3 em ouro; a UI põe por cima da chave SÓ no degrau atual (a chave base é toda cinza). Gerador: tools/art/ajuste_chave_atual.gd."
 		},
 		"ui_ringue_bracket": {
 			"file": "res://assets/sprites/ringue/ui_ringue_bracket.png",

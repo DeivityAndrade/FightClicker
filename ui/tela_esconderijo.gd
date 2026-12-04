@@ -455,7 +455,9 @@ func _retrato_ringue(pai: Node, lutador: String, x: float, y: float, conhecido: 
 	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get(lutador, {})
 	var q := UiTema.textura_rect(pai, "c_retrato_moldura_ouro" if ouro else "c_retrato_moldura", x, y)
 	var sil := str(info.get("portrait_silhouette", ""))
-	if conhecido or sil == "" or UiTema.sprite(sil).is_empty():
+	if sil == "":
+		sil = "portrait_%s_silhouette" % lutador  # a silhueta feita à mão existe para todo lutador do Ringue
+	if conhecido or UiTema.sprite(sil).is_empty():
 		var t := UiTema.textura_rect(q, str(info.get("portrait", "")), 2, 2)
 		if not conhecido:
 			t.modulate = UiTema.INK
@@ -555,6 +557,7 @@ func _montar_chave(rg: Dictionary) -> void:
 		var k: Dictionary = key[i] if i < key.size() else {}
 		var estado := str(k.get("state", "hidden" if i == 2 else "next"))
 		var passo: Dictionary = passos[i] if i < passos.size() else {}
+		var atual := estado == "current" and not bool(rg.get("locked", false))
 		var spr := ""
 		if bool(k.get("hidden", false)):
 			estado = "hidden"  # o 3º degrau é "???" mesmo quando é o atual
@@ -572,6 +575,9 @@ func _montar_chave(rg: Dictionary) -> void:
 		var trancado := estado == "next" or (bool(rg.get("locked", false)) and estado != "hidden")
 		if trancado and not UiTema.sprite(str(br.get("lock_overlay", ""))).is_empty():
 			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.lock_overlay), sl.x, sl.y), "cadeado sobre a vaga")
+		var ovs: Array = br.get("current_overlays", [])
+		if atual and i < ovs.size() and not UiTema.sprite(str(ovs[i])).is_empty():  # ouro só no degrau atual
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(ovs[i]), x0, y0), "moldura e rótulo dourados do degrau atual (arte pronta 300x160)")
 		# Plaquinha: o nome (1ª palavra) de quem já caiu; "???" para o resto.
 		var nome := "???"
 		if estado == "won" and i < dossie.size():

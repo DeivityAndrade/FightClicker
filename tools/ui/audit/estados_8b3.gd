@@ -237,6 +237,11 @@ func _noite() -> void:
 		if tl._rg_ov != null:
 			au._exigir(int(tl._rg_ov.frame) == pico, "r3_entrada_pico", "a folha está parada no peak_frame (%d x %d)" % [int(tl._rg_ov.frame), pico])
 		au._exigir(tl._balao.ativo(), "r3_entrada_pico", "o balão da transformação está na tela")
+		for _j in 80:  # a captura sai com a frase INTEIRA escrita (antes pegava a letra sendo digitada)
+			if tl._balao.texto_completo():
+				break
+			await au._esperar(0.1)
+		au._exigir(tl._balao.texto_completo(), "r3_entrada_pico", "o balão terminou de escrever a fala da transformação")
 		await au._ver("r3_entrada_pico")
 		await au._esperar(1.0)
 		if tl._rg_ov != null:
