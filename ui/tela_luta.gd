@@ -76,7 +76,6 @@ var _mm_chains: AnimSprite  # as correntes (`chains`) atrás dele
 var _mm_veu: ColorRect
 var _mm_cone: Polygon2D
 var _mm_final := Vector2.ZERO
-const MOMENTO_RECUO := 18.0  # px: ele começa 18 px mais longe e, depois do momento, luta mais perto (a folha `transform` já desenha assim)
 var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
 var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
 var _rg_arte: Dictionary = {}
@@ -302,8 +301,7 @@ func _montar(opp_id: String) -> void:
 
 	var pos_j := _vetor(lay.get("player_pos", [296, 318]))
 	var pos_o := _vetor(lay.get("opponent_pos", [346, 318]))
-	if _e_momento():
-		pos_o += Vector2(MOMENTO_RECUO, 0)  # 8b4: o campeão começa mais longe; o momento o traz para o lugar de sempre
+
 	_l.append(_novo_lutador(0, pos_j, 1.0))
 	_l.append(_novo_lutador(1, pos_o, _escala_opp))
 	_montar_telao(lay)
@@ -1622,13 +1620,13 @@ func _momento_comeca(dur: float) -> void:
 	_mm_ativo = true
 	var q := dur / 5.0  # 1 quadro da folha: escuro nos quadros 1 a 5 = dark_s
 	var l: Dictionary = _l[1]
-	_mm_final = (l.base as Vector2) - Vector2(MOMENTO_RECUO, 0)
+	_mm_final = l.base as Vector2  # ele luta no lugar normal desde o começo; os 18 px a mais ficam só nos quadros 0 a 2 da folha
 	(l.spr as AnimSprite).visible = false
 	var folha := _nome(1, "transform")
 	var n := int(UiTema.sprite(folha).get("frames", 8))
 	_mm_ov = AnimSprite.new()
 	_mm_ov.definir(folha)
-	_mm_ov.position = _mm_final
+	_mm_ov.position = _mm_final - Vector2(18.0, 0)  # o quadro 0 (ainda aceso) já traz 18 px de recuo desenhados: compensa para ele ficar no lugar normal
 	_mm_ov.z_index = 365  # acima do véu (360): o quadro aceso é dele
 	_mundo.add_child(_mm_ov)
 	var seq: Array = []
@@ -1649,6 +1647,8 @@ func _momento_comeca(dur: float) -> void:
 		create_tween().tween_property(_mm_veu, "color:a", 0.82, 0.08)
 		_tremer(1, 0.15)
 		_mm_posicionar()
+		if _mm_ov != null:
+			_mm_ov.position = _mm_final  # a luz apagou: dos quadros 1 em diante a folha vale como foi desenhada (o escuro esconde a troca)
 		var cf := _nome(1, "chains")
 		if not UiTema.sprite(cf).is_empty():
 			_mm_chains = AnimSprite.new()

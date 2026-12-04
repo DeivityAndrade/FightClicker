@@ -100,3 +100,14 @@ Só aparece para quem tem o capuz (desafio cumprido). Padrão ligado ao ganhar; 
 - Chaves novas em `ui_texts` após o bloco `ringue_*` da 8b3. `opp_ringue_campeao` herda nome/apelido/anônimo da tabela 1.
 - A busca por batman/morcego/gotham e por "sangue" nos textos deste arquivo dá 0.
 - [DES] só na linha do desafio; não inventei número.
+
+## Revisão de textos do Programador
+Versões FINAIS (chaves em data/ui_texts.json). Referência de largura: ringue_occ_lobo = 28 caracteres.
+| Chave | Texto final | Nota |
+|---|---|---|
+| ringue_occ_campeao | DERMEVAL, NA CORRENTE | era 32 caracteres; encurtado para caber como o do lobo |
+| ringue_occ_campeao_anon | O HOMEM DA VISEIRA | mantido (par de "O HOMEM DO CRACHÁ") |
+| ringue_menu_mark | FECHOU O AÇOUGUE DA LUA | mantido |
+| ringue_hood_new | CAPUZ NOVO: {nome} | mantido |
+| ringue_james_headline | JAMES VIU UM VULTO DE CAPUZ NO RINGUE. LUTA PARECIDO | cortado "COMENTOU QUE"; ninguém diz quem é o vulto |
+| ringue_james_source | "NÃO FALOU O NOME. NEM EU PERGUNTEI." - JAMES | mantido |

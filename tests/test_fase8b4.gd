@@ -288,7 +288,7 @@ func _teste_james() -> void:
 	checar(ib.intro_lines.size() == ic.intro_lines.size() + 1 and ib.intro_lines[-1] == "rival_jr_ringue" and ib.intro_falas[-1].text == "vi um sujeito de capuz\nno Ringue. luta igual a vocês." and ib.intro_falas[-1].speaker == "rival", "T8: 1 balao fixo a mais, depois das falas de entrada")
 	checar(ib.intro_lines.slice(0, ic.intro_lines.size()) == ic.intro_lines, "T8: as falas de sempre continuam na frente, iguais")
 	checar(_bc(b).get("james_ringue_said", false) == true and not b.james_ringue_pendente(), "T8: james_ringue_said gravado no LUTAR")
-	checar(b.james_ringue_recorte().headline == "JAMES VIU UM VULTO DE CAPUZ NO RINGUE. COMENTOU QUE LUTA PARECIDO" and b.james_ringue_recorte().source.contains("NEM EU PERGUNTEI") and b.esconderijo().ringue.james_clipping == b.james_ringue_recorte(), "T8: recorte no Dossiê")
+	checar(b.james_ringue_recorte().headline == b.texto_ui("ringue_james_headline") and b.james_ringue_recorte().headline != "" and b.james_ringue_recorte().source.contains("NEM EU PERGUNTEI") and b.esconderijo().ringue.james_clipping == b.james_ringue_recorte(), "T8: recorte no Dossiê")
 	checar(c.james_ringue_recorte().is_empty(), "T8: quem nao venceu o campeao nao ve o recorte")
 	for k in RNGS:
 		checar(b.get(k).state == c.get(k).state, "T8: %s igual com e sem a fala" % k)

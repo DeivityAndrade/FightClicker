@@ -325,7 +325,7 @@ func premio_extra(b: Dictionary, primeira: bool, novo_desafio: bool) -> Dictiona
 		return {}
 	var tr := "rare" if novo_desafio else ("normal" if primeira else "")
 	var r := {"champion": true, "trophy_new": tr, "press_title_new": primeira, "hood_new": novo_desafio and b.has("hood_variant"),
-		"trophy_line": _t("alley_trophy_new", "") if primeira else "", "trophy_rare_line": _t("alley_trophy_rare", "") if novo_desafio else "",
+		"trophy_line": _t("alley_trophy_new", "") if primeira else "", "trophy_rare_line": _t("ringue_trophy_rare", "TROFÉU RARO: CORRENTE DO BALCÃO") if novo_desafio else "",
 		"press_title": _t(str(b.press_title), "") if primeira else "",
 		"press_title_line": gs.preencher(_t("alley_press_title_new", ""), {"titulo": _t(str(b.press_title), "")}) if primeira else "",
 		"hood_line": "", "menu_mark_new": primeira, "menu_mark_text": _t("ringue_menu_mark", "") if primeira else ""}

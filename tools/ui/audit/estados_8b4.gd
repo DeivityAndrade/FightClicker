@@ -285,7 +285,7 @@ func _noite() -> void:
 			await au._esperar(0.05)
 		await au._esperar(0.6)
 		au._exigir(not tl._mm_ativo and (tl._l[1].spr as Node2D).visible, "r4_momento_perto", "o momento acabou e ele voltou ao idle")
-		au._exigir(absf((tl._l[1].base as Vector2).x - (base0.x - tl.MOMENTO_RECUO)) < 0.01, "r4_momento_perto", "ele luta mais perto (%s -> %s)" % [str(base0), str(tl._l[1].base)])
+		au._exigir((tl._l[1].base as Vector2).is_equal_approx(base0), "r4_momento_perto", "ele segue no lugar normal de luta (%s -> %s)" % [str(base0), str(tl._l[1].base)])
 		au._exigir(tl._mm_veu == null, "r4_momento_perto", "a luz da arena voltou")
 		await _barras_quietas(tl)
 		await au._ver("r4_momento_perto")

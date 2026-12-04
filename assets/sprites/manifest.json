@@ -4722,7 +4722,24 @@
 					"thai_clinch": "ui_banner_opp_slippery"
 				}
 			},
-			"_nota_8b1": "Fase 8b1: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]), não pela passiva: o campeão e o James preparado usam o sinal do jeito travado (o mesmo dos lutadores que já travavam aquele jeito). O James usa os ícones do adv_blindado (adv_blindado_study = cópia da entrada do adv_blindado + signals_by_lock)."
+			"_nota_8b1": "Fase 8b1: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]), não pela passiva: o campeão e o James preparado usam o sinal do jeito travado (o mesmo dos lutadores que já travavam aquele jeito). O James usa os ícones do adv_blindado (adv_blindado_study = cópia da entrada do adv_blindado + signals_by_lock).",
+			"adv_acougueiro": {
+				"icon": "adv_blindado",
+				"icon_9": "adv_blindado_9",
+				"icon_open": "adv_blindado_open",
+				"icon_open_9": "adv_blindado_open_9",
+				"signal_closed": "ui_banner_guard_closed",
+				"signal_open": "ui_banner_guard_open",
+				"hit_fx": "fx_guard_clink",
+				"signals_by_lock": {
+					"counter_punch": "ui_banner_opp_cold_read",
+					"shin": "ui_banner_opp_oak_leg",
+					"submission": "ui_banner_opp_sub_escape",
+					"fast_hands": "ui_banner_opp_iron_chin",
+					"top_control": "ui_banner_opp_wide_base",
+					"thai_clinch": "ui_banner_opp_slippery"
+				}
+			}
 		},
 		"opp_james_portrait_frame": {
 			"frame": "ui_portrait_frame_gold",

@@ -78,6 +78,10 @@ def main():
     if len(steps) >= 3:
         steps[2] = {"opp": "opp_ringue_campeao", "portrait": "portrait_opp_ringue_campeao",
                     "portrait_silhouette": "portrait_opp_ringue_campeao_silhouette", "won_overlay": "ui_ringue_slot_champ"}
+    # passiva CAMARA FRIA do campeao: sem arte nova, a do Blindado (guarda) + sinais pelas travas (copia do adv_blindado_study)
+    op = B.get("opp_passives")
+    if isinstance(op, dict) and isinstance(op.get("adv_blindado_study"), dict):
+        op["adv_acougueiro"] = json.loads(json.dumps(op["adv_blindado_study"]))
     out = dump(m)
     if out != raw:
         open(PATH, "wb").write(out.encode("utf-8"))
