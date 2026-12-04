@@ -5746,6 +5746,77 @@
 			],
 			"no_shadow": true,
 			"note": "Fase 8b2: Comissão técnica (id elite_staff, D8). people = a área inteira aparece com 1+ unidade (UI/UX); sem sombra no chão."
+		},
+		"ringue_lua": {
+			"arena": "arena_ringue",
+			"bracket": {
+				"sprite": "ui_ringue_bracket",
+				"size": [
+					300,
+					160
+				],
+				"slots": [
+					[
+						22,
+						98
+					],
+					[
+						132,
+						62
+					],
+					[
+						242,
+						26
+					]
+				],
+				"slot_frame": [
+					36,
+					36
+				],
+				"portrait_offset": [
+					2,
+					2
+				],
+				"name_plate_offset": [
+					-17,
+					39
+				],
+				"name_plate_size": [
+					70,
+					11
+				],
+				"won_overlay": "ui_ringue_slot_won",
+				"won_offset": [
+					-6,
+					0
+				],
+				"lock_overlay": "ui_ringue_slot_lock",
+				"mystery": "ui_ringue_slot_mystery",
+				"_nota": "Coordenadas relativas ao canto do ui_ringue_bracket (1x; pode ampliar 2x inteiro). Vaga i: retrato do lutador (ou portrait_<id>_silhouette antes de vencer) em slot+portrait_offset; degrau vencido: won_overlay em slot+won_offset; degrau ainda fechado: lock_overlay em slot. Degrau 3 = mystery até a 8b4. 'DEGRAU n' e o título já vêm pintados [ROT]."
+			},
+			"steps": [
+				{
+					"opp": "opp_ringue_lobo",
+					"portrait": "portrait_opp_ringue_lobo",
+					"portrait_silhouette": "portrait_opp_ringue_lobo_silhouette",
+					"style_icon": "icon_style_ringue_rasgado"
+				},
+				{
+					"opp": "opp_ringue_vampiro",
+					"portrait": "portrait_opp_ringue_vampiro",
+					"portrait_silhouette": "portrait_opp_ringue_vampiro_silhouette",
+					"style_icon": "icon_style_ringue_vinho"
+				},
+				{
+					"opp": "???",
+					"portrait": "ui_ringue_slot_mystery"
+				}
+			],
+			"style_icons": {
+				"shorts_ringue_rasgado": "icon_style_ringue_rasgado",
+				"headband_ringue_vinho": "icon_style_ringue_vinho"
+			},
+			"_nota": "Fase 8b3 (Diretor de Arte): ids provisórios do Roteirista (fase8b3-textos.md). direcao-visual.md §42."
 		}
 	},
 	"palette_swap_glove": {
@@ -177420,6 +177491,252 @@
 				0
 			],
 			"note": "Fase 8b2: no complexo usa o mesmo arquivo de icon_region_elite_9. Gerador: tools/art/make_arte_fase8b2.gd (+ manifest_8b2.py). direcao-visual.md §41."
+		},
+		"arena_ringue_bg": {
+			"file": "res://assets/sprites/ringue/arena_ringue_bg.png",
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -100,
+			"note": "Fase 8b3: TELHADO DA CAIXA [ROT] (arena do RINGUE DA LUA), telhado de prédio à noite. Céu escuro com estrelas, LUA CHEIA enorme (centro 470,116, raio 54), cidade ao fundo, CAIXA-D'ÁGUA em torre de cano à esquerda pichada 'RINGUE DA LUA', casinha da escada com a porta acesa à direita, gambiarra de lâmpadas (y 132..178), platibanda, laje com poças. Ringue IMPROVISADO na mesma geometria da regional/nacional: lona azul de caminhão remendada (y 262..342), estrado de palete no lugar da saia (até 357), postes de cano (fita azul = você, vermelha = ele; frente com cobertor amarrado), 3 cordas de varal com pregadores. y 0..45 ink liso; pés em y 318; chão livre x 200..440. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_crowd_back": {
+			"file": "res://assets/sprites/ringue/arena_ringue_crowd_back.png",
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			],
+			"layer": "fundo",
+			"z": -60,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b3: gente de capuz e sombras em pé entre a platibanda e o ringue, sem rosto, borda pegando a lua; algumas com lanterna. Recortada onde o ringue fica na frente. 0 parado, 1 vibrando (braços erguidos). Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_crowd_front": {
+			"file": "res://assets/sprites/ringue/arena_ringue_crowd_front.png",
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			],
+			"layer": "frente",
+			"z": 50,
+			"loop": true,
+			"anim": {
+				"idle": [
+					0
+				],
+				"cheer": [
+					1,
+					0,
+					1,
+					0
+				]
+			},
+			"note": "Fase 8b3: silhuetas grandes de capuz nos cantos. 0 px em x 138..502. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"arena_ringue_ropes_side": {
+			"file": "res://assets/sprites/ringue/arena_ringue_ropes_side.png",
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			],
+			"layer": "frente",
+			"z": 40,
+			"note": "Fase 8b3 (opcional, como a regional): cordas de varal laterais e os 2 postes da frente (cobertor), por cima dos lutadores (z 40). Mesmos pixels do fundo. 0 px em x 200..440. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"icon_style_ringue_rasgado": {
+			"file": "res://assets/sprites/ui/icon_style_ringue_rasgado.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: estilo CALÇÃO RASGADO [ROT] (Clóvis Barreto, disc_opt_shorts_ringue_rasgado) 16x16: calção com 3 rasgos de garra e o carimbo do gato. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"icon_style_ringue_vinho": {
+			"file": "res://assets/sprites/ui/icon_style_ringue_vinho.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: estilo FAIXA VINHO [ROT] (Lúcio Vespertino, disc_opt_headband_ringue_vinho) 16x16: faixa vinho com nó e pontas, carimbo do gato. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"portrait_opp_ringue_lobo": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_lobo.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"facing": "direita",
+			"note": "Fase 8b3 PROVISÓRIO: retrato 32x32 do lobisomem (Clóvis Barreto) para HUD e Dossiê, virado para a DIREITA. O Artista de Personagens troca pelo recorte do sprite de luta. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"portrait_opp_ringue_lobo_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_lobo_silhouette.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3 PROVISÓRIO: silhueta do Dossiê antes de vencer: só o CRACHÁ ('o homem do crachá') e um brilho de olho. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"portrait_opp_ringue_vampiro": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_vampiro.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"facing": "direita",
+			"note": "Fase 8b3 PROVISÓRIO: retrato 32x32 do vampiro poeta (Lúcio Vespertino), cabelo preto comprido, gola de capa com forro vinho. O Artista de Personagens troca pelo recorte do sprite de luta. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"portrait_opp_ringue_vampiro_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_vampiro_silhouette.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3 PROVISÓRIO: silhueta do Dossiê antes de vencer: só o forro VINHO da gola ('o homem de capa'). Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_bracket": {
+			"file": "res://assets/sprites/ringue/ui_ringue_bracket.png",
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: a CHAVE do Ringue (300x160): quadro de compensado pregado, lua no canto, fita com RINGUE DA LUA [ROT], 3 vagas em escada ligadas a giz (moldura 36x36; retrato 32x32 em vaga+2): DEGRAU 1 embaixo à esquerda, 2 no meio, 3 no alto à direita com moldura de ouro. Embaixo de cada vaga, plaquinha 70x11 para o nome (texto da UI). Pontos em by_data_id.ringue_lua.bracket. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_lock": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_lock.png",
+			"frame_size": [
+				36,
+				36
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: vaga ainda trancada (36x36, por cima da moldura): escurece em dither e cadeado. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_mystery": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_mystery.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: '???' do degrau 3 (campeão escondido, 32x32): silhueta sem rosto com a lua vermelha atrás. Vai na vaga 3 até vencer. Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
+		},
+		"ui_ringue_slot_won": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_won.png",
+			"frame_size": [
+				48,
+				36
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b3: fita VENCIDO [ROT] + carimbo do gato por cima da vaga vencida (48x36: desenhar em vaga - (6,0); a fita passa 6 px para cada lado da moldura). Gerador: tools/art/make_arte_fase8b3.gd (+ manifest_8b3.py). direcao-visual.md §42."
 		}
 	},
 	"fight_layout": {
@@ -177650,6 +177967,29 @@
 					"z": -99,
 					"note": "Fase 8b1 (opcional, o 'telão com o rosto dos lutadores'): o fundo já traz 2 silhuetas nas vagas, então sem código a arena fica certa. Ligado: TextureRect 32x32 com o retrato em cada vaga (1x, nearest) e o scan por cima. O telão fica em y 52..125, abaixo do HUD (y 0..45). Mockup: docs/arte/mockups/fase8b1_arena_nacional.png."
 				}
+			},
+			"arena_ringue": {
+				"lugar": "Ringue da Lua, TELHADO DA CAIXA [ROT] (telhado à noite, caixa-d'água, lua enorme, ringue improvisado, sem TV)",
+				"lamp": false,
+				"ring_canvas": {
+					"top_y": 262,
+					"top_x": [
+						151,
+						489
+					],
+					"bottom_y": 342,
+					"bottom_x": [
+						104,
+						536
+					],
+					"skirt_bottom_y": 357
+				},
+				"ground_free_x": [
+					200,
+					440
+				],
+				"ropes_overlay": "arena_ringue_ropes_side",
+				"note": "Fase 8b3: mesmas camadas e posições das outras arenas (_bg, _crowd_back em 0,180, _crowd_front em 0,312, _ropes_side em 0,196). Sem _lamp e sem telão. A entrada no ringue pode usar a mesma da regional (corda em x ~118)."
 			}
 		}
 	},

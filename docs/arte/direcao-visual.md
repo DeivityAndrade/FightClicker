@@ -1634,3 +1634,28 @@ Vestiário de mármore, Pico da forma.
 **Placeholder / precisa de pixel artist:** fundo montado por código (veio da nogueira e cidade são ruído); a Comissão técnica é uma
 bancada sem gente (as pessoas de colete são do Artista de Personagens); o halo do R e a assinatura são rabiscos por código; os
 ícones da Catraca e do Vestiário leem fraco em 1x. Textos pintados em `TXT_*` [ROT]: trocar e rodar de novo.
+
+## 42. Fase 8b3 (Ringue da Lua: arena TELHADO DA CAIXA, a chave de 3 degraus, estilos, fichas do Dossiê)
+Gerador: `tools/art/make_arte_fase8b3.gd` (headless; `-- --no-assets` só o mockup). Registro: `python tools/art/manifest_8b3.py`
+(idempotente). Mockup: `mockups/fase8b3_ringue.png`. Textos = Roteirista (`docs/fases/fase8b3-textos.md`) nas constantes `TXT_*`
+[ROT]; sem "º" e sem apóstrofo pintado ("DEGRAU 1", "CAIXA DE ÁGUA").
+- **Arena `arena_ringue` (TELHADO DA CAIXA):** telhado de prédio à noite, **sem TV**: lua cheia enorme à direita (470,116, r 54),
+  céu com estrelas, cidade ao fundo, **caixa-d'água** em torre de cano à esquerda pichada RINGUE DA LUA, casinha da escada com a
+  porta acesa, gambiarra de lâmpadas (uma queimada) acima das cabeças, platibanda e laje com poças refletindo a lua (nos cantos).
+  Paleta: azul-noite + creme da lua; o único quente é a lâmpada. Contrato igual: y 0..45 ink liso (0 px fora), pés em y 318,
+  chão livre x 200..440 (cordas da frente: 0 px), público da frente só nos cantos (0 px em x 138..502).
+- **Ringue improvisado, mesma geometria da regional/nacional:** lona azul de caminhão com remendos de silver tape e um retalho
+  laranja, lua pintada à mão no meio, **estrado de palete** no lugar da saia, postes de **cano** (fita azul = você, vermelha = ele;
+  os da frente com **cobertor xadrez amarrado**), 3 cordas de **varal** creme com pregadores coloridos. Camada `ropes_side` como a regional.
+- **Público:** gente de **capuz, sem rosto**, ombros caídos, borda direita pegando a lua, algumas com lanterna; quadro 1 = braços erguidos.
+- **A chave** (`ui_ringue_bracket`, 300x160): quadro de compensado pregado, fita crepe com RINGUE DA LUA, 3 vagas 36x36 em escada
+  ligadas a giz (DEGRAU 1 embaixo à esquerda → 3 no alto à direita, moldura de ouro), plaquinha para o nome embaixo de cada uma.
+  Peças: `ui_ringue_slot_mystery` (??? com a lua vermelha atrás, 32x32), `ui_ringue_slot_won` (fita VENCIDO + gato, 48x36, em vaga-(6,0)),
+  `ui_ringue_slot_lock` (dither + cadeado). Pontos em `by_data_id.ringue_lua.bracket`.
+- **Estilos** (16x16, carimbo do gato como os da 2a): `icon_style_ringue_rasgado` (calção com 3 rasgos de garra), `icon_style_ringue_vinho`.
+- **Dossiê** (padrão da 2a: retrato 32x32 + silhueta com 1 pista): `portrait_opp_ringue_lobo` (+ `_silhouette`: só o **crachá**) e
+  `portrait_opp_ringue_vampiro` (+ `_silhouette`: só o **forro vinho** da gola). **Provisórios**: o Artista de Personagens troca pelo
+  recorte do sprite de luta (o manifest_8b3 não sobrescreve retrato que não seja provisório). Sem sangue em nada.
+- **Placeholder / precisa de pixel artist:** a cidade e as estrelas são ruído; a lua pede relevo à mão; o público é a mesma figura
+  repetida (à mão: corpos variados, gente sentada na platibanda, alguém na escada da caixa); as cordas de varal não balançam;
+  os ícones de estilo leem fraco em 1x (a faixa principalmente); os retratos são bustos de 32 px por código.
