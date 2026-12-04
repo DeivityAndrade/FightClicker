@@ -13,6 +13,7 @@ const CAMINHO_LOJA := "res://data/shop.json"
 const CAMINHO_CARREIRA := "res://data/career.json"
 const CAMINHO_ARVORE := "res://data/skill_tree.json"
 const CAMINHO_CENTRO := "res://data/center.json"  # 8a2: região CENTRO e nós da árvore
+const CAMINHO_ELITE := "res://data/elite.json"  # 8b2: região ELITE e nós da árvore
 const CAMINHO_RONDA := "res://data/ronda.json"  # Ronda: região GATO PRETO e nós da árvore
 
 # Tipos de efeito da árvore (Fase 4). Tipo desconhecido: nó ignorado.
@@ -94,7 +95,7 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
 		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
-		caminho_liga_nacional: String = "auto") -> FightData:
+		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
@@ -117,7 +118,10 @@ static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios:
 	# Ronda: a região GATO PRETO e os 3 nós vêm de data/ronda.json (mesma regra; arquivo ausente = árvore da 8a2).
 	if caminho_ronda == "auto":
 		caminho_ronda = CAMINHO_RONDA if caminho_arvore == CAMINHO_ARVORE else ""
-	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda))
+	# 8b2: a região ELITE e os 4 nós vêm de data/elite.json (mesma regra; arquivo ausente = árvore da 8b1). Completa a vizinhança de `ctr_metro_8`.
+	if caminho_elite == "auto":
+		caminho_elite = CAMINHO_ELITE if caminho_arvore == CAMINHO_ARVORE else ""
+	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda), caminho_elite))
 	return d
 
 

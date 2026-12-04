@@ -170,7 +170,7 @@ func fala_previa_james() -> Array:
 		return []
 	if gs._nacional.e_james_nac(gs.proximo_adversario()):
 		return gs._nacional.ids_intro()
-	return _falas_em_ordem("rival_james_intro_" + situacao_intro()).map(func(f: Dictionary) -> String: return str(f.id))
+	return _falas_em_ordem(gs._complexo.prefixo_intro_regional("rival_james_intro_" + situacao_intro())).map(func(f: Dictionary) -> String: return str(f.id))
 
 
 ## Situacao da fala de depois: many (met >= 3) > school_won (a escola ja tinha vencido) > first (met == 1); o resto = many.
@@ -192,6 +192,9 @@ func fala_depois_james(ganhou: bool) -> String:
 		return gs._nacional.id_depois(ganhou)
 	if opp.is_empty() or not _e_james(opp) or bool(gs.rival_spoke.after):
 		return ""
+	var jr: String = gs._complexo.id_depois_respeito(ganhou, situacao_depois() == "first")  # 8b2: depois do respeito, `rival_jr_*`
+	if jr != "":
+		return jr
 	var id := "rival_james_after_%s_%s_1" % ["lose" if ganhou else "win", situacao_depois()]
 	return id if not gs.dialogos.linha(id).is_empty() else ""
 
@@ -207,7 +210,7 @@ func falas_da_luta(ganhou: bool) -> Dictionary:
 		return gs._nacional.falas_da_luta(ganhou)  # 8b1: grupos próprios, `before_nac` / `after_nac`
 	var r := {"intro_lines": [], "intro_falas": [], "outro_line": "", "outro_fala": {}}
 	if james_intro_pendente():
-		var falas := _falas_em_ordem("rival_james_intro_" + situacao_intro())
+		var falas := _falas_em_ordem(gs._complexo.prefixo_intro_regional("rival_james_intro_" + situacao_intro()))
 		r["intro_falas"] = falas
 		r["intro_lines"] = falas.map(func(f: Dictionary) -> String: return str(f.id))
 		gs.rival_spoke["before"] = true
@@ -264,6 +267,7 @@ func validar_escola(s: Dictionary, r: Dictionary) -> void:
 	if sw + jw > met:
 		met = sw + jw
 	r["rival"] = {"met": met, "school_wins": sw, "james_wins": jw}
+	gs._complexo.validar_rival(b, r["rival"])  # 8b2: respect_campaign (só > 0)
 	gs._nacional.validar_rival(b, r["rival"])  # 8b1: nac_met, nac_school_wins, last_win_type, prev_win_type, last_win_campaign (planos)
 
 

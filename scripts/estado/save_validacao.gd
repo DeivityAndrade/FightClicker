@@ -128,7 +128,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	for g in gs.centro.geradores:
 		var q = gens.get(g.id, 0) if gens is Dictionary else 0
 		var qtd: int = gs._inteiro_valido(q, 1.0e9)
-		if qtd > 0 and str(g.location) != gs.local_id:
+		if qtd > 0 and not gs._reforcos.local_alcanca(str(g.location)):
 			gs._avisar("Gerador do centro fora do centro: zerado.")
 			qtd = 0
 		if qtd > 0:
@@ -285,6 +285,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	}
 	gs._liga.validar_permanente(p, r)  # 8a1: cinturoes regionais (opcionais)
 	gs._centro.validar_permanente(p, r)  # 8a2: center_reached (só entra quando verdadeiro)
+	gs._complexo.validar_permanente(p, r)  # 8b2: elite_reached / elite_campaign (só entram quando verdadeiros)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	_validar_passivas2(p, r)
 	r["tree_last_node"] = _validar_ultimo_no(p.get("tree_last_node", ""), r.skill_nodes)  # Fase 5.4
@@ -427,6 +428,7 @@ func _validar_local_e_arte(c: Dictionary) -> void:
 
 # Escada além do 1º adversário de outro local com a carreira na garagem (save editado): vai para esse local.
 func _corrigir_local_pela_escada() -> void:
+	gs._complexo.corrigir_local_sem_cinturao()  # 8b2: "elite" sem o Cinturão Nacional volta para o centro
 	gs._centro.corrigir_local_sem_cinturao()  # 8a2: "center" sem o Cinturão do Vale volta para a academia
 	for i in gs.lutas.adversarios.size():
 		var loc := str(gs.lutas.adversarios[i].location)

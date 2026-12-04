@@ -29,10 +29,11 @@ func _initialize() -> void:
 					h = hash([h, r.win, r.t_end, str(r.get("finish", "")), r.events.size(), ev, str(r.get("pct", "")), m.chance(jog, adv, tat)])
 					tot += 1
 			linhas.append("%s %s %s %d" % [c[0], c[1], oid, h])
-	var out := "res://tests/qa_ident_out.txt"
+	var out := "user://test/qa_ident_out.txt"  # 8b1 O2: sem --out= nunca grava dentro do projeto
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out = a.substr(6)
+	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
 	var f := FileAccess.open(out, FileAccess.WRITE)
 	f.store_string("\n".join(linhas) + "\nTOTAL %d\n" % tot)
 	f.close()

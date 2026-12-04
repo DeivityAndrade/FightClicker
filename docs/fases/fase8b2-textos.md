@@ -76,3 +76,14 @@ Mesmos gatilhos das rival_jn_* (`james_nac_intro` e `james_nac_after`), grupos n
 ## 8. Substitui `belt_national_soon`
 - **Texto:** "A VAGA NO COMPLEXO ESPERA VOCÊ" (alternativa: "O COMPLEXO JÁ SEPAROU O SEU ARMÁRIO").
 - Fala do mundo do jogo, não da versão.
+
+## 9. Osmar de volta ao complexo (gatilho `elite_arrival`, grupo `complexo_volta`, `repeat: rest`, depois de `cl_primeiro_complexo`)
+- `complexo_volta_1`: "catraca de novo.\npassa o crachá."
+- `complexo_volta_2`: "o elevador sobe.\no suor também."
+- `complexo_volta_3`: "jaleco pra todo lado.\neu, de camiseta."
+
+## 10. Textos de interface do complexo (revisados)
+- `move_arrived_elite`: "BEM-VINDO AO PICO AZUL!" (mantido)
+- `hud_next_move_elite`: "MUDE PARA O COMPLEXO" (mantido)
+- `move_no_fights_elite`: "SEM LUTA NOVA NO PICO AZUL" (era "POR ENQUANTO"; mesma largura, 26 caracteres)
+- Nó "Vestiário" (limite 16): alternativas "Vestiário VIP" (13) ou "Vestiário azul" (14).

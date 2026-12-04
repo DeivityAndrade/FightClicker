@@ -56,7 +56,7 @@
 		"requires": "elite_reached",
 		"milestone": "rival_respect",
 		"lines": ["rival_jn_respect_1", "rival_jn_respect_2", "rival_jn_respect_3", "rival_jn_respect_4", "rival_jn_respect_5"],
-		"max_seconds": 20,
+		"max_seconds": 20, "balloon_seconds": 3.5,
 		"poster": { "spot": "elite_james_poster_spot", "text_key": "elite_james_poster_text", "hover_key": "elite_james_poster_hover" }
 	},
 	"skill_tree": {
@@ -75,7 +75,7 @@
 			{ "id": "elt_vestiario", "region": "elite", "kind": "small", "pos": [22, 0], "root": false, "lock": "elite",
 			  "neighbors": ["elt_catraca", "elt_pico"], "cost": 14000,
 			  "effect": { "type": "passive_bonus", "value": 0.5 },
-			  "name": "Vestiário de mármore", "description": "Ninguém mais briga por armário.",
+			  "name": "Vestiário", "description": "Ninguém mais briga por armário.",
 			  "effect_text": "+{pct}% TREINO/S DA EQUIPE", "icon": "skill_body_crew" },
 			{ "id": "elt_pico", "region": "elite", "kind": "milestone", "pos": [24, -2], "root": false, "lock": "elite",
 			  "neighbors": ["elt_laudo", "elt_vestiario"], "cost": 24000,

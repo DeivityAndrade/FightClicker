@@ -57,7 +57,7 @@ func _save_sem_convite(gs: Node) -> Dictionary:
 			e["career"].generators.erase("gym_sparring")  # P1d: o Parceiro de sparring zerado não conta
 		e["career"].erase("rival_spoke")  # 8a1: campos opcionais novos  # 7b2: campos opcionais novos (a foto sem 2ª passiva tem de dar a da main)
 	if e.get("permanent") is Dictionary:
-		for chave in ["passive_wins", "passives_unlocked", "last_passive", "regional_belts", "first_regional_belt_campaign", "center_reached", "black_cat", "national_belts", "first_national_belt_campaign"]:
+		for chave in ["passive_wins", "passives_unlocked", "last_passive", "regional_belts", "first_regional_belt_campaign", "center_reached", "black_cat", "national_belts", "first_national_belt_campaign", "elite_reached", "elite_campaign"]:
 			e["permanent"].erase(chave)
 	if e.get("school") is Dictionary:
 		e["school"].erase("rival")  # 8a1
@@ -267,7 +267,7 @@ func _roteiro() -> void:
 	for padrao in ["\\s*\"rival_spoke\":\\s*\\{[^{}]*\\},?", "\\s*\"rival\":\\s*\\{[^{}]*\\},?", "\\s*\"regional_belts\":\\s*[0-9]+,?",
 			"\\s*\"first_regional_belt_campaign\":\\s*[0-9]+,?", "\\s*\"sponsor\":\\s*\"[a-z]*\",?", "\\s*\"center_reached\":\\s*true,?",
 			"\\s*\"black_cat_hood\":\\s*\\{[^{}]*\\},?", "\\s*\"black_cat\":\\s*\\{[^{}]*\\},?",
-			"\\s*\"national_belts\":\\s*[0-9]+,?", "\\s*\"first_national_belt_campaign\":\\s*[0-9]+,?"]:  # 8a2 + Ronda + 8b1
+			"\\s*\"national_belts\":\\s*[0-9]+,?", "\\s*\"first_national_belt_campaign\":\\s*[0-9]+,?", "\\s*\"elite_reached\":\\s*true,?", "\\s*\"elite_campaign\":\\s*[0-9]+,?"]:  # 8a2 + Ronda + 8b1 + 8b2
 		txt = RegEx.create_from_string(padrao).sub(txt, "", true)
 	_out.append("SAVE " + rx.sub(txt, "\"saved_at_unix\": 0", true))
 	_fim(gs)

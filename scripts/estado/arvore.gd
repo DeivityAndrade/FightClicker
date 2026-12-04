@@ -125,6 +125,8 @@ func trava_aberta(trava: String) -> bool:
 		return not gs.permanente.get("arts_unlocked", []).is_empty()
 	if trava == "center":  # 8a2: aberta na 1ª mudança da linhagem para o centro
 		return bool(gs.permanente.get("center_reached", false))
+	if trava == "elite":  # 8b2: aberta na 1ª mudança da linhagem para o complexo
+		return bool(gs.permanente.get("elite_reached", false))
 	if trava.begins_with("black_cat:"):  # Ronda: nível da lenda do Gato Preto >= N
 		return gs._ronda.nivel_lenda() >= int(trava.substr(10))
 	if trava.begins_with("art:"):
