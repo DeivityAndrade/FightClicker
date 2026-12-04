@@ -129,7 +129,7 @@ func _teste_dados_e_textos() -> void:
 	checar(n.kind == "ringue_fight" and n.disponivel and n.arena == "arena_ringue" and float(n.entrance_s) == 1.5, "noite ringue lida")
 	checar_igual(n.requires, {"legend_level": 6, "boss_won": "apagao", "national_belts_min": 1}, "requires das 3 travas")
 	var fs: Array = n.fighters
-	checar(fs.size() == 3 and fs[0].id == LOBO and fs[1].id == VAMPIRO and fs[2].id == CAMPEAO and bool(fs[2].hidden) and not bool(fs[0].hidden), "3 degraus; o 3o escondido")
+	checar(fs.size() == 3 and fs[0].id == LOBO and fs[1].id == VAMPIRO and fs[2].id == CAMPEAO and not bool(fs[2].hidden) and not bool(fs[0].hidden), "3 degraus; o 3o (campeão) ligado na 8b4")
 	checar_igual([fs[0].step, fs[1].step, fs[2].step], [1, 2, 3], "ordem da chave = step")
 	checar(fs[0].strength == 2.0e9 and fs[0].agility == 1.0e9 and fs[0].endurance == 3.0e9, "Lobo 2,0/1,0/3,0B")
 	checar(absf(fs[1].strength - 1.225e9) < 1.0 and absf(fs[1].agility - 2.45e9) < 1.0 and absf(fs[1].endurance - 2.275e9) < 1.0, "Vampiro 1,225/2,45/2,275B")
@@ -151,7 +151,7 @@ func _teste_dados_e_textos() -> void:
 		vistos += 1 if gs.texto_ui(str(f.clipping), "") != "" else 0
 		vistos += 1 if gs.texto_ui(str(f.challenge.text), "") != "" else 0
 		vistos += 1 if gs.texto_ui(str(f.approach.name), "") != "" else 0
-	checar_igual(vistos, 2 * 11, "todos os textos dos 2 lutadores existem")
+	checar_igual(vistos, 3 * 11, "todos os textos dos 3 lutadores existem")
 	for k in ["ringue_name", "arena_ringue_name", "ringue_lock_legend", "ringue_lock_apagao", "ringue_lock_belt", "ringue_open", "ringue_champ_hidden",
 			"ringue_win_title", "ringue_win_line", "ringue_lose_sub", "ringue_key_step", "disc_opt_shorts_color_ringue_rasgado", "disc_opt_headband_color_ringue_vinho",
 			"black_cat_clipping_6", "cl_lenda_1", "cl_lenda_2", "cl_lenda_3", "cl_lenda_4", "cl_lenda_5", "cl_lenda_6"]:
@@ -217,7 +217,7 @@ func _teste_travas() -> void:
 	checar(d.ringue_aberto() and d.ringue_degrau() == 1, "T4: as 3 juntas: aberto, degrau 1")
 	var q: Array = d.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night == "ringue")
 	checar(q.size() == 1 and q[0].fighter == LOBO and not q[0].locked and q[0].steps_text == "DEGRAU 1 DE 3", "T4: cartao do Lobo, DEGRAU 1 DE 3")
-	checar(q[0].name == d.texto_ui("ringue_lobo_anon") and q[0].key.size() == 3 and q[0].key[0].state == "current" and q[0].key[1].state == "next" and q[0].key[2].state == "hidden", "T4: anonimo (O HOMEM DO CRACHA) e a chave com o degrau 1 marcado")
+	checar(q[0].name == d.texto_ui("ringue_lobo_anon") and q[0].key.size() == 3 and q[0].key[0].state == "current" and q[0].key[1].state == "next" and q[0].key[2].state == "next", "T4: anonimo (O HOMEM DO CRACHA) e a chave com o degrau 1 marcado")
 	# T5: no complexo nem capuz, nem Esconderijo, nem Ringue
 	d.local_id = d.elite.local
 	checar(d.no_complexo() and d.ringue_falta() == "elite" and not d.ringue_aberto(), "T5: no complexo o Ringue esta fechado (local checado antes das travas)")
@@ -254,7 +254,7 @@ func _teste_quadro_e_dossie() -> void:
 	var gs := _novo("r8b3_dossie")
 	var dz: Array = gs.dossie_ringue()
 	checar(dz.size() == 3 and dz[0].fighter == LOBO and not dz[0].known and dz[0].name == "???" and dz[0].rap_sheet == "", "Dossie: 3 fichas, a 1a fechada")
-	checar(dz[1].missing_text.contains("???") and dz[2].hidden and dz[2].missing_text != "", "Dossie: 2a 'VENCA ??? PRIMEIRO' e a 3a fechada (campeao)")
+	checar(dz[1].missing_text.contains("???") and not dz[2].hidden and dz[2].missing_text.contains("???"), "Dossie: 2a e 3a 'VENCA ??? PRIMEIRO' (campeao ligado na 8b4)")
 	var es: Dictionary = gs.esconderijo()
 	checar(es.ringue.visible and es.ringue.open and es.ringue.step == 1 and es.ringue.dossier.size() == 3 and es.ringue.key.size() == 3, "esconderijo().ringue completo")
 	# vence o Lobo: ficha aberta e a chave passa ao 2
@@ -269,10 +269,10 @@ func _teste_quadro_e_dossie() -> void:
 	gs.permanente.black_cat["ringue"][VAMPIRO] = {"won": 1, "lost": 0, "first_win_campaign": 13, "challenge": true}
 	gs.permanente.black_cat["ringue"][LOBO]["challenge"] = true
 	q = gs.quadro_noite().filter(func(x: Dictionary) -> bool: return x.night == "ringue")
-	checar(q.size() == 1 and q[0].hidden and q[0].locked and q[0].missing_text == gs.texto_ui("ringue_champ_hidden") and q[0].step == 3, "T12: tudo vencido e cumprido: so o '???' com IR desligado")
-	checar(gs.ronda_ir("ringue", CAMPEAO).is_empty() and gs.ringue_degrau() == 3, "T12: o campeao nao luta nesta fase")
+	checar(q.size() == 1 and not q[0].hidden and not q[0].locked and q[0].fighter == CAMPEAO and q[0].step == 3 and q[0].steps_text == "DEGRAU 3 DE 3", "T12: Lobo e Vampiro vencidos e cumpridos: so o cartao do campeao (8b4)")
+	checar(gs.ringue_degrau() == 3, "T12: degrau 3")
 	dz = gs.dossie_ringue()
-	checar(dz[2].hidden and not dz[2].known and dz[2].missing_text != "" and dz[1].known and dz[1].name == "LÚCIO VESPERTINO", "T12: 3a ficha fechada; Vampiro aberto")
+	checar(not dz[2].hidden and not dz[2].known and dz[2].missing_text == "" and dz[1].known and dz[1].name == "LÚCIO VESPERTINO", "T12: 3a ficha ainda anonima; Vampiro aberto")
 	_liberar(gs)
 
 
@@ -602,7 +602,7 @@ func _teste_save() -> void:
 	s1.permanent.black_cat["legend_lines_said"] = [1, 1, 9, "a", 3, 0, 2.5, 6]
 	gs.aplicar_save(s1)
 	var r: Dictionary = _bc(gs).get("ringue", {})
-	checar(not r.has("fantasma") and not r.has(CAMPEAO) and gs.avisos.any(func(x): return str(x).contains("fantasma")), "T19: id desconhecido e o campeao escondido sao removidos, com aviso")
+	checar(not r.has("fantasma") and r.has(CAMPEAO) and gs.avisos.any(func(x): return str(x).contains("fantasma")), "T19: id desconhecido removido, com aviso; o campeao (8b4) vale")
 	checar(int(r.get(VAMPIRO, {}).get("won", 0)) == 1000000000 and int(r[VAMPIRO].first_win_campaign) == 12 and not bool(r[VAMPIRO].challenge), "T19: gigante = teto, campanha > atual = atual, desafio nao-booleano = false")
 	checar(int(r.get(LOBO, {}).get("won", 0)) == 1, "T19: Vampiro vencido sem o Lobo: o Lobo vira vencido")
 	checar(gs.avisos.any(func(x): return str(x).contains("sem vencer o anterior")), "T19: aviso do degrau consertado")

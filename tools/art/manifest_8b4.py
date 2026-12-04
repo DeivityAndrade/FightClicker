@@ -73,6 +73,11 @@ def main():
                   "layers.head_viseira[corte] no lugar de layers.head[corte] (mesmo quadro, pivô e ordem) e o retrato vira "
                   "portrait_vulto_viseira. Só visual; quem não tem o prêmio vê igual a hoje."),
     }
+    # 8b4 (Programador): a chave do Esconderijo passa a mostrar o campeão no degrau 3 (retrato e silhueta no lugar do "???")
+    steps = rl.get("steps", [])
+    if len(steps) >= 3:
+        steps[2] = {"opp": "opp_ringue_campeao", "portrait": "portrait_opp_ringue_campeao",
+                    "portrait_silhouette": "portrait_opp_ringue_campeao_silhouette", "won_overlay": "ui_ringue_slot_champ"}
     out = dump(m)
     if out != raw:
         open(PATH, "wb").write(out.encode("utf-8"))

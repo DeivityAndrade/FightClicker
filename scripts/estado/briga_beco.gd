@@ -436,15 +436,18 @@ func _prateleira() -> Array:
 	var l: Array = []
 	for i in 4:
 		l.append({"slot": i, "id": "", "state": "empty", "sprite": "", "name": ""})
-	var c := _chefe()
-	if c.is_empty():
-		return l
-	var t: Dictionary = c.trophy
-	var f := _ficha(chefe_id())
-	var estado := "rare" if bool(f.challenge) and int(f.won) > 0 else ("normal" if int(f.won) > 0 else "empty")
-	l[int(t.slot)] = {"slot": int(t.slot), "id": str(t.id), "state": estado,
-		"sprite": str(t.sprite_rare) if estado == "rare" else (str(t.sprite) if estado == "normal" else ""),
-		"name": _t(str(t.name_rare) if estado == "rare" else str(t.name), "") if estado != "empty" else ""}
+	var donos: Array = []
+	if not _chefe().is_empty():
+		donos.append(_chefe())
+	if not gs._ringue.campeao().is_empty():
+		donos.append(gs._ringue.campeao())  # 8b4: o gancho do campeão do Ringue (lugar 1)
+	for c in donos:
+		var t: Dictionary = c.trophy
+		var f := _ficha(str(c.id))
+		var estado := "rare" if bool(f.challenge) and int(f.won) > 0 else ("normal" if int(f.won) > 0 else "empty")
+		l[int(t.slot)] = {"slot": int(t.slot), "id": str(t.id), "state": estado,
+			"sprite": str(t.sprite_rare) if estado == "rare" else (str(t.sprite) if estado == "normal" else ""),
+			"name": _t(str(t.name_rare) if estado == "rare" else str(t.name), "") if estado != "empty" else ""}
 	return l
 
 
@@ -483,6 +486,23 @@ func ir(bandido_id: String) -> Dictionary:
 	gs.ronda_mudou.emit(str(_b.night))
 	gs.briga_mudou.emit("aproximacao")
 	return info
+
+
+## 8b4: a fala do Osmar do campeão (7 na 1ª vitória, 8 no desafio) vira devida no mesmo salvar, se o lugar da fala está livre.
+## Se uma subida de nível já a ocupa, a do Ringue espera (a pendência dela é derivada do save: `_ringue.osmar_devida()`).
+func _osmar_do_campeao(b: Dictionary, subiu: bool, primeira: bool, novo_desafio: bool) -> Dictionary:
+	if not e_ringue(str(b.id)) or not b.has("osmar_lines") or subiu or _bc_due() != 0:
+		return {}
+	var ol: Dictionary = b.osmar_lines
+	if primeira and int(ol.win) > 0 and not (int(ol.win) in gs._ronda.lenda_falas_ditas()):
+		return {"legend_line_due": int(ol.win)}
+	if novo_desafio and int(ol.challenge) > 0 and not (int(ol.challenge) in gs._ronda.lenda_falas_ditas()):
+		return {"legend_line_due": int(ol.challenge)}
+	return {}
+
+
+func _bc_due() -> int:
+	return gs._ronda._bc_num("legend_line_due")
 
 
 ## {fase "aproximacao"|"previa"|"luta"|"", bandit, approach "scare"|"seen"|"time"|"", challenge_only, revenge}.
@@ -612,6 +632,8 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 			var pct: int = gs._textos._porcentagem(float(det.cond_wins) / float(det.n))
 			por_tatica[t.id] = pct
 			linhas[t.id] = gs.preencher(_t("challenge_chance_line", "CHANCE DO DESAFIO: {n}%"), {"n": pct})
+			if pct == 0 and e_ringue(str(b.id)) and int(det.cond_wins) == 0:  # 8b4: 0 de 200 no Ringue = só texto
+				linhas[t.id] = _t("ringue_ch_come_back", "VOLTE MAIS FORTE")
 	var tatica := str(gs.tatica) if riscos.has(gs.tatica) else str(gs.lutas.tatica_padrao)
 	var id := str(b.id)
 	var f := _ficha(id)
@@ -641,6 +663,7 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 	r.merge(gs._liga.chaves_previa(opp))  # a passiva dele (ícone, nome, linha, se atrapalha o seu jeito)
 	r.merge(_extras_chefe(b))
 	r.merge(gs._ringue.extras(b))
+	r.erase("blackout")  # a prévia não sabe do "momento" do campeão
 	return r
 
 
@@ -695,7 +718,8 @@ func lutar(tatica_id: String) -> Dictionary:
 	var abre: int = int(gs._ronda._bc_num("open_campaign"))
 	gs._ronda._bc_gravar({"legend": nova, "rounds": mini(int(antes.rounds) + 1, _TETO),
 		"scares": mini(int(antes.scares) + (1 if sustou else 0), _TETO), "shown_level": maxi(nivel, int(antes.shown_level)),
-		"open_campaign": abre if abre > 0 else gs._ronda.campanha_de_abertura(), _chave_save(id): al}.merged(gs._ronda.campos_lenda_devida(nivel, subiu)))
+		"open_campaign": abre if abre > 0 else gs._ronda.campanha_de_abertura(), _chave_save(id): al}.merged(
+			gs._ronda.campos_lenda_devida(nivel, subiu)).merged(_osmar_do_campeao(b, subiu, primeira, venceu and feito and not tinha)))
 	gs.capuz["open"] = ""
 	gs.capuz["next_at"] = float(gs.capuz.hood_s) + float(_cfg().capuz.interval_s)
 	var dinheiro_noite: float = gs._reforcos.pagar_noite()  # P1d: nó Lanterna do gato (no mesmo salvar)
@@ -737,6 +761,7 @@ func lutar(tatica_id: String) -> Dictionary:
 			premio["line"] = _t("ringue_win_line", "")
 		elif not venceu:
 			premio["sub"] = _t("ringue_lose_sub", "")
+	premio.merge(gs._ringue.premio_extra(b, primeira, novo_desafio) if ringue else {})  # 8b4: troféu, título, marco e capuz do campeão
 	if chefe:
 		premio["boss"] = true
 		premio["title"] = _t("alley_boss_prize_title", "O BECO ACENDEU") if venceu else _t("alley_lose_title", "NOITE PERDIDA")
@@ -766,6 +791,11 @@ func lutar(tatica_id: String) -> Dictionary:
 		# O apagão é só visual: na virada do round `after_round` para o seguinte, se a luta ainda não acabou. Nada do resultado muda.
 		var t_apagao := float(b.blackout.after_round) * float(gs.motor.c.round_length)
 		info["blackout"] = {"t": t_apagao, "dark_s": float(b.blackout.dark_s)} if float(res.t_end) > t_apagao else {}
+	elif ringue and b.has("blackout"):  # 8b4: o "momento" do campeão (só visual)
+		var bo: Dictionary = gs._ringue.blackout(b)
+		var t_mom := float(bo.after_round) * float(gs.motor.c.round_length)
+		bo["t"] = t_mom
+		info["blackout"] = bo if float(res.t_end) > t_mom else {}
 	info["ko_banner"] = _t("alley_ko_banner", "APAGOU!")
 	info["points_banner"] = _t("alley_points_win", "SAIU TONTO E FUGIU")
 	info["lose_line"] = _t("alley_lose_line", "SAIU MANCANDO")

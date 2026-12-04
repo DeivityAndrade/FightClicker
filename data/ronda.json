@@ -437,8 +437,8 @@
 				{
 					"id": "opp_ringue_campeao",
 					"step": 3,
-					"hidden": true,
-					"_doc": "8b4 (docs/fases/fase8b4-design.md). O ACOUGUEIRO. Valores do Designer ja gravados; 'hidden' fica true ate o Programador ligar a 8b4 (ai vira false e o campeao luta). Sem sangue em golpe: so no visual dele.",
+					"hidden": false,
+					"_doc": "8b4 (docs/fases/fase8b4-design.md). O ACOUGUEIRO, ligado na 8b4. Nenhum golpe ou texto traz o tema pesado: so o visual dele (avental e cutelo).",
 					"approach": {
 						"id": "ringue_campeao",
 						"name": "ringue_occ_campeao",

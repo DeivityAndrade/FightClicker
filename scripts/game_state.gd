@@ -1291,10 +1291,10 @@ func ringue_aberto() -> bool: return _ringue.aberto()
 ## "" (aberto) | "legend_level" | "boss_won" | "national_belts_min" | "elite" (complexo) | "unavailable" e o texto da 1ª trava que falta.
 func ringue_falta() -> String: return _ringue.falta()
 func ringue_falta_texto() -> String: return _ringue.falta_texto()
-## Degrau atual da chave (1..3; 3 = o "???" do campeão, 8b4).
+## Degrau atual da chave (1..3; 4 = chave fechada, os 3 vencidos).
 func ringue_degrau() -> int: return _ringue.degrau()
 func ringue_visivel() -> bool: return _ringue.visivel()
-## As 3 fichas do Dossiê do Ringue (a 3ª fechada).
+## As 3 fichas do Dossiê do Ringue (a 3ª é o campeão, com press_title).
 func dossie_ringue() -> Array: return _ringue.dossie()
 ## Mapa da arte do lutador do Ringue (retrato, silhueta, folhas de entrada e transformação, peak_frame).
 func ringue_arte(lutador_id: String) -> Dictionary: return _ringue.arte(lutador_id)
@@ -1302,6 +1302,16 @@ func ringue_arte(lutador_id: String) -> Dictionary: return _ringue.arte(lutador_
 func lenda_fala_pendente() -> int: return _ronda.lenda_fala_pendente()
 func lenda_fala_texto(nivel: int) -> String: return _ronda.lenda_fala_texto(nivel)
 func lenda_fala_dita(nivel: int) -> void: _ronda.lenda_fala_dita(nivel)
+## 8b4: o campeão do Ringue (ver docs/fases/fase8b4-api.md). Falas 7 e 8 do Osmar saem pelo mesmo canal (lenda_fala_*).
+func ringue_campeao_venceu() -> bool: return _ringue.campeao_venceu()
+func ringue_campeao_desafio() -> bool: return _ringue.campeao_desafio()
+## Personalização: {} sem o prêmio; senão {label, variant, options [{id, text, selected}]}. Liga/desliga o capuz de viseira (só visual).
+func capuz_viseira_opcao() -> Dictionary: return _ringue.opcao_capuz()
+func capuz_viseira_ligado() -> bool: return _ringue.viseira_ligada()
+func definir_capuz_viseira(ligado: bool) -> bool: return _ringue.definir_viseira(ligado)
+## O James comenta o vulto (1 vez, só com o campeão vencido e o respeito): puro; recorte do Dossiê {headline, source} ou {}.
+func james_ringue_pendente() -> bool: return _ringue.james_pendente()
+func james_ringue_recorte() -> Dictionary: return _ringue.james_recorte()
 ## A lógica da Ronda em andamento (RondaLogica) ou null.
 func ronda_jogo() -> Variant: return _ronda.ronda_jogo()
 ## Fim ou SAIR: soma a lenda e salva (uma vez). Devolve o prêmio.

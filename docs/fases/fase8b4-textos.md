@@ -66,6 +66,36 @@ Disparam depois de vencer o campeão. Não concluem nada.
 | ouvi corrente arrastando\nno telhado. era a lua? |
 | alguém lavou o telhado.\ncheiro de câmara fria. |
 
+## Complemento (FINAL)
+
+### A. Passiva `adv_acougueiro` (formato e largura iguais ao Blindado e ao Campeão: caixa-alta, 1 linha ~60 caracteres)
+| Chave | Texto |
+|---|---|
+| `opp_passive_adv_acougueiro_name` | CÂMARA FRIA |
+| `opp_passive_adv_acougueiro_line` | GUARDA FECHADA NO 1º ROUND, E CADA JEITO SEU PESA PELA METADE |
+| `reason_opp_adv_acougueiro` | A CÂMARA FRIA SEGUROU {n}% DA VIDA DELE E TRAVOU SEU JEITO |
+| `tip_opp_adv_acougueiro` | lista de 2: "AGUENTE O 1º ROUND SEM SE DESGASTAR" / "NENHUM JEITO SOZINHO RESOLVE. TREINE OS ATRIBUTOS" |
+| `opp_passive_adv_acougueiro_jeito` (se a prévia pedir, como as outras) | TODOS OS JEITOS |
+
+Notas: a `_line` tem 61 caracteres (a do Blindado Estudioso tem 70; cabe). "Nota da prévia" = `reason_opp_adv_acougueiro` (usa
+`{n}` como o Blindado). Se a `_line` estourar a largura, versão curta: "GUARDA NO 1º ROUND E TODO JEITO PESA PELA METADE" (48).
+Troquei o "NO 1º ROUND NÃO SENTE NADA" proposto: dizia mais do que a guarda faz (ela segura 60%, não 100%).
+
+### B. Liga/desliga do capuz de viseira (D5 mudou: escolha na personalização)
+Mesmo padrão de `disc_label_*` / `disc_opt_*` (rótulo de 1 palavra, opção curta).
+| Chave | Texto |
+|---|---|
+| `disc_label_hood` | CAPUZ |
+| `disc_opt_hood_viseira` | VISEIRA |
+| `disc_opt_hood_plain` | COMUM |
+Só aparece para quem tem o capuz (desafio cumprido). Padrão ligado ao ganhar; "COMUM" volta ao capuz de sempre. O aviso de prêmio
+(`hood_line`, "CAPUZ NOVO: {nome}") segue como está. `ringue_hood_viseira` = CAPUZ DE VISEIRA EMBAÇADA (tabela 3).
+
+### C. Conferência
+- `ringue_ch_come_back` = **VOLTE MAIS FORTE**: aprovado como está (16 caracteres, mais curto que
+  "CHANCE DO DESAFIO: 0%", então cabe; fala com o jogador sem prometer nada). Sem alterações.
+- Busca por sangue, batman, morcego e gotham neste complemento: 0.
+
 ## Para o Programador
 - Chaves novas em `ui_texts` após o bloco `ringue_*` da 8b3. `opp_ringue_campeao` herda nome/apelido/anônimo da tabela 1.
 - A busca por batman/morcego/gotham e por "sangue" nos textos deste arquivo dá 0.

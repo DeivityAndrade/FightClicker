@@ -51,7 +51,7 @@ assert RG, "data/ronda.json sem nights.ringue"
 LV = _D["legend"]["levels"]
 L6 = int(os.environ.get("SIM_L6", str(LV[5] if len(LV) > 5 else 140)))
 L6S = [int(x) for x in os.environ.get("SIM_L6S", "100,110,120,130,140,150,160,180").split(",")]
-FIG = [dict(f) for f in RG["fighters"] if not f.get("hidden")]
+FIG = [dict(f) for f in RG["fighters"] if not f.get("hidden") and f["id"] != "opp_ringue_campeao"]  # 8b4: o campeao e do fase8b4_sim
 if os.environ.get("SIM_RG"):
     for item in os.environ["SIM_RG"].split(";"):
         i, v = item.split("=")

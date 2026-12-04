@@ -1365,7 +1365,7 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	var id := str(_pas_adv(adv).get("id", ""))
 	if id == "" or bool(res.win):
 		return {}
-	if id == "adv_blindado" or id == "adv_blindado_study":  # 8b1: o James preparado também pesa sempre (pela guarda)
+	if _pas_adv(adv).get("guard", null) is Dictionary:  # quem tem guarda pesa sempre (Blindado, James preparado, Açougueiro 8b4)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
 	var blocos := int(res.get("opp_blocks", 0))
 	if blocos >= 1 or (id == "adv_slippery" and int(res.get("released", 0)) >= 2):

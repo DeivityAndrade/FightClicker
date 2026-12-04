@@ -5814,8 +5814,10 @@
 					"style_icon": "icon_style_ringue_vinho"
 				},
 				{
-					"opp": "???",
-					"portrait": "ui_ringue_slot_mystery"
+					"opp": "opp_ringue_campeao",
+					"portrait": "portrait_opp_ringue_campeao",
+					"portrait_silhouette": "portrait_opp_ringue_campeao_silhouette",
+					"won_overlay": "ui_ringue_slot_champ"
 				}
 			],
 			"style_icons": {

@@ -241,6 +241,7 @@ func _noite_ringue(id: String, b: Dictionary) -> Dictionary:
 			d["anon"] = str(item.get("anon", ""))
 			d["entrance_banner"] = str(item.get("entrance_banner", ""))
 			d["transform_line"] = str(item.get("transform_line", ""))
+			_extras_ringue(item, d)
 		d["step"] = passo if passo > 0 else lutadores.size() + 1
 		vistos.append(str(d.id))
 		lutadores.append(d)
@@ -254,6 +255,30 @@ func _noite_ringue(id: String, b: Dictionary) -> Dictionary:
 	r["fighters"] = lutadores
 	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
 	return r
+
+
+## 8b4: campos opcionais do campeão do Ringue (momento, troféu, título, camada do menu, capuz de viseira, falas do Osmar e do James).
+## Ausente = o degrau não tem prêmio (Lobo e Vampiro seguem como na 8b3).
+func _extras_ringue(item: Dictionary, d: Dictionary) -> void:
+	var bo = item.get("blackout", null)
+	if bo is Dictionary:
+		d["blackout"] = {"after_round": int(_quieto(bo, "after_round", 1.0, 1.0, 99.0)), "dark_s": _quieto(bo, "dark_s", 1.0, 0.0, 10.0),
+			"visual_only": true, "chains": bo.get("chains", false) == true, "closer": bo.get("closer", false) == true}
+	var tr = item.get("trophy", null)
+	if tr is Dictionary:
+		d["trophy"] = {"id": str(tr.get("id", "")), "slot": int(_quieto(tr, "slot", 0.0, 0.0, 3.0)), "sprite": str(tr.get("sprite", "")),
+			"sprite_rare": str(tr.get("sprite_rare", "")), "name": str(tr.get("name", "")), "name_rare": str(tr.get("name_rare", ""))}
+	d["press_title"] = str(item.get("press_title", ""))
+	d["menu_layer"] = str(item.get("menu_layer", ""))
+	var hv = item.get("hood_variant", null)
+	if hv is Dictionary and str(hv.get("id", "")) != "":
+		d["hood_variant"] = {"id": str(hv.id), "sprite_suffix": str(hv.get("sprite_suffix", "")), "text": str(hv.get("text", ""))}
+	var ol = item.get("osmar_lines", null)
+	if ol is Dictionary:
+		d["osmar_lines"] = {"win": int(_quieto(ol, "win", 0.0, 0.0, 99.0)), "challenge": int(_quieto(ol, "challenge", 0.0, 0.0, 99.0))}
+	var jl = item.get("james_line", null)
+	if jl is Dictionary and str(jl.get("line", "")) != "":
+		d["james_line"] = {"line": str(jl.line), "clipping_headline": str(jl.get("clipping_headline", "")), "clipping_source": str(jl.get("clipping_source", ""))}
 
 
 func _bandido(item: Variant, p: String, vistos: Array[String]) -> Dictionary:
