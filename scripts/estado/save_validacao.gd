@@ -187,6 +187,13 @@ func aplicar_save(estado: Dictionary) -> void:
 	gs._arvore._recalcular_bonus()
 	gs._academia._atualizar_passiva()
 	gs.nivel_metronomo = gs._inteiro_valido(c.get("metronome_level", 0), float(gs.metronomo_niveis()))
+	# B3 (Polimento 1): save editado não passa do que a loja vende (teto dos nós e local mínimo do nível)
+	var niv_a_venda := gs.nivel_metronomo
+	while niv_a_venda > 0 and not gs._reforcos.metronomo_a_venda(gs.lutas.metronomo.levels[niv_a_venda - 1]):
+		niv_a_venda -= 1
+	if niv_a_venda < gs.nivel_metronomo:
+		gs._avisar("Save com Metrônomo acima do permitido: nível %d volta a %d." % [gs.nivel_metronomo, niv_a_venda])
+		gs.nivel_metronomo = niv_a_venda
 	gs._acc_metronomo = 0.0
 	gs._acc_assist = gs._aparelhos._assist_primeiro()
 	gs._chave_melhor = ""

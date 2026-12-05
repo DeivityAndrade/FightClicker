@@ -6,7 +6,7 @@ const GameStateScript := preload("res://scripts/game_state.gd")
 
 const LOCKS := {"fast_hands": {"ko_per_streak": 0.5, "ko_cap": 0.5}, "counter_punch": {"ko_per_charge": 0.5, "ko_cap": 0.5},
 	"submission": {"sub_base": 0.5, "sub_cap": 0.5}, "top_control": {"td_base": 0.5, "td_cap": 0.5},
-	"shin": {"spin_ko": 0.5}, "thai_clinch": {"clinch_base": 0.5, "clinch_cap": 0.5}}
+	"shin": {"spin_ko": 0.5}, "thai_clinch": {"clinch_base": 0.7, "clinch_cap": 0.7}}
 const JOG := [2.39e9, 2.10e9, 2.49e9]
 
 

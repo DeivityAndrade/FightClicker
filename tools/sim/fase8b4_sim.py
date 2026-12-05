@@ -31,7 +31,7 @@ with open(os.path.join(RAIZ, "data", "ronda.json"), encoding="utf-8") as _fh:
 _CP = next(f for f in _RG["fighters"] if f["id"] == "opp_ringue_campeao")
 LOCKS = {"fast_hands": {"ko_per_streak": .5, "ko_cap": .5}, "counter_punch": {"ko_per_charge": .5, "ko_cap": .5},
          "submission": {"sub_base": .5, "sub_cap": .5}, "top_control": {"td_base": .5, "td_cap": .5},
-         "shin": {"spin_ko": .5}, "thai_clinch": {"clinch_base": .5, "clinch_cap": .5}}
+         "shin": {"spin_ko": .5}, "thai_clinch": {"clinch_base": .7, "clinch_cap": .7}}
 PAS_CP = _CP.get("passive") or {"id": "adv_acougueiro", "guard": {"rounds": 1, "taken_mult": 0.6}, "locks": LOCKS}
 CH_CP = _CP.get("challenge") or {"type": "clean_win", "min_life": 0.8}
 CP_FAR = (_CP.get("strength", 2.77e9), _CP.get("agility", 1.54e9), _CP.get("endurance", 3.39e9))

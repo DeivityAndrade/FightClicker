@@ -546,6 +546,49 @@ func _teste_save() -> void:
 	checar(g3.reforcos_comprados.is_empty() and g3.aulas_escolinha == 0 and g3.material_escolinha == 0 and g3.grito_melhorias == 0 and not g3.dinheiro_inicial_dado, "save antigo: tudo zerado")
 	checar(g3.dinheiro == 10.0, "save antigo: o resto abre normal")
 	g3.free()
+	# B3 do Polimento 1: Metrônomo 8 num save da garagem sem nós volta ao que a loja venderia (5)
+	var metro := pasta_limpa("p1d_save_metro")
+	var gm := _abrir(metro)
+	gm.free()
+	var dm := {"version": SaveStore.VERSAO_ATUAL, "saved_at_unix": 1730000000, "state": {"career": {"money": 10.0, "metronome_level": 8, "location": "garage"},
+		"permanent": {"legacy_total": 0, "career_number": 2, "skill_nodes": [], "arts_unlocked": []}, "ending": null}}
+	escrever(metro + "save.json", JSON.stringify(dm))
+	var gm2 := _abrir(metro)
+	checar(gm2.nivel_metronomo <= 5 and gm2.nivel_metronomo <= gm2.metronomo_cap(), "B3: Metrônomo 8 na garagem sem nós volta a no máximo 5 (veio %d)" % gm2.nivel_metronomo)
+	gm2.free()
+	# B3: caminhos LEGÍTIMOS nunca perdem o Metrônomo comprado (centro e complexo, recarregar, sem lista de nós ativos no save)
+	var pastas_legit := {}
+	for caso in [["center", 8, ["ctr_metro_6", "ctr_metro_7", "ctr_metro_8"]], ["elite", 8, ["ctr_metro_6", "ctr_metro_7", "ctr_metro_8"]],
+			["center", 6, ["ctr_metro_6"]], ["gym", 5, []], ["garage", 5, []]]:
+		var pl := pasta_limpa("p1d_metro_legit_%s_%d" % [caso[0], caso[1]])
+		pastas_legit["%s_%d" % [caso[0], caso[1]]] = pl
+		var gl := _abrir(pl)
+		gl.permanente["regional_belts"] = 1
+		gl.permanente["national_belts"] = 1
+		gl.permanente["center_reached"] = true
+		gl.permanente["skill_nodes"] = caso[2].duplicate()
+		gl.indice_escada = gl.lutas.adversarios.size()  # escada completa: centro e complexo existem de verdade
+		gl.cinturao = true
+		gl.local_id = str(caso[0])
+		_nos(gl, caso[2])
+		gl.nivel_metronomo = int(caso[1])
+		gl.salvar()
+		gl.free()
+		var gl2 := _abrir(pl)
+		checar_igual(gl2.nivel_metronomo, int(caso[1]), "B3 legítimo: Metrônomo %d em %s volta igual (local %s)" % [caso[1], caso[0], gl2.local_id])
+		gl2.salvar()
+		gl2.free()
+		var gl3 := _abrir(pl)  # recarregar de novo (segunda vez) também não perde
+		checar_igual(gl3.nivel_metronomo, int(caso[1]), "B3 legítimo: e na 2ª recarga (%s)" % caso[0])
+		gl3.free()
+	# save de antes dos nós ativos (sem a lista `active_nodes`): vale o que a linhagem comprou
+	var pa: String = pastas_legit["center_8"] if pastas_legit.has("center_8") else ""
+	var doc_a: Dictionary = JSON.parse_string(ler(pa + "save.json"))
+	doc_a.state.career.erase("active_nodes")
+	escrever(pa + "save.json", JSON.stringify(doc_a))
+	var ga2 := _abrir(pa)
+	checar_igual(ga2.nivel_metronomo, 8, "B3 legítimo: save sem active_nodes mantém o Metrônomo 8 da linhagem")
+	ga2.free()
 	# save sujo: ids desconhecidos, repetidos, números ruins, Megafone sem Grito
 	var sujo := pasta_limpa("p1d_save_sujo")
 	var g4 := _abrir(sujo)
