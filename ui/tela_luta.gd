@@ -76,6 +76,7 @@ var _mm_chains: AnimSprite  # as correntes (`chains`) atrás dele
 var _mm_veu: ColorRect
 var _mm_cone: Polygon2D
 var _mm_final := Vector2.ZERO
+var _mm_final_j := Vector2.ZERO  # onde o jogador fica quando ele avança: recua a mesma distância (a distância entre os dois não muda)
 var _mm_moveu := false  # o quadro 1 já passou: ele já está no lugar novo (ESC antes disso não faz pulo)
 var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
 var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
@@ -1624,6 +1625,7 @@ func _momento_comeca(dur: float) -> void:
 	var folha := _nome(1, "transform")
 	var closer := float(UiTema.sprite(folha).get("closer_px", 18))  # o quanto a folha o aproxima (manifest); 18 era o valor fixo antigo
 	_mm_final = (l.base as Vector2) + Vector2(-closer, 0)  # mais perto de quem joga; a folha já vem desenhada para este lugar
+	_mm_final_j = (_l[0].base as Vector2) + Vector2(-closer, 0)  # ele avança, você recua: os dois deslocam juntos para as cordas, sem se sobrepor mais que na luta normal
 	_mm_moveu = false
 	(l.spr as AnimSprite).visible = false
 	var n := int(UiTema.sprite(folha).get("frames", 8))
@@ -1697,6 +1699,10 @@ func _mm_posicionar() -> void:
 	l.base = _mm_final
 	(l.spr as AnimSprite).position = _mm_final
 	_ajustar_sombra(1)
+	var j: Dictionary = _l[0]
+	j.base = _mm_final_j
+	(j.spr as AnimSprite).position = _mm_final_j
+	_ajustar_sombra(0)
 
 
 func _mm_luz_volta() -> void:

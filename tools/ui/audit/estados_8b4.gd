@@ -228,6 +228,7 @@ func _noite() -> void:
 		au._exigir(tl._rg_ov != null and not (tl._l[1].spr as Node2D).visible, "r4_entrada_letreiro", "a folha de entrada está no lugar dele")
 		au._exigir(tl._banner.visible, "r4_entrada_letreiro", "o letreiro de entrada está na tela")
 		var base0: Vector2 = tl._l[1].base
+		var base0j: Vector2 = tl._l[0].base
 		await au._ver("r4_entrada_letreiro")
 		for _i in 60:
 			if tl._rg_fase == "pico":
@@ -287,6 +288,11 @@ func _noite() -> void:
 		au._exigir(not tl._mm_ativo and (tl._l[1].spr as Node2D).visible, "r4_momento_perto", "o momento acabou e ele voltou ao idle")
 		var perto := float(_ut().sprite(tl._nome(1, "transform")).get("closer_px", 18))
 		au._exigir((tl._l[1].base as Vector2).is_equal_approx(base0 + Vector2(-perto, 0)), "r4_momento_perto", "ele luta %d px mais perto de quem joga (%s -> %s)" % [int(perto), str(base0), str(tl._l[1].base)])
+		au._exigir((tl._l[0].base as Vector2).is_equal_approx(base0j + Vector2(-perto, 0)), "r4_momento_perto", "o jogador recua os mesmos %d px (%s -> %s)" % [int(perto), str(base0j), str(tl._l[0].base)])
+		var dist0 := base0.x - base0j.x
+		var dist1: float = (tl._l[1].base as Vector2).x - (tl._l[0].base as Vector2).x
+		au._exigir(is_equal_approx(dist0, dist1), "r4_momento_perto", "a sobreposição dos corpos não passa da luta normal (distância %s -> %s)" % [str(dist0), str(dist1)])
+		au._exigir((tl._l[0].base as Vector2).x > 140.0, "r4_momento_perto", "o jogador segue dentro do ringue, longe do poste da esquerda (x %s)" % str((tl._l[0].base as Vector2).x))
 		au._exigir(tl._mm_veu == null, "r4_momento_perto", "a luz da arena voltou")
 		await _barras_quietas(tl)
 		await au._ver("r4_momento_perto")
