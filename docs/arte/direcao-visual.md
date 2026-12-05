@@ -1739,3 +1739,38 @@ pranchas `polimento2c_lutador_x1/x3.png` (folha de contato no cenário, skill `p
 - **Placeholder / precisa de pixel artist:** cenário por blocos e elipses (à mão: copas com volume, prédios com história, textura das
   placas); a quebra é feita por colunas deslocadas (à mão: lascas com forma, pó com volume, farpas da madeira); o público usa o rig da
   sala (à mão: palmas com borrão de movimento, rostos com mais expressão, o celular com a tela). Tamanhos, pivôs e pontos fixos.
+
+## 45. Polimento 2d (Aparador do Muay Thai: plano fechado x3, o Osmar com os aparadores, cotovelo novo)
+Geradores: `python tools/art/poses_p2d.py` (poses em dados → `golpes_p2d.json`; confere os contatos com o mesmo IK do rig e a
+regra dos 64 px), `make_golpes_jogador.gd` com `FC_LUTADOR=disc FC_CAMADAS=1 FC_GOLPES=golpes_p2d.json` (lutador),
+`make_arte_polimento2d.gd -- <out_j> <out>` (fundo, Osmar, aparadores, ícone, mockups, folhas) e
+`python tools/art/manifest_p2d.py <out_j> <out>` (copia o lutador e registra; idempotente). Contrato: `manifest.json →
+minigame_layout.pads` (constantes no topo do gerador e do poses_p2d.py: mudar nos dois e rodar de novo).
+- **Plano fechado x3 (não x2).** Com o rig de sempre de lado, os 4 aparadores ficam todos em volta do corpo do Osmar: em x2 a
+  regra dos 64 px só fecharia com o Osmar segurando aparador a 35 px do ombro (braço tem 25). Em x3 a regra pede 22 px nativos e
+  tudo cabe com golpes de verdade. Lutador, Osmar e aparadores são folhas NATIVAS (112x104, pivô 56,98) que a tela desenha x3,
+  nearest; pés em (237,342) e (405,342) (56 px nativos entre os pivôs). Cantos dos quadros em múltiplos de 3: a grade de pixel
+  das folhas casa com a do fundo. A UI (HUD, anel, "+N", balão) fica em 1x por cima.
+- **Alvos (centro do aparador, tela):** alto (334,124) soco · meio (382,175) cotovelo · peito (331,223) joelhada (os dois
+  aparadores juntos, raio 26) · baixo (376,283) canela. Zigue-zague em duas colunas: centros a 70+ px, folga entre círculos 21+ px,
+  nada perto do HUD (y < 40) ou da borda. Prancha: `mockups/polimento2d_alvos.png`.
+- **Fundo `pads_bg`:** o do Choque (spar_bg) recortado em (214,204 214x120) e ampliado x3, igual em todos os locais (D3). Em x3 o
+  chuvisco do tatame virava ruído: filtro de moda 3x3 (nenhuma cor nova) e um passo mais escuro fora do miolo em dither (a luz do
+  poste vira o "holofote" da dupla). Sombra larga sob os dois já pintada.
+- **O aparador:** couro preto (`ink/d2`) com a face creme/branca, tiras `r1`, etiqueta `r2`; desenhado meio de lado (lado escuro +
+  face clara) para ler como almofada e não como tábua. Vermelho foi descartado: sumia na luva velha. **Ouro** = troca de paleta
+  (`y0-y2`, lado `br1/br2`) + brilho de 2 quadros (risco branco na face e estrelinhas sem contorno). O "aparador grande" do peito
+  são os dois aparadores juntos, um em cima do outro, com a emenda no meio.
+- **Osmar** (um figurino, a roupa de treino: camiseta aço com friso branco, calça cinza): cabeça de perfil nova do mesmo rosto do
+  coach_idle (careca com brilho, grisalho dos lados, sobrancelha e bigode brancos). O aparador que não está levantado fica atrás
+  do quadril (braço de trás caído), para nunca disputar com o alvo. Folhas: guarda; levantar (0-1 sobe, 2-3 parado; baixar = ao
+  contrário); recebe (recua 3 px); "ISSO!" (só ouro: queixo para cima, boca aberta); fora (baixa antes e balança a cabeça);
+  recebe o CHUTE RODADO (recua um passo, quase cai, ri). Normal e `_gold` de cada.
+- **Lutador** (discípulo em camadas, 5 luvas, guarda = `mt_idle` de sempre): `pads_jab`, `pads_elbow` (**pose nova, só do
+  Aparador**: passo para dentro, luva na têmpora, a ponta do cotovelo bate na horizontal), `pads_knee`, `pads_low`, `pads_spin`
+  (o rodado no aparador BAIXO: é ali que o jogador clicou; o `spin_kick` da luta bate no rosto e acertaria o alvo errado) e os
+  4 `_graze` (de raspão: o golpe passa do ponto sem segurar). Cada contato encosta 0-2 px na face do aparador (conferido no IK).
+- **Placeholder / precisa de pixel artist:** o fundo é um recorte ampliado (à mão: um cenário próprio em x3, com textura no
+  tatame e no reboco); o aparador é um mapa fixo que não gira (à mão: o aparador inclinando no impacto, a tira esticando); o
+  rodado não mostra as costas (o rig não tem vista de costas); o "ISSO!" e o riso do Osmar são 2-3 pixels de boca; o brilho do
+  ouro é simples. Tamanhos, pivôs e pontos fixos: trocar os PNG não muda nada no código.
