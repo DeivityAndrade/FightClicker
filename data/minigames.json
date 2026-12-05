@@ -10,11 +10,26 @@
 		"min_after_return_s": 60.0,
 		"overhead_s": 6.0,
 		"_doc_overhead": "Só do simulador: clique em IR, contagem, tela de prêmio e volta (s de jogo fora da sala além do minigame).",
-		"choice": "alternate",
-		"_doc_choice": "alternate: só um elegível -> esse; AQUECIDO guardado -> panfletagem; senão o contrário do último oferecido. Primeiro da campanha: spar se elegível.",
+		"choice": "draw",
+		"_doc_choice": "P2c (polimento2c-design.md §4): draw = sorteio com peso entre os elegíveis (bloco draw). O 'alternate' da 7a2 sai junto com a Panfletagem.",
 		"kinds": {
 			"spar":   { "requires_art": true,  "requires_milestone": "" },
+			"demo":   { "requires_art": false, "requires_milestone": "garage_saved" },
 			"flyers": { "requires_art": false, "requires_milestone": "garage_saved" }
+		},
+		"_doc_kinds": "flyers fica só até o Programador tirar a Panfletagem do código (P2c); depois some daqui. Ordem da lista do sorteio: spar, (arte, a partir da P2d), demo.",
+		"draw": {
+			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total.",
+			"last_mult": 0.5,
+			"max_repeat": 2,
+			"warm_excludes": true,
+			"seed_a": 1000003,
+			"seed_b": 7919,
+			"seed_c": 17,
+			"kinds": {
+				"spar": { "weight": 1.0, "gives_warm": true },
+				"demo": { "weight": 1.0, "gives_warm": false }
+			}
 		}
 	},
 
@@ -90,6 +105,50 @@
 		}
 	},
 
+	"demo": {
+		"_doc": "Polimento 2c (docs/fases/polimento2c-design.md §2). Demonstração na praça, de dia; substitui a Panfletagem (flyers sai junto com o código dela). Segurar = o ponteiro sobe de 0 a 1 em fill_s; soltar dentro da faixa = QUEBROU (a pilha cresce); antes = CEDO; depois, ou chegou em 1 = TARDE. Erro só custa miss_s de tempo (sem desconto de ponto). Dura duration_s fixos.",
+		"countdown_s": 2.0,
+		"duration_s": 30.0,
+		"goal": 11,
+		"hit_s": 1.0,
+		"miss_s": 1.2,
+		"center_min": 0.55,
+		"center_max": 0.85,
+		"zone_lo": 0.30,
+		"zone_hi": 0.95,
+		"centers_drawn": 64,
+		"_doc_first_plank": "A 1ª tábua (enquanto não houver acerto) é sempre esta, em qualquer nível: faixa larga e ponteiro lento.",
+		"first_plank": { "center": 0.70, "width": 0.30, "fill_s": 1.95 },
+		"first_time": { "slow_mult": 1.25 },
+		"_doc_piles": "Uma linha por pilha, na ordem; acertos >= tamanho da lista = a última. width = largura da faixa (0 a 1 da barra) antes do width_mult do nível.",
+		"piles": [
+			{ "material": "plank", "count": 1, "width": 0.30 },
+			{ "material": "plank", "count": 2, "width": 0.26 },
+			{ "material": "plank", "count": 3, "width": 0.23 },
+			{ "material": "tile",  "count": 1, "width": 0.20 },
+			{ "material": "tile",  "count": 2, "width": 0.18 },
+			{ "material": "tile",  "count": 3, "width": 0.16 },
+			{ "material": "brick", "count": 1, "width": 0.14 },
+			{ "material": "brick", "count": 2, "width": 0.13 },
+			{ "material": "brick", "count": 3, "width": 0.12 }
+		],
+		"_doc_levels": "Nível = índice da escada (como a Panfletagem). fill_s: segundos para o ponteiro ir de 0 a 1. width_mult: multiplica a largura da faixa.",
+		"levels": [
+			{ "fill_s": 1.50, "width_mult": 1.00 },
+			{ "fill_s": 1.45, "width_mult": 0.96 },
+			{ "fill_s": 1.40, "width_mult": 0.92 },
+			{ "fill_s": 1.35, "width_mult": 0.88 },
+			{ "fill_s": 1.30, "width_mult": 0.84 },
+			{ "fill_s": 1.25, "width_mult": 0.80 }
+		],
+		"reward": {
+			"_doc": "Igual à Panfletagem: FAMA = max(1, arredonda(max(min_fame, fame_share x prize_fame do próximo adversário, até o Kid) x (floor + (1 - floor) x min(1, acertos / goal)))).",
+			"fame_share": 0.25,
+			"min_fame": 5,
+			"floor": 0.25
+		}
+	},
+
 	"black_cat_seed": {
 		"_doc": "Design §5. Só a semente: recorte de jornal na parede e um boato do Osmar. Sem minigame, sem efeito na economia.",
 		"clipping": {
@@ -101,10 +160,10 @@
 			"object_text": "black_cat_clipping"
 		},
 		"rumor": {
-			"_doc": "Fala do Osmar na abertura da Panfletagem (rua de noite), uma vez na vida do save: a 1ª Panfletagem jogada com o recorte já visível. Nunca sai na sala: quem ignora os convites não muda nada (critério 8). Marco gravado quando a fala aparece.",
-			"where": "flyers_intro",
+			"_doc": "P2c: fala do Osmar na abertura da Demonstração (praça, de dia; o vulto de capuz no fundo do público), uma vez na vida do save: a 1ª Demonstração jogada com o recorte já visível. Nunca sai na sala: quem ignora os convites não muda nada. Marco gravado quando a fala aparece (mesmo nome de antes, por causa do save antigo).",
+			"where": "demo_intro",
 			"speaker": "coach",
-			"text_key": "black_cat_rumor",
+			"text_key": "black_cat_rumor_demo",
 			"requires_clipping_visible": true,
 			"milestone": "black_cat_rumor_heard"
 		}
