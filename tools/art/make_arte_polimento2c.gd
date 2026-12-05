@@ -45,12 +45,15 @@ const SLOTS := [
 	{"id": "l1", "feet": [110, 298], "flip": false, "tipo": "trabalhador"},
 	{"id": "l2", "feet": [164, 281], "flip": false, "tipo": "senhora"},
 	{"id": "l3", "feet": [220, 266], "flip": false, "tipo": "menino"},
-	{"id": "c1", "feet": [362, 254], "flip": true, "tipo": "estudante"},
-	{"id": "r3", "feet": [410, 264], "flip": true, "tipo": "moca"},
-	{"id": "r2", "feet": [464, 280], "flip": true, "tipo": "tiozinho"},
+	{"id": "c1", "feet": [362, 256], "flip": true, "tipo": "estudante"},   # P2c ajuste: era 254; 256 > 255 do vulto (ele fica atrás de todos)
+	{"id": "r3", "feet": [430, 266], "flip": true, "tipo": "moca"},       # P2c ajuste: r3 e r2 ombro a ombro (20 px), a "parede"
+	{"id": "r2", "feet": [450, 274], "flip": true, "tipo": "tiozinho"},   # que esconde o vulto (eram 410,264 e 464,280)
 	{"id": "r1", "feet": [520, 298], "flip": true, "tipo": "rapaz"},
 ]
-const VULTO_FEET := Vector2i(384, 246)        # fundo, no meio do semicírculo (entre o estudante e a moça), atrás de todo mundo
+## o vulto: atrás da moça (r3) e do tiozinho (r2), entre as cabeças dos dois; só o capuz e a linha dos ombros aparecem.
+## x 440 = 106 px da borda direita da barra (334). Pés 11 px atrás da moça; capuz ~5 px acima das cabeças vizinhas.
+## (antes: 384,246, de corpo inteiro, colado na barra)
+const VULTO_FEET := Vector2i(440, 255)
 const POSTS := [182, 458]
 const BANNER := Rect2i(236, 92, 168, 26)
 const TIPOS := ["estudante", "senhora", "trabalhador", "moca", "menino", "tiozinho", "rapaz"]
@@ -756,6 +759,25 @@ const HOOD_34 := [
 	".....KKKk....",
 ]
 
+## o mesmo capuz em ~90% (12x12, âncora 6,6): o vulto está mais ao fundo que o público. Redesenhado à mão (não escalado):
+## orelhas e costura iguais, uma coluna e duas linhas a menos.
+const HOOD_34_LONGE := [
+	"..kk...jj...",
+	".knkk.kjnj..",
+	"Kkkkkkkkkjjj",
+	"Kkkkkkkkkkjj",
+	"KkkkkjjjjjKj",
+	"KkkkjKKKKKK.",
+	"KkkkjKKKKKK.",
+	".kkkjKKKSSK.",
+	".kkkjKSsSSk.",
+	"..kkkjSSSk..",
+	"...kkkkkk...",
+	".....KKk....",
+]
+const VULTO_ESC := 0.9     # escala do corpo do vulto (pontos da pose e medidas dos membros); o capuz é o HOOD_34_LONGE
+const PONTOS_POSE := ["hip", "top", "head", "sl", "sr", "toel", "toer", "hl", "hr", "el", "er"]
+
 func transfer_faces(base: Array, faces: Dictionary, custom: Array) -> Dictionary:
 	var out := {}
 	var face_chars := ["s", "S", "l", "e", "b", "m", "x", "E", "u", "o"]
@@ -819,10 +841,14 @@ func pessoa_build(t: String) -> Dictionary:
 				"shoes": ["g1", "g3", "white", "white", "g2"]}, true)
 		"vulto":       # moletom escuro com o capuz de orelhas, calça escura, tênis escuro
 			# cinza-chumbo, não preto: de dia, preto chapado chamaria o olho (ele tem de ser achado, não visto)
-			o.merge({"head_34": HOOD_34, "head_anchor_34": Vector2i(6, 8), "faces_34": {"normal": {}},
+			# mais ao fundo: ~90% do público (membros e capuz menores; pontos da pose escalados em gera_publico)
+			o.merge({"glu": 10.0 * VULTO_ESC, "glf": 10.5 * VULTO_ESC, "glt": 14.2 * VULTO_ESC, "gls": 13.2 * VULTO_ESC,
+				"g_arm_r": [2.2, 1.7, 1.9, 1.4], "g_leg_r": [3.0, 2.3, 2.1, 1.3]}, true)
+			o.merge({"head_34": HOOD_34_LONGE, "head_anchor_34": Vector2i(6, 6), "faces_34": {"normal": {}},
 				"head_legend_extra": {"K": "d1", "k": "g0", "j": "g1", "n": "g2"}, "hair": ["d1", "d2"], "brow": "d1",
 				"skin": ["sk0", "sk1", "sk2"], "top": "tshirt", "shirt": ["d2", "g0", "g1"], "sleeve_long": true, "shoulder": 0.86,
-				"bottom": "pants", "shorts": ["b0", "b1", "b2"], "band": "b0", "shoes": ["d1", "d2", "g0", "g1", "d2"]}, true)
+				# calça escura como a da moça da frente: se uma fresta de perna aparecer entre os dois, some na calça dela
+				"bottom": "pants", "shorts": ["d1", "d2", "g0"], "band": "d1", "shoes": ["d1", "d2", "g0", "g1", "d2"]}, true)
 	if not o.has("faces_34"):
 		var h34: Array = o.get("head_34", P.HEAD_34)
 		o["faces_34"] = transfer_faces(P.HEAD_34, P.FACES_34, h34)
@@ -910,16 +936,30 @@ func gera_publico() -> Dictionary:
 	var fv := []
 	var i := 0
 	for q in gv.frames:
-		fv.append(P.garage_frame(bv, pose34(q), "demo_crowd_vulto_idle[%d]" % i, Vector2i(CROWD_FW, CROWD_FH), Vector2(CROWD_PIV)))
+		var pq := pose34(q)
+		for k in PONTOS_POSE:
+			if pq.has(k) and pq[k] is Vector2:
+				pq[k] = ((pq[k] as Vector2) * VULTO_ESC).round()
+		var fim: Image = P.garage_frame(bv, pq, "demo_crowd_vulto_idle[%d]" % i, Vector2i(CROWD_FW, CROWD_FH), Vector2(CROWD_PIV))
+		# moletom fechado: o decote em V da camiseta mostrava pele logo abaixo do capuz, justo na parte que aparece entre as
+		# cabeças. Pele do peito (abaixo do queixo, acima das mãos) vira o tecido do moletom.
+		var troca := {L.col("sk0"): L.col("d2"), L.col("sk1"): L.col("g0"), L.col("sk2"): L.col("g1")}
+		for y in range(CROWD_PIV.y - 46, CROWD_PIV.y - 35):
+			for x in CROWD_FW:
+				var c := fim.get_pixel(x, y)
+				if troca.has(c):
+					fim.set_pixel(x, y, troca[c])
+		fv.append(fim)
 		i += 1
 	confere("demo_crowd_vulto_idle", fv)
 	strip(fv).save_png(ASSETS + "minigame/demo_crowd_vulto_idle.png")
 	d["demo_crowd_vulto_idle"] = fv
 	reg("demo_crowd_vulto_idle", "minigame/demo_crowd_vulto_idle.png", CROWD_FW, CROWD_FH, fv.size(), float(gv.fps),
 		[CROWD_PIV.x, CROWD_PIV.y], {"loop": true, "facing": "direita", "who": "vulto", "note":
-		"Polimento 2c: o VULTO DE CAPUZ no fundo do público (só na partida da pista, black_cat_rumor_demo). Moletom escuro com o "
-		+ "capuz de orelhas de gato costuradas (o mesmo do recorte do jornal, sem a faixa), rosto na sombra, mãos no bolso; não reage. "
-		+ "Vaga: minigame_layout.demo.vulto_spot (desenhar ANTES de todo o público). Discreto de propósito: o jogador tem de achar."})
+		"Polimento 2c: o VULTO DE CAPUZ no fundo do público (só na partida da pista, black_cat_rumor_demo). Moletom escuro fechado com o "
+		+ "capuz de orelhas de gato costuradas (o mesmo do recorte do jornal, sem a faixa, redesenhado menor), rosto na sombra, calça escura; "
+		+ "não reage. ~90% do público (está mais ao fundo); mesmo quadro 48x76 e pivô 24,71. Vaga: minigame_layout.demo.vulto_spot, atrás de "
+		+ "r3 e r2 (desenhar ANTES de todo o público): só o capuz e os ombros aparecem. Discreto de propósito: o jogador tem de achar."})
 	return d
 
 # ================================================================== lutador (folhas do make_golpes_jogador.gd)
@@ -966,8 +1006,10 @@ func layout() -> Dictionary:
 			+ "(2 a 3 vagas seguem em watch, para não virar coreografia). Erro: ooh. Pilha de tijolo: 2 vagas em film (sugestão: c1 e r2). "
 			+ "Quem não reage volta ao watch em ~1 s. Defasar o quadro inicial de cada vaga.",
 		"vulto_spot": [VULTO_FEET.x, VULTO_FEET.y], "vulto_sprite": "demo_crowd_vulto_idle", "vulto_flip": false,
-		"vulto_note": "Fundo do público, no meio do semicírculo (entre c1 e r3, meio escondido por eles), pés 8 px acima da vaga mais alta: desenhar ANTES de todo o público. "
-			+ "Só na partida da pista. A legenda black_cat_crowd_tag fica acima da cabeça dele (y = pés - 80).",
+		"vulto_note": "Atrás da moça (r3) e do tiozinho (r2), entre as cabeças dos dois: só o capuz e os ombros aparecem. Desenhar ANTES de todo o "
+				+ "público (z = y dos pés, menor que todas as vagas). ~90% do público (está mais longe); x 440 = 106 px da barra. Só na partida da "
+				+ "pista. Sem legenda em cima dele: a dica é só a fala do Osmar. r3 e r2 ficam ombro a ombro de propósito (a parede); "
+				+ "mexer numa das três vagas desfaz o esconderijo.",
 		"counter_box": [264, 6, 112, 20], "timer_box": [584, 6, 48, 18], "exit_button": [8, 334, 48, 18], "tip_center": [320, 343],
 		"banner_rect": [BANNER.position.x, BANNER.position.y, BANNER.size.x, BANNER.size.y],
 	}
@@ -1041,7 +1083,6 @@ func mockup(bg: Image, piles: Dictionary, crowd: Dictionary, lut: Dictionary, ic
 	hud(c, 3, 11, "0:09", icon)
 	L.text_center(c, "A TÁBUA NEM SE MEXEU", FIGHTER.x - 40, 222, "g3", 1, null, "ink")
 	L.text_center(c, "UUUH...", 470, 192, "white", 1, null, "ink")
-	L.text_center(c, "NO FUNDO, UM VULTO DE CAPUZ", VULTO_FEET.x, VULTO_FEET.y - 82, "cream", 1, null, "ink")
 	scaled(a, 2).save_png(MOCK + "polimento2c_demo.png")
 	scaled(b, 2).save_png(MOCK + "polimento2c_demo_acerto.png")
 	scaled(c, 2).save_png(MOCK + "polimento2c_demo_erro_vulto.png")
@@ -1127,17 +1168,39 @@ func prancha_publico(bg: Image, crowd: Dictionary) -> void:
 	scaled(im, 2).save_png(MOCK + "polimento2c_publico_x2.png")
 
 func prancha_vulto(bg: Image, piles: Dictionary, crowd: Dictionary, lut: Dictionary) -> void:
-	## o teste do "achar": a mesma cena sem e com o vulto, recorte do público em 2x
+	## o teste do "achar": a mesma cena sem e com o vulto, recorte do público em 2x (com a barra da tela, x 306..334).
+	## FC_VULTO_ANTES=<png> (o polimento2c_vulto_x2.png antigo, 2x): a metade de baixo dele entra em cima como ANTES.
 	var r := Rect2i(80, 160, 480, 170)
 	var a := cena(bg, crowd, {}, 0, false)
 	var b := cena(bg, crowd, {}, 0, true)
 	for im in [a, b]:
 		lutador_e_pilha(im, lut.get("idle", []), 0, piles["demo_pile_plank_2"])
-	var o: Image = L.blank(r.size.x, r.size.y * 2 + 4)
+		barra_tela(im)
+	var paineis := []
+	var antes := OS.get_environment("FC_VULTO_ANTES")
+	if antes != "" and FileAccess.file_exists(antes):
+		var old := load_img(antes)
+		paineis.append(["ANTES: CORPO INTEIRO, COLADO NA BARRA", old.get_region(Rect2i(0, old.get_height() - r.size.y * 2, r.size.x * 2, r.size.y * 2))])
+	paineis.append(["DEPOIS, SEM O VULTO", scaled(a.get_region(r), 2)])
+	paineis.append(["DEPOIS, COM O VULTO (ATRAS DA MOCA E DO TIOZINHO)", scaled(b.get_region(r), 2)])
+	var o: Image = L.blank(r.size.x * 2, paineis.size() * (r.size.y * 2 + 14))
 	o.fill(L.col("ink"))
-	L.blit(o, a.get_region(r), 0, 0)
-	L.blit(o, b.get_region(r), 0, r.size.y + 4)
-	scaled(o, 2).save_png(MOCK + "polimento2c_vulto_x2.png")
+	var y := 0
+	for pn in paineis:
+		L.text(o, pn[0], 4, y + 3, "y1")
+		L.blit(o, pn[1], 0, y + 14)
+		y += r.size.y * 2 + 14
+	o.save_png(MOCK + "polimento2c_vulto_x2.png")
+
+## a barra como a tela desenha hoje (ui/tela_demo.gd: 306,150 28x168), vazia: só para medir a distância do vulto na prancha
+func barra_tela(im: Image) -> void:
+	var r := Rect2i(306, 150, 28, 168)
+	L.R(im, r.position.x - 1, r.position.y - 1, r.size.x + 2, r.size.y + 2, "ink")
+	L.R(im, r.position.x, r.position.y, r.size.x, r.size.y, "d2")
+	L.R(im, r.position.x + 2, r.position.y + 2, r.size.x - 4, r.size.y - 4, "d1")
+	var y0 := r.end.y - 2 - int(round(0.92 * (r.size.y - 4)))
+	var y1 := r.end.y - 2 - int(round(0.48 * (r.size.y - 4)))
+	L.R(im, r.position.x + 2, y0, r.size.x - 4, y1 - y0, "gr2")
 
 func prancha_arvore(antes: Image, depois: Image) -> void:
 	## antes/depois da árvore (pedido do dono): as duas cenas inteiras em 1x e a árvore ampliada 3x

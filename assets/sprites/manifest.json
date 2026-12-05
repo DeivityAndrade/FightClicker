@@ -185276,7 +185276,7 @@
 			],
 			"frames": 4,
 			"loop": true,
-			"note": "Polimento 2c: o VULTO DE CAPUZ no fundo do público (só na partida da pista, black_cat_rumor_demo). Moletom escuro com o capuz de orelhas de gato costuradas (o mesmo do recorte do jornal, sem a faixa), rosto na sombra, mãos no bolso; não reage. Vaga: minigame_layout.demo.vulto_spot (desenhar ANTES de todo o público). Discreto de propósito: o jogador tem de achar. Gerador: tools/art/make_arte_polimento2c.gd + poses_p2c.py (lutador: make_golpes_jogador.gd com golpes_p2c.json) + manifest_p2c.py.",
+			"note": "Polimento 2c: o VULTO DE CAPUZ no fundo do público (só na partida da pista, black_cat_rumor_demo). Moletom escuro fechado com o capuz de orelhas de gato costuradas (o mesmo do recorte do jornal, sem a faixa, redesenhado menor), rosto na sombra, calça escura; não reage. ~90% do público (está mais ao fundo); mesmo quadro 48x76 e pivô 24,71. Vaga: minigame_layout.demo.vulto_spot, atrás de r3 e r2 (desenhar ANTES de todo o público): só o capuz e os ombros aparecem. Discreto de propósito: o jogador tem de achar. Gerador: tools/art/make_arte_polimento2c.gd + poses_p2c.py (lutador: make_golpes_jogador.gd com golpes_p2c.json) + manifest_p2c.py.",
 			"pivot": [
 				24,
 				71
@@ -195038,7 +195038,7 @@
 				{
 					"feet": [
 						362,
-						254
+						256
 					],
 					"flip": true,
 					"id": "c1",
@@ -195046,8 +195046,8 @@
 				},
 				{
 					"feet": [
-						410,
-						264
+						430,
+						266
 					],
 					"flip": true,
 					"id": "r3",
@@ -195055,8 +195055,8 @@
 				},
 				{
 					"feet": [
-						464,
-						280
+						450,
+						274
 					],
 					"flip": true,
 					"id": "r2",
@@ -195142,10 +195142,10 @@
 				343
 			],
 			"vulto_flip": false,
-			"vulto_note": "Fundo do público, uma fileira atrás de todos (entre c1 e r3, meio escondido por eles), pés 24 px acima da vaga mais alta: desenhar ANTES de todo o público. Só na partida da pista. A legenda black_cat_crowd_tag fica acima da cabeça dele (y = pés - 80).",
+			"vulto_note": "Atrás da moça (r3) e do tiozinho (r2), entre as cabeças dos dois: só o capuz e os ombros aparecem. Desenhar ANTES de todo o público (z = y dos pés, menor que todas as vagas). ~90% do público (está mais longe); x 440 = 106 px da barra. Só na partida da pista. Sem legenda em cima dele: a dica é só a fala do Osmar. r3 e r2 ficam ombro a ombro de propósito (a parede); mexer numa das três vagas desfaz o esconderijo.",
 			"vulto_spot": [
-				386,
-				230
+				440,
+				255
 			],
 			"vulto_sprite": "demo_crowd_vulto_idle"
 		}
