@@ -25,6 +25,7 @@ var _nome_caixa: NinePatchRect
 var _campos: Array = []
 var _grupos_setas: Dictionary = {}  # coluna (2 em diante) -> Control que guarda as setas dela
 var _previa: AnimSprite
+var _mini_capuz: TextureRect  # 8b4: retrato do vulto com/sem viseira, no canto do cartao da previa
 var _confirmando := false
 var _janela: Rect2
 
@@ -55,6 +56,13 @@ func abrir_com() -> void:
 	faixa_titulo("neutral", Rect2(_origem + Vector2(6, 6), Vector2(larg - 12, 16)), UiTema.txt("disc_title", "RECEBER NOVO DISCÍPULO"))
 	_montar_previa()
 	_montar_linhas(ativos)
+	if CapuzViseira.ganhou():
+		_mini_capuz = UiTema.textura_rect(painel, CapuzViseira.retrato(), 0.0, 0.0)  # a posicao vem do valor da linha CAPUZ (embaixo dele)
+		for c in _campos:
+			if str(c.campo) == CAPUZ_CAMPO:
+				var v: Control = c.valor
+				_mini_capuz.position = Vector2(v.position.x + roundf((LARG_VALOR - 32.0) / 2.0), v.position.y + ALT_LINHA + 2.0)
+		UiTema.ignorar(_mini_capuz, "miniatura do retrato do vulto: posicao propria dentro do cartao da previa")
 	# Rodapé: divisor, a luva que ele recebe e CONFIRMAR.
 	divisor(_origem.x + 6.0, _origem.y + rodape, larg - 12.0)
 	# 6d2: a linha "LUVA: O PAR DO JOHN" saiu (repete a descrição da luva).
@@ -297,6 +305,8 @@ func _atualizar() -> void:
 ## 8b4: a linha CAPUZ: VISEIRA (ligado, com o gato dourado da marca rara) ou COMUM.
 func _atualizar_capuz(c: Dictionary) -> void:
 	var liga := CapuzViseira.ligado()
+	if _mini_capuz != null:
+		_mini_capuz.texture = UiTema.textura(CapuzViseira.retrato())
 	var cont: Label = c.contador
 	var gato: TextureRect = c.gato
 	var nome := UiTema.txt("disc_opt_hood_viseira", "VISEIRA") if liga else UiTema.txt("disc_opt_hood_plain", "COMUM")

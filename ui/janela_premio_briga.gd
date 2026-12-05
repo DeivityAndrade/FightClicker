@@ -34,9 +34,13 @@ func _linhas(sobe: bool) -> Array:
 			r.append({"h": 12.0, "f": func(y: float) -> void: _linha_centrada(passo, UiTema.Y2, y)})
 		if bool(p.get("dossier_new", false)):
 			var d := str(p.get("dossier_line", "")).to_upper()
-			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(d, UiTema.Y1, y)})
 			var c := str(p.get("clipping_line", "")).to_upper()
-			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(c, UiTema.Y1, y)})
+			var junto := d + "  -  " + c  # 8b4: ficha e recorte numa linha so, se couber (enxuga a janela)
+			if UiTema.largura_visivel(junto) <= 260.0:
+				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(junto, UiTema.Y1, y)})
+			else:
+				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(d, UiTema.Y1, y)})
+				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(c, UiTema.Y1, y)})
 			var manchete := str(p.get("headline", "")).to_upper()
 			if manchete != "":
 				var n3 := _linhas_de(manchete)
@@ -80,9 +84,18 @@ func _linhas_chefe() -> Array:
 					break
 		if spr != "" and not UiTema.sprite(spr).is_empty():
 			r.append({"h": UiTema.tamanho_quadro(spr).y + 4.0, "f": func(y: float) -> void: _capacete(spr, y)})
-			if nome_t != "" and meu != "":  # 8b4: o nome do troféu do Ringue embaixo dele
+			if nome_t != "" and meu != "" and not str(p.get("trophy_rare_line", "")).to_upper().contains(nome_t):  # a linha do raro já diz o nome  # 8b4: o nome do troféu do Ringue embaixo dele
 				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(nome_t, UiTema.Y2, y)})
-	for k in ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line", "menu_mark_text", "hood_line"]:
+	var ordem := ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line", "menu_mark_text", "hood_line"]
+	var t1 := str(p.get("trophy_line", "")).to_upper()
+	var t2 := str(p.get("trophy_rare_line", "")).to_upper()
+	var troferus_juntos := t1 != "" and t2 != "" and UiTema.largura_visivel(t1 + "  -  " + t2) <= 260.0  # 8b4: troféu novo + raro numa linha só
+	if troferus_juntos:
+		var jt := t1 + "  -  " + t2
+		r.append({"h": 11.0, "f": func(y: float) -> void: _texto(jt, UiTema.Y2, y, 1)})
+		ordem.erase("trophy_line")
+		ordem.erase("trophy_rare_line")
+	for k in ordem:
 		var tx := str(p.get(k, "")).to_upper()
 		if tx == "":
 			continue

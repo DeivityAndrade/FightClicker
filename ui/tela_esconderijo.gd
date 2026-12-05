@@ -663,7 +663,7 @@ func _montar_prateleira() -> void:
 		var l := _txt(card, UiTema.txt("hideout_shelf_empty", "AINDA VAZIA"), UiTema.G0, 6, 32.0)
 		UiTema.alinhar(l, "left")  # embaixo do chip TROFÉUS, colada na esquerda
 	else:
-		var l2 := UiTema.rotulo(card, ", ".join(nomes), UiTema.G0, 6, 24.0, 144.0)  # quebra em 2 linhas: não passa do 1º nicho
+		var l2 := UiTema.rotulo(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 24.0, 176.0)  # 8b4: um nome por linha, nichos mais à direita  # quebra em 2 linhas: não passa do 1º nicho
 		l2.size.y = 18.0
 		l2.set_meta("ui_texto_dinamico", true)
 		UiTema.alinhar(l2, "left")
@@ -671,7 +671,10 @@ func _montar_prateleira() -> void:
 	var n := 4
 	var w := 64.0
 	var gap := 12.0
-	var x0 := roundf((616.0 - (float(n) * w + float(n - 1) * gap)) / 2.0)
+	var larg_nichos := float(n) * w + float(n - 1) * gap
+	var x0 := roundf((616.0 - larg_nichos) / 2.0)
+	if not nomes.is_empty():
+		x0 = roundf(190.0 + (610.0 - 190.0 - larg_nichos) / 2.0)  # no espaço à direita dos nomes
 	for i in n:
 		var nicho := ColorRect.new()
 		nicho.mouse_filter = Control.MOUSE_FILTER_IGNORE

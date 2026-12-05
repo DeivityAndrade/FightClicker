@@ -10,7 +10,7 @@ const NOMES := [
 	"r4_prateleira_gancho", "r4_prateleira_corrente", "r4_ficha_campeao",
 	"r4_previa_campeao", "r4_previa_volte",
 	"r4_entrada_letreiro", "r4_entrada_balao", "r4_momento_escuro", "r4_momento_luz", "r4_momento_perto", "r4_momento_pulo", "r4_luta_viseira",
-	"r4_aproximacao_viseira", "r4_premio_campeao", "r4_premio_raro", "r4_menu_marco", "r4_personalizacao_capuz", "r4_osmar_7",
+	"r4_aproximacao_viseira", "r4_premio_campeao", "r4_premio_raro", "r4_menu_marco", "r4_personalizacao_capuz", "r4_osmar_7", "r4_ko_campeao",
 ]
 const LOBO := "opp_ringue_lobo"
 const VAMPIRO := "opp_ringue_vampiro"
@@ -290,6 +290,24 @@ func _noite() -> void:
 		await _barras_quietas(tl)
 		await au._ver("r4_momento_perto")
 		_fim()
+	if au._quer("r4_ko_campeao"):
+		_montar(_dois())
+		var tk = await _lutar("r4_ko_campeao", FORCA)
+		tk._clique_geral()  # pula a entrada
+		for _k in 200:
+			if tk._mm_ativo:
+				break
+			await au._esperar(0.1)
+		await au._esperar(0.4)
+		tk._clique_geral()  # pula o momento
+		tk._cair(1)  # monta direto na queda do K.O. (a luta real depende do sorteio; aqui o resultado é forçado)
+		tk._chao(1)
+		await au._esperar(0.2)
+		au._exigir(str(tk._l[1].estado) == "ko", "r4_ko_campeao", "o Açougueiro cai no K.O. (estado dele %s, do jogador %s)" % [str(tk._l[1].estado), str(tk._l[0].estado)])
+		await au._esperar(0.7)
+		await _barras_quietas(tk)
+		await au._ver("r4_ko_campeao")
+		_fim()
 	if au._quer("r4_momento_pulo"):
 		_montar(_dois())
 		var tp = await _lutar("r4_momento_pulo", FORCA)
@@ -319,7 +337,7 @@ func _premio(raro: bool) -> Dictionary:
 	p["fighter"] = CAMP
 	p["champion"] = true
 	p["title"] = au.gs.texto_ui("ringue_win_title", "DEGRAU VENCIDO").to_upper()
-	p["line"] = au.gs.texto_ui("ringue_win_line", "O TELHADO FICOU QUIETO.").to_upper()
+	p["line"] = au.gs.texto_ui("ringue_win_line_final", "O TELHADO FICOU QUIETO. A CHAVE FECHOU.").to_upper()
 	p["step_won"] = 3
 	p["key_advanced"] = true
 	p["dossier_new"] = true
@@ -331,7 +349,7 @@ func _premio(raro: bool) -> Dictionary:
 	p["trophy_line"] = au.gs.texto_ui("alley_trophy_new", "TROFÉU NOVO NA PRATELEIRA").to_upper()
 	p["menu_mark_new"] = true
 	p["menu_mark_text"] = au.gs.texto_ui("ringue_menu_mark", "FECHOU O AÇOUGUE DA LUA").to_upper()
-	p["trophy_rare_line"] = au.gs.texto_ui("alley_trophy_rare", "TROFÉU RARO!").to_upper() if raro else ""
+	p["trophy_rare_line"] = au.gs.texto_ui("ringue_trophy_rare", "TROFÉU RARO: CORRENTE DO BALCÃO").to_upper() if raro else ""
 	p["press_title_new"] = true
 	p["press_title_line"] = au.gs.preencher(au.gs.texto_ui("alley_press_title_new", ""), {"titulo": au.gs.texto_ui("press_title_ringue", "")}).to_upper()
 	p["hood_new"] = raro
@@ -416,6 +434,11 @@ func _osmar() -> void:
 	await au._esperar(1.0)
 	var garagem: Node = au._cena
 	au._exigir(garagem._lenda_n == 7 and garagem._balao.ativo(), "r4_osmar_7", "o balão do Osmar 7 está na tela (%s)" % str(garagem._lenda_n))
+	var guarda := 0.0
+	while not garagem._balao.texto_completo() and guarda < 12.0:
+		await au._esperar(0.25)
+		guarda += 0.25
+	au._exigir(garagem._balao.texto_completo(), "r4_osmar_7", "o balão do Osmar 7 terminou de escrever a frase inteira")
 	await au._ver("r4_osmar_7")
 	_fim()
 
