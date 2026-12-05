@@ -27,7 +27,6 @@ var _cont_texto := ""
 var _ultimo_acertos := -1
 var _publico: Array = []  # {no, tipo, flip, acao, t, atraso, i}
 var _vulto: AnimSprite
-var _vulto_tag: Label
 var _osmar: AnimSprite
 var _boato: BalaoConvite
 var _boato_t := 0.0
@@ -205,23 +204,16 @@ func _ao_info() -> void:
 	if not bool(info.get("rumor_crowd", false)) or _vulto != null:
 		return
 	var L := layout()
-	var vs: Array = L.get("vulto_spot", [386, 230])
+	var vs: Array = L.get("vulto_spot", [440, 255])
 	_vulto = AnimSprite.new()
 	_vulto.position = Vector2(float(vs[0]), float(vs[1]))
-	_vulto.z_index = int(vs[1])  # menor que a vaga mais ao fundo (254): desenhado antes de todo o público
+	_vulto.z_index = int(vs[1])  # menor que a vaga mais ao fundo (c1, y 256): desenhado antes de todo o público
 	_mundo.add_child(_vulto)
 	_tocar_loop(_vulto, str(L.get("vulto_sprite", "demo_crowd_vulto_idle")), 3.0)
 	if bool(L.get("vulto_flip", false)):
 		_vulto.flip_h = true
-	# Legenda centrada acima da cabeça dele, só enquanto o balão do Osmar fala (some junto); entre a barra e o poste da direita.
-	var tag_txt := UiTema.txt("black_cat_crowd_tag", "")
-	var tag_x := maxf(BARRA.end.x + 4.0, float(vs[0]) - roundf(UiTema.largura_visivel(tag_txt) / 2.0))
-	_vulto_tag = UiTema.rotulo(_mundo, tag_txt, UiTema.WHITE, tag_x, float(vs[1]) - 80.0, 0, HORIZONTAL_ALIGNMENT_LEFT, false, true)
-	_vulto_tag.z_index = 900
 	var texto := str(info.get("rumor_text", ""))
 	if texto == "" or _boato != null:
-		if _boato == null:
-			_vulto_tag.visible = false
 		return
 	_osmar = AnimSprite.new()
 	_osmar.position = Vector2(604, 326)
@@ -289,8 +281,6 @@ func _atualizar(e: Dictionary, delta: float) -> void:
 		_pose("idle", e)
 	_atualizar_pilha(e, delta)
 	_atualizar_publico(delta)
-	if _vulto_tag != null:
-		_vulto_tag.visible = _boato != null  # a legenda só vive junto com o balão do Osmar (4,5 s)
 
 
 func _chave_pilha(p: Dictionary) -> String:
