@@ -9,7 +9,7 @@ extends SceneTree
 ## PLANO FECHADO x3: lutador, Osmar e aparadores são folhas NATIVAS (rig de sempre) que a tela desenha com escala 3 (nearest).
 ## O fundo já sai pronto em 640x360 (recorte do spar_bg x3). Tudo alinhado na grade de 3 px (pivôs em múltiplos de 3).
 ## Grava no projeto (pasta do próprio script/../..):
-##   assets/sprites/minigame/pads_bg.png                          fundo do Choque recortado e ampliado x3, 640x360
+##   assets/sprites/minigame/pads_bg.png                          canto de treino pintado (nativo 214x120) e ampliado x3, 640x360
 ##   assets/sprites/minigame/pads_osmar_<acao>[_gold].png         o seu Osmar com os aparadores (112x104, pivô 56,98, virado à esq.)
 ##   assets/sprites/minigame/pads_pad[_big][_gold].png            o aparador sozinho (normal / ouro com brilho de 2 quadros)
 ##   assets/sprites/ui/icon_aparador_16.png
@@ -77,10 +77,12 @@ func _init() -> void:
 	var bg := pads_bg()
 	bg.save_png(ASSETS + "minigame/pads_bg.png")
 	reg("pads_bg", "minigame/pads_bg.png", 640, 360, 1, 0.0, [0, 0], {"pos": [0, 0], "layer": "fundo", "z": -100, "note":
-		"Polimento 2d: cenário do APARADOR = o fundo do Choque (spar_bg, 'depois do expediente') recortado em plano fechado "
-		+ "(%d,%d %dx%d) e ampliado x3, o mesmo em todos os locais (D3). Pixels de 3x3 alinhados com as folhas desenhadas x3 "
-		% [BG_CROP.position.x, BG_CROP.position.y, BG_CROP.size.x, BG_CROP.size.y]
-		+ "(pivôs em múltiplos de 3). Sombra larga já pintada no tatame sob os dois. y 0..39 = parede (HUD por cima, com painel)."})
+		"Polimento 2d: cenário do APARADOR, PINTADO (arte nativa 214x120 mostrada x3, já em 640x360): o canto de treino do Choque "
+		+ "('depois do expediente') em plano fechado: parede de reboco gasta com o barrado verde, cimento e o tatame de EVA, saco velho "
+		+ "pendurado à esquerda, corda e toalha num prego à direita, luz do poste no meio. O mesmo em todos os locais (D3). Miolo liso "
+		+ "e de pouco contraste atrás dos alvos (x 290..420, y 90..320) para o aparador creme e o de ouro saltarem; bordas mais "
+		+ "escuras; sem dither. Pixels de 3x3 alinhados com as folhas x3 (pivôs em múltiplos de 3). Sombra da dupla já pintada. "
+		+ "y 0..39 = parede (HUD por cima, com painel)."})
 	var os := gera_osmar()
 	var pads := gera_pads()
 	var icon := icon_aparador()
@@ -94,6 +96,8 @@ func _init() -> void:
 	prancha_osmar(bg, os)
 	prancha_luvas(bg, os)
 	prancha_alvos(bg, os)
+	if args.size() > 2:
+		antes_depois(load_img(args[2]), bg, os, lut, icon)   # o pads_bg anterior, para a comparação
 	var f := FileAccess.open(OUT + "p2d_sprites.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(entradas, "\t"))
 	f.close()
@@ -152,60 +156,176 @@ func frames_of(path: String, fw: int) -> Array:
 		out.append(s.get_region(Rect2i(i * fw, 0, fw, s.get_height())))
 	return out
 
-# ================================================================== CENÁRIO: o fundo do Choque em plano fechado
+# ================================================================== CENÁRIO: o canto de treino do Choque, PINTADO em plano fechado
+## Arte nativa 214x120 mostrada x3 (corta 2 px à direita). Mesma noite do spar_bg: fundos da academia depois do expediente,
+## um poste acende o canto de cima. Pintura em faixas chapadas (sem dither: em x3 o dither vira xadrez).
+## Regra do dono: miolo CALMO e de pouco contraste atrás dos alvos (tela x 290..420, y 90..320 = nativo x 97..140, y 30..107),
+## em tons médios-escuros (g0/g1, gr0/gr1) para o aparador creme e o de ouro saltarem; bordas um passo mais escuras.
+const BW := 214
+const BH := 120
+const LUZ_C := Vector2(112, 34)     # centro da poça de luz do poste (nativo)
+const PAREDE_Y := 80                # pé da parede (rodapé)
+const BARRA_Y := 54                 # topo do barrado verde
+const TATAME_Y := 96                # borda de trás do tatame
+
+## 2 = miolo iluminado, 1 = meia-luz, 0 = borda escura. Faixas com a borda levemente irregular (nada de compasso).
+func nivel(x: int, y: int) -> int:
+	var nx := (x + 0.5 - LUZ_C.x) / 84.0
+	var ny := (y + 0.5 - LUZ_C.y) / 96.0
+	var d := sqrt(nx * nx + ny * ny) + 0.035 * sin(float(x) * 0.31 + float(y) * 0.17)
+	if d < 1.0:
+		return 2
+	if d < 1.32:
+		return 1
+	return 0
+
+func pinta(c: Image, x: int, y: int, rampa: Array) -> void:
+	if x >= 0 and y >= 0 and x < BW and y < BH:
+		c.set_pixel(x, y, L.col(rampa[nivel(x, y)]))
+
+func retangulo(c: Image, x0: int, y0: int, w: int, h: int, rampa: Array) -> void:
+	for y in range(y0, y0 + h):
+		for x in range(x0, x0 + w):
+			pinta(c, x, y, rampa)
+
 func pads_bg() -> Image:
-	var src := load_img(ASSETS + "minigame/spar_bg.png")
-	var c: Image = src.get_region(BG_CROP)
-	# x3 o chuvisco do tatame e do reboco vira ruído que briga com a dupla: filtro de MODA 3x3 (cada pixel vira a cor que mais
-	# aparece em volta; nada sai da paleta) e um passo mais escuro fora do miolo (vinheta em dither), para os dois saltarem.
-	c = moda(c)
-	c = moda(c)
-	var cx := float(FIGHTER.x) / K + GAP * 0.5
-	for y in c.get_height():
-		for x in c.get_width():
-			var nx := (x + 0.5 - cx) / 104.0
-			var ny := (y + 0.5 - 72.0) / 70.0
-			var d := nx * nx + ny * ny
-			if d > 1.2 or (d > 0.95 and (x + y) % 2 == 0):
+	var c: Image = L.blank(BW, BH)
+	# --- parede de reboco (noite): d2 na borda, g0 na meia-luz, g1 no miolo. Lisa no miolo.
+	retangulo(c, 0, 0, BW, BARRA_Y, ["d1", "d2", "g0"])
+	# reboco gasto: manchas um tom acima/abaixo, só fora do miolo dos alvos (x 90..150)
+	for m in [[8, 6, 14, 5, -1], [44, 22, 10, 4, 1], [30, 40, 8, 3, -1], [160, 8, 12, 4, 1], [176, 36, 16, 5, -1], [196, 18, 9, 3, 1]]:
+		for y in range(m[1], m[1] + m[3]):
+			for x in range(m[0], m[0] + m[2]):
+				if (x == m[0] or x == m[0] + m[2] - 1) and (y == m[1] or y == m[1] + m[3] - 1):
+					continue
+				c.set_pixel(x, y, L.shade(c.get_pixel(x, y), m[4]))
+	# tijolo aparecendo onde o reboco caiu (dois cantos)
+	for t in [[52, 10], [58, 13], [50, 13], [168, 28], [174, 25], [162, 25]]:
+		for x in range(t[0], t[0] + 5):
+			pinta(c, x, t[1], ["br0", "br1", "br1"])
+			pinta(c, x, t[1] + 1, ["r0", "br0", "br0"])
+	# --- barrado verde da academia (a cor de dentro vista de fora) com friso claro em cima
+	retangulo(c, 0, BARRA_Y, BW, PAREDE_Y - BARRA_Y, ["gr0", "gr0", "gr1"])
+	retangulo(c, 0, BARRA_Y, BW, 1, ["gr1", "gr1", "gr2"])
+	retangulo(c, 0, BARRA_Y + 1, BW, 1, ["d1", "gr0", "gr0"])
+	# rodapé
+	retangulo(c, 0, PAREDE_Y, BW, 1, ["ink", "d1", "d1"])
+	# --- chão de cimento e o tatame de EVA velho
+	retangulo(c, 0, PAREDE_Y + 1, BW, TATAME_Y - PAREDE_Y - 1, ["d1", "d2", "g0"])
+	for x in [0, 46, 172]:                         # juntas do cimento (longe do miolo)
+		for y in range(PAREDE_Y + 2, TATAME_Y):
+			pinta(c, x + (y - PAREDE_Y) / 5, y, ["ink", "d1", "d2"])
+	for y in range(TATAME_Y, BH):
+		var fileira := 0 if y < TATAME_Y + 11 else 1
+		for x in BW:
+			var bloco := int(floor((x + fileira * 17 + 6) / 34.0))
+			var azul := (bloco + fileira) % 2 == 0
+			pinta(c, x, y, ["b0", "b0", "b1"] if azul else ["gr0", "gr0", "gr1"])
+	retangulo(c, 0, TATAME_Y, BW, 1, ["b1", "b1", "b2"])
+	retangulo(c, 0, TATAME_Y + 11, BW, 1, ["d1", "d1", "d2"])
+	for y in range(TATAME_Y + 1, BH):              # emendas dos blocos
+		for x in BW:
+			var fileira := 0 if y < TATAME_Y + 11 else 1
+			if (x + fileira * 17 + 6) % 34 == 0:
+				pinta(c, x, y, ["d1", "d1", "d2"])
+	# gasto no meio do tatame (onde se pisa): um tom abaixo, mancha chapada
+	for y in range(TATAME_Y + 13, BH - 1):
+		for x in range(92, 128):
+			var nx := (x - 110.0) / 18.0
+			var ny := (y - 113.0) / 5.0
+			if nx * nx + ny * ny < 1.0:
 				c.set_pixel(x, y, L.shade(c.get_pixel(x, y), -1))
-	# sombra larga no tatame sob os dois (pés em y nativo 114; lutador x 79, Osmar x 135): um passo mais escuro, borda em dither
-	var fy := float(FIGHTER.y) / K
+	# --- saco velho pendurado à esquerda (atrás do lutador, fora dos alvos): suporte, corrente, couro remendado
+	saco(c, 22)
+	# --- corda enrolada num prego e toalha à direita
+	corda(c, 190, 30)
+	# --- sombra da dupla no tatame (chapada, sem dither)
 	var fx := float(FIGHTER.x) / K
 	var ox := fx + GAP
-	for y in range(int(fy) - 4, int(fy) + 4):
-		for x in range(int(fx) - 22, int(ox) + 20):
-			if x < 0 or y < 0 or x >= c.get_width() or y >= c.get_height():
-				continue
-			var nx := (x + 0.5 - (fx + ox) * 0.5) / ((ox - fx) * 0.5 + 19.0)
-			var ny := (y + 0.5 - fy) / 3.2
-			var d := nx * nx + ny * ny
-			if d <= 0.5 or (d <= 1.0 and (x + y) % 2 == 0):
+	var fy := float(FIGHTER.y) / K
+	for y in range(int(fy) - 3, int(fy) + 3):
+		for x in range(int(fx) - 20, int(ox) + 20):
+			var nx := (x + 0.5 - (fx + ox) * 0.5) / ((ox - fx) * 0.5 + 18.0)
+			var ny := (y + 0.5 - fy) / 2.6
+			if nx * nx + ny * ny <= 1.0 and x >= 0 and x < BW and y < BH:
 				c.set_pixel(x, y, L.shade(c.get_pixel(x, y), -1))
 	bg_nat = c
 	var big := scaled(c, K)
 	return big.get_region(Rect2i(0, 0, 640, 360))
 
-func moda(src: Image) -> Image:
-	var out: Image = src.duplicate()
-	var w := src.get_width()
-	var h := src.get_height()
-	for y in h:
-		for x in w:
-			var cont := {}
-			for dy in [-1, 0, 1]:
-				for dx in [-1, 0, 1]:
-					var xx := clampi(x + dx, 0, w - 1)
-					var yy := clampi(y + dy, 0, h - 1)
-					var k := src.get_pixel(xx, yy).to_html(false)
-					cont[k] = int(cont.get(k, 0)) + (2 if dx == 0 and dy == 0 else 1)
-			var best := ""
-			var bn := -1
-			for k in cont:
-				if int(cont[k]) > bn:
-					bn = int(cont[k])
-					best = k
-			out.set_pixel(x, y, Color.html("#" + best))
-	return out
+func saco(c: Image, x0: int) -> void:
+	# suporte de cantoneira na parede + corrente
+	retangulo(c, x0 - 6, 6, 14, 2, ["d1", "st0", "st1"])
+	retangulo(c, x0 - 5, 8, 2, 4, ["d1", "st0", "st1"])
+	for y in range(8, 16):
+		pinta(c, x0 + (1 if y % 2 == 0 else 0), y, ["st0", "st1", "st2"])
+	# corpo do saco: couro marrom com luz do lado do poste (direita), fita prata no meio
+	for y in range(16, 60):
+		var w := 9 if (y > 17 and y < 58) else 7
+		for k in range(-w, w + 1):
+			var x := x0 + k
+			var cor := "br1"
+			if k <= -w + 2:
+				cor = "br0"
+			elif k >= w - 3:
+				cor = "br2"
+			if y > 34 and y < 39:
+				cor = "g1" if k < w - 3 else "g2"
+			if y == 16 or y == 59 or k == -w or k == w:
+				cor = "ink"
+			c.set_pixel(x, y, L.col(cor))
+	for y in [24, 50]:                                 # costuras
+		for k in range(-7, 8):
+			if k % 2 == 0:
+				c.set_pixel(x0 + k, y, L.col("br0"))
+	# a sombra do saco na parede (um tom abaixo, deslocada para a esquerda: luz à direita)
+	for y in range(18, 62):
+		for k in range(-12, -9):
+			var x := x0 + k
+			if x >= 0 and c.get_pixel(x, y) != L.col("ink"):
+				c.set_pixel(x, y, L.shade(c.get_pixel(x, y), -1))
+
+func corda(c: Image, x0: int, y0: int) -> void:
+	c.set_pixel(x0, y0 - 2, L.col("st2"))                # prego
+	c.set_pixel(x0, y0 - 1, L.col("st1"))
+	# rolo da corda: anel oval creme com miolo escuro
+	for y in range(-7, 8):
+		for x in range(-6, 7):
+			var d := (x * x) / 36.0 + (y * y) / 49.0
+			var px := x0 + x
+			var py := y0 + 6 + y
+			if d <= 1.0 and d >= 0.38:
+				c.set_pixel(px, py, L.col("cream" if (x + y) % 3 != 0 else "br3"))
+			elif d > 1.0 and d <= 1.35:
+				c.set_pixel(px, py, L.col("ink"))
+	# pontas caindo e a toalha dobrada no mesmo prego
+	for y in range(13, 26):
+		c.set_pixel(x0 - 2 + int(y % 3 == 0), y0 + y, L.col("cream"))
+		c.set_pixel(x0 - 3 + int(y % 3 == 0), y0 + y, L.col("ink"))
+	for y in range(2, 20):
+		for x in range(5, 11):
+			var cor := "b2" if x < 9 else "b1"
+			if y == 15 or y == 16:
+				cor = "white"
+			if x == 5 or x == 10 or y == 19:
+				cor = "ink"
+			c.set_pixel(x0 + x, y0 + y, L.col(cor))
+
+func antes_depois(antes_bg: Image, novo_bg: Image, os: Dictionary, lut: Dictionary, icon: Image) -> void:
+	var cenas := []
+	for b in [antes_bg, novo_bg]:
+		var a := cena(b, os["pads_osmar_hit_high"][0], lut["pads_jab"][hit_frame("pads_jab")])
+		anel(a, tela(ALVO.high), RAIO.high, 0.55)
+		var g := cena(b, os["pads_osmar_up_chest_gold"][2], lut["mt_idle"][0])
+		cenas.append([a, g])
+	var out: Image = L.blank(1280 + 4, 720 + 4 + 24)
+	out.fill(L.col("ink"))
+	L.text(out, "ANTES (CHOQUE RECORTADO X3)", 4, 4, "g3", 2)
+	L.text(out, "DEPOIS (PINTADO, NATIVO 214X120 X3)", 646, 4, "y1", 2)
+	for col in 2:
+		for lin in 2:
+			L.blit(out, cenas[col][lin], 2 + col * 642, 24 + lin * 362)
+	out.save_png(MOCK + "polimento2d_fundo.png")
 
 # ================================================================== OSMAR (gente: skill padrao-personagem)
 ## Cabeça de perfil do Osmar (14x14, âncora 7,7, virada à direita como o HEAD_SIDE): careca com brilho, cabelo grisalho

@@ -1754,9 +1754,12 @@ minigame_layout.pads` (constantes no topo do gerador e do poses_p2d.py: mudar no
 - **Alvos (centro do aparador, tela):** alto (334,124) soco · meio (382,175) cotovelo · peito (331,223) joelhada (os dois
   aparadores juntos, raio 26) · baixo (376,283) canela. Zigue-zague em duas colunas: centros a 70+ px, folga entre círculos 21+ px,
   nada perto do HUD (y < 40) ou da borda. Prancha: `mockups/polimento2d_alvos.png`.
-- **Fundo `pads_bg`:** o do Choque (spar_bg) recortado em (214,204 214x120) e ampliado x3, igual em todos os locais (D3). Em x3 o
-  chuvisco do tatame virava ruído: filtro de moda 3x3 (nenhuma cor nova) e um passo mais escuro fora do miolo em dither (a luz do
-  poste vira o "holofote" da dupla). Sombra larga sob os dois já pintada.
+- **Fundo `pads_bg`:** PINTADO à parte (o recorte do Choque ampliado ficou borrado e quadriculado; o dono rejeitou). Arte nativa
+  214x120 mostrada x3 (cortada em 640x360), na mesma escala de pixel das folhas: o canto de treino do Choque em plano fechado,
+  com parede de reboco gasta, barrado verde, rodapé, cimento e tatame de EVA, um saco velho pendurado à esquerda e corda e toalha num prego à direita.
+  Luz em 3 faixas lisas (elipse em volta da dupla, bordas com leve irregularidade, nada de dither); bordas um passo mais escuras.
+  Miolo atrás dos alvos (tela x 290..420, y 90..320) liso: tijolos, manchas e objetos ficam fora dele, para o aparador creme e o de ouro
+  saltarem. Sombra chapada sob a dupla. Igual em todos os locais (D3). Antes/depois: `docs/arte/mockups/polimento2d_fundo.png`.
 - **O aparador:** couro preto (`ink/d2`) com a face creme/branca, tiras `r1`, etiqueta `r2`; desenhado meio de lado (lado escuro +
   face clara) para ler como almofada e não como tábua. Vermelho foi descartado: sumia na luva velha. **Ouro** = troca de paleta
   (`y0-y2`, lado `br1/br2`) + brilho de 2 quadros (risco branco na face e estrelinhas sem contorno). O "aparador grande" do peito

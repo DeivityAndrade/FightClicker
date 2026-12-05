@@ -190615,7 +190615,7 @@
 			],
 			"frames": 1,
 			"layer": "fundo",
-			"note": "Polimento 2d: cenário do APARADOR = o fundo do Choque (spar_bg, 'depois do expediente') recortado em plano fechado (214,204 214x120) e ampliado x3, o mesmo em todos os locais (D3). Pixels de 3x3 alinhados com as folhas desenhadas x3 (pivôs em múltiplos de 3). Sombra larga já pintada no tatame sob os dois. y 0..39 = parede (HUD por cima, com painel). Gerador: tools/art/make_arte_polimento2d.gd + poses_p2d.py (lutador: make_golpes_jogador.gd com golpes_p2d.json) + manifest_p2d.py.",
+			"note": "Polimento 2d: cenário do APARADOR, PINTADO (arte nativa 214x120 mostrada x3, já em 640x360): o canto de treino do Choque ('depois do expediente') em plano fechado: parede de reboco gasta com o barrado verde, cimento e o tatame de EVA, saco velho pendurado à esquerda, corda e toalha num prego à direita, luz do poste no meio. O mesmo em todos os locais (D3). Miolo liso e de pouco contraste atrás dos alvos (x 290..420, y 90..320) para o aparador creme e o de ouro saltarem; bordas mais escuras; sem dither. Pixels de 3x3 alinhados com as folhas x3 (pivôs em múltiplos de 3). Sombra da dupla já pintada. y 0..39 = parede (HUD por cima, com painel). Gerador: tools/art/make_arte_polimento2d.gd + poses_p2d.py (lutador: make_golpes_jogador.gd com golpes_p2d.json) + manifest_p2d.py.",
 			"pivot": [
 				0,
 				0
