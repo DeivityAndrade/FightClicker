@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"_doc": "Fase 7a2 (Treino fora de hora). Dono dos valores: Designer (docs/fases/fase7a2-design.md). Convite do seu Osmar, Choque (sparring, variantes boxing/bjj), Panfletagem e a semente do Gato Preto. Tempos em segundos. 'Segundos de sala' = tempo com sala_ativa() (30 s = 1 dia de campanha). Nada daqui usa os sorteios rng/_rng_evento/_rng_fala/_rng_sucessao: o minigame tem o seu (_rng_treino).",
+	"_doc": "Treino fora de hora (fase 7a2; Demonstração e sorteio do convite no Polimento 2c). Dono dos valores: Designer (docs/fases/fase7a2-design.md e docs/fases/polimento2c-design.md). Convite do seu Osmar (sorteado entre os minigames liberados, invite.draw), Choque (sparring, variantes boxing/bjj), Demonstração na praça (demo) e a semente do Gato Preto. Tempos em segundos. 'Segundos de sala' = tempo com sala_ativa() (30 s = 1 dia de campanha). Nada daqui usa os sorteios rng/_rng_evento/_rng_fala/_rng_sucessao: o minigame tem o seu (_rng_treino).",
 
 	"invite": {
 		"_doc": "Design §2. O relógio do convite só anda com a sala ativa e o Osmar desenhado no local. Convite aberto some sozinho depois de visible_s de sala. O próximo aparece interval_s de sala depois do aparecimento do anterior (aceito ou não). Não acumula.",
@@ -10,11 +10,25 @@
 		"min_after_return_s": 60.0,
 		"overhead_s": 6.0,
 		"_doc_overhead": "Só do simulador: clique em IR, contagem, tela de prêmio e volta (s de jogo fora da sala além do minigame).",
-		"choice": "alternate",
-		"_doc_choice": "alternate: só um elegível -> esse; AQUECIDO guardado -> panfletagem; senão o contrário do último oferecido. Primeiro da campanha: spar se elegível.",
+		"choice": "draw",
+		"_doc_choice": "P2c (polimento2c-design.md §4): draw = sorteio com peso entre os elegíveis (bloco draw). O 'alternate' da 7a2 sai junto com a Panfletagem.",
 		"kinds": {
 			"spar":   { "requires_art": true,  "requires_milestone": "" },
-			"flyers": { "requires_art": false, "requires_milestone": "garage_saved" }
+			"demo":   { "requires_art": false, "requires_milestone": "garage_saved" }
+		},
+		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, (arte, a partir da P2d), demo.",
+		"draw": {
+			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total.",
+			"last_mult": 0.5,
+			"max_repeat": 2,
+			"warm_excludes": true,
+			"seed_a": 1000003,
+			"seed_b": 7919,
+			"seed_c": 17,
+			"kinds": {
+				"spar": { "weight": 1.0, "gives_warm": true },
+				"demo": { "weight": 1.0, "gives_warm": false }
+			}
 		}
 	},
 
@@ -64,26 +78,44 @@
 		}
 	},
 
-	"flyers": {
-		"_doc": "Design §4. Rua de noite; pessoas atravessam a tela. Clicar em quem está dando o sinal de interesse = ACEITOU. Clicar em quem não quer = 'não, valeu' e a mão fica ocupada miss_cooldown_s. Dura duration_s fixos.",
+	"demo": {
+		"_doc": "Polimento 2c (docs/fases/polimento2c-design.md §2). Demonstração na praça, de dia; substitui a Panfletagem. Segurar = o ponteiro sobe de 0 a 1 em fill_s; soltar dentro da faixa = QUEBROU (a pilha cresce); antes = CEDO; depois, ou chegou em 1 = TARDE. Erro só custa miss_s de tempo (sem desconto de ponto). Dura duration_s fixos.",
 		"countdown_s": 2.0,
 		"duration_s": 30.0,
-		"goal": 10,
-		"give_cooldown_s": 0.35,
-		"miss_cooldown_s": 0.8,
-		"miss_penalty": 0.5,
-		"cross_s": 4.5,
-		"_doc_levels": "spawn_s: uma pessoa a cada (em média). interested: parte que quer o panfleto. tell_s: quanto tempo o sinal de interesse fica visível. false_tell: parte dos sem interesse que dá um sinal falso (olha e desvia: o sinal some antes de completar).",
+		"goal": 11,
+		"hit_s": 1.0,
+		"miss_s": 1.2,
+		"center_min": 0.55,
+		"center_max": 0.85,
+		"zone_lo": 0.30,
+		"zone_hi": 0.95,
+		"centers_drawn": 64,
+		"_doc_first_plank": "A 1ª tábua (enquanto não houver acerto) é sempre esta, em qualquer nível: faixa larga e ponteiro lento.",
+		"first_plank": { "center": 0.70, "width": 0.44, "fill_s": 1.95 },
+		"first_time": { "slow_mult": 1.25 },
+		"_doc_piles": "Uma linha por pilha, na ordem; acertos >= tamanho da lista = a última. width = largura da faixa (0 a 1 da barra) antes do width_mult do nível.",
+		"piles": [
+			{ "material": "plank", "count": 1, "width": 0.30 },
+			{ "material": "plank", "count": 2, "width": 0.26 },
+			{ "material": "plank", "count": 3, "width": 0.23 },
+			{ "material": "tile",  "count": 1, "width": 0.20 },
+			{ "material": "tile",  "count": 2, "width": 0.18 },
+			{ "material": "tile",  "count": 3, "width": 0.16 },
+			{ "material": "brick", "count": 1, "width": 0.14 },
+			{ "material": "brick", "count": 2, "width": 0.13 },
+			{ "material": "brick", "count": 3, "width": 0.12 }
+		],
+		"_doc_levels": "Nível = índice da escada (como a Panfletagem). fill_s: segundos para o ponteiro ir de 0 a 1. width_mult: multiplica a largura da faixa.",
 		"levels": [
-			{ "spawn_s": 0.85, "interested": 0.42, "tell_s": 1.8, "false_tell": 0.00 },
-			{ "spawn_s": 0.80, "interested": 0.40, "tell_s": 1.6, "false_tell": 0.05 },
-			{ "spawn_s": 0.75, "interested": 0.38, "tell_s": 1.5, "false_tell": 0.10 },
-			{ "spawn_s": 0.70, "interested": 0.36, "tell_s": 1.4, "false_tell": 0.15 },
-			{ "spawn_s": 0.68, "interested": 0.35, "tell_s": 1.3, "false_tell": 0.20 },
-			{ "spawn_s": 0.65, "interested": 0.34, "tell_s": 1.2, "false_tell": 0.25 }
+			{ "fill_s": 1.50, "width_mult": 1.00 },
+			{ "fill_s": 1.45, "width_mult": 0.96 },
+			{ "fill_s": 1.40, "width_mult": 0.92 },
+			{ "fill_s": 1.35, "width_mult": 0.88 },
+			{ "fill_s": 1.30, "width_mult": 0.84 },
+			{ "fill_s": 1.25, "width_mult": 0.80 }
 		],
 		"reward": {
-			"_doc": "FAMA = arredonda(max(min_fame, fame_share x prize_fame do próximo adversário) x (floor + (1 - floor) x min(1, aceitos / goal))), no mínimo 1. Escada completa: usa o último adversário.",
+			"_doc": "Igual à Panfletagem: FAMA = max(1, arredonda(max(min_fame, fame_share x prize_fame do próximo adversário, até o Kid) x (floor + (1 - floor) x min(1, acertos / goal)))).",
 			"fame_share": 0.25,
 			"min_fame": 5,
 			"floor": 0.25
@@ -101,10 +133,10 @@
 			"object_text": "black_cat_clipping"
 		},
 		"rumor": {
-			"_doc": "Fala do Osmar na abertura da Panfletagem (rua de noite), uma vez na vida do save: a 1ª Panfletagem jogada com o recorte já visível. Nunca sai na sala: quem ignora os convites não muda nada (critério 8). Marco gravado quando a fala aparece.",
-			"where": "flyers_intro",
+			"_doc": "P2c: fala do Osmar na abertura da Demonstração (praça, de dia; o vulto de capuz no fundo do público), uma vez na vida do save: a 1ª Demonstração jogada com o recorte já visível. Nunca sai na sala: quem ignora os convites não muda nada. Marco gravado quando a fala aparece (mesmo nome de antes, por causa do save antigo).",
+			"where": "demo_intro",
 			"speaker": "coach",
-			"text_key": "black_cat_rumor",
+			"text_key": "black_cat_rumor_demo",
 			"requires_clipping_visible": true,
 			"milestone": "black_cat_rumor_heard"
 		}

@@ -1,8 +1,8 @@
 class_name MinigamesData
 extends RefCounted
-## Fase 7a2: lê e valida data/minigames.json (convite do Osmar, Choque, Panfletagem, semente do Gato Preto).
+## Fase 7a2: lê e valida data/minigames.json (convite do Osmar, Choque, Demonstração (P2c, no lugar da Panfletagem), semente do Gato Preto).
 ## Arquivo ausente ou ilegível = `vazio` (o jogo segue sem convites, igual à 7a1).
-## Número fora da faixa é recortado; campo faltando desliga só o bloco dele (Choque ou Panfletagem).
+## Número fora da faixa é recortado; campo faltando desliga só o bloco dele (Choque ou Demonstração).
 
 const CAMINHO := "res://data/minigames.json"
 const NIVEIS := 6
@@ -12,7 +12,8 @@ var invite: Dictionary = {}
 var nivel_max := 5
 var ref_clicks_per_s := 3.0
 var spar: Dictionary = {}  # {} = Choque desligado
-var flyers: Dictionary = {}  # {} = Panfletagem desligada
+var demo: Dictionary = {}  # P2c: {} = Demonstração desligada
+var draw: Dictionary = {}  # P2c: regra do sorteio do convite (invite.draw)
 var black_cat: Dictionary = {}
 var avisos: Array[String] = []
 
@@ -39,10 +40,11 @@ func _ler(d: Dictionary) -> void:
 	var rr = d.get("reward_ref", {})
 	ref_clicks_per_s = clampf(float(rr.get("ref_clicks_per_s", 3.0)) if rr is Dictionary else 3.0, 0.0, 100.0)
 	spar = _bloco_choque(d.get("spar", null))
-	flyers = _bloco_panfleto(d.get("flyers", null))
+	demo = _bloco_demo(d.get("demo", null))
+	draw = _bloco_sorteio(invite.get("draw_raw", null), invite.kinds)
 	var gc = d.get("black_cat_seed", {})
 	black_cat = gc if gc is Dictionary else {}
-	vazio = spar.is_empty() and flyers.is_empty()
+	vazio = spar.is_empty() and demo.is_empty()
 
 
 # ---- ajuda ----
@@ -94,6 +96,7 @@ func _bloco_convite(v: Variant) -> Dictionary:
 		return {}
 	var kinds = v.get("kinds", {})
 	r["kinds"] = kinds if kinds is Dictionary else {}
+	r["draw_raw"] = v.get("draw", null)  # lido em _bloco_sorteio (P2c)
 	return r
 
 
@@ -142,16 +145,44 @@ func _bloco_choque(v: Variant) -> Dictionary:
 	return r
 
 
-func _bloco_panfleto(v: Variant) -> Dictionary:
+## P2c: Demonstração na praça (design §2 e §6.1). Campo faltando ou fora de regra desliga só a Demonstração.
+func _bloco_demo(v: Variant) -> Dictionary:
 	if not (v is Dictionary):
 		return {}
-	var r := _numeros(v, {"countdown_s": [0.0, 120.0], "duration_s": [0.1, 120.0], "goal": [1.0, 999.0],
-		"give_cooldown_s": [0.0, 10.0], "miss_cooldown_s": [0.0, 10.0], "miss_penalty": [0.0, 10.0], "cross_s": [0.5, 60.0]})
+	var r := _numeros(v, {"countdown_s": [0.0, 120.0], "duration_s": [0.1, 120.0], "goal": [1.0, 99.0],
+		"hit_s": [0.0, 120.0], "miss_s": [0.0, 120.0], "center_min": [0.0, 1.0], "center_max": [0.0, 1.0],
+		"zone_lo": [0.0, 1.0], "zone_hi": [0.0, 1.0], "centers_drawn": [1.0, 999.0]})
 	if r.is_empty():
 		return {}
 	r["goal"] = int(r["goal"])
-	var lv := _niveis(v.get("levels", null), {"spawn_s": [0.05, 60.0], "interested": [0.0, 1.0], "tell_s": [0.1, 20.0],
-		"false_tell": [0.0, 1.0]})
+	r["centers_drawn"] = int(r["centers_drawn"])
+	r["center_max"] = maxf(r.center_max, r.center_min)
+	if r.zone_lo >= r.zone_hi:
+		avisos.append("minigames.json: demo.zone_lo precisa ser menor que zone_hi.")
+		return {}
+	var fp = v.get("first_plank", null)
+	var fpn := _numeros(fp, {"center": [0.0, 1.0], "width": [0.01, 1.0], "fill_s": [0.1, 10.0]}) if fp is Dictionary else {}
+	var ft = v.get("first_time", null)
+	var ftn := _numeros(ft, {"slow_mult": [1.0, 5.0]}) if ft is Dictionary else {}
+	if fpn.is_empty() or ftn.is_empty():
+		return {}
+	r["first_plank"] = fpn
+	r["first_time"] = ftn
+	var pilhas = v.get("piles", null)
+	if not (pilhas is Array) or pilhas.is_empty():
+		return {}
+	var pl: Array = []
+	for item in pilhas:
+		if not (item is Dictionary) or not (str(item.get("material", "")) in ["plank", "tile", "brick"]):
+			return {}
+		var n := _numeros(item, {"count": [1.0, 3.0], "width": [0.01, 1.0]})
+		if n.is_empty():
+			return {}
+		n["count"] = int(n["count"])
+		n["material"] = str(item.material)
+		pl.append(n)
+	r["piles"] = pl
+	var lv := _niveis(v.get("levels", null), {"fill_s": [0.1, 10.0], "width_mult": [0.1, 2.0]})
 	if lv.is_empty():
 		return {}
 	r["levels"] = lv
@@ -160,4 +191,32 @@ func _bloco_panfleto(v: Variant) -> Dictionary:
 	if rr.is_empty():
 		return {}
 	r["reward"] = rr
+	return r
+
+
+## P2c: o sorteio do convite (invite.draw). Ausente ou ruim = os padrões do design §6.1 (spar e demo com peso 1).
+## Devolve {last_mult, max_repeat, warm_excludes, seed_a, seed_b, seed_c, kinds: {id: {weight, gives_warm}}} (kinds em ordem do arquivo).
+func _bloco_sorteio(v: Variant, kinds_convite: Dictionary) -> Dictionary:
+	var d: Dictionary = v if v is Dictionary else {}
+	var r := {"last_mult": 0.5, "max_repeat": 2, "warm_excludes": true, "seed_a": 1000003, "seed_b": 7919, "seed_c": 17, "kinds": {}}
+	for chave in ["last_mult", "max_repeat"]:
+		var x := _n(d, chave, 0.0 if chave == "last_mult" else 1.0, 1.0 if chave == "last_mult" else 9.0)
+		if not is_nan(x):
+			r[chave] = int(x) if chave == "max_repeat" else x
+	if typeof(d.get("warm_excludes", null)) == TYPE_BOOL:
+		r["warm_excludes"] = d.warm_excludes
+	for chave in ["seed_a", "seed_b", "seed_c"]:
+		var x := _n(d, chave, 0.0, 1.0e9)
+		if not is_nan(x):
+			r[chave] = int(x)
+	var ks = d.get("kinds", null)
+	if ks is Dictionary and not ks.is_empty():
+		for id in ks:
+			var k = ks[id]
+			if not (k is Dictionary):
+				continue
+			var w := _n(k, "weight", 0.0, 100.0)
+			r.kinds[str(id)] = {"weight": 1.0 if is_nan(w) else w, "gives_warm": typeof(k.get("gives_warm", null)) == TYPE_BOOL and bool(k.gives_warm)}
+	else:  # sem bloco: spar e demo, como no design
+		r.kinds = {"spar": {"weight": 1.0, "gives_warm": true}, "demo": {"weight": 1.0, "gives_warm": false}}
 	return r

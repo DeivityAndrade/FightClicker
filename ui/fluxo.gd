@@ -21,7 +21,7 @@ var janela: JanelaBase  # prévia, vitória, fim ou confirmação de aposentar (
 var cartao: CartaoInicio  # "o que você trouxe" (Fase 4): não é janela, não bloqueia o alvo, mas pausa o Metrônomo
 
 var ronda: TelaRonda  # Ronda Noturna: a tela do minigame enquanto o jogador está na rua à noite
-var treino: TelaTreino  # 7a2: a tela do minigame (Choque ou Panfletagem) enquanto o jogador está no treino fora de hora
+var treino: TelaTreino  # 7a2: a tela do minigame (Choque ou Demonstração) enquanto o jogador está no treino fora de hora
 
 var _barra: BarraBaixo
 var _tatica_antes := ""
@@ -136,10 +136,10 @@ func _fechar_menu() -> void:
 	call_deferred("_checar_pendencias")  # fim pendente, luta pendente, escolha de arte, prévia do dia
 
 
-# --- Fase 7a2: treino fora de hora (IR no balão do Osmar -> Choque ou Panfletagem -> prêmio -> VOLTAR) ---
+# --- Fase 7a2: treino fora de hora (IR no balão do Osmar -> Choque ou Demonstração -> prêmio -> VOLTAR) ---
 
 ## Clicou em IR (ou no Osmar com o balão aberto). O GameState consome o convite e abre o minigame; a tela nasce pelo sinal
-## `treino_fora_mudou` e aqui recebe o resto (o boato do Osmar, que só vem na resposta do IR).
+## `treino_fora_mudou` e aqui recebe o resto (o vulto e o boato do Osmar, que só vêm na resposta do IR).
 func ir_para_treino() -> void:
 	if ocupado() or GameState.convite_visivel() == "":
 		return
@@ -165,7 +165,7 @@ func _abrir_treino(estado: String) -> void:
 		return
 	Dica.limpar()
 	_fechar_cartao()
-	treino = TelaChoque.new() if estado == "spar" else TelaPanfleto.new()
+	treino = TelaChoque.new() if estado == "spar" else TelaDemo.new()  # P2c: "spar" (Choque) ou "demo" (Demonstração)
 	add_child(treino)
 	treino.abrir({"kind": estado, "art": GameState.arte_id, "rumor_text": ""})
 	if _barra != null:

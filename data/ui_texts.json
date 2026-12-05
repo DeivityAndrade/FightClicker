@@ -652,17 +652,17 @@
 	"spar_name": "CHOQUE",
 	"spar_name_boxing": "CHOQUE: TROCA FRANCA",
 	"spar_name_bjj": "CHOQUE: DISPUTA DE PEGADA",
-	"flyers_name": "PANFLETAGEM",
+	"demo_name": "DEMONSTRAÇÃO",
 	"invite_go": "IR",
 	"invite_spar": [
 		"depois do expediente\ntem sparring. vem?",
 		"o saco tá frio.\nbora esquentar?",
 		"um choquezinho\nantes de fechar?"
 	],
-	"invite_flyers": [
-		"tem panfleto sobrando.\nvamos pra rua?",
-		"a escola precisa\nde cara nova. bora?",
-		"vinte minutinhos\nna calçada. vem?"
+	"invite_demo": [
+		"demonstração na praça.\nvamos quebrar tábua?",
+		"a escola precisa de cara nova.\ndemonstração na praça. bora?",
+		"trouxe as tábuas.\ndemonstração na calçada. vem?"
 	],
 	"mini_exit": "SAIR",
 	"mini_back": "VOLTAR",
@@ -688,28 +688,61 @@
 	"spar_warm_gain": "AQUECIDO PARA A PRÓXIMA LUTA",
 	"spar_warm_none": "SEM LUTA MARCADA",
 	"warm_preview_line": "AQUECIDO: +{pct}% NOS ATRIBUTOS (+{n} NA CHANCE)",
-	"flyers_tip": "ENTREGUE PARA QUEM OLHAR O CARTAZ.",
-	"flyers_accepted": "ACEITOU!",
-	"flyers_refused": "NÃO, VALEU",
-	"flyers_count": "{n} DE {goal}",
-	"flyers_reward_title": "RUA CUMPRIDA",
-	"flyers_reward_fame": "+{n} FAMA",
-	"flyers_ignored": [
-		"NÃO, OBRIGADO",
-		"TÔ ATRASADO",
-		"OUTRA HORA",
-		"DEPOIS EU VEJO",
-		"SÓ ESPERANDO O ÔNIBUS"
+	"demo_tip": "SEGURE PARA CARREGAR. SOLTE NA FAIXA.",
+	"demo_hold": "CARREGANDO",
+	"demo_hit_plank": "TÁBUA!",
+	"demo_hit_tile": "TELHA!",
+	"demo_hit_brick": "TIJOLO!",
+	"demo_cheer_plank": [
+		"OLHA, QUEBROU!",
+		"ESSA ERA DE PINHO",
+		"FÁCIL, EU FAZIA",
+		"ELE NEM PISCOU"
 	],
-	"flyers_took": [
-		"HUM, DEIXA EU VER",
-		"MEU PRIMO GOSTA DE LUTA",
-		"TEM AULA EXPERIMENTAL?",
-		"QUANTO É A MENSALIDADE?",
-		"VOU PASSAR LÁ"
+	"demo_cheer_tile": [
+		"ESSA É TELHA DE VERDADE",
+		"O DONO DA OBRA NÃO VAI GOSTAR",
+		"DUVIDO QUE QUEBRA OUTRA",
+		"AGORA SIM!"
 	],
+	"demo_cheer_brick": [
+		"TIJOLO?! SÉRIO?!",
+		"NÃO FAZ ISSO EM CASA",
+		"A CALÇADA TREMEU",
+		"QUERO MATRICULAR MEU FILHO"
+	],
+	"demo_next_tile": "AGORA, TELHA.",
+	"demo_next_brick": "AGORA, TIJOLO.",
+	"demo_miss_early": [
+		"SÓ FEZ COCEGA NA TÁBUA",
+		"A TÁBUA NEM SE MEXEU",
+		"BATEU E FICOU PARADO"
+	],
+	"demo_miss_late": [
+		"BATEU NO AR",
+		"A TÁBUA ESCAPOU",
+		"ERROU A TÁBUA E ACERTOU O VENTO"
+	],
+	"demo_miss_brick": "O TIJOLO GANHOU DESSA",
+	"demo_boo": [
+		"UUUH...",
+		"TEM ALGUÉM FILMANDO?",
+		"VAI, DE NOVO!",
+		"FOI QUASE"
+	],
+	"demo_count": "{n} DE {goal}",
+	"demo_reward_title": "PRAÇA CUMPRIDA",
+	"demo_reward_title_zero": "A PRAÇA ESTAVA VAZIA",
+	"demo_reward_title_brick": "A PRAÇA INTEIRA OLHOU",
+	"demo_result_line": "{n} QUEBRADOS",
+	"demo_reward_fame": "+{n} FAMA",
+	"demo_reward_note": [
+		"VIRAM A ESCOLA. ALGUNS ANOTARAM O TELEFONE."
+	],
+	"demo_reward_note_zero": "AO MENOS A TÁBUA SOBREVIVEU.",
 	"black_cat_clipping": "VULTO MASCARADO ASSUSTA LADRÃO PERTO DA BORRACHARIA",
-	"black_cat_rumor": "dizem que um vulto de capuz\nronda o bairro de noite.",
+	"black_cat_rumor_demo": "tem alguém\nlá no fundo...\nnão vi chegar.\nnem sair.",
+	"black_cat_crowd_tag": "UM VULTO NO FUNDO",
 
 	"league_regional_name": "LIGA REGIONAL DO VALE",
 	"league_regional_next": "PRÓXIMA LUTA REGIONAL: {d} DIAS",

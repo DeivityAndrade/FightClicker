@@ -143,13 +143,14 @@ const ESTADOS_TODOS := [
 	"f7a1_luta_boxe_defensivo", "f7a1_luta_boxe_ko", "f7a1_luta_jj_pegada", "f7a1_luta_jj_chao", "f7a1_luta_jj_finalizou",
 	"f7a1_luta_jj_finalizou_letreiro", "f7a1_arena_borracharia", "f7a1_arena_liga", "f7a1_fim_derrota_arena", "f7a1_fim_nota_boxe",
 	"f7a1_fim_nota_jj",
-	# Fase 7a2: treino fora de hora (convite do Osmar, Choque, Panfletagem, AQUECIDO e o recorte do vulto)
-	"f7a2_balao_garagem_spar", "f7a2_balao_garagem_flyers", "f7a2_balao_academia_spar", "f7a2_balao_academia_flyers", "f7a2_balao_espera",
+	# Fase 7a2: treino fora de hora (convite do Osmar, Choque, Demonstração, AQUECIDO e o recorte do vulto)
+	"f7a2_balao_garagem_spar", "f7a2_balao_garagem_demo", "f7a2_balao_academia_spar", "f7a2_balao_academia_demo", "f7a2_balao_espera",
 	"f7a2_choque_boxe_comeco", "f7a2_choque_boxe_rajada", "f7a2_choque_boxe_pausa", "f7a2_choque_boxe_finta", "f7a2_choque_boxe_folego",
 	"f7a2_choque_boxe_ponto", "f7a2_choque_boxe_premio", "f7a2_choque_boxe_premio_derrota",
 	"f7a2_choque_jj_comeco", "f7a2_choque_jj_rajada", "f7a2_choque_jj_pausa", "f7a2_choque_jj_finta", "f7a2_choque_jj_folego",
 	"f7a2_choque_jj_ponto", "f7a2_choque_jj_premio",
-	"f7a2_panfleto_comeco", "f7a2_panfleto_sinal", "f7a2_panfleto_aceitou", "f7a2_panfleto_erro", "f7a2_panfleto_premio",
+	"f7a2_demo_comeco", "f7a2_demo_carregando", "f7a2_demo_faixa_alta", "f7a2_demo_acerto", "f7a2_demo_erro_cedo", "f7a2_demo_erro_tarde",
+	"f7a2_demo_tijolo", "f7a2_demo_vulto", "f7a2_demo_premio", "f7a2_demo_premio_zero", "f7a2_demo_premio_tijolo", "f7a2_demo_primeira",
 	"f7a2_previa_aquecido", "f7a2_hud_aquecido", "f7a2_recorte_garagem", "f7a2_recorte_academia",
 	# Fase 7b1: Muay Thai (3 cartões, prévia da Canela, marcas na perna, CHUTE RODADO!, saco de chute, Choque no compasso, árvore)
 	"f7b1_arte_3cartoes", "f7b1_previa_mt_aggressive", "f7b1_previa_mt_defensive", "f7b1_previa_mt_counter", "f7b1_previa_mt_tarde",
@@ -207,6 +208,14 @@ var saida := ProjectSettings.globalize_path(SAIDA_PADRAO)
 var sem_captura := false  # --sem-captura: roda só as conferências (modo --headless, que não desenha: não salva PNG)
 var pedidos: Array = []
 var estados_feitos := 0
+# Vigia de tempo: um estado que passa de LIMITE_ESTADO_S conta como FALHA e a auditoria segue para os próximos.
+const LIMITE_ESTADO_S := 60.0
+var _feitos: Array = []  # estados já concluídos (nomes)
+var _ultimo_feito := ""
+var _ini_estado_ms := 0
+var _vigia: Thread
+var _vigia_parar := false
+var _args_usuario: Array = []
 var problemas: Array[String] = []
 var _chaves := {}
 var _cena: Control = null
@@ -240,11 +249,13 @@ var _f8b3 = preload("res://tools/ui/audit/estados_8b3.gd").new(self)
 var _f8b4 = preload("res://tools/ui/audit/estados_8b4.gd").new(self)
 var _estr = preload("res://tools/ui/audit/regras_estritas.gd").new(self)  # regras da fase Identidade (--estrito)
 var achados_arquivo := ""  # --achados <arquivo>: grava os achados das regras estritas (TSV)
+var simular_trava := ""  # --simular-trava <estado>: prende esse estado de propósito (prova o vigia de tempo)
 var modo_torta := false  # --torta: audita a cena torta de propósito e confere que cada regra reprova
 
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
+	_args_usuario = Array(args)
 	var sel := "todos"
 	var i := 0
 	while i < args.size():
@@ -261,6 +272,9 @@ func _initialize() -> void:
 		elif args[i] == "--achados" and i + 1 < args.size():
 			achados_arquivo = args[i + 1]
 			i += 1
+		elif args[i] == "--simular-trava" and i + 1 < args.size():
+			simular_trava = args[i + 1]
+			i += 1
 		elif args[i] == "--torta":
 			modo_torta = true
 		i += 1
@@ -275,12 +289,18 @@ func _initialize() -> void:
 			quit(1)
 			return
 	DirAccess.make_dir_recursive_absolute(saida)
+	_reimportar_se_velho()
 	gs = root.get_node("GameState")
 	await process_frame
 	if modo_torta:
 		await _rodar_torta()
 		return
+	_ini_estado_ms = Time.get_ticks_msec()
+	_vigia = Thread.new()
+	_vigia.start(_vigiar)
 	await _rodar()
+	_vigia_parar = true
+	_vigia.wait_to_finish()
 	await _esperar(0.4)  # deixa o áudio esvaziar antes de sair
 	_relatorio_estrito()
 	print("ESTADOS %d | PROBLEMAS %d" % [estados_feitos, problemas.size()])
@@ -290,6 +310,96 @@ func _initialize() -> void:
 		quit(1)
 		return
 	quit(1 if problemas.size() > 0 else 0)
+
+
+## Mesma checagem do tools/run_tests.ps1: asset em assets/ mais novo que o cache .godot/imported = reimporta (senão
+## um PNG trocado aparece com o .ctex velho na captura).
+func _reimportar_se_velho() -> void:
+	var proj := ProjectSettings.globalize_path("res://").trim_suffix("/")
+	var cache := _mais_novo(proj.path_join(".godot/imported"), false)
+	if cache == 0:
+		return  # sem cache: o jogo/importador cuida
+	var asset := _mais_novo(proj.path_join("assets"), true)
+	if asset > cache:
+		print("Asset mais novo que o cache: reimportando.")
+		OS.execute(OS.get_executable_path(), ["--headless", "--path", proj, "--import"], [], true)
+
+
+## Data de modificação mais recente dos arquivos da pasta (ignora .import e .uid). 0 = pasta vazia/inexistente.
+func _mais_novo(pasta: String, recursivo: bool) -> int:
+	var melhor := 0
+	var d := DirAccess.open(pasta)
+	if d == null:
+		return 0
+	for f in d.get_files():
+		if f.get_extension() == "import" or f.get_extension() == "uid":
+			continue
+		melhor = maxi(melhor, FileAccess.get_modified_time(pasta.path_join(f)))
+	if recursivo:
+		for sub in d.get_directories():
+			melhor = maxi(melhor, _mais_novo(pasta.path_join(sub), true))
+	return melhor
+
+
+## Roda numa thread: se o estado atual passa do limite, registra FALHA com o nome, roda o resto num processo filho e sai.
+func _vigiar() -> void:
+	while not _vigia_parar:
+		OS.delay_msec(500)
+		if _vigia_parar:
+			return
+		if Time.get_ticks_msec() - _ini_estado_ms > int(LIMITE_ESTADO_S * 1000.0):
+			_estourou()
+			return
+
+
+func _nome_travado() -> String:
+	if _estado != "" and _estado != _ultimo_feito and not (_estado in _feitos):
+		return _estado
+	var apos := _ultimo_feito == ""
+	for n in ESTADOS_TODOS:
+		if n == _ultimo_feito:
+			apos = true
+			continue
+		if apos and (n in pedidos) and not (n in _feitos):
+			return str(n)
+	return "(desconhecido depois de %s)" % _ultimo_feito
+
+
+func _estourou() -> void:
+	var travado := _nome_travado()
+	print("FALHA  TRAVOU  %s  passou de %d s sem terminar; a auditoria segue para os próximos estados" % [travado, int(LIMITE_ESTADO_S)])
+	for p in problemas:
+		print(p)
+	var resto: Array = []
+	for p in pedidos:
+		if not (p in _feitos) and str(p) != travado:
+			resto.append(p)
+	if not resto.is_empty():
+		# Processo filho com os mesmos argumentos do motor e só os estados que faltam.
+		var motor: Array = []
+		for a in OS.get_cmdline_args():
+			if a == "--":
+				break
+			motor.append(a)
+		motor.append("--")
+		var i := 0
+		while i < _args_usuario.size():
+			var a: String = str(_args_usuario[i])
+			if a == "--estados" or a == "--achados":
+				i += 2
+				continue
+			motor.append(a)
+			i += 1
+		motor.append("--estados")
+		motor.append(",".join(PackedStringArray(resto)))
+		var saida_filho: Array = []
+		OS.execute(OS.get_executable_path(), motor, saida_filho, true)
+		for t in saida_filho:
+			print(str(t))
+	print("TRAVADOS: %s" % travado)
+	quit.call_deferred(1)
+	OS.delay_msec(5000)
+	OS.kill(OS.get_process_id())  # a thread principal está presa de verdade: sai à força (o FALHA já foi impresso)
 
 
 ## Fim do relatório: achados por regra, placar de `ignore` (meta: no máximo 15, todos com motivo) e arquivo TSV opcional.
@@ -766,12 +876,14 @@ func _preparar_azar() -> bool:
 func _ver(nome: String) -> void:
 	_estado = nome
 	_chaves.clear()
+	if nome == simular_trava:
+		await _esperar(100000.0)
 	await _esperar(0.1)
 	_auditar(_cena)
 	_auditar_mapa()
 	_estr.auditar(_cena, nome)  # regras estritas: só viram problema com --estrito
 	if sem_captura:
-		estados_feitos += 1
+		_marcar_feito(nome)
 		return
 	await process_frame
 	await RenderingServer.frame_post_draw
@@ -779,7 +891,14 @@ func _ver(nome: String) -> void:
 	if img.get_width() < 1280:
 		img.resize(img.get_width() * 2, img.get_height() * 2, Image.INTERPOLATE_NEAREST)
 	img.save_png(saida.path_join(nome + ".png"))
+	_marcar_feito(nome)
+
+
+func _marcar_feito(nome: String) -> void:
 	estados_feitos += 1
+	_feitos.append(nome)
+	_ultimo_feito = nome
+	_ini_estado_ms = Time.get_ticks_msec()
 
 
 func _problema(codigo: String, no: Variant, detalhe: String) -> void:

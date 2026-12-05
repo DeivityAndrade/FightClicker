@@ -125,7 +125,9 @@ func gen_garage(b: Dictionary, nome: String, g: Dictionary, suffix: String) -> A
 		var dxg := float(p.get("dx", 0.0))
 		# 7b1: "frame_size" no golpe = quadro mais largo (o chute no saco comprido passa dos 48 px); o pivô continua (22,67)
 		var fsz: Array = g.get("frame_size", [48, 72])
-		frames.append(P.garage_frame(b, p, "fighter_%s%s[%d]" % [nome, suffix, i], Vector2i(int(fsz[0]), int(fsz[1])), Vector2(22.0 + dxg, 67.0)))
+		# P2c: pivô do quadro vem do golpe (todos os antigos têm [22, 67]: resultado igual)
+		var pv: Array = g.get("pivot", [22, 67])
+		frames.append(P.garage_frame(b, p, "fighter_%s%s[%d]" % [nome, suffix, i], Vector2i(int(fsz[0]), int(fsz[1])), Vector2(float(pv[0]) + dxg, float(pv[1]))))
 		if i == int(g.hit_frame):
 			contato = p[g.hit_hand] + Vector2(dxg, 0.0)
 		i += 1

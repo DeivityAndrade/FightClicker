@@ -1,10 +1,10 @@
 class_name TelaTreino
 extends Control
-## Fase 7a2: base das telas do treino fora de hora (Choque e Panfletagem). Tela própria, 640x360, por cima da sala: cenário, HUD
+## Fase 7a2: base das telas do treino fora de hora (Choque e Demonstração). Tela própria, 640x360, por cima da sala: cenário, HUD
 ## fixo (título, tempo, SAIR, dica de controle), contagem "PREPARAR / VAI!" e a tela de prêmio no fim.
 ## A UI só lê `GameState.treino_jogo().estado()` e manda as entradas; quem faz o tempo passar é o tick do GameState (a UI NÃO chama
 ## `passo`). Nenhuma regra aqui: pontos, fôlego, avisos e prêmio vêm prontos da lógica.
-## As subclasses (TelaChoque, TelaPanfleto) montam o mundo, o resto do HUD e reagem aos eventos.
+## As subclasses (TelaChoque, TelaDemo) montam o mundo, o resto do HUD e reagem aos eventos.
 
 const TELA := Vector2(640, 360)
 const Z_MUNDO := 100
@@ -13,7 +13,7 @@ const Z_HUD := 500
 var kind := ""
 var info: Dictionary = {}
 var sfx: Sfx
-var jogo = null  # ChoqueLogica | PanfletoLogica (do GameState)
+var jogo = null  # ChoqueLogica | DemoLogica (do GameState)
 var premio: Dictionary = {}
 var janela: JanelaPremioTreino
 
@@ -112,7 +112,7 @@ func abrir(info_: Dictionary) -> void:
 	set_process(true)
 
 
-## O resto da resposta do IR (o boato do Osmar na Panfletagem).
+## O resto da resposta do IR (o vulto e o boato do Osmar na Demonstração).
 func definir_info(info_: Dictionary) -> void:
 	info = info_
 	_ao_info()

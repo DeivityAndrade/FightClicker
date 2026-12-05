@@ -1699,3 +1699,43 @@ Gerador: `tools/art/make_arte_fase8b4.gd` (headless; `-- --no-assets` só a pran
 - **Placeholder / precisa de pixel artist:** os troféus são montagem por código (à mão: volume do gancho, elos de corrente de
   verdade, veio da madeira); a viseira é um filtro sobre as cabeças (à mão: reflexo do plástico e a névoa variando no golpe); o
   cartaz tem foto de 50x22. Tamanhos, pivôs e pontos fixos: trocar o PNG não muda nada no código.
+
+## 44. Polimento 2c (Demonstração na praça: praça de dia, a pilha, o público e o vulto no fundo)
+Geradores: `python tools/art/poses_p2c.py` (poses em dados → `golpes_p2c.json`), `make_golpes_jogador.gd` com
+`FC_LUTADOR=disc FC_CAMADAS=1 FC_GOLPES=golpes_p2c.json` (lutador), `make_arte_polimento2c.gd -- <out_j> <out>` (cenário, pilhas,
+público, vulto, ícone, mockups) e `python tools/art/manifest_p2c.py <out_j> <out>` (copia o lutador e registra; idempotente).
+Contrato em `manifest.json → minigame_layout.demo` (constantes no topo do gerador: mudar nos dois rodando de novo).
+Mockups: `mockups/polimento2c_demo.png` (carregando, 2 tijolos, gente filmando), `_demo_acerto.png`, `_demo_erro_vulto.png`;
+pranchas `polimento2c_lutador_x1/x3.png` (folha de contato no cenário, skill `padrao-personagem`), `_pilhas_x3.png`, `_publico_x2.png`,
+`_vulto_x2.png` (antes / depois sem o vulto / depois com o vulto: o teste do "achar"; com `FC_VULTO_ANTES=<png antigo>` entra o ANTES).
+- **A cor da Demonstração: DIA.** Céu `b3` clareando em dither para `white`, calçada de placas `cream` com juntas `g3` em perspectiva
+  (fuga em 320,100) e uma faixa de placas `g3` (desenho nosso, nada de calçada famosa), canteiro `gr1` com flores miúdas, prédios baixos
+  e copas lá atrás. Sol da esquerda, de cima: sombra no chão puxa 2 px para a direita. Nada de luz de poste (os postes estão apagados).
+- **Faixa da escola:** pano azul `b1` entre os dois postes (236,92 168x26), selo creme com o R, RAÍZES FIGHT CLUB / AULA GRÁTIS.
+- **Escala da sala (~64 px), como a Panfletagem.** Lutador 3/4 em `fighter_spot` (262,318), quadro 72x88 pivô (24,83), **mãos nuas**
+  (as 5 luvas dão o mesmo corpo). Ele fica **atrás** da pilha (a pilha passa na frente das canelas): é o enquadramento de quem assiste.
+- **A pilha** (64x48, pivô 32,44 = chão no meio) fica no pivô do lutador + (19,3). Dois blocos de concreto de cada lado (10x7, com os
+  dois ocos), unidades de 4 linhas com calço de 1: **topo = 13+5n px** (18/23/28), igual nos três materiais, para a mão do "cedo" parar
+  em cima. Leitura por cor **e** textura: **tábua** amarela com veio (`y0/br3/br2`), **telha** laranja com brilho de esmalte e pontas
+  afinando (`y1/r3/r2`), **tijolo** vermelho escuro com a fila de furos (`r2/r1/r0`). Quebrado: duas metades em V + lascas + pó em
+  bolinhas (pó do tijolo `r3`); nada cortante. Entrada da pilha nova: cai 6 → 2 → 0 px com poeirinha nos blocos.
+- **Público:** os 4 passantes da Panfletagem (mesmas roupas) + menino, tiozinho e rapaz, em 7 vagas em semicírculo (pés de y 256 a 298,
+  os da direita espelhados). Ações: olhando (cada um com o seu jeito), aplaudindo, "uuuh" (mãos na cabeça), filmando (celular deitado,
+  ponto `r2` piscando). Ninguém sente dor, ninguém cai.
+- **O vulto:** moletom **cinza-chumbo** (`d2/g0/g1`, não preto: preto chapado de dia chamaria o olho), capuz com as **orelhas de gato
+  costuradas** do recorte (largas, baixas, costura `g2`), **sem a faixa** (à paisana), rosto na sombra (`d1`), só o queixo. Não reage a nada.
+  **Ajuste da revisão (2026-12-05): esconder, não mostrar.** O vulto é achado, não visto:
+  - **~90% do público** (está mais ao fundo): membros e pontos da pose x0,9 e capuz **redesenhado** em 12x12 (`HOOD_34_LONGE`), nunca
+    escala borrada. Mesmo quadro 48x76 e pivô 24,71. Moletom **fechado** (sem pele no peito) e **calça escura** igual à da moça: se uma
+    fresta de perna aparecer entre os dois da frente, some na calça dela.
+  - **Atrás de duas pessoas:** pés em (440,255), entre a moça (r3, 430,266) e o tiozinho (r2, 450,274), que ficam **ombro a ombro**
+    (20 px) para formar a parede. Só o capuz e a linha dos ombros aparecem, no máximo ~6 px (meia cabeça) acima das cabeças vizinhas.
+  - **Longe da barra:** x 440 = 106 px da borda direita da barra (334). Fora do centro da tela, onde o olho fica a partida inteira.
+  - Desenhado **antes** de todo o público: z = y dos pés (255) menor que todas as vagas (o estudante c1 foi de 254 para 256 por isso).
+  - **Sem legenda em cima dele**: a única dica é a fala do Osmar. Teste do "achar" em `_vulto_x2.png` (antes / sem / com).
+  - Regra: mexer em r3, r2 ou no vulto desfaz o esconderijo; conferir de novo na prancha (e nas ações "uuuh", que abrem os braços).
+- **Barra de força (sugestão para o UI/UX):** vertical 26x168 em (314,150), à direita da pilha; faixa verde `gr2` com borda `gr3`, resto
+  neutro (`g0`/`g1`, nunca vermelho), ponteiro ouro `y1` com linha branca.
+- **Placeholder / precisa de pixel artist:** cenário por blocos e elipses (à mão: copas com volume, prédios com história, textura das
+  placas); a quebra é feita por colunas deslocadas (à mão: lascas com forma, pó com volume, farpas da madeira); o público usa o rig da
+  sala (à mão: palmas com borrão de movimento, rostos com mais expressão, o celular com a tela). Tamanhos, pivôs e pontos fixos.

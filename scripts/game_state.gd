@@ -87,9 +87,9 @@ signal honra_mudou(honor: int)  # saldo de Honra mudou (fim de campanha por vont
 signal hall_mudou()  # nó do hall comprado ou carga do save
 signal previa_falta_pronta(texto: String)  # a linha "FALTA ~N DE ATRIBUTO" da prévia ficou pronta (calculada em segundo plano)
 
-# Fase 7a2 (Treino fora de hora): convite do seu Osmar, Choque e Panfletagem (contrato: docs/codigo/mapa.md)
-signal convite_mudou(tipo: String)  # o balão do convite apareceu ("spar" | "flyers") ou sumiu/escondeu ("")
-signal treino_fora_mudou(estado: String)  # o jogador foi para o minigame ("spar" | "flyers") ou voltou para a sala ("")
+# Fase 7a2 (Treino fora de hora): convite do seu Osmar, Choque e Demonstração (contrato: docs/codigo/mapa.md)
+signal convite_mudou(tipo: String)  # o balão do convite apareceu ("spar" | "demo") ou sumiu/escondeu ("")
+signal treino_fora_mudou(estado: String)  # o jogador foi para o minigame ("spar" | "demo") ou voltou para a sala ("")
 signal aquecido_mudou(ativo: bool)  # AQUECIDO guardado ou gasto (ícone perto do HUD da luta)
 
 # Ronda Noturna do Gato Preto (contrato: docs/codigo/mapa.md)
@@ -280,9 +280,9 @@ var _falta_chave_atual := ""
 
 # Fase 7a2: treino fora de hora
 var minigames: MinigamesData  # data/minigames.json (vazio = sem convites)
-var convite: Dictionary = {}  # career.training_invite: {room_s, next_at, open, open_since, last, warm}
-var treino_fora := ""  # "" | "spar" | "flyers": o jogador está no minigame (sala_ativa falso, só a equipe produz). Não vai para o save
-var _treino_jogo = null  # ChoqueLogica | PanfletoLogica em andamento
+var convite: Dictionary = {}  # career.training_invite: {room_s, next_at, open, open_since, last, warm, streak, offered}
+var treino_fora := ""  # "" | "spar" | "demo": o jogador está no minigame (sala_ativa falso, só a equipe produz). Não vai para o save
+var _treino_jogo = null  # ChoqueLogica | DemoLogica em andamento
 var _treino_premio: Dictionary = {}
 var _treino_fim_t := 0.0
 var _convite_vis := ""
@@ -1176,13 +1176,13 @@ func aplicar_save(estado: Dictionary) -> void: _save.aplicar_save(estado)
 func _emitir_tudo(pedir_arte: bool = true) -> void: _save._emitir_tudo(pedir_arte)
 
 # ===== Repasses para scripts/estado/treino_fora.gd (7a2) =====
-## Tipo do convite que a UI desenha agora ("" = nenhum balão): "spar" (Choque) | "flyers" (Panfletagem).
+## Tipo do convite que a UI desenha agora ("" = nenhum balão): "spar" (Choque) | "demo" (Demonstração).
 func convite_visivel() -> String: return _treino.convite_visivel()
 ## {kind, restante_s, proximo_em_s} do balão visível; {} sem balão.
 func convite_info() -> Dictionary: return _treino.convite_info()
-## Clicou em IR: consome o convite, salva e abre o minigame. {kind, art, level, variant, rumor_text, countdown_s, duration_s} ({} sem convite).
+## Clicou em IR: consome o convite, salva e abre o minigame. {kind, art, level, variant, rumor_text, rumor_crowd, countdown_s, duration_s} ({} sem convite).
 func convite_ir() -> Dictionary: return _treino.convite_ir()
-## O minigame em andamento (ChoqueLogica | PanfletoLogica) ou null; o tick do GameState faz o tempo passar.
+## O minigame em andamento (ChoqueLogica | DemoLogica) ou null; o tick do GameState faz o tempo passar.
 func treino_jogo() -> Variant: return _treino.treino_jogo()
 ## Fim do jogo ou SAIR: aplica e salva o prêmio e o devolve (chamar de novo devolve o mesmo).
 func treino_concluir() -> Dictionary: return _treino.treino_concluir()
@@ -1190,6 +1190,12 @@ func treino_concluir() -> Dictionary: return _treino.treino_concluir()
 func treino_voltar() -> void: _treino.treino_voltar()
 ## Nível do minigame agora (índice da escada, 0 a 5).
 func nivel_treino() -> int: return _treino.nivel_treino()
+## P2c: partidas já jogadas (fim ou SAIR) deste minigame na vida do save (1ª vez mais lenta).
+func partidas_jogadas(kind: String) -> int: return _treino.partidas_jogadas(kind)
+## P2c: regra pura do sorteio do convite (eleg na ordem do data, último oferecido, seguidos, AQUECIDO guardado, u em [0,1)).
+func convite_sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -> String: return _treino.sortear(eleg, ultimo, seguidos, warm, u)
+## P2c: semente do sorteio = seed_a x campanha + seed_b x convites oferecidos + seed_c.
+func convite_semente(campanha: int, oferecidos: int) -> int: return _treino.semente_convite(campanha, oferecidos)
 ## AQUECIDO guardado para a próxima luta.
 func aquecido() -> bool: return _treino.aquecido()
 ## Fator dos atributos na luta (1,03 com AQUECIDO, senão 1).

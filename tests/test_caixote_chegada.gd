@@ -34,3 +34,5 @@ func rodar_testes() -> void:
 	sala.queue_free()
 	await process_frame
 	await process_frame  # tweens e timers da sala soltam os recursos antes do fim (evita "resources still in use at exit")
+	# O servidor de áudio (outra thread) solta o playback da moedinha só no próximo ciclo de mixagem.
+	await create_timer(0.4).timeout

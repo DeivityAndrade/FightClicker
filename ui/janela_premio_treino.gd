@@ -1,9 +1,9 @@
 class_name JanelaPremioTreino
 extends JanelaBase
-## Fase 7a2: tela de prêmio do treino fora de hora (Choque ou Panfletagem). Grande e sem pressa: não tem tempo mínimo na lógica,
+## Fase 7a2: tela de prêmio do treino fora de hora (Choque ou Demonstração). Grande e sem pressa: não tem tempo mínimo na lógica,
 ## só um respiro de 0,5 s contra o clique dobrado de quem estava martelando o botão quando o tempo acabou.
 ## Choque: VENCEU!/NÃO DEU/EMPATE, placar, "+N FORÇA +N AGILIDADE +N RESISTÊNCIA" e a linha do AQUECIDO.
-## Panfletagem: "N DE 10" aceitos e "+N FAMA". Só lê o prêmio que o GameState devolveu em `treino_concluir()`.
+## Demonstração: título pela pilha, "N QUEBRADOS", "+N FAMA" e a nota. Só lê o prêmio que o GameState devolveu em `treino_concluir()`.
 
 signal voltar_pedido
 
@@ -12,12 +12,12 @@ const RESPIRO := 0.5
 var _t := 0.0
 
 
-## `premio` = o que `GameState.treino_concluir()` devolveu; `meta` = aceitos para o prêmio cheio (Panfletagem).
-func abrir_com(premio: Dictionary, meta: int = 10) -> void:
+## `premio` = o que `GameState.treino_concluir()` devolveu; `meta` = acertos para o prêmio cheio (Demonstração).
+func abrir_com(premio: Dictionary, meta: int = 11) -> void:
 	if str(premio.get("kind", "")) == "spar":
 		_montar_choque(premio)
 	else:
-		_montar_panfleto(premio, meta)
+		_montar_demo(premio, meta)
 	animar_entrada()
 
 
@@ -91,18 +91,36 @@ func _montar_choque(p: Dictionary) -> void:
 	_botao_voltar(y + 8.0)
 
 
-func _montar_panfleto(p: Dictionary, meta: int) -> void:
-	var altura := 36.0 + 12.0 + 8.0 + 12.0 + 28.0 + 8.0 + 28.0 + 12.0
-	var y := _moldura(altura, "neutral", UiTema.txt("flyers_reward_title", "RUA CUMPRIDA"), UiTema.WHITE, 2)
-	rotulo_c(UiTema.txt("flyers_name", "PANFLETAGEM"), UiTema.CREAM, y)
+func _montar_demo(p: Dictionary, _meta: int) -> void:
+	var acertos := int(p.get("acertos", 0))
+	var titulo_chave := "demo_reward_title"
+	var cor_t := UiTema.WHITE
+	match str(p.get("titulo", "")):
+		"zero":
+			titulo_chave = "demo_reward_title_zero"
+			cor_t = UiTema.G3
+		"brick":
+			titulo_chave = "demo_reward_title_brick"
+			cor_t = UiTema.Y2
+	var nota := UiTema.txt("demo_reward_note_zero", "") if acertos == 0 else _item_nota()
+	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 28.0 + 8.0 + 12.0 + 8.0 + 28.0
+	var y := _moldura(altura, "victory" if str(p.get("titulo", "")) == "brick" else "neutral", UiTema.txt(titulo_chave, "PRAÇA CUMPRIDA"), cor_t, 2)
+	rotulo_c(UiTema.txt("demo_name", "DEMONSTRAÇÃO"), UiTema.CREAM, y)
 	y += 12.0
-	rotulo_c(UiTema.txt("flyers_count", "{n} DE {goal}", {"n": int(p.get("aceitos", 0)), "goal": meta}), UiTema.G3, y)
+	rotulo_c(UiTema.txt("demo_result_line", "{n} QUEBRADOS", {"n": acertos}), UiTema.WHITE, y)
 	y += 12.0
 	divisor(188, y, 264)
 	y += 8.0
-	_linha_icone_centrada("icon_fame_16", UiTema.txt("flyers_reward_fame", "+{n} FAMA", {"n": int(p.get("fama", 0))}), UiTema.COL_FAME, y, 16.0, 2)
+	_linha_icone_centrada("icon_fame_16", UiTema.txt("demo_reward_fame", "+{n} FAMA", {"n": int(p.get("fama", 0))}), UiTema.COL_FAME, y, 16.0, 2)
 	y += 28.0
+	rotulo_c(nota, UiTema.G2, y)
+	y += 12.0
 	_botao_voltar(y + 8.0)
+
+
+func _item_nota() -> String:
+	var lista: Array = GameState.lista_ui("demo_reward_note")
+	return "" if lista.is_empty() else str(lista[0])
 
 
 ## Texto de uma linha centralizado na janela (escala 1).
