@@ -45,7 +45,23 @@ def carregar():
         return json.load(fh)
 
 
+# Panfletagem: saiu do data/minigames.json no Polimento 2c (trocada pela Demonstracao). Fica aqui como REFERENCIA HISTORICA
+# (valores exatos do jogo antes do P2c, commit 989d438^), para este simulador e os que o reaproveitam (polimento2c_sim:
+# comparacao de FAMA e corrida do teto) continuarem rodando.
+FLYERS_HIST = {
+    "countdown_s": 2.0, "duration_s": 30.0, "goal": 10, "give_cooldown_s": 0.35, "miss_cooldown_s": 0.8, "miss_penalty": 0.5,
+    "cross_s": 4.5,
+    "levels": [{"spawn_s": 0.85, "interested": 0.42, "tell_s": 1.8, "false_tell": 0.0},
+               {"spawn_s": 0.8, "interested": 0.4, "tell_s": 1.6, "false_tell": 0.05},
+               {"spawn_s": 0.75, "interested": 0.38, "tell_s": 1.5, "false_tell": 0.1},
+               {"spawn_s": 0.7, "interested": 0.36, "tell_s": 1.4, "false_tell": 0.15},
+               {"spawn_s": 0.68, "interested": 0.35, "tell_s": 1.3, "false_tell": 0.2},
+               {"spawn_s": 0.65, "interested": 0.34, "tell_s": 1.2, "false_tell": 0.25}],
+    "reward": {"fame_share": 0.25, "min_fame": 5, "floor": 0.25},
+}
+
 MG = carregar()
+MG.setdefault("flyers", copy.deepcopy(FLYERS_HIST))
 if os.environ.get("SIM_WARM"):
     MG["spar"]["warm"]["attr_bonus"] = float(os.environ["SIM_WARM"])
 if os.environ.get("SIM_SPARMAX"):

@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"_doc": "Fase 7a2 (Treino fora de hora). Dono dos valores: Designer (docs/fases/fase7a2-design.md). Convite do seu Osmar, Choque (sparring, variantes boxing/bjj), Panfletagem e a semente do Gato Preto. Tempos em segundos. 'Segundos de sala' = tempo com sala_ativa() (30 s = 1 dia de campanha). Nada daqui usa os sorteios rng/_rng_evento/_rng_fala/_rng_sucessao: o minigame tem o seu (_rng_treino).",
+	"_doc": "Treino fora de hora (fase 7a2; Demonstração e sorteio do convite no Polimento 2c). Dono dos valores: Designer (docs/fases/fase7a2-design.md e docs/fases/polimento2c-design.md). Convite do seu Osmar (sorteado entre os minigames liberados, invite.draw), Choque (sparring, variantes boxing/bjj), Demonstração na praça (demo) e a semente do Gato Preto. Tempos em segundos. 'Segundos de sala' = tempo com sala_ativa() (30 s = 1 dia de campanha). Nada daqui usa os sorteios rng/_rng_evento/_rng_fala/_rng_sucessao: o minigame tem o seu (_rng_treino).",
 
 	"invite": {
 		"_doc": "Design §2. O relógio do convite só anda com a sala ativa e o Osmar desenhado no local. Convite aberto some sozinho depois de visible_s de sala. O próximo aparece interval_s de sala depois do aparecimento do anterior (aceito ou não). Não acumula.",
@@ -91,7 +91,7 @@
 		"zone_hi": 0.95,
 		"centers_drawn": 64,
 		"_doc_first_plank": "A 1ª tábua (enquanto não houver acerto) é sempre esta, em qualquer nível: faixa larga e ponteiro lento.",
-		"first_plank": { "center": 0.70, "width": 0.30, "fill_s": 1.95 },
+		"first_plank": { "center": 0.70, "width": 0.44, "fill_s": 1.95 },
 		"first_time": { "slow_mult": 1.25 },
 		"_doc_piles": "Uma linha por pilha, na ordem; acertos >= tamanho da lista = a última. width = largura da faixa (0 a 1 da barra) antes do width_mult do nível.",
 		"piles": [

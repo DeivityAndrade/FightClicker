@@ -4,9 +4,12 @@ Designer de Jogo, 2026-12-05. Base: `polimento2-escopo.md` (regras gerais, P2c, 
 **sorteio**, mesmo número de convites), `docs/propostas/minigames-novos-ideias.md`, `fase7a2-design.md` (convite, Panfletagem, teto),
 `polimento2c-textos.md` (Roteirista: nomes e chaves usados aqui).
 Dados já gravados em **`data/minigames.json`**: bloco `demo`, `invite.draw`, `invite.kinds.demo`, `invite.choice = "draw"` e o
-`black_cat_seed.rumor` apontando para a Demonstração. Os blocos `flyers` e `invite.kinds.flyers` ficam **só até o Programador tirar a
-Panfletagem do código** (o código de hoje ainda os lê; tirar antes quebraria a Panfletagem e os testes).
-Simulador: **`tools/sim/polimento2c_sim.py`** (`demo`, `primeira`, `sorteio`, `casos`, `teto`). Nenhuma lógica de jogo escrita.
+`black_cat_seed.rumor` apontando para a Demonstração. Os blocos `flyers` e `invite.kinds.flyers` **já saíram do JSON** (o Programador
+tirou a Panfletagem do código); os números dela ficam só no simulador, como referência histórica (`tools/sim/fase7a2_sim.py`,
+`FLYERS_HIST`, valores exatos de antes do P2c), para a comparação de FAMA e a corrida do teto.
+Simulador: **`tools/sim/polimento2c_sim.py`** (`demo`, `primeira`, `reacao`, `sorteio`, `casos`, `teto`). Nenhuma lógica de jogo escrita.
+**Revisão pós-QA (2026-12-05, B1/B2):** 1ª tábua alargada de 0,30 para **0,44** (§2.4, §2.6, §7); o simulador volta a rodar todas as
+seções no repositório.
 
 ## 0. Em uma frase
 O Osmar chama para uma **demonstração na praça, de dia**: a escola quebra tábuas na calçada para chamar aluno. **Segure** o clique e
@@ -52,7 +55,7 @@ Gato Preto que a Panfletagem dava).
 ### 2.2 A pilha (`demo.piles`, uma linha por acerto já feito)
 | Acertos já feitos | Pilha | Largura da faixa (antes do nível) |
 |---|---|---|
-| 0 | 1 tábua (**1ª tábua**, regra própria, §2.4) | 0,30 (`first_plank.width`) |
+| 0 | 1 tábua (**1ª tábua**, regra própria, §2.4) | 0,44 (`first_plank.width`; a linha 0 do `piles` só dá o desenho) |
 | 1 | 2 tábuas | 0,26 |
 | 2 | 3 tábuas | 0,23 |
 | 3 | 1 telha | 0,20 |
@@ -79,12 +82,15 @@ width_mult` do nível. Errar não derruba a pilha: tenta de novo a mesma. A pilh
 | 4 | 1,30 s | 0,84 |
 | 5 | 1,25 s | 0,80 |
 
-- **1ª tábua de toda partida** (`acertos == 0`, inclusive se errou e tenta de novo): sempre **centro 0,70, largura 0,30, `fill_s` 1,95 s**,
-  em qualquer nível (`first_plank`). Faixa de 0,55 a 0,85 = **0,59 s** de janela; o ponteiro leva 1,07 s para chegar nela.
+- **1ª tábua de toda partida** (`acertos == 0`, inclusive se errou e tenta de novo): sempre **centro 0,70, largura 0,44, `fill_s` 1,95 s**,
+  em qualquer nível (`first_plank`). Faixa de 0,48 a 0,92 = **0,86 s** de janela; o ponteiro leva 0,94 s para chegar nela.
 - **1ª partida da vida** (`permanent.minigames_played.demo == 0`, §5): todo `fill_s` × **1,25** (`first_time.slow_mult`), a 1ª tábua
-  inclusive (2,44 s; janela de 0,73 s).
-- Por que a 1ª tábua não depende do nível: o critério 1 é "acerta a 1ª tábua na 1ª tentativa só com a frase". Medido (§2.5): **97,7%**
-  do novato acerta, em qualquer nível.
+  inclusive (2,44 s; janela de 1,07 s).
+- Por que a 1ª tábua não depende do nível: o critério 1 é "acerta a 1ª tábua na 1ª tentativa só com a frase". Medido (§2.5 e §2.6):
+  **99,9%** do novato e **100%** de quem mira no centro e só reage (0,25 s), em qualquer nível.
+- Por que 0,44 e não 0,30 (QA, B2): quem mira no centro e solta **depois** de ver o ponteiro chegar fica sempre atrasado em
+  `reação / fill` da barra (0,25 / 1,95 = 0,128). Com ±0,08 de erro, o pior solta em centro + 0,21: a metade da faixa precisa ser ≥ 0,21.
+  Mexi só na largura (centro e velocidade iguais), o que muda o menor número de casos de teste.
 
 ### 2.5 Medido (`polimento2c_sim.py demo` e `primeira`, 300 partidas por célula; 1.000 jogadores na 1ª tábua)
 Robôs: o jogador mira o meio da faixa e solta com um erro de tempo (desvio padrão σ). **parado** (não aperta), **afobado** (aperta e
@@ -96,17 +102,31 @@ Acertos (média) / erros / nota (% do prêmio máximo); entre parênteses, a not
 |---|---|---|---|---|
 | parado | 0 / 0 / 25% (25%) | 0 / 0 / 25% (25%) | 0 / 0 / 25% (25%) | 0 / 0 / 25% (25%) |
 | afobado | 0 / 18,5 / 25% (26%) | 0 / 18,5 / 25% (25%) | 0 / 18,5 / 25% (25%) | 0 / 18,5 / 25% (25%) |
-| distraído | 6,1 / 3,7 / 66% (54%) | 5,7 / 4,2 / 64% (52%) | 5,6 / 4,4 / 63% (50%) | 5,2 / 4,9 / 60% (48%) |
-| **médio** | 8,5 / 2,7 / **83%** (79%) | 8,3 / 3,3 / **81%** (79%) | 8,1 / 3,6 / **80%** (77%) | 7,6 / 4,3 / **77%** (75%) |
+| distraído | 6,1 / 3,6 / 67% (54%) | 5,8 / 4,1 / 64% (52%) | 5,6 / 4,3 / 63% (50%) | 5,2 / 4,9 / 61% (48%) |
+| **médio** | 8,6 / 2,7 / **83%** (79%) | 8,3 / 3,2 / **82%** (79%) | 8,1 / 3,6 / **80%** (77%) | 7,7 / 4,3 / **77%** (75%) |
 | bom | 10,9 / 1,1 / 97% (94%) | 10,7 / 1,7 / 96% (94%) | 10,6 / 2,0 / 95% (94%) | 10,2 / 2,8 / 93% (94%) |
 | perfeito | 12,9 / 0 / 100% (97%) | 13,0 / 0 / 100% (97%) | 13,2 / 0 / 100% (98%) | 13,9 / 0 / 100% (98%) |
 (~10 a 14 tentativas em 30 s. O perfeito passa da meta: a nota trava em 100%.)
 
-**1ª tábua na 1ª tentativa, na 1ª partida da vida:** novato **97,7%**, médio 94,0%, distraído 83,9% (os 16% são o "solta a esmo" do
-robô), iguais nos níveis 0, 2 e 5. **Critério 1 do escopo: cumpre no design** (o QA confirma com gente).
+**1ª tábua na 1ª tentativa, na 1ª partida da vida:** novato **99,9%** (era 97,7% com 0,30), médio 95,9% (94,0%), distraído 89,1%
+(83,9%; os ~11% são o "solta a esmo" do robô), iguais nos níveis 0, 2 e 5. **Critério 1 do escopo: cumpre no design** (o dono confirma).
 
 Leitura: o **erro do afobado não paga** (0 acertos), **o médio e o bom ficam na Panfletagem** (+1 a +4 pontos de nota) e o
 **distraído ganha +12** pontos: é de propósito, era quem a Panfletagem castigava por não entender o sinal (a queixa do dono).
+
+### 2.6 1ª tábua no modelo do QA (`polimento2c_sim.py reacao`, 20.000 jogadores por linha; = `tests/qa_p2c_primeira.gd`)
+Reação fixa, erro uniforme de ±0,08 na barra. **A** = mira no centro e solta a reação depois de ver o ponteiro chegar (atraso puro);
+**B** = solta a reação depois de o ponteiro entrar no verde; **C** = compensa a reação e mira no centro.
+| Reação | Partida | Faixa 0,30 (antes): A | **Faixa 0,44 (agora): A** (tarde) | B | C |
+|---|---|---|---|---|---|
+| 0,25 s | 1ª vez da vida (fill 2,44 s) | 76,5% | **100%** (0%) | 100% | 100% |
+| 0,25 s | seguintes (fill 1,95 s) | 58,2% | **100%** (0%) | 100% | 100% |
+| 0,30 s | 1ª vez da vida | 64,2% | **100%** (0%) | 100% | 100% |
+| 0,30 s | seguintes | 41,6% | 87,0% (13,0%) | 100% | 100% |
+Meta do QA (A ≥ 90% com 0,25 s, na 1ª vez e depois): **cumpre com folga**. O simulador reproduz o QA (76,6% / 58,6% no Godot).
+Alternativas medidas (A, 0,25 s, seguintes): 0,40 → 90,2% (no limite); 0,42 → 96,5%; 0,40 com `fill_s` 2,20 → 100% (mas mexe em
+quase todos os casos D). Ninguém erra "cedo" no modelo A, e B/C seguem 100%: a faixa maior não deixa a 1ª tábua "sem jogo",
+porque é uma só por partida (a 2ª já cai para 0,26 × nível).
 
 ## 3. Prêmio: herda a Panfletagem
 ### 3.1 FAMA (mesma conta, mesmas chaves em `demo.reward`)
@@ -123,13 +143,13 @@ Os dois duram o mesmo (2 s + 30 s + a tela de prêmio), então FAMA por minuto =
 | Perfil | Demonstração | Panfletagem | Razão |
 |---|---|---|---|
 | parado / afobado | 5,7 | 5,7 | 1,00 |
-| distraído | 13,8 | 10,9 | 1,26 |
-| **médio** (a régua) | **17,4** | **16,9** | **1,03** |
+| distraído | 13,8 | 10,9 | 1,27 |
+| **médio** (a régua) | **17,5** | **16,9** | **1,03** |
 | bom | 20,9 | 20,8 | 1,00 |
 | perfeito (o do teto) | 22,2 | 21,7 | 1,02 |
 | média dos 4 que jogam | | | 1,08 |
-**Cumpre (±10%)** no jogador médio, no bom, no máximo e na média dos quatro que jogam. A única linha fora é o distraído (+26%),
-explicada acima. Alavanca: `demo.goal` (11 → 12 baixa todos ~5%).
+**Cumpre (±10%)** no jogador médio, no bom, no máximo e na média dos quatro que jogam. A única linha fora é o distraído (+27%; era
++26% com a 1ª tábua de 0,30), explicada acima: é de propósito. A 1ª tábua mais larga quase não mexe na FAMA (é 1 tábua por partida). Alavanca: `demo.goal` (11 → 12 baixa todos ~5%).
 
 **Consequência a registrar (não é do critério):** com o sorteio a Demonstração sai em ~50–56% dos convites, contra ~35% da Panfletagem
 hoje (7a2 §8.4: Choque ~9, Panfletagem 3–5 em 8 campanhas). Quem vai em tudo junta **mais FAMA por campanha** (~1,5×), o que somava
@@ -170,6 +190,12 @@ Quando o convite vai abrir (mesmo instante de hoje):
 6. Grava `last` = escolhido, `streak` = `streak + 1` se igual ao anterior, senão 1, e `offered += 1`.
 - **Por que essa semente:** o sorteio não toca em `rng`, `_rng_evento`, `_rng_fala`, `_rng_sucessao` nem `_rng_treino` (a foto não
   muda; §7), é **reproduzível** (fechar e abrir o jogo dá o mesmo convite: sem "recarregar para trocar") e testável.
+- **Ordem 2 antes de 3, de propósito (observação do QA, caso S8):** com AQUECIDO guardado, o Choque ainda sai 1 vez a cada 3 (depois
+  de 2 Demonstrações seguidas), porque "nunca 3 iguais" vence "quem dá AQUECIDO sai". **O AQUECIDO não acumula** (conferido em
+  `treino_fora.gd` `_premio_spar`: é um `bool`; vencer o Choque com ele guardado só devolve `aquecido_ja`, "AQUECIDO JÁ GUARDADO",
+  sem bônus a mais). Esse Choque é só um convite a mais: rende o treino de atributos de sempre (já medido no teto, §8) e nenhum
+  AQUECIDO extra. **A regra fica:** sem ela, quem guarda o AQUECIDO e não luta veria só Demonstração para sempre, e a frase do
+  escopo ("AQUECIDO não acumula, 1 por luta") continua valendo.
 - Ignorado ou aceito, conta igual (como o "último oferecido" de hoje).
 - O 1º convite da campanha também é sorteado (hoje era sempre o Choque).
 
@@ -217,7 +243,7 @@ minigame (= escada), e o terceiro não repete a fala.
 | `invite` | `choice` = `"draw"`; `kinds.demo` = `{requires_art false, requires_milestone "garage_saved"}` | — |
 | `invite.draw` | `last_mult` 0,5; `max_repeat` 2; `warm_excludes` true; `seed_a/b/c` 1000003/7919/17; `kinds.{spar,demo}.{weight, gives_warm}` | last_mult 0–1; max_repeat 1–9; weight 0–100; ausente = estes padrões |
 | `demo` | `countdown_s` 2; `duration_s` 30; `goal` 11; `hit_s` 1,0; `miss_s` 1,2; `center_min/max` 0,55/0,85; `zone_lo/hi` 0,30/0,95; `centers_drawn` 64 | tempos 0–120; goal 1–99; 0 ≤ zone_lo < zone_hi ≤ 1; centers_drawn 1–999 |
-| `demo.first_plank` | `center` 0,70; `width` 0,30; `fill_s` 1,95 | width 0,01–1; fill_s 0,1–10 |
+| `demo.first_plank` | `center` 0,70; `width` **0,44** (era 0,30; QA B2); `fill_s` 1,95 | width 0,01–1; fill_s 0,1–10 |
 | `demo.first_time` | `slow_mult` 1,25 | 1–5 |
 | `demo.piles[]` | 9 linhas `{material: plank\|tile\|brick, count 1–3, width}` | ≥ 1 linha; width 0,01–1. A linha 0 é desenhada, mas a faixa dela vem do `first_plank` |
 | `demo.levels[]` | 6 linhas `{fill_s, width_mult}` | fill_s 0,1–10; width_mult 0,1–2 |
@@ -258,17 +284,19 @@ Montagem comum: `DemoLogica.new(demo, nivel, rng, primeira_vez, centros)` com `c
 |---|---|---|
 | D1 | nível 0, nada | fim aos 30 s; acertos 0, erros 0, nota 0,25; FAMA Dudu (10) = **1**, Kid (200) = **13** |
 | D2 | `apertar()` no passo 0 e nunca solta | 1º TARDE aos **1,96 s** de jogo (1ª tábua, fill 1,95), 2º aos 5,12 s; no fim **9 erros, todos TARDE**, 0 acertos |
-| D3 | nível 0: `apertar` no 101, `soltar` no 169 | p = 68 × 0,02 / 1,95 = **0,6974** ∈ [0,55; 0,85] → **acerto** (1ª tábua); nota **0,3182**; FAMA Kid **16** |
-| D4 | nível 0: `apertar` no 101, `soltar` no 150 | p = 0,5026 → **CEDO** |
-| D5 | nível 0: `apertar` no 101, `soltar` no 191 | p = 0,9231 → **TARDE** |
+| D3 | nível 0: `apertar` no 101, `soltar` no 169 | p = 68 × 0,02 / 1,95 = **0,6974** ∈ [0,48; 0,92] → **acerto** (1ª tábua); nota **0,3182**; FAMA Kid **16** |
+| D4 | nível 0: `apertar` no 101, `soltar` no **147** | p = 46 × 0,02 / 1,95 = **0,4718** → **CEDO** (no 148, p = 0,4821, já é acerto; o antigo 150, p = 0,5026, agora é acerto) |
+| D5 | nível 0: `apertar` no 101, `soltar` no 191 | p = 0,9231 → **TARDE** (no 190, p = 0,9128, é acerto) |
 | D6 | D3 e depois `apertar` no 225, `soltar` no 283 | 2ª tentativa: faixa **0,67–0,93** (centro `centros[1]` 0,80, largura 0,26), fill 1,50; p = 58 × 0,02 / 1,5 = 0,7733 → **acerto**; a 3ª faixa é **0,535–0,765** (centro 0,65, largura 0,23) |
 | D7 | D3 e `apertar` no 200 (durante o golpe), sem soltar | a pausa acaba aos 2,38 s e já carrega a 2ª pilha; 1º TARDE aos **3,88 s**; no fim 1 acerto e **10 TARDE** |
 | D8 | D3 e `sair()` no 300 | `saiu` true, acertos 1, nota 0,3182 (leva o que fez) |
 | D9 | `sair()` no 10 (na contagem) | `saiu` true, nota 0,25 (piso) |
-| D10 | nível 5, sem entradas | a 1ª faixa é **0,55–0,85** e fill **1,95** (a 1ª tábua não depende do nível) |
+| D10 | nível 5, sem entradas | a 1ª faixa é **0,48–0,92** e fill **1,95** (a 1ª tábua não depende do nível) |
 | D11 | nível 0, `primeira_vez` true | fill da 1ª tábua **2,4375**; das outras `1,50 × 1,25` |
 | D12 | nível 5, 2ª pilha (1 acerto) com centro 0,80 | largura 0,26 × 0,80 = 0,208 → faixa 0,696–0,904, fill 1,25 |
-| D13 | 1ª tábua com centro forçado 0,90 (teste da borda; `first_plank.center` 0,90 só no teste) | z1 recortado em `zone_hi` **0,95** |
+| D13 | 1ª tábua com centro forçado 0,90 (teste da borda; `first_plank.center` 0,90 só no teste) | z0 **0,68**, z1 recortado em `zone_hi` **0,95** |
+Mudaram na revisão pós-QA (1ª tábua 0,30 → 0,44): **D3** (só o intervalo do texto), **D4** (passo 150 → 147), **D10** e **D13** (faixas).
+D1, D2, D5–D9, D11, D12, FAMA e sorteio não mudam (centro e velocidade da 1ª tábua são os mesmos).
 
 FAMA (`fama(prize)` com `acertos`): (10, 0) = 1; (10, 11) = 5; (60, 3) = 7; (120, 8) = 24; (200, 0) = 13; (200, 5) = 30; (200, 11) = 50; (200, 14) = 50.
 
@@ -308,6 +336,8 @@ CENTRO 1/0 (24 linhas), as 5 variantes da 2a (`base`, `so_7a2`, `so_regiao`, `tu
 O sorteio sobe o pior trecho em +0,3 ponto: sem a regra "o 1º é o Choque" e com o "nunca 3 iguais" vencendo o AQUECIDO, o Choque sai
 um pouco mais em alguns trechos do meio da carreira. Folga de 1,6 ponto para a P2d–P2f (que somam AQUECIDO e treino da arte; o 1º
 corte, se passar, é o treino por partida, como diz o escopo). Não há ajuste de dados nesta subfase.
+**Revisão pós-QA:** a 1ª tábua mais larga não entra no teto (a Demonstração só dá FAMA, que não mexe nos dias): continua **8,4%**
+(o QA confirmou 8,4% numa cópia). A seção `teto` volta a rodar no repositório (conferida com 1 jogador, Boxe 4/s, `so_7a2`).
 
 ## 9. `foto.gd`: quem ignora todos os convites
 **Foto idêntica à main**, sem mudar o `foto.gd`:
@@ -378,10 +408,12 @@ Nenhum [TXT:...] pendente.
 ## 13. Resumo
 - **Verbo:** segurar sobe o ponteiro (1,25–1,50 s de 0 a 1, conforme o nível); soltar na faixa verde quebra a pilha; cedo = "nem se
   mexeu", tarde = "bateu no ar", só custa 1,2 s. Pilha: 3 tábuas → 3 telhas → 3 tijolos, faixa de 0,26 a 0,12 da barra. 30 s; SAIR leva o feito.
-- **1ª tábua** sempre larga (0,30) e lenta (1,95 s; 2,44 s na 1ª vida): **97,7%** do novato acerta de primeira.
+- **1ª tábua** sempre larga (**0,44**, faixa 0,48–0,92) e lenta (1,95 s; 2,44 s na 1ª vida): **99,9%** do novato e **100%** de quem
+  mira no centro e só reage (0,25 s, ±0,08; modelo do QA), na 1ª vez e nas outras partidas.
 - **Prêmio:** FAMA com a conta da Panfletagem, meta 11; FAMA por minuto do jogador médio **+3%** (bom 0%, máximo +2%).
 - **Pista:** mesmo marco; vulto de capuz no público na 1ª Demonstração com o recorte visível; 91% no mesmo convite de hoje ou antes.
-- **Sorteio:** pesos iguais, último ×0,5, nunca 3 iguais, AQUECIDO tira quem dá AQUECIDO; semente própria e reproduzível.
+- **Sorteio:** pesos iguais, último ×0,5, nunca 3 iguais (vence o AQUECIDO, que não acumula), AQUECIDO tira quem dá AQUECIDO;
+  semente própria e reproduzível.
 - **Save v13:** `flyers` → `demo`; novos opcionais `streak`, `offered`, `minigames_played`. **Foto de quem ignora: idêntica.**
 - **Teto:** **8,4%** com 24 jogadores, tudo junto (hoje 8,1%); só os minigames 5,6%. Cumpre.
 

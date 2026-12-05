@@ -1,13 +1,14 @@
 """Simulacao do Polimento 2c (Demonstracao na praca, no lugar da Panfletagem) e do SORTEIO dos convites do seu Osmar.
 
 Design: docs/fases/polimento2c-design.md. Valores: data/minigames.json (blocos "demo" e "invite.draw").
-Reaproveita fase7a2_sim.py (Panfletagem, para comparar) e, no teto, a corrida inteira da 8b4 (fase8b4_sim -> 8b3 -> 8b2 -> 8b1 ->
+Reaproveita fase7a2_sim.py (Panfletagem, para comparar; os numeros dela ficam em fase7a2_sim.FLYERS_HIST desde que sairam do JSON) e, no teto, a corrida inteira da 8b4 (fase8b4_sim -> 8b3 -> 8b2 -> 8b1 ->
 ronda2a), trocando so a ESCOLHA do convite (alternar -> sorteio). A Demonstracao dura o mesmo que a Panfletagem e paga a FAMA pela
 mesma conta, entao no teto ela entra no lugar do "flyers" do simulador sem mudar mais nada.
 
 Rodar (nao ha python no PATH):
   "C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe" -I tools/sim/polimento2c_sim.py [secao ...]
-Secoes: demo (perfis x nivel, comparado com a Panfletagem), primeira (1a tabua na 1a tentativa), sorteio (regra pura),
+Secoes: demo (perfis x nivel, comparado com a Panfletagem), primeira (1a tabua na 1a tentativa), reacao (1a tabua no modelo
+        do QA: reacao 0,25/0,30 s, erro +-0,08; SIM_NR jogadores), sorteio (regra pura),
         teto (corrida inteira da 8b4, 24 jogadores; SIM_P2C_REGRA=sorteio|alterna), casos (imprime os casos exatos do design).
 Alavancas: SIM_ND (partidas por celula; 300), SIM_NF (jogadores do teto; 24), SIM_COMBOS, SIM_CPS, SIM_CTR_F, SIM_TETO_VARS.
 """
@@ -233,6 +234,44 @@ def sec_primeira(n):
         print("| %s | %s | %.1f |" % (p, " | ".join(cel), sum(x.acertos for x in r) / len(r)))
 
 
+def sec_reacao(n, reacoes=(0.25, 0.30)):
+    """Modelo do QA (tests/qa_p2c_primeira.gd): 1a tabua, reacao fixa, erro uniforme +-0,08 na barra.
+    A = mira no centro e solta 'reacao' depois de ver o ponteiro chegar (atraso puro); B = solta 'reacao' depois de o
+    ponteiro ENTRAR no verde; C = compensa a reacao e mira no centro. Meta do criterio 1: A >= 90% na 1a vez e depois."""
+    print("\n## 1a tabua, modelo do QA (erro uniforme +-0,08 na barra), %d jogadores por linha" % n)
+    print("| reacao | partida | faixa | fill | A centro+atraso (tarde / cedo) | B entrou+atraso | C compensa |")
+    print("|---|---|---|---|---|---|---|")
+    rng = random.Random(12345)
+    cent = [0.7] * 4
+    for reac in reacoes:
+        for primeira in (True, False):
+            res = {"A": 0, "B": 0, "C": 0, "tA": 0, "cA": 0}
+            j0 = Demo(0, cent, primeira)
+            for _ in range(n):
+                for modo in ("A", "B", "C"):
+                    j = Demo(0, cent, primeira)
+                    lead = reac / j.fill
+                    alvo = {"A": (j.z0 + j.z1) / 2 + lead, "B": j.z0 + lead, "C": (j.z0 + j.z1) / 2}[modo]
+                    alvo += rng.uniform(-0.08, 0.08)
+                    for _k in range(120):
+                        j.passo1()
+                    j.apertar()
+                    g = 0
+                    while j.p < alvo and j.fase != "fim" and g < 5000:
+                        j.passo1()
+                        g += 1
+                        if j.estado != "carregando":
+                            break
+                    j.soltar()
+                    if "acerto" in j.eventos:
+                        res[modo] += 1
+                    elif modo == "A":
+                        res["tA" if "tarde" in j.eventos else "cA"] += 1
+            print("| %.2f s | %s | %.2f-%.2f | %.4f s | %.1f%% (%.1f / %.1f) | %.1f%% | %.1f%% |" % (
+                reac, "1a vez da vida" if primeira else "seguintes", j0.z0, j0.z1, j0.fill, 100.0 * res["A"] / n,
+                100.0 * res["tA"] / n, 100.0 * res["cA"] / n, 100.0 * res["B"] / n, 100.0 * res["C"] / n), flush=True)
+
+
 # ---------------------------------------------------------------- sorteio
 def sortear(eleg, ultimo, seguidos, warm, u):
     """Regra pura (referencia exata do jogo). eleg: lista na ordem do data. u em [0, 1)."""
@@ -400,7 +439,7 @@ if os.environ.get("SIM_P2C_TETO") == "1":   # nos processos filhos (spawn) a reg
 
 
 def main():
-    secs = sys.argv[1:] or ["demo", "primeira", "sorteio", "casos"]
+    secs = sys.argv[1:] or ["demo", "primeira", "reacao", "sorteio", "casos"]
     n = int(os.environ.get("SIM_ND", "300"))
     if "demo" in secs:
         import fase7a2_sim as f72
@@ -408,6 +447,8 @@ def main():
         sec_demo(n)
     if "primeira" in secs:
         sec_primeira(1000)
+    if "reacao" in secs:
+        sec_reacao(int(os.environ.get("SIM_NR", "20000")))
     if "sorteio" in secs:
         sec_sorteio(20000)
     if "casos" in secs:
