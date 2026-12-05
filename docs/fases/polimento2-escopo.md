@@ -191,3 +191,11 @@ Pedidos novos:
 - P2a e P2b podem correr juntos e não mexem em número; o Designer desenha os minigames nesse meio-tempo.
 - Regra fixa: minigame opcional, tela própria, convite no mesmo ritmo, teto ≤ 10% com 24 jogadores, quem ignora = foto idêntica.
 - 7 decisões para o dono; as principais são o formato do Na Medida, a alternância dos convites e o botão de som.
+
+## Decisões do dono (2026-12-04)
+- Plano e ordem P2a → P2f: **aprovados**.
+- Na Medida: **3 trocas de 10 s**.
+- Convites (Choque, minigame da arte, Demonstração): **sorteio** (não revezar em ordem). O número de convites continua o de hoje.
+- **Som: NÃO entra no Polimento 2.** O dono quer o som numa tela de configurações mais adiante. Sai do P2a.
+- Saves do Ringue (4 pontos) e parceiro só com rosto/dificuldade por local: seguem a recomendação do Diretor.
+- P7 (27%): fica parado até o dono jogar.
