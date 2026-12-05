@@ -399,3 +399,11 @@ Listas com variação escolhem por índice determinístico, nunca pelo `_rng_fal
 - **Sorteio:** vagas. Choque e Aparador dividem a vaga do Choque; quem não é do Muay Thai sorteia **idêntico** à main; 14,9 convites/h de sala.
   A regra S8 fica e passa a valer por vaga.
 - **Save v13** sem campo novo; **foto de quem ignora: idêntica**. **Teto:** pior trecho **8,4%** com 24 jogadores, tudo junto (igual à P2c; Muay Thai 8,1%). Cumpre sem corte.
+
+## Decisões do dono (2026-12-05)
+- D1 cotovelo: **pose nova só no Aparador** (não vira golpe de luta).
+- D2 Aparador com **metade da vaga do Choque**.
+- D3 Osmar com um figurino e fundo do Choque em todos os locais: **aprovado**.
+- D4 meta 55: **aprovada**.
+- D5 clicar fora vale 0 e derruba o alvo: **aprovado**.
+- D6 só mouse: **aprovado**.
