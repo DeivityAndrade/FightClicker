@@ -99,6 +99,7 @@ func para_save() -> Dictionary:
 
 ## Aplica um estado lido do save (formato v7). Campo faltando ou inválido recebe o padrão.
 func aplicar_save(estado: Dictionary) -> void:
+	gs._luta._finalizar_motivo(false)  # BUG-1: a tarefa em segundo plano lê o estado; espera antes de trocá-lo
 	var c = estado.get("career", {})
 	if not (c is Dictionary):
 		c = {}

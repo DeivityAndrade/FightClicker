@@ -21,8 +21,22 @@ function Rodar([string[]]$argumentos) {
 	return $codigo
 }
 
-# Importa o projeto se o cache ainda não existe.
-if (-not (Test-Path (Join-Path $projeto ".godot\global_script_class_cache.cfg"))) {
+# Importa o projeto se o cache não existe OU se algum arquivo de assets/ é mais novo que o cache importado
+# (um PNG mudado ficava com o .ctex velho). A conferência é só uma leitura de datas: barata.
+$cacheClasses = Join-Path $projeto ".godot\global_script_class_cache.cfg"
+$pastaImportada = Join-Path $projeto ".godot\imported"
+$precisa = -not (Test-Path $cacheClasses) -or -not (Test-Path $pastaImportada)
+if (-not $precisa) {
+	$cacheMaisNovo = (Get-ChildItem $pastaImportada -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1).LastWriteTime
+	$assetMaisNovo = Get-ChildItem (Join-Path $projeto "assets") -Recurse -File |
+		Where-Object { $_.Extension -ne ".import" -and $_.Extension -ne ".uid" } |
+		Sort-Object LastWriteTime -Descending | Select-Object -First 1
+	if ($assetMaisNovo -and $assetMaisNovo.LastWriteTime -gt $cacheMaisNovo) {
+		Write-Host "Asset mais novo que o cache ($($assetMaisNovo.Name)): reimportando."
+		$precisa = $true
+	}
+}
+if ($precisa) {
 	Write-Host "Importando projeto..."
 	& $Godot --headless --path $projeto --import | Out-Null
 }
