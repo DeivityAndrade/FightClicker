@@ -93,6 +93,8 @@ func _init() -> void:
 	prancha_lutador(bg, piles, lut)
 	prancha_publico(bg, crowd)
 	prancha_vulto(bg, piles, crowd, lut)
+	if args.size() > 2:
+		prancha_arvore(load_img(args[2]), bg)
 	var f := FileAccess.open(OUT + "p2c_sprites.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(entradas, "\t"))
 	f.close()
@@ -220,10 +222,23 @@ func demo_bg() -> Image:
 		x += w + 2
 		i += 1
 	# copas das árvores da praça (fileira do fundo)
-	for k in 15:
-		var cx := -10 + k * 46 + int(hash01(k, 1, 7) * 18)
-		var cy := 136 + int(hash01(k, 2, 7) * 8)
-		copa(img, cx, cy, 22 + int(hash01(k, 3, 7) * 8), 15, k)
+	# cada árvore com altura, largura e número de tufos próprios; a mesma luz (de cima, da esquerda) da árvore grande
+	for k in 16:
+		var cx := -6 + k * 42 + int(hash01(k, 1, 7) * 16)
+		var hgt := 26 + int(hash01(k, 2, 7) * 20)
+		var wid := 15 + int(hash01(k, 3, 7) * 15)
+		var by := 150
+		L.R(img, cx - 2, by - hgt / 2 - 2, 4, hgt / 2 + 2, "ink")
+		L.R(img, cx - 1, by - hgt / 2 - 2, 2, hgt / 2 + 2, "br1")
+		L.P(img, cx - 1, by - hgt / 2 + 3, "br2")
+		var cl := []
+		var n := 4 + int(hash01(k, 4, 7) * 3)
+		for j in n:
+			var ox := (hash01(j, k, 81) - 0.5) * wid * 1.3
+			var oy := (hash01(j, k, 82) - 0.5) * hgt * 0.45
+			var r := wid * 0.40 + hash01(j, k, 83) * wid * 0.25
+			cl.append([cx + ox, by - 10 - hgt * 0.5 + oy, r, 0.55 if j < n / 2 else 0.0])
+		folhagem(img, cl, [], 100 + k, 0.06)
 	# canteiro e mureta no fundo da calçada
 	L.R(img, 0, 150, 640, 16, "gr1")
 	for xx in 640:
@@ -284,15 +299,134 @@ func nuvem(img: Image, cx: int, cy: int, s: int) -> void:
 			if xx >= 0 and xx < 640 and img.get_pixel(xx, y) == L.col("white") and img.get_pixel(xx, mini(y + 1, 359)) != L.col("white"):
 				img.set_pixel(xx, y, L.col("cream"))
 
-func copa(img: Image, cx: int, cy: int, rx: int, ry: int, seed: int) -> void:
-	L.R(img, cx - 1, cy, 3, 16, "br1")
-	L.ellipse(img, cx, cy, rx + 1, ry + 1, "ink")
-	L.ellipse(img, cx, cy, rx, ry, "gr1")
-	L.ellipse(img, cx - 3, cy - 3, rx - 4, ry - 4, "gr2")
-	for k in 9:
-		var ox := int((hash01(k, seed, 21) - 0.5) * rx * 1.4)
-		var oy := int((hash01(k, seed, 22) - 0.7) * ry)
-		L.ellipse_dither(img, cx + ox, cy + oy, 4, 3, "gr3", k)
+## ---------------------------------------------------------------- folhagem por tufos (P2c, pedido do dono: "a árvore tá bem ruim")
+## Cada tufo é um círculo de borda irregular (raio sorteado por fatia de ângulo + dentes de folha na beira), iluminado de
+## cima-esquerda (gr3 -> gr2 -> gr1 -> gr0 embaixo e dentro), com textura de tufinhos 2x2. "fundo" (0..1) escurece os tufos
+## de trás: a copa ganha volume. Buracos mostram o que está atrás (céu, prédios, galhos) e têm a beira de folha escura (gr0).
+## O contorno ink fica só na silhueta de fora (flood fill), nunca dentro da copa.
+const LUZ := Vector2(-0.55, -0.83)
+const FOLHA := ["gr3", "gr2", "gr1", "gr0"]
+
+func folhagem(img: Image, clusters: Array, buracos: Array, seed: int, escurece := 0.0) -> void:
+	var x0 := 99999
+	var y0 := 99999
+	var x1 := -99999
+	var y1 := -99999
+	for c in clusters:
+		x0 = mini(x0, int(float(c[0]) - float(c[2]) * 1.3) - 3)
+		y0 = mini(y0, int(float(c[1]) - float(c[2]) * 1.3) - 3)
+		x1 = maxi(x1, int(float(c[0]) + float(c[2]) * 1.3) + 3)
+		y1 = maxi(y1, int(float(c[1]) + float(c[2]) * 1.3) + 3)
+	var w := x1 - x0 + 1
+	var h := y1 - y0 + 1
+	var lay: Image = L.blank(w, h)
+	for c in clusters:
+		var cx := float(c[0])
+		var cy := float(c[1])
+		var r := float(c[2])
+		var fundo := float(c[3])
+		var cid := int(cx) * 7 + int(cy) * 13
+		for y in range(int(cy - r * 1.3), int(cy + r * 1.3) + 1):
+			for x in range(int(cx - r * 1.3), int(cx + r * 1.3) + 1):
+				var d := Vector2(x + 0.5 - cx, (y + 0.5 - cy) * 1.12)
+				var ang := atan2(d.y, d.x)
+				var fat := posmod(int(floor((ang + PI) / TAU * 11.0)), 11)
+				var rr := r * (0.84 + 0.26 * hash01(fat, cid, seed))
+				var dist := d.length()
+				if dist > rr:
+					continue
+				if dist > rr - 1.7 and hash01(x, y, seed + 3) > 0.5:
+					continue     # dentes de folha na beira
+				var nv := d / maxf(rr, 1.0)
+				var t := 0.42 - 0.5 * nv.dot(LUZ)
+				t += fundo * 0.32 + escurece
+				t += (hash01(x / 2, y / 2, seed + 5) - 0.5) * 0.3     # tufinhos
+				var bq: float = (L.BAYER[posmod(y, 4)][posmod(x, 4)] + 0.5) / 16.0
+				var idx := clampi(int(floor(t * 3.3 + (bq - 0.5) * 0.7)), 0, 3)
+				lay.set_pixel(x - x0, y - y0, L.col(FOLHA[idx]))
+	for bq in buracos:
+		for y in range(int(bq[1] - bq[3]) - 1, int(bq[1] + bq[3]) + 2):
+			for x in range(int(bq[0] - bq[2]) - 1, int(bq[0] + bq[2]) + 2):
+				var nx := (x + 0.5 - float(bq[0])) / float(bq[2])
+				var ny := (y + 0.5 - float(bq[1])) / float(bq[3])
+				if nx * nx + ny * ny <= 1.0 and x - x0 >= 0 and y - y0 >= 0 and x - x0 < w and y - y0 < h:
+					lay.set_pixel(x - x0, y - y0, Color(0, 0, 0, 0))
+	# fora x buraco: flood fill do transparente a partir da borda da camada
+	var fora := PackedByteArray()
+	fora.resize(w * h)
+	var pilha_ff: Array = [Vector2i(0, 0)]
+	fora[0] = 1
+	while not pilha_ff.is_empty():
+		var q: Vector2i = pilha_ff.pop_back()
+		for dd in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = q + dd
+			if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or fora[n.y * w + n.x] == 1:
+				continue
+			if lay.get_pixel(n.x, n.y).a > 0.0:
+				continue
+			fora[n.y * w + n.x] = 1
+			pilha_ff.append(n)
+	var src: Image = lay.duplicate()
+	var ink: Color = L.col("ink")
+	var g0c: Color = L.col("gr0")
+	for y in h:
+		for x in w:
+			if src.get_pixel(x, y).a > 0.0:
+				continue
+			for dd in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var n: Vector2i = Vector2i(x, y) + dd
+				if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or src.get_pixel(n.x, n.y).a == 0.0:
+					continue
+				if fora[y * w + x] == 1:
+					lay.set_pixel(x, y, ink)            # silhueta
+				else:
+					lay.set_pixel(n.x, n.y, g0c)        # beira do buraco: folha na sombra (o buraco não encolhe)
+	L.blit(img, lay, x0, y0)
+
+## Galho: traço que afina de a até b, com contorno ink e luz em cima (br2).
+func galho(img: Image, a: Vector2, b: Vector2, w0: float, w1: float) -> void:
+	var n := int((b - a).length()) + 1
+	for passo_c in 2:
+		for k in n + 1:
+			var t := float(k) / float(n)
+			var p := a.lerp(b, t)
+			var r := lerpf(w0, w1, t) + (1.0 if passo_c == 0 else 0.0)
+			for y in range(int(p.y - r), int(p.y + r) + 1):
+				for x in range(int(p.x - r), int(p.x + r) + 1):
+					if Vector2(x + 0.5 - p.x, y + 0.5 - p.y).length() <= r:
+						var c := "ink" if passo_c == 0 else ("br2" if y + 0.5 < p.y - r * 0.3 else "br1")
+						L.P(img, x, y, c)
+
+## Tronco: mais grosso embaixo, levemente torto, casca em riscos verticais (br0), luz à esquerda, raiz alargando no chão.
+func tronco(img: Image, x: int, base: int, top_y: int) -> void:
+	for y in range(top_y, base + 1):
+		var t := float(y - top_y) / float(base - top_y)
+		var cxf := float(x) + sin(t * 2.4 + 0.6) * 3.0
+		var half := lerpf(3.6, 5.6, t)
+		if t > 0.86:
+			half += pow((t - 0.86) / 0.14, 2.0) * 8.0
+		var a := int(round(cxf)) - int(round(half))      # centro e meia-largura arredondados à parte: o contorno não serrilha
+		var b := int(round(cxf)) + int(round(half))
+		L.R(img, a - 1, y, b - a + 3, 1, "ink")
+		for xx in range(a, b + 1):
+			var u := float(xx - a) / maxf(float(b - a), 1.0)
+			var c := "br1"
+			if u < 0.3:
+				c = "br2"
+			if u < 0.14 and y % 3 != 0:
+				c = "br3"
+			if u > 0.74:
+				c = "br0"
+			if u > 0.16 and u < 0.8 and int(hash01(xx, y / 4, 71) * 5) == 0:
+				c = "br0"     # riscos da casca
+			L.P(img, xx, y, c)
+	# nó na casca e as raízes (línguas que entram no canteiro)
+	var ky := top_y + (base - top_y) * 45 / 100
+	L.R(img, x - 1, ky, 3, 2, "br0")
+	L.P(img, x - 1, ky - 1, "br2")
+	for rx in [-11, -6, 6, 11]:
+		L.R(img, x + rx - 1, base - 1, 3, 2, "ink")
+		L.P(img, x + rx, base - 1, "br1")
 
 func banco(img: Image, x: int, base: int) -> void:
 	# banco de praça: ripas de madeira, pé de ferro; encosto
@@ -310,16 +444,34 @@ func banco(img: Image, x: int, base: int) -> void:
 	sombra(img, x + 32, base + 1, 32, 2)
 
 func arvore(img: Image, x: int, base: int) -> void:
-	L.R(img, x - 6, 140, 13, base - 140, "ink")
-	L.R(img, x - 5, 140, 11, base - 140, "br1")
-	L.R(img, x - 5, 140, 3, base - 140, "br2")
-	L.R(img, x + 3, 140, 2, base - 140, "br0")
-	L.R(img, x - 10, base - 4, 21, 4, "br1")
-	L.R(img, x - 14, base - 1, 29, 3, "g2")   # gola do canteiro
-	L.R(img, x - 14, base - 1, 29, 1, "g3")
-	copa(img, x, 96, 52, 40, 91)
-	copa(img, x - 40, 120, 26, 18, 92)
-	sombra(img, x - 6, base + 6, 40, 4)
+	# sombra da copa no chão, com manchas de luz (a copa tem buracos), puxada para a direita (sol da esquerda)
+	for y in range(base - 4, base + 10):
+		for xx in range(x - 56, mini(x + 72, 640)):
+			var nx := (xx + 0.5 - float(x + 8)) / 60.0
+			var ny := (y + 0.5 - float(base + 3)) / 7.0
+			var d := nx * nx + ny * ny
+			if d > 1.0 or hash01(xx / 3, y / 2, 77) > 0.86:
+				continue
+			if d <= 0.6 or (xx + y) % 2 == 0:
+				img.set_pixel(xx, y, L.shade(img.get_pixel(xx, y), -1))
+	L.R(img, x - 16, base - 1, 33, 3, "g2")   # gola do canteiro
+	L.R(img, x - 16, base - 1, 33, 1, "g3")
+	L.R(img, x - 13, base - 2, 27, 1, "br0")  # terra
+	var dy := 22    # a copa desce: menos tronco pelado, ainda acima das cabeças do público e da lixeira
+	tronco(img, x, base, 118 + dy)
+	# galhos que aparecem entre as folhas (desenhados antes da copa)
+	galho(img, Vector2(x - 1, 124 + dy), Vector2(x - 24, 100 + dy), 2.6, 1.2)
+	galho(img, Vector2(x + 2, 122 + dy), Vector2(x + 22, 96 + dy), 2.4, 1.1)
+	galho(img, Vector2(x, 124 + dy), Vector2(x - 4, 82 + dy), 2.8, 1.2)
+	galho(img, Vector2(x - 12, 112 + dy), Vector2(x - 36, 118 + dy), 1.6, 0.8)
+	var cl := [
+		[x + 6, 70 + dy, 20, 1.0], [x - 30, 84 + dy, 18, 1.0], [x + 28, 92 + dy, 18, 1.0], [x - 16, 56 + dy, 15, 1.0], [x + 26, 60 + dy, 14, 1.0],
+		[x - 46, 108 + dy, 16, 0.55], [x - 6, 96 + dy, 21, 0.55], [x + 22, 120 + dy, 17, 0.55], [x - 22, 124 + dy, 15, 0.55], [x + 34, 76 + dy, 13, 0.55],
+		[x - 8, 70 + dy, 16, 0.0], [x - 36, 96 + dy, 14, 0.0], [x + 12, 102 + dy, 16, 0.0], [x - 56, 124 + dy, 11, 0.0], [x - 2, 132 + dy, 13, 0.0],
+		[x + 30, 106 + dy, 11, 0.0], [x - 26, 66 + dy, 11, 0.0],
+	]
+	var bur := [[x - 16, 106 + dy, 3, 2], [x + 16, 86 + dy, 2, 2], [x - 34, 116 + dy, 2, 2], [x, 116 + dy, 3, 2], [x - 6, 84 + dy, 2, 1], [x + 24, 132 + dy, 2, 2]]
+	folhagem(img, cl, bur, 91)
 
 func poste(img: Image, x: int, base: int) -> void:
 	# poste de praça de ferro (verde escuro) com luminária de vidro apagada (de dia)
@@ -986,3 +1138,15 @@ func prancha_vulto(bg: Image, piles: Dictionary, crowd: Dictionary, lut: Diction
 	L.blit(o, a.get_region(r), 0, 0)
 	L.blit(o, b.get_region(r), 0, r.size.y + 4)
 	scaled(o, 2).save_png(MOCK + "polimento2c_vulto_x2.png")
+
+func prancha_arvore(antes: Image, depois: Image) -> void:
+	## antes/depois da árvore (pedido do dono): as duas cenas inteiras em 1x e a árvore ampliada 3x
+	var r := Rect2i(520, 28, 120, 262)
+	var o: Image = L.blank(1284, 360 + 14 + r.size.y * 3 + 14)
+	o.fill(L.col("ink"))
+	for i in 2:
+		var im: Image = antes if i == 0 else depois
+		L.text(o, "ANTES" if i == 0 else "DEPOIS", i * 644 + 2, 2, "y1")
+		L.blit(o, im, i * 644, 12)
+		L.blit(o, scaled(im.get_region(r), 3), i * 644 + (640 - r.size.x * 3) / 2, 360 + 26)
+	o.save_png(MOCK + "polimento2c_arvore.png")
