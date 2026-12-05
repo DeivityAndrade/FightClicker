@@ -3,7 +3,7 @@ extends JanelaBase
 ## Fase 7a2: tela de prêmio do treino fora de hora (Choque ou Demonstração). Grande e sem pressa: não tem tempo mínimo na lógica,
 ## só um respiro de 0,5 s contra o clique dobrado de quem estava martelando o botão quando o tempo acabou.
 ## Choque: VENCEU!/NÃO DEU/EMPATE, placar, "+N FORÇA +N AGILIDADE +N RESISTÊNCIA" e a linha do AQUECIDO.
-## Demonstração: título pela pilha, "N QUEBRADOS", "N DE 11", "+N FAMA" e a nota. Só lê o prêmio que o GameState devolveu em `treino_concluir()`.
+## Demonstração: título pela pilha, "N QUEBRADOS", "+N FAMA" e a nota. Só lê o prêmio que o GameState devolveu em `treino_concluir()`.
 
 signal voltar_pedido
 
@@ -91,7 +91,7 @@ func _montar_choque(p: Dictionary) -> void:
 	_botao_voltar(y + 8.0)
 
 
-func _montar_demo(p: Dictionary, meta: int) -> void:
+func _montar_demo(p: Dictionary, _meta: int) -> void:
 	var acertos := int(p.get("acertos", 0))
 	var titulo_chave := "demo_reward_title"
 	var cor_t := UiTema.WHITE
@@ -103,13 +103,11 @@ func _montar_demo(p: Dictionary, meta: int) -> void:
 			titulo_chave = "demo_reward_title_brick"
 			cor_t = UiTema.Y2
 	var nota := UiTema.txt("demo_reward_note_zero", "") if acertos == 0 else _item_nota()
-	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 28.0 + 8.0 + 12.0 + 8.0 + 28.0 + 12.0
+	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 28.0 + 8.0 + 12.0 + 8.0 + 28.0
 	var y := _moldura(altura, "victory" if str(p.get("titulo", "")) == "brick" else "neutral", UiTema.txt(titulo_chave, "PRAÇA CUMPRIDA"), cor_t, 2)
 	rotulo_c(UiTema.txt("demo_name", "DEMONSTRAÇÃO"), UiTema.CREAM, y)
 	y += 12.0
 	rotulo_c(UiTema.txt("demo_result_line", "{n} QUEBRADOS", {"n": acertos}), UiTema.WHITE, y)
-	y += 12.0
-	rotulo_c(UiTema.txt("demo_count", "{n} DE {goal}", {"n": acertos, "goal": meta}), UiTema.G3, y)
 	y += 12.0
 	divisor(188, y, 264)
 	y += 8.0

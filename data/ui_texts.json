@@ -741,8 +741,8 @@
 	],
 	"demo_reward_note_zero": "AO MENOS A TÁBUA SOBREVIVEU.",
 	"black_cat_clipping": "VULTO MASCARADO ASSUSTA LADRÃO PERTO DA BORRACHARIA",
-	"black_cat_rumor_demo": "aquele de capuz ali no fundo...\nnão vi chegar. nem sair.",
-	"black_cat_crowd_tag": "NO FUNDO, UM VULTO DE CAPUZ",
+	"black_cat_rumor_demo": "tem alguém\nno fundo...\nnão vi chegar\nnem sair.",
+	"black_cat_crowd_tag": "UM VULTO NO FUNDO",
 
 	"league_regional_name": "LIGA REGIONAL DO VALE",
 	"league_regional_next": "PRÓXIMA LUTA REGIONAL: {d} DIAS",

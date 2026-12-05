@@ -96488,26 +96488,6 @@
 			"z": -100,
 			"note": "Fase 7a2: cenário do CHOQUE, fundos da Academia Boa Esquina depois do expediente. Parede de trás (reboco creme e barrado verde) com a porta dos FUNDOS aberta e acesa, janela gradeada, ar-condicionado, alambrado da praça à direita, poste com braço iluminando um tatame de EVA velho no meio. y 0..71 é céu escuro: o HUD fica ali. Pés dos dois lutadores em y 318 (x 296 e 346, como na luta); o Osmar fica lá atrás, na porta (150,262, escala da sala). Centro x 200..440 sem objeto na frente. Luz já aplicada. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
 		},
-		"flyers_bg": {
-			"file": "res://assets/sprites/minigame/flyers_bg.png",
-			"frame_size": [
-				640,
-				360
-			],
-			"frames": 1,
-			"fps": 0.0,
-			"pivot": [
-				0,
-				0
-			],
-			"pos": [
-				0,
-				0
-			],
-			"layer": "fundo",
-			"z": -100,
-			"note": "Fase 7a2: cenário da PANFLETAGEM, a rua do bairro na mesma noite. Muro com lambe-lambes e o cartaz da escola (R de raiz, RAÍZES, AULA) em (26,168) 36x48, padaria fechada, LANCHES DA NENA aceso, casa 27 com portão, ponto de ônibus; dois postes (x 104 e 494) e um lambe-lambe pequeno no poste da esquerda. Calçada de y 262 a 330 (meio-fio 330, asfalto embaixo). Pedestres com pés em y 300 atravessam a tela inteira; o lutador fica na frente à esquerda (70,324) e o Osmar no canto direito (604,326). y 0..40 escuro para o HUD. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
-		},
 		"ui_tug_track": {
 			"file": "res://assets/sprites/ui/ui_tug_track.png",
 			"frame_size": [
@@ -96720,20 +96700,6 @@
 			],
 			"note": "Fase 7a2: CHOQUE (luva vermelha e luva azul frente a frente com estalo): tela de prêmio, título. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
 		},
-		"icon_flyers_16": {
-			"file": "res://assets/sprites/ui/icon_flyers_16.png",
-			"frame_size": [
-				16,
-				16
-			],
-			"frames": 1,
-			"fps": 0.0,
-			"pivot": [
-				0,
-				0
-			],
-			"note": "Fase 7a2: PANFLETAGEM (maço em leque com o R da escola): tela de prêmio, título. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
-		},
 		"ui_invite_go": {
 			"file": "res://assets/sprites/ui/ui_invite_go.png",
 			"frame_size": [
@@ -96755,35 +96721,6 @@
 			"frames_note": "0 normal, 1 hover, 2 apertado (desce 1 px).",
 			"text_color": "ink",
 			"note": "Fase 7a2: botão IR dentro do balão do convite (o balão é o ui_balloon de sempre, com a etiqueta ouro do Osmar). Sugestão: 22x13, à direita do texto, alinhado com a 2ª linha (by + 8); largura do balão = texto + 5 + 4 + 22 + 5. Texto IR em ink. Ouro (y0) = a cor do Osmar. Mockup: fase7a2_convite_x2.png. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
-		},
-		"icon_flyer": {
-			"file": "res://assets/sprites/ui/icon_flyer.png",
-			"frame_size": [
-				9,
-				9
-			],
-			"frames": 1,
-			"fps": 0.0,
-			"pivot": [
-				0,
-				0
-			],
-			"note": "Fase 7a2: panfleto da escola 9x9 no contador {n} DE {goal}. Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
-		},
-		"ui_flyer_fly": {
-			"file": "res://assets/sprites/ui/ui_flyer_fly.png",
-			"frame_size": [
-				9,
-				7
-			],
-			"frames": 3,
-			"fps": 12.0,
-			"pivot": [
-				4,
-				3
-			],
-			"loop": true,
-			"note": "Fase 7a2: panfleto voando da mão do lutador até quem aceitou (girando 0-1-2; ~0,25 s de voo em px inteiros). Gerador: tools/art/make_arte_fase7a2.gd (+ manifest_7a2.py)."
 		},
 		"ui_tell_mark": {
 			"file": "res://assets/sprites/ui/ui_tell_mark.png",
@@ -110292,24 +110229,6 @@
 			],
 			"note": "Discípulo EM CAMADAS (Fase 7a2): mesmos quadros, fps, pivô, mãos e hit de fight_player_spar_jj_yanked_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Símbolo R já no lado certo (folha não espelhada)."
 		},
-		"fighter_flyer_idle_disc": {
-			"facing": "direita",
-			"file": "res://assets/sprites/characters/fighter_flyer_idle_disc.png",
-			"fps": 5.0,
-			"frame_size": [
-				48,
-				72
-			],
-			"frames": 4,
-			"loop": true,
-			"pivot": [
-				22.0,
-				67.0
-			],
-			"action": "flyer_idle",
-			"who": "discipulo",
-			"note": "Fase 7a2: Panfletagem parado: maço de panfletos no peito, mãos nuas (as 5 luvas dão o mesmo corpo). Tela: minigame_layout.flyers.fighter_spot (pivô nos pés)."
-		},
 		"fighter_flyer_idle_disc_layered": {
 			"action": "flyer_idle",
 			"facing": "direita",
@@ -113909,23 +113828,6 @@
 			"note": "Fase 7a2: SINAL FALSO: diminui, olha de relance (vira), desvia de cara fechada e acelera. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
 			"who": "pedestre"
 		},
-		"ped_estudante_flyer": {
-			"facing": "direita",
-			"file": "res://assets/sprites/minigame/ped_estudante_flyer.png",
-			"fps": 10.0,
-			"frame_size": [
-				48,
-				76
-			],
-			"frames": 8,
-			"loop": true,
-			"pivot": [
-				24,
-				71
-			],
-			"note": "Fase 7a2: ACEITOU: segue andando com o panfleto na mão, olhando para ele. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
-			"who": "pedestre"
-		},
 		"ped_estudante_pockets": {
 			"facing": "direita",
 			"file": "res://assets/sprites/minigame/ped_estudante_pockets.png",
@@ -114013,23 +113915,6 @@
 				71
 			],
 			"note": "Fase 7a2: SINAL FALSO: diminui, olha de relance (vira), desvia de cara fechada e acelera. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
-			"who": "pedestre"
-		},
-		"ped_moca_flyer": {
-			"facing": "direita",
-			"file": "res://assets/sprites/minigame/ped_moca_flyer.png",
-			"fps": 10.0,
-			"frame_size": [
-				48,
-				76
-			],
-			"frames": 8,
-			"loop": true,
-			"pivot": [
-				24,
-				71
-			],
-			"note": "Fase 7a2: ACEITOU: segue andando com o panfleto na mão, olhando para ele. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
 			"who": "pedestre"
 		},
 		"ped_moca_phone": {
@@ -114138,23 +114023,6 @@
 			"note": "Fase 7a2: SINAL FALSO: diminui, olha de relance (vira), desvia de cara fechada e acelera. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
 			"who": "pedestre"
 		},
-		"ped_senhora_flyer": {
-			"facing": "direita",
-			"file": "res://assets/sprites/minigame/ped_senhora_flyer.png",
-			"fps": 10.0,
-			"frame_size": [
-				48,
-				76
-			],
-			"frames": 8,
-			"loop": true,
-			"pivot": [
-				24,
-				71
-			],
-			"note": "Fase 7a2: ACEITOU: segue andando com o panfleto na mão, olhando para ele. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
-			"who": "pedestre"
-		},
 		"ped_senhora_refuse": {
 			"facing": "direita",
 			"file": "res://assets/sprites/minigame/ped_senhora_refuse.png",
@@ -114225,23 +114093,6 @@
 				71
 			],
 			"note": "Fase 7a2: SINAL FALSO: diminui, olha de relance (vira), desvia de cara fechada e acelera. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
-			"who": "pedestre"
-		},
-		"ped_trabalhador_flyer": {
-			"facing": "direita",
-			"file": "res://assets/sprites/minigame/ped_trabalhador_flyer.png",
-			"fps": 10.0,
-			"frame_size": [
-				48,
-				76
-			],
-			"frames": 8,
-			"loop": true,
-			"pivot": [
-				24,
-				71
-			],
-			"note": "Fase 7a2: ACEITOU: segue andando com o panfleto na mão, olhando para ele. Virado para a direita; quem anda para a esquerda: espelhar a folha (pivô x 23).",
 			"who": "pedestre"
 		},
 		"ped_trabalhador_hurry": {
@@ -194920,120 +194771,6 @@
 			},
 			"draw_order": "Boxe: quem bate por cima (como na luta). JJ: o discípulo por cima (as luvas dele ficam na gola do parceiro)."
 		},
-		"flyers": {
-			"bg": "flyers_bg",
-			"hud_band": [
-				0,
-				0,
-				640,
-				40
-			],
-			"walk_feet_y": 300,
-			"walk_x": [
-				-30,
-				670
-			],
-			"fighter_spot": [
-				70,
-				324
-			],
-			"coach_spot": [
-				604,
-				326
-			],
-			"poster_rect": [
-				26,
-				168,
-				36,
-				48
-			],
-			"click_band_x": [
-				110,
-				600
-			],
-			"click_note": "Área de clique generosa: o quadro inteiro da folha do pedestre + 6 px.",
-			"counter_box": [
-				264,
-				4,
-				112,
-				20
-			],
-			"timer_box": [
-				584,
-				4,
-				48,
-				18
-			],
-			"exit_button": [
-				8,
-				334,
-				48,
-				18
-			],
-			"tip_center": [
-				320,
-				343
-			],
-			"fighter_actions": {
-				"idle": "fighter_flyer_idle",
-				"give": "fighter_flyer_give",
-				"miss": "fighter_flyer_miss"
-			},
-			"pedestrian_types": [
-				"estudante",
-				"senhora",
-				"trabalhador",
-				"moca"
-			],
-			"pedestrian_actions": {
-				"estudante": {
-					"walk": "ped_estudante_walk",
-					"no": "ped_estudante_pockets",
-					"tell": "ped_estudante_tell",
-					"false": "ped_estudante_false",
-					"refuse": "ped_estudante_refuse",
-					"accepted": "ped_estudante_flyer"
-				},
-				"senhora": {
-					"walk": "ped_senhora_walk",
-					"no": "ped_senhora_crossed",
-					"tell": "ped_senhora_tell",
-					"false": "ped_senhora_false",
-					"refuse": "ped_senhora_refuse",
-					"accepted": "ped_senhora_flyer"
-				},
-				"trabalhador": {
-					"walk": "ped_trabalhador_walk",
-					"no": "ped_trabalhador_hurry",
-					"tell": "ped_trabalhador_tell",
-					"false": "ped_trabalhador_false",
-					"refuse": "ped_trabalhador_refuse",
-					"accepted": "ped_trabalhador_flyer"
-				},
-				"moca": {
-					"walk": "ped_moca_walk",
-					"no": "ped_moca_phone",
-					"tell": "ped_moca_tell",
-					"false": "ped_moca_false",
-					"refuse": "ped_moca_refuse",
-					"accepted": "ped_moca_flyer"
-				}
-			},
-			"pedestrian_frame": [
-				48,
-				76
-			],
-			"pedestrian_pivot": [
-				24,
-				71
-			],
-			"pedestrian_pivot_flipped": [
-				23,
-				71
-			],
-			"pedestrian_head_top": -67,
-			"pedestrian_note": "Quem quer: walk -> tell (quadros 0-2 uma vez, 3-5 em loop enquanto durar o tell_s) -> walk; clicou certo: flyer até sair. Quem não quer: a folha 'no' do tipo a travessia toda (fone, braço cruzado, pressa, celular). Sinal falso: walk -> false -> walk. Clicou errado: refuse -> volta ao que fazia. O ? (ui_tell_mark) fica em y = pés - 71."
-		},
 		"ronda": {
 			"_nota": "Ronda (Diretor de Arte): contrato da tela 'Estátua no telhado' (1x, 640x360). Posições de HUD são sugestão (a final é do UI/UX); pés, trechos, luz e faixas livres são do cenário e valem para o Artista. Mockups: docs/arte/mockups/ronda_*.png. Mudar aqui e nas constantes do make_arte_ronda.gd juntos.",
 			"bg": "ronda_bg",
@@ -195405,10 +195142,10 @@
 				343
 			],
 			"vulto_flip": false,
-			"vulto_note": "Fundo do público, no meio do semicírculo (entre c1 e r3, meio escondido por eles), pés 8 px acima da vaga mais alta: desenhar ANTES de todo o público. Só na partida da pista. A legenda black_cat_crowd_tag fica acima da cabeça dele (y = pés - 80).",
+			"vulto_note": "Fundo do público, uma fileira atrás de todos (entre c1 e r3, meio escondido por eles), pés 24 px acima da vaga mais alta: desenhar ANTES de todo o público. Só na partida da pista. A legenda black_cat_crowd_tag fica acima da cabeça dele (y = pés - 80).",
 			"vulto_spot": [
-				384,
-				246
+				386,
+				230
 			],
 			"vulto_sprite": "demo_crowd_vulto_idle"
 		}

@@ -205,7 +205,7 @@ func _ao_info() -> void:
 	if not bool(info.get("rumor_crowd", false)) or _vulto != null:
 		return
 	var L := layout()
-	var vs: Array = L.get("vulto_spot", [384, 246])
+	var vs: Array = L.get("vulto_spot", [386, 230])
 	_vulto = AnimSprite.new()
 	_vulto.position = Vector2(float(vs[0]), float(vs[1]))
 	_vulto.z_index = int(vs[1])  # menor que a vaga mais ao fundo (254): desenhado antes de todo o público
@@ -213,11 +213,15 @@ func _ao_info() -> void:
 	_tocar_loop(_vulto, str(L.get("vulto_sprite", "demo_crowd_vulto_idle")), 3.0)
 	if bool(L.get("vulto_flip", false)):
 		_vulto.flip_h = true
-	# Legenda acima da cabeça dele, começando depois da barra (a barra ocupa x 306..334 nessa altura).
-	_vulto_tag = UiTema.rotulo(_mundo, UiTema.txt("black_cat_crowd_tag", ""), UiTema.WHITE, BARRA.end.x + 6.0, float(vs[1]) - 80.0, 0, HORIZONTAL_ALIGNMENT_LEFT, false, true)
+	# Legenda centrada acima da cabeça dele, só enquanto o balão do Osmar fala (some junto); entre a barra e o poste da direita.
+	var tag_txt := UiTema.txt("black_cat_crowd_tag", "")
+	var tag_x := maxf(BARRA.end.x + 4.0, float(vs[0]) - roundf(UiTema.largura_visivel(tag_txt) / 2.0))
+	_vulto_tag = UiTema.rotulo(_mundo, tag_txt, UiTema.WHITE, tag_x, float(vs[1]) - 80.0, 0, HORIZONTAL_ALIGNMENT_LEFT, false, true)
 	_vulto_tag.z_index = 900
 	var texto := str(info.get("rumor_text", ""))
 	if texto == "" or _boato != null:
+		if _boato == null:
+			_vulto_tag.visible = false
 		return
 	_osmar = AnimSprite.new()
 	_osmar.position = Vector2(604, 326)
@@ -286,7 +290,7 @@ func _atualizar(e: Dictionary, delta: float) -> void:
 	_atualizar_pilha(e, delta)
 	_atualizar_publico(delta)
 	if _vulto_tag != null:
-		_vulto_tag.visible = true
+		_vulto_tag.visible = _boato != null  # a legenda só vive junto com o balão do Osmar (4,5 s)
 
 
 func _chave_pilha(p: Dictionary) -> String:
@@ -471,7 +475,7 @@ class BarraForca extends Control:
 	const FOLGA := 6.0
 	const TRANSICAO := 0.2
 
-	var _z := Vector2(0.55, 0.85)  # faixa mostrada (z0, z1)
+	var _z := Vector2(0.48, 0.92)  # faixa mostrada (z0, z1); a da 1ª tábua, até o primeiro estado chegar
 	var _alvo := Vector2(-1, -1)
 	var _de := Vector2.ZERO
 	var _t := 1.0
