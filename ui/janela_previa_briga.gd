@@ -118,7 +118,7 @@ func _montar() -> void:
 	var vs := UiTema.textura_rect(painel, "ui_vs_badge", 304, y + 6)
 	vs.pivot_offset = Vector2(16, 12)
 	var q2 := UiTema.textura_rect(painel, "c_retrato_moldura", X1 - 36, y)
-	UiTema.textura_rect(q2, str(by.get("vulto_fight", {}).get("portrait", "portrait_vulto")), 2, 2).flip_h = true
+	UiTema.textura_rect(q2, CapuzViseira.retrato(str(by.get("vulto_fight", {}).get("portrait", "portrait_vulto"))), 2, 2).flip_h = true
 	var dir := X1 - 42
 	_rotulo_dir(UiTema.txt("preview_you", "VOCÊ"), UiTema.G2, dir, y + 2)
 	_rotulo_dir(UiTema.txt("fighter_name_hidden", "???"), UiTema.WHITE, dir, y + 13)
@@ -267,6 +267,8 @@ func _mostrar_desafio(id: String) -> void:
 		UiTema.pintar(_desafio, UiTema.R3)
 	else:
 		_desafio.text = str(ch.get("line_by_tactic", {}).get(id, "")).to_upper()
+		if _ringue() and ch.get("by_tactic", {}).has(id) and int(ch.by_tactic[id]) == 0:  # 8b4: 0% = VOLTE MAIS FORTE (só texto; a conta não muda)
+			_desafio.text = UiTema.txt("ringue_ch_come_back", "VOLTE MAIS FORTE").to_upper()
 		UiTema.pintar(_desafio, UiTema.Y1)
 
 

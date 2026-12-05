@@ -99,12 +99,22 @@ func proximo() -> String:
 	return ""
 
 
-## Degrau atual da chave (1..3). Calculado do save: nunca grava "degrau 2" sem o 1.
+## Degrau atual da chave (1..3; 4 = chave fechada, os 3 vencidos). Calculado do save: nunca grava "degrau 2" sem o 1.
 func degrau() -> int:
 	var id := proximo()
 	if id != "":
 		return int(gs._beco.lutador_ringue(id).step)
-	return int(_lutadores()[-1].step) if not _lutadores().is_empty() else 1
+	if _lutadores().is_empty():
+		return 1
+	var ultimo: Dictionary = _lutadores()[-1]
+	if not bool(ultimo.hidden) and int(_ficha(str(ultimo.id)).won) > 0:
+		return int(ultimo.step) + 1  # 8b4: o campeão caiu
+	return int(ultimo.step)
+
+
+## O texto "DEGRAU n DE 3" nunca passa de 3 (com a chave fechada fica no último).
+func _passo_texto(n: int) -> String:
+	return gs.preencher(_t("ringue_key_step", "DEGRAU {n} DE 3"), {"n": mini(n, _lutadores().size() if not _lutadores().is_empty() else 3)})
 
 
 func pode_ir(id: String) -> bool:
@@ -130,7 +140,7 @@ func chave() -> Array:
 
 
 func _cartao_base() -> Dictionary:
-	return {"night": "ringue", "ringue": true, "steps_text": gs.preencher(_t("ringue_key_step", "DEGRAU {n} DE 3"), {"n": degrau()}),
+	return {"night": "ringue", "ringue": true, "steps_text": _passo_texto(degrau()),
 		"step": degrau(), "key": chave()}
 
 
@@ -147,7 +157,9 @@ func cartoes() -> Array:
 			"missing": falta(), "missing_text": falta_texto()})
 		q.append(k)
 		return q
-	if prox == "":  # o 3º degrau "???": o campeão é da 8b4
+	if prox == "" and not _lutadores().is_empty() and not bool(_lutadores()[-1].hidden):
+		pass  # 8b4: chave fechada (os 3 vencidos): sem cartão principal; ficam só os DESAFIO dos que faltam
+	elif prox == "":  # dados sem campeão: o 3º degrau continua "???"
 		k.merge({"locked": true, "hidden": true, "name": _t("fighter_name_hidden", "???"), "nickname": _t("fighter_name_hidden", "???"), "profile": "",
 			"passive": {}, "challenge": {}, "challenge_text": "", "revenge": false, "challenge_only": false, "known": false, "portrait": "", "style": {},
 			"fighter": "", "missing": "", "missing_text": _t("ringue_champ_hidden", "")})
@@ -183,7 +195,8 @@ func _cartao(b: Dictionary, solo: bool) -> Dictionary:
 ## Um bloco só com o estado do Ringue para o Esconderijo.
 func resumo() -> Dictionary:
 	return {"visible": visivel(), "open": aberto(), "locked": not aberto(), "missing": falta(), "missing_text": falta_texto(), "step": degrau(),
-		"key": chave(), "dossier": dossie()}
+		"key": chave(), "dossier": dossie(), "james_clipping": james_recorte(),
+		"closed": degrau() > _lutadores().size()}
 
 
 # ---------------------------------------------------------------- Dossiê do Ringue
@@ -229,7 +242,8 @@ func dossie() -> Array:
 			"clipping": _t(str(b.clipping), "") if sabe else "", "profile": str(b.profile), "passive": gs._beco._passiva_info(b),
 			"challenge_text": _t(str(b.challenge.get("text", "")), ""),
 			"stamp": gs.preencher(_t("dossier_won_stamp", "VENCIDO NA {n}ª CAMPANHA"), {"n": int(f.first_win_campaign)}) if sabe else "",
-			"revenge": gs._beco._revanche(id), "missing_text": falta_t})
+			"revenge": gs._beco._revanche(id), "missing_text": falta_t,
+			"press_title": _t(str(b.get("press_title", "")), "") if sabe and str(b.get("press_title", "")) != "" else ""})
 	return r
 
 
@@ -244,7 +258,15 @@ func extras(b: Dictionary) -> Dictionary:
 		"entrance_banner": _t(str(b.entrance_banner), ""), "entrance_s": float(noite.entrance_s), "transform_line": _t(str(b.transform_line), ""),
 		"opp_win_line": _t(id.replace("opp_", "") + "_win", ""), "opp_lose_line": _t(id.replace("opp_", "") + "_lose", ""),
 		"arena": str(noite.arena), "arena_name": _t("arena_ringue_name", ""), "arena_sub": _t("arena_ringue_sub", ""),
-		"transform": transformacao(id)}
+		"transform": transformacao(id), "blackout": blackout(b)}
+
+
+## O "momento" do campeão (só visual): {after_round, dark_s, chains, closer} ou {} para os outros degraus.
+func blackout(b: Dictionary) -> Dictionary:
+	var bo = b.get("blackout", null)
+	if not (bo is Dictionary):
+		return {}
+	return {"after_round": int(bo.after_round), "dark_s": float(bo.dark_s), "chains": bool(bo.chains), "closer": bool(bo.closer)}
 
 
 func _manifest() -> Dictionary:
@@ -276,3 +298,121 @@ func arte(id: String) -> Dictionary:
 	return {"opponent": id, "vulto": vulto, "arena": str(_noite().get("arena", "arena_ringue")), "portrait": "portrait_" + id,
 		"silhouette": "portrait_%s_silhouette" % id, "entrance": t.entrance, "transform": t.transform, "peak_frame": t.peak_frame,
 		"entrance_frame": {"w": 128, "h": 136, "pivot": [64, 130]}, "hold_peak": true}
+
+
+# ---------------------------------------------------------------- 8b4: o campeão e o que ele dá
+## O lutador do degrau final (o que tem troféu nos dados) ou {}.
+func campeao() -> Dictionary:
+	for f in _lutadores():
+		if not bool(f.hidden) and f.has("trophy"):
+			return f
+	return {}
+
+
+func campeao_venceu() -> bool:
+	var c := campeao()
+	return not c.is_empty() and int(_ficha(str(c.id)).won) >= 1
+
+
+func campeao_desafio() -> bool:
+	var c := campeao()
+	return not c.is_empty() and int(_ficha(str(c.id)).won) >= 1 and bool(_ficha(str(c.id)).challenge)
+
+
+## Campos do prêmio que só o campeão tem. `primeira` = 1ª vitória; `novo_desafio` = desafio cumprido agora. {} para os outros degraus.
+func premio_extra(b: Dictionary, primeira: bool, novo_desafio: bool) -> Dictionary:
+	if not b.has("trophy"):
+		return {}
+	var tr := "rare" if novo_desafio else ("normal" if primeira else "")
+	var r := {"champion": true, "trophy_new": tr, "press_title_new": primeira, "hood_new": novo_desafio and b.has("hood_variant"),
+		"trophy_line": _t("alley_trophy_new", "") if primeira else "", "trophy_rare_line": _t("ringue_trophy_rare", "TROFÉU RARO: CORRENTE DO BALCÃO") if novo_desafio else "",
+		"press_title": _t(str(b.press_title), "") if primeira else "",
+		"press_title_line": gs.preencher(_t("alley_press_title_new", ""), {"titulo": _t(str(b.press_title), "")}) if primeira else "",
+		"hood_line": "", "menu_mark_new": primeira, "menu_mark_text": _t("ringue_menu_mark", "") if primeira else ""}
+	if novo_desafio and b.has("hood_variant"):
+		r["hood_line"] = gs.preencher(_t("ringue_hood_new", "CAPUZ NOVO: {nome}"), {"nome": _t(str(b.hood_variant.text), "")})
+	return r
+
+
+# Capuz de viseira (prêmio do desafio): liga/desliga na personalização. Campo opcional `permanent.black_cat.hood_viseira` (bool);
+# ausente = ligado (padrão ao ganhar).
+func viseira_disponivel() -> bool:
+	return campeao_desafio() and campeao().has("hood_variant")
+
+
+func viseira_ligada() -> bool:
+	if not viseira_disponivel():
+		return false
+	return gs._ronda._bc().get("hood_viseira", true) != false
+
+
+## "" (capuz de sempre) ou o id da variante (`capuz_viseira`).
+func capuz_variante() -> String:
+	return str(campeao().get("hood_variant", {}).get("id", "")) if viseira_ligada() else ""
+
+
+## Liga/desliga. false se o prêmio não existe. Grava só o campo e salva.
+func definir_viseira(ligada: bool) -> bool:
+	if not viseira_disponivel():
+		return false
+	gs._ronda._bc_gravar({"hood_viseira": ligada})
+	gs.salvar()
+	gs.permanente_mudou.emit()
+	return true
+
+
+## Opções da personalização: {} sem o prêmio; senão {label, variant, options [{id, text, selected}]}.
+func opcao_capuz() -> Dictionary:
+	if not viseira_disponivel():
+		return {}
+	var lig := viseira_ligada()
+	return {"label": _t("disc_label_hood", "CAPUZ"), "variant": capuz_variante(), "options": [
+		{"id": "capuz_viseira", "text": _t("disc_opt_hood_viseira", "VISEIRA"), "selected": lig},
+		{"id": "", "text": _t("disc_opt_hood_plain", "COMUM"), "selected": not lig}]}
+
+
+# ---------------------------------------------------------------- o James liga as tramas (1 fala + 1 recorte)
+func _james_dado() -> Dictionary:
+	return campeao().get("james_line", {})
+
+
+func james_dito() -> bool:
+	var v = gs._ronda._bc().get("james_ringue_said", false)
+	return typeof(v) == TYPE_BOOL and v
+
+
+## Puro: venceu o campeão, já teve o respeito do James e ainda não ouviu a fala.
+func james_pendente() -> bool:
+	return not _james_dado().is_empty() and campeao_venceu() and gs._complexo.respeitado() and not james_dito()
+
+
+## A fala (balão fixo, sem sorteio) e a marca de dita. {} se não é a vez. A gravação vai no `salvar()` da luta.
+func james_fala_e_marcar() -> Dictionary:
+	if not james_pendente():
+		return {}
+	var id := str(_james_dado().line)
+	gs._ronda._bc_gravar({"james_ringue_said": true})
+	return {"id": id, "speaker": "rival", "text": _t(id, "")}
+
+
+## O recorte a mais no Dossiê (só depois da fala): {headline, source} ou {}.
+func james_recorte() -> Dictionary:
+	if _james_dado().is_empty() or not james_dito():
+		return {}
+	return {"headline": _t(str(_james_dado().clipping_headline), ""), "source": _t(str(_james_dado().clipping_source), "")}
+
+
+# ---------------------------------------------------------------- Osmar (falas 7 e 8): devida derivada do save, lida pelo canal da lenda
+## 7 = 1ª vitória sobre o campeão; 8 = desafio cumprido (só depois da 7). 0 = nada. Ignora as já ditas.
+func osmar_devida() -> int:
+	var ol = campeao().get("osmar_lines", null)
+	if not (ol is Dictionary):
+		return 0
+	var ditas: Array = gs._ronda.lenda_falas_ditas()
+	var n7 := int(ol.win)
+	var n8 := int(ol.challenge)
+	if n7 > 0 and campeao_venceu() and not (n7 in ditas):
+		return n7
+	if n8 > 0 and campeao_desafio() and not (n8 in ditas) and (n7 == 0 or n7 in ditas):
+		return n8
+	return 0

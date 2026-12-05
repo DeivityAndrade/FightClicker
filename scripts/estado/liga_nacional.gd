@@ -272,6 +272,10 @@ func falas_da_luta(ganhou: bool) -> Dictionary:
 		r["intro_falas"] = falas
 		r["intro_lines"] = falas.map(func(f: Dictionary) -> String: return str(f.id))
 		gs.rival_spoke["before_nac"] = true
+		var jr := gs._ringue.james_fala_e_marcar()  # 8b4: 1 balão fixo a mais (campeão do Ringue vencido + respeito), depois das falas de entrada
+		if not jr.is_empty():
+			falas.append(jr)
+			r["intro_lines"].append(str(jr.id))
 	# 8b2: a 1ª vitória sobre o James preparado com o complexo já alcançado: os 5 balões do respeito NO LUGAR da fala de depois
 	var resp: Dictionary = gs._complexo.gravar_respeito(gs.proximo_adversario()) if ganhou else {}
 	if not resp.is_empty():

@@ -6,6 +6,7 @@ extends RefCounted
 
 const _TEMPO_MAX_PREMIO := 120.0  # trava de segurança: a tela de prêmio nunca prende a sala para sempre
 const _TETO := 1000000000
+const _FALAS_LENDA_MAX := 8  # 1..6 = níveis da lenda; 7 e 8 = o campeão do Ringue (8b4)
 
 var gs: EstadoJogo  # o GameState (autoload)
 
@@ -106,16 +107,30 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 			d["ringue"] = ringue
 		# 8b3 §7: falas do Osmar sobre a lenda (canal próprio): devida 1..6 (fora = nada) e as já ditas (1..6, sem repetir)
 		var devida: int = gs._inteiro_valido(v.get("legend_line_due", 0), 99.0)
-		if devida >= 1 and devida <= _cfg().niveis.size():
+		if devida >= 1 and devida <= _FALAS_LENDA_MAX:
 			d["legend_line_due"] = devida
 		var ditas: Array = []
 		var bruto = v.get("legend_lines_said", [])
 		for x in (bruto if bruto is Array else []):
-			if (typeof(x) == TYPE_INT or typeof(x) == TYPE_FLOAT) and is_finite(float(x)) and float(int(x)) == float(x) and int(x) >= 1 					and int(x) <= _cfg().niveis.size() and not (int(x) in ditas):
+			if (typeof(x) == TYPE_INT or typeof(x) == TYPE_FLOAT) and is_finite(float(x)) and float(int(x)) == float(x) and int(x) >= 1 					and int(x) <= _FALAS_LENDA_MAX and not (int(x) in ditas):
 				ditas.append(int(x))
 		if not ditas.is_empty():
 			ditas.sort()
 			d["legend_lines_said"] = ditas
+		# 8b4: a fala do James sobre o Ringue e a escolha do capuz de viseira só valem com o campeão vencido (e o desafio, no capuz)
+		var camp: Dictionary = gs._ringue.campeao()
+		var f_camp: Dictionary = ringue.get(str(camp.get("id", "")), {})
+		var jrs = v.get("james_ringue_said", false)
+		if typeof(jrs) == TYPE_BOOL and jrs:
+			if int(f_camp.get("won", 0)) >= 1:
+				d["james_ringue_said"] = true
+			else:
+				gs._avisar("Fala do James sobre o Ringue salva sem o campeão vencido: descartada.")
+		if typeof(v.get("hood_viseira", null)) == TYPE_BOOL:
+			if bool(f_camp.get("challenge", false)):
+				d["hood_viseira"] = v.hood_viseira
+			else:
+				gs._avisar("Escolha do capuz de viseira salva sem o desafio do campeão: descartada.")
 		if rodadas > 0 or d.open_campaign > 0 or lenda_v > 0 or not beco.is_empty() or not chefe.is_empty() or not ringue.is_empty():
 			r["black_cat"] = d
 	var nivel_r := _cfg().nivel_de(int(r.get("black_cat", {}).get("legend", 0))) if not _cfg().vazio else 0
@@ -205,7 +220,7 @@ func capuz_info() -> Dictionary:
 	var nome := str(_cfg().capuz.spot_by_location.get(gs.local_id, ""))
 	var p: Array = gs._casa._cena_dados_pontos().ponto_caminho(nome) if nome != "" else []
 	return {"night": n, "spot": p, "spot_name": nome, "hover_text": gs.texto_ui(str(_cfg().capuz.hover_text), "SAIR DE NOITE?"),
-		"clickable": _clicavel(), "hideout": gs._beco.esconderijo_ativo()}  # hideout: o clique abre o Esconderijo (2a1)
+		"clickable": _clicavel(), "hideout": gs._beco.esconderijo_ativo(), "variant": gs._ringue.capuz_variante()}  # hideout: o clique abre o Esconderijo (2a1)
 
 
 # ---------------------------------------------------------------- IR, jogo e prêmio
@@ -355,12 +370,14 @@ func lenda_falas_ditas() -> Array:
 	return l if l is Array else []
 
 
-## Nível 1..6 com balão devido (0 = nenhum). Só com a sala livre (depois da janela de prêmio) e fora do complexo.
+## Fala 1..8 com balão devido (0 = nenhum; 1..6 = nível da lenda, 7 e 8 = o campeão do Ringue). Só com a sala livre e fora do complexo.
 func lenda_fala_pendente() -> int:
 	if gs.ronda_ativa != "" or gs._complexo.no_complexo():
 		return 0
 	var n := _bc_num("legend_line_due")
-	return n if n >= 1 and n <= _cfg().niveis.size() and not (n in lenda_falas_ditas()) else 0
+	if n >= 1 and n <= _FALAS_LENDA_MAX and not (n in lenda_falas_ditas()):
+		return n
+	return gs._ringue.osmar_devida()  # 8b4: se uma subida de nível ocupou o lugar, a do Ringue espera o próximo retorno à sala
 
 
 func lenda_fala_texto(nivel: int) -> String:
@@ -369,7 +386,7 @@ func lenda_fala_texto(nivel: int) -> String:
 
 ## A UI fecha o balão: grava a fala como dita e zera a pendência. Não toca em `lines_seen`, `_rng_fala` nem na ociosidade.
 func lenda_fala_dita(nivel: int) -> void:
-	if nivel < 1 or nivel > _cfg().niveis.size():
+	if nivel < 1 or nivel > _FALAS_LENDA_MAX:
 		return
 	var ditas: Array = lenda_falas_ditas().duplicate()
 	if not (nivel in ditas):

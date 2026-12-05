@@ -284,7 +284,7 @@ func _cartao_quieto(c: Dictionary, y: float) -> float:
 func _passiva_linha(pai: Node, p: Dictionary, x: float, gy: float) -> float:
 	if p.is_empty():
 		return x
-	var ic := str(UiTema.manifest().get("by_data_id", {}).get("opp_passives", {}).get(str(p.get("id", "")), {}).get("icon_9", ""))
+	var ic := str(UiTema.info_passiva_adv(str(p.get("id", ""))).get("icon_9", ""))
 	if ic != "" and not UiTema.sprite(ic).is_empty():
 		UiTema.textura_rect(pai, ic, x, gy - 1.0)
 		x += 12.0
@@ -552,6 +552,7 @@ func _montar_chave(rg: Dictionary) -> void:
 	var wo: Array = br.get("won_offset", [-6, 0])
 	var no: Array = br.get("name_plate_offset", [-17, 39])
 	var ns: Array = br.get("name_plate_size", [70, 11])
+	var champ: Dictionary = _arte_ringue().get("champion_art", {}) if _arte_ringue().get("champion_art", {}) is Dictionary else {}
 	for i in mini(3, slots.size()):
 		var sl := Vector2(float(slots[i][0]) + x0, float(slots[i][1]) + y0)
 		var k: Dictionary = key[i] if i < key.size() else {}
@@ -564,14 +565,18 @@ func _montar_chave(rg: Dictionary) -> void:
 		match estado:
 			"won":
 				spr = str(passo.get("portrait", k.get("portrait", "")))
+				if i == 2 and not champ.is_empty():  # 8b4: degrau 3 vencido = o retrato do campeão (no lugar do ???)
+					spr = str(champ.get("portrait", spr))
 			"hidden":
 				spr = str(br.get("mystery", "ui_ringue_slot_mystery"))
 			_:
 				spr = str(passo.get("portrait_silhouette", k.get("silhouette", "")))
 		if spr != "" and not UiTema.sprite(spr).is_empty():
 			UiTema.ignorar(UiTema.textura_rect(_pagina, spr, sl.x + float(po[0]), sl.y + float(po[1])), "retrato dentro da vaga fixa da chave")
-		if estado == "won" and not UiTema.sprite(str(br.get("won_overlay", ""))).is_empty():
-			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.won_overlay), sl.x + float(wo[0]), sl.y + float(wo[1])), "carimbo VENCIDO sobre a vaga")
+		var sobre := str(champ.get("slot_won_overlay", br.get("won_overlay", ""))) if i == 2 and not champ.is_empty() else str(br.get("won_overlay", ""))  # fita CAMPEÃO no degrau 3
+		var sobre_off: Array = champ.get("won_offset", wo) if i == 2 and not champ.is_empty() else wo
+		if estado == "won" and not UiTema.sprite(sobre).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, sobre, sl.x + float(sobre_off[0]), sl.y + float(sobre_off[1])), "carimbo VENCIDO (ou fita CAMPEÃO) sobre a vaga")
 		var trancado := estado == "next" or (bool(rg.get("locked", false)) and estado != "hidden")
 		if trancado and not UiTema.sprite(str(br.get("lock_overlay", ""))).is_empty():
 			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.lock_overlay), sl.x, sl.y), "cadeado sobre a vaga")
@@ -586,7 +591,13 @@ func _montar_chave(rg: Dictionary) -> void:
 		var plaq := UiTema.nine_patch(_pagina, "c_chip", pr)
 		plaq.set_meta("ui_fundo_escuro", true)
 		UiTema.rotulo_centrado(plaq, UiTema.area_nove("c_chip", pr.size), nome.to_upper(), UiTema.CREAM)
-	if bool(rg.get("open", false)):
+	var jc: Dictionary = rg.get("james_clipping", {}) if rg.get("james_clipping", {}) is Dictionary else {}
+	if not jc.is_empty():  # 8b4: o recorte do James (1 fala, só com o respeito dele e o campeão vencido): nunca diz quem é o vulto
+		var rc := _cartao(COL_D, Y0 + 161.0, LARG_D, 35.0)
+		var manchete := str(jc.get("headline", "")).to_upper()
+		var l1 := _txt_quebra(rc, manchete, UiTema.R1, 6.0, 3.0, LARG_D - 12.0)
+		_txt_quebra(rc, str(jc.get("source", "")).to_upper(), UiTema.G0, 6.0, 3.0 + l1.size.y + 1.0, LARG_D - 12.0)
+	elif bool(rg.get("open", false)) and not bool(rg.get("closed", false)):
 		var card := _cartao(COL_D, Y0 + 160.0 + 6.0, LARG_D, 24.0)
 		var l := UiTema.rotulo_centrado(card, UiTema.area_nove("c_cartao", Vector2(LARG_D, 26.0)), str(rg.get("missing_text", "")).to_upper(), UiTema.G0, 1, false, "center_h")
 		l.set_meta("ui_texto_dinamico", true)
@@ -652,7 +663,7 @@ func _montar_prateleira() -> void:
 		var l := _txt(card, UiTema.txt("hideout_shelf_empty", "AINDA VAZIA"), UiTema.G0, 6, 32.0)
 		UiTema.alinhar(l, "left")  # embaixo do chip TROFÉUS, colada na esquerda
 	else:
-		var l2 := UiTema.rotulo(card, ", ".join(nomes), UiTema.G0, 6, 24.0, 144.0)  # quebra em 2 linhas: não passa do 1º nicho
+		var l2 := UiTema.rotulo(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 24.0, 176.0)  # 8b4: um nome por linha, nichos mais à direita  # quebra em 2 linhas: não passa do 1º nicho
 		l2.size.y = 18.0
 		l2.set_meta("ui_texto_dinamico", true)
 		UiTema.alinhar(l2, "left")
@@ -660,7 +671,10 @@ func _montar_prateleira() -> void:
 	var n := 4
 	var w := 64.0
 	var gap := 12.0
-	var x0 := roundf((616.0 - (float(n) * w + float(n - 1) * gap)) / 2.0)
+	var larg_nichos := float(n) * w + float(n - 1) * gap
+	var x0 := roundf((616.0 - larg_nichos) / 2.0)
+	if not nomes.is_empty():
+		x0 = roundf(190.0 + (610.0 - 190.0 - larg_nichos) / 2.0)  # no espaço à direita dos nomes
 	for i in n:
 		var nicho := ColorRect.new()
 		nicho.mouse_filter = Control.MOUSE_FILTER_IGNORE

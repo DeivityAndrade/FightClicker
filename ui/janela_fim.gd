@@ -51,7 +51,7 @@ func abrir_com(fim: Dictionary, tocar_som: bool, reabrindo: bool = false) -> voi
 func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 	var t := t_
 	# 8a1 (B3 do QA): "A GUARDA SEGUROU 0% ..." não diz nada: sem a nota do Blindado (e sem a dica dela) quando o número é 0.
-	if str(t.get("opp_note_id", "")) == "adv_blindado" and not RegEx.create_from_string("(^|[^0-9])[1-9][0-9]*%").search(str(t.get("opp_note", ""))):
+	if str(t.get("opp_note_id", "")) in ["adv_blindado", "adv_acougueiro"] and not RegEx.create_from_string("(^|[^0-9])[1-9][0-9]*%").search(str(t.get("opp_note", ""))):
 		t = t_.duplicate()
 		for k in ["opp_note", "opp_note_tip", "opp_note_id", "passive_note", "passive_note_tip", "passive_note_id"]:
 			t.erase(k)

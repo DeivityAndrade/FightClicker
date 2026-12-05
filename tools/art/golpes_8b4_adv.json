@@ -1,0 +1,1088 @@
+{
+ "_sobre": "Fase 8b4: poses do campeão do Ringue da Lua (rig comum; make_golpes_jogador.gd só expande, make_sprites_elenco.gd modo campeao desenha com acougueiro_lib.gd). 'rename' = nome da ação no manifest. Gerado por tools/art/poses_8b4.py.",
+ "moves": {},
+ "reactions": {
+  "acoug_idle": {
+   "_ideia": "Açougueiro (substitui o idle do rig): guarda baixa e pesada, punhos nus sujos na altura do peito; respira devagar (o peito sobe 1 px) e solta o bafo frio pela viseira.",
+   "who": [
+    "opp_ringue_campeao"
+   ],
+   "n": 4,
+   "fps": 4.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      18,
+      -55
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      5,
+      -72
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -52
+     ],
+     "hb": [
+      18,
+      -56
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      5,
+      -72
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -52
+     ],
+     "hb": [
+      18,
+      -56
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 1,
+     "chain": "",
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      18,
+      -55
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 2,
+     "chain": "",
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true,
+   "rename": "idle"
+  },
+  "cleaver": {
+   "_ideia": "Açougueiro (assinatura): puxa o cutelo do cordão com a mão de trás, ergue ao lado da cabeça e INCLINA A CABEÇA devagar olhando o vulto (pico = quadro 4, segura no 5), guarda o cutelo e volta à guarda. O cutelo é só cena: nunca acerta ninguém, nenhum golpe faz sangue.",
+   "who": [
+    "opp_ringue_campeao"
+   ],
+   "n": 8,
+   "fps": 6.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      18,
+      -55
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": -4.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      -5,
+      -43
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      0.4
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 220.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": -2.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      -4,
+      -57
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 300.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 2,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 6.0,
+     "tw": 0.0,
+     "hf": [
+      22,
+      -49
+     ],
+     "hb": [
+      -1,
+      -66
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      -0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 392.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      6,
+      -70
+     ],
+     "hrot": 16.0,
+     "tw": 0.0,
+     "hf": [
+      22,
+      -48
+     ],
+     "hb": [
+      -1,
+      -66
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      -0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 395.0,
+     "bafo": 1,
+     "chain": "",
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      6,
+      -70
+     ],
+     "hrot": 18.0,
+     "tw": 0.0,
+     "hf": [
+      22,
+      -48
+     ],
+     "hb": [
+      -1,
+      -66
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      -0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 395.0,
+     "bafo": 2,
+     "chain": "",
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 6.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      -5,
+      -52
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      -1,
+      0.3
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 250.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 6,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24,
+      -51
+     ],
+     "hb": [
+      18,
+      -55
+     ],
+     "pf": [
+      0.4,
+      1
+     ],
+     "pb": [
+      0.0,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "cord",
+     "cang": 220.0,
+     "bafo": 0,
+     "chain": "",
+     "at": 7,
+     "ease": "inout"
+    }
+   ],
+   "peak_frame": 4
+  },
+  "acoug_victory": {
+   "_ideia": "Açougueiro vence (substitui o victory do rig): 'fechei o caixa' - o cutelo apoiado no ombro (mão de trás), limpa a mão da frente no avental de cima para baixo, cabeça baixa; no fim levanta a viseira para o vulto e solta o bafo. Cabe no quadro.",
+   "who": [
+    "opp_ringue_campeao"
+   ],
+   "n": 4,
+   "fps": 4.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      1,
+      -61
+     ],
+     "head": [
+      4,
+      -71
+     ],
+     "hrot": 10.0,
+     "tw": 0.0,
+     "hf": [
+      12,
+      -37
+     ],
+     "hb": [
+      -1,
+      -55
+     ],
+     "pf": [
+      -1,
+      0.4
+     ],
+     "pb": [
+      -1,
+      0.6
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 305.0,
+     "bafo": 0,
+     "chain": "",
+     "gkf": "side",
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      1,
+      -61
+     ],
+     "head": [
+      4,
+      -71
+     ],
+     "hrot": 12.0,
+     "tw": 0.0,
+     "hf": [
+      13,
+      -32
+     ],
+     "hb": [
+      -1,
+      -55
+     ],
+     "pf": [
+      -1,
+      0.4
+     ],
+     "pb": [
+      -1,
+      0.6
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 305.0,
+     "bafo": 0,
+     "chain": "",
+     "gkf": "side",
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      1,
+      -61
+     ],
+     "head": [
+      4,
+      -71
+     ],
+     "hrot": 10.0,
+     "tw": 0.0,
+     "hf": [
+      12,
+      -36
+     ],
+     "hb": [
+      -1,
+      -55
+     ],
+     "pf": [
+      -1,
+      0.4
+     ],
+     "pb": [
+      -1,
+      0.6
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 305.0,
+     "bafo": 1,
+     "chain": "",
+     "gkf": "side",
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      1,
+      -61
+     ],
+     "head": [
+      4,
+      -71
+     ],
+     "hrot": -2.0,
+     "tw": 0.0,
+     "hf": [
+      13,
+      -32
+     ],
+     "hb": [
+      -1,
+      -55
+     ],
+     "pf": [
+      -1,
+      0.4
+     ],
+     "pb": [
+      -1,
+      0.6
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "cut": "back",
+     "cang": 305.0,
+     "bafo": 2,
+     "chain": "",
+     "gkf": "side",
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true,
+   "rename": "victory"
+  }
+ }
+}

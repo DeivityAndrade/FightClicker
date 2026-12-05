@@ -119,6 +119,10 @@ func _requisito_ok(req: Dictionary) -> bool:
 				var bs = gs.permanente.get("black_cat", {}).get("boss", {})
 				if not (bs is Dictionary) or int(bs.get(str(req[chave]), {}).get("won", 0)) < 1:
 					return false
+			"black_cat_ringue_won":  # 8b4: lutador do Ringue vencido (permanent.black_cat.ringue.<id>.won >= 1)
+				var rs = gs.permanente.get("black_cat", {}).get("ringue", {})
+				if not (rs is Dictionary) or int(rs.get(str(req[chave]), {}).get("won", 0)) < 1:
+					return false
 			_:
 				return false
 	return true

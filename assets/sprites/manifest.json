@@ -4722,7 +4722,24 @@
 					"thai_clinch": "ui_banner_opp_slippery"
 				}
 			},
-			"_nota_8b1": "Fase 8b1: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]), não pela passiva: o campeão e o James preparado usam o sinal do jeito travado (o mesmo dos lutadores que já travavam aquele jeito). O James usa os ícones do adv_blindado (adv_blindado_study = cópia da entrada do adv_blindado + signals_by_lock)."
+			"_nota_8b1": "Fase 8b1: o sinal sai pela TRAVA que segurou (signals_by_lock[tipo]), não pela passiva: o campeão e o James preparado usam o sinal do jeito travado (o mesmo dos lutadores que já travavam aquele jeito). O James usa os ícones do adv_blindado (adv_blindado_study = cópia da entrada do adv_blindado + signals_by_lock).",
+			"adv_acougueiro": {
+				"icon": "adv_blindado",
+				"icon_9": "adv_blindado_9",
+				"icon_open": "adv_blindado_open",
+				"icon_open_9": "adv_blindado_open_9",
+				"signal_closed": "ui_banner_guard_closed",
+				"signal_open": "ui_banner_guard_open",
+				"hit_fx": "fx_guard_clink",
+				"signals_by_lock": {
+					"counter_punch": "ui_banner_opp_cold_read",
+					"shin": "ui_banner_opp_oak_leg",
+					"submission": "ui_banner_opp_sub_escape",
+					"fast_hands": "ui_banner_opp_iron_chin",
+					"top_control": "ui_banner_opp_wide_base",
+					"thai_clinch": "ui_banner_opp_slippery"
+				}
+			}
 		},
 		"opp_james_portrait_frame": {
 			"frame": "ui_portrait_frame_gold",
@@ -5793,7 +5810,11 @@
 				],
 				"lock_overlay": "ui_ringue_slot_lock",
 				"mystery": "ui_ringue_slot_mystery",
-				"current_overlays": ["ui_ringue_atual_1", "ui_ringue_atual_2", "ui_ringue_atual_3"],
+				"current_overlays": [
+					"ui_ringue_atual_1",
+					"ui_ringue_atual_2",
+					"ui_ringue_atual_3"
+				],
 				"_nota": "Coordenadas relativas ao canto do ui_ringue_bracket (1x; pode ampliar 2x inteiro). Vaga i: retrato do lutador (ou portrait_<id>_silhouette antes de vencer) em slot+portrait_offset; degrau vencido: won_overlay em slot+won_offset; degrau ainda fechado: lock_overlay em slot. Degrau 3 = mystery até a 8b4. 'DEGRAU n' e o título já vêm pintados [ROT]."
 			},
 			"steps": [
@@ -5810,15 +5831,34 @@
 					"style_icon": "icon_style_ringue_vinho"
 				},
 				{
-					"opp": "???",
-					"portrait": "ui_ringue_slot_mystery"
+					"opp": "opp_ringue_campeao",
+					"portrait": "portrait_opp_ringue_campeao",
+					"portrait_silhouette": "portrait_opp_ringue_campeao_silhouette",
+					"won_overlay": "ui_ringue_slot_champ"
 				}
 			],
 			"style_icons": {
 				"shorts_ringue_rasgado": "icon_style_ringue_rasgado",
 				"headband_ringue_vinho": "icon_style_ringue_vinho"
 			},
-			"_nota": "Fase 8b3 (Diretor de Arte): ids provisórios do Roteirista (fase8b3-textos.md). direcao-visual.md §42."
+			"_nota": "Fase 8b3 (Diretor de Arte): ids provisórios do Roteirista (fase8b3-textos.md). direcao-visual.md §42.",
+			"champion_art": {
+				"trophy": "trophy_ringue_gancho",
+				"trophy_rare": "trophy_ringue_corrente",
+				"slot_won_overlay": "ui_ringue_slot_champ",
+				"won_offset": [
+					-6,
+					0
+				],
+				"portrait": "portrait_opp_ringue_campeao",
+				"menu_item": "menu_item_ringue",
+				"hood_variant": {
+					"id": "viseira",
+					"layer": "head_viseira",
+					"portrait": "portrait_vulto_viseira"
+				},
+				"_nota": "Fase 8b4 (Diretor de Arte). Prateleira: trophy no lugar do campeão (normal) e trophy_rare no MESMO lugar com o desafio. Chave: degrau 3 vencido = portrait em slot+(2,2) + slot_won_overlay em slot+won_offset (no lugar do mystery e do ui_ringue_slot_won). Capuz: com o prêmio escolhido, as folhas fight_vulto_* e ronda_vulto_* usam layers.head_viseira[corte] no lugar de layers.head[corte] (mesmo quadro, pivô e ordem) e o retrato vira portrait_vulto_viseira. Só visual; quem não tem o prêmio vê igual a hoje."
+			}
 		},
 		"opp_ringue_lobo": {
 			"_nota": "Fase 8b3 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = pose de ameaça dele (poses em tools/art/poses_8b3.py); a entrada e a transformação (folhas maiores) estão em actions.entrance / actions.transform. Corpo em tools/art/ringue_lua_lib.gd.",
@@ -5911,6 +5951,53 @@
 			],
 			"profile": "RÁPIDO",
 			"scale": 1.1
+		},
+		"opp_ringue_campeao": {
+			"_nota": "Fase 8b4 (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = o cutelo (poses em tools/art/poses_8b4.py); a entrada e o momento (folhas maiores 128x136) estão em actions.entrance / actions.transform. Corpo em tools/art/acougueiro_lib.gd. Sangue só no visual dele.",
+			"actions": {
+				"block": "opp_ringue_campeao_block",
+				"chains": "opp_ringue_campeao_chains",
+				"cleaver": "opp_ringue_campeao_cleaver",
+				"dodge": "opp_ringue_campeao_dodge",
+				"entrance": "opp_ringue_campeao_entrance",
+				"fall": "opp_ringue_campeao_fall",
+				"fall_spin": "opp_ringue_campeao_fall_spin",
+				"ground_bottom_idle": "opp_ringue_campeao_ground_bottom_idle",
+				"ground_hit": "opp_ringue_campeao_ground_hit",
+				"ground_punch": "opp_ringue_campeao_ground_punch",
+				"heavy": "opp_ringue_campeao_heavy",
+				"held_clinch": "opp_ringue_campeao_held_clinch",
+				"hit": "opp_ringue_campeao_hit",
+				"hit_body": "opp_ringue_campeao_hit_body",
+				"hit_clinch": "opp_ringue_campeao_hit_clinch",
+				"hit_head": "opp_ringue_campeao_hit_head",
+				"hit_leg": "opp_ringue_campeao_hit_leg",
+				"hit_spin": "opp_ringue_campeao_hit_spin",
+				"hit_up": "opp_ringue_campeao_hit_up",
+				"idle": "opp_ringue_campeao_idle",
+				"jab": "opp_ringue_campeao_jab",
+				"ko": "opp_ringue_campeao_ko",
+				"ko_back": "opp_ringue_campeao_ko_back",
+				"ko_knees": "opp_ringue_campeao_ko_knees",
+				"limp": "opp_ringue_campeao_limp",
+				"limp_heavy": "opp_ringue_campeao_limp_heavy",
+				"signature": "opp_ringue_campeao_cleaver",
+				"tap_out": "opp_ringue_campeao_tap_out",
+				"tired": "opp_ringue_campeao_tired",
+				"transform": "opp_ringue_campeao_transform",
+				"victory": "opp_ringue_campeao_victory"
+			},
+			"color": "st3",
+			"facing": "esquerda",
+			"name_hint": "Dermeval Nogueira",
+			"portrait": "portrait_opp_ringue_campeao",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.2
 		}
 	},
 	"palette_swap_glove": {
@@ -148256,6 +148343,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_freeze_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -148300,6 +148393,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_roof_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_roof_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_roof_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_roof_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_roof_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_roof_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -148353,6 +148452,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_scare_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_scare_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_scare_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_scare_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_scare_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_scare_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -148400,6 +148505,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_seen_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_seen_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_seen_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_seen_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_seen_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_seen_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -148444,6 +148555,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_sneak_idle_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -148488,6 +148605,12 @@
 				"top": {
 					"tank": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_top_tank.png",
 					"tee": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/minigame/ronda_vulto_sneak_walk_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -156445,6 +156568,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_block_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_block_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_block_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_block_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_block_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_block_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156582,6 +156711,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_body_shot_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_body_shot_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_body_shot_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_body_shot_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_body_shot_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_body_shot_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156631,6 +156766,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_clinch_push_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_clinch_push_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_clinch_push_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_clinch_push_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_clinch_push_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_clinch_push_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156722,6 +156863,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_dodge_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_dodge_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_dodge_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_dodge_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_dodge_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_dodge_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156771,6 +156918,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ground_pressure_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ground_pressure_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_pressure_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_pressure_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_pressure_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_pressure_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156820,6 +156973,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ground_top_hit_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ground_top_hit_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_hit_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_hit_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_hit_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_hit_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -156869,6 +157028,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ground_top_idle_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ground_top_idle_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_idle_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_idle_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_idle_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ground_top_idle_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -156976,6 +157141,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_heavy_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_heavy_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_heavy_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_heavy_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_heavy_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_heavy_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157057,6 +157228,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_hit_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_hit_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157178,6 +157355,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_hit_body_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_hit_body_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_body_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_body_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_body_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_body_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157299,6 +157482,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_hit_head_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_hit_head_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_head_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_head_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_head_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_head_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157420,6 +157609,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_hit_up_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_hit_up_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_up_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_up_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_up_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_hit_up_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157557,6 +157752,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_hook_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_hook_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_hook_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_hook_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_hook_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_hook_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157648,6 +157849,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_idle_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_idle_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_idle_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_idle_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_idle_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_idle_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -157745,6 +157952,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_jab_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_jab_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_jab_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_jab_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_jab_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_jab_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157799,6 +158012,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_knee_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_knee_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_knee_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_knee_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_knee_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_knee_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -157901,6 +158120,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ko_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ko_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158023,6 +158248,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ko_back_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ko_back_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_back_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_back_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_back_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_back_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158145,6 +158376,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_ko_knees_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_ko_knees_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_knees_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_knees_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_knees_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_ko_knees_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158199,6 +158436,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_low_kick_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_low_kick_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_low_kick_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_low_kick_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_low_kick_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_low_kick_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158248,6 +158491,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_mt_idle_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_mt_idle_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_mt_idle_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_mt_idle_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_mt_idle_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_mt_idle_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -158302,6 +158551,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_spin_kick_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_spin_kick_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_spin_kick_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_spin_kick_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_spin_kick_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_spin_kick_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158351,6 +158606,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_submission_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_submission_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_submission_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_submission_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_submission_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_submission_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158400,6 +158661,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_takedown_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_takedown_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_takedown_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_takedown_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_takedown_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_takedown_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158454,6 +158721,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_thai_clinch_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_thai_clinch_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_thai_clinch_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_thai_clinch_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_thai_clinch_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_thai_clinch_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158545,6 +158818,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_tired_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_tired_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_tired_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_tired_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_tired_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_tired_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -158682,6 +158961,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_uppercut_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_uppercut_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_uppercut_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_uppercut_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_uppercut_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_uppercut_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": false,
@@ -158773,6 +159058,12 @@
 				"top": {
 					"tank": "res://assets/sprites/disciple/fight_player_victory_disc_top_tank.png",
 					"tee": "res://assets/sprites/disciple/fight_player_victory_disc_top_tee.png"
+				},
+				"head_viseira": {
+					"bun": "res://assets/sprites/ronda2a/vulto/fight_vulto_victory_disc_head_bun_viseira.png",
+					"buzz": "res://assets/sprites/ronda2a/vulto/fight_vulto_victory_disc_head_buzz_viseira.png",
+					"short": "res://assets/sprites/ronda2a/vulto/fight_vulto_victory_disc_head_short_viseira.png",
+					"volume": "res://assets/sprites/ronda2a/vulto/fight_vulto_victory_disc_head_volume_viseira.png"
 				}
 			},
 			"loop": true,
@@ -182265,6 +182556,2304 @@
 			],
 			"layer": "fundo",
 			"z": -90
+		},
+		"menu_item_ringue": {
+			"file": "res://assets/sprites/menu/menu_item_ringue.png",
+			"frame_size": [
+				57,
+				69
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b4: marco da parede do menu FECHOU O / AÇOUGUE / DA LUA [ROT] (campeão do Ringue vencido). Cartaz de papel do tema C, foto do telhado com a lua, o vulto de braço erguido e o gancho na gambiarra; tarja azul-noite. 57x69 em (139,276), espelho do cartaz do Apagão; luz do menu já pintada. Camada 'ringue' do menu/parede.json. Gerador: tools/art/make_arte_fase8b4.gd (+ manifest_8b4.py). direcao-visual.md §43."
+		},
+		"portrait_vulto_viseira": {
+			"file": "res://assets/sprites/ronda2a/vulto/portrait_vulto_viseira.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b4: retrato 32x32 do vulto com o CAPUZ DE VISEIRA EMBAÇADA (prêmio raro, só visual). Mesmo recorte do portrait_vulto, a viseira embaçada por cima da faixa. Gerador: tools/art/make_arte_fase8b4.gd (+ manifest_8b4.py). direcao-visual.md §43.",
+			"facing": "direita"
+		},
+		"trophy_ringue_corrente": {
+			"file": "res://assets/sprites/ringue/trophy_ringue_corrente.png",
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				22,
+				29
+			],
+			"note": "Fase 8b4: troféu RARO CORRENTE DO BALCÃO [ROT] (desafio do campeão): o mesmo cavalete em latão polido, a corrente de ouro do carrinho até o gancho e o resto enrolado na tábua escura, 2 brilhos. TROCA o normal no mesmo lugar. 44x30, pivô (22,29). Gerador: tools/art/make_arte_fase8b4.gd (+ manifest_8b4.py). direcao-visual.md §43."
+		},
+		"trophy_ringue_gancho": {
+			"file": "res://assets/sprites/ringue/trophy_ringue_gancho.png",
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				22,
+				29
+			],
+			"note": "Fase 8b4: troféu do Esconderijo GANCHO DA CÂMARA FRIA [ROT] (campeão do Ringue vencido): gancho de aço com geada pendurado num pedaço do trilho da câmara fria, em cavalete de 2 pés sobre a tábua de corte. 44x30, pivô (22,29) = meio da base; no nicho 64x38 da prateleira fica em (10,7) do nicho, como o do Apagão. Sem sangue. Gerador: tools/art/make_arte_fase8b4.gd (+ manifest_8b4.py). direcao-visual.md §43."
+		},
+		"ui_ringue_slot_champ": {
+			"file": "res://assets/sprites/ringue/ui_ringue_slot_champ.png",
+			"frame_size": [
+				48,
+				36
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 8b4: fita CAMPEÃO [ROT] de ouro + lua + carimbo do gato por cima da vaga 3 vencida (48x36: desenhar em vaga - (6,0), como o ui_ringue_slot_won). O retrato 32x32 da vaga = portrait_opp_ringue_campeao (Artista) em vaga + (2,2), no lugar do ui_ringue_slot_mystery. Gerador: tools/art/make_arte_fase8b4.gd (+ manifest_8b4.py). direcao-visual.md §43."
+		},
+		"opp_ringue_campeao_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_block.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-84
+					],
+					"hand_front": [
+						-13,
+						-80
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-83
+					],
+					"hand_front": [
+						-11,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-84
+					],
+					"hand_front": [
+						-12,
+						-80
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'block' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_cleaver": {
+			"action": "cleaver",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_cleaver.png",
+			"fps": 6,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-22,
+						-66
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-52
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-68
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-79
+					],
+					"hand_front": [
+						-26,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-79
+					],
+					"hand_front": [
+						-26,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-79
+					],
+					"hand_front": [
+						-26,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-62
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-22,
+						-66
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro (assinatura): puxa o cutelo do cordão com a mão de trás, ergue ao lado da cabeça e INCLINA A CABEÇA devagar olhando o vulto (pico = quadro 4, segura no 5), guarda o cutelo e volta à guarda. O cutelo é só cena: nunca acerta ninguém, nenhum golpe faz sangue. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"peak_frame": 4,
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_dodge.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-71
+					],
+					"hand_front": [
+						-14,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-67
+					],
+					"hand_front": [
+						-10,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-68
+					],
+					"hand_front": [
+						-11,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-72
+					],
+					"hand_front": [
+						-16,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'dodge' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"loop": true,
+			"note": "Fase 8b4: ENTRADA do Açougueiro (Dermeval Nogueira): anda devagar no lugar arrastando a corrente com o gancho de carne, o cutelo pendurado na mão, bafo frio saindo da viseira. Loop enquanto o letreiro 'UMA CORRENTE ARRASTA NO ESCURO / E A VISEIRA EMBAÇA A LUA INTEIRA' passa; depois vem actions.transform. Sangue só no visual dele. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_campeao_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-19,
+						-55
+					],
+					"hand_front": [
+						-24,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-65
+					],
+					"hand_front": [
+						-22,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-72
+					],
+					"hand_front": [
+						8,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						28,
+						-43
+					],
+					"hand_front": [
+						21,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-5
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-12
+					],
+					"hand_front": [
+						6,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-15
+					],
+					"hand_front": [
+						5,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-21
+					],
+					"hand_front": [
+						2,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-74
+					],
+					"hand_front": [
+						-5,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-67
+					],
+					"hand_front": [
+						2,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-53
+					],
+					"hand_front": [
+						0,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						22,
+						-36
+					],
+					"hand_front": [
+						7,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						38,
+						-14
+					],
+					"hand_front": [
+						17,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-7
+					],
+					"hand_front": [
+						19,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-10
+					],
+					"hand_front": [
+						19,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-7
+					],
+					"hand_front": [
+						19,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-7
+					],
+					"hand_front": [
+						19,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-7
+					],
+					"hand_front": [
+						19,
+						-13
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-25
+					],
+					"hand_front": [
+						0,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-25
+					],
+					"hand_front": [
+						0,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-29
+					],
+					"hand_front": [
+						-4,
+						-26
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-28
+					],
+					"hand_front": [
+						-3,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-27
+					],
+					"hand_front": [
+						-3,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-26
+					],
+					"hand_front": [
+						-1,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-25
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						-13,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						-15,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-23
+					],
+					"hand_front": [
+						-12,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-41
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_heavy.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-74
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-74
+					],
+					"hand_front": [
+						-14,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-43,
+						-74
+					],
+					"hand_front": [
+						-20,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-74
+					],
+					"hand_front": [
+						-19,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-19,
+						-77
+					],
+					"hand_front": [
+						-22,
+						-71
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-43,
+				-74
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'heavy' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-70
+					],
+					"hand_front": [
+						-17,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-62
+					],
+					"hand_front": [
+						-18,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-59
+					],
+					"hand_front": [
+						-18,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-56
+					],
+					"hand_front": [
+						-13,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-56
+					],
+					"hand_front": [
+						-13,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-59
+					],
+					"hand_front": [
+						-18,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-13,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-69
+					],
+					"hand_front": [
+						-15,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-73
+					],
+					"hand_front": [
+						-8,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-72
+					],
+					"hand_front": [
+						-11,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-73
+					],
+					"hand_front": [
+						-18,
+						-71
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'hit' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-51
+					],
+					"hand_front": [
+						-9,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-46
+					],
+					"hand_front": [
+						-6,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-46
+					],
+					"hand_front": [
+						-6,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-53
+					],
+					"hand_front": [
+						-10,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-64
+					],
+					"hand_front": [
+						-16,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-68
+					],
+					"hand_front": [
+						-8,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-67
+					],
+					"hand_front": [
+						-5,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-70
+					],
+					"hand_front": [
+						-8,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-72
+					],
+					"hand_front": [
+						-12,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-73
+					],
+					"hand_front": [
+						-14,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-72
+					],
+					"hand_front": [
+						-7,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-72
+					],
+					"hand_front": [
+						-5,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-72
+					],
+					"hand_front": [
+						-8,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-73
+					],
+					"hand_front": [
+						-12,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-73
+					],
+					"hand_front": [
+						-14,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-58
+					],
+					"hand_front": [
+						-12,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-58
+					],
+					"hand_front": [
+						-12,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-74
+					],
+					"hand_front": [
+						-5,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-67
+					],
+					"hand_front": [
+						2,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-67
+					],
+					"hand_front": [
+						2,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-67
+					],
+					"hand_front": [
+						2,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-67
+					],
+					"hand_front": [
+						-6,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-70
+					],
+					"hand_front": [
+						-16,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-72
+					],
+					"hand_front": [
+						-10,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-70
+					],
+					"hand_front": [
+						-6,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-69
+					],
+					"hand_front": [
+						-4,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-70
+					],
+					"hand_front": [
+						-7,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-72
+					],
+					"hand_front": [
+						-12,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-73
+					],
+					"hand_front": [
+						-17,
+						-70
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_idle.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-22,
+						-66
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-22,
+						-67
+					],
+					"hand_front": [
+						-29,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-22,
+						-67
+					],
+					"hand_front": [
+						-29,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-22,
+						-66
+					],
+					"hand_front": [
+						-29,
+						-61
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro (substitui o idle do rig): guarda baixa e pesada, punhos nus sujos na altura do peito; respira devagar (o peito sobe 1 px) e solta o bafo frio pela viseira. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_jab.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-73
+					],
+					"hand_front": [
+						-14,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-73
+					],
+					"hand_front": [
+						-37,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-73
+					],
+					"hand_front": [
+						-30,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-73
+					],
+					"hand_front": [
+						-20,
+						-71
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-37,
+				-73
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'jab' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko.png",
+			"fps": 8.5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-48
+					],
+					"hand_front": [
+						-7,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-40
+					],
+					"hand_front": [
+						-7,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						42,
+						-56
+					],
+					"hand_front": [
+						10,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						47,
+						-19
+					],
+					"hand_front": [
+						6,
+						-4
+					]
+				},
+				{
+					"hand_back": [
+						47,
+						-18
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'ko' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-76
+					],
+					"hand_front": [
+						-3,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-77
+					],
+					"hand_front": [
+						9,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-66
+					],
+					"hand_front": [
+						27,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-42
+					],
+					"hand_front": [
+						43,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-7
+					],
+					"hand_front": [
+						19,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-10
+					],
+					"hand_front": [
+						19,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						53,
+						-5
+					],
+					"hand_front": [
+						19,
+						-11
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-49
+					],
+					"hand_front": [
+						-8,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-38
+					],
+					"hand_front": [
+						-8,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-24
+					],
+					"hand_front": [
+						-7,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-23
+					],
+					"hand_front": [
+						-9,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-37,
+						-23
+					],
+					"hand_front": [
+						-42,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-48,
+						-11
+					],
+					"hand_front": [
+						-17,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						-48,
+						-10
+					],
+					"hand_front": [
+						-17,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_limp.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-55
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-61
+					],
+					"hand_front": [
+						-10,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-61
+					],
+					"hand_front": [
+						-10,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60
+					],
+					"hand_front": [
+						-10,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60
+					],
+					"hand_front": [
+						-10,
+						-34
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						9,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						11,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						11,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-18
+					],
+					"hand_front": [
+						14,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_tired.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-60
+					],
+					"hand_front": [
+						-18,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-58
+					],
+					"hand_front": [
+						-18,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-58
+					],
+					"hand_front": [
+						-18,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-60
+					],
+					"hand_front": [
+						-18,
+						-62
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Ação 'tired' do rig comum, virado para a esquerda. Fase 8b4. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_ringue_campeao_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_transform.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 18 px mais LONGE do vulto dentro do quadro; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 a luz volta nele com as correntes penduradas em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_ringue_campeao_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_victory.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						1,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-66
+					],
+					"hand_front": [
+						-16,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-66
+					],
+					"hand_front": [
+						-16,
+						-38
+					]
+				}
+			],
+			"loop": true,
+			"note": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Açougueiro vence (substitui o victory do rig): 'fechei o caixa' - o cutelo apoiado no ombro (mão de trás), limpa a mão da frente no avental de cima para baixo, cabeça baixa; no fim levanta a viseira para o vulto e solta o bafo. Cabe no quadro. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"portrait_opp_ringue_campeao": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_campeao.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, fundo frio de câmara fria), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave do Ringue. Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_ringue_campeao_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_ringue_campeao_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 8b4 (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno de lua em cima e UMA pista: a VISEIRA de câmara fria embaçada com o brilho do olho ('o homem da viseira'). A touca de rede e os ombros enormes dão a forma. Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"opp_ringue_campeao_chains": {
+			"action": "chains",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_chains.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"loop": false,
+			"note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 4 quadros (descem, balançam, assentam); segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2). Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (18 px). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"pivot": [
+				64,
+				130
+			]
 		}
 	},
 	"fight_layout": {

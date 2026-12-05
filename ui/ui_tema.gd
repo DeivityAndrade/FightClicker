@@ -700,6 +700,19 @@ static func escurecer(no: CanvasItem, ligado: bool) -> void:
 	no.modulate = Color.WHITE if ligado else Color(0.62, 0.6, 0.66)
 
 
+## 8b4: o que o manifest guarda da passiva DELE (`opp_passives[id]`). O Açougueiro (`adv_acougueiro`) é a soma do Blindado (guarda: ícone e
+## sinais GUARDA FECHADA/ABRIU) com o Campeão nacional (sinal por trava): sem arte própria, usa as duas.
+static func info_passiva_adv(id: String) -> Dictionary:
+	var ps: Dictionary = manifest().get("by_data_id", {}).get("opp_passives", {})
+	var info: Dictionary = ps.get(id, {}) if ps.get(id, {}) is Dictionary else {}
+	if info.is_empty() and id == "adv_acougueiro":
+		info = (ps.get("adv_blindado", {}) as Dictionary).duplicate(true)
+		var champ: Dictionary = ps.get("adv_champion", {}) if ps.get("adv_champion", {}) is Dictionary else {}
+		if champ.get("signals_by_lock") is Dictionary:
+			info["signals_by_lock"] = champ.signals_by_lock
+	return info
+
+
 ## Solta fontes e texturas guardadas em variáveis estáticas (testes que montam a cena chamam isto no fim,
 ## para o Godot não reclamar de recursos ainda em uso ao sair).
 static func liberar_cache() -> void:
