@@ -125,3 +125,29 @@ Rodada 1: TODOS PASSARAM (56 grupos). Rodada 2: **1 grupo falhou**: `test_caixot
 - "Distraído" ganha 26% mais FAMA que na Panfletagem; o resto fica a +-3%.
 - A pista pode chegar até o 3º convite (~780 s) em vez de sempre o 2º (540 s).
 - Testes novos deixados em `tests/` (`qa_p2c_saves.gd`, `qa_p2c_fluxo.gd`, `qa_p2c_primeira.gd`); os dois primeiros dependem de saves feitos na main (`user://test/qa_old_N`), então não entram no `run_tests`.
+
+---
+
+## Reteste (correções do Diretor, commits 8868c10, 71b6ea8, 26d24a7)
+
+**Veredito final: APROVADO pelo QA.** Os pontos B2 a B5 e B7 foram resolvidos. Nenhum bug novo. Save real intacto (1790 arquivos, 0 diferenças de hash), nenhum Godot aberto.
+
+| # | Verificação | Resultado |
+|---|---|---|
+| 1 | `tests/qa_p2c_primeira.gd` (DemoLogica real, 20.000 jogadores, reação 0,25 s, erro +-0,08) | **OK**. Faixa da 1ª tábua [0,48 ; 0,92]. Quem mira no centro com atraso puro acerta **100%** na 1ª vez (fill 2,44 s) e **100%** nas partidas seguintes (fill 1,95 s); antes eram 76,6% e 58,6%. As variantes B e C também dão 100%. B2 fechado |
+| 2 | Capturas `p2c_cap4\f7a2_demo_vulto.png` e `erro_cedo` | **OK** (detalhes abaixo) |
+| 3 | Falas "UUUH..." e "SÓ FEZ COCEGA NA TÁBUA" nos postes | **Não atrapalha** |
+| 4 | `tools/run_tests.ps1` 2 vezes seguidas, APPDATA temporário | **OK**: rodada 4 e rodada 5, "TODOS OS TESTES PASSARAM", 56 grupos cada, 0 FAIL, 0 SCRIPT ERROR. B7 (flaky do `test_caixote_chegada`) resolvido |
+| 5 | Fluxo real com a pista (`tests/qa_p2c_fluxo.gd`, cenários `vulto` e `cheio`, janela no 2º monitor, `--max-fps 30`) | **OK**: balão -> IR -> partida com vulto e balão do Osmar -> prêmio -> VOLTAR -> sala ativa e relógio andando. Marco `black_cat_rumor_heard` gravado no IR. `cheio`: 4 acertos, FAMA 0 -> 3. 0 falhas, sem erro de script |
+
+**Item 2, vulto.**
+- Num olhar de 1 s **não dá para apontá-lo**: só uma cabeça escura de capuz aparece entre o homem de camisa verde e o senhor de cabelo grisalho, junto do poste da direita. É discreto, como o Designer queria. Sem a legenda, o 1 s não entrega nada.
+- Lendo a fala ("tem alguém lá no fundo... não vi chegar. nem sair.") ele é achado em poucos segundos: a procura vai para o fundo e para a direita, e o capuz com a máscara laranja aparece. Ficou bom: nem escondido demais, nem óbvio demais. B4 fechado.
+- Ninguém cobre a barra, o lutador ou a pilha, em nenhuma das duas capturas.
+- O balão do Osmar mudou para o canto de cima, à direita (x~1075-1270, y~420-506). Não cobre cabeça de ninguém; cobre só a base do tronco da árvore. B3 fechado. Sobra um detalhe mínimo: o rabinho do balão aponta para o homem do canto direito, e não para o vulto. Isso não atrapalha e a fala não cita o capuz.
+
+**Item 3.** As duas falas cruzam o poste (a "COCEGA" passa pelo poste da esquerda e o "UUUH..." encosta no da direita). Ampliei as duas: o contorno preto grosso do texto separa as letras do verde do poste e tudo continua legível de primeira. É só ruído visual leve, não é bug.
+
+**Outras correções conferidas.** O prêmio mostra só "N QUEBRADOS" (B5, captura real do fluxo: "4 QUEBRADOS" e "+3 FAMA"). A legenda sobre o vulto saiu.
+
+**Não conferi neste reteste** (fora do pedido): B6 (assets e docs da Panfletagem apagados) e o `ui_audit --estrito` completo. Rodei só as capturas já geradas pelo Programador.
