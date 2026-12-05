@@ -1001,6 +1001,11 @@ const HEAD_34 := [
 const FACES_34 := {
 	"normal": {},
 	"effort": {5: "HHHSsbbsslbbl", 10: "..Sssxxxxss..", 11: "...SSsssss..."},
+	# Polimento 2c (Demonstração): só acrescenta rostos; os de cima não mudam.
+	"focus": {5: "HHHSsbssslsbl", 6: "HHESsebssbes.", 10: "..SsssxxxSs.."},     # concentrado: sobrancelha desce no meio, boca fechada
+	"huh": {4: "HHHHsbblllbbl", 5: "HHHSsssssllll", 10: "..SssssxxSs.."},       # "ué": sobrancelhas sobem, boca torta
+	"whoa": {4: "HHHHsbblllbbl", 5: "HHHSsssssllll", 10: "..SsssxxsSs..", 11: "...SSsxxss..."},   # "uuuh": boca aberta
+	"joy": {10: "..Ssxsssxss..", 11: "...Ssxxxss..."},                            # sorriso
 }
 
 ## ---------------------------------------------------------------- 1º LUTADOR (Fase 6a)
