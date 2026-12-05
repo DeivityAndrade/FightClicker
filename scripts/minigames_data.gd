@@ -13,6 +13,7 @@ var nivel_max := 5
 var ref_clicks_per_s := 3.0
 var spar: Dictionary = {}  # {} = Choque desligado
 var demo: Dictionary = {}  # P2c: {} = Demonstração desligada
+var pads: Dictionary = {}  # P2d: {} = Aparador desligado (Muay Thai)
 var draw: Dictionary = {}  # P2c: regra do sorteio do convite (invite.draw)
 var black_cat: Dictionary = {}
 var avisos: Array[String] = []
@@ -41,6 +42,7 @@ func _ler(d: Dictionary) -> void:
 	ref_clicks_per_s = clampf(float(rr.get("ref_clicks_per_s", 3.0)) if rr is Dictionary else 3.0, 0.0, 100.0)
 	spar = _bloco_choque(d.get("spar", null))
 	demo = _bloco_demo(d.get("demo", null))
+	pads = _bloco_pads(d.get("pads", null))
 	draw = _bloco_sorteio(invite.get("draw_raw", null), invite.kinds)
 	var gc = d.get("black_cat_seed", {})
 	black_cat = gc if gc is Dictionary else {}
@@ -194,11 +196,87 @@ func _bloco_demo(v: Variant) -> Dictionary:
 	return r
 
 
+## P2d: Aparador (design §6.1). Campo faltando ou fora de regra desliga só o Aparador.
+func _bloco_pads(v: Variant) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var r := _numeros(v, {"countdown_s": [0.0, 120.0], "duration_s": [0.1, 120.0], "goal": [1.0, 999.0],
+		"start_gap_s": [0.0, 120.0], "miss_gap_s": [0.0, 120.0], "hit_points": [0.0, 99.0], "gold_points": [0.0, 99.0],
+		"gold_chance": [0.0, 1.0], "gold_after": [0.0, 999.0], "spin_marks": [1.0, 9.0], "spin_bonus": [0.0, 99.0],
+		"seq_drawn": [1.0, 999.0]})
+	if r.is_empty():
+		return {}
+	for k in ["goal", "hit_points", "gold_points", "gold_after", "spin_marks", "spin_bonus", "seq_drawn"]:
+		r[k] = int(r[k])
+	# alvos: >= 2 linhas, ids únicos
+	var ts = v.get("targets", null)
+	if not (ts is Array) or ts.size() < 2:
+		return {}
+	var alvos: Array = []
+	var ids := {}
+	for item in ts:
+		if not (item is Dictionary) or str(item.get("id", "")) == "" or ids.has(str(item.id)):
+			return {}
+		var n := _numeros(item, {"weight": [0.0, 100.0], "radius_px": [4.0, 80.0]})
+		if n.is_empty():
+			return {}
+		n["id"] = str(item.id)
+		n["strike"] = str(item.get("strike", ""))
+		ids[n.id] = true
+		alvos.append(n)
+	r["targets"] = alvos
+	var fp = v.get("first_pad", null)
+	var fpn := _numeros(fp, {"life_s": [0.1, 10.0]}) if fp is Dictionary else {}
+	if fpn.is_empty() or not ids.has(str(fp.get("target", ""))):
+		return {}
+	fpn["target"] = str(fp.target)
+	r["first_pad"] = fpn
+	var ft = v.get("first_time", null)
+	var ftn := _numeros(ft, {"slow_mult": [1.0, 5.0]}) if ft is Dictionary else {}
+	if ftn.is_empty():
+		return {}
+	r["first_time"] = ftn
+	var tr = v.get("tiers", null)
+	if not (tr is Array) or tr.is_empty():
+		return {}
+	var tiers: Array = []
+	for item in tr:
+		if not (item is Dictionary):
+			return {}
+		var n := _numeros(item, {"combo": [0.0, 999.0], "life_mult": [0.1, 3.0], "gap_s": [0.0, 5.0], "bonus": [0.0, 99.0]})
+		if n.is_empty():
+			return {}
+		n["combo"] = int(n["combo"])
+		n["bonus"] = int(n["bonus"])
+		if (tiers.is_empty() and n.combo != 0) or (not tiers.is_empty() and n.combo <= int(tiers[-1].combo)):
+			avisos.append("minigames.json: pads.tiers precisa começar em combo 0 e crescer.")
+			return {}
+		tiers.append(n)
+	r["tiers"] = tiers
+	var lv := _niveis(v.get("levels", null), {"life_s": [0.1, 10.0]})
+	if lv.is_empty():
+		return {}
+	r["levels"] = lv
+	var rw = v.get("reward", null)
+	var rr := _numeros(rw, {"max_seconds": [0.0, 600.0], "floor": [0.0, 1.0]}) if rw is Dictionary else {}
+	if rr.is_empty():
+		return {}
+	r["reward"] = rr
+	return r
+
+
 ## P2c: o sorteio do convite (invite.draw). Ausente ou ruim = os padrões do design §6.1 (spar e demo com peso 1).
 ## Devolve {last_mult, max_repeat, warm_excludes, seed_a, seed_b, seed_c, kinds: {id: {weight, gives_warm}}} (kinds em ordem do arquivo).
 func _bloco_sorteio(v: Variant, kinds_convite: Dictionary) -> Dictionary:
 	var d: Dictionary = v if v is Dictionary else {}
-	var r := {"last_mult": 0.5, "max_repeat": 2, "warm_excludes": true, "seed_a": 1000003, "seed_b": 7919, "seed_c": 17, "kinds": {}}
+	var r := {"last_mult": 0.5, "max_repeat": 2, "warm_excludes": true, "seed_a": 1000003, "seed_b": 7919, "seed_c": 17, "kinds": {}, "slots": {}}
+	# P2d: vagas {slot: {weight}} (ausente = {}: cada id é a sua vaga)
+	var sl = d.get("slots", null)
+	if sl is Dictionary:
+		for s in sl:
+			if sl[s] is Dictionary:
+				var sw := _n(sl[s], "weight", 0.0, 100.0)
+				r.slots[str(s)] = {"weight": 1.0 if is_nan(sw) else sw}
 	for chave in ["last_mult", "max_repeat"]:
 		var x := _n(d, chave, 0.0 if chave == "last_mult" else 1.0, 1.0 if chave == "last_mult" else 9.0)
 		if not is_nan(x):
@@ -216,7 +294,10 @@ func _bloco_sorteio(v: Variant, kinds_convite: Dictionary) -> Dictionary:
 			if not (k is Dictionary):
 				continue
 			var w := _n(k, "weight", 0.0, 100.0)
-			r.kinds[str(id)] = {"weight": 1.0 if is_nan(w) else w, "gives_warm": typeof(k.get("gives_warm", null)) == TYPE_BOOL and bool(k.gives_warm)}
+			var entrada := {"weight": 1.0 if is_nan(w) else w, "gives_warm": typeof(k.get("gives_warm", null)) == TYPE_BOOL and bool(k.gives_warm)}
+			if k.get("slot", null) is String and str(k.slot) != "":
+				entrada["slot"] = str(k.slot)
+			r.kinds[str(id)] = entrada
 	else:  # sem bloco: spar e demo, como no design
 		r.kinds = {"spar": {"weight": 1.0, "gives_warm": true}, "demo": {"weight": 1.0, "gives_warm": false}}
 	return r

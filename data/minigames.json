@@ -84,7 +84,7 @@
 	},
 
 	"pads": {
-		"_doc": "Polimento 2d (docs/fases/polimento2d-design.md §2). APARADOR (Muay Thai): o seu Osmar levanta um aparador por vez; clique NELE antes de ele baixar. O lugar diz o golpe (targets). Acerto = pontos (hit_points; ouro = gold_points) + bônus da sequência (tiers) + CHUTE RODADO (a spin_marks-ésima canela sem errar vale + spin_bonus). Clique com aparador levantado e fora dele = golpe comum: 0 ponto, zera sequência e canelas, trava miss_lock_s. Clique sem aparador = nada. Aparador que baixa sem acerto = zera sequência e canelas. Dura duration_s fixos.",
+		"_doc": "Polimento 2d (docs/fases/polimento2d-design.md §2). APARADOR (Muay Thai): o seu Osmar levanta um aparador por vez; clique NELE antes de ele baixar. O lugar diz o golpe (targets). Acerto = pontos (hit_points; ouro = gold_points) + bônus da sequência (tiers) + CHUTE RODADO (a spin_marks-ésima canela sem errar vale + spin_bonus). Clique com aparador levantado e fora dele = golpe comum: 0 ponto, zera sequência e canelas, trava miss_gap_s. Clique sem aparador = nada. Aparador que baixa sem acerto = zera sequência e canelas. Dura duration_s fixos.",
 		"countdown_s": 2.0,
 		"duration_s": 30.0,
 		"goal": 55,

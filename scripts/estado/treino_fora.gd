@@ -110,6 +110,9 @@ func _elegivel(kind: String) -> bool:
 	var k := _kind_cfg(kind)
 	if bool(k.get("requires_art", false)) and gs.arte_id == "":
 		return false
+	var art := str(k.get("art", ""))  # P2d: só quem tem esta arte ("" = qualquer)
+	if art != "" and gs.arte_id != art:
+		return false
 	var m := str(k.get("requires_milestone", ""))
 	return m == "" or gs.marco(m)
 
@@ -121,7 +124,26 @@ func _bloco_do(kind: String) -> Dictionary:
 			return gs.minigames.spar
 		"demo":
 			return gs.minigames.demo
+		"pads":
+			return gs.minigames.pads
 	return {}
+
+
+## P2d: a vaga do convite (kinds[id].slot, ou o próprio id). "" = nenhum.
+func slot_de(id: String) -> String:
+	if id == "":
+		return ""
+	var k = gs.minigames.draw.kinds.get(id, {})
+	var s := str(k.get("slot", "")) if k is Dictionary else ""
+	return s if s != "" else id
+
+
+## Peso da vaga: slots[vaga].weight; sem entrada, o weight do id de exemplo.
+func _peso_vaga(vaga: String, exemplo: String) -> float:
+	var sl: Dictionary = gs.minigames.draw.get("slots", {})
+	if sl.has(vaga):
+		return float(sl[vaga].get("weight", 1.0))
+	return float(gs.minigames.draw.kinds.get(exemplo, {}).get("weight", 1.0))
 
 
 ## Semente do sorteio do convite: seed_a x campanha + seed_b x convites já oferecidos nesta campanha + seed_c (design §4.2).
@@ -139,8 +161,9 @@ func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -
 	var lista := eleg.duplicate()
 	if lista.is_empty():
 		return ""
-	if seguidos >= int(d.max_repeat):
-		var sem := lista.filter(func(k): return str(k) != ultimo)
+	var vaga_ult := slot_de(ultimo)
+	if ultimo != "" and seguidos >= int(d.max_repeat):  # P2d: a VAGA do último, não só o id
+		var sem := lista.filter(func(k): return slot_de(str(k)) != vaga_ult)
 		if not sem.is_empty():
 			lista = sem
 	if warm and bool(d.warm_excludes):
@@ -149,11 +172,23 @@ func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -
 			lista = sem2
 	if lista.size() == 1:
 		return str(lista[0])
+	# agrupa por vaga, na ordem da 1ª aparição
+	var vagas: Array = []  # [{slot, ids}]
+	for k in lista:
+		var s := slot_de(str(k))
+		var achou := false
+		for v in vagas:
+			if v.slot == s:
+				v.ids.append(str(k))
+				achou = true
+				break
+		if not achou:
+			vagas.append({"slot": s, "ids": [str(k)]})
 	var pesos: Array = []
 	var total := 0.0
-	for k in lista:
-		var w := float(kinds.get(str(k), {}).get("weight", 1.0))
-		if str(k) == ultimo:
+	for v in vagas:
+		var w := _peso_vaga(str(v.slot), str(v.ids[0]))
+		if ultimo != "" and v.slot == vaga_ult:
 			w *= float(d.last_mult)
 		pesos.append(w)
 		total += w
@@ -161,11 +196,35 @@ func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -
 		return str(lista[0])
 	var x := u * total
 	var acc := 0.0
-	for i in lista.size():
+	var esc := vagas.size() - 1
+	var dentro := 1.0 - 1.0e-12
+	for i in vagas.size():
+		if x < acc + float(pesos[i]):
+			esc = i
+			dentro = (x - acc) / float(pesos[i]) if float(pesos[i]) > 0.0 else 0.0
+			break
 		acc += float(pesos[i])
-		if x < acc:
-			return str(lista[i])
-	return str(lista[-1])
+	var ids: Array = vagas[esc].ids
+	if ids.size() == 1:
+		return str(ids[0])
+	# dentro da vaga, com o mesmo u: o próprio último vale x last_mult
+	var pk: Array = []
+	var tk := 0.0
+	for k in ids:
+		var w := float(kinds.get(str(k), {}).get("weight", 1.0))
+		if str(k) == ultimo:
+			w *= float(d.last_mult)
+		pk.append(w)
+		tk += w
+	if tk <= 0.0:
+		return str(ids[0])
+	var y := dentro * tk
+	var acc2 := 0.0
+	for i in ids.size():
+		acc2 += float(pk[i])
+		if y < acc2:
+			return str(ids[i])
+	return str(ids[-1])
 
 
 ## Qual convite abre agora (sorteio com semente própria: não toca em nenhum sorteio do jogo e reabrir o jogo dá o mesmo).
@@ -217,7 +276,7 @@ func tick(delta: float, dt: float) -> void:
 	elif float(c.room_s) >= float(c.next_at) - 1.0e-6 and not _escondido():
 		var kind := _escolher()
 		if kind != "":
-			c["streak"] = mini(int(c.streak) + 1, _draw_int("max_repeat", 2)) if kind == str(c.last) else 1
+			c["streak"] = mini(int(c.streak) + 1, _draw_int("max_repeat", 2)) if slot_de(kind) == slot_de(str(c.last)) else 1  # P2d: conta a vaga
 			c["offered"] = mini(int(c.offered) + 1, 1000000)
 			c["open"] = kind
 			c["open_since"] = float(c.room_s)
@@ -273,6 +332,19 @@ func convite_ir() -> Dictionary:
 		info["variant"] = gs.arte_id
 		info["countdown_s"] = gs.minigames.spar.countdown_s
 		info["duration_s"] = gs.minigames.spar.duration_s
+	elif kind == "pads":  # P2d: Aparador (Muay Thai)
+		var P: Dictionary = gs.minigames.pads
+		var prim := partidas_jogadas("pads") == 0
+		gs._treino_jogo = AparadorLogica.new(P, nivel_treino(), gs._rng_treino, prim)
+		info["variant"] = "pads"
+		info["countdown_s"] = P.countdown_s
+		info["duration_s"] = P.duration_s
+		info["goal"] = P.goal
+		info["first_time"] = prim
+		var alvos: Array = []
+		for t in P.targets:
+			alvos.append({"id": t.id, "strike": t.strike, "radius_px": t.radius_px})
+		info["targets"] = alvos
 	else:
 		var primeira := partidas_jogadas("demo") == 0  # a 1ª partida da vida é 25% mais lenta
 		gs._treino_jogo = DemoLogica.new(gs.minigames.demo, nivel_treino(), gs._rng_treino, primeira)
@@ -322,7 +394,14 @@ func treino_concluir() -> Dictionary:
 	var j = gs._treino_jogo
 	if j.fase != "fim":
 		j.sair()
-	var p := _premio_spar(j) if gs.treino_fora == "spar" else _premio_demo(j)
+	var p: Dictionary
+	match gs.treino_fora:
+		"spar":
+			p = _premio_spar(j)
+		"pads":
+			p = _premio_pads(j)
+		_:
+			p = _premio_demo(j)
 	_contar_partida(gs.treino_fora)
 	gs._treino_premio = p
 	gs.salvar()
@@ -331,8 +410,25 @@ func treino_concluir() -> Dictionary:
 
 func _premio_spar(j: ChoqueLogica) -> Dictionary:
 	var S: Dictionary = gs.minigames.spar
+	var b := _treino_e_aquecido(float(S.reward.max_seconds), j.nota(), j.venceu())
+	return {"kind": "spar", "pontos": j.pontos, "pontos_dele": j.pontos_dele, "nota": j.nota(), "venceu": j.venceu(), "saiu": j.saiu,
+		"treino": b.treino, "atributos": b.atributos, "fama": 0, "aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja, "sem_luta": b.sem_luta}
+
+
+## P2d: prêmio do Aparador, igual ao do Choque (treino pela nota + AQUECIDO se bater a meta; não acumula).
+func _premio_pads(j: AparadorLogica) -> Dictionary:
+	var b := _treino_e_aquecido(float(gs.minigames.pads.reward.max_seconds), j.nota(), j.venceu())
+	return {"kind": "pads", "pontos": j.pontos, "meta": int(gs.minigames.pads.goal), "acertos": j.acertos, "foras": j.foras,
+		"perdidos": j.perdidos, "ouros": j.ouros, "rodados": j.rodados, "melhor": j.melhor, "nota": j.nota(), "venceu": j.venceu(),
+		"saiu": j.saiu, "treino": b.treino, "atributos": b.atributos, "fama": 0, "aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja,
+		"sem_luta": b.sem_luta}
+
+
+## Treino = max_seconds x referência x nota (pela divisão do aparelho da arte) e o AQUECIDO de quem bateu a meta.
+## Devolve {treino, atributos, aquecido (novo), aquecido_ja, sem_luta}. Comum ao Choque e ao Aparador.
+func _treino_e_aquecido(max_seconds: float, nota: float, venceu: bool) -> Dictionary:
 	var ref := gs.producao_total() + gs.minigames.ref_clicks_per_s * gs.por_clique()
-	var treino := float(S.reward.max_seconds) * ref * j.nota()
+	var treino := max_seconds * ref * nota
 	var antes := gs.atributos.duplicate()
 	var ap := str(gs.academia.arte(gs.arte_id).get("apparatus", ""))
 	gs._ganhar(treino, ap)
@@ -341,7 +437,6 @@ func _premio_spar(j: ChoqueLogica) -> Dictionary:
 		var d := float(gs.atributos[id]) - float(antes.get(id, 0.0))
 		if d > 0.0:
 			delta[id] = d
-	var venceu := j.venceu()
 	var novo := false
 	var ja := false
 	var sem_luta := false
@@ -356,8 +451,7 @@ func _premio_spar(j: ChoqueLogica) -> Dictionary:
 	if novo:
 		gs.atualizar_risco_hud()
 		gs.aquecido_mudou.emit(true)
-	return {"kind": "spar", "pontos": j.pontos, "pontos_dele": j.pontos_dele, "nota": j.nota(), "venceu": venceu, "saiu": j.saiu,
-		"treino": treino, "atributos": delta, "fama": 0, "aquecido": novo, "aquecido_ja": ja, "sem_luta": sem_luta}
+	return {"treino": treino, "atributos": delta, "aquecido": novo, "aquecido_ja": ja, "sem_luta": sem_luta}
 
 
 ## FAMA da Demonstração: a mesma conta da Panfletagem (design §3.1). Liga e escada completa usam o Kid (8a1).
