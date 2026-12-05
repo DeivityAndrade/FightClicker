@@ -45,8 +45,8 @@ NOTES = {
                  "chão até y 329; pilares x 164..174 e 468..478; ponto de fuga 320,-28; viga y 26..33 com os ganchos em x 258 e 336). "
                  "Concreto liso em placas, ripado de nogueira com filete de ouro (y 148..219), pilares pretos com sapata de latão, forro "
                  "escuro com spots, paredes laterais de vidro com a cidade lá embaixo, vidro interno para o salão do ringue (ala esquerda), "
-                 "R da escola em aço com halo azul, espelho sem moldura com LED, placa PICO AZUL e nicho iluminado dos 3 cinturões (ala "
-                 "direita), banco estofado, rack de halteres, planta, piso de borracha grafite com a área de treino azul (linha branca) "
+                 "R da escola em aço com halo azul, espelho sem moldura com LED, placa PICO AZUL e nicho iluminado dos 3 cinturões (x 392..424, "
+                 "y 66..106, ao lado do cartaz do James; relógio de round em 481,100), banco estofado, rack de halteres, planta, piso de borracha grafite com a área de treino azul (linha branca) "
                  "em volta do alvo e tatame vermelho com borda de ouro. A porta do centro virou parede: ali fica a Comissão técnica. "
                  "As 4 luminárias já estão acesas. Luz já aplicada."),
     "elite_light": ("Fase 8b2: luminária linear (56x6). O fundo já tem as 4 acesas: o sprite só serve para a falha opcional (quadro 1 = "

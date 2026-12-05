@@ -2,6 +2,7 @@ extends SceneTree
 ## Fase 8b2 (Diretor de Arte): COMPLEXO PICO AZUL (local 4). PLACEHOLDER gerado por código, tudo original.
 ##   godot --headless --path <worktree> --script res://tools/art/make_arte_fase8b2.gd              (sprites + mockups)
 ##   godot --headless --path <worktree> --script res://tools/art/make_arte_fase8b2.gd -- --no-assets  (só mockups)
+##   godot --headless --path <worktree> --script res://tools/art/make_arte_fase8b2.gd -- --only-bg    (só elite_bg/elite_light)
 ## Depois: python tools/art/manifest_8b2.py (lê tools/art/fase8b2_sprites.json, que este script grava).
 ## Grava:
 ##   assets/sprites/elite/elite_bg.png, elite_light.png                         (sala larga do complexo, padrão da 6d2/8a2)
@@ -38,6 +39,8 @@ const GEN_PEOPLE := "tools/art/fonte_8b2/elite_staff_pessoas.png"   # camada das
 
 const JAMES_POS := Vector2i(340, 66)           # canto de cima à esquerda (parede livre entre o espelho e a TV, embaixo da placa PICO AZUL; a ala direita fica atrás do painel EQUIPE)
 const JAMES_SIZE := Vector2i(46, 62)
+const NICHO := Vector2i(392, 66)               # Polimento 2a: nicho dos cinturões 33x41 (x 392..424, y 66..106), à vista
+const CLOCK_POS := Vector2i(481, 100)          # Polimento 2a: relógio de round 24x17 (x 481..504, y 100..116), embaixo do recorte do vulto (482,66 23x28)
 
 var ROOT := ""
 var OUT := ""
@@ -102,6 +105,11 @@ func _init() -> void:
 	f.close()
 	LY = MAN.layout
 	make_bg()
+	if OS.get_cmdline_user_args().has("--only-bg"):
+		# Polimento 2a: refaz só elite_bg.png / elite_light.png (o resto foi retocado por outros scripts depois da 8b2)
+		print("8b2: só o fundo (elite_bg, elite_light)")
+		quit()
+		return
 	make_apparatus()
 	make_generator()
 	make_james_poster()
@@ -499,11 +507,12 @@ func paint_center_bay(img: Image) -> void:
 				c = "g2"
 			L.P(img, x, y, c)
 	L.R(img, mr.position.x - 1, mr.end.y, mr.size.x + 2, 1, "st3")
-	# relógio de round (digital, dígitos azuis)
-	box(img, 408, 80, 24, 17, "d1")
-	L.text(img, "3:00", 409, 82, "b3", 1)
+	# relógio de round (digital, dígitos azuis). Polimento 2a: saiu de (408,80) para CLOCK_POS, embaixo do recorte do vulto,
+	# para o nicho dos cinturões caber na parede livre ao lado do cartaz do James
+	box(img, CLOCK_POS.x, CLOCK_POS.y, 24, 17, "d1")
+	L.text(img, "3:00", CLOCK_POS.x + 1, CLOCK_POS.y + 2, "b3", 1)
 	for i in 3:
-		L.R(img, 412 + i * 6, 92, 4, 2, ["gr2", "y1", "r2"][i])
+		L.R(img, CLOCK_POS.x + 4 + i * 6, CLOCK_POS.y + 12, 4, 2, ["gr2", "y1", "r2"][i])
 	# a porta do centro virou parede: aqui fica a área da Comissão técnica (sprite GEN_ID em GEN_POS)
 	# rodapé com tomada de piso (fica atrás da bancada)
 	L.R(img, 404, 206, 6, 6, "ink"); L.R(img, 405, 207, 4, 4, "g3")
@@ -525,20 +534,23 @@ func paint_right_bay(img: Image) -> void:
 	var tw: int = L.text_w(TXT_BRAND, 1)
 	L.text(img, TXT_BRAND, 362 + (44 - tw) / 2, 52, "white", 1)
 	# o cartaz do James assinado entra por cima em JAMES_POS (parede lisa embaixo)
-	# nicho iluminado dos cinturões (x 534..566, y 58..142): nacional, Vale e amador
-	box(img, 534, 58, 33, 85, "br1")
-	L.R(img, 536, 60, 29, 81, "d1")
-	L.R(img, 536, 60, 29, 1, "white"); L.R(img, 536, 61, 29, 1, "b3")
+	# nicho iluminado dos cinturões (NICHO, 33x41): nacional, Vale e amador. Polimento 2a: saiu de x 534..566 (atrás do painel
+	# da loja) para a parede livre entre o cartaz do James (x 340..385) e a TV da Comissão (x 406.., y 108..); a pera fica à direita.
+	var nx := NICHO.x
+	var ny := NICHO.y
+	box(img, nx, ny, 33, 41, "br1")
+	L.R(img, nx + 2, ny + 2, 29, 37, "d1")
+	L.R(img, nx + 2, ny + 2, 29, 1, "white"); L.R(img, nx + 2, ny + 3, 29, 1, "b3")
 	for s in 3:
-		var sy := 82 + s * 26
-		L.R(img, 536, sy, 29, 2, "g3"); L.R(img, 536, sy + 2, 29, 1, "d2")
+		var sy := ny + 14 + s * 11
+		L.R(img, nx + 2, sy, 29, 2, "g3"); L.R(img, nx + 2, sy + 2, 29, 1, "d2")
 	var belts := [["r0", "y1", "b0"], ["ink", "y0", "b2"], ["r1", "y1", "y1"]]
 	for i in 3:
-		var by := 74 + i * 26
+		var by := ny + 6 + i * 11
 		var b: Array = belts[i]
-		L.R(img, 538, by, 25, 5, "ink"); L.R(img, 539, by + 1, 23, 3, b[0])
-		L.ellipse(img, 550.5, by + 2.5, 6, 4.5, "ink"); L.ellipse(img, 550.5, by + 2.5, 5, 3.5, b[1]); L.ellipse(img, 550.5, by + 2.5, 2, 1.5, b[2])
-		L.P(img, 548, by, "y2")
+		L.R(img, nx + 4, by, 25, 5, "ink"); L.R(img, nx + 5, by + 1, 23, 3, b[0])
+		L.ellipse(img, nx + 16.5, by + 2.5, 6, 4.5, "ink"); L.ellipse(img, nx + 16.5, by + 2.5, 5, 3.5, b[1]); L.ellipse(img, nx + 16.5, by + 2.5, 2, 1.5, b[2])
+		L.P(img, nx + 14, by, "y2")
 	# planta alta no canto (embaixo do cartaz, fica atrás do tio 2)
 	L.R(img, 486, 204, 12, 15, "ink"); L.R(img, 487, 205, 10, 14, "g0"); L.R(img, 487, 205, 10, 1, "g1")
 	for k in 16:
