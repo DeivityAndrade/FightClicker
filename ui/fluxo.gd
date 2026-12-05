@@ -165,7 +165,13 @@ func _abrir_treino(estado: String) -> void:
 		return
 	Dica.limpar()
 	_fechar_cartao()
-	treino = TelaChoque.new() if estado == "spar" else TelaDemo.new()  # P2c: "spar" (Choque) ou "demo" (Demonstração)
+	match estado:  # "spar" (Choque), "pads" (Aparador, P2d) ou "demo" (Demonstração, P2c)
+		"spar":
+			treino = TelaChoque.new()
+		"pads":
+			treino = TelaAparador.new()
+		_:
+			treino = TelaDemo.new()
 	add_child(treino)
 	treino.abrir({"kind": estado, "art": GameState.arte_id, "rumor_text": ""})
 	if _barra != null:

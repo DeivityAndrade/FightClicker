@@ -246,7 +246,7 @@ func _concluir() -> void:
 	add_child(janela)
 	janela.abrir_com(premio, meta)
 	janela.voltar_pedido.connect(_voltar)
-	if str(premio.get("kind", "")) == "spar" and bool(premio.get("venceu", false)):
+	if str(premio.get("kind", "")) in ["spar", "pads"] and bool(premio.get("venceu", false)):
 		sfx.vitoria()
 	else:
 		sfx.moeda()
