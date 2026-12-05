@@ -758,7 +758,7 @@ func lutar(tatica_id: String) -> Dictionary:
 		premio["opp_balloon"] = _t(str(b.get("id", "")).replace("opp_", "") + ("_win" if not venceu else "_lose"), "")  # fala dele (vitória dele se você perdeu)
 		if primeira:
 			premio["title"] = _t("ringue_win_title", "DEGRAU VENCIDO")
-			premio["line"] = _t("ringue_win_line", "")
+			premio["line"] = _t("ringue_win_line_final" if int(b.step) >= 3 else "ringue_win_line", "")  # 8b4: no degrau 3 a chave fecha
 		elif not venceu:
 			premio["sub"] = _t("ringue_lose_sub", "")
 	premio.merge(gs._ringue.premio_extra(b, primeira, novo_desafio) if ringue else {})  # 8b4: troféu, título, marco e capuz do campeão

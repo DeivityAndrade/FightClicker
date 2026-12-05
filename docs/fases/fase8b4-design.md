@@ -287,3 +287,6 @@ Troféu, título, marco, capuz e recorte do James são **derivados** (nada grava
 - D4: momento na virada do round 1.
 - D5: **MUDOU** — o capuz de viseira é **escolha**: quem ganhou pode ligar/desligar na personalização (padrão ligado ao ganhar). Campo opcional no save.
 - D6: lenda 6 e Vampiro sem mudança.
+
+## Exceções aceitas no critério 14 (revisão do Diretor, R3)
+Medido no motor real pelo QA (fase8b4-qa.md): a prévia de quem acabou de chegar fica em 30–51% em 5 das 6 artes. **Muay Thai Clinch (2ª passiva) dá 22%** e **sem arte dá 14%**. As duas ficam aceitas na 8b4 (o prêmio é só visual; com +25% de atributos o Clinch já vence 89%). Alavanca no Polimento 2: medir o Clinch com os atributos de quem joga Clinch e, se ficar abaixo de 25%, subir a trava do jeito dele no `adv_acougueiro` de 0,5 para ~0,6 (só em `data/ronda.json`).

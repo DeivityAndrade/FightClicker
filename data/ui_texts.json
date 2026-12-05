@@ -1061,6 +1061,7 @@
 	"ringue_champ_hidden": "ALGO DESCE QUANDO A LUZ APAGA. AINDA NÃO É ESTA LUA",
 	"ringue_win_title": "DEGRAU VENCIDO",
 	"ringue_win_line": "O TELHADO FICOU QUIETO. A CHAVE AVANÇOU.",
+	"ringue_win_line_final": "O TELHADO FICOU QUIETO. A CHAVE FECHOU.",
 	"ringue_lose_sub": "O CAPUZ VOLTA NO PRÓXIMO RELÓGIO. O DEGRAU CONTINUA SEU.",
 	"ringue_key_step": "DEGRAU {n} DE 3",
 	"cl_lenda_1": "jornal diz: gato preto.\nserá o gato do vizinho?",
