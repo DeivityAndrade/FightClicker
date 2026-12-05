@@ -77,6 +77,7 @@ var _mm_veu: ColorRect
 var _mm_cone: Polygon2D
 var _mm_final := Vector2.ZERO
 var _mm_final_j := Vector2.ZERO  # onde o jogador fica quando ele avança: recua a mesma distância (a distância entre os dois não muda)
+var _mm_moveu_j := false  # o jogador só anda com a tela escura (véu > 0,6): no escuro ninguém vê o passo
 var _mm_moveu := false  # o quadro 1 já passou: ele já está no lugar novo (ESC antes disso não faz pulo)
 var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
 var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
@@ -1627,6 +1628,7 @@ func _momento_comeca(dur: float) -> void:
 	_mm_final = (l.base as Vector2) + Vector2(-closer, 0)  # mais perto de quem joga; a folha já vem desenhada para este lugar
 	_mm_final_j = (_l[0].base as Vector2) + Vector2(-closer, 0)  # ele avança, você recua: os dois deslocam juntos para as cordas, sem se sobrepor mais que na luta normal
 	_mm_moveu = false
+	_mm_moveu_j = false
 	(l.spr as AnimSprite).visible = false
 	var n := int(UiTema.sprite(folha).get("frames", 8))
 	_mm_ov = AnimSprite.new()
@@ -1652,6 +1654,9 @@ func _momento_comeca(dur: float) -> void:
 		create_tween().tween_property(_mm_veu, "color:a", 0.82, 0.08)
 		_tremer(1, 0.15)
 		_mm_posicionar()
+		_apos(0.07, func() -> void:  # o véu leva 0,08 s até 0,82: aos 0,07 já passa de 0,7, então o passo do jogador fica escondido no escuro
+			if _mm_vivo(id):
+				_mm_posicionar_jogador())
 		if _mm_ov != null:
 			_mm_ov.position = _mm_final  # a luz apagou: dos quadros 1 em diante a folha vale como foi desenhada (o escuro esconde a troca)
 		var cf := _nome(1, "chains")
@@ -1674,7 +1679,7 @@ func _momento_comeca(dur: float) -> void:
 			_mm_chains.visible = false
 		_mm_cone = Polygon2D.new()
 		_mm_cone.polygon = PackedVector2Array([Vector2(_mm_final.x - 7.0, 0), Vector2(_mm_final.x + 7.0, 0),
-			Vector2(_mm_final.x + 50.0, _mm_final.y + 2.0), Vector2(_mm_final.x - 50.0, _mm_final.y + 2.0)])
+			Vector2(_mm_final.x + 28.0, _mm_final.y + 2.0), Vector2(_mm_final.x - 28.0, _mm_final.y + 2.0)])
 		_mm_cone.color = Color(1.0, 0.96, 0.8, 0.16)
 		_mm_cone.z_index = 362
 		_mundo.add_child(_mm_cone)
@@ -1699,6 +1704,10 @@ func _mm_posicionar() -> void:
 	l.base = _mm_final
 	(l.spr as AnimSprite).position = _mm_final
 	_ajustar_sombra(1)
+
+
+func _mm_posicionar_jogador() -> void:
+	_mm_moveu_j = true
 	var j: Dictionary = _l[0]
 	j.base = _mm_final_j
 	(j.spr as AnimSprite).position = _mm_final_j
@@ -1719,6 +1728,7 @@ func _momento_fim(id: int) -> void:
 	_mm_ativo = false
 	if _mm_moveu:
 		_mm_posicionar()  # ESC antes do quadro 1: l.base fica como estava (sem pulo)
+		_mm_posicionar_jogador()  # (passou do quadro 1: a posição final dos dois, sem vão)
 	_mm_luz_volta()
 	var lixo: Array = [_mm_ov, _mm_chains]
 	_mm_ov = null
