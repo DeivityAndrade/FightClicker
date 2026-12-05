@@ -1619,8 +1619,10 @@ parede do centro (center_*_spot: parede lisa embaixo, conferido). O que diz "eli
   branco, azul e aço; **complexo = concreto, nogueira, preto e ouro**, com o azul da escola só em acentos.
 - **Lá em cima**: as paredes laterais são pano de vidro com a cidade embaixo; na ala esquerda, vidro interno para o salão do ringue.
 - **Piso**: borracha grafite com a **área de treino azul** (linha branca) em volta do alvo; tatame vermelho com borda de ouro.
-- **Parede direita**: placa PICO AZUL (marca original: pico azul com neve), **cartaz do James assinado** (482,58; 46x62) e nicho
-  iluminado com os 3 cinturões (nacional, Vale, amador).
+- **Parede direita**: placa PICO AZUL (marca original: pico azul com neve), **cartaz do James assinado** (340,66; 46x62) e nicho
+  iluminado com os 3 cinturões (nacional, Vale, amador). Polimento 2a: o nicho saiu de x 534..566 (atrás do painel da loja) para
+  x 392..424, y 66..106 (33x41, 3 prateleiras), entre o cartaz e a TV da Comissão; o relógio de round foi para 481,100 (24x17),
+  embaixo do recorte do vulto. Regra: nada que precise ser visto na parede do complexo passa de x 505.
 - A porta do centro virou parede: ali fica a **Comissão técnica** (gerador novo; 64x112, pés em 432,219, atrás de todo mundo).
 
 **Aparelhos `_elite`:** as mesmas folhas, quadros e pivôs; material novo: saco de laboratório branco com faixas azul-marinho; corda

@@ -205,6 +205,7 @@ func _emitir_inicio_da_campanha() -> void:
 
 
 func _zerar_carreira() -> void:
+	gs._luta._finalizar_motivo(false)  # BUG-1: espera a tarefa em segundo plano antes de zerar o estado
 	gs.gestos_calcados = []
 	gs.frenesi_restante = 0.0
 	gs.evento_dourado_restante = 0.0

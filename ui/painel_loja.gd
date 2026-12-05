@@ -146,7 +146,7 @@ func _ready() -> void:
 	for seta in [_seta_cima, _seta_baixo]:
 		seta.position = Vector2(60, 18 if seta == _seta_cima else 266)
 		seta.visible = false
-		UiTema.ignorar(seta, "indicador de rolagem desenhado por código, por cima do conteúdo; fica na borda de cima/baixo")
+		UiTema.alinhar_motivo(seta, "center_h", "indicador de rolagem: centrado na largura do corpo (cima/baixo), x 60 + 4,5 = 64,5 de 128")
 		_corpo.add_child(seta)
 
 	# --- Aba LOJA ---
@@ -241,8 +241,14 @@ func _montar_abas() -> void:
 		_tab[id] = {"botao": b, "rotulo": r, "icone": icone, "y_rotulo": r.position.y, "y_icone": icone.position.y}
 		x += 62.0
 	# O "!" pisca no canto da aba: enfeite de propósito (fora do alinhamento do conteúdo).
-	_alerta_loja = _esq(UiTema.rotulo(_tab[ABA_LOJA].botao, "", UiTema.Y2, 50, 2))  # o "!" só existe no texto enquanto há compra na LOJA
-	UiTema.ignorar(_alerta_loja, "enfeite no canto da aba LOJA: pisca e some (fora do alinhamento do conteúdo do botão)", true)
+	var botao_loja: Button = _tab[ABA_LOJA].botao
+	# Irmão do botão (não filho): o "!" não entra na conta do conteúdo centralizado da aba.
+	_alerta_loja = _esq(UiTema.rotulo(botao_loja.get_parent(), "", UiTema.Y2, botao_loja.position.x + 50.0, botao_loja.position.y + 2.0))  # o "!" só existe no texto enquanto há compra na LOJA
+	_alerta_loja.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT  # colado à direita do canto da aba: a ponta do "!" fica sempre no mesmo lugar
+	_alerta_loja.size = Vector2(8, 9)
+	_alerta_loja.position = botao_loja.position + Vector2(46, 2)
+	UiTema.alinhar_motivo(_alerta_loja, "right", "enfeite no canto da aba LOJA: pisca e some, colado à direita da aba")
+	_alerta_loja.set_meta("ui_texto_dinamico", true)
 	_alerta_loja.visible = false
 
 
@@ -292,7 +298,7 @@ func _montar_alca() -> void:
 	_alca.add_child(cont)
 	_alca_selo["contorno"] = cont
 	for k in ["treino", "dinheiro"]:
-		UiTema.ignorar(_alca_selo[k], "número do que dá para comprar (muda com o saldo), ao lado do ícone", true)
+		UiTema.ignorar(_alca_selo[k], "número do que dá para comprar (muda com o saldo), ao lado do ícone: a aba tem 17 px, sobra 2 px à direita", true)
 	var toque := Control.new()  # a aba toda é uma área de toque sem desenho: clique abre/fecha
 	toque.mouse_filter = Control.MOUSE_FILTER_STOP
 	toque.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

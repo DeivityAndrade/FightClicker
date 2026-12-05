@@ -400,7 +400,7 @@ func _teste_metronomo_carreira() -> void:
 	checar_igual(g2.nivel_metronomo, 1, "e na carreira seguinte também")
 	# save com nível maior que o máximo é recortado
 	g2.aplicar_save({"career": {"metronome_level": 99}})
-	checar_igual(g2.nivel_metronomo, 8, "nível inválido recortado ao máximo")
+	checar_igual(g2.nivel_metronomo, g2.metronomo_cap(), "nível inválido recortado ao teto da loja (B3 do Polimento 1)")
 	_liberar(g2)
 
 
@@ -706,7 +706,9 @@ func _teste_tempo_do_lutar() -> void:
 	td.sort()
 	print("  lutar() mediana: vitória %.1f ms, derrota %.1f ms" % [tv[3], td[3]])
 	checar(tv[3] < 80.0 and td[3] < 80.0, "lutar() não calcula o motivo na hora (vitória %.1f ms, derrota %.1f ms)" % [tv[3], td[3]])
-	checar(absf(tv[3] - td[3]) < 25.0, "a diferença entre vitória e derrota é imperceptível (%.1f ms)" % absf(tv[3] - td[3]))
+	# P6: o menor tempo de cada lado resiste a pico de CPU (testes em paralelo); se o motivo fosse calculado na hora,
+	# a derrota seria mais lenta em TODAS as medidas e o menor também mostraria a diferença.
+	checar(absf(tv[0] - td[0]) < 25.0, "a diferença entre vitória e derrota é imperceptível (menores: %.1f ms)" % absf(tv[0] - td[0]))
 
 
 # --- Cartão de início e resumo da garagem (critério 9) ---

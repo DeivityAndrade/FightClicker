@@ -10,14 +10,14 @@ extends SceneTree
 ## Corpo: acougueiro_lib.gd. Arena da prancha: ringue_lua_lib.gd (só leitura). Padrão: skill padrao-personagem.
 ##   opp_ringue_campeao_entrance   2 q. loop 3 fps  anda devagar no lugar arrastando a corrente com o gancho de carne,
 ##                                                  o cutelo pendurado na mão; solta o bafo frio
-##   opp_ringue_campeao_transform  8 q. 6 fps       O MOMENTO: 0 aceso, mais LONGE (18 px para trás dentro do quadro);
+##   opp_ringue_campeao_transform  8 q. 6 fps       O MOMENTO: 0 aceso, mais LONGE (30 px para trás dentro do quadro);
 ##                                                  1 a luz apaga (ele vira vulto escuro, só a viseira brilha) e as
 ##                                                  correntes começam a descer; 2 ele some, as correntes descem; 3 o
 ##                                                  brilho da viseira reaparece MAIS PERTO (no pivô); 4 o vulto inteiro
 ##                                                  ali; 5 a luz volta nele (peak_frame 5 = balão "hoje o expediente\né
 ##                                                  mais longo."); 6 solta a corrente e fecha a guarda, as correntes
 ##                                                  sobem; 7 = idle[0] da luta no mesmo pivô.
-##   opp_ringue_campeao_chains     4 q. 6 fps       só as correntes descendo (camada atrás dele), para o "momento" na
+##   opp_ringue_campeao_chains     8 q. 6 fps       só as correntes descendo e balançando (camada atrás dele), para o "momento" na
 ##                                                  luta (design 8b4 §5: blackout na virada do round 1)
 
 const TW := 128
@@ -25,7 +25,7 @@ const TH := 136
 const TPIV := Vector2(64, 130)   # no arquivo (virado para a esquerda)
 const DPIV := Vector2(63, 130)   # no desenho (virado para a direita; o espelho devolve 64,130)
 const OID := "opp_ringue_campeao"
-const LONGE := -18.0             # quadro 0-1: ele está 18 px mais longe do vulto (no desenho, para a esquerda)
+const LONGE := -30.0             # quadro 0-1: ele está 30 px mais longe do vulto (no desenho, para a esquerda). P2: era 18
 var R := ""
 var L
 var P
@@ -130,18 +130,62 @@ func marca_viseira() -> void:
 
 ## Correntes de câmara fria descendo do alto do quadro com o gancho vazio na ponta. desce = 0..1 (comprimento), sw =
 ## balanço do gancho em px. Desenhadas ATRÁS dele. Posições no desenho (virado para a direita).
-const CORRENTES := [[14, 96, 1], [36, 70, -1], [92, 84, 2], [116, 60, -2]]
-func correntes(desce: float, sw: float, dark: bool) -> Image:
+## P2 (P3): cada corrente balança como pêndulo com fase própria (fase = ângulo do ciclo, amp = px na ponta): a ponta
+## anda mais que o alto e a corrente faz uma leve curva para o lado de onde veio (atraso do peso).
+const CORRENTES := [[14, 96, 1.0, 0.0], [36, 70, -1.0, 1.9], [92, 84, 1.4, 3.6], [116, 60, -1.4, 5.1]]
+func correntes(desce: float, fase: float, amp: float, dark: bool) -> Image:
 	P.canvas(TW, TH)
 	for c in CORRENTES:
 		var x0: int = c[0]
 		var y1 := int(float(c[1]) * desce)
 		if y1 < 4:
 			continue
-		var s := int(round(float(c[2]) * sw))
+		var sw: float = float(c[2]) * amp * sin(fase + float(c[3]))
+		var s := int(round(sw))
 		AL.corrente(V(x0, -2), V(x0 + s, y1), 0.0, 5, dark)
 		AL.gancho(V(x0 + s - 1, y1 + 2), 6, false, dark)
 	return P.finish()
+
+## P2: QUADRO DE FOCO (a luz volta só nele). Luz de cima: as 2 primeiras camadas de cada superfície virada para cima
+## clareiam um tom (touca, ombros, punhos, borda do avental) e uma poça de luz pontilhada se abre no chão em volta dos
+## pés (atrás dele). Tudo no próprio quadro: a tela só precisa do véu escuro em volta.
+func foco(im: Image) -> Image:
+	var o: Image = im.duplicate()
+	for x in TW:
+		var n := 0
+		var dentro := false
+		for y in TH:
+			var c := im.get_pixel(x, y)
+			if c.a < 0.5:
+				dentro = false
+				n = 0
+				continue
+			if AL.cn(c) == "ink":
+				dentro = true
+				continue
+			if dentro and n < 2:
+				o.set_pixel(x, y, L.shade(c, 1))
+				n += 1
+	var cx := TPIV.x
+	var cy := TPIV.y + 1.0
+	for y in range(int(cy) - 6, int(cy) + 5):
+		for x in range(int(cx) - 36, int(cx) + 37):
+			if x < 0 or y < 0 or x >= TW or y >= TH or o.get_pixel(x, y).a > 0.5:
+				continue
+			var r := Vector2((x + 0.5 - cx) / 34.0, (y + 0.5 - cy) / 4.5).length()
+			if r > 1.0:
+				continue
+			var bz: float = AL.bayer(x, y)
+			var col = null
+			if r < 0.45:
+				col = "b3" if bz < 0.5 else "b2"
+			elif r < 0.75:
+				col = "b2" if bz < 0.55 else null
+			elif bz < 0.25:
+				col = "b1"
+			if col != null:
+				o.set_pixel(x, y, L.col(col))
+	return o
 
 func junta(fundo: Image, frente: Image) -> Image:
 	var o: Image = fundo.duplicate()
@@ -153,9 +197,10 @@ func momento() -> Dictionary:
 	var e0 := draw(pose(ANDA, {"bafo": 0}), "K ent0")
 	var e1 := draw(pose(ANDA, {"hip": V(-1, -40), "top": V(6, -71), "head": V(14, -77), "hf": V(13, -43), "toeb": V(-10, -1), "shoeb": "flat", "bafo": 2}), "K ent1")
 	# 0-1: parado mais longe; 1 = a luz apaga
-	var longe := draw(pose(ANDA, {"bafo": 1}, LONGE), "K longe")
+	var longe := draw(pose(ANDA, {"bafo": 1, "chain": "hang", "csw": 0.0}, LONGE), "K longe")
+	var longe1 := draw(pose(ANDA, {"bafo": 1, "chain": "hang", "csw": 2.0}, LONGE), "K longe1")
 	marca_viseira()
-	var longe_esc := escuro(longe)
+	var longe_esc := escuro(longe1)
 	# 3-5: no pivô (mais perto), em pé de frente para o vulto, cutelo pendurado, corrente na mão
 	var PERTO := pose(ANDA, {"hip": V(0, -41), "top": V(6, -72), "head": V(14, -79), "hrot": 8.0, "toef": V(17, -1), "toeb": V(-10, -1),
 		"shoeb": "flat", "hf": V(15, -45), "hb": V(-6, -47), "bafo": 2})
@@ -173,13 +218,13 @@ func momento() -> Dictionary:
 	var chao: Image = P.finish()
 	P.skip_head = false
 	var tr := [
-		junta(correntes(0.0, 0.0, false), longe),
-		junta(correntes(0.25, 0.4, true), longe_esc),
-		correntes(0.6, 1.0, true),
-		junta(correntes(0.95, -0.6, true), perto_meio),
-		junta(correntes(1.0, 0.3, true), perto_esc),
-		junta(correntes(1.0, -0.2, false), pico),
-		junta(junta(correntes(0.5, 0.2, false), chao), solta),
+		junta(correntes(0.0, 0.0, 0.0, false), longe),
+		junta(correntes(0.3, 0.0, 0.6, true), longe_esc),
+		correntes(0.65, 1.3, 1.6, true),
+		junta(correntes(1.04, 2.6, 2.2, true), perto_meio),
+		junta(correntes(1.0, 3.9, 1.8, true), perto_esc),
+		junta(correntes(1.0, 5.2, 1.3, false), foco(pico)),
+		junta(junta(correntes(0.5, 6.5, 0.8, false), chao), solta),
 	]
 	var out := []
 	for im in tr:
@@ -188,15 +233,17 @@ func momento() -> Dictionary:
 	# 8b4 design §5: o "momento" NA LUTA (virada do round 1, blackout de 1,2 s): só as correntes descendo do alto, em
 	# camada própria (mesmo quadro e pivô da entrada) para a tela desenhar ATRÁS dele enquanto a arena está escura.
 	var ch := []
-	for k in [[0.3, 0.4], [0.65, 1.0], [0.95, -0.6], [1.0, 0.3]]:
-		ch.append(flipped(correntes(float(k[0]), float(k[1]), false)))
+	# P2: 8 quadros (eram 4): descem, passam um pouco do ponto e voltam (peso), balançam com fases diferentes e assentam
+	for k in [[0.2, 0.0, 0.3], [0.45, 0.8, 0.8], [0.7, 1.6, 1.4], [0.95, 2.4, 2.0], [1.05, 3.2, 2.2], [1.0, 4.0, 1.7],
+			[1.0, 4.8, 1.1], [1.0, 5.6, 0.6]]:
+		ch.append(flipped(correntes(float(k[0]), float(k[1]), float(k[2]), false)))
 	return {"entrance": [flipped(e0), flipped(e1)], "transform": out, "chains": ch}
 
 # ------------------------------------------------------------------------------------------------ manifest
 const INFO := {
 	"entrance": {"fps": 3.0, "loop": true, "peak": -1, "note": "Fase 8b4: ENTRADA do Açougueiro (Dermeval Nogueira): anda devagar no lugar arrastando a corrente com o gancho de carne, o cutelo pendurado na mão, bafo frio saindo da viseira. Loop enquanto o letreiro 'UMA CORRENTE ARRASTA NO ESCURO / E A VISEIRA EMBAÇA A LUA INTEIRA' passa; depois vem actions.transform. Sangue só no visual dele."},
-	"chains": {"fps": 6.0, "loop": false, "peak": -1, "note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 4 quadros (descem, balançam, assentam); segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2). Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (18 px)."},
-	"transform": {"fps": 6.0, "loop": false, "peak": 5, "note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 18 px mais LONGE do vulto dentro do quadro; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 a luz volta nele com as correntes penduradas em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair."},
+	"chains": {"fps": 6.0, "loop": false, "peak": -1, "note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 8 quadros (Polimento 2: eram 4): descem, passam um pouco do ponto e voltam com o peso, balançam como pêndulo cada uma na sua fase e assentam; segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2); o ideal é espalhar os 8 quadros pelos quadros 1 a 4 da actions.transform. Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (closer_px = 30)."},
+	"transform": {"fps": 6.0, "loop": false, "peak": 5, "note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 30 px mais LONGE do vulto dentro do quadro (closer_px; Polimento 2: eram 18), a corrente pendurada da mão com o gancho rente ao chão; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem balançando; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 QUADRO DE FOCO: a luz volta só nele (luz de cima no corpo e poça de luz no chão em volta dos pés, no próprio quadro) com as correntes balançando em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair."},
 }
 
 func entrada(kind: String, n: int) -> Dictionary:
@@ -206,6 +253,8 @@ func entrada(kind: String, n: int) -> Dictionary:
 		"note": str(inf.note) + " Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id)."}
 	if int(inf.peak) >= 0:
 		e["peak_frame"] = inf.peak
+	if kind == "transform":
+		e["closer_px"] = int(-LONGE)   # P2: quantos px os quadros 0-1 estão desenhados mais longe que o pivô
 	return e
 
 # ------------------------------------------------------------------------------------------------ prancha
@@ -371,7 +420,7 @@ func prancha(path: String, d: Dictionary) -> void:
 	var a2: Image = P.scaled(arena(d.transform[5], 166, true, "apaga"), 2)
 	pr.blend_rect(a2, Rect2i(Vector2i.ZERO, a2.get_size()), Vector2i(14 + a1.get_width() + 12, y))
 	y += a1.get_height() + 10
-	label(pr, "O QUE FICOU PARA UM PIXEL ARTIST HUMANO: AS DOBRAS DO AVENTAL QUADRO A QUADRO, A REDE DA TOUCA EM 1X E AS CORRENTES BALANÇANDO COM MAIS QUADROS.", 14, y)
+	label(pr, "POLIMENTO 2: DOBRAS DO AVENTAL POR QUADRO (SAEM DOS JOELHOS), REDE DA TOUCA EM LOSANGOS, PUNHO NU, CORRENTES EM 8 QUADROS, QUADRO DE FOCO (5). AINDA PEDE PIXEL ARTIST: PANO DEITADO DESENHADO À MÃO.", 14, y)
 	y += 14
 	var fin: Image = pr.get_region(Rect2i(0, 0, W, y))
 	fin.save_png(path)

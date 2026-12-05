@@ -176534,7 +176534,7 @@
 				0,
 				0
 			],
-			"note": "Fase 8b2: COMPLEXO PICO AZUL, sala larga no padrão da 6d2/8a2 (640x360 em 0,0; parede do fundo x 70..569 até y 220; chão até y 329; pilares x 164..174 e 468..478; ponto de fuga 320,-28; viga y 26..33 com os ganchos em x 258 e 336). Concreto liso em placas, ripado de nogueira com filete de ouro (y 148..219), pilares pretos com sapata de latão, forro escuro com spots, paredes laterais de vidro com a cidade lá embaixo, vidro interno para o salão do ringue (ala esquerda), R da escola em aço com halo azul, espelho sem moldura com LED, placa PICO AZUL e nicho iluminado dos 3 cinturões (ala direita), banco estofado, rack de halteres, planta, piso de borracha grafite com a área de treino azul (linha branca) em volta do alvo e tatame vermelho com borda de ouro. A porta do centro virou parede: ali fica a Comissão técnica. As 4 luminárias já estão acesas. Luz já aplicada. Gerador: tools/art/make_arte_fase8b2.gd (+ manifest_8b2.py). direcao-visual.md §41.",
+			"note": "Fase 8b2: COMPLEXO PICO AZUL, sala larga no padrão da 6d2/8a2 (640x360 em 0,0; parede do fundo x 70..569 até y 220; chão até y 329; pilares x 164..174 e 468..478; ponto de fuga 320,-28; viga y 26..33 com os ganchos em x 258 e 336). Concreto liso em placas, ripado de nogueira com filete de ouro (y 148..219), pilares pretos com sapata de latão, forro escuro com spots, paredes laterais de vidro com a cidade lá embaixo, vidro interno para o salão do ringue (ala esquerda), R da escola em aço com halo azul, espelho sem moldura com LED, placa PICO AZUL e nicho iluminado dos 3 cinturões (x 392..424, y 66..106, ao lado do cartaz do James; relógio de round em 481,100), banco estofado, rack de halteres, planta, piso de borracha grafite com a área de treino azul (linha branca) em volta do alvo e tatame vermelho com borda de ouro. A porta do centro virou parede: ali fica a Comissão técnica. As 4 luminárias já estão acesas. Luz já aplicada. Gerador: tools/art/make_arte_fase8b2.gd (+ manifest_8b2.py). direcao-visual.md §41.",
 			"pos": [
 				0,
 				0
@@ -184734,6 +184734,7 @@
 		},
 		"opp_ringue_campeao_transform": {
 			"action": "transform",
+			"closer_px": 30,
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_ringue_campeao/opp_ringue_campeao_transform.png",
 			"fps": 6,
@@ -184743,7 +184744,7 @@
 			],
 			"frames": 8,
 			"loop": false,
-			"note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 18 px mais LONGE do vulto dentro do quadro; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 a luz volta nele com as correntes penduradas em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"note": "Fase 8b4: o MOMENTO do Açougueiro (só visual, não mexe na luta): 0 aceso, 30 px mais LONGE do vulto dentro do quadro (closer_px; Polimento 2: eram 18), a corrente pendurada da mão com o gancho rente ao chão; 1 a luz apaga (ele vira vulto escuro, só a viseira e o brilho do olho) e as correntes de câmara fria começam a descer do alto; 2 ele some, as correntes descem balançando; 3 o brilho reaparece MAIS PERTO (no pivô); 4 o vulto inteiro ali; 5 QUADRO DE FOCO: a luz volta só nele (luz de cima no corpo e poça de luz no chão em volta dos pés, no próprio quadro) com as correntes balançando em volta (peak_frame 5 = balão 'hoje o expediente\\né mais longo.'; segurar este quadro enquanto o balão estiver na tela); 6 solta a corrente no chão, fecha a guarda e as correntes sobem; 7 = idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). Sugestão para a tela: escurecer a arena nos quadros 1 a 4 (a 'luz apaga' é dele, o resto da cena é do código). Sangue só no visual dele: nenhum golpe faz sangue sair. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
 			"peak_frame": 5,
 			"pivot": [
 				64,
@@ -184847,9 +184848,9 @@
 				128,
 				136
 			],
-			"frames": 4,
+			"frames": 8,
 			"loop": false,
-			"note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 4 quadros (descem, balançam, assentam); segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2). Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (18 px). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
+			"note": "Fase 8b4 (design §5, o momento NA LUTA): SÓ as correntes de câmara fria com o gancho vazio descendo do alto, 8 quadros (Polimento 2: eram 4): descem, passam um pouco do ponto e voltam com o peso, balançam como pêndulo cada uma na sua fase e assentam; segurar o último quadro até a luz voltar. Desenhar ATRÁS do adversário, no mesmo pivô dele, enquanto a arena está escura (dark_s 1,2); o ideal é espalhar os 8 quadros pelos quadros 1 a 4 da actions.transform. Quando a luz volta ele está mais perto: o quadro 0 da actions.transform mostra a distância usada aqui (closer_px = 30). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário (pos do by_data_id). Gerador: tools/art/make_sprites_elenco.gd (modo campeao) + poses_8b4.py + acougueiro_lib.gd + make_sprites_fase8b4.gd; registro: manifest_8b4_campeao.py.",
 			"pivot": [
 				64,
 				130

@@ -76,6 +76,9 @@ var _mm_chains: AnimSprite  # as correntes (`chains`) atrás dele
 var _mm_veu: ColorRect
 var _mm_cone: Polygon2D
 var _mm_final := Vector2.ZERO
+var _mm_final_j := Vector2.ZERO  # onde o jogador fica quando ele avança: recua a mesma distância (a distância entre os dois não muda)
+var _mm_moveu_j := false  # o jogador só anda com a tela escura (véu > 0,6): no escuro ninguém vê o passo
+var _mm_moveu := false  # o quadro 1 já passou: ele já está no lugar novo (ESC antes disso não faz pulo)
 var _rg_ov: AnimSprite  # a folha de entrada/transformação (128x136, pivô 64,130) por cima do adversário enquanto ele "vira"
 var _rg_fase := ""  # "" | "humano" | "vira" | "pico" | "fim"
 var _rg_arte: Dictionary = {}
@@ -1620,13 +1623,17 @@ func _momento_comeca(dur: float) -> void:
 	_mm_ativo = true
 	var q := dur / 5.0  # 1 quadro da folha: escuro nos quadros 1 a 5 = dark_s
 	var l: Dictionary = _l[1]
-	_mm_final = l.base as Vector2  # ele luta no lugar normal desde o começo; os 18 px a mais ficam só nos quadros 0 a 2 da folha
-	(l.spr as AnimSprite).visible = false
 	var folha := _nome(1, "transform")
+	var closer := float(UiTema.sprite(folha).get("closer_px", 18))  # o quanto a folha o aproxima (manifest); 18 era o valor fixo antigo
+	_mm_final = (l.base as Vector2) + Vector2(-closer, 0)  # mais perto de quem joga; a folha já vem desenhada para este lugar
+	_mm_final_j = (_l[0].base as Vector2) + Vector2(-closer, 0)  # ele avança, você recua: os dois deslocam juntos para as cordas, sem se sobrepor mais que na luta normal
+	_mm_moveu = false
+	_mm_moveu_j = false
+	(l.spr as AnimSprite).visible = false
 	var n := int(UiTema.sprite(folha).get("frames", 8))
 	_mm_ov = AnimSprite.new()
 	_mm_ov.definir(folha)
-	_mm_ov.position = _mm_final - Vector2(18.0, 0)  # o quadro 0 (ainda aceso) já traz 18 px de recuo desenhados: compensa para ele ficar no lugar normal
+	_mm_ov.position = _mm_final  # fixo desde o quadro 0: sem pulo quando a luz apaga
 	_mm_ov.z_index = 365  # acima do véu (360): o quadro aceso é dele
 	_mundo.add_child(_mm_ov)
 	var seq: Array = []
@@ -1647,6 +1654,9 @@ func _momento_comeca(dur: float) -> void:
 		create_tween().tween_property(_mm_veu, "color:a", 0.82, 0.08)
 		_tremer(1, 0.15)
 		_mm_posicionar()
+		_apos(0.07, func() -> void:  # o véu leva 0,08 s até 0,82: aos 0,07 já passa de 0,7, então o passo do jogador fica escondido no escuro
+			if _mm_vivo(id):
+				_mm_posicionar_jogador())
 		if _mm_ov != null:
 			_mm_ov.position = _mm_final  # a luz apagou: dos quadros 1 em diante a folha vale como foi desenhada (o escuro esconde a troca)
 		var cf := _nome(1, "chains")
@@ -1660,7 +1670,7 @@ func _momento_comeca(dur: float) -> void:
 			var sc: Array = []
 			for k in nc:
 				sc.append(k)
-			_mm_chains.tocar(sc, float(nc) / (2.0 * q), false))
+			_mm_chains.tocar(sc, float(nc) / (4.0 * q), false))
 	# quadro 5: a luz volta só nele (um facho) e a folha traz as próprias correntes penduradas
 	_apos(5.0 * q, func() -> void:
 		if not _mm_vivo(id):
@@ -1669,7 +1679,7 @@ func _momento_comeca(dur: float) -> void:
 			_mm_chains.visible = false
 		_mm_cone = Polygon2D.new()
 		_mm_cone.polygon = PackedVector2Array([Vector2(_mm_final.x - 7.0, 0), Vector2(_mm_final.x + 7.0, 0),
-			Vector2(_mm_final.x + 50.0, _mm_final.y + 2.0), Vector2(_mm_final.x - 50.0, _mm_final.y + 2.0)])
+			Vector2(_mm_final.x + 28.0, _mm_final.y + 2.0), Vector2(_mm_final.x - 28.0, _mm_final.y + 2.0)])
 		_mm_cone.color = Color(1.0, 0.96, 0.8, 0.16)
 		_mm_cone.z_index = 362
 		_mundo.add_child(_mm_cone)
@@ -1689,10 +1699,19 @@ func _apos(seg: float, fn: Callable) -> void:
 
 
 func _mm_posicionar() -> void:
+	_mm_moveu = true
 	var l: Dictionary = _l[1]
 	l.base = _mm_final
 	(l.spr as AnimSprite).position = _mm_final
 	_ajustar_sombra(1)
+
+
+func _mm_posicionar_jogador() -> void:
+	_mm_moveu_j = true
+	var j: Dictionary = _l[0]
+	j.base = _mm_final_j
+	(j.spr as AnimSprite).position = _mm_final_j
+	_ajustar_sombra(0)
 
 
 func _mm_luz_volta() -> void:
@@ -1707,7 +1726,9 @@ func _momento_fim(id: int) -> void:
 	if not _mm_vivo(id):
 		return
 	_mm_ativo = false
-	_mm_posicionar()
+	if _mm_moveu:
+		_mm_posicionar()  # ESC antes do quadro 1: l.base fica como estava (sem pulo)
+		_mm_posicionar_jogador()  # (passou do quadro 1: a posição final dos dois, sem vão)
 	_mm_luz_volta()
 	var lixo: Array = [_mm_ov, _mm_chains]
 	_mm_ov = null

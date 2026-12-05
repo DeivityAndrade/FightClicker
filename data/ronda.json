@@ -483,8 +483,8 @@
 								"spin_ko": 0.5
 							},
 							"thai_clinch": {
-								"clinch_base": 0.5,
-								"clinch_cap": 0.5
+								"clinch_base": 0.7,
+								"clinch_cap": 0.7
 							}
 						}
 					},
