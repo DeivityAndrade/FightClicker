@@ -384,3 +384,8 @@ Nenhum [TXT:...] pendente.
 - **Sorteio:** pesos iguais, último ×0,5, nunca 3 iguais, AQUECIDO tira quem dá AQUECIDO; semente própria e reproduzível.
 - **Save v13:** `flyers` → `demo`; novos opcionais `streak`, `offered`, `minigames_played`. **Foto de quem ignora: idêntica.**
 - **Teto:** **8,4%** com 24 jogadores, tudo junto (hoje 8,1%); só os minigames 5,6%. Cumpre.
+
+## Decisões do dono (2026-12-05)
+- D1 30 s corridos, D3 vulto só na partida da pista, D5 erro sem perder ponto: **aprovados**.
+- D2 Demonstração em ~metade dos convites (~1,5× FAMA por campanha): **manter**.
+- D4 1º convite da campanha também sorteado: **aprovado**.
