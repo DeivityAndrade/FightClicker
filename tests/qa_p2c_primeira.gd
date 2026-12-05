@@ -52,6 +52,6 @@ func _initialize() -> void:
 					else:
 						res["cedo_A"] += 1
 		print("1a vez=%s  1a tabua  z=[%.2f,%.2f] fill=%.4f s | A (atraso puro, mira no centro): %.1f%% (tarde %.1f%%, cedo %.1f%%) | B (solta ao ENTRAR no verde + 0,25 s): %.1f%% | C (compensa a reacao): %.1f%%" % [
-			str(primeira), 0.55, 0.85, 1.95 * (1.25 if primeira else 1.0), 100.0 * res.A / N, 100.0 * res.tarde_A / N, 100.0 * res.cedo_A / N,
+			str(primeira), 0.48, 0.92, 1.95 * (1.25 if primeira else 1.0), 100.0 * res.A / N, 100.0 * res.tarde_A / N, 100.0 * res.cedo_A / N,
 			100.0 * res.B / N, 100.0 * res.C / N])
 	quit(0)

@@ -155,8 +155,8 @@ func _teste_casos_demo() -> void:
 	checar_igual(j.fama(200.0), 16, "D3: FAMA Kid = 16")
 	# D4 / D5
 	j = _demo()
-	_rodar(j, 0, 151, [[101, "a"], [150, "s"]])
-	checar(j.cedo == 1 and j.acertos == 0, "D4: solta no 150: CEDO (p 0,5026)")
+	_rodar(j, 0, 148, [[101, "a"], [147, "s"]])
+	checar(j.cedo == 1 and j.acertos == 0, "D4: solta no 147: CEDO (p 0,4718)")
 	j = _demo()
 	_rodar(j, 0, 192, [[101, "a"], [191, "s"]])
 	checar(j.tarde == 1 and j.acertos == 0, "D5: solta no 191: TARDE (p 0,9231)")
@@ -192,7 +192,7 @@ func _teste_casos_demo() -> void:
 	checar(j.saiu and absf(j.nota() - 0.25) < 1.0e-12 and j.acertos == 0, "D9: SAIR na contagem: piso 0,25")
 	# D10: nível 5 nunca muda a 1ª tábua
 	j = _demo(5)
-	checar(absf(j.z0 - 0.55) < 1.0e-9 and absf(j.z1 - 0.85) < 1.0e-9 and absf(j.fill - 1.95) < 1.0e-9, "D10: nível 5: 1ª faixa 0,55-0,85, fill 1,95")
+	checar(absf(j.z0 - 0.48) < 1.0e-9 and absf(j.z1 - 0.92) < 1.0e-9 and absf(j.fill - 1.95) < 1.0e-9, "D10: nível 5: 1ª faixa 0,48-0,92, fill 1,95")
 	# D11 está em _teste_primeira_vez
 	# D12: nível 5, 2ª pilha com centro 0,80
 	j = _demo(5)
@@ -203,7 +203,7 @@ func _teste_casos_demo() -> void:
 	var b: Dictionary = mg.demo.duplicate(true)
 	b.first_plank.center = 0.90
 	j = _demo(0, false, b)
-	checar(absf(j.z1 - 0.95) < 1.0e-9 and absf(j.z0 - 0.75) < 1.0e-9, "D13: z1 recortado em zone_hi 0,95 (%.3f-%.3f)" % [j.z0, j.z1])
+	checar(absf(j.z1 - 0.95) < 1.0e-9 and absf(j.z0 - 0.68) < 1.0e-9, "D13: z1 recortado em zone_hi 0,95 (%.3f-%.3f)" % [j.z0, j.z1])
 	# empate na borda conta como acerto: solta com p exatamente em z1
 	j = _demo()
 	j.passo(2.0)
@@ -258,7 +258,7 @@ func _teste_primeira_vez() -> void:
 	_rodar(j2, 101, 301, [])
 	checar(absf(j2.fill - 1.5 * 1.25) < 1.0e-9 and j2.acertos == 1, "D11: as outras tábuas: 1,50 x 1,25 (%.4f)" % j2.fill)
 	# a 1ª partida não depende do nível na 1ª tábua e a janela da 1ª vez é maior
-	checar(absf((_demo(3, true).z1 - _demo(3, true).z0) - 0.30) < 1.0e-9, "1ª tábua: largura 0,30 em qualquer nível")
+	checar(absf((_demo(3, true).z1 - _demo(3, true).z0) - 0.44) < 1.0e-9, "1ª tábua: largura 0,44 em qualquer nível")
 
 
 func _teste_determinismo() -> void:
