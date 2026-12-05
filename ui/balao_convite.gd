@@ -2,6 +2,8 @@ class_name BalaoConvite
 extends Control
 ## Fase 7a2: balão do convite do seu Osmar ("depois do expediente tem sparring. vem?") com o botão IR.
 ## É o `ui_balloon` de sempre com a plaquinha dourada do Osmar e o botão `ui_invite_go` à direita do texto, na 2ª linha.
+## P2c: o ícone do minigame (icon_spar_16 / icon_demo_16) fica à esquerda do IR, para o jogador saber o que vem antes de ler. Linhas longas
+## quebram nos espaços (o balão cresce para baixo) e nenhuma linha invade a coluna do ícone e do botão.
 ## Pequeno e quieto: aparece e some de uma vez (sem fade chamativo), nunca cobre a zona do alvo nem a cabeça de outro personagem.
 ## Só desenho: quem decide quando ele existe é o GameState (`convite_visivel()`); o clique em IR vira `ir_pedido`.
 
@@ -11,11 +13,15 @@ const AVANCO := 6
 const ALTURA := 28.0
 const LARGURA_BOTAO := 21.0  # área útil 15 px (21 - 3 - 3): o texto IR (11 px) cabe e sobra 2 px de cada lado
 const ALTURA_BOTAO := 13.0
+const LARGURA_MAX := 200.0  # o balão do convite aceita mais que o de fala (172): as falas da P2c têm até 30 letras por linha
+const LADO_ICONE := 16.0
+const FOLGA_ICONE := 4.0
 
 var kind := ""
 var corpo := Rect2()  # retângulo do balão (sem plaquinha nem rabicho), na base
 var _raiz: Control
 var _botao: Button
+var _icone := ""  # sprite do minigame à esquerda do IR ("" = sem ícone)
 
 
 func _ready() -> void:
@@ -37,19 +43,21 @@ func retangulo_total() -> Rect2:
 
 
 ## Mostra o balão preso à `cabeca` (ponto logo acima da cabeça do Osmar). false = não cabe sem cobrir alguém.
-## `com_botao` false = só a fala (o boato do Osmar na rua, na Panfletagem), preso à cabeça sem a regra da sala (`Balao.calcular`):
+## `com_botao` false = só a fala (o boato do Osmar na Demonstração), preso à cabeça sem a regra da sala (`Balao.calcular`):
 ## ali não há zona do alvo nem painel, só as bordas da tela.
 func mostrar(tipo: String, texto: String, cabeca: Vector2, evitar: Array = [], com_botao: bool = true) -> bool:
 	esconder()
-	var linhas := texto.split("\n")
+	_icone = "icon_%s_16" % tipo if com_botao and not UiTema.sprite("icon_%s_16" % tipo).is_empty() else ""
+	# O botão (e o ícone) moram na última linha, mas a coluna deles vale para todas as linhas: nenhuma letra cai por cima do ícone.
+	var reserva := (LARGURA_BOTAO + 4.0 + (LADO_ICONE + FOLGA_ICONE if _icone != "" else 0.0)) if com_botao else 0.0
+	var max_ch := int(floorf((LARGURA_MAX - 16.0 - reserva) / float(AVANCO)))
+	var linhas := quebrar(texto, max_ch)
 	var maior := 0
 	for l in linhas:
 		maior = maxi(maior, str(l).length())
-	# O botão mora na última linha: ela precisa de 4 px + botão a mais que o texto.
-	var ultima := str(linhas[linhas.size() - 1]).length()
-	var largo := maxf(float(maior * AVANCO), float(ultima * AVANCO) + 4.0 + LARGURA_BOTAO) if com_botao else float(maior * AVANCO)
-	var w := clampf(largo + 16.0, 60.0, 172.0)
-	var h := ALTURA if com_botao else 26.0
+	var w := clampf(float(maior * AVANCO) + reserva + 16.0, 60.0, LARGURA_MAX)
+	var extra := 9.0 * float(maxi(linhas.size() - 2, 0))
+	var h := (ALTURA if com_botao else 26.0) + extra
 	var ponta := Vector2.ZERO
 	if com_botao:
 		var c := Balao.calcular(cabeca, w, h, evitar)
@@ -65,6 +73,23 @@ func mostrar(tipo: String, texto: String, cabeca: Vector2, evitar: Array = [], c
 	kind = tipo
 	_montar(linhas, w, h, ponta, com_botao)
 	return true
+
+
+## Quebra cada linha do texto nos espaços para caber em `max_ch` letras (as quebras do Roteirista continuam onde estão).
+static func quebrar(texto: String, max_ch: int) -> PackedStringArray:
+	var saida := PackedStringArray()
+	for linha in texto.split("\n"):
+		var atual := ""
+		for palavra in str(linha).split(" ", false):
+			if atual == "":
+				atual = palavra
+			elif atual.length() + 1 + palavra.length() <= max_ch:
+				atual += " " + palavra
+			else:
+				saida.append(atual)
+				atual = palavra
+		saida.append(atual)
+	return saida
 
 
 func esconder() -> void:
@@ -106,7 +131,9 @@ func _montar(linhas: PackedStringArray, _w: float, h: float, ponta: Vector2, com
 		return
 	# Botão IR: o 9-slice `ui_invite_go` (3 quadros lado a lado: normal, hover, apertado), na 2ª linha, à direita.
 	var bx := corpo.end.x - 8.0 - LARGURA_BOTAO
-	var by := corpo.position.y + 10.0
+	var by := corpo.position.y + 10.0 + 9.0 * float(maxi(linhas.size() - 2, 0))  # a última linha
+	if _icone != "":  # 16 px de altura no centro do botão de 13 (1 px de diferença)
+		UiTema.textura_rect(_raiz, _icone, bx - FOLGA_ICONE - LADO_ICONE, by - 2.0)
 	_botao = Button.new()
 	_botao.focus_mode = Control.FOCUS_NONE
 	_botao.position = Vector2(bx, by)

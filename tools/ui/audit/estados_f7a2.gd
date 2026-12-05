@@ -1,17 +1,18 @@
 extends RefCounted
-## Estados do ui_audit.gd: Fase 7a2 (Treino fora de hora): balão do convite do Osmar nos dois locais (Choque e Panfletagem), tela do
-## Choque Boxe e Jiu-jitsu (começo, rajada, pausa, finta, fôlego baixo, ponto, prêmio), Panfletagem (começo com o boato, sinal,
-## ACEITOU!, NÃO VALEU, prêmio), prévia e HUD com AQUECIDO e o recorte de jornal do vulto nos dois locais.
+## Estados do ui_audit.gd: Fase 7a2 (Treino fora de hora): balão do convite do Osmar nos dois locais (Choque e Demonstração, com o ícone do minigame), tela do
+## Choque Boxe e Jiu-jitsu (começo, rajada, pausa, finta, fôlego baixo, ponto, prêmio), Demonstração (contagem, carregando, faixa perto do topo, acerto, erro cedo e
+## tarde, tijolo, vulto, prêmios, 1ª vez), prévia e HUD com AQUECIDO e o recorte de jornal do vulto nos dois locais.
 ## Roda com o auditor `au` (núcleo em tools/ui/ui_audit.gd). O roteiro do minigame é semeado de novo depois do IR para o estado
 ## ser sempre o mesmo (o IR sorteia o roteiro com `randomize()`).
 
 const NOMES := [
-	"f7a2_balao_garagem_spar", "f7a2_balao_garagem_flyers", "f7a2_balao_academia_spar", "f7a2_balao_academia_flyers", "f7a2_balao_espera",
+	"f7a2_balao_garagem_spar", "f7a2_balao_garagem_demo", "f7a2_balao_academia_spar", "f7a2_balao_academia_demo", "f7a2_balao_espera",
 	"f7a2_choque_boxe_comeco", "f7a2_choque_boxe_rajada", "f7a2_choque_boxe_pausa", "f7a2_choque_boxe_finta", "f7a2_choque_boxe_folego",
 	"f7a2_choque_boxe_ponto", "f7a2_choque_boxe_premio", "f7a2_choque_boxe_premio_derrota",
 	"f7a2_choque_jj_comeco", "f7a2_choque_jj_rajada", "f7a2_choque_jj_pausa", "f7a2_choque_jj_finta", "f7a2_choque_jj_folego",
 	"f7a2_choque_jj_ponto", "f7a2_choque_jj_premio",
-	"f7a2_panfleto_comeco", "f7a2_panfleto_sinal", "f7a2_panfleto_aceitou", "f7a2_panfleto_erro", "f7a2_panfleto_premio",
+	"f7a2_demo_comeco", "f7a2_demo_carregando", "f7a2_demo_faixa_alta", "f7a2_demo_acerto", "f7a2_demo_erro_cedo", "f7a2_demo_erro_tarde",
+	"f7a2_demo_tijolo", "f7a2_demo_vulto", "f7a2_demo_premio", "f7a2_demo_premio_zero", "f7a2_demo_premio_tijolo", "f7a2_demo_primeira",
 	"f7a2_previa_aquecido", "f7a2_hud_aquecido", "f7a2_recorte_garagem", "f7a2_recorte_academia",
 ]
 
@@ -126,7 +127,7 @@ func _rodar_fase7a2() -> void:
 	await _baloes()
 	for par in [["boxing", "boxe"], ["bjj", "jj"]]:
 		await _choque(par[0], par[1])
-	await _panfleto()
+	await _demo()
 	await _aquecido()
 	await _recortes()
 
@@ -147,8 +148,8 @@ func _checar_balao_convite(nome: String) -> void:
 
 
 func _baloes() -> void:
-	var casos := [["f7a2_balao_garagem_spar", "garage", "spar"], ["f7a2_balao_garagem_flyers", "garage", "flyers"],
-		["f7a2_balao_academia_spar", "gym", "spar"], ["f7a2_balao_academia_flyers", "gym", "flyers"]]
+	var casos := [["f7a2_balao_garagem_spar", "garage", "spar"], ["f7a2_balao_garagem_demo", "garage", "demo"],
+		["f7a2_balao_academia_spar", "gym", "spar"], ["f7a2_balao_academia_demo", "gym", "demo"]]
 	for c in casos:
 		if not au._quer(c[0]):
 			continue
@@ -275,84 +276,156 @@ func _choque(arte: String, tag: String) -> void:
 			await au._ver(p + "premio_derrota")
 
 
-## Sorteia um roteiro de rua e devolve o PanfletoLogica semeado (a tela troca o jogo por ele).
-func _semear_panfleto(tela: Node, k: int) -> Variant:
+## Troca o minigame por uma Demonstração com as faixas combinadas (centros) e devolve a lógica. `primeira` = 1ª partida da vida (mais lenta).
+func _semear_demo(tela: Node, centros: Array = [0.7], primeira: bool = true) -> Variant:
 	var r := RandomNumberGenerator.new()
-	r.seed = k
-	var j = load("res://scripts/minigame_panfleto.gd").new(au.gs.minigames.flyers, au.gs.indice_escada, r)
+	r.seed = 7
+	var j = load("res://scripts/minigame_demo.gd").new(au.gs.minigames.demo, au.gs.indice_escada, r, primeira, centros)
 	au.gs._treino_jogo = j
 	tela.jogo = j
 	return j
 
 
-func _panfleto() -> void:
-	if not _quer_prefixo("f7a2_panfleto_"):
+## Aperta, espera o ponteiro chegar ao meio da faixa e solta (acerto garantido).
+func _acertar(j: Variant) -> void:
+	j.apertar()
+	for i in 400:
+		if j.p >= (j.z0 + j.z1) / 2.0:
+			break
+		j.passo(0.02)
+	j.soltar()
+
+
+func _entrar_demo(nome: String) -> Node:
+	var tela: Node = await _entrar(nome, "garage", "boxing", "demo")
+	if tela != null:
+		_checar_hud(nome, tela)
+	return tela
+
+
+## Entra, joga `n` acertos (um quadro de espera entre eles, para a tela ver cada um) e devolve [tela, lógica].
+func _com_acertos(nome: String, n: int, centros: Array = [0.7]) -> Array:
+	var tela: Node = await _entrar_demo(nome)
+	if tela == null:
+		return [null, null]
+	var j = _semear_demo(tela, centros)
+	_ir(j, 0.0)
+	for i in n:
+		_acertar(j)
+		await au._esperar(0.04)
+		j.passo(1.05)  # a pausa do golpe
+		await au._esperar(0.04)
+	return [tela, j]
+
+
+func _demo() -> void:
+	if not _quer_prefixo("f7a2_demo_"):
 		return
-	if au._quer("f7a2_panfleto_comeco"):
-		var tela: Node = await _entrar("f7a2_panfleto_comeco", "garage", "boxing", "flyers")
+	if au._quer("f7a2_demo_comeco"):
+		var tela: Node = await _entrar_demo("f7a2_demo_comeco")
 		if tela != null:
-			_checar_hud("f7a2_panfleto_comeco", tela)
-			au._exigir(tela._centro.visible, "f7a2_panfleto_comeco", "a contagem mostra PREPARAR")
-			au._exigir(tela._boato != null, "f7a2_panfleto_comeco", "a 1ª Panfletagem com o recorte visível traz o boato do Osmar")
-			await au._ver("f7a2_panfleto_comeco")
-	for nome in ["f7a2_panfleto_sinal", "f7a2_panfleto_aceitou", "f7a2_panfleto_erro"]:
+			au._exigir(tela._centro.visible and tela._centro.text == au._txt("mini_ready"), "f7a2_demo_comeco", "a contagem mostra PREPARAR")
+			au._exigir(tela._dica.visible and tela._dica.text == au._txt("demo_tip"), "f7a2_demo_comeco", "a frase da contagem aparece")
+			au._exigir(not tela._rot_hold.visible, "f7a2_demo_comeco", "CARREGANDO só aparece segurando")
+			au._exigir((tela._vulto != null) == bool(tela.info.get("rumor_crowd", false)), "f7a2_demo_comeco", "o vulto só aparece na partida da pista")
+			await au._ver("f7a2_demo_comeco")
+	if au._quer("f7a2_demo_carregando"):
+		var tela2: Node = await _entrar_demo("f7a2_demo_carregando")
+		if tela2 != null:
+			var j2 = _semear_demo(tela2)
+			_ir(j2, 0.0)
+			j2.apertar()
+			j2.passo(1.2)
+			await au._esperar(0.08)
+			au._exigir(tela2._rot_hold.visible and tela2._rot_hold.text == au._txt("demo_hold"), "f7a2_demo_carregando", "CARREGANDO aparece enquanto segura")
+			au._exigir(not tela2._dica.visible, "f7a2_demo_carregando", "a frase some depois do primeiro aperto")
+			au._exigir(tela2._barra._p_atual > 0.3, "f7a2_demo_carregando", "o ponteiro subiu")
+			await au._ver("f7a2_demo_carregando")
+	if au._quer("f7a2_demo_faixa_alta"):
+		var par: Array = await _com_acertos("f7a2_demo_faixa_alta", 1, [0.9])
+		if par[0] != null:
+			par[1].apertar()
+			par[1].passo(0.9)
+			await au._esperar(0.3)
+			au._exigir(float(par[1].z1) >= 0.94 and par[0]._rot_hold.visible, "f7a2_demo_faixa_alta", "faixa perto do topo (z1 %.2f)" % float(par[1].z1))
+			await au._ver("f7a2_demo_faixa_alta")
+	if au._quer("f7a2_demo_acerto"):
+		var tela3: Node = await _entrar_demo("f7a2_demo_acerto")
+		if tela3 != null:
+			var j3 = _semear_demo(tela3)
+			_ir(j3, 0.0)
+			_acertar(j3)
+			await au._esperar(0.32)
+			au._exigir(j3.acertos == 1 and tela3._quebra_t >= 0.0, "f7a2_demo_acerto", "a pilha quebra no acerto")
+			au._exigir(tela3._cont_rotulo.text == "1 DE 11", "f7a2_demo_acerto", "contador 1 DE 11")
+			await au._ver("f7a2_demo_acerto")
+	for par2 in [["erro_cedo", 0.3], ["erro_tarde", 2.3]]:
+		var nome: String = "f7a2_demo_" + par2[0]
 		if not au._quer(nome):
 			continue
-		var tela: Node = await _entrar(nome, "garage", "boxing", "flyers")
-		if tela == null:
+		var tela4: Node = await _entrar_demo(nome)
+		if tela4 == null:
 			continue
-		var j = _semear_panfleto(tela, 7)
-		_ir_panfleto(j, 4.0)
-		# Anda até haver alguém dando o sinal de verdade na rua.
-		var alvo := {}
-		for i in 400:
-			for q in j.pessoas():
-				if str(q.sinal) == "interesse" and not bool(q.resolvida):
-					alvo = q
-			if not alvo.is_empty():
-				break
-			j.passo(0.1)
-		au._exigir(not alvo.is_empty(), nome, "achei alguém dando o sinal")
-		await au._esperar(0.05)
-		if nome == "f7a2_panfleto_sinal":
-			au._exigir(not tela._vivos.is_empty() and tela._vivos.values().any(func(v: Dictionary) -> bool: return v.marca.visible), nome, "o ? aparece em quem dá o sinal")
-		elif nome == "f7a2_panfleto_aceitou" and not alvo.is_empty():
-			tela._ao_clique_mundo(_ponto_da_pessoa(alvo))
-			au._exigir(j.aceitos == 1, nome, "clicar no sinal = ACEITOU")
-		elif nome == "f7a2_panfleto_erro":
-			var sem := {}
-			for q in j.pessoas():
-				if str(q.sinal) == "" and not bool(q.resolvida):
-					sem = q
-			au._exigir(not sem.is_empty(), nome, "achei alguém sem sinal para errar")
-			if not sem.is_empty():
-				tela._ao_clique_mundo(_ponto_da_pessoa(sem))
-				au._exigir(j.erros == 1, nome, "clicar em quem não quer = erro")
+		var j4 = _semear_demo(tela4)
+		_ir(j4, 0.0)
+		j4.apertar()
+		j4.passo(float(par2[1]))
+		j4.soltar()
+		await au._esperar(0.4)
+		au._exigir(j4.erros == 1 and j4.acertos == 0, nome, "o golpe errou (%s)" % par2[0])
 		await au._ver(nome)
-	if au._quer("f7a2_panfleto_premio"):
-		var tela4: Node = await _entrar("f7a2_panfleto_premio", "garage", "boxing", "flyers")
-		if tela4 != null:
-			var j4 = _semear_panfleto(tela4, 7)
-			_ir_panfleto(j4, 8.0)
-			j4.aceitos = 6
-			_ir_panfleto(j4, 40.0)
+	if au._quer("f7a2_demo_tijolo"):
+		var par3: Array = await _com_acertos("f7a2_demo_tijolo", 6)
+		if par3[0] != null:
+			_acertar(par3[1])
+			await au._esperar(0.35)
+			au._exigir(par3[1].acertos == 7 and str(par3[1].estado().quebrada.material) == "brick", "f7a2_demo_tijolo", "quebrou o 1º tijolo")
+			au._exigir(par3[0]._publico.any(func(d: Dictionary) -> bool: return d.acao == "film"), "f7a2_demo_tijolo", "gente filmando o tijolo")
+			await au._ver("f7a2_demo_tijolo")
+	if au._quer("f7a2_demo_vulto"):
+		var tela5: Node = await _entrar_demo("f7a2_demo_vulto")
+		if tela5 != null:
+			tela5.definir_info({"kind": "demo", "rumor_crowd": true, "rumor_text": au._txt("black_cat_rumor_demo")})
+			await au._esperar(0.3)
+			au._exigir(tela5._vulto != null and tela5._boato != null, "f7a2_demo_vulto", "vulto no fundo e o balão do Osmar")
+			if tela5._vulto != null:
+				var menor := 9999
+				for d in tela5._publico:
+					menor = mini(menor, d.no.z_index)
+				au._exigir(tela5._vulto.z_index < menor, "f7a2_demo_vulto", "o vulto é desenhado antes de todo o público")
+			await au._ver("f7a2_demo_vulto")
+	if au._quer("f7a2_demo_premio"):
+		var par4: Array = await _com_acertos("f7a2_demo_premio", 3)
+		if par4[0] != null:
+			par4[1].passo(40.0)
 			await au._esperar(0.8)
-			au._exigir(tela4.janela != null and int(tela4.premio.get("fama", 0)) > 0, "f7a2_panfleto_premio", "a tela de prêmio mostra a FAMA")
-			await au._ver("f7a2_panfleto_premio")
-
-
-func _ir_panfleto(j: Variant, t: float) -> void:
-	if j.fase == "contagem":
-		j.passo(2.05)
-	if j.tempo < t:
-		j.passo(t - j.tempo)
-
-
-## Ponto da tela onde a pessoa está (o clique cai no meio do corpo).
-func _ponto_da_pessoa(q: Dictionary) -> Vector2:
-	var x := lerpf(-30.0, 670.0, float(q.x))
-	var y := lerpf(292.0, 308.0, float(q.faixa))
-	return Vector2(x, y - 30.0)
+			au._exigir(par4[0].janela != null and int(par4[0].premio.get("fama", 0)) > 0 and str(par4[0].premio.get("kind", "")) == "demo", "f7a2_demo_premio", "o prêmio mostra a FAMA")
+			await au._ver("f7a2_demo_premio")
+	if au._quer("f7a2_demo_premio_zero"):
+		var tela6: Node = await _entrar_demo("f7a2_demo_premio_zero")
+		if tela6 != null:
+			tela6._botao_sair.pressed.emit()
+			await au._esperar(0.8)
+			au._exigir(tela6.janela != null and str(tela6.premio.get("titulo", "")) == "zero", "f7a2_demo_premio_zero", "nenhum quebrado: título da praça vazia")
+			await au._ver("f7a2_demo_premio_zero")
+	if au._quer("f7a2_demo_premio_tijolo"):
+		var par5: Array = await _com_acertos("f7a2_demo_premio_tijolo", 8)
+		if par5[0] != null:
+			par5[1].passo(40.0)
+			await au._esperar(0.8)
+			au._exigir(par5[0].janela != null and str(par5[0].premio.get("titulo", "")) == "brick", "f7a2_demo_premio_tijolo", "chegou ao tijolo: título da praça inteira")
+			await au._ver("f7a2_demo_premio_tijolo")
+	if au._quer("f7a2_demo_primeira"):
+		var tela7: Node = await _entrar_demo("f7a2_demo_primeira")
+		if tela7 != null:
+			var e0: Dictionary = tela7.jogo.estado()
+			au._exigir(bool(e0.primeira_vez) and absf(float(e0.fill) - 1.95 * 1.25) < 0.01, "f7a2_demo_primeira", "1ª partida: 25%% mais lenta (fill %.2f)" % float(e0.fill))
+			_ir(tela7.jogo, 0.0)
+			tela7.jogo.apertar()
+			tela7.jogo.passo(0.7)
+			await au._esperar(0.1)
+			au._exigir(tela7._barra._p_atual < 0.4, "f7a2_demo_primeira", "o ponteiro sobe devagar na 1ª vez (%.2f aos 0,7 s)" % float(tela7._barra._p_atual))
+			await au._ver("f7a2_demo_primeira")
 
 
 func _aquecido() -> void:

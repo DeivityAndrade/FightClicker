@@ -142,7 +142,7 @@ func _tela_de_premio_parada() -> void:
 
 func _nada_nasce_no_minigame() -> void:
 	var g := _novo("qa_nasce", "boxing", true, true)
-	g.convite["open"] = "flyers"
+	g.convite["open"] = "demo"
 	g.convite["open_since"] = g.convite.room_s
 	g.tick(0.01)
 	g._balao = {}
@@ -180,7 +180,7 @@ func _sair_em_todo_instante() -> void:
 			_lib(g)
 	for t in [0.0, 1.0, 2.5, 20.0, 31.0]:
 		var h := _novo("qa_sair2", "", false, true)
-		h.convite["open"] = "flyers"
+		h.convite["open"] = "demo"
 		h.convite["open_since"] = h.convite.room_s
 		h.tick(0.01)
 		h._balao = {}
@@ -188,7 +188,7 @@ func _sair_em_todo_instante() -> void:
 		if t > 0.0:
 			h.tick(t)
 		var p: Dictionary = h.treino_concluir()
-		checar(p.get("fama", 0) >= 1, "panfletagem SAIR em %.1f: FAMA >= 1" % t)
+		checar(p.get("fama", 0) >= 1, "demonstracao SAIR em %.1f: FAMA >= 1" % t)
 		h.treino_voltar()
 		_lib(h)
 
@@ -225,20 +225,22 @@ func _entradas_abusivas() -> void:
 			d.soltar()
 		d.passo(0.02)
 		checar(absf(d.estado().barra) <= 1.0 and d.pontos < 50, "%s: 5000 cliques no mesmo quadro nao quebram (barra %.2f pontos %d)" % [arte, d.estado().barra, d.pontos])
-	var p := PanfletoLogica.new(mg.flyers, 5, r)
+	var p := DemoLogica.new(mg.demo, 5, r)
 	p.passo(2.1)
 	for i in 100:
-		p.clicar(-1)
-		p.clicar(999999)
-		p.clicar(-77)
+		p.apertar()
+		p.soltar()
 	p.passo(NAN)
 	p.passo(1.0e9)
-	checar(p.fase == "fim" and p.liquidos() >= 0.0, "panfletagem: cliques invalidos e passo gigante ok")
-	checar(p.clicar(0) == "ignorado", "panfletagem: clique depois do fim ignorado")
+	checar(p.fase == "fim" and p.erros >= 0, "demonstracao: entradas repetidas e passo gigante ok")
+	var antes := p.acertos
+	p.apertar()
+	p.soltar()
+	checar(p.acertos == antes, "demonstracao: entradas depois do fim ignoradas")
 	checar(p.fama(0.0) >= 1 and p.fama(1.0e18) >= 1, "FAMA >=1 com prize_fame 0 e gigante (%d)" % p.fama(1.0e18))
 	checar(p.fama(NAN) >= 0, "FAMA com NaN nao quebra")
 	# nivel fora da faixa
-	var q := PanfletoLogica.new(mg.flyers, 99, r)
+	var q := DemoLogica.new(mg.demo, 99, r)
 	var cq := ChoqueLogica.new(mg.spar, "", -4, r)
 	checar(q.nivel == 5 and cq.nivel == 0, "nivel fora da faixa e recortado")
 
@@ -268,10 +270,10 @@ func _ir_duas_vezes() -> void:
 
 func _save_sujo() -> void:
 	var variantes := {
-		"nulo": "null", "lista": "[1,2]", "string": "\"x\"", "negativos": "{\"room_s\":-5,\"next_at\":-1,\"open\":\"spar\",\"open_since\":-3,\"last\":\"flyers\",\"warm\":true}",
-		"enorme": "{\"room_s\":1e400,\"next_at\":1e300,\"open\":\"flyers\",\"open_since\":1e300,\"last\":7,\"warm\":\"yes\"}",
+		"nulo": "null", "lista": "[1,2]", "string": "\"x\"", "negativos": "{\"room_s\":-5,\"next_at\":-1,\"open\":\"spar\",\"open_since\":-3,\"last\":\"demo\",\"warm\":true}",
+		"enorme": "{\"room_s\":1e400,\"next_at\":1e300,\"open\":\"demo\",\"open_since\":1e300,\"last\":7,\"warm\":\"yes\"}",
 		"tipos": "{\"room_s\":\"9\",\"next_at\":[],\"open\":{},\"open_since\":null,\"last\":true,\"warm\":1}",
-		"open_since_futuro": "{\"room_s\":10,\"next_at\":5,\"open\":\"flyers\",\"open_since\":999,\"last\":\"flyers\",\"warm\":false}"}
+		"open_since_futuro": "{\"room_s\":10,\"next_at\":5,\"open\":\"demo\",\"open_since\":999,\"last\":\"demo\",\"warm\":false}"}
 	for nome in variantes:
 		var g := _novo("qa_sujo_" + nome, "boxing", false, true)
 		g.salvar()
@@ -295,7 +297,7 @@ func _save_sujo() -> void:
 		h.autosave_ativo = false
 		var c: Dictionary = h.convite
 		var ok: bool = typeof(c.room_s) == TYPE_FLOAT and is_finite(c.room_s) and c.room_s >= 0.0 and is_finite(float(c.next_at)) and float(c.next_at) >= 0.0 \
-			and c.open in ["", "spar", "flyers"] and c.last in ["", "spar", "flyers"] and typeof(c.warm) == TYPE_BOOL and float(c.open_since) <= float(c.room_s) + 1e-9
+			and c.open in ["", "spar", "demo"] and c.last in ["", "spar", "demo"] and typeof(c.warm) == TYPE_BOOL and float(c.open_since) <= float(c.room_s) + 1e-9
 		checar(ok, "save sujo '%s' carrega com convite valido: %s" % [nome, str(c)])
 		for i in 20:
 			h.tick(0.1)
@@ -391,7 +393,7 @@ func _premio_extremo() -> void:
 	g.treino_voltar()
 	# fama no teto
 	g.fama = int(1.0e15) - 1
-	g.convite["open"] = "flyers"
+	g.convite["open"] = "demo"
 	g.convite["open_since"] = g.convite.room_s
 	g.convite["next_at"] = 0.0
 	g.tick(0.01)
