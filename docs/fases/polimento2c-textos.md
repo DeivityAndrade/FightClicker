@@ -82,10 +82,11 @@ Variação por resultado (opcional, trocando só o título):
 ## 7. Pista do vulto (campanha 2+)
 Aparece uma vez na vida do save, na 1ª Demonstração jogada com o recorte do jornal já visível. Grava `black_cat_rumor_heard` (mesmo marco de hoje).
 
-Legenda sobre o público: `black_cat_crowd_tag` = "NO FUNDO, UM VULTO DE CAPUZ"
+Fala do Osmar (reaproveita a estrutura de `black_cat_rumor`, com chave nova `black_cat_rumor_demo`), versão final, 4 linhas de até 14 letras para caber no balão estreito (~94 px):
+"tem alguém\nlá no fundo...\nnão vi chegar.\nnem sair."
+(A versão anterior, "aquele de capuz ali no fundo...", apontava demais: dizia "capuz". A pausa das reticências fica depois de "fundo", e o ponto final separa "não vi chegar." de "nem sair." como dois golpes secos.)
 
-Fala do Osmar (reaproveita a estrutura de `black_cat_rumor`, com chave nova `black_cat_rumor_demo`):
-"aquele de capuz ali no fundo...\nnão vi chegar. nem sair."
+Nota: a legenda sobre o público (`black_cat_crowd_tag`, antes "NO FUNDO, UM VULTO DE CAPUZ", depois "UM VULTO NO FUNDO") SAIU da tela. Motivo: a fala do Osmar já é a dica; a legenda repetia a informação e entregava o vulto antes de o jogador ligar os pontos com o recorte. A chave pode ficar sem uso ou ser removida pelo Programador.
 
 Não diz nome, não diz que é o Gato Preto, não olha pra ele. Quem liga os pontos é o jogador, com o recorte do jornal.
 
