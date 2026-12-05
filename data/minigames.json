@@ -14,19 +14,24 @@
 		"_doc_choice": "P2c (polimento2c-design.md §4): draw = sorteio com peso entre os elegíveis (bloco draw). O 'alternate' da 7a2 sai junto com a Panfletagem.",
 		"kinds": {
 			"spar":   { "requires_art": true,  "requires_milestone": "" },
+			"pads":   { "requires_art": true,  "art": "muay_thai", "requires_milestone": "" },
 			"demo":   { "requires_art": false, "requires_milestone": "garage_saved" }
 		},
-		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, (arte, a partir da P2d), demo.",
+		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, minigames das artes (P2d: pads), demo. art (opcional, P2d) = só quem tem esta arte (arte_id igual).",
 		"draw": {
-			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total.",
+			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total. P2d (polimento2d-design.md §4): VAGAS. Quem tem slot divide a vaga com os outros do mesmo slot. 1) usa a vaga do último (todos os ids dela) e seguidos = vezes seguidas que a VAGA saiu; 3) o sorteio escolhe a VAGA (peso = slots[s].weight; sem slot = o weight do próprio id; a vaga do último x last_mult) e, com o mesmo u (a posição dentro do pedaço da vaga), o id dentro dela (peso = weight do id; o próprio último x last_mult). Sem o minigame da arte o sorteio é idêntico ao da P2c.",
 			"last_mult": 0.5,
 			"max_repeat": 2,
 			"warm_excludes": true,
 			"seed_a": 1000003,
 			"seed_b": 7919,
 			"seed_c": 17,
+			"slots": {
+				"train": { "weight": 1.0 }
+			},
 			"kinds": {
-				"spar": { "weight": 1.0, "gives_warm": true },
+				"spar": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
+				"pads": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"demo": { "weight": 1.0, "gives_warm": false }
 			}
 		}
@@ -75,6 +80,52 @@
 		"warm": {
 			"_doc": "AQUECIDO: vencer o Choque guarda o bônus para a próxima luta oficial (ganhe ou perca, é gasto quando a luta começa). Atributos x (1 + attr_bonus) nessa luta, na prévia, no risco do HUD e no motor. Não soma: vencer de novo com ele guardado não dá outro. Some no fim da campanha.",
 			"attr_bonus": 0.03
+		}
+	},
+
+	"pads": {
+		"_doc": "Polimento 2d (docs/fases/polimento2d-design.md §2). APARADOR (Muay Thai): o seu Osmar levanta um aparador por vez; clique NELE antes de ele baixar. O lugar diz o golpe (targets). Acerto = pontos (hit_points; ouro = gold_points) + bônus da sequência (tiers) + CHUTE RODADO (a spin_marks-ésima canela sem errar vale + spin_bonus). Clique com aparador levantado e fora dele = golpe comum: 0 ponto, zera sequência e canelas, trava miss_lock_s. Clique sem aparador = nada. Aparador que baixa sem acerto = zera sequência e canelas. Dura duration_s fixos.",
+		"countdown_s": 2.0,
+		"duration_s": 30.0,
+		"goal": 55,
+		"start_gap_s": 0.50,
+		"miss_gap_s": 0.70,
+		"hit_points": 1,
+		"gold_points": 3,
+		"gold_chance": 0.06,
+		"gold_after": 3,
+		"spin_marks": 3,
+		"spin_bonus": 2,
+		"seq_drawn": 96,
+		"_doc_first_pad": "O 1º aparador de toda partida: sempre o do peito (o maior), parado por life_s, em qualquer nível, nunca de ouro.",
+		"first_pad": { "target": "chest", "life_s": 1.60 },
+		"first_time": { "slow_mult": 1.25 },
+		"_doc_targets": "Ordem fixa (é a ordem do sorteio). weight = chance de ser o próximo (o anterior não repete). radius_px = raio do clique em volta do centro do aparador (tela 640x360); o centro de cada um vem do manifest (minigame_layout.pads). strike = golpe que o lutador solta (anim).",
+		"targets": [
+			{ "id": "high",  "strike": "jab",      "weight": 0.30, "radius_px": 20 },
+			{ "id": "mid",   "strike": "elbow",    "weight": 0.20, "radius_px": 20 },
+			{ "id": "chest", "strike": "knee",     "weight": 0.15, "radius_px": 26 },
+			{ "id": "low",   "strike": "low_kick", "weight": 0.35, "radius_px": 20 }
+		],
+		"_doc_tiers": "Sequência = acertos seguidos. Vale a linha com o maior combo <= sequência. life_mult multiplica a vida do próximo aparador; gap_s = espera até o próximo; bonus = pontos a mais em cada acerto (contado com a sequência já somada).",
+		"tiers": [
+			{ "combo": 0,  "life_mult": 1.00, "gap_s": 0.40, "bonus": 0 },
+			{ "combo": 5,  "life_mult": 0.88, "gap_s": 0.32, "bonus": 1 },
+			{ "combo": 10, "life_mult": 0.76, "gap_s": 0.26, "bonus": 2 }
+		],
+		"_doc_levels": "Nível = índice da escada (como os outros). life_s = quanto tempo o aparador fica levantado antes do life_mult.",
+		"levels": [
+			{ "life_s": 1.05 },
+			{ "life_s": 1.00 },
+			{ "life_s": 0.96 },
+			{ "life_s": 0.92 },
+			{ "life_s": 0.88 },
+			{ "life_s": 0.84 }
+		],
+		"reward": {
+			"_doc": "Igual ao Choque: treino = max_seconds x produção de referência x (floor + (1 - floor) x min(1, pontos / goal)), pela divisão do aparelho da arte. Pontos >= goal = META: guarda o AQUECIDO do Choque (spar.warm; não soma, 1 por luta). SAIR conta o que já fez.",
+			"max_seconds": 20.0,
+			"floor": 0.25
 		}
 	},
 
