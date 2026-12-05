@@ -1,5 +1,5 @@
 extends RefCounted
-## Fase 7a2 (Treino fora de hora): convite do seu Osmar, estado "treino fora", prêmios do Choque e da Panfletagem,
+## Fase 7a2 (Treino fora de hora): convite do seu Osmar, estado "treino fora", prêmios do Choque e da Demonstração,
 ## AQUECIDO e a semente do Gato Preto. Design: docs/fases/fase7a2-design.md; números: data/minigames.json.
 ## Trabalha nas variáveis do GameState (`gs`); as funções públicas continuam em GameState como repasses.
 ## Não usa nenhum sorteio do jogo (rng, _rng_evento, _rng_fala, _rng_sucessao): o convite só depende de relógio e regras;
@@ -17,7 +17,7 @@ func _init(g: EstadoJogo) -> void:
 # ---------------------------------------------------------------- estado do convite (save: career.training_invite)
 func _padrao() -> Dictionary:
 	var primeiro := float(gs.minigames.invite.first_after_s) if gs.minigames != null and not gs.minigames.vazio else 300.0
-	return {"room_s": 0.0, "next_at": primeiro, "open": "", "open_since": 0.0, "last": "", "warm": false}
+	return {"room_s": 0.0, "next_at": primeiro, "open": "", "open_since": 0.0, "last": "", "warm": false, "streak": 0, "offered": 0}
 
 
 ## Nova campanha (e carga sem o campo): tudo volta ao padrão, e o minigame em andamento some.
@@ -40,14 +40,59 @@ func validar(v: Variant) -> Dictionary:
 	var na = v.get("next_at", null)
 	if (typeof(na) == TYPE_FLOAT or typeof(na) == TYPE_INT) and is_finite(float(na)) and float(na) >= 0.0:
 		r["next_at"] = minf(float(na), gs.VALOR_MAXIMO)
-	var op := str(v.get("open", "")) if v.get("open", "") is String else ""
-	r["open"] = op if op in ["spar", "flyers"] and _elegivel(op) else ""
+	var op := _migrar_tipo(v.get("open", ""))  # P2c: "flyers" (Panfletagem) vira "demo"
+	r["open"] = op if op != "" and _elegivel(op) else ""
 	var desde = v.get("open_since", 0.0)
 	r["open_since"] = clampf(gs._numero_valido(desde), 0.0, room) if r.open != "" else 0.0
-	var ul := str(v.get("last", "")) if v.get("last", "") is String else ""
-	r["last"] = ul if ul in ["spar", "flyers"] else ""
+	r["last"] = _migrar_tipo(v.get("last", ""))
 	r["warm"] = typeof(v.get("warm", false)) == TYPE_BOOL and bool(v.get("warm", false)) and gs.arte_id != "" and not gs.escada_completa()
+	# P2c: seguidos (ausente = 1 com `last`, senão 0; recortado em 0..max_repeat) e convites já oferecidos (semente do sorteio)
+	var teto_seg := _draw_int("max_repeat", 2)
+	var seg = v.get("streak", null)
+	var seg_ok := (typeof(seg) == TYPE_INT or typeof(seg) == TYPE_FLOAT) and is_finite(float(seg))
+	var s := int(clampf(float(seg), 0.0, float(teto_seg))) if seg_ok else 1
+	r["streak"] = clampi(s, 1, teto_seg) if r.last != "" else 0
+	var of = v.get("offered", null)
+	r["offered"] = int(clampf(float(of), 0.0, 1.0e6)) if (typeof(of) == TYPE_INT or typeof(of) == TYPE_FLOAT) and is_finite(float(of)) else 0
 	return r
+
+
+## "flyers" (save da Panfletagem) vira "demo"; qualquer coisa fora da lista de convites vira "".
+func _migrar_tipo(v: Variant) -> String:
+	if not (v is String):
+		return ""
+	var k := "demo" if str(v) == "flyers" else str(v)
+	return k if gs.minigames != null and not gs.minigames.vazio and gs.minigames.invite.kinds.has(k) else ""
+
+
+func _draw_int(chave: String, padrao: int) -> int:
+	if gs.minigames == null or gs.minigames.draw.is_empty():
+		return padrao
+	return int(gs.minigames.draw.get(chave, padrao))
+
+
+# ---------------------------------------------------------------- partidas jogadas na vida (save: permanent.minigames_played)
+## {id: n} só com algo dentro; chave fora da lista de minigames é descartada, valor ruim vira 0. Ausente = nada.
+func validar_permanente(p: Dictionary, r: Dictionary) -> void:
+	var v = p.get("minigames_played", null)
+	if not (v is Dictionary) or gs.minigames == null or gs.minigames.vazio:
+		return
+	var d := {}
+	for k in v:
+		var id := str(k)
+		if not gs.minigames.invite.kinds.has(id):
+			continue
+		var x = v[k]
+		var n := int(clampf(float(x), 0.0, 1.0e9)) if (typeof(x) == TYPE_INT or typeof(x) == TYPE_FLOAT) and is_finite(float(x)) else 0
+		d[id] = n
+	if not d.is_empty():
+		r["minigames_played"] = d
+
+
+## Partidas já jogadas (fim ou SAIR) deste minigame, na vida do save.
+func partidas_jogadas(kind: String) -> int:
+	var d = gs.permanente.get("minigames_played", {})
+	return int(d.get(kind, 0)) if d is Dictionary else 0
 
 
 # ---------------------------------------------------------------- regras do convite
@@ -59,7 +104,7 @@ func _kind_cfg(kind: String) -> Dictionary:
 func _elegivel(kind: String) -> bool:
 	if gs.minigames == null or gs.minigames.vazio:
 		return false
-	var bloco: Dictionary = gs.minigames.spar if kind == "spar" else gs.minigames.flyers
+	var bloco := _bloco_do(kind)
 	if bloco.is_empty():
 		return false
 	var k := _kind_cfg(kind)
@@ -69,20 +114,71 @@ func _elegivel(kind: String) -> bool:
 	return m == "" or gs.marco(m)
 
 
+## O bloco de dados do minigame do convite ({} = não existe, então não é elegível). P2d: os minigames das artes entram aqui.
+func _bloco_do(kind: String) -> Dictionary:
+	match kind:
+		"spar":
+			return gs.minigames.spar
+		"demo":
+			return gs.minigames.demo
+	return {}
+
+
+## Semente do sorteio do convite: seed_a x campanha + seed_b x convites já oferecidos nesta campanha + seed_c (design §4.2).
+func semente_convite(campanha: int, oferecidos: int) -> int:
+	var d: Dictionary = gs.minigames.draw
+	return int(d.seed_a) * campanha + int(d.seed_b) * oferecidos + int(d.seed_c)
+
+
+## Regra pura do sorteio (design §4.2). `eleg` na ordem do data; `u` em [0, 1).
+## 1) o último que já saiu max_repeat vezes seguidas sai da lista (se sobrar outro); 2) com AQUECIDO guardado saem os que dão
+## AQUECIDO (se sobrar outro); 3) um só = esse; senão peso = weight, e o último oferecido vale weight x last_mult.
+func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -> String:
+	var d: Dictionary = gs.minigames.draw
+	var kinds: Dictionary = d.kinds
+	var lista := eleg.duplicate()
+	if lista.is_empty():
+		return ""
+	if seguidos >= int(d.max_repeat):
+		var sem := lista.filter(func(k): return str(k) != ultimo)
+		if not sem.is_empty():
+			lista = sem
+	if warm and bool(d.warm_excludes):
+		var sem2 := lista.filter(func(k): return not bool(kinds.get(str(k), {}).get("gives_warm", false)))
+		if not sem2.is_empty():
+			lista = sem2
+	if lista.size() == 1:
+		return str(lista[0])
+	var pesos: Array = []
+	var total := 0.0
+	for k in lista:
+		var w := float(kinds.get(str(k), {}).get("weight", 1.0))
+		if str(k) == ultimo:
+			w *= float(d.last_mult)
+		pesos.append(w)
+		total += w
+	if total <= 0.0:
+		return str(lista[0])
+	var x := u * total
+	var acc := 0.0
+	for i in lista.size():
+		acc += float(pesos[i])
+		if x < acc:
+			return str(lista[i])
+	return str(lista[-1])
+
+
+## Qual convite abre agora (sorteio com semente própria: não toca em nenhum sorteio do jogo e reabrir o jogo dá o mesmo).
 func _escolher() -> String:
 	var eleg: Array = []
-	for k in ["spar", "flyers"]:
-		if _elegivel(k):
-			eleg.append(k)
+	for k in gs.minigames.draw.kinds:  # ordem do arquivo
+		if _elegivel(str(k)):
+			eleg.append(str(k))
 	if eleg.is_empty():
 		return ""
-	if eleg.size() == 1:
-		return str(eleg[0])
-	if bool(gs.convite.warm):
-		return "flyers"  # o Choque já deu o AQUECIDO que ele pode dar
-	if str(gs.convite.last) == "":
-		return "spar"
-	return "flyers" if str(gs.convite.last) == "spar" else "spar"
+	var r := RandomNumberGenerator.new()
+	r.seed = semente_convite(gs.numero_carreira(), int(gs.convite.get("offered", 0)))
+	return sortear(eleg, str(gs.convite.last), int(gs.convite.get("streak", 0)) if str(gs.convite.last) != "" else 0, bool(gs.convite.warm), r.randf())
 
 
 ## Algo na sala está falando, gesticulando ou abrindo: o balão do convite espera (e o tempo dele para).
@@ -121,6 +217,8 @@ func tick(delta: float, dt: float) -> void:
 	elif float(c.room_s) >= float(c.next_at) - 1.0e-6 and not _escondido():
 		var kind := _escolher()
 		if kind != "":
+			c["streak"] = mini(int(c.streak) + 1, _draw_int("max_repeat", 2)) if kind == str(c.last) else 1
+			c["offered"] = mini(int(c.offered) + 1, 1000000)
 			c["open"] = kind
 			c["open_since"] = float(c.room_s)
 			c["last"] = kind
@@ -135,7 +233,7 @@ func atualizar_visivel() -> void:
 		gs.convite_mudou.emit(v)
 
 
-## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "flyers".
+## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "demo".
 func convite_visivel() -> String:
 	if gs.minigames == null or gs.minigames.vazio or str(gs.convite.open) == "" or gs.treino_fora != "":
 		return ""
@@ -169,19 +267,23 @@ func convite_ir() -> Dictionary:
 	gs._treino_premio = {}
 	gs._treino_fim_t = 0.0
 	gs._rng_treino.randomize()
-	var info := {"kind": kind, "art": gs.arte_id, "level": nivel_treino(), "rumor_text": ""}
+	var info := {"kind": kind, "art": gs.arte_id, "level": nivel_treino(), "rumor_text": "", "rumor_crowd": false}
 	if kind == "spar":
 		gs._treino_jogo = ChoqueLogica.new(gs.minigames.spar, gs.arte_id, nivel_treino(), gs._rng_treino)
 		info["variant"] = gs.arte_id
 		info["countdown_s"] = gs.minigames.spar.countdown_s
 		info["duration_s"] = gs.minigames.spar.duration_s
 	else:
-		gs._treino_jogo = PanfletoLogica.new(gs.minigames.flyers, nivel_treino(), gs._rng_treino)
-		info["variant"] = "flyers"
-		info["countdown_s"] = gs.minigames.flyers.countdown_s
-		info["duration_s"] = gs.minigames.flyers.duration_s
-		if _rumor_devido():
-			info["rumor_text"] = gs.texto_ui("black_cat_rumor", "O VULTO MASCARADO ANDA PELA RUA DE NOITE.")
+		var primeira := partidas_jogadas("demo") == 0  # a 1ª partida da vida é 25% mais lenta
+		gs._treino_jogo = DemoLogica.new(gs.minigames.demo, nivel_treino(), gs._rng_treino, primeira)
+		info["variant"] = "demo"
+		info["countdown_s"] = gs.minigames.demo.countdown_s
+		info["duration_s"] = gs.minigames.demo.duration_s
+		info["first_time"] = primeira
+		if _rumor_devido():  # a pista do vulto: fala do Osmar + vulto de capuz no fundo do público (só nesta partida)
+			var chave := str(gs.minigames.black_cat.get("rumor", {}).get("text_key", "black_cat_rumor_demo"))
+			info["rumor_text"] = gs.texto_ui(chave, "aquele de capuz ali no fundo...\nnão vi chegar. nem sair.")
+			info["rumor_crowd"] = true
 			gs._escola._gravar_marco(str(gs.minigames.black_cat.rumor.get("milestone", "black_cat_rumor_heard")), {}, false)
 	gs.salvar()
 	gs.convite_mudou.emit("")
@@ -205,7 +307,7 @@ func _tick_fora(delta: float) -> void:
 				treino_voltar()  # a tela de prêmio nunca chegou a fechar: devolve a sala
 
 
-## O minigame em andamento (ChoqueLogica | PanfletoLogica) ou null. A UI lê `estado()` e manda as entradas; quem
+## O minigame em andamento (ChoqueLogica | DemoLogica) ou null. A UI lê `estado()` e manda as entradas; quem
 ## faz passar o tempo é o tick do GameState (a UI NÃO chama `passo`).
 func treino_jogo() -> Variant:
 	return gs._treino_jogo
@@ -220,7 +322,8 @@ func treino_concluir() -> Dictionary:
 	var j = gs._treino_jogo
 	if j.fase != "fim":
 		j.sair()
-	var p := _premio_spar(j) if gs.treino_fora == "spar" else _premio_panfleto(j)
+	var p := _premio_spar(j) if gs.treino_fora == "spar" else _premio_demo(j)
+	_contar_partida(gs.treino_fora)
 	gs._treino_premio = p
 	gs.salvar()
 	return p
@@ -257,15 +360,26 @@ func _premio_spar(j: ChoqueLogica) -> Dictionary:
 		"treino": treino, "atributos": delta, "fama": 0, "aquecido": novo, "aquecido_ja": ja, "sem_luta": sem_luta}
 
 
-func _premio_panfleto(j: PanfletoLogica) -> Dictionary:
-	var i := mini(gs.indice_escada, gs.lutas.indice_do_kid())  # 8a1: a liga nao muda o premio da Panfletagem
+## FAMA da Demonstração: a mesma conta da Panfletagem (design §3.1). Liga e escada completa usam o Kid (8a1).
+func _premio_demo(j: DemoLogica) -> Dictionary:
+	var i := mini(gs.indice_escada, gs.lutas.indice_do_kid())
 	var f := j.fama(float(gs.lutas.adversarios[i].prize_fame))
 	gs.fama = clampi(gs.fama + f, 0, int(1.0e15))
 	gs.fama_mudou.emit(gs.fama)
 	gs.escada_mudou.emit()  # o Legado em jogo depende da fama
 	gs.economia_mudou.emit()
-	return {"kind": "flyers", "aceitos": j.aceitos, "erros": j.erros, "liquidos": j.liquidos(), "nota": j.nota(), "saiu": j.saiu,
+	var pm := j.pilha_max()
+	var titulo := "zero" if j.acertos == 0 else ("brick" if str(pm.get("material", "")) == "brick" else "")
+	return {"kind": "demo", "acertos": j.acertos, "erros": j.erros, "cedo": j.cedo, "tarde": j.tarde, "nota": j.nota(), "saiu": j.saiu,
+		"pilha_max": pm, "titulo": titulo, "meta": int(gs.minigames.demo.goal),
 		"treino": 0.0, "atributos": {}, "fama": f, "venceu": false, "aquecido": false, "aquecido_ja": false, "sem_luta": false}
+
+
+## +1 partida jogada na vida (fim ou SAIR; o IR sozinho não conta). Só grava a chave quando há algo dentro.
+func _contar_partida(kind: String) -> void:
+	var d: Dictionary = gs.permanente.get("minigames_played", {}).duplicate() if gs.permanente.get("minigames_played", {}) is Dictionary else {}
+	d[kind] = mini(int(d.get(kind, 0)) + 1, 1000000000)
+	gs.permanente["minigames_played"] = d
 
 
 ## VOLTAR (fecha a tela de prêmio) ou depois do SAIR: devolve a sala. O próximo convite espera `min_after_return_s` de sala.

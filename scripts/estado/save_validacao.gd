@@ -295,6 +295,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._centro.validar_permanente(p, r)  # 8a2: center_reached (só entra quando verdadeiro)
 	gs._complexo.validar_permanente(p, r)  # 8b2: elite_reached / elite_campaign (só entram quando verdadeiros)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
+	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)
 	_validar_passivas2(p, r)
 	r["tree_last_node"] = _validar_ultimo_no(p.get("tree_last_node", ""), r.skill_nodes)  # Fase 5.4
 	return r

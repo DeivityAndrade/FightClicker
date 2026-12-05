@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## Fase 7a2 (Treino fora de hora): dados, lógica do Choque e da Panfletagem (determinística com semente), convite do Osmar,
+## Fase 7a2 (Treino fora de hora): dados, lógica do Choque (determinística com semente; a Demonstração tem o seu teste em test_polimento2c.gd), convite do Osmar,
 ## relógio parado fora da sala, prêmios, AQUECIDO (prévia honesta), save e Gato Preto.
 ## Referência: docs/fases/fase7a2-design.md e tools/sim/fase7a2_sim.py. Tudo em pastas de user://test/, nunca o save real.
 
@@ -14,7 +14,6 @@ func rodar_testes() -> void:
 	_teste_choque_deterministico()
 	_teste_choque_mecanica()
 	_teste_choque_jj()
-	_teste_panfleto()
 	_teste_convite_frequencia()
 	_teste_convite_escolha()
 	_teste_convite_esconde_e_fecha()
@@ -72,7 +71,7 @@ func _rng(semente: int) -> RandomNumberGenerator:
 func _teste_dados() -> void:
 	checar(not mg.vazio, "minigames.json carregado")
 	checar_igual(mg.spar.levels.size(), 6, "Choque tem 6 níveis")
-	checar_igual(mg.flyers.levels.size(), 6, "Panfletagem tem 6 níveis")
+	checar_igual(mg.demo.levels.size(), 6, "Demonstração tem 6 níveis")
 	checar_igual(mg.invite.first_after_s, 300.0, "1º convite aos 300 s")
 	checar_igual(mg.invite.interval_s, 240.0, "convite a cada 240 s")
 	checar(mg.spar.levels[5].warn_s < mg.spar.levels[0].warn_s, "o aviso encurta com o nível")
@@ -82,7 +81,7 @@ func _teste_dados() -> void:
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MinigamesData.CAMINHO))
 	d.invite.interval_s = 99999999.0
 	d.spar.levels = [d.spar.levels[0], d.spar.levels[1]]
-	d.flyers.erase("goal")
+	d.demo.erase("goal")
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 	f.close()
@@ -90,7 +89,7 @@ func _teste_dados() -> void:
 	checar_igual(r.invite.interval_s, 36000.0, "número fora da faixa é recortado")
 	checar_igual(r.spar.levels.size(), 6, "menos de 6 linhas repete a última")
 	checar_igual(r.spar.levels[5].warn_s, r.spar.levels[1].warn_s, "a linha repetida é a última")
-	checar(r.flyers.is_empty() and not r.spar.is_empty() and not r.vazio, "campo faltando desliga só a Panfletagem")
+	checar(r.demo.is_empty() and not r.spar.is_empty() and not r.vazio, "campo faltando desliga só a Demonstração")
 
 
 # ---------------- Choque ----------------
@@ -296,90 +295,6 @@ func _jj_segurando(semente: int, sempre: bool) -> int:
 	return c.pontos
 
 
-# ---------------- Panfletagem ----------------
-func _panf(nivel: int, semente: int) -> PanfletoLogica:
-	return PanfletoLogica.new(mg.flyers, nivel, _rng(semente))
-
-
-func _primeira_pessoa(j: PanfletoLogica, filtro: Callable) -> Dictionary:
-	for p in j._pessoas:
-		if filtro.call(p):
-			return p
-	return {}
-
-
-func _andar_panf(j: PanfletoLogica, t: float) -> void:
-	if j.fase == "contagem":
-		j.passo(mg.flyers.countdown_s + 0.021)
-	while j.tempo < t - 1.0e-9 and j.fase == "jogando":
-		j.passo(0.02)
-
-
-func _teste_panfleto() -> void:
-	checar(_panf(0, 5)._pessoas.size() == _panf(0, 5)._pessoas.size() and _panf(0, 5)._pessoas[0].t == _panf(0, 5)._pessoas[0].t, "Panfletagem determinística")
-	var j := _panf(0, 11)
-	var p := _primeira_pessoa(j, func(x): return x.interessado and x.s1 < 25.0)
-	_andar_panf(j, p.s0 + 0.05)
-	checar_igual(j.sinal_de(p), "interesse", "interessado dá o sinal")
-	checar_igual(j.clicar(p.id), "aceitou", "clicar em quem dá o sinal: ACEITOU")
-	checar_igual(j.aceitos, 1, "+1")
-	checar_igual(j.clicar(-1), "ocupado", "mão ocupada 0,35 s depois de entregar")
-	j.passo(0.4)
-	checar(not j.estado().mao_ocupada, "mão livre depois de 0,35 s")
-	# erro: meio ponto, nunca abaixo de 0, 0,8 s de mão ocupada
-	var k := _panf(0, 12)
-	_andar_panf(k, 3.0)
-	checar_igual(k.clicar(-1), "erro", "clique no vazio é erro")
-	checar_igual(k.erros, 1, "1 erro")
-	checar_igual(k.liquidos(), 0.0, "nunca abaixo de 0")
-	k.passo(0.7)
-	checar_igual(k.clicar(-1), "ocupado", "0,8 s de mão ocupada depois do erro")
-	k.passo(0.15)
-	checar_igual(k.clicar(-1), "erro", "livre depois de 0,8 s")
-	k.aceitos = 4
-	k.erros = 2
-	checar(absf(k.liquidos() - 3.0) < 1.0e-9, "4 aceitos e 2 erros = 3 líquidos")
-	# sinal falso some na metade (45% do sinal) e termina em cara fechada
-	var m := _panf(5, 21)
-	var f := _primeira_pessoa(m, func(x): return x.falso)
-	checar(not f.is_empty(), "nível 5 tem sinal falso")
-	_andar_panf(m, f.s0 + 0.05)
-	checar_igual(m.sinal_de(f), "falso", "sinal falso aparece")
-	checar(absf((f.s1 - f.s0) - mg.flyers.levels[5].tell_s * 0.45) < 1.0e-9, "sinal falso dura 45% do sinal de verdade")
-	_andar_panf(m, f.s1 + 0.05)
-	checar_igual(m.sinal_de(f), "fechada", "sinal falso some e termina fechado")
-	var falsos0 := _primeira_pessoa(_panf(0, 21), func(x): return x.falso)
-	checar(falsos0.is_empty(), "nível 0 não tem sinal falso")
-	# clicar em quem não quer ou fora do sinal = erro, e a pessoa fica resolvida
-	var n := _panf(0, 31)
-	var q := _primeira_pessoa(n, func(x): return not x.interessado)
-	_andar_panf(n, q.t + 0.5)
-	checar_igual(n.clicar(q.id), "erro", "clicar em quem não quer = NÃO, VALEU")
-	n.passo(1.0)
-	checar_igual(n.clicar(q.id), "ignorado", "pessoa já resolvida: sem multa dupla")
-	# 30 s e SAIR
-	var o := _panf(2, 1)
-	o.passo(2.05)
-	o.passo(30.1)
-	checar_igual(o.fase, "fim", "Panfletagem acaba aos 30 s")
-	var s := _panf(2, 1)
-	s.sair()
-	checar(s.fase == "fim" and absf(s.nota() - 0.25) < 1.0e-9, "SAIR antes de começar: piso")
-	# FAMA exata pela tabela do design (aceitos 0, 5, 10, 12)
-	var esperado := {10: [1, 3, 5, 5], 30: [2, 5, 8, 8], 60: [4, 9, 15, 15], 100: [6, 16, 25, 25], 120: [8, 19, 30, 30], 200: [13, 31, 50, 50]}
-	var ok := true
-	for pf in esperado:
-		var i := 0
-		for ac in [0, 5, 10, 12]:
-			var jj := _panf(0, 1)
-			jj.aceitos = ac
-			if jj.fama(float(pf)) != esperado[pf][i]:
-				ok = false
-				print("  fama %d aceitos %d: %d (esperado %d)" % [pf, ac, jj.fama(float(pf)), esperado[pf][i]])
-			i += 1
-	checar(ok, "FAMA da Panfletagem pela fórmula (pisos 1/2/4/6/8/13; tetos 5/8/15/25/30/50)")
-
-
 # ---------------- convite ----------------
 func _teste_convite_frequencia() -> void:
 	var g := _novo("f7a2_freq", "boxing")
@@ -423,22 +338,22 @@ func _teste_convite_escolha() -> void:
 			vistos = 1
 		elif g.convite.open == "":
 			vistos = 0
-	checar_igual(seq, ["spar", "flyers", "spar", "flyers"], "1º é o Choque e depois alterna")
+	checar(seq.size() == 4 and not _tres_iguais(seq), "convites sorteados, nunca 3 iguais seguidos: " + str(seq))
 	_liberar(g)
 	# só um elegível
-	var a := _novo("f7a2_so_flyers", "", false, true)
+	var a := _novo("f7a2_so_demo", "", false, true)
 	_andar(a, 305.0)
-	checar_igual(a.convite.open, "flyers", "sem arte: só Panfletagem")
+	checar_igual(a.convite.open, "demo", "sem arte: só Demonstração")
 	_liberar(a)
 	var b := _novo("f7a2_so_spar", "bjj")
 	_andar(b, 305.0)
 	checar_igual(b.convite.open, "spar", "sem garage_saved: só Choque")
 	_liberar(b)
-	# AQUECIDO guardado: Panfletagem
+	# AQUECIDO guardado: Demonstração
 	var w := _novo("f7a2_warm", "boxing", false, true)
 	w.convite["warm"] = true
 	_andar(w, 305.0)
-	checar_igual(w.convite.open, "flyers", "AQUECIDO guardado: o Osmar chama a Panfletagem")
+	checar_igual(w.convite.open, "demo", "AQUECIDO guardado: o Osmar chama a Demonstração")
 	_liberar(w)
 
 
@@ -492,6 +407,13 @@ func _teste_convite_esconde_e_fecha() -> void:
 	_liberar(k)
 
 
+func _tres_iguais(seq: Array) -> bool:
+	for i in range(2, seq.size()):
+		if seq[i] == seq[i - 1] and seq[i] == seq[i - 2]:
+			return true
+	return false
+
+
 func _abrir_convite(g: Node, tipo: String) -> void:
 	g.convite["open"] = tipo
 	g.convite["open_since"] = g.convite.room_s
@@ -536,11 +458,11 @@ func _teste_ir_nao_custa() -> void:
 	_liberar(g)
 	# SAIR no meio, em qualquer hora
 	var h := _novo("f7a2_sair", "bjj", false, true)
-	_abrir_convite(h, "flyers")
+	_abrir_convite(h, "demo")
 	h.convite_ir()
 	_andar(h, 5.0)
 	var q: Dictionary = h.treino_concluir()
-	checar(q.kind == "flyers" and q.saiu and q.fama >= 1, "SAIR no meio: leva o piso de FAMA")
+	checar(q.kind == "demo" and q.saiu and q.fama >= 1, "SAIR no meio: leva o piso de FAMA")
 	h.treino_voltar()
 	_liberar(h)
 
@@ -575,11 +497,11 @@ func _teste_premios() -> void:
 			checar_igual(p.venceu, pontos >= 3, "%s %d pontos: VENCEU = %s" % [arte, pontos, str(pontos >= 3)])
 			g.treino_voltar()
 			_liberar(g)
-	# FAMA da Panfletagem entra no saldo e depende do próximo adversário
+	# FAMA da Demonstração entra no saldo e depende do próximo adversário
 	var h := _novo("f7a2_fama", "boxing", false, true)
-	_abrir_convite(h, "flyers")
+	_abrir_convite(h, "demo")
 	h.convite_ir()
-	h.treino_jogo().aceitos = 10
+	h.treino_jogo().acertos = 11
 	var f0: int = h.fama
 	var p: Dictionary = h.treino_concluir()
 	var pf: float = h.lutas.adversarios[0].prize_fame
@@ -731,22 +653,22 @@ func _teste_gato_preto() -> void:
 	g._gravar_marco("cena_primeira_academia", {}, false)
 	checar_igual(g.recorte_gato_preto().get("spot", []), [340.0, 60.0], "academia depois da cena: recorte em 340,60")
 	g.local_id = "garage"
-	checar(g.texto_ui("black_cat_clipping") != "" and g.texto_ui("black_cat_rumor") != "" and g.texto_ui("warm_preview_line") != "", "chaves de texto do Roteirista existem")
+	checar(g.texto_ui("black_cat_clipping") != "" and g.texto_ui("black_cat_rumor_demo") != "" and g.texto_ui("warm_preview_line") != "", "chaves de texto do Roteirista existem")
 	# sem ponto no manifest o recorte não aparece, mas as condições valem
-	_abrir_convite(g, "flyers")
+	_abrir_convite(g, "demo")
 	var info: Dictionary = g.convite_ir()
-	checar(str(info.rumor_text) != "", "1ª Panfletagem da campanha 2 com garage_saved: boato do Osmar")
+	checar(str(info.rumor_text) != "", "1ª Demonstração da campanha 2 com garage_saved: boato do Osmar")
 	checar(g.marco("black_cat_rumor_heard"), "grava o marco do boato")
 	g.treino_concluir()
 	g.treino_voltar()
-	_abrir_convite(g, "flyers")
+	_abrir_convite(g, "demo")
 	var info2: Dictionary = g.convite_ir()
 	checar_igual(str(info2.rumor_text), "", "o boato sai uma vez só")
 	g.treino_concluir()
 	g.treino_voltar()
 	_liberar(g)
 	var h := _novo("f7a2_gato1", "boxing", false, true)
-	_abrir_convite(h, "flyers")
+	_abrir_convite(h, "demo")
 	checar_igual(str(h.convite_ir().rumor_text), "", "campanha 1: sem boato")
 	h.treino_concluir()
 	h.treino_voltar()
@@ -755,7 +677,7 @@ func _teste_gato_preto() -> void:
 	var k := _novo("f7a2_gato_spar", "boxing", false, true)
 	k.permanente["career_number"] = 2
 	_abrir_convite(k, "spar")
-	checar_igual(str(k.convite_ir().rumor_text), "", "o boato só sai na Panfletagem")
+	checar_igual(str(k.convite_ir().rumor_text), "", "o boato só sai na Demonstração")
 	k.treino_concluir()
 	k.treino_voltar()
 	_liberar(k)
