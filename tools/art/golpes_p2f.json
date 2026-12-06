@@ -1,0 +1,3136 @@
+{
+ "_sobre": "Polimento 2f (Pegada, JJ): poses em dados (make_arte_polimento2f.gd). pares.<acao>.frames[i] = {f: lutador (espaço do quadro, virado à direita), p: parceiro (já espelhado para o espaço local dele), front: peças do parceiro na frente do lutador por estágio}. Autoria: tools/art/poses_p2f.py.",
+ "pares": {
+  "guard": {
+   "fps": 2.5,
+   "loop": true,
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -4.9,
+       -14.8
+      ],
+      "top": [
+       -1.2,
+       -38.1
+      ],
+      "toef": [
+       -18.4,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -20.9,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       9.8,
+       -14.8
+      ],
+      "hb": [
+       7.4,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -9,
+       -9
+      ],
+      "top": [
+       -35,
+       -8
+      ],
+      "head": [
+       -45,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       15,
+       -14
+      ],
+      "shoef": "flat",
+      "angf": -60.0,
+      "kf": [
+       -0.3,
+       -1
+      ],
+      "toeb": [
+       13,
+       -18
+      ],
+      "shoeb": "flat",
+      "angb": -60.0,
+      "kb": [
+       -0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -18
+      ],
+      "hb": [
+       -9,
+       -21
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "leg_near": "L",
+      "arm_near": "F"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -4.9,
+       -14.8
+      ],
+      "top": [
+       -1.0,
+       -39.1
+      ],
+      "toef": [
+       -18.4,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -20.9,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       9.8,
+       -14.8
+      ],
+      "hb": [
+       7.4,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -9,
+       -9
+      ],
+      "top": [
+       -35.0,
+       -8.0
+      ],
+      "head": [
+       -45.0,
+       -9.0
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       15,
+       -14
+      ],
+      "shoef": "flat",
+      "angf": -60.0,
+      "kf": [
+       -0.3,
+       -1
+      ],
+      "toeb": [
+       13,
+       -18
+      ],
+      "shoeb": "flat",
+      "angb": -60.0,
+      "kb": [
+       -0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -18
+      ],
+      "hb": [
+       -9,
+       -21
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "leg_near": "L",
+      "arm_near": "F"
+     }
+    }
+   ],
+   "lutador": "GUARDA (posição 0): por cima, na guarda fechada dele, as luvas no quadril dele; respira (loop lento).",
+   "parceiro": "GUARDA FECHADA por baixo: as pernas cruzadas nas costas do lutador, segura os punhos dele; loop."
+  },
+  "pass": {
+   "fps": 6.0,
+   "loop": false,
+   "contact_frames": [
+    2
+   ],
+   "contact_point": [
+    30,
+    -20
+   ],
+   "timing": "3 quadros a 6 fps = 0,5 s = pass_s",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -6.2,
+       -16.0
+      ],
+      "top": [
+       -1.2,
+       -38.1
+      ],
+      "toef": [
+       -19.7,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -22.1,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       6.2,
+       -27.1
+      ],
+      "hb": [
+       3.7,
+       -29.5
+      ]
+     },
+     "p": {
+      "hip": [
+       -9,
+       -9
+      ],
+      "top": [
+       -35,
+       -8
+      ],
+      "head": [
+       -45,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       6,
+       -32
+      ],
+      "shoef": "flat",
+      "angf": -90.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       4,
+       -30
+      ],
+      "shoeb": "flat",
+      "angb": -90.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -8,
+       -26
+      ],
+      "hb": [
+       -6,
+       -28
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "leg_near": "L"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -2.5,
+       -17.2
+      ],
+      "top": [
+       16.0,
+       -29.5
+      ],
+      "hrot": 30.0,
+      "toef": [
+       -16.0,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0.3
+      ],
+      "toeb": [
+       -18.4,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0.3
+      ],
+      "hf": [
+       3.7,
+       -9.8
+      ],
+      "hb": [
+       0.0,
+       -11.1
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -8
+      ],
+      "top": [
+       -35,
+       -8
+      ],
+      "head": [
+       -45,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       10,
+       -8
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0.4,
+       -1
+      ],
+      "toeb": [
+       8,
+       -11
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0.4,
+       -1
+      ],
+      "hf": [
+       -18,
+       -22
+      ],
+      "hb": [
+       -16,
+       -25
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {}
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       6.2,
+       -16.0
+      ],
+      "top": [
+       25.8,
+       -22.1
+      ],
+      "head": [
+       33.2,
+       -27.1
+      ],
+      "hrot": 40.0,
+      "toef": [
+       -8.6,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0.6
+      ],
+      "toeb": [
+       -11.1,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0.6
+      ],
+      "hf": [
+       45.5,
+       -13.5
+      ],
+      "hb": [
+       40.6,
+       -9.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       12,
+       -3
+      ],
+      "shoef": "flat",
+      "angf": -10.0,
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       10,
+       -5
+      ],
+      "shoeb": "flat",
+      "angb": -10.0,
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -16
+      ],
+      "hb": [
+       -22,
+       -22
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "head": "L"
+     }
+    }
+   ],
+   "lutador": "PASSOU A GUARDA (guarda -> passagem): 0 levanta as luvas e abre as pernas dele, 1 passa por cima, 2 CONTATO: cem quilos (peito no peito).",
+   "parceiro": "É PASSADO: 0 as pernas abrem para cima, 1 caem de lado, 2 de costas com o lutador em cem quilos (contato)."
+  },
+  "side": {
+   "fps": 2.5,
+   "loop": true,
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       6.2,
+       -16.0
+      ],
+      "top": [
+       25.8,
+       -22.1
+      ],
+      "head": [
+       33.2,
+       -27.1
+      ],
+      "hrot": 40.0,
+      "toef": [
+       -8.6,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0.6
+      ],
+      "toeb": [
+       -11.1,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0.6
+      ],
+      "hf": [
+       45.5,
+       -13.5
+      ],
+      "hb": [
+       40.6,
+       -9.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       12,
+       -3
+      ],
+      "shoef": "flat",
+      "angf": -10.0,
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       10,
+       -5
+      ],
+      "shoeb": "flat",
+      "angb": -10.0,
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -16
+      ],
+      "hb": [
+       -22,
+       -22
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "head": "L"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       6.2,
+       -16.0
+      ],
+      "top": [
+       26.8,
+       -22.4
+      ],
+      "head": [
+       34.2,
+       -27.4
+      ],
+      "hrot": 40.0,
+      "toef": [
+       -8.6,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0.6
+      ],
+      "toeb": [
+       -11.1,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0.6
+      ],
+      "hf": [
+       45.5,
+       -13.5
+      ],
+      "hb": [
+       40.6,
+       -9.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       12,
+       -3
+      ],
+      "shoef": "flat",
+      "angf": -10.0,
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       10,
+       -5
+      ],
+      "shoeb": "flat",
+      "angb": -10.0,
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -16
+      ],
+      "hb": [
+       -22,
+       -22
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "head": "L"
+     }
+    }
+   ],
+   "lutador": "PASSAGEM (posição 1): cem quilos, peito no peito, o braço da frente abraça a cabeça dele; respira.",
+   "parceiro": "De lado/de costas embaixo dos cem quilos, empurrando o quadril do lutador."
+  },
+  "mount": {
+   "fps": 6.0,
+   "loop": false,
+   "contact_frames": [
+    2
+   ],
+   "contact_point": [
+    20,
+    -14
+   ],
+   "timing": "3 quadros a 6 fps = 0,5 s = pass_s",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       9.8,
+       -22.1
+      ],
+      "top": [
+       23.4,
+       -40.6
+      ],
+      "hrot": 15.0,
+      "toef": [
+       19.7,
+       -13.5
+      ],
+      "shoef": "kneel",
+      "angf": -30.0,
+      "kf": [
+       1,
+       -0.4
+      ],
+      "toeb": [
+       -7.4,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0.3
+      ],
+      "hf": [
+       35.7,
+       -14.8
+      ],
+      "hb": [
+       32.0,
+       -13.5
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       15,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -10.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       12,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -10.0,
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -24,
+       -22
+      ],
+      "hb": [
+       -22,
+       -24
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       17.2,
+       -18.4
+      ],
+      "top": [
+       20.9,
+       -41.8
+      ],
+      "toef": [
+       12.3,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       7.4,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       34.4,
+       -17.2
+      ],
+      "hb": [
+       30.8,
+       -16.0
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -24,
+       -27
+      ],
+      "hb": [
+       -22,
+       -29
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       19.7,
+       -14.8
+      ],
+      "top": [
+       20.9,
+       -38.1
+      ],
+      "toef": [
+       12.3,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       9.8,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       33.2,
+       -16.0
+      ],
+      "hb": [
+       30.8,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -24,
+       -27
+      ],
+      "hb": [
+       -22,
+       -29
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M"
+     }
+    }
+   ],
+   "lutador": "MONTOU (passagem -> montada): 0 passa o joelho por cima da barriga, 1 senta, 2 CONTATO: montada.",
+   "parceiro": "É MONTADO: as pernas esticam, os braços vêm para a frente (contato no 2)."
+  },
+  "mounted": {
+   "fps": 2.5,
+   "loop": true,
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       19.7,
+       -14.8
+      ],
+      "top": [
+       20.9,
+       -38.1
+      ],
+      "toef": [
+       12.3,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       9.8,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       33.2,
+       -16.0
+      ],
+      "hb": [
+       30.8,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -24,
+       -27
+      ],
+      "hb": [
+       -22,
+       -29
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       19.7,
+       -14.8
+      ],
+      "top": [
+       21.0,
+       -39.1
+      ],
+      "toef": [
+       12.3,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       9.8,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       33.2,
+       -16.0
+      ],
+      "hb": [
+       30.8,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -24,
+       -27
+      ],
+      "hb": [
+       -22,
+       -29
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M"
+     }
+    }
+   ],
+   "lutador": "MONTADA (posição 2): sentado na barriga dele, um joelho de cada lado; respira.",
+   "parceiro": "Montado por baixo, os braços na frente empurrando o peito do lutador."
+  },
+  "finish": {
+   "fps": 6.0,
+   "loop": false,
+   "contact_frames": [
+    2
+   ],
+   "contact_point": [
+    35,
+    -34
+   ],
+   "timing": "3 quadros a 6 fps = 0,5 s; depois tap x3 (1,0 s) = break_s 1,5",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       20.9,
+       -14.8
+      ],
+      "top": [
+       19.7,
+       -38.1
+      ],
+      "toef": [
+       12.3,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       9.8,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       28.3,
+       -29.5
+      ],
+      "hb": [
+       25.8,
+       -28.3
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -28,
+       -30
+      ],
+      "hb": [
+       -22,
+       -26
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "pain"
+     },
+     "front": {
+      "torso": "M",
+      "arm_near": "L"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       27.1,
+       -9.8
+      ],
+      "top": [
+       18.4,
+       -32.0
+      ],
+      "hrot": -12.0,
+      "toef": [
+       51.7,
+       -23.4
+      ],
+      "shoef": "flat",
+      "angf": 40.0,
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       44.3,
+       -11.1
+      ],
+      "shoeb": "flat",
+      "angb": 30.0,
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       29.5,
+       -30.8
+      ],
+      "hb": [
+       27.1,
+       -29.5
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -29,
+       -34
+      ],
+      "hb": [
+       -44,
+       -16
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -1,
+       0.3
+      ],
+      "face": "strain"
+     },
+     "front": {
+      "arm_near": "L"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       33.2,
+       -6.2
+      ],
+      "top": [
+       18.4,
+       -24.6
+      ],
+      "hrot": -25.0,
+      "toef": [
+       65.2,
+       -1.0
+      ],
+      "shoef": "flat",
+      "angf": 20.0,
+      "kf": [
+       0.2,
+       -1
+      ],
+      "toeb": [
+       61.5,
+       -1.2
+      ],
+      "shoeb": "flat",
+      "angb": 20.0,
+      "kb": [
+       0.2,
+       -1
+      ],
+      "hf": [
+       29.5,
+       -32.0
+      ],
+      "hb": [
+       27.1,
+       -30.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       14,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -30,
+       -36
+      ],
+      "hb": [
+       -55,
+       -20
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "strain"
+     },
+     "front": {
+      "arm_near": "F"
+     }
+    }
+   ],
+   "lutador": "FINALIZOU (montada -> chave de braço): 0 pega o braço dele, 1 joga as pernas por cima, 2 CONTATO: chave de braço.",
+   "parceiro": "Pego na chave: o braço da frente estica para cima entre as luvas do lutador (contato no 2)."
+  },
+  "tap": {
+   "fps": 9.0,
+   "loop": true,
+   "loop_count": 3,
+   "contact_frames": [
+    2
+   ],
+   "contact_point": [
+    61,
+    -2
+   ],
+   "timing": "3 quadros a 9 fps = 1/3 s por tapinha; 3 voltas = 1,0 s",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       33.2,
+       -6.2
+      ],
+      "top": [
+       18.4,
+       -24.6
+      ],
+      "hrot": -25.0,
+      "toef": [
+       65.2,
+       -1.0
+      ],
+      "shoef": "flat",
+      "angf": 20.0,
+      "kf": [
+       0.2,
+       -1
+      ],
+      "toeb": [
+       61.5,
+       -1.2
+      ],
+      "shoeb": "flat",
+      "angb": 20.0,
+      "kb": [
+       0.2,
+       -1
+      ],
+      "hf": [
+       29.5,
+       -32.0
+      ],
+      "hb": [
+       27.1,
+       -30.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       14,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -30,
+       -36
+      ],
+      "hb": [
+       -56,
+       -24
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "strain"
+     },
+     "front": {
+      "arm_near": "F"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       33.2,
+       -6.2
+      ],
+      "top": [
+       18.4,
+       -24.6
+      ],
+      "hrot": -25.0,
+      "toef": [
+       65.2,
+       -1.0
+      ],
+      "shoef": "flat",
+      "angf": 20.0,
+      "kf": [
+       0.2,
+       -1
+      ],
+      "toeb": [
+       61.5,
+       -1.2
+      ],
+      "shoeb": "flat",
+      "angb": 20.0,
+      "kb": [
+       0.2,
+       -1
+      ],
+      "hf": [
+       29.5,
+       -32.0
+      ],
+      "hb": [
+       27.1,
+       -30.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       14,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -30,
+       -36
+      ],
+      "hb": [
+       -59,
+       -13
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "strain"
+     },
+     "front": {
+      "arm_near": "F"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "tired",
+      "hip": [
+       33.2,
+       -6.2
+      ],
+      "top": [
+       17.4,
+       -24.1
+      ],
+      "hrot": -25.0,
+      "toef": [
+       65.2,
+       -1.0
+      ],
+      "shoef": "flat",
+      "angf": 20.0,
+      "kf": [
+       0.2,
+       -1
+      ],
+      "toeb": [
+       61.5,
+       -1.2
+      ],
+      "shoeb": "flat",
+      "angb": 20.0,
+      "kb": [
+       0.2,
+       -1
+      ],
+      "hf": [
+       29.5,
+       -32.0
+      ],
+      "hb": [
+       27.1,
+       -30.8
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       14,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -30,
+       -36
+      ],
+      "hb": [
+       -61,
+       -3
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "strain"
+     },
+     "front": {
+      "arm_near": "F"
+     }
+    }
+   ],
+   "lutador": "CHAVE DE BRAÇO segurando (aperta 1 px no quadro 2, junto com o tapinha).",
+   "parceiro": "BATE 3 VEZES no chão com a mão livre: 0 mão no alto, 1 descendo, 2 CONTATO no tatame (tocar 3 voltas; o 3º contato da 3ª volta é a finalização)."
+  },
+  "swept": {
+   "fps": 5.0,
+   "loop": false,
+   "contact_frames": [
+    1
+   ],
+   "contact_point": [
+    -14,
+    -6
+   ],
+   "hold_last": 0.8,
+   "timing": "quadro 0 por 0,2 s, depois SEGURAR o quadro 1 até sweep_s 0,8 s",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0,
+       -1
+      ],
+      "pb": [
+       0,
+       -1
+      ],
+      "face": "pain",
+      "hip": [
+       -8,
+       -17
+      ],
+      "top": [
+       -26,
+       -11
+      ],
+      "head": [
+       -35,
+       -12
+      ],
+      "hrot": -60.0,
+      "toef": [
+       6,
+       -37
+      ],
+      "shoef": "flat",
+      "angf": -80.0,
+      "kf": [
+       1,
+       -0.4
+      ],
+      "toeb": [
+       10,
+       -33
+      ],
+      "shoeb": "flat",
+      "angb": -70.0,
+      "kb": [
+       1,
+       -0.4
+      ],
+      "hf": [
+       -14,
+       -27
+      ],
+      "hb": [
+       -20,
+       -27
+      ]
+     },
+     "p": {
+      "hip": [
+       -4,
+       -18
+      ],
+      "top": [
+       12,
+       -31
+      ],
+      "head": [
+       20,
+       -37
+      ],
+      "hrot": 30.0,
+      "tw": 0.0,
+      "toef": [
+       -20,
+       -8
+      ],
+      "shoef": "flat",
+      "angf": -60.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       -24,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -40.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       16,
+       -20
+      ],
+      "hb": [
+       12,
+       -18
+      ],
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "torso": "M"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       -1
+      ],
+      "pb": [
+       0,
+       -1
+      ],
+      "face": "ue",
+      "hip": [
+       -14,
+       -7
+      ],
+      "top": [
+       -37,
+       -8
+      ],
+      "head": [
+       -46,
+       -10
+      ],
+      "hrot": -80.0,
+      "toef": [
+       -6,
+       -40
+      ],
+      "shoef": "flat",
+      "angf": -95.0,
+      "kf": [
+       1,
+       -0.6
+      ],
+      "toeb": [
+       0,
+       -36
+      ],
+      "shoeb": "flat",
+      "angb": -80.0,
+      "kb": [
+       1,
+       -0.6
+      ],
+      "hf": [
+       -24,
+       -26
+      ],
+      "hb": [
+       -30,
+       -24
+      ]
+     },
+     "p": {
+      "hip": [
+       0,
+       -17
+      ],
+      "top": [
+       3,
+       -41
+      ],
+      "head": [
+       6,
+       -51
+      ],
+      "hrot": 8.0,
+      "tw": 0.3,
+      "toef": [
+       -17,
+       -1
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -20,
+       -1
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       8,
+       -28
+      ],
+      "hb": [
+       4,
+       -26
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "laugh"
+     },
+     "front": {
+      "torso": "M",
+      "head": "M",
+      "arm_far": "M"
+     }
+    }
+   ],
+   "lutador": "RASPADO (de qualquer posição): 0 rola por cima dele, 1 CONTATO: de costas, pernas para o alto, cara de 'ué' (segura).",
+   "parceiro": "RASPOU: 0 vira por cima, 1 por cima, ajoelhado na guarda do lutador, rindo (segura)."
+  },
+  "time": {
+   "fps": 3.0,
+   "loop": true,
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       0.3,
+       1
+      ],
+      "pb": [
+       -0.5,
+       -1
+      ],
+      "face": "tired",
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -15,
+       -30
+      ],
+      "head": [
+       -13,
+       -40
+      ],
+      "hrot": -6.0,
+      "tw": 0.2,
+      "toef": [
+       12,
+       -1
+      ],
+      "shoef": "flat",
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       9,
+       -1
+      ],
+      "shoeb": "flat",
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       1,
+       -21
+      ],
+      "hb": [
+       -18,
+       -44
+      ]
+     },
+     "p": {
+      "hip": [
+       -34,
+       -7
+      ],
+      "top": [
+       -37,
+       -30
+      ],
+      "head": [
+       -35,
+       -40
+      ],
+      "hrot": -6.0,
+      "tw": 0.2,
+      "toef": [
+       -12,
+       -1
+      ],
+      "shoef": "flat",
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       -15,
+       -1
+      ],
+      "shoeb": "flat",
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -40,
+       -55
+      ],
+      "hb": [
+       -48,
+       -9
+      ],
+      "pf": [
+       0.5,
+       -1
+      ],
+      "pb": [
+       -1,
+       0.3
+      ],
+      "face": "laugh"
+     },
+     "front": {}
+    },
+    {
+     "f": {
+      "pf": [
+       0.3,
+       1
+      ],
+      "pb": [
+       -0.5,
+       -1
+      ],
+      "face": "tired",
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -15.1,
+       -31.0
+      ],
+      "head": [
+       -13.1,
+       -41.0
+      ],
+      "hrot": -6.0,
+      "tw": 0.2,
+      "toef": [
+       12,
+       -1
+      ],
+      "shoef": "flat",
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       9,
+       -1
+      ],
+      "shoeb": "flat",
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       1,
+       -21
+      ],
+      "hb": [
+       -18,
+       -44
+      ]
+     },
+     "p": {
+      "hip": [
+       -34,
+       -7
+      ],
+      "top": [
+       -37,
+       -31
+      ],
+      "head": [
+       -35,
+       -41
+      ],
+      "hrot": -6.0,
+      "tw": 0.2,
+      "toef": [
+       -12,
+       -1
+      ],
+      "shoef": "flat",
+      "kf": [
+       0.3,
+       -1
+      ],
+      "toeb": [
+       -15,
+       -1
+      ],
+      "shoeb": "flat",
+      "kb": [
+       0.3,
+       -1
+      ],
+      "hf": [
+       -39,
+       -56
+      ],
+      "hb": [
+       -48,
+       -9
+      ],
+      "pf": [
+       0.5,
+       -1
+      ],
+      "pb": [
+       -1,
+       0.3
+      ],
+      "face": "laugh2"
+     },
+     "front": {}
+    }
+   ],
+   "lutador": "TEMPO (rodada dele): sentado, mão na nuca, a outra no joelho, cansado (loop).",
+   "parceiro": "Sentado, o braço da frente lá em cima, rindo, de brincadeira (loop)."
+  },
+  "getup": {
+   "fps": 6.0,
+   "loop": false,
+   "timing": "3 quadros a 6 fps = 0,5 s; o 2 = a guarda (igual a guard[0])",
+   "frames": [
+    {
+     "f": {
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       33.2,
+       -6.2
+      ],
+      "top": [
+       16,
+       -26
+      ],
+      "hrot": -25.0,
+      "toef": [
+       65.2,
+       -1.0
+      ],
+      "shoef": "flat",
+      "angf": 20.0,
+      "kf": [
+       0.2,
+       -1
+      ],
+      "toeb": [
+       61.5,
+       -1.2
+      ],
+      "shoeb": "flat",
+      "angb": 20.0,
+      "kb": [
+       0.2,
+       -1
+      ],
+      "hf": [
+       26,
+       -18
+      ],
+      "hb": [
+       23,
+       -17
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -7
+      ],
+      "top": [
+       -36,
+       -7
+      ],
+      "head": [
+       -46,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       16,
+       -2
+      ],
+      "shoef": "flat",
+      "angf": -20.0,
+      "kf": [
+       0,
+       -1
+      ],
+      "toeb": [
+       13,
+       -4
+      ],
+      "shoeb": "flat",
+      "angb": -20.0,
+      "kb": [
+       0,
+       -1
+      ],
+      "hf": [
+       -28,
+       -24
+      ],
+      "hb": [
+       -44,
+       -4
+      ],
+      "pf": [
+       -0.3,
+       1
+      ],
+      "pb": [
+       -0.3,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "arm_near": "T"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -6.2,
+       -16.0
+      ],
+      "top": [
+       -1.2,
+       -38.1
+      ],
+      "toef": [
+       -19.7,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -22.1,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       9.8,
+       -14.8
+      ],
+      "hb": [
+       7.4,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -12,
+       -9
+      ],
+      "top": [
+       -35,
+       -8
+      ],
+      "head": [
+       -45,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       12,
+       -12
+      ],
+      "shoef": "flat",
+      "angf": -60.0,
+      "kf": [
+       -0.3,
+       -1
+      ],
+      "toeb": [
+       10,
+       -14
+      ],
+      "shoeb": "flat",
+      "angb": -60.0,
+      "kb": [
+       -0.3,
+       -1
+      ],
+      "hf": [
+       -16,
+       -12
+      ],
+      "hb": [
+       -20,
+       -14
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "leg_near": "L"
+     }
+    },
+    {
+     "f": {
+      "pf": [
+       0,
+       1
+      ],
+      "pb": [
+       0,
+       1
+      ],
+      "face": "normal",
+      "hip": [
+       -4.9,
+       -14.8
+      ],
+      "top": [
+       -1.2,
+       -38.1
+      ],
+      "toef": [
+       -18.4,
+       -1.2
+      ],
+      "shoef": "kneel",
+      "kf": [
+       1,
+       0
+      ],
+      "toeb": [
+       -20.9,
+       -1.2
+      ],
+      "shoeb": "kneel",
+      "kb": [
+       1,
+       0
+      ],
+      "hf": [
+       9.8,
+       -14.8
+      ],
+      "hb": [
+       7.4,
+       -17.2
+      ]
+     },
+     "p": {
+      "hip": [
+       -9,
+       -9
+      ],
+      "top": [
+       -35,
+       -8
+      ],
+      "head": [
+       -45,
+       -9
+      ],
+      "hrot": -75.0,
+      "tw": 0.0,
+      "toef": [
+       15,
+       -14
+      ],
+      "shoef": "flat",
+      "angf": -60.0,
+      "kf": [
+       -0.3,
+       -1
+      ],
+      "toeb": [
+       13,
+       -18
+      ],
+      "shoeb": "flat",
+      "angb": -60.0,
+      "kb": [
+       -0.3,
+       -1
+      ],
+      "hf": [
+       -12,
+       -18
+      ],
+      "hb": [
+       -9,
+       -21
+      ],
+      "pf": [
+       -0.2,
+       1
+      ],
+      "pb": [
+       -0.2,
+       1
+      ],
+      "face": "normal"
+     },
+     "front": {
+      "leg_near": "L",
+      "arm_near": "F"
+     }
+    }
+   ],
+   "lutador": "VOLTA À GUARDA (próxima rodada): solta a chave, ajoelha e entra na guarda dele.",
+   "parceiro": "LEVANTA o tronco/solta o braço e puxa o lutador para a guarda fechada."
+  }
+ },
+ "osmar": {
+  "pegada_osmar_idle": {
+   "fps": 2.0,
+   "loop": true,
+   "frames": [
+    {
+     "hip": [
+      -2,
+      -22
+     ],
+     "top": [
+      3,
+      -45
+     ],
+     "head": [
+      6,
+      -55
+     ],
+     "hrot": 0.0,
+     "tw": 0.4,
+     "toef": [
+      9,
+      -1
+     ],
+     "shoef": "flat",
+     "kf": [
+      1,
+      -0.2
+     ],
+     "toeb": [
+      -17,
+      -1
+     ],
+     "shoeb": "kneel",
+     "kb": [
+      1,
+      0.1
+     ],
+     "hf": [
+      17,
+      -2
+     ],
+     "hb": [
+      6,
+      -24
+     ],
+     "pf": [
+      0.3,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "hands": "floor",
+     "face": "focus"
+    },
+    {
+     "hip": [
+      -2,
+      -22
+     ],
+     "top": [
+      3,
+      -46
+     ],
+     "head": [
+      6,
+      -56
+     ],
+     "hrot": 0.0,
+     "tw": 0.4,
+     "toef": [
+      9,
+      -1
+     ],
+     "shoef": "flat",
+     "kf": [
+      1,
+      -0.2
+     ],
+     "toeb": [
+      -17,
+      -1
+     ],
+     "shoeb": "kneel",
+     "kb": [
+      1,
+      0.1
+     ],
+     "hf": [
+      17,
+      -2
+     ],
+     "hb": [
+      6,
+      -24
+     ],
+     "pf": [
+      0.3,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "hands": "floor",
+     "face": "focus"
+    }
+   ],
+   "_ideia": "Osmar DE JOELHOS, de juiz: um joelho no tatame, a mão da frente espalmada no chão, a outra no joelho, olhando a dupla; respira (loop)."
+  },
+  "pegada_osmar_isso": {
+   "fps": 8.0,
+   "loop": false,
+   "frames": [
+    {
+     "hip": [
+      -2,
+      -23
+     ],
+     "top": [
+      1,
+      -47
+     ],
+     "head": [
+      3,
+      -57
+     ],
+     "hrot": -4.0,
+     "tw": 0.4,
+     "toef": [
+      9,
+      -1
+     ],
+     "shoef": "flat",
+     "kf": [
+      1,
+      -0.2
+     ],
+     "toeb": [
+      -17,
+      -1
+     ],
+     "shoeb": "kneel",
+     "kb": [
+      1,
+      0.1
+     ],
+     "hf": [
+      8,
+      -64
+     ],
+     "hb": [
+      6,
+      -24
+     ],
+     "pf": [
+      0.6,
+      0.2
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "hands": "",
+     "face": "shout"
+    },
+    {
+     "hip": [
+      -2,
+      -23
+     ],
+     "top": [
+      1,
+      -48
+     ],
+     "head": [
+      3,
+      -58
+     ],
+     "hrot": -4.0,
+     "tw": 0.4,
+     "toef": [
+      9,
+      -1
+     ],
+     "shoef": "flat",
+     "kf": [
+      1,
+      -0.2
+     ],
+     "toeb": [
+      -17,
+      -1
+     ],
+     "shoeb": "kneel",
+     "kb": [
+      1,
+      0.1
+     ],
+     "hf": [
+      8,
+      -65
+     ],
+     "hb": [
+      6,
+      -24
+     ],
+     "pf": [
+      0.6,
+      0.2
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "hands": "",
+     "face": "shout2"
+    },
+    {
+     "hip": [
+      -2,
+      -23
+     ],
+     "top": [
+      1,
+      -47
+     ],
+     "head": [
+      3,
+      -57
+     ],
+     "hrot": -4.0,
+     "tw": 0.4,
+     "toef": [
+      9,
+      -1
+     ],
+     "shoef": "flat",
+     "kf": [
+      1,
+      -0.2
+     ],
+     "toeb": [
+      -17,
+      -1
+     ],
+     "shoeb": "kneel",
+     "kb": [
+      1,
+      0.1
+     ],
+     "hf": [
+      8,
+      -64
+     ],
+     "hb": [
+      6,
+      -24
+     ],
+     "pf": [
+      0.6,
+      0.2
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "hands": "",
+     "face": "shout"
+    }
+   ],
+   "_ideia": "ISSO! (finalização, com o balão 'isso! bateu.'): de joelhos, soco no ar e grito. 0-1-0, depois idle."
+  }
+ },
+ "sequencia": {
+  "countdown": "guard (a aula: parados)",
+  "hold": [
+   "guard",
+   "side",
+   "mounted"
+  ],
+  "up": {
+   "0->1": "pass (depois side)",
+   "1->2": "mount (depois mounted)",
+   "2->fim": "finish -> tap x3 (break) -> getup"
+  },
+  "swept": "swept (segura o quadro 1 até 0,8 s) -> corte para o hold da posição de baixo",
+  "time": "time (loop durante o intervalo) -> corte para guard na próxima rodada"
+ },
+ "prancha": [
+  [
+   "guard",
+   0,
+   "1. GUARDA (CONTAGEM / AULA): POR CIMA NA GUARDA FECHADA DELE - OSMAR DE JOELHOS",
+   "",
+   "pegada_osmar_idle",
+   0,
+   [
+    0.3,
+    0.31,
+    0.45,
+    false
+   ]
+  ],
+  [
+   "pass",
+   2,
+   "2. PASSOU! CONTATO DA PASSAGEM: CEM QUILOS",
+   "_glove_l1",
+   "pegada_osmar_idle",
+   1,
+   [
+    0.5,
+    0.31,
+    0.62,
+    true
+   ]
+  ],
+  [
+   "mounted",
+   0,
+   "3. MONTADA (POSICAO 2)",
+   "_glove_l2",
+   "pegada_osmar_idle",
+   0,
+   [
+    0.2,
+    0.31,
+    0.33,
+    true
+   ]
+  ],
+  [
+   "tap",
+   2,
+   "4. FINALIZOU: CHAVE DE BRACO, O 3O TAPINHA - OSMAR: ISSO!",
+   "_glove_l3",
+   "pegada_osmar_isso",
+   1,
+   [
+    0.4,
+    0.31,
+    0.55,
+    true
+   ]
+  ],
+  [
+   "swept",
+   1,
+   "5. RASPOU: VOCE DE PERNAS PARA O ALTO (UE), ELE POR CIMA RINDO",
+   "",
+   "pegada_osmar_idle",
+   0,
+   [
+    0.05,
+    0.31,
+    0.85,
+    false
+   ]
+  ],
+  [
+   "time",
+   0,
+   "6. TEMPO! RODADA DELE: SENTADO, MAO NA NUCA; ELE DE BRACO NO AR",
+   "_glove_l4",
+   "pegada_osmar_idle",
+   1,
+   [
+    0.0,
+    0.3,
+    0.7,
+    false
+   ]
+  ]
+ ]
+}

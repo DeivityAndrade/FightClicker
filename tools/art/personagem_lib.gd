@@ -986,6 +986,8 @@ const FACES_SIDE := {
 	# fechada em bico (x na ponta). puff2 = soltando o ar: a bochecha murcha 1 px e o bico abre.
 	"puff": {5: "HHHHHHsssbbl..", 9: ".HHHsssslllss.", 10: "..HSssssllsss.", 11: "...SSsssssSx..", 12: "....SSsssss..."},
 	"puff2": {5: "HHHHHHsssbbl..", 9: ".HHHssssllsss.", 10: "..HSsssslsssx.", 11: "...SSssssssSx.", 12: "....SSsssss..."},
+	# Polimento 2f (Pegada): "ué" do raspado (sobrancelha sobe 1 px, olho aberto, boca torta de lado).
+	"ue": {4: "HHHHHHHsbbbl..", 5: "HHHHHHssssll..", 11: "...SSssxsSSs..", 12: "....SSsssxs..."},
 }
 ## Cabeça 3/4 virada para a direita (garagem). 13x13, âncora (6,6).
 const HEAD_34 := [
