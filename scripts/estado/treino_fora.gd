@@ -128,6 +128,8 @@ func _bloco_do(kind: String) -> Dictionary:
 			return gs.minigames.pads
 		"medida":
 			return gs.minigames.medida
+		"pegada":
+			return gs.minigames.pegada
 	return {}
 
 
@@ -294,7 +296,7 @@ func atualizar_visivel() -> void:
 		gs.convite_mudou.emit(v)
 
 
-## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "pads" | "medida" | "demo".
+## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "pads" | "medida" | "pegada" | "demo".
 func convite_visivel() -> String:
 	if gs.minigames == null or gs.minigames.vazio or str(gs.convite.open) == "" or gs.treino_fora != "":
 		return ""
@@ -358,6 +360,17 @@ func convite_ir() -> Dictionary:
 		info["duration_s"] = float(Md.rounds) * float(Md.round_s)
 		info["goal"] = Md.goal
 		info["first_time"] = prim_m
+	elif kind == "pegada":  # P2f: Pegada (Jiu-jitsu)
+		var Pg: Dictionary = gs.minigames.pegada
+		var prim_p := partidas_jogadas("pegada") == 0
+		gs._treino_jogo = PegadaLogica.new(Pg, nivel_treino(), gs._rng_treino, prim_p)
+		info["variant"] = "pegada"
+		info["countdown_s"] = Pg.countdown_s
+		info["rounds"] = Pg.rounds
+		info["round_s"] = Pg.round_s
+		info["wins_needed"] = Pg.wins_needed
+		info["duration_s"] = float(Pg.countdown_s) + float(Pg.rounds) * float(Pg.round_s) + float(Pg.rounds - 1) * float(Pg.break_s)
+		info["first_time"] = prim_p
 	else:
 		var primeira := partidas_jogadas("demo") == 0  # a 1ª partida da vida é 25% mais lenta
 		gs._treino_jogo = DemoLogica.new(gs.minigames.demo, nivel_treino(), gs._rng_treino, primeira)
@@ -415,6 +428,8 @@ func treino_concluir() -> Dictionary:
 			p = _premio_pads(j)
 		"medida":
 			p = _premio_medida(j)
+		"pegada":
+			p = _premio_pegada(j)
 		_:
 			p = _premio_demo(j)
 	_contar_partida(gs.treino_fora)
@@ -446,6 +461,15 @@ func _premio_medida(j: MedidaLogica) -> Dictionary:
 		"bloqueios": j.bloqueios, "perdidos": j.perdidos, "diretos": j.diretos, "fintas": j.fintas, "caiu_finta": j.caiu_finta,
 		"por_troca": j.por_troca.duplicate(), "nota": j.nota(), "venceu": j.venceu(), "saiu": j.saiu, "treino": b.treino,
 		"atributos": b.atributos, "fama": 0, "aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja, "sem_luta": b.sem_luta}
+
+
+## P2f: prêmio da Pegada, igual ao do Na Medida (META = vencer a melhor de 3).
+func _premio_pegada(j: PegadaLogica) -> Dictionary:
+	var b := _treino_e_aquecido(float(gs.minigames.pegada.reward.max_seconds), j.nota(), j.venceu())
+	return {"kind": "pegada", "pontos": j.pontos(), "meta": int(gs.minigames.pegada.wins_needed), "vitorias": j.vitorias, "derrotas": j.derrotas,
+		"resultado_rod": j.resultado_rod.duplicate(), "subidas": j.subidas, "raspadas": j.raspadas, "finalizacoes": j.finalizacoes,
+		"nota": j.nota(), "venceu": j.venceu(), "saiu": j.saiu, "treino": b.treino, "atributos": b.atributos, "fama": 0,
+		"aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja, "sem_luta": b.sem_luta}
 
 
 ## Treino = max_seconds x referência x nota (pela divisão do aparelho da arte) e o AQUECIDO de quem bateu a meta.

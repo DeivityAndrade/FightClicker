@@ -15,6 +15,7 @@ var spar: Dictionary = {}  # {} = Choque desligado
 var demo: Dictionary = {}  # P2c: {} = Demonstração desligada
 var pads: Dictionary = {}  # P2d: {} = Aparador desligado (Muay Thai)
 var medida: Dictionary = {}  # P2e: {} = Na Medida desligado (Boxe)
+var pegada: Dictionary = {}  # P2f: {} = Pegada desligada (Jiu-jitsu)
 var draw: Dictionary = {}  # P2c: regra do sorteio do convite (invite.draw)
 var black_cat: Dictionary = {}
 var avisos: Array[String] = []
@@ -45,6 +46,7 @@ func _ler(d: Dictionary) -> void:
 	demo = _bloco_demo(d.get("demo", null))
 	pads = _bloco_pads(d.get("pads", null))
 	medida = _bloco_medida(d.get("medida", null))
+	pegada = _bloco_pegada(d.get("pegada", null))
 	draw = _bloco_sorteio(invite.get("draw_raw", null), invite.kinds)
 	var gc = d.get("black_cat_seed", {})
 	black_cat = gc if gc is Dictionary else {}
@@ -325,6 +327,55 @@ func _bloco_medida(v: Variant) -> Dictionary:
 	for k in ["green_low", "green_high", "jab", "direto"]:
 		sd[k] = str(st.get(k, "")) if st is Dictionary else ""
 	r["strikes"] = sd
+	var rw = v.get("reward", null)
+	var rr := _numeros(rw, {"max_seconds": [0.0, 600.0], "floor": [0.0, 1.0]}) if rw is Dictionary else {}
+	if rr.is_empty():
+		return {}
+	r["reward"] = rr
+	return r
+
+
+## P2f: Pegada (design §6.1). Campo faltando ou fora de regra desliga só a Pegada.
+func _bloco_pegada(v: Variant) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var r := _numeros(v, {"countdown_s": [0.0, 120.0], "rounds": [1.0, 9.0], "wins_needed": [1.0, 9.0], "round_s": [0.0, 120.0],
+		"break_s": [0.0, 120.0], "goal": [1.0, 99.0], "positions": [1.0, 9.0], "start_fill": [0.0, 1.0], "grip_s": [0.0, 120.0],
+		"fill_s": [0.001, 120.0], "drain_s": [0.001, 120.0], "pass_s": [0.0, 120.0], "sweep_s": [0.0, 120.0],
+		"up_acc": [0.1, 100.0], "down_acc": [0.1, 100.0], "v_max": [0.01, 10.0], "m_min": [0.0, 1.0], "m_max": [0.0, 1.0],
+		"min_shift": [0.0, 1.0], "moves_drawn": [1.0, 999.0], "dart_mult": [0.1, 10.0]})
+	if r.is_empty():
+		return {}
+	for k in ["rounds", "wins_needed", "goal", "positions", "moves_drawn"]:
+		r[k] = int(r[k])
+	r["wins_needed"] = clampi(int(r.wins_needed), 1, int(r.rounds))
+	if r.m_min >= r.m_max:
+		avisos.append("minigames.json: pegada.m_min precisa ser menor que m_max.")
+		return {}
+	var ps = v.get("pos_speed", null)
+	if not (ps is Array) or ps.size() < int(r.positions):
+		return {}
+	var psl: Array = []
+	for x in ps:
+		if typeof(x) != TYPE_FLOAT and typeof(x) != TYPE_INT:
+			return {}
+		psl.append(clampf(float(x), 0.1, 5.0))
+	r["pos_speed"] = psl
+	var au = v.get("aula", null)
+	var aun := _numeros(au, {"center": [0.0, 1.0], "hold_s": [0.0, 30.0]}) if au is Dictionary else {}
+	var ft = v.get("first_time", null)
+	var ftn := _numeros(ft, {"slow_mult": [1.0, 5.0]}) if ft is Dictionary else {}
+	if aun.is_empty() or ftn.is_empty():
+		return {}
+	r["aula"] = aun
+	r["first_time"] = ftn
+	var lv := _niveis(v.get("levels", null), {"band_h": [0.05, 0.9], "speed": [0.01, 5.0], "dwell_min": [0.0, 10.0],
+		"dwell_max": [0.0, 10.0], "dart_chance": [0.0, 1.0]})
+	if lv.is_empty():
+		return {}
+	for l in lv:
+		l["dwell_max"] = maxf(l.dwell_max, l.dwell_min)
+	r["levels"] = lv
 	var rw = v.get("reward", null)
 	var rr := _numeros(rw, {"max_seconds": [0.0, 600.0], "floor": [0.0, 1.0]}) if rw is Dictionary else {}
 	if rr.is_empty():
