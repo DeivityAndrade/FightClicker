@@ -183,15 +183,24 @@ pares = {
 }
 
 # ================================================================== OSMAR de joelhos (virado à direita, sem espelhar)
-OB = {"hip": [-2, -22], "top": [3, -45], "head": [6, -55], "hrot": 0.0, "tw": 0.4,
-      "toef": [9, -1], "shoef": "flat", "kf": [1, -0.2], "toeb": [-17, -1], "shoeb": "kneel", "kb": [1, 0.1],
-      "hf": [17, -2], "hb": [6, -24], "pf": [0.3, 1], "pb": [-0.3, 1], "hands": "floor", "face": "focus"}
+# Refeito (Artista de Personagens, dono: "que braço é esse"): JOELHO DE JUIZ. A perna de TRÁS (far) com o joelho no
+# tatame logo abaixo do quadril e a canela deitada para trás (peito do pé no chão, pé "kneel" com o tornozelo NO chão:
+# toe y -5 -> tornozelo y -1; antes o toe em y -1 enterrava o pé 4 px no tatame = a mancha marrom). A perna da FRENTE
+# (near) dobrada a 90 graus: pé chato, canela em pé, coxa quase na horizontal. Braço da frente com o tamanho do braço
+# (12+13): a mão ABERTA descansa por cima do joelho da frente, cotovelo dobrado para trás; a de trás na coxa.
+# A cabeça do quadro 0 não muda (head_anchor do manifest igual).
+OB = {"hip": [-3, -21], "top": [3, -45], "head": [6, -55], "hrot": 0.0, "tw": 0.4,
+      "toef": [22, -1], "shoef": "flat", "kf": [0.2, -1], "toeb": [-26, -5], "shoeb": "kneel", "kb": [1, 0.4],
+      "hf": [14, -24], "hb": [9, -23], "pf": [-1, 0.2], "pb": [-1, 0.2], "hands": "open", "face": "focus"}
 OB2 = R(OB, top=[3, -46], head=[6, -56])
-ISSO_A = R(OB, hip=[-2, -23], top=[1, -47], head=[3, -57], hrot=-4.0, hf=[8, -64], pf=[0.6, 0.2], hands="", face="shout")
-ISSO_B = R(ISSO_A, hf=[8, -65], top=[1, -48], head=[3, -58], face="shout2")
+# ISSO!: o mesmo joelho de juiz (pernas iguais), o tronco sobe 1 px e o braço da frente vai para o alto, para a frente
+# da cara (cotovelo autoral na frente do queixo, sem tapar o rosto), punho fechado; a de trás continua na coxa (punho).
+ISSO_A = R(OB, hip=[-3, -22], top=[1, -47], head=[3, -57], hrot=-4.0, hf=[15, -64], ef=[12, -52], hb=[9, -24],
+           hands="fist", face="shout")
+ISSO_B = R(ISSO_A, hf=[15, -65], ef=[12, -53], top=[1, -48], head=[3, -58], face="shout2")
 osmar = {
     "pegada_osmar_idle": {"fps": 2.0, "loop": True, "frames": [OB, OB2],
-                          "_ideia": "Osmar DE JOELHOS, de juiz: um joelho no tatame, a mão da frente espalmada no chão, a outra no joelho, olhando a dupla; respira (loop)."},
+                          "_ideia": "Osmar DE JOELHOS, de juiz: o joelho de trás no tatame, a perna da frente dobrada, a mão da frente aberta no joelho, a outra na coxa, olhando a dupla; respira (loop)."},
     "pegada_osmar_isso": {"fps": 8.0, "loop": False, "frames": [ISSO_A, ISSO_B, ISSO_A],
                           "_ideia": "ISSO! (finalização, com o balão 'isso! bateu.'): de joelhos, soco no ar e grito. 0-1-0, depois idle."},
 }

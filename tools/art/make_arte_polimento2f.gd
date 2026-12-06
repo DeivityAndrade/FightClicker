@@ -409,7 +409,9 @@ func gera_osmar() -> Dictionary:
 			var q: Dictionary = g.frames[i]
 			var p := pose(q)
 			var keep: String = b.glove
-			if q.get("hands", "") == "floor":
+			if q.get("hands", "") in ["open", "fist"]:
+				b.glove = q.hands          # mão aberta no joelho (idle) / punho no ar (isso)
+			elif q.get("hands", "") == "floor":
 				b.glove = "none"
 				p["end"] = func(lib, _O: Vector2, ctx: Dictionary) -> void: mao_no_chao(lib, ctx.hf)
 			frames.append(P.fight_frame(b, p, "%s[%d]" % [id, i], Vector2i(OW, OH), OPIV))

@@ -211775,7 +211775,7 @@
 				-65
 			],
 			"loop": true,
-			"note": "Polimento 2f, Pegada: Osmar DE JOELHOS, de juiz: um joelho no tatame, a mão da frente espalmada no chão, a outra no joelho, olhando a dupla; respira (loop). Desenhar x2 com o pivô em minigame_layout.pegada.osmar_feet, antes da dupla. Gerador: tools/art/make_arte_polimento2f.gd + poses_p2f.py + manifest_p2f.py.",
+			"note": "Polimento 2f, Pegada: Osmar DE JOELHOS, de juiz: o joelho de trás no tatame, a perna da frente dobrada, a mão da frente aberta no joelho, a outra na coxa, olhando a dupla; respira (loop). Desenhar x2 com o pivô em minigame_layout.pegada.osmar_feet, antes da dupla. Gerador: tools/art/make_arte_polimento2f.gd + poses_p2f.py + manifest_p2f.py.",
 			"pivot": [
 				56,
 				98
