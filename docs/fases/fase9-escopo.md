@@ -186,3 +186,12 @@ o fechamento do Polimento 2 em `polimento2f-revisao.md`; `ronda2-ideias.md` (cap
   vai para a região LINHAGEM, minigame com 2 artes sem passar do teto.
 - Recomendo fazer a **tela de configurações agora**, pequena (som, volume, barra de espaço), em paralelo à 9a.
 - 7 decisões para o dono (D1–D7), cada uma com recomendação e alternativa.
+
+## Decisões do dono (2026-12-06)
+- D1 ordem: 9a 2ª arte → 9b liga mundial → 9c templo e 9d/9e Gato Preto mundial em paralelo (recomendado).
+- D2 2ª arte = **plano B na luta** (recomendado).
+- D3 libera com Legado depois do cinturão nacional, ensinada por um mentor (recomendado).
+- D4 minigame com 2 artes sorteia entre as duas; se passar do teto, só o da principal (recomendado).
+- D5 campeão mundial = **lenda das histórias do Osmar** (recomendado); amostra de arte antes do elenco.
+- D6 Gato Preto mundial em 2 subfases (recomendado).
+- D7 **tela de configurações espera a Fase 13** (o dono escolheu a alternativa). O item CFG sai da Fase 9.
