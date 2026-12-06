@@ -16,9 +16,10 @@
 			"spar":   { "requires_art": true,  "requires_milestone": "" },
 			"pads":   { "requires_art": true,  "art": "muay_thai", "requires_milestone": "" },
 			"medida": { "requires_art": true,  "art": "boxing", "requires_milestone": "" },
+			"pegada": { "requires_art": true,  "art": "bjj", "requires_milestone": "" },
 			"demo":   { "requires_art": false, "requires_milestone": "garage_saved" }
 		},
-		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, minigames das artes (P2d: pads; P2e: medida), demo. art (opcional, P2d) = só quem tem esta arte (arte_id igual).",
+		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, minigames das artes (P2d: pads; P2e: medida; P2f: pegada), demo. art (opcional, P2d) = só quem tem esta arte (arte_id igual).",
 		"draw": {
 			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total. P2d (polimento2d-design.md §4): VAGAS. Quem tem slot divide a vaga com os outros do mesmo slot. 1) usa a vaga do último (todos os ids dela) e seguidos = vezes seguidas que a VAGA saiu; 3) o sorteio escolhe a VAGA (peso = slots[s].weight; sem slot = o weight do próprio id; a vaga do último x last_mult) e, com o mesmo u (a posição dentro do pedaço da vaga), o id dentro dela (peso = weight do id; o próprio último x last_mult). Sem o minigame da arte o sorteio é idêntico ao da P2c.",
 			"last_mult": 0.5,
@@ -34,6 +35,7 @@
 				"spar": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"pads": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"medida": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
+				"pegada": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"demo": { "weight": 1.0, "gives_warm": false }
 			}
 		}
@@ -178,6 +180,51 @@
 		"strikes": { "green_low": "body_shot", "green_high": "hook", "jab": "jab", "direto": "heavy" },
 		"reward": {
 			"_doc": "Igual ao Choque e ao Aparador: treino = max_seconds x produção de referência x (floor + (1 - floor) x min(1, pontos / goal)), pela divisão do aparelho da arte (Boxe = pera). Pontos >= goal = META: guarda o AQUECIDO do Choque (spar.warm; não soma, 1 por luta). SAIR conta o que já fez.",
+			"max_seconds": 20.0,
+			"floor": 0.25
+		}
+	},
+
+	"pegada": {
+		"_doc": "Polimento 2f (docs/fases/polimento2f-design.md §2). PEGADA (Jiu-jitsu): os dois no chão e uma barra vertical (0 = pé, 1 = topo). A sua FAIXA (altura band_h do nível; y = pé da faixa) sobe enquanto o botão está apertado (velocidade += up_acc/s) e cai quando solta (velocidade -= down_acc/s), velocidade entre -v_max e +v_max; bateu no pé ou no topo = para. O ENCAIXE (marcador) anda sozinho e FOGE DA SUA FAIXA: cada movimento vai para um alvo a pelo menos min_shift do centro da faixa naquele instante. Encaixe dentro da faixa por grip_s seguidos = a posição enche (fill_s de 0 a 1); fora = esvazia (drain_s de 1 a 0). Cheia = sobe de posição (guarda -> passagem -> montada -> finalização), pass_s de pausa. Vazia = ELE RASPA: volta uma posição (na guarda fica na guarda), sweep_s de pausa. Toda posição começa em start_fill. Finalizou = rodada sua; acabou o round_s = rodada dele. Melhor de rounds: acaba quando alguém tem wins_needed. Pontos = soma, por rodada, da maior posição alcançada (finalizou = positions). META = rodadas vencidas >= wins_needed.",
+		"countdown_s": 2.0,
+		"rounds": 3,
+		"wins_needed": 2,
+		"round_s": 12.0,
+		"break_s": 1.5,
+		"goal": 6,
+		"positions": 3,
+		"start_fill": 0.40,
+		"grip_s": 0.30,
+		"fill_s": 1.60,
+		"drain_s": 1.60,
+		"pass_s": 0.50,
+		"sweep_s": 0.80,
+		"up_acc": 6.0,
+		"down_acc": 5.0,
+		"v_max": 1.2,
+		"m_min": 0.10,
+		"m_max": 0.90,
+		"min_shift": 0.40,
+		"moves_drawn": 128,
+		"_doc_aula": "A 1ª posição da 1ª rodada de toda partida: o encaixe fica PARADO em center até hold_s de jogo (e na contagem), com a faixa já em volta dele. Acaba antes se a posição subir ou ele raspar. Nas rodadas 2 e 3 a faixa começa no pé da barra e o encaixe já sai andando.",
+		"aula": { "center": 0.45, "hold_s": 2.5 },
+		"first_time": { "slow_mult": 1.25 },
+		"_doc_first_time": "1ª partida da vida: velocidade do encaixe / slow_mult e esperas paradas x slow_mult. A faixa não muda.",
+		"_doc_pos_speed": "Uma linha por posição (guarda, passagem, montada): multiplica a velocidade do encaixe.",
+		"pos_speed": [1.00, 1.10, 1.20],
+		"dart_mult": 1.7,
+		"_doc_levels": "Nível = índice da escada (como os outros). band_h: altura da faixa (fração da barra). speed: velocidade do encaixe (barra/s). dwell_min/max: segundos parado no alvo (u_d escolhe entre os dois). dart_chance: chance de o movimento ser uma ESCAPADA (velocidade x dart_mult).",
+		"levels": [
+			{ "band_h": 0.310, "speed": 0.450, "dwell_min": 0.35, "dwell_max": 0.80, "dart_chance": 0.08 },
+			{ "band_h": 0.308, "speed": 0.456, "dwell_min": 0.33, "dwell_max": 0.76, "dart_chance": 0.10 },
+			{ "band_h": 0.306, "speed": 0.462, "dwell_min": 0.31, "dwell_max": 0.72, "dart_chance": 0.12 },
+			{ "band_h": 0.304, "speed": 0.468, "dwell_min": 0.29, "dwell_max": 0.68, "dart_chance": 0.14 },
+			{ "band_h": 0.302, "speed": 0.474, "dwell_min": 0.27, "dwell_max": 0.64, "dart_chance": 0.16 },
+			{ "band_h": 0.300, "speed": 0.480, "dwell_min": 0.25, "dwell_max": 0.60, "dart_chance": 0.18 }
+		],
+		"reward": {
+			"_doc": "Igual ao Choque, ao Aparador e ao Na Medida: treino = max_seconds x produção de referência x (floor + (1 - floor) x min(1, pontos / goal)), pela divisão do aparelho da arte (Jiu-jitsu = boneco de agarrar). META (rodadas vencidas >= wins_needed) = guarda o AQUECIDO do Choque (spar.warm; não soma, 1 por luta). SAIR conta o que já fez.",
 			"max_seconds": 20.0,
 			"floor": 0.25
 		}
