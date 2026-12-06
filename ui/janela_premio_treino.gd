@@ -21,6 +21,8 @@ func abrir_com(premio: Dictionary, meta: int = 11) -> void:
 		_montar_pads(premio)
 	elif tipo == "medida":
 		_montar_medida(premio)
+	elif tipo == "pegada":
+		_montar_pegada(premio)
 	else:
 		_montar_demo(premio, meta)
 	animar_entrada()
@@ -154,6 +156,36 @@ func _montar_medida(p: Dictionary) -> void:
 	rotulo_c(UiTema.txt("medida_name", "NA MEDIDA"), UiTema.CREAM, y)
 	y += 12.0
 	rotulo_c(UiTema.txt("medida_result_line", "PONTOS {n}, NA MEDIDA {v}, DIRETOS {d}", {"n": int(p.get("pontos", 0)), "v": int(p.get("verdes", 0)), "d": int(p.get("diretos", 0))}), UiTema.WHITE, y)
+	y += 12.0
+	y = _ganhos(attrs, y)
+	if warm:
+		y = _linha_aquecido(p, y)
+	_botao_voltar(y + 8.0)
+
+
+## P2f: Pegada. Título pela partida (MANGA NA MÃO ao vencer a melhor de 3, ESCORREGADIO DEMAIS com 0 pontos), o nome PEGADA uma vez (subtítulo),
+## "PLACAR v A d, CHAVES f, RASPADAS r", os ganhos e a linha do AQUECIDO (o mesmo do Choque, que não acumula).
+func _montar_pegada(p: Dictionary) -> void:
+	var venceu := bool(p.get("venceu", false))
+	var titulo := UiTema.txt("pegada_reward_title", "TATAME EM DIA")
+	var variante := "neutral"
+	var cor := UiTema.WHITE
+	if venceu:
+		titulo = UiTema.txt("pegada_reward_title_meta", "MANGA NA MÃO")
+		variante = "victory"
+		cor = UiTema.Y2
+	elif int(p.get("pontos", 0)) == 0:
+		titulo = UiTema.txt("pegada_reward_title_zero", "ESCORREGADIO DEMAIS")
+		cor = UiTema.G3
+	var attrs: Dictionary = p.get("atributos", {})
+	var linhas_attr := maxi(1, attrs.size())
+	var warm := bool(p.get("aquecido", false)) or bool(p.get("sem_luta", false)) or bool(p.get("aquecido_ja", false))
+	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 9.0 + 20.0 * float(linhas_attr) + 8.0 + (24.0 if warm else 0.0) + 8.0 + 28.0 + 12.0
+	var y := _moldura(altura, variante, titulo, cor, 2)
+	rotulo_c(UiTema.txt("pegada_name", "PEGADA"), UiTema.CREAM, y)
+	y += 12.0
+	rotulo_c(UiTema.txt("pegada_result_line", "PLACAR {v} A {d}, CHAVES {f}, RASPADAS {r}", {"v": int(p.get("vitorias", 0)), "d": int(p.get("derrotas", 0)),
+		"f": int(p.get("finalizacoes", 0)), "r": int(p.get("raspadas", 0))}), UiTema.WHITE, y)
 	y += 12.0
 	y = _ganhos(attrs, y)
 	if warm:
