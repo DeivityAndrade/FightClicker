@@ -455,3 +455,15 @@ escolhem por índice determinístico, nunca pelo `_rng_fala`.
   **quem clica sempre no meio fica em 46% → 34% do prêmio e nunca bate a meta**; afobado 40% → 34%.
 - **Prêmio e sorteio:** iguais à P2d. Na Medida divide a vaga do Choque com quem é do Boxe; para os outros o sorteio é **idêntico** à main;
   14,9 convites/h. **Save v13** sem campo novo; **foto de quem ignora: idêntica**. **Teto:** Boxe 6,4%, pior geral **8,4%** (o da P2c) com 24 jogadores, tudo junto. Cumpre sem corte.
+
+## 14. Decisões do dono (2026-12-06)
+| # | Decisão |
+|---|---|
+| D1 | DIRETO vale **+6 pontos (8 no golpe)**, a troca continua (recomendado) |
+| D2 | Escala **x2**, fundo próprio 320×180 (recomendado) |
+| D3 | Mesmo parceiro, Osmar e fundo em todos os locais (recomendado) |
+| D4 | Meta **58** (recomendado) |
+| D5 | **Vermelho perde 1 ponto** (o dono escolheu a alternativa, não a recomendação). O Designer refaz as contas desta mudança |
+| D6 | Sem barra de vida do parceiro (recomendado) |
+| D7 | Só clique (recomendado) |
+| D8 | "AQUECIDO JÁ GUARDADO" também no Choque, nesta fase (recomendado) |
