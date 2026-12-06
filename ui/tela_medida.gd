@@ -231,37 +231,20 @@ func _montar_hud() -> void:
 	_respira.visible = false
 
 
-## A frase fica no centro, numa placa igual às do HUD, em escala 2 e em duas linhas (cabe na parede lisa e fica longe do Osmar).
+## A frase fica no centro, numa placa igual às do HUD, em escala 1 e numa linha só: a placa de 2 linhas em escala 2 chegava a 3 px do braço
+## do Osmar; assim ela fica a mais de 10 px dele (e longe das cabeças). O PREPARAR grande, logo acima, é quem chama o olho.
 func _montar_dica() -> void:
 	var texto := _dica.text
 	_dica.queue_free()
-	var partes := _partir_em_duas(texto)
-	var larg := 0.0
-	for s in partes:
-		larg = maxf(larg, UiTema.largura_visivel(s) * 2.0)
-	larg += 12.0
+	var larg := UiTema.largura_visivel(texto) + 16.0
 	if int(larg) % 2 != 0:
 		larg += 1.0
-	var alt := 42.0
-	var caixa := Rect2(roundf((TELA.x - larg) / 2.0), 76.0, larg, alt)
+	var caixa := Rect2(roundf((TELA.x - larg) / 2.0), 84.0, larg, 22.0)
 	_dica_placa = UiTema.painel(_hud, "c_cartao", Rect2(caixa.position, caixa.size + Vector2(0, 2)))
 	UiTema.alinhar(_dica_placa, "center_h")
 	var area := UiTema.area_nove("c_cartao", caixa.size + Vector2(0, 2))
-	var y0 := roundf(area.position.y + (area.size.y - 32.0) / 2.0)  # duas linhas de 14 px com 4 de espaço
-	_dica = UiTema.rotulo_centrado(_dica_placa, Rect2(area.position.x, y0, area.size.x, 14.0), partes[0], UiTema.INK, 2, false, "center_h")
-	_dica2 = UiTema.rotulo_centrado(_dica_placa, Rect2(area.position.x, y0 + 18.0, area.size.x, 14.0), partes[1], UiTema.INK, 2, false, "center_h")
-
-
-## Parte a frase no espaço mais perto do meio (o Roteirista escreve uma frase só; a quebra é da tela).
-static func _partir_em_duas(texto: String) -> Array:
-	var meio := texto.length() / 2
-	var melhor := -1
-	for i in texto.length():
-		if texto[i] == " " and (melhor < 0 or absi(i - meio) < absi(melhor - meio)):
-			melhor = i
-	if melhor < 0:
-		return [texto, ""]
-	return [texto.substr(0, melhor), texto.substr(melhor + 1)]
+	_dica = UiTema.rotulo_centrado(_dica_placa, area, texto, UiTema.INK, 1, false, "center_h")
+	_dica2 = _dica
 
 
 ## Em cima à esquerda: "TROCA 1/3" e as 3 bolinhas (feita, atual, a vir).

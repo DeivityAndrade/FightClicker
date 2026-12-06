@@ -5,7 +5,7 @@ Reaproveita polimento2d_sim.py (sorteio com vagas, ritmo, regra do teto) e polim
 
 Rodar (nao ha python no PATH):
   "C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe" -I tools/sim/polimento2e_sim.py [secao ...]
-Secoes: medida (perfis x nivel), qa (1a partida da vida no modelo do QA), meio (anti "clica sempre no meio"), finta (fintas por troca
+Secoes: medida (perfis x nivel), seguintes (medio nos niveis 0 a 5, partidas seguintes; R3), qa (1a partida da vida no modelo do QA), meio (anti "clica sempre no meio"), finta (fintas por troca
         na 1a vez), sorteio (Boxe x main), ritmo, casos (casos exatos do design), teto (corrida da 8b4 com o Na Medida no Boxe;
         SIM_P2E_TETO=1).
 D5 do dono (2026-12-06): vermelho e finta perdem medida.block_penalty ponto (piso 0); block_s 0,60. Perfil novo: aleatorio.
@@ -381,6 +381,15 @@ def sec_medida(n):
             med([x.caiu_finta for x in r0]), med([x.caiu_finta for x in r5]), med([x.t for x in r0]), med([x.t for x in r5])))
 
 
+def sec_seguintes(n):
+    """R3 da revisao: robo medio nas partidas seguintes a 1a da vida (primeira_vez false), niveis 0 a 5."""
+    print("\n## Medio, partidas seguintes, niveis 0 a 5 (%d partidas): META / nota / pontos" % n)
+    for lv in range(len(M["levels"])):
+        r = [jogar(lv, "medio", 5000 + s, primeira=False) for s in range(n)]
+        print("- nivel %d: META %.0f%%, nota %.0f%%, pontos %.1f" % (lv, 100 * med([x.venceu() for x in r]),
+                                                                  100 * med([x.nota() for x in r]), med([x.pontos for x in r])))
+
+
 def sec_qa(n):
     print("\n## 1a partida da vida (primeira_vez), modelo do QA e perfis; %d jogadores por linha" % n)
     print("| perfil | nivel | verdes | verdes+jabs (acertos) | >= 10 acertos | 1a brecha (aula) no verde | 1o golpe ate (s de jogo) | bloqueios | pontos | META |")
@@ -736,6 +745,8 @@ def main():
     secs = sys.argv[1:] or ["medida", "qa", "meio", "finta", "sorteio", "ritmo", "casos"]
     if "medida" in secs:
         sec_medida(int(os.environ.get("SIM_NA", "400")))
+    if "seguintes" in secs:
+        sec_seguintes(int(os.environ.get("SIM_NA", "400")))
     if "qa" in secs:
         sec_qa(int(os.environ.get("SIM_NQ", "5000")))
     if "meio" in secs:

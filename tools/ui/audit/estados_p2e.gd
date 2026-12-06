@@ -181,7 +181,9 @@ func _telas() -> void:
 		var tela: Node = await _entrar("p2e_contagem", [_aula()])
 		if tela != null:
 			au._exigir(tela._centro.visible and tela._centro.text == au._txt("mini_ready"), "p2e_contagem", "a contagem mostra PREPARAR")
-			au._exigir(tela._dica_placa.visible and tela._dica.text != "" and (tela._dica.text + " " + tela._dica2.text) == au._txt("medida_tip"), "p2e_contagem", "a frase da contagem aparece na placa do centro")
+			au._exigir(tela._dica_placa.visible and tela._dica.text != "" and tela._dica.text == au._txt("medida_tip"), "p2e_contagem", "a frase da contagem aparece na placa do centro")
+			var osmar := Rect2(458, 50, 70, 160)  # braço e cabeça do Osmar (a placa fica a mais de 8 px dele)
+			au._exigir(not tela._dica_placa.get_global_rect().grow(8.0).intersects(osmar), "p2e_contagem", "a placa da frase não encosta no Osmar (%s)" % au._fmt(tela._dica_placa.get_global_rect()))
 			au._exigir(absf(tela._dica_placa.get_global_rect().get_center().x - 320.0) <= 1.0, "p2e_contagem", "a placa da frase está no meio da tela")
 			au._exigir(tela._cont_rotulo.text == "0 DE 58" and tela._rot_troca.text == "TROCA 1/3", "p2e_contagem", "HUD: 0 DE 58 e TROCA 1/3")
 			au._exigir(bool(tela.jogo.estado().aula) and tela.jogo.fase == "contagem", "p2e_contagem", "a aula (verde grande) já está à vista na contagem")

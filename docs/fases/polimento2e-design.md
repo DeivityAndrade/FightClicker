@@ -144,6 +144,8 @@ Verdes / jabs / bloqueios / DIRETOS / pontos / META (pontos ≥ 58) / nota (% do
 | bom | 20,6 / 0,2 / 0,3 / 4,8 / 70 / 95% / 100% | 21,1 / 0,8 / 0,4 / 4,6 / 71 / 95% / 100% | 21,1 / 1,2 / 0,4 / 4,5 / 70 / 94% / 100% | 21,2 / 2,9 / 0,7 / 3,9 / 68 / 90% / 100% |
 | perfeito | 22,3 / 0 / 0 / 5,3 / 76 / 100% / 100% | 22,9 / 0 / 0 / 5,5 / 79 / 100% / 100% | 23,1 / 0 / 0 / 5,6 / 79 / 100% / 100% | 23,6 / 0 / 0 / 5,7 / 82 / 100% / 100% |
 (~22 a 28 brechas por partida; fintas que acontecem por partida: médio 1,5 no nível 0 e 2,6 no nível 5, das quais ele cai em 0,06 e 1,35.)
+**R3 da revisão (partidas seguintes à 1ª da vida, robô médio, níveis 0 a 5, 400 partidas; `polimento2e_sim.py seguintes`):** META 64 / 50 / 54 / 40 / 37 / **21%**,
+nota 96 / 94 / 95 / 92 / 92 / 87%: **confirma o 64% → 21%** (o nível 1 abaixo do 2 é ruído do sorteio das brechas, ±3 pontos).
 
 **Antes do D5** (vermelho 0 ponto, 0,90 s), para comparar (300 partidas): médio 67% → 28% de META, 97% → 91% de nota; meio 46% → 35%;
 afobado 40% → 34%; aleatório 39% → 40%. **Vermelho −1 com 0,90 s** (pesa duas vezes): médio 64% → 21%; afobado 26% → 25%; meio 28% → 25%.
