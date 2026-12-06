@@ -113,6 +113,20 @@ func _textos_no_lugar(nome: String, tela: Node) -> void:
 	au._exigir(vistos > 0, nome, "tinha texto subindo no impacto")
 
 
+## Nenhum texto do mundo cruza o Osmar (cabeça, tronco e braço): caixa dele em tela, x 362-440, y 112-345.
+func _textos_livres_do_osmar(nome: String, tela: Node) -> void:
+	var osmar := Rect2(362, 112, 78, 233)
+	for l in tela._mundo.find_children("*", "Label", true, false):
+		if str(l.text) == "" or l.is_queued_for_deletion():
+			continue
+		var esc: float = l.scale.x
+		var larg: float = (l as Label).get_minimum_size().x * esc
+		var cx: float = l.global_position.x + l.size.x * esc / 2.0
+		var gy: float = l.global_position.y + 2.0 * esc
+		var r := Rect2(cx - larg / 2.0, gy, larg, 7.0 * esc)
+		au._exigir(not r.intersects(osmar), nome, 'o texto "%s" cobre o Osmar (%s)' % [str(l.text), str(r)])
+
+
 func _telas() -> void:
 	if au._quer("p2d_contagem"):
 		var tela: Node = await _entrar("p2d_contagem", [_alvo("chest")])
@@ -148,6 +162,7 @@ func _telas() -> void:
 		var c: Vector2 = tela3._centro_alvo(id)
 		var rr: float = tela3._raio(id) * (1.0 + 0.6)
 		au._exigir(c.y - rr >= 56.0 and c.y + rr <= 344.0 and c.x - rr >= 16.0 and c.x + rr <= 624.0, nome, "o anel cheio (raio %.0f) fica a 16 px do HUD e da borda (centro %s)" % [rr, str(c)])
+		au._exigir(tela3._dica_placa.visible and tela3._dica_placa.get_global_rect().end.y <= c.y - rr - 2.0 or id != "high", nome, "a placa da frase não encosta no anel do alvo alto")
 		au._exigir(tela3._osmar.nome_sprite == "pads_osmar_up_" + id, nome, "o Osmar sobe o aparador certo (%s)" % tela3._osmar.nome_sprite)
 		await au._ver(nome)
 	if au._quer("p2d_alvo_ouro"):
@@ -179,6 +194,7 @@ func _telas() -> void:
 			await au._esperar(0.3)
 			au._exigir(tela6._marcas_v == 1 and ((tela6._marcas[0] as TextureRect).texture as AtlasTexture).region.position.x == 11.0, "p2d_acerto_low", "a canela acendeu uma marca")
 			_textos_no_lugar("p2d_acerto_low", tela6)
+			_textos_livres_do_osmar("p2d_acerto_low", tela6)
 			await au._ver("p2d_acerto_low")
 	if au._quer("p2d_ouro"):
 		var tela7: Node = await _entrar("p2d_ouro", [_alvo("chest"), _alvo("high", true)])
@@ -200,10 +216,18 @@ func _telas() -> void:
 				tela8.jogo.passo(0.5)
 			await _levantar(tela8)
 			_clicar_alvo(tela8)
-			await au._esperar(0.45)
+			# Espera o QUADRO DE CONTATO (a perna no aparador de baixo) e congela os dois nele para a captura provar o que diz.
+			for i in 60:
+				await au._esperar(0.02)
+				if tela8._pend.is_empty():
+					break
+			tela8._jog.parar(4)
+			tela8._osmar.parar(2)
+			await au._esperar(0.05)
 			au._exigir(tela8.jogo.rodados == 1 and tela8._marcas_v == 0, "p2d_rodado", "3 canelas sem errar: o CHUTE RODADO e as marcas zeram")
 			au._exigir(tela8._osmar.nome_sprite.begins_with("pads_osmar_spin"), "p2d_rodado", "o Osmar recebe o rodado (%s)" % tela8._osmar.nome_sprite)
-			au._exigir(tela8._jog.nome_sprite.contains("pads_spin"), "p2d_rodado", "o lutador solta o rodado (%s)" % tela8._jog.nome_sprite)
+			au._exigir(tela8._jog.nome_sprite.contains("pads_spin") and tela8._jog.frame == 4, "p2d_rodado", "o lutador está no quadro de contato do rodado (%s, quadro %d)" % [tela8._jog.nome_sprite, tela8._jog.frame])
+			_textos_livres_do_osmar("p2d_rodado", tela8)
 			_textos_no_lugar("p2d_rodado", tela8)
 			await au._ver("p2d_rodado")
 	if au._quer("p2d_raspao"):
@@ -218,6 +242,12 @@ func _telas() -> void:
 			au._exigir(tela9._osmar.nome_sprite.begins_with("pads_osmar_miss_mid"), "p2d_raspao", "o Osmar baixa e balança a cabeça (%s)" % tela9._osmar.nome_sprite)
 			au._exigir(tela9._jog.nome_sprite.contains("graze"), "p2d_raspao", "o golpe sai de raspão (%s)" % tela9._jog.nome_sprite)
 			_textos_no_lugar("p2d_raspao", tela9)
+			_textos_livres_do_osmar("p2d_raspao", tela9)
+			var vivos := 0
+			for l in tela9._mundo.find_children("*", "Label", true, false):
+				if str(l.text) != "" and not l.is_queued_for_deletion():
+					vivos += 1
+			au._exigir(vivos == 1, "p2d_raspao", "só o texto do raspão fica na tela (%d textos)" % vivos)
 			await au._ver("p2d_raspao")
 	for par in [["p2d_sequencia_5", 5, "NO EMBALO 5"], ["p2d_sequencia_10", 10, "SEM PARAR 10"]]:
 		if not au._quer(par[0]):
@@ -239,6 +269,7 @@ func _telas() -> void:
 		var tela11: Node = await _entrar("p2d_premio_aquecido", [_alvo("chest"), _alvo("high")])
 		if tela11 != null:
 			await _jogada(tela11)
+			tela11.jogo.acertos = 31  # 58 pontos com 31 acertos: números que a lógica pode produzir
 			tela11.jogo.pontos = 58
 			tela11.jogo.passo(40.0)
 			await au._esperar(0.8)
@@ -249,6 +280,7 @@ func _telas() -> void:
 		if tela12 != null:
 			au.gs.convite["warm"] = true  # já tinha um AQUECIDO guardado (do Choque, por exemplo)
 			await _jogada(tela12)
+			tela12.jogo.acertos = 31
 			tela12.jogo.pontos = 58
 			tela12.jogo.passo(40.0)
 			await au._esperar(0.8)

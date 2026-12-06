@@ -209667,7 +209667,7 @@
 		}
 	},
 	"minigame_layout": {
-		"_nota": "Fase 7a2: contrato das telas dos minigames (1x, 640x360). Os cenários são minigame/spar_bg e minigame/flyers_bg. Posições de HUD são sugestão (a final é do UI/UX); pés e faixas livres são do cenário e valem para o Artista. Mockups: docs/arte/mockups/fase7a2_*.png. Mudar aqui e nas constantes do make_arte_fase7a2.gd juntos.",
+		"_nota": "Fase 7a2: contrato das telas dos minigames (1x, 640x360). Os cenários são minigame/spar_bg e minigame/demo_bg (e minigame/pads_bg no Aparador). Posições de HUD são sugestão (a final é do UI/UX); pés e faixas livres são do cenário e valem para o Artista. Mockups: docs/arte/mockups/fase7a2_*.png. Mudar aqui e nas constantes do make_arte_fase7a2.gd juntos.",
 		"spar": {
 			"bg": "spar_bg",
 			"hud_band": [

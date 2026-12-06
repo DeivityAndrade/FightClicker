@@ -12,7 +12,10 @@ const ESCALA := 3.0
 const ESTICAR_ANEL := 0.6  # o anel começa em 1,6x o raio do clique e encolhe até o raio
 const T_BALAO := 1.3
 const FPS_UP := 14.0
-const DX_TEXTO := {"mid": -34.0}
+## Onde os textos do golpe saem, em relação ao padrão (acima do anel): o meio e a canela vão para o espaço livre entre o lutador e o
+## Osmar, nunca em cima da cabeça, do tronco ou do braço dele.
+const DESLOC_TEXTO := {"mid": Vector2(-34, 0), "low": Vector2(-38, -60)}
+const DESLOC_RASPAO := {"mid": Vector2(-58, -20), "low": Vector2(-45, -47)}
 
 var _osmar: AnimSprite
 var _jog: AnimSprite
@@ -37,6 +40,7 @@ var _pend: Dictionary = {}  # contato do golpe que ainda não bateu: {ev, ug, t}
 var _ult_alvo := ""  # o último aparador que esteve levantado (o "passou" baixa esse)
 var _ult_ouro := false
 var _dica_pronta := false
+var _dica_placa: Panel
 
 
 func _chave_layout() -> String:
@@ -136,7 +140,8 @@ func _osmar_baixar(id: String, ouro: bool) -> void:
 # ---------------------------------------------------------------- HUD
 func _montar_hud() -> void:
 	var L := layout()
-	_centro.position.y = 58.0  # PREPARAR / VAI! no alto: não cobre o alvo que sobe aos 2,5 s
+	_centro.position.y = 32.0  # PREPARAR / VAI! logo abaixo do HUD; a frase vem numa placa embaixo dele (sem encostar no anel do alvo alto, y 92)
+	_montar_dica()
 	_montar_combo(L)
 	_montar_canelas(L)
 	_cont_caixa = retangulo(L.get("counter_box", [264, 6, 112, 20]))
@@ -148,6 +153,20 @@ func _montar_hud() -> void:
 	_cont_icone = UiTema.textura_rect(_contador, "icon_aparador_16", 0, 0)
 	_cont_rotulo = UiTema.rotulo(_contador, "", UiTema.INK, 20, 0)
 	_reposicionar_contador("0")
+
+
+## A frase da contagem sai do pé da tela e vai para o centro, numa placa igual às do HUD, com a fonte em escala 2.
+func _montar_dica() -> void:
+	var texto := _dica.text
+	_dica.queue_free()
+	var larg := UiTema.largura_visivel(texto) * 2.0 + 16.0
+	if int(larg) % 2 != 0:
+		larg += 1.0
+	var caixa := Rect2(roundf((TELA.x - larg) / 2.0), 58.0, larg, 22.0)
+	_dica_placa = UiTema.painel(_hud, "c_cartao", Rect2(caixa.position, caixa.size + Vector2(0, 2)))
+	UiTema.alinhar(_dica_placa, "center_h")
+	var area := UiTema.area_nove("c_cartao", caixa.size + Vector2(0, 2))
+	_dica = UiTema.rotulo_centrado(_dica_placa, area, texto, UiTema.INK, 2, false, "center_h")
 
 
 ## Cartão da sequência, em cima à esquerda: o texto e a cor mudam nas faixas 5 e 10.
@@ -233,10 +252,11 @@ func _atualizar(e: Dictionary, delta: float) -> void:
 		_ultimo_pontos = pontos
 	_atualizar_combo(e)
 	_atualizar_marcas(e, delta)
-	# A frase fica na contagem e nos primeiros segundos; depois some (só o contador, a sequência e o tempo ficam escritos).
-	if int(e.acertos) + int(e.foras) > 0 or float(e.tempo) > 6.0 or fase == "fim":
+	# A frase fica na contagem e até o 1º aparador acabar (acerto, raspão ou passou); depois some.
+	if int(e.acertos) + int(e.foras) + int(e.perdidos) > 0 or fase == "fim":
 		_dica_pronta = true
 	_dica.visible = not _dica_pronta
+	_dica_placa.visible = not _dica_pronta
 	# Alvo levantado: anel que encolhe.
 	var alvo := str(e.alvo)
 	if alvo != "":
@@ -384,7 +404,10 @@ func _contato() -> void:
 	var pts := int(ug.pts)
 	var c := _centro_alvo(alvo)
 	var topo := c.y - roundf(_raio(alvo) * (1.0 + ESTICAR_ANEL)) - 4.0
-	var cx: float = c.x + float(DX_TEXTO.get(alvo, 0.0))  # o texto do meio sai para o lado do lutador: não cobre a cabeça do Osmar
+	var d: Vector2 = DESLOC_TEXTO.get(alvo, Vector2.ZERO)
+	var cx: float = c.x + d.x
+	topo += d.y
+	_limpar_textos()  # texto novo apaga o do golpe anterior: nada empilha
 	# O Osmar recebe.
 	if rodado:
 		_osmar_tocar("pads_osmar_spin" + ("_gold" if ouro else ""), _seq_todos("pads_osmar_spin" + ("_gold" if ouro else "")),
@@ -428,6 +451,13 @@ func _contato() -> void:
 		_falar(GameState.texto_ui("pads_gold_shout", ""), alvo)
 
 
+## Apaga os textos que ainda sobem do golpe anterior (os flutuantes ficam em z 900 no mundo).
+func _limpar_textos() -> void:
+	for n in _mundo.get_children():
+		if n is Label and n.z_index == 900:
+			n.queue_free()
+
+
 func _ao_fora(e: Dictionary) -> void:
 	_flush_contato()
 	var ug: Dictionary = e.get("ultimo_golpe", {})
@@ -444,7 +474,9 @@ func _ao_fora(e: Dictionary) -> void:
 	var foras := int(e.foras)
 	var texto := str(lista[foras % lista.size()]) if not lista.is_empty() else UiTema.txt("pads_miss", "DE RASPÃO")
 	var c := _centro_alvo(alvo)
-	_flutuar(texto.to_upper(), UiTema.G3, Vector2(c.x + float(DX_TEXTO.get(alvo, 0.0)), c.y - roundf(_raio(alvo) * (1.0 + ESTICAR_ANEL)) - 14.0), 1, 8.0, 0.9)
+	_limpar_textos()
+	var dm: Vector2 = DESLOC_RASPAO.get(alvo, Vector2.ZERO)
+	_flutuar(texto.to_upper(), UiTema.G3, Vector2(c.x + dm.x, c.y - roundf(_raio(alvo) * (1.0 + ESTICAR_ANEL)) - 14.0 + dm.y), 1, 8.0, 0.9)
 	sfx.bloqueio()
 	if foras % 3 == 1:  # raro: o 1º raspão e depois um a cada três
 		var falas: Array = GameState.lista_ui("pads_miss_shout")
