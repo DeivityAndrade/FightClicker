@@ -11,6 +11,7 @@ extends TelaTreino
 
 const ESCALA := 2.0
 const ANCORA_TEXTO := Vector2(330, 126)  # centro dos avisos: na parede, acima das cabeças (a mais alta da dupla fica em y ~180)
+const ANCORA_RASPOU := Vector2(250, 148)  # o rótulo da raspada: escala 2, logo acima da dupla (fundo do texto em y ~165, as cabeças começam em y ~180)
 const TETO_TEXTO := 34.0
 const CHAO_TEXTO := 172.0  # nenhum texto do mundo desce além disto
 const CABECAS := Rect2(140, 176, 290, 70)  # para a conferência: a dupla (as cabeças) e o Osmar
@@ -445,7 +446,7 @@ func _contato_raspou(d: Dictionary) -> void:
 	_limpar_textos()
 	var l: Array = GameState.lista_ui("pegada_swept")
 	var texto := str(l[int(d.i) % l.size()]) if not l.is_empty() else UiTema.txt("pegada_swept", "RASPOU!")
-	_flutuar(texto, UiTema.G3, ANCORA_TEXTO + Vector2(0, 10), 1, 8.0, 0.9)
+	_flutuar(texto, UiTema.WHITE, ANCORA_RASPOU, 2, 6.0, 0.9)
 	_tremer(1, 0.1)
 	_onda(d.ponto, UiTema.G3, 20.0)
 	sfx.queda()

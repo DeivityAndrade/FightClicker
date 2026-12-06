@@ -26,6 +26,14 @@ func _init(auditor) -> void:
 	au = auditor
 
 
+## Captura sem o "VAI!" que sobra quando o estado é forçado direto para "jogando" (no jogo de verdade ele já sumiu antes do primeiro golpe).
+func _ver(nome: String) -> void:
+	var t: Node = au._cena.get_node("Fluxo").treino if au._cena != null and au._cena.has_node("Fluxo") else null
+	if t != null and t.has_method("_contato_tap") and t._centro.text == au._txt("mini_go"):
+		t._centro.visible = false
+	await au._ver(nome)
+
+
 func _alguma() -> bool:
 	for n in NOMES:
 		if au._quer(n):
@@ -58,7 +66,7 @@ func _baloes() -> void:
 		au._f7a2._checar_balao_convite(c[0])
 		var b: Node = au._cena._convite
 		au._exigir(b.ativo() and b.kind == "pegada" and b._icone == "icon_pegada_16", c[0], "o convite da Pegada mostra o ícone da mão na faixa")
-		await au._ver(c[0])
+		await _ver(c[0])
 
 
 ## Seis movimentos do encaixe (os do design §7), repetidos: o estado de cada captura é sempre o mesmo.
@@ -194,7 +202,7 @@ func _telas() -> void:
 			au._exigir(not bool(j.estado().segurando) and j.subidas == 0, "p2f_contagem", "segurar na contagem é ignorado")
 			tela._ao_soltar()
 			tela._par_parar(0, 0)
-			await au._ver("p2f_contagem")
+			await _ver("p2f_contagem")
 	if au._quer("p2f_primeira"):
 		var tela2: Node = await _entrar("p2f_primeira", 0, true)
 		if tela2 != null:
@@ -206,7 +214,7 @@ func _telas() -> void:
 			au._exigir(tela2._dica_placa.visible, "p2f_primeira", "a frase continua nos primeiros segundos da 1ª partida")
 			_barra_no_lugar("p2f_primeira", tela2)
 			tela2._par_parar(0, 0)
-			await au._ver("p2f_primeira")
+			await _ver("p2f_primeira")
 	for par in [["p2f_faixa_topo", 0.90, true], ["p2f_faixa_pe", 0.10, false]]:
 		if not au._quer(par[0]):
 			continue
@@ -221,7 +229,7 @@ func _telas() -> void:
 		au._exigir(absf(float(e3.faixa.y) - (1.0 - float(e3.faixa.h) if bool(par[2]) else 0.0)) < 0.001, par[0], "a faixa encostada no %s" % ("topo" if bool(par[2]) else "pé"))
 		_barra_no_lugar(par[0], tela3)
 		tela3._par_parar(0, 0)
-		await au._ver(par[0])
+		await _ver(par[0])
 	if au._quer("p2f_encaixou"):
 		var tela4: Node = await _entrar("p2f_encaixou")
 		if tela4 != null:
@@ -232,7 +240,7 @@ func _telas() -> void:
 			au._exigir(bool(j4.estado().encaixou) and tela4._corda.firme and absf(tela4._posbarra.cheia - 0.60) < 0.001, "p2f_encaixou", "borda clara na faixa e a barra da posição enchendo (%.2f)" % tela4._posbarra.cheia)
 			_barra_no_lugar("p2f_encaixou", tela4)
 			tela4._par_parar(0, 0)
-			await au._ver("p2f_encaixou")
+			await _ver("p2f_encaixou")
 	for par in [["p2f_guarda", 0, "guard"], ["p2f_passagem", 1, "side"], ["p2f_montada", 2, "mounted"]]:
 		if not au._quer(par[0]):
 			continue
@@ -245,7 +253,7 @@ func _telas() -> void:
 		_degrau_aceso(par[0], tela5, int(par[1]))
 		_barra_no_lugar(par[0], tela5)
 		tela5._par_parar(0, 0)
-		await au._ver(par[0])
+		await _ver(par[0])
 	for par in [["p2f_subiu_passagem", 0, "pass", "PASSOU!"], ["p2f_subiu_montada", 1, "mount", "MONTOU!"]]:
 		if not au._quer(par[0]):
 			continue
@@ -267,7 +275,7 @@ func _telas() -> void:
 		au._exigir(not tela6._dica_placa.visible, par[0], "a frase some na 1ª subida")
 		_textos_no_lugar(par[0], tela6)
 		_degrau_aceso(par[0], tela6, int(par[1]) + 1)
-		await au._ver(par[0])
+		await _ver(par[0])
 	if au._quer("p2f_finalizou") or au._quer("p2f_tapinha") or au._quer("p2f_intervalo"):
 		for nome in ["p2f_finalizou", "p2f_tapinha", "p2f_intervalo"]:
 			if not au._quer(nome):
@@ -309,7 +317,7 @@ func _telas() -> void:
 				au._exigir(not tela7._dica_placa.visible, nome, "sem a frase no intervalo")
 				_degrau_aceso(nome, tela7, 0)
 				_barra_no_lugar(nome, tela7)
-			await au._ver(nome)
+			await _ver(nome)
 	for par in [["p2f_raspou", 1, "RASPOU!"], ["p2f_raspou_levanta", 2, ""]]:
 		if not au._quer(par[0]):
 			continue
@@ -330,6 +338,11 @@ func _telas() -> void:
 			au._exigir(tela8._par_acao == "swept" and tela8._parc.nome_sprite == "spar_partner_jj_pegada_swept", par[0], "o par está na raspada (%s)" % tela8._par_acao)
 			au._exigir(par[2] in _textos(tela8), par[0], "sai o rótulo cinza RASPOU! (%s)" % str(_textos(tela8)))
 			_textos_no_lugar(par[0], tela8)
+			for l in tela8._mundo.find_children("*", "Label", true, false):
+				if str(l.text) == par[2] and not l.is_queued_for_deletion():
+					au._exigir(l.scale.x == 2.0, par[0], "o RASPOU! é grande (escala 2)")
+					var rl := Rect2(l.global_position.x + l.size.x - (l as Label).get_minimum_size().x, l.global_position.y + 4.0, (l as Label).get_minimum_size().x * 2.0, 14.0)
+					au._exigir(rl.end.y >= 150.0 and not rl.grow(6.0).intersects(CABECAS), par[0], "o RASPOU! fica perto dos corpos, a 6 px ou mais das cabeças (%s)" % str(rl))
 		else:
 			j8.passo(0.82)
 			await au._esperar(0.3)
@@ -337,7 +350,7 @@ func _telas() -> void:
 			tela8._par_parar(0, 0)
 			_degrau_aceso(par[0], tela8, 1)
 		_barra_no_lugar(par[0], tela8)
-		await au._ver(par[0])
+		await _ver(par[0])
 	if au._quer("p2f_escapada"):
 		var tela9: Node = await _entrar("p2f_escapada", 0, false, [{"ut": 0.9, "ud": 0.0, "ux": 0.0}])
 		if tela9 != null:
@@ -353,7 +366,7 @@ func _telas() -> void:
 			_textos_no_lugar("p2f_escapada", tela9)
 			_barra_no_lugar("p2f_escapada", tela9)
 			tela9._par_parar(0, 0)
-			await au._ver("p2f_escapada")
+			await _ver("p2f_escapada")
 	if au._quer("p2f_tempo"):
 		var tela10: Node = await _entrar("p2f_tempo")
 		if tela10 != null:
@@ -368,7 +381,7 @@ func _telas() -> void:
 			au._exigir(tela10._par_acao == "time" and tela10._parc.nome_sprite == "spar_partner_jj_pegada_time", "p2f_tempo", "o par está sentado, braço no ar (%s)" % tela10._par_acao)
 			au._exigir(tela10._letreiro.visible and tela10._letreiro.text == au._txt("pegada_time"), "p2f_tempo", "o letreiro TEMPO!")
 			au._exigir(tela10._respira.visible, "p2f_tempo", "RESPIRA no intervalo")
-			await au._ver("p2f_tempo")
+			await _ver("p2f_tempo")
 	if au._quer("p2f_faixa_estreita"):
 		var tela11: Node = await _entrar("p2f_faixa_estreita", 5)
 		if tela11 != null:
@@ -378,7 +391,7 @@ func _telas() -> void:
 			au._exigir(int(j11.estado().nivel) == 5 and absf(float(j11.estado().faixa.h) - 0.30) < 0.001, "p2f_faixa_estreita", "nível 5: faixa de 0,30")
 			_barra_no_lugar("p2f_faixa_estreita", tela11)
 			tela11._par_parar(0, 0)
-			await au._ver("p2f_faixa_estreita")
+			await _ver("p2f_faixa_estreita")
 
 
 func _premios() -> void:
@@ -416,7 +429,7 @@ func _premios() -> void:
 				au._exigir(bool(p.get("aquecido_ja", false)) and not bool(p.get("aquecido", false)), c[0], str(c[7]))
 			_:
 				au._exigir(int(p.get("pontos", 1)) == 0 and not bool(p.get("venceu", true)), c[0], str(c[7]))
-		await au._ver(c[0])
+		await _ver(c[0])
 	if au._quer("p2f_premio_sair"):
 		var tela2: Node = await _entrar("p2f_premio_sair")
 		if tela2 != null:
@@ -428,4 +441,4 @@ func _premios() -> void:
 			tela2._botao_sair.pressed.emit()
 			await au._esperar(0.8)
 			au._exigir(tela2.janela != null and bool(tela2.premio.get("saiu", false)) and not bool(tela2.premio.get("venceu", true)) and int(tela2.premio.get("pontos", 0)) == 2, "p2f_premio_sair", "SAIR no meio leva os pontos até ali, sem AQUECIDO")
-			await au._ver("p2f_premio_sair")
+			await _ver("p2f_premio_sair")
