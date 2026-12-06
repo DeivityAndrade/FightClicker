@@ -281,7 +281,7 @@ var _falta_chave_atual := ""
 # Fase 7a2: treino fora de hora
 var minigames: MinigamesData  # data/minigames.json (vazio = sem convites)
 var convite: Dictionary = {}  # career.training_invite: {room_s, next_at, open, open_since, last, warm, streak, offered}
-var treino_fora := ""  # "" | "spar" | "demo": o jogador está no minigame (sala_ativa falso, só a equipe produz). Não vai para o save
+var treino_fora := ""  # "" | "spar" | "pads" | "demo": o jogador está no minigame (sala_ativa falso, só a equipe produz). Não vai para o save
 var _treino_jogo = null  # ChoqueLogica | DemoLogica em andamento
 var _treino_premio: Dictionary = {}
 var _treino_fim_t := 0.0
@@ -1176,13 +1176,13 @@ func aplicar_save(estado: Dictionary) -> void: _save.aplicar_save(estado)
 func _emitir_tudo(pedir_arte: bool = true) -> void: _save._emitir_tudo(pedir_arte)
 
 # ===== Repasses para scripts/estado/treino_fora.gd (7a2) =====
-## Tipo do convite que a UI desenha agora ("" = nenhum balão): "spar" (Choque) | "demo" (Demonstração).
+## Tipo do convite que a UI desenha agora ("" = nenhum balão): "spar" (Choque) | "pads" (Aparador, Muay Thai) | "demo" (Demonstração).
 func convite_visivel() -> String: return _treino.convite_visivel()
 ## {kind, restante_s, proximo_em_s} do balão visível; {} sem balão.
 func convite_info() -> Dictionary: return _treino.convite_info()
 ## Clicou em IR: consome o convite, salva e abre o minigame. {kind, art, level, variant, rumor_text, rumor_crowd, countdown_s, duration_s} ({} sem convite).
 func convite_ir() -> Dictionary: return _treino.convite_ir()
-## O minigame em andamento (ChoqueLogica | DemoLogica) ou null; o tick do GameState faz o tempo passar.
+## O minigame em andamento (ChoqueLogica | DemoLogica | AparadorLogica) ou null; o tick do GameState faz o tempo passar.
 func treino_jogo() -> Variant: return _treino.treino_jogo()
 ## Fim do jogo ou SAIR: aplica e salva o prêmio e o devolve (chamar de novo devolve o mesmo).
 func treino_concluir() -> Dictionary: return _treino.treino_concluir()
@@ -1196,6 +1196,8 @@ func partidas_jogadas(kind: String) -> int: return _treino.partidas_jogadas(kind
 func convite_sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -> String: return _treino.sortear(eleg, ultimo, seguidos, warm, u)
 ## P2c: semente do sorteio = seed_a x campanha + seed_b x convites oferecidos + seed_c.
 func convite_semente(campanha: int, oferecidos: int) -> int: return _treino.semente_convite(campanha, oferecidos)
+## P2d: a vaga do convite ("train" para Choque e Aparador; o próprio id nos outros).
+func convite_vaga(id: String) -> String: return _treino.slot_de(id)
 ## AQUECIDO guardado para a próxima luta.
 func aquecido() -> bool: return _treino.aquecido()
 ## Fator dos atributos na luta (1,03 com AQUECIDO, senão 1).

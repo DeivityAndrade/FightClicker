@@ -371,7 +371,7 @@ static func tempo(segundos: float) -> String:
 ## Singular de "1 GOLPES", "1 CRÍTICOS" e "FALTARAM 1 DE" (os textos do Roteirista só têm o plural).
 static func singular(texto: String) -> String:
 	var r := RegEx.new()
-	r.compile("\\b1 (GOLPE|CRÍTICO|VITÓRIA)S")
+	r.compile("\\b1 (GOLPE|CRÍTICO|VITÓRIA|ACERTO|PONTO)S")
 	var t := r.sub(texto, "1 $1", true)
 	r.compile("\\bFALTARAM 1 DE\\b")
 	return r.sub(t, "FALTOU 1 DE", true)

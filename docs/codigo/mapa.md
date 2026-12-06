@@ -254,3 +254,11 @@ Design: `docs/fases/polimento2c-design.md`; textos: `polimento2c-textos.md`; API
 - **Prêmio**: `_premio_demo` (mesma conta de FAMA da Panfletagem, até o Kid); `_contar_partida` soma `permanent.minigames_played[kind]` no fim ou SAIR (1ª partida da vida = 25% mais lenta); a pista do vulto sai no IR da 1ª Demonstração com o recorte visível (`rumor_text` + `rumor_crowd`, marco `black_cat_rumor_heard`).
 - **Save**: continua v13. `career.training_invite` ganha `streak` e `offered`; `"flyers"` em `open`/`last` vira `"demo"` (`_migrar_tipo`); `permanent.minigames_played` validado em `treino_fora.validar_permanente` (chamado por `_validar_permanente`).
 - **Foto**: `foto.gd` já apaga `career.training_invite`; `minigames_played` só existe depois de jogar.
+
+## Polimento 2d: Aparador (Muay Thai) e as vagas do sorteio
+Design: `docs/fases/polimento2d-design.md`; textos: `polimento2d-textos.md`; API da tela: `docs/fases/polimento2d-api.md`; contas: `tools/sim/polimento2d_sim.py`; teste: `tests/test_polimento2d.gd` (A1-A5, B1-B5, P1-P14, prêmio, save).
+- **Lógica pura** `scripts/minigame_aparador.gd` (`AparadorLogica`, passo fixo 0,02): `bater(id)` (id do aparador clicado, ou "" se o clique caiu fora), `sair()`, `estado()`, `pegar_eventos()` ("sobe"|"acerto"|"ouro"|"rodado"|"fora"|"passou"|"fim"), `nota()`, `venceu()`, `resultado()`; estáticas `sequencia_de(pads, rng)` e `posicao_de(alvos, u1, anterior)`. O teste de clique (centro/raio) é da tela.
+- **Dados** (`minigames_data.gd`): `pads` (`_bloco_pads`; campo faltando desliga só o Aparador), `draw.slots` {vaga: {weight}}, `draw.kinds[id].slot`; `invite.kinds[id].art` (opcional) fica no dicionário cru e é lido em `_elegivel`.
+- **Sorteio por vagas** (`treino_fora.gd` `sortear`, `slot_de`, `_peso_vaga`): Choque e Aparador dividem a vaga `train`; quem não é do Muay Thai sorteia idêntico à main. `streak` conta a vaga. `GameState.convite_vaga(id)`.
+- **Prêmio**: `_premio_pads` e o auxiliar `_treino_e_aquecido` (comum ao Choque: treino pela nota + AQUECIDO que não acumula). `convite_ir()` com `pads` devolve `goal`, `targets` e `first_time`.
+- **Save**: continua v13, sem campo novo (`open`/`last` aceitam "pads"; `minigames_played.pads`). `foto.gd` não muda.

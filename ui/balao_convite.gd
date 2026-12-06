@@ -2,7 +2,7 @@ class_name BalaoConvite
 extends Control
 ## Fase 7a2: balão do convite do seu Osmar ("depois do expediente tem sparring. vem?") com o botão IR.
 ## É o `ui_balloon` de sempre com a plaquinha dourada do Osmar e o botão `ui_invite_go` à direita do texto, na 2ª linha.
-## P2c: o ícone do minigame (icon_spar_16 / icon_demo_16) fica à esquerda do IR, para o jogador saber o que vem antes de ler. Linhas longas
+## P2c: o ícone do minigame (icon_spar_16 / icon_aparador_16 / icon_demo_16) fica à esquerda do IR, para o jogador saber o que vem antes de ler. Linhas longas
 ## quebram nos espaços (o balão cresce para baixo) e nenhuma linha invade a coluna do ícone e do botão.
 ## Pequeno e quieto: aparece e some de uma vez (sem fade chamativo), nunca cobre a zona do alvo nem a cabeça de outro personagem.
 ## Só desenho: quem decide quando ele existe é o GameState (`convite_visivel()`); o clique em IR vira `ir_pedido`.
@@ -47,7 +47,8 @@ func retangulo_total() -> Rect2:
 ## ali não há zona do alvo nem painel, só as bordas da tela.
 func mostrar(tipo: String, texto: String, cabeca: Vector2, evitar: Array = [], com_botao: bool = true) -> bool:
 	esconder()
-	_icone = "icon_%s_16" % tipo if com_botao and not UiTema.sprite("icon_%s_16" % tipo).is_empty() else ""
+	var nome_icone := "icon_aparador_16" if tipo == "pads" else "icon_%s_16" % tipo  # P2d: o convite "pads" usa o ícone do aparador
+	_icone = nome_icone if com_botao and not UiTema.sprite(nome_icone).is_empty() else ""
 	# O botão (e o ícone) moram na última linha, mas a coluna deles vale para todas as linhas: nenhuma letra cai por cima do ícone.
 	var reserva := (LARGURA_BOTAO + 4.0 + (LADO_ICONE + FOLGA_ICONE if _icone != "" else 0.0)) if com_botao else 0.0
 	var max_ch := int(floorf((LARGURA_MAX - 16.0 - reserva) / float(AVANCO)))
