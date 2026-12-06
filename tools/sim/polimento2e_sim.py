@@ -8,6 +8,7 @@ Rodar (nao ha python no PATH):
 Secoes: medida (perfis x nivel), qa (1a partida da vida no modelo do QA), meio (anti "clica sempre no meio"), finta (fintas por troca
         na 1a vez), sorteio (Boxe x main), ritmo, casos (casos exatos do design), teto (corrida da 8b4 com o Na Medida no Boxe;
         SIM_P2E_TETO=1).
+D5 do dono (2026-12-06): vermelho e finta perdem medida.block_penalty ponto (piso 0); block_s 0,60. Perfil novo: aleatorio.
 Alavancas: SIM_NA (partidas por celula; 400), SIM_NQ (jogadores do QA; 5000), SIM_NF (jogadores do teto; 24), SIM_COMBOS, SIM_TETO_VARS.
 """
 import math
@@ -82,7 +83,7 @@ class Medida:
         self.ultima_finta = False
         self.fintas_marcadas = 0
         self.marcas = 0
-        self.pontos = self.verdes = self.jabs = self.bloqueios = self.diretos = self.fintas = self.caiu_finta = 0
+        self.pontos = self.verdes = self.jabs = self.bloqueios = self.diretos = self.fintas = self.caiu_finta = self.perdidos = 0
         self.por_troca = [0] * int(M["rounds"])
         self.fintas_troca = [0] * int(M["rounds"])
         self.saiu = False
@@ -148,6 +149,11 @@ class Medida:
             if z == "finta":
                 self.caiu_finta += 1
                 ev = "fintou"
+            # D5 (dono): o vermelho perde block_penalty pontos, com piso em 0 (o total nunca fica negativo)
+            perda = min(int(M.get("block_penalty", 0)), self.pontos)
+            self.pontos -= perda
+            self.por_troca[self.troca - 1] -= perda
+            self.perdidos += perda
             self.eventos.append(ev)
             self._pausa(M["block_s"])
             return ev
@@ -268,6 +274,7 @@ PERFIS = {
     "parado":    None,
     "afobado":   {"spam": 0.15},                       # clica a cada 0,15 s, sem olhar
     "meio":      {"meio": True},                       # clica toda vez que o ponteiro passa no meio da barra
+    "aleatorio": {"aleat": (0.20, 1.00)},               # clica sem olhar, em intervalos sorteados de 0,2 a 1,0 s
     "distraido": {"reac": (0.45, 0.08), "sigma": 0.070, "lapso": 0.15, "le": 0.30},
     "novato":    {"reac": (0.45, 0.10), "sigma": 0.060, "lapso": 0.08, "le": 0.40},
     "medio":     {"reac": (0.30, 0.05), "sigma": 0.045, "lapso": 0.05, "le": 0.60},
@@ -305,6 +312,10 @@ def jogar(nivel, perfil, semente, primeira=False, seq=None):
                 if j.t >= prox_spam - EPS:
                     j.bater()
                     prox_spam = j.t + P["spam"]
+            elif "aleat" in P:
+                if j.t >= prox_spam - EPS:
+                    j.bater()
+                    prox_spam = j.t + rr.uniform(*P["aleat"])
             elif "meio" in P:
                 p0 = j.p
                 # clica no passo em que o ponteiro cruza 0,5 (olha o proximo passo)
@@ -353,7 +364,7 @@ def sec_medida(n):
     print("\n## Na Medida: verdes / jabs / bloqueios / DIRETOS / pontos / META (%%) / nota (%% do premio), %d partidas por celula" % n)
     print("| perfil | " + " | ".join("nivel %d" % lv for lv in (0, 2, 3, 5)) + " |")
     print("|---|---|---|---|---|")
-    for p in ["parado", "afobado", "meio", "distraido", "novato", "medio", "bom", "perfeito"]:
+    for p in ["parado", "afobado", "aleatorio", "meio", "distraido", "novato", "medio", "bom", "perfeito"]:
         cel = []
         for lv in (0, 2, 3, 5):
             r = [jogar(lv, p, 5000 + s) for s in range(n)]
@@ -413,7 +424,7 @@ def jogar_ate_1o(nivel, perfil, semente):
 
 def sec_meio(n):
     print("\n## Anti 'clica sempre no meio' e anti 'clica em tudo' (%d partidas por celula): verdes / jabs / bloqueios / pontos / META / nota" % n)
-    for p in ("meio", "afobado", "distraido", "medio"):
+    for p in ("meio", "afobado", "aleatorio", "distraido", "medio"):
         cel = []
         for lv in (0, 2, 5):
             r = [jogar(lv, p, 7000 + s) for s in range(n)]
@@ -628,12 +639,15 @@ def sec_casos():
     roteiro("C3 clica nos passos 130 (verde da aula) e 131 (pausa)", [130, 131])
     roteiro("C4 clica no passo 122 (amarelo da aula: p 0,40)", [122])
     roteiro("C5 clica no passo 105 (vermelho)", [105, 115, 160])
+    roteiro("C6 verde no 130 e vermelho no 160 (D5: -1)", [130, 160])
     roteiro("F1 seq_finta, parado", [], seq=seq_finta())
     roteiro("F2 seq_finta, clica no 743 (piscando)", [743], seq=seq_finta())
     roteiro("F2b seq_finta, clica no 750 (piscando)", [750], seq=seq_finta())
     roteiro("F3 seq_finta, clica no 741 (antes da finta)", [741], seq=seq_finta())
     roteiro("F4 seq_finta, clica no 825 (verde novo)", [825], seq=seq_finta())
     roteiro("F5 seq_finta, clica no 790 (lugar velho)", [790], seq=seq_finta())
+    roteiro("F6 seq_finta, verde no 825 e vermelho no 850 (D5: -1)", [825, 850], seq=seq_finta())
+    roteiro("F7 seq_finta, verde no 825 e jab no 870", [825, 870], seq=seq_finta())
     no_centro("D1 no centro de todo verde, nivel 0")
     no_centro("D2 no centro de todo verde, nivel 5", nivel=5)
     no_centro("D3 no centro de todo verde, nivel 0, primeira_vez", primeira=True)

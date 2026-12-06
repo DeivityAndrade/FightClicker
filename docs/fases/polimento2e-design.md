@@ -11,7 +11,7 @@ Simulador: **`tools/sim/polimento2e_sim.py`** (`medida`, `qa`, `meio`, `finta`, 
 ## 0. Em uma frase
 Os dois de lado, como na luta: você e o sparring do Choque. Embaixo, uma **barra com um ponteiro que vai e volta**. A parte **verde** é a
 **brecha na guarda** dele; em volta, um pouco de **amarelo**; o resto é **vermelho**. **Clique quando o ponteiro estiver no verde.**
-Verde = soco limpo; amarelo = jab; vermelho = ele bloqueia, devolve um tapinha e você fica bufando. **3 verdes seguidos carregam o DIRETO**:
+Verde = soco limpo; amarelo = jab; vermelho = ele bloqueia, devolve um tapinha, você **perde 1 ponto** e fica bufando um instante. **3 verdes seguidos carregam o DIRETO**:
 o próximo verde derruba o parceiro e o Osmar faz a contagem, de brincadeira. Às vezes o parceiro **finta**: o verde pisca e muda de lugar.
 **3 trocas de 10 s.** Prêmio: treino nos atributos do Boxe e **AQUECIDO** se bater a meta, como o Choque e o Aparador.
 
@@ -25,7 +25,7 @@ da Demonstração (segurar e soltar) e do Choque do Boxe (cabo de guerra no ritm
 | Ritmo igual ao de hoje (14,9/h) | O relógio não muda; o sorteio escolhe o tipo dentro da vaga, não cria convite (§4.4) |
 | Nenhum convite novo para quem não é do Boxe | `invite.kinds.medida.art = "boxing"`; para os outros o sorteio é **idêntico** ao da main (200.000 sorteios, §4.3) |
 | 1 frase; 1ª vez mais lenta | `medida_tip` (§11). A 1ª brecha de toda partida é fixa e larga (a aula); a 1ª troca tem verde 25% maior e nunca finta; 1ª partida da vida com o ponteiro 25% mais lento (§2.5) |
-| Erro cômico, sem dor | Vermelho = ele bloqueia e dá um tapinha na luva; o lutador bufa 0,9 s. Nenhum ponto perdido (§2.3) |
+| Erro cômico, sem dor | Vermelho = ele bloqueia e dá um tapinha na luva; o lutador bufa 0,6 s e **perde 1 ponto** (D5 do dono; o placar nunca fica negativo). Curto e cômico |
 | SAIR leva o que já fez | Treino pelos pontos até ali; META já batida = AQUECIDO (§3) |
 | AQUECIDO não acumula | É o **mesmo** AQUECIDO do Choque (`convite.warm`, um `bool`) (§3) |
 | Teto ≤ 10% com 24 jogadores | §8 |
@@ -47,10 +47,14 @@ da Demonstração (segurar e soltar) e do Choque do Boxe (cabo de guerra no ritm
 | **Verde** | **soco limpo** (gancho ou no corpo, §2.4) | `green_points` **2** | +1 | `hit_s` 0,30 s | número grande "+2", o parceiro balança, tremidinha |
 | **Verde com 3 marcas** | **DIRETO** (knockdown) | 2 + `direto_bonus` 6 = **8** | volta a 0 | `knockdown_s` **1,50 s** | letreiro DIRETO!, o parceiro senta no chão, o Osmar conta |
 | **Amarelo** | **jab** (pegou na guarda) | `jab_points` **1** | volta a 0 | `jab_s` 0,30 s | "+1" pequeno, o parceiro nem se mexe |
-| **Vermelho** | **bloqueou e devolveu** | 0 | volta a 0 | `block_s` **0,90 s** | o parceiro bloqueia e dá um tapinha; o lutador bufa (bochecha cheia, ombros caídos) |
-| **Verde piscando** (finta, §2.3) | **caiu na finta** (= vermelho) | 0 | volta a 0 | 0,90 s | rótulo "CAIU NA FINTA", o parceiro ri |
+| **Vermelho** | **bloqueou e devolveu** | **−`block_penalty` 1** (piso 0) | volta a 0 | `block_s` **0,60 s** | o parceiro bloqueia e dá um tapinha; o lutador bufa (bochecha cheia, ombros caídos) |
+| **Verde piscando** (finta, §2.3) | **caiu na finta** (= vermelho) | **−1** (piso 0) | volta a 0 | 0,60 s | rótulo "CAIU NA FINTA", o parceiro ri |
 | Na pausa, na queda, na contagem, no intervalo, no fim | **nada** (ignorado) | 0 | — | — | nada. Clique duplo não é punido |
 
+- **Regra do vermelho (D5 do dono, 2026-12-06):** perde `block_penalty` **1** ponto do total, com **piso em 0** (com 0 pontos, não perde nada;
+  o placar nunca fica negativo). Também zera as marcas do DIRETO, inclusive a carga (como já era). A pausa caiu de 0,90 para **0,60 s**: o
+  ponto perdido já é o custo, e o tom pede erro curto (com 0,90 s + −1 o erro pesaria duas vezes; medido no §2.6, os números quase não mudam).
+  O ponto sai da troca em que o erro aconteceu (`por_troca` guarda o líquido e pode ficar negativo numa troca; o total, não).
 - Depois de **cada golpe** (qualquer cor), quando a pausa acaba, sai a **brecha seguinte** (outro lugar, outro tamanho). Se ninguém clica,
   a brecha fica: o ponteiro volta e passa de novo. **Não há "passou"**: esperar a passagem boa é a habilidade; o custo é o tempo da troca.
 - **Trocas:** `rounds` **3** de `round_s` **10 s**, depois de `countdown_s` 2 s de contagem (só antes da 1ª). Entre as trocas, `break_s`
@@ -123,31 +127,38 @@ Nenhum golpe novo de luta (o escopo proíbe): `moves.json` não muda.
 ### 2.6 Medido (`polimento2e_sim.py medida`, 400 partidas por célula)
 Robôs (modelo de tempo, não de mira): veem a brecha, esperam a **reação**, miram o próximo instante em que o ponteiro passa no **centro do
 verde** e clicam com **erro normal** em segundos; "lapso" = deixa passar uma passagem; "lê" = chance de ver a finta a tempo (precisa de uma
-reação antes do clique planejado). **parado**; **afobado** (clica a cada 0,15 s, sem olhar); **meio** (clica toda vez que o ponteiro passa no
+reação antes do clique planejado). **parado**; **afobado** (clica a cada 0,15 s, sem olhar); **aleatório** (clica sem olhar a cada 0,2–1,0 s, sorteado); **meio** (clica toda vez que o ponteiro passa no
 meio da barra); **distraído** (0,45 s, σ 0,070 s, 15% de lapso, lê 30%); **novato** (0,45 s, σ 0,060, 8%, 40%); **médio** (0,30 s, σ 0,045,
 5%, 60%); **bom** (0,25 s, σ 0,030, 2%, 85%); **perfeito** (0,20 s, σ 0, lê tudo).
 
-Verdes / jabs / bloqueios / DIRETOS / pontos / META (pontos ≥ 58) / nota (% do prêmio máximo):
+Verdes / jabs / bloqueios / DIRETOS / pontos / META (pontos ≥ 58) / nota (% do prêmio máximo), **com o vermelho −1 e 0,60 s**:
 | Perfil | nível 0 | nível 2 | nível 3 | nível 5 |
 |---|---|---|---|---|
 | parado | 0 / 0 / 0 / 0 / 0 / 0% / 25% | igual | igual | igual |
-| afobado | 4,2 / 3,3 / 30 / 0 / 12 / 0% / 40% | 1,1 / 2,0 / 31 / 0 / 4 / 0% / 30% | 0,8 / 1,2 / 32 / 0 / 3 / 0% / 29% | 2,2 / 2,5 / 31 / 0 / 7 / 0% / 34% |
-| **meio** | 4,9 / 6,1 / 17 / 0 / 16 / 0% / 46% | 4,1 / 5,7 / 21 / 0 / 14 / 0% / 43% | 3,2 / 4,5 / 19 / 0 / 11 / 0% / 39% | 2,3 / 2,8 / 15 / 0 / 7 / 0% / 34% |
-| distraído | 12,8 / 2,5 / 2,6 / 1,7 / 38 / 2% / 74% | 11,7 / 3,9 / 3,7 / 1,1 / 34 / 1% / 69% | 10,5 / 4,4 / 4,3 / 0,8 / 30 / 0% / 64% | 8,8 / 5,1 / 5,5 / 0,4 / 25 / 0% / 58% |
-| novato | 15,2 / 1,9 / 1,5 / 2,6 / 48 / 14% / 86% | 14,3 / 3,6 / 2,5 / 1,8 / 43 / 7% / 81% | 13,1 / 4,3 / 2,9 / 1,4 / 39 / 2% / 75% | 11,1 / 5,5 / 4,2 / 0,8 / 32 / 0% / 67% |
-| **médio** | 18,6 / 1,0 / 0,8 / 3,8 / 61 / **66%** / **97%** | 18,6 / 2,4 / 1,2 / 3,3 / 59 / **56%** / **96%** | 17,8 / 3,2 / 1,6 / 2,9 / 56 / **44%** / **94%** | 17,0 / 5,6 / 2,7 / 2,0 / 52 / **27%** / **90%** |
-| bom | 20,6 / 0,2 / 0,3 / 4,8 / 70 / 97% / 100% | 21,2 / 0,8 / 0,4 / 4,7 / 71 / 97% / 100% | 21,1 / 1,2 / 0,4 / 4,5 / 70 / 96% / 100% | 21,1 / 2,9 / 0,7 / 3,9 / 69 / 93% / 100% |
+| afobado | 13,9 / 8,9 / 37 / 0 / 6 / 0% / 33% | 12,9 / 8,9 / 37 / 0 / 4 / 0% / 30% | 13,4 / 7,9 / 37 / 0 / 3 / 0% / 28% | 7,5 / 7,8 / 40 / 0 / 1 / 0% / 26% |
+| aleatório | 5,5 / 4,3 / 27 / 0 / 2 / 0% / 27% | 4,6 / 4,0 / 27 / 0 / 2 / 0% / 27% | 4,1 / 4,1 / 28 / 0 / 1 / 0% / 27% | 3,2 / 3,9 / 29 / 0 / 1 / 0% / 26% |
+| **meio** | 4,5 / 5,7 / 18 / 0 / 2 / 0% / 27% | 4,1 / 5,7 / 21 / 0 / 1 / 0% / 27% | 4,0 / 5,7 / 21 / 0 / 1 / 0% / 26% | 3,7 / 5,7 / 25 / 0 / 1 / 0% / 26% |
+| distraído | 12,9 / 2,5 / 2,7 / 1,7 / 36 / 2% / 71% | 11,8 / 4,1 / 3,8 / 1,1 / 31 / 1% / 65% | 10,8 / 4,5 / 4,3 / 0,8 / 27 / 0% / 59% | 9,3 / 5,4 / 5,7 / 0,5 / 21 / 0% / 52% |
+| novato | 15,3 / 1,9 / 1,5 / 2,6 / 46 / 13% / 85% | 14,5 / 3,7 / 2,5 / 1,8 / 41 / 6% / 78% | 13,3 / 4,4 / 3,0 / 1,4 / 37 / 2% / 72% | 11,5 / 5,8 / 4,3 / 0,8 / 29 / 0% / 63% |
+| **médio** | 18,6 / 1,0 / 0,8 / 3,8 / 60 / **64%** / **96%** | 18,7 / 2,4 / 1,2 / 3,3 / 59 / **54%** / **95%** | 17,8 / 3,3 / 1,6 / 2,9 / 55 / **40%** / **92%** | 17,1 / 5,7 / 2,7 / 2,0 / 49 / **21%** / **87%** |
+| bom | 20,6 / 0,2 / 0,3 / 4,8 / 70 / 95% / 100% | 21,1 / 0,8 / 0,4 / 4,6 / 71 / 95% / 100% | 21,1 / 1,2 / 0,4 / 4,5 / 70 / 94% / 100% | 21,2 / 2,9 / 0,7 / 3,9 / 68 / 90% / 100% |
 | perfeito | 22,3 / 0 / 0 / 5,3 / 76 / 100% / 100% | 22,9 / 0 / 0 / 5,5 / 79 / 100% / 100% | 23,1 / 0 / 0 / 5,6 / 79 / 100% / 100% | 23,6 / 0 / 0 / 5,7 / 82 / 100% / 100% |
-(~22 a 28 brechas por partida; fintas que acontecem por partida: médio 1,4 no nível 0 e 2,6 no nível 5, das quais ele cai em 0,06 e 1,4.)
+(~22 a 28 brechas por partida; fintas que acontecem por partida: médio 1,5 no nível 0 e 2,6 no nível 5, das quais ele cai em 0,06 e 1,35.)
+
+**Antes do D5** (vermelho 0 ponto, 0,90 s), para comparar (300 partidas): médio 67% → 28% de META, 97% → 91% de nota; meio 46% → 35%;
+afobado 40% → 34%; aleatório 39% → 40%. **Vermelho −1 com 0,90 s** (pesa duas vezes): médio 64% → 21%; afobado 26% → 25%; meio 28% → 25%.
+Com 0,60 s o médio, o bom e o perfeito ficam iguais aos de 0,90 s (±1 ponto) e quem erra muito perde igual: escolhi o erro mais curto.
 
 Leitura:
-- **Clicar no meio não paga (critério do escopo):** o "meio" fica em **46% → 34%** do prêmio (o melhor de 400 partidas: 60%), **nunca bate a
-  meta**, e fica **abaixo do distraído**. Motivo: o centro da brecha anda pela barra toda e nunca repete o lugar (`min_shift`), então o meio
-  cai no vermelho em ~60% das vezes, e cada vermelho custa 0,9 s.
-- **Clicar a esmo também não:** o afobado (~200 cliques) faz 40% → 34%, abaixo do "meio". Quem espera a passagem boa ganha.
-- **A meta é o "VENCEU" do Choque:** o médio bate a meta em **66% → 27%** dos níveis 0 → 5 (Choque do Boxe, 7a2 §3.5: 77% → 37%; Aparador:
-  68% → 15%). Como o Aparador, paga um pouco mais de treino que o Choque ao médio (nota 97% → 90% contra 94% → 78%): o teto usa a nota
-  máxima nos dois e não muda (§8). Alavanca: `goal` 58 → 62 deixa o médio em 49% → 14% de meta.
+- **Clicar no meio não paga (critério do escopo):** o "meio" fica em **27% → 26%** do prêmio (praticamente o piso de quem não faz nada;
+  o melhor de 400 partidas: 44%), **nunca bate a meta** e faz ~1–2 pontos. Motivo: o centro da brecha anda pela barra toda e nunca repete
+  o lugar (`min_shift`), então o meio cai no vermelho em ~60% das vezes, e cada vermelho agora **devolve** o ponto que o jab tinha dado.
+- **Clicar a esmo também não:** afobado (~200 cliques) **33% → 26%**, aleatório **27% → 26%**: os dois ficam a **~55 pontos da meta**
+  (fazem 1 a 6). Quem espera a passagem boa ganha.
+- **A meta é o "VENCEU" do Choque:** o médio bate a meta em **64% → 21%** dos níveis 0 → 5 (Choque do Boxe, 7a2 §3.5: 77% → 37%; Aparador:
+  68% → 15%). Como o Aparador, paga um pouco mais de treino que o Choque ao médio (nota 96% → 87% contra 94% → 78%): o teto usa a nota
+  máxima nos dois e não muda (§8). Com o −1 do D5 o médio perde ~1–3 pontos por partida (66% → 64% no começo, 27% → 21% no Kid): **a meta 58 fica** (o médio continua
+  perto de 60% no começo). Alavancas: `goal` 55 → médio 73% → 32%; `goal` 62 → 45% → 11%.
 - **Os níveis pesam no lugar certo:** o perfeito faz o mesmo em todo nível (o ponteiro mais rápido dá mais passagens); quem erra o tempo
   sente o verde estreito e a finta (o médio cai em 1,4 fintas por partida no Kid).
 
@@ -161,11 +172,11 @@ Leitura:
 
 | Perfil | Nível | Verdes | Acertos (verdes + jabs) | ≥ 10 acertos | Aula no verde | 1º golpe (s depois do VAI) | Bloqueios | Pontos | META |
 |---|---|---|---|---|---|---|---|---|---|
-| **QA** | 0 / 2 / 5 | 19,1 / 20,2 / 20,2 | **19,3 / 21,0 / 23,3** | **100%** | **100%** | 0,82 / 0,75 / 0,66 | 0,0 | 65 / 68 / 66 | 98 / 98 / 93% |
-| novato | 0 / 5 | 14,6 / 13,4 | 15,6 / 18,5 | 99,5 / 99,9% | 92% | 0,82 / 0,69 | 1,0 / 1,9 | 46 / 41 | 10 / 2% |
-| médio | 0 / 5 | 16,9 / 17,3 | 17,3 / 21,0 | 99,9 / 100% | 95% | 0,82 / 0,66 | 0,7 / 1,0 | 55 / 55 | 50 / 39% |
-| distraído | 0 / 5 | 12,4 / 10,7 | 13,9 / 15,9 | 95,4 / 98,4% | 86% | 0,82 / 0,67 | 1,8 / 3,3 | 38 / 32 | 2 / 0% |
-Partidas seguintes, QA no nível 5: 25,9 acertos (20,4 verdes), 100% com ≥ 10. **Critério 1: cumpre com folga** (mínimo 10; o robô faz ~19–23).
+| **QA** | 0 / 2 / 5 | 19,1 / 20,2 / 20,2 | **19,3 / 21,0 / 23,4** | **100%** | **100%** | 0,82 / 0,75 / 0,66 | 0,0 | 65 / 68 / 66 | 98 / 98 / 93% |
+| novato | 0 / 5 | 14,6 / 13,5 | 15,7 / 18,7 | 99,5 / 100% | 92% | 0,82 / 0,69 | 1,0 / 1,9 | 46 / 39 | 10 / 2% |
+| médio | 0 / 5 | 17,0 / 17,4 | 17,4 / 21,0 | 100% | 95% | 0,82 / 0,66 | 0,7 / 1,0 | 55 / 54 | 46 / 37% |
+| distraído | 0 / 5 | 12,5 / 10,9 | 14,0 / 16,2 | 95,9 / 98,7% | 86% | 0,82 / 0,67 | 1,8 / 3,4 | 36 / 29 | 2 / 0% |
+Partidas seguintes, QA no nível 5: 26,0 acertos (20,5 verdes), 100% com ≥ 10. **Critério 1: cumpre com folga** (mínimo 10; o robô faz ~19–23).
 O QA não precisa da tabela inteira: basta "≥ 10 acertos em ≥ 95% de 1.000 partidas, nível 0 e 5, `primeira_vez` true" e "1º golpe ≤ 3 s
 depois do VAI".
 
@@ -243,7 +254,7 @@ Teste de save: um save da main de Boxe com `last = "spar"`, `streak = 2` abre e 
 |---|---|---|
 | `invite.kinds.medida` | `requires_art` true, `art` "boxing", `requires_milestone` "" | como `pads` |
 | `invite.draw.kinds.medida` | `weight` 1,0, `gives_warm` true, `slot` "train" | weight 0–100 |
-| `medida` | `countdown_s` 2; `rounds` 3; `round_s` 10; `break_s` 1,5; `goal` 58; `green_points` 2; `jab_points` 1; `direto_marks` 3; `direto_bonus` 6; `hit_s` 0,30; `jab_s` 0,30; `block_s` 0,90; `knockdown_s` 1,50; `yellow_pad` 0,07; `center_min` 0,22; `center_max` 0,78; `min_shift` 0,25; `width_min` 0,12; `width_max` 0,22; `gaps_drawn` 96 | tempos 0–120; rounds 1–9; goal 1–999; pontos 0–99; direto_marks 1–9; frações (pad, centros, shift, larguras) 0–1 com `center_min < center_max` e `width_min ≤ width_max`; gaps_drawn 1–999 |
+| `medida` | `countdown_s` 2; `rounds` 3; `round_s` 10; `break_s` 1,5; `goal` 58; `green_points` 2; `jab_points` 1; `direto_marks` 3; `direto_bonus` 6; `hit_s` 0,30; `jab_s` 0,30; `block_s` **0,60**; `block_penalty` **1** (D5); `knockdown_s` 1,50; `yellow_pad` 0,07; `center_min` 0,22; `center_max` 0,78; `min_shift` 0,25; `width_min` 0,12; `width_max` 0,22; `gaps_drawn` 96 | tempos 0–120; rounds 1–9; goal 1–999; pontos e `block_penalty` 0–99 (ausente = 0); direto_marks 1–9; frações (pad, centros, shift, larguras) 0–1 com `center_min < center_max` e `width_min ≤ width_max`; gaps_drawn 1–999 |
 | `medida.first_gap` | `center` 0,60; `width` 0,30 | 0–1 |
 | `medida.first_time` | `slow_mult` 1,25; `max_feints` 1 | slow 1–5; max_feints 0–99 |
 | `medida.feint` | `at` 0,30; `min_s` 0,25; `blink_s` 0,35 | at 0–1; tempos 0–10 |
@@ -260,7 +271,7 @@ Referência exata: classe `Medida` de `tools/sim/polimento2e_sim.py`. Passo fixo
   (`anterior` < 0 = sem anterior). Na criação já sai a 1ª brecha (à vista na contagem).
 - Estado: `fase` (`contagem|jogando|intervalo|fim`), `troca` (1..rounds), `relogio` (da troca), `t` (de jogo), `contagem`, `intervalo`,
   `p`, `dir` (±1), `momento` (`brecha|pausa|finta|queda`), `ate`, `indice` (brechas que já saíram), `b` {c, w, finta, fintou, c2},
-  `vista_desde`, `ultima_finta`, `fintas_marcadas`, `marcas`, `pontos`, `verdes`, `jabs`, `bloqueios`, `diretos`, `fintas`, `caiu_finta`,
+  `vista_desde`, `ultima_finta`, `fintas_marcadas`, `marcas`, `pontos`, `verdes`, `jabs`, `bloqueios`, `perdidos` (pontos tirados pelo vermelho), `diretos`, `fintas`, `caiu_finta`,
   `por_troca[]`, `fintas_troca[]`, `saiu`.
 - **Um passo** (nesta ordem):
   1. `fim` → nada. `contagem`: `contagem −= PASSO`; ≤ EPS → `jogando`. `intervalo`: `intervalo −= PASSO`; ≤ EPS → `jogando`. (Nos dois, sai.)
@@ -277,14 +288,15 @@ Referência exata: classe `Medida` de `tools/sim/polimento2e_sim.py`. Passo fixo
   `round_cfg` da troca **atual** (no fim de troca, a troca já foi somada: a brecha do intervalo usa a da troca nova).
 - **`bater() -> String`:** fora de `jogando`, ou `momento` em `pausa|queda` → `""`. Zona do ponteiro: `finta` → "fintou" (`bloqueios += 1`,
   `caiu_finta += 1`); `|p − c| ≤ w/2 + EPS` → verde; `≤ w/2 + yellow_pad + EPS` → amarelo; senão vermelho → "bloqueio" (`bloqueios += 1`).
-  Vermelho/finta: `marcas = 0`, `momento = pausa`, `ate = t + block_s`. Amarelo: `jabs += 1`, `marcas = 0`, `+jab_points`, pausa `jab_s`, "jab".
+  Vermelho/finta: `perda = min(block_penalty, pontos)`; `pontos −= perda`; `por_troca[troca − 1] −= perda`; `perdidos += perda`
+  (**piso em 0** no total); `marcas = 0`, `momento = pausa`, `ate = t + block_s`. Amarelo: `jabs += 1`, `marcas = 0`, `+jab_points`, pausa `jab_s`, "jab".
   Verde: `verdes += 1`; se `marcas ≥ direto_marks` → "direto": `diretos += 1`, `marcas = 0`, `+green_points + direto_bonus`, `momento = queda`,
   `ate = t + knockdown_s`; senão `marcas += 1`, `+green_points`, pausa `hit_s`, evento "carregou" se `marcas ≥ direto_marks`, senão "verde".
-  Pontos também em `por_troca[troca − 1]`. Guarda `ultimo_golpe = {zona, strike, pts, c}` (strike pelo §2.4) para a tela.
+  Pontos também em `por_troca[troca − 1]`. Guarda `ultimo_golpe = {zona, strike, pts (−1 ou 0 no vermelho), c}` (strike pelo §2.4) para a tela.
 - `sair()`: `fim` com `saiu = true` (vale na contagem). `venceu()` = `pontos ≥ goal`. `nota()` = §3. `acertos()` = `verdes + jabs`.
 - Leitura: `estado()` → `{fase, troca, trocas, relogio, restante (da troca), intervalo, contagem, ponteiro, dir, momento, brecha {c, w,
   amarelo = w/2 + yellow_pad}, piscando (momento == finta), marcas, marcas_max, carregado (marcas ≥ direto_marks), pontos, meta, por_troca,
-  verdes, jabs, bloqueios, diretos, fintas, caiu_finta, nivel, primeira_vez, aula (indice == 1 e momento == brecha), ultimo_golpe}`;
+  verdes, jabs, bloqueios, perdidos, diretos, fintas, caiu_finta, nivel, primeira_vez, aula (indice == 1 e momento == brecha), ultimo_golpe}`;
   `pegar_eventos()` → "brecha" | "verde" | "carregou" | "direto" | "jab" | "bloqueio" | "fintou" | "finta" | "reaparece" | "fim_troca" | "fim";
   `resultado()`.
 - A tela não testa lugar de clique: qualquer clique na área de jogo (fora do SAIR) chama `bater()`.
@@ -294,7 +306,7 @@ Referência exata: classe `Medida` de `tools/sim/polimento2e_sim.py`. Passo fixo
 - `convite_ir("medida")`: `MedidaLogica.new(gs.minigames.medida, nivel_treino(), gs._rng_treino, partidas_jogadas("medida") == 0)`;
   `info` com `countdown_s`, `rounds`, `round_s`, `goal`, `first_time`.
 - `treino_concluir`: `"medida"` → `_premio_medida(j)` = `_treino_e_aquecido` com `venceu = j.venceu()`; devolve `{kind "medida", pontos, meta,
-  verdes, jabs, bloqueios, diretos, fintas, caiu_finta, por_troca, nota, venceu, saiu, treino, atributos, fama 0, aquecido, aquecido_ja, sem_luta}`.
+  verdes, jabs, bloqueios, perdidos, diretos, fintas, caiu_finta, por_troca, nota, venceu, saiu, treino, atributos, fama 0, aquecido, aquecido_ja, sem_luta}`.
 - `minigames_data.gd`: `_bloco_medida` (faixas do §6.1). Mapa do código: acrescentar a P2e no fim de `docs/codigo/mapa.md`.
 
 ## 7. Casos exatos (para o Programador e o QA)
@@ -312,11 +324,14 @@ Saída completa: `polimento2e_sim.py casos`.
 | C2 | `bater()` no passo 50 | ignorado (contagem) |
 | C3 | `bater()` no 130 e no 131 | 130: p 0,545 = **verde** da aula (+2, marcas 1); 131: **ignorado** (pausa) |
 | C4 | `bater()` no 122 | p 0,400 = **amarelo** da aula (verde 0,45–0,75; amarelo 0,38–0,82): **jab**, +1 |
-| C5 | `bater()` no 105, 115 e 160 | 105: p 0,091 = **bloqueio**; 115: ignorado (bufando até t 1,00); 160: p 0,909 = **bloqueio** (a brecha nova é `(0,30 w0,20)` × 1,25 da troca 1: verde 0,175–0,425, amarelo até 0,495) |
+| C5 | `bater()` no 105, 115 e 160 | 105: p 0,091 = **bloqueio** (com 0 pontos: perde 0, piso); 115: ignorado (bufando até t 0,70); 160: p 0,909 = **bloqueio** (a brecha nova é `(0,30 w0,20)` × 1,25 da troca 1: verde 0,175–0,425, amarelo até 0,495) |
+| C6 | `bater()` no 130 e no 160 | 130: **verde** (pontos 2); 160: p 0,909 = **bloqueio**, **−1** → pontos **1**, `perdidos` 1, marcas 0 |
 | F1 | `seq_finta`, nada | a brecha da troca 2 (`c 0,40`, verde 0,32–0,48) sai no intervalo; ida sem finta (o ponteiro passa da marca 0,02 antes de 0,25 s de vista); na volta, **finta depois do passo 742** (p 0,7636 indo à esquerda, t 11,36); **reaparece depois do 760** em `c 0,75` (t 11,72) |
-| F2 | `seq_finta`, `bater()` no 743 ou no 750 | **"fintou"** (p 0,7636 / 0,6364, verde piscando): 0 ponto, `caiu_finta` 1 |
+| F2 | `seq_finta`, `bater()` no 743 ou no 750 | **"fintou"** (p 0,7636 / 0,6364, verde piscando): `caiu_finta` 1; pontos 0 (piso: não havia ponto para perder) |
 | F3 | `seq_finta`, `bater()` no 741 | **bloqueio** (p 0,80, um passo antes da finta: vermelho da brecha de 0,40); a finta não acontece (brecha trocada) |
 | F4 | `seq_finta`, `bater()` no 825 | **verde** (p 0,7273 no verde novo 0,67–0,83): +2 |
+| F6 | `seq_finta`, `bater()` no 825 e no 850 | 825: **verde** (2); 850: p 0,8182 = **bloqueio** −1 → **1 ponto** (troca 2: 1) |
+| F7 | `seq_finta`, `bater()` no 825 e no 870 | 825: verde (2); 870: p 0,4545 = **jab** (+1) → 3 pontos |
 | F5 | `seq_finta`, `bater()` no 790 | **bloqueio** (p 0,0909: o verde já mudou de lugar) |
 
 ### 7.2 Pontos e DIRETO (robô exato: clica no 1º passo com `|p − c| ≤ meio passo`, nunca na piscada; `#i k c resultado marcas pontos`)
@@ -348,6 +363,9 @@ Elegibilidade: Boxe → `[spar, medida, demo]`; Muay Thai → `[spar, pads, demo
 minigame, AQUECIDO sempre que pode) com o sorteio de vagas e o Na Medida no Boxe. No simulador o Na Medida é o Choque com o `max_seconds`
 dele (mesma conta, mesma META → AQUECIDO), como o Aparador na P2d. Só as 2 combinações do Boxe mudam (as outras 4 têm o sorteio idêntico),
 então rodei as duas, 4/s e 3/s, CENTRO 1/0, as 5 variantes, 24 jogadores por linha (saída completa no scratchpad da sessão, `teto_p2e_box.txt`).
+**Refeito com o D5 (vermelho −1, `block_s` 0,60), 24 jogadores, as mesmas 40 linhas: saída idêntica linha a linha à de antes**
+(`teto_p2e_box_d5.txt`). Esperado: o teto usa a nota máxima, e quem tira a nota máxima não cai no vermelho; a perda só baixa a nota de
+quem erra, então o D5 nunca sobe o teto.
 
 **Prova de que é a mesma corrida:** Boxe (as 2 combinações), 4/s, CENTRO 1, 4 jogadores, regra da P2d × regra da P2e: **tabelas idênticas
 quadro a quadro** (a vaga que sai é a mesma; o Na Medida no máximo paga igual ao Choque no máximo).
@@ -375,8 +393,8 @@ quadro a quadro** (a vaga que sai é a mesma; o Na Medida no máximo paga igual 
 | O quê | main | P2e |
 |---|---|---|
 | Convites de treino | todos Choque | metade Choque, metade Na Medida (a mesma quantidade) |
-| Treino por partida do jogador médio | Choque do Boxe: 94% → 78% do máximo | Na Medida: 97% → 90% |
-| Chance de AQUECIDO do médio | 77% → 37% | 66% → 27% |
+| Treino por partida do jogador médio | Choque do Boxe: 94% → 78% do máximo | Na Medida: 96% → 87% |
+| Chance de AQUECIDO do médio | 77% → 37% | 64% → 21% |
 | Save | — | `"medida"` em `open/last`, `minigames_played.medida` |
 | FAMA, Demonstração, pista do vulto, número de convites | — | **iguais** |
 
@@ -439,8 +457,8 @@ escolhem por índice determinístico, nunca pelo `_rng_fala`.
 | D1 | O que o DIRETO vale (a proposta dizia "derrubou = nota máxima") | **+6 pontos (8 no golpe) e 1,5 s de queda, a troca continua.** Nota máxima no 1º knockdown deixaria o minigame resolvido em ~4 golpes (o médio derruba ~4 vezes por partida) | derrubar = nota máxima e fim da partida |
 | D2 | Escala | **x2 com fundo próprio pintado em 320×180** (§10.1): o verbo é tempo, não mira; o knockdown precisa de espaço | x3 (plano fechado, como o Aparador): o parceiro sentado e o Osmar não cabem |
 | D3 | Rosto e local | **O sparring do Choque e o Osmar em todo local, um figurino, um fundo** (como a P2d) | figurino por local |
-| D4 | Meta 58 | **Manter** (médio 66% → 27% de AQUECIDO, perto do Choque do Boxe 77% → 37%) | `goal` 62: médio 49% → 14% |
-| D5 | Vermelho | **0 ponto e 0,9 s bufando**, sem descontar (é o que derruba o "meio" e o "afobado") | −1 ponto (pune duas vezes; o tom pede erro curto) |
+| D4 | Meta 58 | **Manter** (com o D5: médio 64% → 21% de AQUECIDO; Choque do Boxe 77% → 37%) | `goal` 55: médio 73% → 32%; `goal` 62: 45% → 11% |
+| D5 | Vermelho | **Resolvido (dono, 2026-12-06): perde 1 ponto, piso 0, zera o DIRETO, 0,60 s bufando** (a pausa encurtou para o erro não pesar duas vezes) | — |
 | D6 | Barra de vida do parceiro (a proposta citava) | **Não entra**: o "{n} DE {meta}" e o knockdown já contam a história; uma barra a mais no HUD de 640×360 aperta a tela | barra de vida que enche até a meta |
 | D7 | Controle | **Clique em qualquer lugar** (fora do SAIR) | também a barra de espaço (acessibilidade; fica para a tela de configurações, como as teclas do Aparador) |
 | D8 | "AQUECIDO JÁ GUARDADO" também no Choque (`warm_kept`, retoque citado na revisão da P2d) | **Entrar junto na P2e** se o UI/UX achar barato (só texto na janela de prêmio) | deixar para o próximo polimento |
@@ -448,11 +466,12 @@ escolhem por índice determinístico, nunca pelo `_rng_fala`.
 ## 13. Resumo
 - **Verbo:** clicar na hora certa. Ponteiro vai e volta (1,10 → 0,88 s de ponta a ponta pelo nível); verde = brecha (largura 0,12–0,22 ×
   nível, ao menos 0,25 longe da anterior), amarelo 0,07 de cada lado, resto vermelho. 3 trocas de 10 s + 1,5 s de intervalo: **35 s**.
-- **Pontos:** verde 2, jab 1, vermelho 0 (0,9 s bufando); 3 verdes seguidos carregam o **DIRETO** (8 pontos, knockdown de 1,5 s com a contagem
+- **Pontos:** verde 2, jab 1, vermelho **−1** (piso 0, 0,6 s bufando, zera o DIRETO); 3 verdes seguidos carregam o **DIRETO** (8 pontos, knockdown de 1,5 s com a contagem
   do Osmar). Finta: o verde pisca 0,35 s e muda (20% → 40% das brechas pelo nível; nunca na troca 1; **no máximo 1 na 1ª partida da vida**).
   Meta **58** = AQUECIDO.
 - **Critérios:** robô do QA faz **19–23 acertos** na 1ª partida (100% ≥ 10), acerta a aula em 100%, 1º golpe ~2,8 s depois de a tela abrir;
-  **quem clica sempre no meio fica em 46% → 34% do prêmio e nunca bate a meta**; afobado 40% → 34%.
+  **quem clica sempre no meio fica em 27% → 26% do prêmio (1–2 pontos) e nunca bate a meta**; afobado 33% → 26%, aleatório 27% → 26%;
+  médio: AQUECIDO em **64% → 21%** (meta 58 mantida), nota 96% → 87%.
 - **Prêmio e sorteio:** iguais à P2d. Na Medida divide a vaga do Choque com quem é do Boxe; para os outros o sorteio é **idêntico** à main;
   14,9 convites/h. **Save v13** sem campo novo; **foto de quem ignora: idêntica**. **Teto:** Boxe 6,4%, pior geral **8,4%** (o da P2c) com 24 jogadores, tudo junto. Cumpre sem corte.
 
