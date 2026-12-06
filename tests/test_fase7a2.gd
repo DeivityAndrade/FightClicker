@@ -35,6 +35,7 @@ func _novo(nome: String, arte: String = "", calendario: bool = false, garagem_sa
 	if not calendario:
 		gs.lutas.calendario["seconds_per_day"] = 0.0
 	gs.pular_abertura()
+	gs.minigames.medida = {}  # P2e: este teste é do Choque; o Na Medida (Boxe) tem o próprio teste (test_polimento2e.gd)
 	if arte != "":
 		gs.permanente["arts_unlocked"] = ["boxing", "bjj"]
 		gs.escolher_arte(arte)

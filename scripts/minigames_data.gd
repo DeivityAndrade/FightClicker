@@ -14,6 +14,7 @@ var ref_clicks_per_s := 3.0
 var spar: Dictionary = {}  # {} = Choque desligado
 var demo: Dictionary = {}  # P2c: {} = Demonstração desligada
 var pads: Dictionary = {}  # P2d: {} = Aparador desligado (Muay Thai)
+var medida: Dictionary = {}  # P2e: {} = Na Medida desligado (Boxe)
 var draw: Dictionary = {}  # P2c: regra do sorteio do convite (invite.draw)
 var black_cat: Dictionary = {}
 var avisos: Array[String] = []
@@ -43,6 +44,7 @@ func _ler(d: Dictionary) -> void:
 	spar = _bloco_choque(d.get("spar", null))
 	demo = _bloco_demo(d.get("demo", null))
 	pads = _bloco_pads(d.get("pads", null))
+	medida = _bloco_medida(d.get("medida", null))
 	draw = _bloco_sorteio(invite.get("draw_raw", null), invite.kinds)
 	var gc = d.get("black_cat_seed", {})
 	black_cat = gc if gc is Dictionary else {}
@@ -257,6 +259,72 @@ func _bloco_pads(v: Variant) -> Dictionary:
 	if lv.is_empty():
 		return {}
 	r["levels"] = lv
+	var rw = v.get("reward", null)
+	var rr := _numeros(rw, {"max_seconds": [0.0, 600.0], "floor": [0.0, 1.0]}) if rw is Dictionary else {}
+	if rr.is_empty():
+		return {}
+	r["reward"] = rr
+	return r
+
+
+## P2e: Na Medida (design §6.1). Campo faltando ou fora de regra desliga só o Na Medida.
+func _bloco_medida(v: Variant) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var r := _numeros(v, {"countdown_s": [0.0, 120.0], "rounds": [1.0, 9.0], "round_s": [0.0, 120.0], "break_s": [0.0, 120.0],
+		"goal": [1.0, 999.0], "green_points": [0.0, 99.0], "jab_points": [0.0, 99.0], "direto_marks": [1.0, 9.0],
+		"direto_bonus": [0.0, 99.0], "hit_s": [0.0, 120.0], "jab_s": [0.0, 120.0], "block_s": [0.0, 120.0],
+		"knockdown_s": [0.0, 120.0], "yellow_pad": [0.0, 1.0], "center_min": [0.0, 1.0], "center_max": [0.0, 1.0],
+		"min_shift": [0.0, 1.0], "width_min": [0.0, 1.0], "width_max": [0.0, 1.0], "gaps_drawn": [1.0, 999.0]})
+	if r.is_empty():
+		return {}
+	# block_penalty: ausente = 0 (D5)
+	var bp := _n(v, "block_penalty", 0.0, 99.0)
+	r["block_penalty"] = 0 if is_nan(bp) else int(bp)
+	for k in ["rounds", "goal", "green_points", "jab_points", "direto_marks", "direto_bonus", "gaps_drawn"]:
+		r[k] = int(r[k])
+	if r.center_min >= r.center_max:
+		avisos.append("minigames.json: medida.center_min precisa ser menor que center_max.")
+		return {}
+	if r.width_min > r.width_max:
+		avisos.append("minigames.json: medida.width_min precisa ser <= width_max.")
+		return {}
+	var fg = v.get("first_gap", null)
+	var fgn := _numeros(fg, {"center": [0.0, 1.0], "width": [0.0, 1.0]}) if fg is Dictionary else {}
+	var ft = v.get("first_time", null)
+	var ftn := _numeros(ft, {"slow_mult": [1.0, 5.0], "max_feints": [0.0, 99.0]}) if ft is Dictionary else {}
+	var fe = v.get("feint", null)
+	var fen := _numeros(fe, {"at": [0.0, 1.0], "min_s": [0.0, 10.0], "blink_s": [0.0, 10.0]}) if fe is Dictionary else {}
+	if fgn.is_empty() or ftn.is_empty() or fen.is_empty():
+		return {}
+	ftn["max_feints"] = int(ftn["max_feints"])
+	r["first_gap"] = fgn
+	r["first_time"] = ftn
+	r["feint"] = fen
+	# uma linha por troca, na ordem
+	var rcs = v.get("round_cfg", null)
+	if not (rcs is Array) or rcs.size() < int(r.rounds):
+		return {}
+	var rc: Array = []
+	for item in rcs:
+		if not (item is Dictionary) or typeof(item.get("feints", null)) != TYPE_BOOL:
+			return {}
+		var n := _numeros(item, {"width_mult": [0.1, 3.0], "sweep_mult": [0.1, 3.0]})
+		if n.is_empty():
+			return {}
+		n["feints"] = bool(item.feints)
+		rc.append(n)
+	r["round_cfg"] = rc
+	var lv := _niveis(v.get("levels", null), {"sweep_s": [0.1, 10.0], "width_mult": [0.1, 3.0], "feint_chance": [0.0, 1.0]})
+	if lv.is_empty():
+		return {}
+	r["levels"] = lv
+	# golpes só visuais: ids de moves.json (texto livre aqui)
+	var st = v.get("strikes", {})
+	var sd := {}
+	for k in ["green_low", "green_high", "jab", "direto"]:
+		sd[k] = str(st.get(k, "")) if st is Dictionary else ""
+	r["strikes"] = sd
 	var rw = v.get("reward", null)
 	var rr := _numeros(rw, {"max_seconds": [0.0, 600.0], "floor": [0.0, 1.0]}) if rw is Dictionary else {}
 	if rr.is_empty():
