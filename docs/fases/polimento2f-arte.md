@@ -56,7 +56,7 @@ Ids sem sufixo em `minigame_layout.pegada.pairs`: o jogo acrescenta a luva e `_d
 | `pegada_osmar_idle` | `minigame/pegada_osmar_idle.png` | 112x104, pivô (56,98) | 2 | 2, loop | Osmar **de joelhos**, de juiz, mão espalmada no tatame, olhando a dupla (virado à **direita**) |
 | `pegada_osmar_isso` | `minigame/pegada_osmar_isso.png` | 112x104 | 3 | 8 | "isso! bateu." na finalização: soco no ar, de joelhos. `head_anchor` = saída do balão |
 | `pegada_bar_track` | `minigame/pegada_bar_track.png` | 12x120 | 1 | — | A barra = **faixa preta de quimono** pendurada (costura clara, ponta vermelha). x2 = 24x240 |
-| `pegada_bar_band` | `minigame/pegada_bar_band.png` | 16x40, pivô (8,20) | 2 | — | A sua faixa = **nó de faixa branca** amarrado na corda. 0 solta, 1 **ENCAIXOU** (borda clara). **9-slice** `[0,7,0,7]` (esq, cima, dir, baixo): esticar só o meio até band_h |
+| `pegada_bar_band` | `minigame/pegada_bar_band.png` | 16x40, pivô (8,20) | 2 | — | A sua faixa = **faixa branca enrolada na corda**, o **nó** em cima e **duas pontas** caindo (B1: não é mais um cartão; o nó antigo parecia caveira). 0 solta, 1 **ENCAIXOU** (contorno de fora aceso). **9-slice** `[0,7,0,7]` (esq, cima, dir, baixo): esticar só o meio até band_h |
 | `pegada_bar_sleeve` | `minigame/pegada_bar_sleeve.png` | 14x12, pivô (7,5) | 2 | — | O encaixe = **manga azul** do quimono dele (punho branco, trama). 0 normal, 1 brilho |
 | `icon_pegada_16` | `assets/sprites/ui/icon_pegada_16.png` | 16x16 | 1 | — | Punho segurando a ponta de uma faixa branca (molde do `icon_aparador_16`) |
 

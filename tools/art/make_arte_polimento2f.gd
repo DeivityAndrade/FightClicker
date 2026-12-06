@@ -614,57 +614,69 @@ func gera_barra() -> Dictionary:
 		"Polimento 2f: a BARRA da Pegada = uma faixa preta de quimono pendurada na vertical (costura clara em zigue-zague, ponta "
 		+ "vermelha perto do pé). Desenhar x2 = 24x240 (minigame_layout.pegada.bar). 0 = pé, 1 = topo da parte útil (y 2..117 nativos)."})
 	var band := []
+	# B1 do QA (o nó antigo, no meio de um "cartão" branco, lia como CAVEIRA): agora não há cartão. A peça é a própria
+	# faixa com contorno na silhueta: o NÓ, mais largo que tudo, no 9-slice de CIMA (linhas 0-6, nunca estica), com uma prega
+	# cruzada em diagonal (tons claros, assimétrica: nenhum buraco escuro); embaixo dele, a VOLTA enrolada na corda (x 1-6) e
+	# as DUAS PONTAS caindo (x 10-11 e 13-14), com a corda preta aparecendo nos vãos. O MEIO (7-32, o que estica) só tem
+	# listras VERTICAIS (a costura da faixa): esticar só alonga a volta e as pontas. Embaixo (33-39): a volta termina e as
+	# pontas acabam em alturas diferentes, desfiadas.
+	var no := [
+		".KKKKKKKKKKKKKK.",   # 0
+		"KWWWWWWWWWWWWWcK",   # 1  o nó: volta da frente, luz em cima
+		"KWWWWccWWWWWWccK",   # 2  a prega cruzada desce da esquerda para a direita
+		"KcWWWWWccWWWWcgK",   # 3
+		"KgcWWWWWWccWWcgK",   # 4
+		".KgcWWWWWWWccgK.",   # 5  o nó afina embaixo
+		"KggggggK.KWcKWgK",   # 6  sombra do nó na volta; as pontas saem dele
+	]
+	var meio := "KWWcWWcK.KWcKWgK"   # 7..32: volta (2 costuras) | vão (corda) | ponta A | ponta B
+	var pe := [
+		"KWWcWWcK.KWcKWgK",   # 33
+		"KWWcWWcK.KWcKWgK",   # 34
+		"KccccccK.KWcKWgK",   # 35 dobra de baixo da volta
+		".KKKKKK..KWcKWgK",   # 36 a volta acaba
+		".........KWcKWKK",   # 37 a ponta B acaba (franja)
+		".........KWcK.K.",   # 38
+		"..........KK....",   # 39 franja da ponta A
+	]
+	var lg_no := {"W": "white", "c": "cream", "g": "g3", "K": "ink"}
 	for fi in 2:
 		var im: Image = L.blank(16, 40)
-		for y in range(1, 39):
-			for x in range(1, 15):
-				var cor := "cream" if x < 11 else "g3"
-				if x < 3:
-					cor = "white"
-				if y % 6 == 3 and x > 2 and x < 13:
-					cor = "g3"                                      # voltas do pano enrolado na corda
-				im.set_pixel(x, y, L.col(cor))
-		# o NÓ no meio (volta cruzada + as duas pontas caindo)
-		var no := [
-			"cccccccccccccc",
-			"...KKKKKKKK...",
-			"..KwwwwwwwwK..",
-			".KwwwcwwwwwwK.",
-			".KwwwwcwwwwwK.",
-			".KwwwwwcwwwwK.",
-			".KwwwwwwcwwwK.",
-			".KgwwwwwwcwgK.",
-			"..KggwwwwggK..",
-			"...KKwKKwKK...",
-			"....KwKKwK....",
-			"...KwwKKwwK...",
-			"...KwK..KwK...",
-			"....K....K....",
-			"cccccccccccccc",
-		]
-		for j in no.size():
-			for i in 14:
-				var ch: String = no[j][i]
-				if ch != ".":
-					im.set_pixel(1 + i, 13 + j, L.col({"K": "ink", "w": "white", "c": "g3", "g": "g3"}[ch]))
-		var borda := "ink" if fi == 0 else "y1"
 		for y in 40:
-			im.set_pixel(0, y, L.col(borda))
-			im.set_pixel(15, y, L.col(borda))
-		for x in 16:
-			im.set_pixel(x, 0, L.col(borda))
-			im.set_pixel(x, 39, L.col(borda))
-		if fi == 1:   # ENCAIXOU: borda clara dupla e cantos acesos (cor e textura diferentes da manga)
-			for y in range(1, 39):
-				im.set_pixel(1, y, L.col("y2"))
-				im.set_pixel(14, y, L.col("y2"))
+			var row: String = meio
+			if y <= 6:
+				row = no[y]
+			elif y >= 33:
+				row = pe[y - 33]
+			for i in 16:
+				var ch := row[i]
+				if ch != ".":
+					im.set_pixel(i, y, L.col(lg_no[ch]))
+		if fi == 1:   # ENCAIXOU: o contorno de FORA acende (amarelo claro); os de dentro (entre volta e pontas) continuam escuros
+			var acesa: Image = im.duplicate()
+			for y in 40:
+				for x in 16:
+					if im.get_pixel(x, y) != L.col("ink"):
+						continue
+					var fora := false
+					for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+						var qx: int = x + d.x
+						var qy: int = y + d.y
+						if qx < 0 or qy < 0 or qx >= 16 or qy >= 40 or im.get_pixel(qx, qy).a == 0.0:
+							fora = true
+					if fora:
+						acesa.set_pixel(x, y, L.col("y1"))
+			# e a luz de dentro do nó sobe um tom (brilho de "firme")
 			for x in range(1, 15):
-				im.set_pixel(x, 1, L.col("y2"))
-				im.set_pixel(x, 38, L.col("y2"))
+				if acesa.get_pixel(x, 1) == L.col("white"):
+					acesa.set_pixel(x, 1, L.col("y2"))
+			im = acesa
 		band.append(im)
 	P.strip(band).save_png(ASSETS + "minigame/pegada_bar_band.png")
+	no_antes_depois(no_caveira(), band)
 	reg("pegada_bar_band", "minigame/pegada_bar_band.png", 16, 40, 2, 0.0, [8, 20], {"scale": K, "nine_slice": [0, 7, 0, 7],
-		"note": "Polimento 2f: a SUA FAIXA na barra = um nó de faixa BRANCA amarrado na corda (pano com dobras + nó no meio). "
+		"note": "Polimento 2f: a SUA FAIXA na barra = uma faixa BRANCA enrolada na corda, o NÓ (volta cruzada) em cima e as duas "
+		+ "pontas caindo do lado direito (costura vertical; desfiadas embaixo). O nó fica no 9-slice de cima: esticar só alonga as pontas. "
 		+ "Quadro 0 = solta; 1 = ENCAIXOU (firme há grip_s: borda clara). Desenhar x2 (32 px de largura) centrada na barra; "
 		+ "altura = band_h x altura útil da barra: esticar só as linhas do meio (9-slice, 7 px nativos em cima e embaixo ficam). "
 		+ "Branca porque o jogo ainda não tem graduação; se um dia tiver, trocar white/cream pela cor da faixa."})
@@ -700,6 +712,83 @@ func gera_barra() -> Dictionary:
 		+ "trama). Quadro 0 = normal; 1 = brilho (dentro da sua faixa e encaixado). Pivô (7,5) = o ponto do encaixe; desenhar x2 "
 		+ "sobre a corda. Azul + trama (manga) x branco + nó (sua faixa): cor e textura diferentes (daltonismo)."})
 	return {"track": track, "band": band, "sleeve": manga}
+
+## O nó ANTIGO (o do B1, que parecia caveira), refeito só para a imagem de antes/depois. Não vai para o jogo.
+func no_caveira() -> Image:
+	var out: Image = L.blank(32, 40)
+	for fi in 2:
+		var im: Image = L.blank(16, 40)
+		for y in range(1, 39):
+			for x in range(1, 15):
+				var cor := "cream" if x < 11 else "g3"
+				if x < 3:
+					cor = "white"
+				if y % 6 == 3 and x > 2 and x < 13:
+					cor = "g3"
+				im.set_pixel(x, y, L.col(cor))
+		var no := ["cccccccccccccc", "...KKKKKKKK...", "..KwwwwwwwwK..", ".KwwwcwwwwwwK.", ".KwwwwcwwwwwK.", ".KwwwwwcwwwwK.",
+			".KwwwwwwcwwwK.", ".KgwwwwwwcwgK.", "..KggwwwwggK..", "...KKwKKwKK...", "....KwKKwK....", "...KwwKKwwK...",
+			"...KwK..KwK...", "....K....K....", "cccccccccccccc"]
+		for j in no.size():
+			for i in 14:
+				var ch: String = no[j][i]
+				if ch != ".":
+					im.set_pixel(1 + i, 13 + j, L.col({"K": "ink", "w": "white", "c": "g3", "g": "g3"}[ch]))
+		var borda := "ink" if fi == 0 else "y1"
+		for y in 40:
+			im.set_pixel(0, y, L.col(borda))
+			im.set_pixel(15, y, L.col(borda))
+		for x in 16:
+			im.set_pixel(x, 0, L.col(borda))
+			im.set_pixel(x, 39, L.col(borda))
+		if fi == 1:
+			for y in range(1, 39):
+				im.set_pixel(1, y, L.col("y2"))
+				im.set_pixel(14, y, L.col("y2"))
+			for x in range(1, 15):
+				im.set_pixel(x, 1, L.col("y2"))
+				im.set_pixel(x, 38, L.col("y2"))
+		L.blit(out, im, fi * 16, 0)
+	return out
+
+## 9-slice vertical do nó (margens 7 em cima e embaixo), altura nativa h
+func estica_no(b: Image, h: int) -> Image:
+	var col: Image = L.blank(16, h)
+	L.blit(col, b.get_region(Rect2i(0, 0, 16, 7)), 0, 0)
+	var mm: Image = b.get_region(Rect2i(0, 7, 16, 26))
+	mm.resize(16, h - 14, Image.INTERPOLATE_NEAREST)
+	L.blit(col, mm, 0, 7)
+	L.blit(col, b.get_region(Rect2i(0, 33, 16, 7)), 0, h - 7)
+	return col
+
+## B1 do QA: antes/depois do nó, x4, sobre um pedaço da corda: quadros 0 e 1 em 40 px e esticados em band_h do nível 0
+## (0,310) e do nível 5 (0,300) da barra de 232 px úteis na tela (= 36 e 35 px nativos).
+func no_antes_depois(antes: Image, band: Array) -> void:
+	var track: Image = Image.load_from_file(ASSETS + "minigame/pegada_bar_track.png")
+	track.convert(Image.FORMAT_RGBA8)
+	var k := 4
+	var alturas := [40, int(round(0.31 * 232.0 / K)), int(round(0.30 * 232.0 / K))]
+	var rot := ["40 PX", "NIVEL 0 (0,310)", "NIVEL 5 (0,300)"]
+	var W := 2 * (3 * 2 * (20 * k) + 40)
+	var H := 30 + 48 * k + 40
+	var out: Image = L.blank(W, H)
+	out.fill(L.col("d1"))
+	L.text(out, "POLIMENTO 2F - NO DA FAIXA (PEGADA_BAR_BAND): ANTES (B1: PARECIA CAVEIRA) X DEPOIS. QUADRO 0 E 1 (ENCAIXOU), X4", 6, 4, "white", 1)
+	var x := 8
+	for lado in 2:
+		L.text(out, "ANTES" if lado == 0 else "DEPOIS", x, 16, "y1" if lado == 1 else "r3", 1)
+		for a in 3:
+			for fi in 2:
+				var src: Image = antes.get_region(Rect2i(fi * 16, 0, 16, 40)) if lado == 0 else band[fi]
+				var no_img := estica_no(src, alturas[a])
+				var cel: Image = L.blank(20, 48)
+				L.blit(cel, track.get_region(Rect2i(0, 30, 12, 48)), 4, 0)
+				L.blit(cel, no_img, 2, (48 - alturas[a]) / 2)
+				L.blit(out, scaled(cel, k), x, 30)
+				x += 20 * k + 4
+			L.text(out, rot[a], x - 2 * (20 * k + 4), 30 + 48 * k + 4, "g3", 1)
+		x += 32
+	out.save_png(MOCK + "polimento2f_no_antes_depois.png")
 
 func icon_pegada() -> Image:
 	## punho fechado (pele) segurando a ponta de uma faixa branca que cai para baixo, no molde do icon_aparador_16

@@ -211707,7 +211707,7 @@
 				0,
 				7
 			],
-			"note": "Polimento 2f: a SUA FAIXA na barra = um nó de faixa BRANCA amarrado na corda (pano com dobras + nó no meio). Quadro 0 = solta; 1 = ENCAIXOU (firme há grip_s: borda clara). Desenhar x2 (32 px de largura) centrada na barra; altura = band_h x altura útil da barra: esticar só as linhas do meio (9-slice, 7 px nativos em cima e embaixo ficam). Branca porque o jogo ainda não tem graduação; se um dia tiver, trocar white/cream pela cor da faixa. Gerador: tools/art/make_arte_polimento2f.gd + poses_p2f.py + manifest_p2f.py.",
+			"note": "Polimento 2f: a SUA FAIXA na barra = uma faixa BRANCA enrolada na corda, o NÓ (volta cruzada) em cima e as duas pontas caindo do lado direito (costura vertical; desfiadas embaixo). O nó fica no 9-slice de cima: esticar só alonga as pontas. Quadro 0 = solta; 1 = ENCAIXOU (firme há grip_s: borda clara). Desenhar x2 (32 px de largura) centrada na barra; altura = band_h x altura útil da barra: esticar só as linhas do meio (9-slice, 7 px nativos em cima e embaixo ficam). Branca porque o jogo ainda não tem graduação; se um dia tiver, trocar white/cream pela cor da faixa. Gerador: tools/art/make_arte_polimento2f.gd + poses_p2f.py + manifest_p2f.py.",
 			"pivot": [
 				8,
 				20
