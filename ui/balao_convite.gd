@@ -2,7 +2,7 @@ class_name BalaoConvite
 extends Control
 ## Fase 7a2: balão do convite do seu Osmar ("depois do expediente tem sparring. vem?") com o botão IR.
 ## É o `ui_balloon` de sempre com a plaquinha dourada do Osmar e o botão `ui_invite_go` à direita do texto, na 2ª linha.
-## P2c: o ícone do minigame (icon_spar_16 / icon_aparador_16 / icon_demo_16) fica à esquerda do IR, para o jogador saber o que vem antes de ler. Linhas longas
+## P2c: o ícone do minigame (icon_spar_16 / icon_aparador_16 / icon_medida_16 / icon_demo_16) fica à esquerda do IR, para o jogador saber o que vem antes de ler. Linhas longas
 ## quebram nos espaços (o balão cresce para baixo) e nenhuma linha invade a coluna do ícone e do botão.
 ## Pequeno e quieto: aparece e some de uma vez (sem fade chamativo), nunca cobre a zona do alvo nem a cabeça de outro personagem.
 ## Só desenho: quem decide quando ele existe é o GameState (`convite_visivel()`); o clique em IR vira `ir_pedido`.

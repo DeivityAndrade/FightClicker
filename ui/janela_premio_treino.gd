@@ -19,6 +19,8 @@ func abrir_com(premio: Dictionary, meta: int = 11) -> void:
 		_montar_choque(premio)
 	elif tipo == "pads":
 		_montar_pads(premio)
+	elif tipo == "medida":
+		_montar_medida(premio)
 	else:
 		_montar_demo(premio, meta)
 	animar_entrada()
@@ -54,7 +56,7 @@ func _montar_choque(p: Dictionary) -> void:
 			cor = UiTema.G3
 	var attrs: Dictionary = p.get("atributos", {})
 	var linhas_attr := maxi(1, attrs.size())
-	var warm := bool(p.get("aquecido", false)) or bool(p.get("sem_luta", false))
+	var warm := bool(p.get("aquecido", false)) or bool(p.get("sem_luta", false)) or bool(p.get("aquecido_ja", false))  # D8 (P2e): "já guardado" também no Choque
 	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 9.0 + 20.0 * float(linhas_attr) + 8.0 + (24.0 if warm else 0.0) + 8.0 + 28.0 + 12.0
 	var y := _moldura(altura, variante, titulo, cor, 2)
 	# Subtítulo: o nome do treino (CHOQUE) e o placar.
@@ -81,16 +83,7 @@ func _montar_choque(p: Dictionary) -> void:
 		y += 20.0
 	y += 8.0
 	if warm:
-		divisor(188, y - 4.0, 264)
-		var texto := UiTema.txt("spar_warm_gain", "AQUECIDO PARA A PRÓXIMA LUTA")
-		var icone := "icon_warm_16"
-		var cor_w := UiTema.Y1
-		if not bool(p.get("aquecido", false)):
-			texto = UiTema.txt("spar_warm_none", "SEM LUTA MARCADA")
-			icone = ""
-			cor_w = UiTema.G2
-		_linha_icone_centrada(icone, texto, cor_w, y, 16.0)
-		y += 24.0
+		y = _linha_aquecido(p, y)
 	_botao_voltar(y + 8.0)
 
 
@@ -135,22 +128,76 @@ func _montar_pads(p: Dictionary) -> void:
 		y += 20.0
 	y += 8.0
 	if warm:
-		divisor(188, y - 4.0, 264)
-		var texto := UiTema.txt("spar_warm_gain", "AQUECIDO PARA A PRÓXIMA LUTA")
-		var cor_w := UiTema.Y1
-		var apagado := false
-		if not novo and sem_luta:
-			texto = UiTema.txt("spar_warm_none", "SEM LUTA MARCADA")
-			cor_w = UiTema.G2
-		elif not novo:
-			texto = UiTema.txt("pads_warm_kept", "AQUECIDO JÁ GUARDADO")
-			cor_w = UiTema.G2
-			apagado = true
-		var linha := _linha_icone_centrada("" if (not novo and sem_luta) else "icon_warm_16", texto, cor_w, y, 16.0)
-		if apagado and linha.get_child_count() > 1:
-			(linha.get_child(0) as CanvasItem).modulate = Color(1, 1, 1, 0.45)  # o ícone do AQUECIDO apagado: já estava guardado
-		y += 24.0
+		y = _linha_aquecido(p, y)
 	_botao_voltar(y + 8.0)
+
+
+## P2e: Na Medida. Título pela partida (NA MEDIDA na meta, O PARCEIRO NEM SUOU com 0 pontos), "PONTOS n, NA MEDIDA v, DIRETOS d", os ganhos e
+## a linha do AQUECIDO (novo, sem luta marcada ou já guardado: o mesmo AQUECIDO do Choque, que não acumula).
+func _montar_medida(p: Dictionary) -> void:
+	var venceu := bool(p.get("venceu", false))
+	var titulo := UiTema.txt("medida_reward_title", "TROCAS EM DIA")
+	var variante := "neutral"
+	var cor := UiTema.WHITE
+	if venceu:
+		titulo = UiTema.txt("medida_reward_title_meta", "NA MEDIDA")
+		variante = "victory"
+		cor = UiTema.Y2
+	elif int(p.get("pontos", 0)) == 0:
+		titulo = UiTema.txt("medida_reward_title_zero", "O PARCEIRO NEM SUOU")
+		cor = UiTema.G3
+	var attrs: Dictionary = p.get("atributos", {})
+	var linhas_attr := maxi(1, attrs.size())
+	var warm := bool(p.get("aquecido", false)) or bool(p.get("sem_luta", false)) or bool(p.get("aquecido_ja", false))
+	var altura := 36.0 + 12.0 + 12.0 + 8.0 + 9.0 + 20.0 * float(linhas_attr) + 8.0 + (24.0 if warm else 0.0) + 8.0 + 28.0 + 12.0
+	var y := _moldura(altura, variante, titulo, cor, 2)
+	rotulo_c(UiTema.txt("medida_name", "NA MEDIDA"), UiTema.CREAM, y)
+	y += 12.0
+	rotulo_c(UiTema.txt("medida_result_line", "PONTOS {n}, NA MEDIDA {v}, DIRETOS {d}", {"n": int(p.get("pontos", 0)), "v": int(p.get("verdes", 0)), "d": int(p.get("diretos", 0))}), UiTema.WHITE, y)
+	y += 12.0
+	y = _ganhos(attrs, y)
+	if warm:
+		y = _linha_aquecido(p, y)
+	_botao_voltar(y + 8.0)
+
+
+## Divisor e os ganhos grandes (escala 2), um por atributo da divisão do aparelho da arte; devolve o y depois deles.
+func _ganhos(attrs: Dictionary, y: float) -> float:
+	divisor(188, y, 264)
+	y += 8.0
+	var n_lin := 0
+	for id in ["strength", "agility", "endurance"]:
+		if not attrs.has(id):
+			continue
+		_linha_ganho("icon_" + id, UiTema.txt("spar_reward_attr", "+{n} {atributo}", {"n": NumberFormat.fmt(float(attrs[id]), NumberFormat.TRUNCAR),
+			"atributo": str(GameState.dados.atributo_info(id).get("name", id))}), UiTema.cor_atributo(id), y)
+		y += 20.0
+		n_lin += 1
+	if n_lin == 0:
+		rotulo_c("+0", UiTema.G2, y)
+		y += 20.0
+	return y + 8.0
+
+
+## A linha do AQUECIDO (novo, sem luta marcada ou já guardado: apagado, "AQUECIDO JÁ GUARDADO"); devolve o y depois dela.
+func _linha_aquecido(p: Dictionary, y: float) -> float:
+	var novo := bool(p.get("aquecido", false))
+	var sem_luta := bool(p.get("sem_luta", false))
+	divisor(188, y - 4.0, 264)
+	var texto := UiTema.txt("spar_warm_gain", "AQUECIDO PARA A PRÓXIMA LUTA")
+	var cor_w := UiTema.Y1
+	var apagado := false
+	if not novo and sem_luta:
+		texto = UiTema.txt("spar_warm_none", "SEM LUTA MARCADA")
+		cor_w = UiTema.G2
+	elif not novo:
+		texto = UiTema.txt("warm_kept", "AQUECIDO JÁ GUARDADO")
+		cor_w = UiTema.G2
+		apagado = true
+	var linha := _linha_icone_centrada("" if (not novo and sem_luta) else "icon_warm_16", texto, cor_w, y, 16.0)
+	if apagado and linha.get_child_count() > 1:
+		(linha.get_child(0) as CanvasItem).modulate = Color(1, 1, 1, 0.45)  # o ícone do AQUECIDO apagado: já estava guardado
+	return y + 24.0
 
 
 func _montar_demo(p: Dictionary, _meta: int) -> void:

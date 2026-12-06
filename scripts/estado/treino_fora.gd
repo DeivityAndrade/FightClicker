@@ -126,6 +126,8 @@ func _bloco_do(kind: String) -> Dictionary:
 			return gs.minigames.demo
 		"pads":
 			return gs.minigames.pads
+		"medida":
+			return gs.minigames.medida
 	return {}
 
 
@@ -292,7 +294,7 @@ func atualizar_visivel() -> void:
 		gs.convite_mudou.emit(v)
 
 
-## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "demo".
+## Tipo do convite que a UI deve desenhar agora ("" = nenhum balão): "spar" | "pads" | "medida" | "demo".
 func convite_visivel() -> String:
 	if gs.minigames == null or gs.minigames.vazio or str(gs.convite.open) == "" or gs.treino_fora != "":
 		return ""
@@ -345,6 +347,17 @@ func convite_ir() -> Dictionary:
 		for t in P.targets:
 			alvos.append({"id": t.id, "strike": t.strike, "radius_px": t.radius_px})
 		info["targets"] = alvos
+	elif kind == "medida":  # P2e: Na Medida (Boxe)
+		var Md: Dictionary = gs.minigames.medida
+		var prim_m := partidas_jogadas("medida") == 0
+		gs._treino_jogo = MedidaLogica.new(Md, nivel_treino(), gs._rng_treino, prim_m)
+		info["variant"] = "medida"
+		info["countdown_s"] = Md.countdown_s
+		info["rounds"] = Md.rounds
+		info["round_s"] = Md.round_s
+		info["duration_s"] = float(Md.rounds) * float(Md.round_s)
+		info["goal"] = Md.goal
+		info["first_time"] = prim_m
 	else:
 		var primeira := partidas_jogadas("demo") == 0  # a 1ª partida da vida é 25% mais lenta
 		gs._treino_jogo = DemoLogica.new(gs.minigames.demo, nivel_treino(), gs._rng_treino, primeira)
@@ -400,6 +413,8 @@ func treino_concluir() -> Dictionary:
 			p = _premio_spar(j)
 		"pads":
 			p = _premio_pads(j)
+		"medida":
+			p = _premio_medida(j)
 		_:
 			p = _premio_demo(j)
 	_contar_partida(gs.treino_fora)
@@ -422,6 +437,15 @@ func _premio_pads(j: AparadorLogica) -> Dictionary:
 		"perdidos": j.perdidos, "ouros": j.ouros, "rodados": j.rodados, "melhor": j.melhor, "nota": j.nota(), "venceu": j.venceu(),
 		"saiu": j.saiu, "treino": b.treino, "atributos": b.atributos, "fama": 0, "aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja,
 		"sem_luta": b.sem_luta}
+
+
+## P2e: prêmio do Na Medida, igual ao do Choque e do Aparador.
+func _premio_medida(j: MedidaLogica) -> Dictionary:
+	var b := _treino_e_aquecido(float(gs.minigames.medida.reward.max_seconds), j.nota(), j.venceu())
+	return {"kind": "medida", "pontos": j.pontos, "meta": int(gs.minigames.medida.goal), "verdes": j.verdes, "jabs": j.jabs,
+		"bloqueios": j.bloqueios, "perdidos": j.perdidos, "diretos": j.diretos, "fintas": j.fintas, "caiu_finta": j.caiu_finta,
+		"por_troca": j.por_troca.duplicate(), "nota": j.nota(), "venceu": j.venceu(), "saiu": j.saiu, "treino": b.treino,
+		"atributos": b.atributos, "fama": 0, "aquecido": b.aquecido, "aquecido_ja": b.aquecido_ja, "sem_luta": b.sem_luta}
 
 
 ## Treino = max_seconds x referência x nota (pela divisão do aparelho da arte) e o AQUECIDO de quem bateu a meta.

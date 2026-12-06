@@ -482,7 +482,7 @@ func _teste_elegibilidade_e_convites() -> void:
 	_liberar(g)
 	for arte in ["boxing", "bjj"]:
 		var h := _novo("p2d_eleg_" + arte, arte)
-		checar_igual(_elegiveis(h), ["spar", "demo"], arte + ": sem Aparador")
+		checar_igual(_elegiveis(h), ["spar", "medida", "demo"] if arte == "boxing" else ["spar", "demo"], arte + ": sem Aparador (o Boxe tem o Na Medida, P2e)")
 		var rb := _abrir_n(h, 12)
 		checar(not ("pads" in rb[0]), arte + ": nunca recebe o convite do Aparador")
 		if arte == "boxing":

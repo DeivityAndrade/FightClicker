@@ -15,9 +15,10 @@
 		"kinds": {
 			"spar":   { "requires_art": true,  "requires_milestone": "" },
 			"pads":   { "requires_art": true,  "art": "muay_thai", "requires_milestone": "" },
+			"medida": { "requires_art": true,  "art": "boxing", "requires_milestone": "" },
 			"demo":   { "requires_art": false, "requires_milestone": "garage_saved" }
 		},
-		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, minigames das artes (P2d: pads), demo. art (opcional, P2d) = só quem tem esta arte (arte_id igual).",
+		"_doc_kinds": "A Panfletagem saiu na P2c (virou demo). Ordem da lista do sorteio: spar, minigames das artes (P2d: pads; P2e: medida), demo. art (opcional, P2d) = só quem tem esta arte (arte_id igual).",
 		"draw": {
 			"_doc": "Sorteio do convite, entre os elegíveis na ordem de kinds. 1) O último oferecido já saiu max_repeat vezes seguidas: sai da lista, se sobrar alguém. 2) AQUECIDO guardado e warm_excludes: sai quem dá AQUECIDO (gives_warm), se sobrar alguém. 3) Um só: esse. Senão peso = weight, e o último oferecido vale weight x last_mult. 4) u = randf() de um RandomNumberGenerator com seed = seed_a x número da campanha + seed_b x convites já oferecidos nesta campanha + seed_c (não usa nenhum sorteio do jogo). Escolhe o 1º da lista cuja soma acumulada dos pesos passa u x total. P2d (polimento2d-design.md §4): VAGAS. Quem tem slot divide a vaga com os outros do mesmo slot. 1) usa a vaga do último (todos os ids dela) e seguidos = vezes seguidas que a VAGA saiu; 3) o sorteio escolhe a VAGA (peso = slots[s].weight; sem slot = o weight do próprio id; a vaga do último x last_mult) e, com o mesmo u (a posição dentro do pedaço da vaga), o id dentro dela (peso = weight do id; o próprio último x last_mult). Sem o minigame da arte o sorteio é idêntico ao da P2c.",
 			"last_mult": 0.5,
@@ -32,6 +33,7 @@
 			"kinds": {
 				"spar": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"pads": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
+				"medida": { "weight": 1.0, "gives_warm": true,  "slot": "train" },
 				"demo": { "weight": 1.0, "gives_warm": false }
 			}
 		}
@@ -124,6 +126,58 @@
 		],
 		"reward": {
 			"_doc": "Igual ao Choque: treino = max_seconds x produção de referência x (floor + (1 - floor) x min(1, pontos / goal)), pela divisão do aparelho da arte. Pontos >= goal = META: guarda o AQUECIDO do Choque (spar.warm; não soma, 1 por luta). SAIR conta o que já fez.",
+			"max_seconds": 20.0,
+			"floor": 0.25
+		}
+	},
+
+	"medida": {
+		"_doc": "Polimento 2e (docs/fases/polimento2e-design.md §2). NA MEDIDA (Boxe): 3 trocas de round_s com break_s de intervalo. O ponteiro vai e volta na barra (0 a 1; sweep_s = segundos de uma ponta à outra). A brecha (verde) tem centro c e largura w; amarelo = yellow_pad de cada lado do verde; o resto é vermelho. Clique no verde = soco limpo (green_points) e marca 1; com direto_marks marcas, o PRÓXIMO verde é o DIRETO (green_points + direto_bonus; knockdown: knockdown_s sem poder bater, o relógio da troca corre). Amarelo = jab (jab_points), zera as marcas. Vermelho (e clicar no verde piscando da finta) = ele bloqueia e devolve: perde block_penalty ponto (o total nunca fica abaixo de 0), zera as marcas, block_s sem poder bater (decisão do dono D5, 2026-12-06). Finta: o verde pisca blink_s (clicar nesse tempo = vermelho) e muda de lugar. Depois de cada golpe sai uma brecha nova.",
+		"countdown_s": 2.0,
+		"rounds": 3,
+		"round_s": 10.0,
+		"break_s": 1.5,
+		"goal": 58,
+		"green_points": 2,
+		"jab_points": 1,
+		"direto_marks": 3,
+		"direto_bonus": 6,
+		"hit_s": 0.30,
+		"jab_s": 0.30,
+		"block_s": 0.60,
+		"block_penalty": 1,
+		"knockdown_s": 1.50,
+		"yellow_pad": 0.07,
+		"center_min": 0.22,
+		"center_max": 0.78,
+		"min_shift": 0.25,
+		"width_min": 0.12,
+		"width_max": 0.22,
+		"gaps_drawn": 96,
+		"_doc_first_gap": "A 1ª brecha de toda partida (a aula): fixa, larga, sem finta, já visível parada na contagem. Largura absoluta (sem os multiplicadores).",
+		"first_gap": { "center": 0.60, "width": 0.30 },
+		"first_time": { "slow_mult": 1.25, "max_feints": 1 },
+		"_doc_feint": "Brecha com finta (sorteada pelo feint_chance do nível; nunca a 1ª, nunca duas seguidas, só nas trocas com feints true): quando o ponteiro vem na direção dela, a menos de at da borda do verde, e ela já está à vista há min_s, o verde pisca blink_s e reaparece em outro centro (sorteado na criação).",
+		"feint": { "at": 0.30, "min_s": 0.25, "blink_s": 0.35 },
+		"_doc_round_cfg": "Uma linha por troca, na ordem. width_mult multiplica a largura do verde; sweep_mult multiplica sweep_s (menor = mais rápido); feints = pode ter finta nesta troca.",
+		"round_cfg": [
+			{ "width_mult": 1.25, "sweep_mult": 1.00, "feints": false },
+			{ "width_mult": 1.00, "sweep_mult": 1.00, "feints": true },
+			{ "width_mult": 1.00, "sweep_mult": 0.92, "feints": true }
+		],
+		"_doc_levels": "Nível = índice da escada (como os outros). sweep_s: segundos do ponteiro de uma ponta à outra; width_mult: multiplica a largura do verde; feint_chance: chance de a brecha ter finta.",
+		"levels": [
+			{ "sweep_s": 1.10, "width_mult": 1.00, "feint_chance": 0.20 },
+			{ "sweep_s": 1.05, "width_mult": 0.92, "feint_chance": 0.24 },
+			{ "sweep_s": 1.00, "width_mult": 0.85, "feint_chance": 0.28 },
+			{ "sweep_s": 0.96, "width_mult": 0.78, "feint_chance": 0.32 },
+			{ "sweep_s": 0.92, "width_mult": 0.72, "feint_chance": 0.36 },
+			{ "sweep_s": 0.88, "width_mult": 0.66, "feint_chance": 0.40 }
+		],
+		"_doc_strikes": "Só visual: golpe que o lutador solta. Verde com c < 0,5 = green_low; c >= 0,5 = green_high. Ids de data/moves.json.",
+		"strikes": { "green_low": "body_shot", "green_high": "hook", "jab": "jab", "direto": "heavy" },
+		"reward": {
+			"_doc": "Igual ao Choque e ao Aparador: treino = max_seconds x produção de referência x (floor + (1 - floor) x min(1, pontos / goal)), pela divisão do aparelho da arte (Boxe = pera). Pontos >= goal = META: guarda o AQUECIDO do Choque (spar.warm; não soma, 1 por luta). SAIR conta o que já fez.",
 			"max_seconds": 20.0,
 			"floor": 0.25
 		}
