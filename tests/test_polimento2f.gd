@@ -151,6 +151,19 @@ func _teste_dados() -> void:
 	escrever(tmp, JSON.stringify(d))
 	r = MinigamesData.carregar(tmp)
 	checar(not r.pegada.is_empty() and r.pegada.fill_s > 0.0, "fill_s nunca é 0")
+	# B6: tempos absurdos voltam ao padrão (não viram 0 nem 120 s)
+	d = JSON.parse_string(FileAccess.get_file_as_string(MinigamesData.CAMINHO))
+	d.pegada.round_s = 0.0
+	d.pegada.countdown_s = 1.0e9
+	d.pegada.break_s = -3.0
+	escrever(tmp, JSON.stringify(d))
+	r = MinigamesData.carregar(tmp)
+	checar(not r.pegada.is_empty() and r.pegada.round_s == 12.0 and r.pegada.countdown_s == 2.0 and r.pegada.break_s == 1.5, "B6: round_s 0, countdown 1e9 e break negativo voltam ao padrão")
+	d.pegada.round_s = 30.0
+	d.pegada.countdown_s = 3.0
+	escrever(tmp, JSON.stringify(d))
+	r = MinigamesData.carregar(tmp)
+	checar(r.pegada.round_s == 30.0 and r.pegada.countdown_s == 3.0, "B6: valores razoáveis são mantidos")
 	d = JSON.parse_string(FileAccess.get_file_as_string(MinigamesData.CAMINHO))
 	d.erase("pegada")
 	escrever(tmp, JSON.stringify(d))

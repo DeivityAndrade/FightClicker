@@ -349,6 +349,13 @@ func _bloco_pegada(v: Variant) -> Dictionary:
 	for k in ["rounds", "wins_needed", "goal", "positions", "moves_drawn"]:
 		r[k] = int(r[k])
 	r["wins_needed"] = clampi(int(r.wins_needed), 1, int(r.rounds))
+	# B6: valor fora do razoável (olhando o número cru, antes do recorte) volta ao padrão do design
+	for par in [["round_s", 12.0, 1.0, 120.0], ["countdown_s", 2.0, 0.0, 10.0], ["break_s", 1.5, 0.0, 10.0]]:
+		var cru = v.get(par[0], null)
+		var x := float(cru)
+		if x < float(par[2]) or x > float(par[3]):
+			avisos.append("minigames.json: pegada.%s fora de %s a %s: usando %s." % [par[0], par[2], par[3], par[1]])
+			r[par[0]] = float(par[1])
 	if r.m_min >= r.m_max:
 		avisos.append("minigames.json: pegada.m_min precisa ser menor que m_max.")
 		return {}

@@ -609,7 +609,15 @@ def sec_casos():
         k += 1
     print("  T2 (segura do passo 100 ao 129) depois do passo k: (pe da faixa, vel, encaixe, barra, estado do encaixe): %s" % pos)
     roteiro("C1 nada", [], mostrar=8)
-    roteiro("C2 segura sempre", [(0, 99999)], mostrar=8)
+    roteiro("C2 segurar(true) uma vez antes do passo 0 (a rodada nova zera: rodada 2 solta)", [(0, 99999)], mostrar=8)
+    j = Pegada(0, seq_casos())
+    k = 0
+    while j.fase != "fim":
+        j.segurar(True)                       # C2b: segura de verdade (antes de todo passo, inclusive depois do intervalo)
+        j.passo1()
+        k += 1
+    print("- C2b segurar(true) antes de todo passo: rodadas %d x %d, raspadas %d, nota %.4f, passos %d" % (
+        j.vitorias, j.derrotas, j.raspadas, j.nota(), k))
     roteiro("C3 segura 100-111, depois nada", [(100, 112)], mostrar=6)
     rastreio("R1 rastreio exato, nivel 0")
     rastreio("R2 rastreio exato, nivel 5", nivel=5)
