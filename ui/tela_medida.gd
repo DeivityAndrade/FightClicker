@@ -11,7 +11,6 @@ extends TelaTreino
 const ESCALA := 2.0
 const BARRA := Rect2(128, 292, 384, 40)  # controle da barra: a barra de 20 px fica em y 304 (local 12), a luva do ponteiro sobe até y 292
 const ANCORA_TEXTO := Vector2(412, 90)  # centro dos textos do golpe: ao lado da cabeça do parceiro, nunca sobre o rosto
-const TAP_FRAME := 3  # quadro do tapinha no spar_partner_box_block_tap (o manifest traz hit_frame 0; a nota da arte diz 3)
 const COR_MENOS := Color("c08078")  # o "-1": cinza-avermelhado, nunca verde, nunca grande
 const ROSTO_LUTADOR := Rect2(244, 112, 60, 60)  # para a conferência: nenhum texto do mundo cobre estes rostos
 const ROSTO_PARCEIRO := Rect2(332, 112, 56, 60)
@@ -380,9 +379,9 @@ func _atualizar(e: Dictionary, delta: float) -> void:
 	var chave_selo := "1" if carregado else "0"
 	if chave_selo != _selo_texto:
 		_selo_texto = chave_selo
-		UiTema.pintar(_selo, UiTema.R1 if carregado else UiTema.G1)  # no papel claro do cartão: aceso = vermelho escuro; apagado = cinza
+		UiTema.pintar(_selo, UiTema.R1)  # no papel claro do cartão: vermelho escuro
+		_selo.visible = carregado  # o texto só existe quando o DIRETO está carregado; antes, o cartão fica vazio
 		_selo_cartao.modulate = Color(1.0, 0.88, 0.6) if carregado else Color.WHITE  # o cartão esquenta: DIRETO CARREGADO acende
-		_selo.set_meta("ui_desabilitado", not carregado)  # apagado de propósito: fora da regra de contraste
 	# Frase: na contagem e, na 1ª partida da vida, até o 1º golpe ou o fim da troca 1.
 	if int(e.verdes) + int(e.jabs) + int(e.bloqueios) > 0 or fase == "intervalo" or fase == "fim":
 		_dica_pronta = true
@@ -607,7 +606,7 @@ func _ao_erro(e: Dictionary, fintou: bool) -> void:
 				_tocar_loop(_parc, ri, 8.0)
 				return
 		_acao_parc = false)
-	_agendar(float(TAP_FRAME) / maxf(_fps(_parc_folha("block_tap"), 12.0), 0.1), "puff")
+	_agendar(_hit_t(_parc_folha("block_tap")), "puff")  # o tapinha: hit_frame do manifest
 	# Rótulo cinza + o ponto perdido em número pequeno cinza-avermelhado, na linha de baixo (sem número quando não havia ponto).
 	_flutuar(UiTema.txt("medida_feinted" if fintou else "medida_block", ""), UiTema.G3, ANCORA_TEXTO, 1, 8.0, 0.9)
 	if int(ug.get("pts", 0)) < 0:

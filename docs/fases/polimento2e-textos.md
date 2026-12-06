@@ -78,11 +78,11 @@ Balão do Osmar quando erra (opcional, raro, a UI decide a frequência; sem text
 | Chave | Texto | Quando |
 |---|---|---|
 | `medida_reward_title` | TROCAS EM DIA | terminou sem bater a meta |
-| `medida_reward_title_meta` | NA MEDIDA | bateu a meta |
+| `medida_reward_title_meta` | PONTEIRO DOMADO | bateu a meta (retoque B1: "NA MEDIDA" já é o subtítulo, não repetir) |
 | `medida_reward_title_zero` | O PARCEIRO NEM SUOU | 0 pontos (ou ficou negativo/foi cortado em 0) |
-| `medida_result_line` | PONTOS {n}, NA MEDIDA {v}, DIRETOS {d} | linha única, 3 números |
+| `medida_result_line` | PONTOS {n}, CERTEIROS {v}, DIRETOS {d} | linha única, 3 números (B1: "CERTEIROS" = verdes; "NA MEDIDA" só no subtítulo) |
 
-A linha de resultado muda a ordem do desenho do Designer ("{n} PONTOS, {v} NA MEDIDA, {d} DIRETOS") para **rótulo antes do número**: assim "DIRETOS 1" não pede plural e o Programador não precisa de regra de singular. Maior caso: "PONTOS 128, NA MEDIDA 22, DIRETOS 7" = 35 letras, cabe na largura da janela (a de `pads_result_line` tem 24).
+A linha de resultado muda a ordem do desenho do Designer ("{n} PONTOS, {v} NA MEDIDA, {d} DIRETOS") para **rótulo antes do número**: assim "DIRETOS 1" não pede plural e o Programador não precisa de regra de singular. Maior caso: "PONTOS 128, CERTEIROS 22, DIRETOS 7" = 35 letras, cabe na largura da janela (a de `pads_result_line` tem 24).
 
 Reaproveitados, sem chave nova: `spar_reward_attr` ("+{n} {atributo}"), `spar_warm_gain` (meta batida, AQUECIDO novo), `spar_warm_none` (escada completa), `mini_exit` (SAIR), `mini_ready`, `mini_go`.
 

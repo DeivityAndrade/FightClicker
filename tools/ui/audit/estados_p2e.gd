@@ -308,10 +308,18 @@ func _telas() -> void:
 				j8.pontos = 20
 				await au._esperar(1.0)  # o aviso sai da tela antes do clique
 				await _clicar(tela8)
-				await _congelar(tela8, 0, 3)
+				tela8._jog.parar(0)  # só o lutador fica parado: o parceiro segue do tapinha para a risada
 				au._exigir(j8.caiu_finta == 1 and j8.pontos == 19, nome, "clicar na piscada vale como vermelho (-1)")
 				au._exigir("CAIU NA FINTA" in _textos(tela8) and "-1" in _textos(tela8), nome, "saem o CAIU NA FINTA e o -1 (%s)" % str(_textos(tela8)))
 				_textos_no_lugar(nome, tela8)
+				# B4: o parceiro, depois do tapinha, ri (laugh): a captura mostra a risada, diferente do p2e_bloqueio (tapinha).
+				for i in 80:
+					if tela8._parc.nome_sprite == "spar_partner_box_laugh":
+						break
+					await au._esperar(0.02)
+				tela8._parc.parar(1)
+				await au._esperar(0.04)
+				au._exigir(tela8._parc.nome_sprite == "spar_partner_box_laugh", nome, "caiu na finta: o parceiro ri (%s)" % tela8._parc.nome_sprite)
 				await au._ver(nome)
 	if au._quer("p2e_carregado"):
 		var tela9: Node = await _entrar("p2e_carregado", [_aula(), _g(0.30, 0.20)])
@@ -320,7 +328,12 @@ func _telas() -> void:
 			tela9.jogo.marcas = 3
 			tela9.jogo.p = 0.1
 			await au._esperar(0.3)
-			au._exigir(bool(tela9.jogo.estado().carregado) and tela9._selo_texto == "1", "p2e_carregado", "3 luvinhas acesas e o selo DIRETO CARREGADO aceso")
+			au._exigir(tela9._selo.visible and bool(tela9.jogo.estado().carregado) and tela9._selo_texto == "1", "p2e_carregado", "3 luvinhas acesas e o selo DIRETO CARREGADO aceso")
+			tela9.jogo.marcas = 0
+			await au._esperar(0.2)
+			au._exigir(not tela9._selo.visible, "p2e_carregado", "sem as 3 marcas o selo some (o cartão fica vazio)")
+			tela9.jogo.marcas = 3
+			await au._esperar(0.2)
 			await au._ver("p2e_carregado")
 	if au._quer("p2e_direto") or au._quer("p2e_contagem_osmar"):
 		var tela10: Node = await _entrar("p2e_direto", [_aula(), _g(0.30, 0.20)])

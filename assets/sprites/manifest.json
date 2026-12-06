@@ -209375,7 +209375,7 @@
 				-1.0,
 				-79.0
 			],
-			"hit_frame": 0,
+			"hit_frame": 3,
 			"hit_point": [
 				-35.0,
 				-67.0
@@ -209623,7 +209623,7 @@
 				]
 			],
 			"scale": 2,
-			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,6 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
 		},
 		"fight_player_medida_puff_disc_layered": {
 			"action": "medida_puff",
@@ -209801,7 +209801,7 @@
 				]
 			],
 			"scale": 2,
-			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,6 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
 		},
 		"fight_player_medida_puff_glove_l1_disc_layered": {
 			"action": "medida_puff",
@@ -209979,7 +209979,7 @@
 				]
 			],
 			"scale": 2,
-			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,6 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
 		},
 		"fight_player_medida_puff_glove_l2_disc_layered": {
 			"action": "medida_puff",
@@ -210157,7 +210157,7 @@
 				]
 			],
 			"scale": 2,
-			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,6 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
 		},
 		"fight_player_medida_puff_glove_l3_disc_layered": {
 			"action": "medida_puff",
@@ -210335,7 +210335,7 @@
 				]
 			],
 			"scale": 2,
-			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,6 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
 		},
 		"fight_player_medida_puff_glove_l4_disc_layered": {
 			"action": "medida_puff",
