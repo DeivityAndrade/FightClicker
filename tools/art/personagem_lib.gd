@@ -981,6 +981,11 @@ const FACES_SIDE := {
 	"tired": {5: "HHHHHHsssbbl..", 6: "HHHEEssssesl..", 11: "...SSssssxSs..", 12: "....SSsssxs..."},
 	"ko": {5: "HHHHHHsssssl..", 6: "HHHEEsssxxsl..", 11: "...SSssssxSs..", 12: "....SSsssxs..."},
 	"joy": {4: "HHHHHHHsbbbl..", 5: "HHHHHHssssll..", 11: "...SSsssxxxs..", 12: "....SSssxxs..."},
+	# Polimento 2e (Na Medida): só acrescenta rostos; os de cima não mudam.
+	# BUFANDO: sobrancelha desce no meio (bravo), bochecha cheia (a linha 9-11 passa 1 px da frente, com luz) e a boca
+	# fechada em bico (x na ponta). puff2 = soltando o ar: a bochecha murcha 1 px e o bico abre.
+	"puff": {5: "HHHHHHsssbbl..", 9: ".HHHsssslllss.", 10: "..HSssssllsss.", 11: "...SSsssssSx..", 12: "....SSsssss..."},
+	"puff2": {5: "HHHHHHsssbbl..", 9: ".HHHssssllsss.", 10: "..HSsssslsssx.", 11: "...SSssssssSx.", 12: "....SSsssss..."},
 }
 ## Cabeça 3/4 virada para a direita (garagem). 13x13, âncora (6,6).
 const HEAD_34 := [

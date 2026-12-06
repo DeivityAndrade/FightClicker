@@ -209225,6 +209225,1244 @@
 				}
 			],
 			"note": "Discípulo EM CAMADAS (Polimento 2d): mesmos quadros, fps, pivô e hit de fight_player_pads_low_graze_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x3 (minigame_layout.pads)."
+		},
+		"icon_medida_16": {
+			"file": "res://assets/sprites/ui/icon_medida_16.png",
+			"fps": 0.0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Polimento 2e: NA MEDIDA (luva de boxe vermelha com o traço do ponteiro numa barrinha verde/vermelha embaixo): balão do convite (à esquerda do IR), tela de prêmio, título. Mesmo molde do icon_aparador_16 / icon_spar_16. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"medida_bg": {
+			"file": "res://assets/sprites/minigame/medida_bg.png",
+			"fps": 0.0,
+			"frame_size": [
+				320,
+				180
+			],
+			"frames": 1,
+			"layer": "fundo",
+			"note": "Polimento 2e: cenário do NA MEDIDA, PINTADO em 320x180 NATIVO e desenhado x2 (nearest) = 640x360, no mesmo pixel dos personagens. O ringuezinho de treino da academia depois do expediente: parede de reboco lisa com o barrado verde, uma lâmpada só no meio (y 0..28: fio, cúpula e lâmpada), duas cordas de trás, postes com protetor vermelho/azul, canto da esquerda com balde e toalha, lona gasta. Parede LISA atrás das cabeças (x 90..230, y 30..84 nativo = tela 180..460, 60..168) para a frase e o PREPARAR. Faixa de baixo y >= 146 nativo (292 na tela) escura e lisa (d1): a barra fica ali. Sombras da dupla e do Osmar já pintadas. O mesmo em todos os locais (D3). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				0,
+				0
+			],
+			"scale": 2,
+			"z": -100
+		},
+		"medida_fx_puff": {
+			"facing": "direita",
+			"file": "res://assets/sprites/minigame/medida_fx_puff.png",
+			"fps": 10.0,
+			"frame_size": [
+				12,
+				10
+			],
+			"frames": 3,
+			"loop": false,
+			"note": "Polimento 2e: o SOPRO do lutador bufando (nuvenzinha que sai da boca e some, 3 quadros). Pivô = a boca: desenhar x2 em lutador_pés + mouth_point x2 (ver fight_player_medida_puff.mouth_point) uma vez por quadro B do bufando (ou só no começo). Sem contorno preto (é ar). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				1,
+				6
+			],
+			"scale": 2
+		},
+		"medida_osmar_count": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/medida_osmar_count.png",
+			"fps": 2.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hand_point": [
+				-19.0,
+				-55.0
+			],
+			"head_anchor": [
+				-7.0,
+				-65.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: CONTANDO (knockdown do DIRETO): agachado do lado de fora, a mão da frente mostra 1 dedo (quadro 0, balão 'um...') e 2 dedos (quadro 1, 'dois...'). A tela troca o quadro junto com o balão (medida_count_osmar); no 'tá, tá, levanta.' pode segurar o 1 ou voltar ao idle. Desenhar x2 com o pivô em minigame_layout.medida.osmar_feet, ANTES do medida_ropes (as cordas passam na frente dele). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "osmar"
+		},
+		"medida_osmar_idle": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/medida_osmar_idle.png",
+			"fps": 4.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"head_anchor": [
+				-4.0,
+				-79.0
+			],
+			"loop": true,
+			"note": "Polimento 2e, Na Medida: Fora das cordas, de BRAÇOS CRUZADOS, olhando a dupla; respira (loop). Estado de sempre. Desenhar x2 com o pivô em minigame_layout.medida.osmar_feet, ANTES do medida_ropes (as cordas passam na frente dele). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "osmar"
+		},
+		"medida_osmar_isso": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/medida_osmar_isso.png",
+			"fps": 8.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"head_anchor": [
+				-4.0,
+				-80.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: ISSO! (opcional, no DIRETO): soco no ar e grito (sem os aparadores da P2d). 0-1-0, depois idle. Desenhar x2 com o pivô em minigame_layout.medida.osmar_feet, ANTES do medida_ropes (as cordas passam na frente dele). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "osmar"
+		},
+		"medida_ropes": {
+			"file": "res://assets/sprites/minigame/medida_ropes.png",
+			"fps": 0.0,
+			"frame_size": [
+				320,
+				180
+			],
+			"frames": 1,
+			"layer": "cordas",
+			"note": "Polimento 2e: SÓ as cordas, os postes e a toalha (o resto transparente), iguais aos do medida_bg. Desenhar x2 POR CIMA do Osmar e POR BAIXO da dupla: o Osmar fica 'fora das cordas'. Ordem: medida_bg, Osmar, medida_ropes, parceiro, lutador. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				0,
+				0
+			],
+			"scale": 2,
+			"z": -50
+		},
+		"spar_partner_box_block_tap": {
+			"action": "block_tap",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_block_tap.png",
+			"fps": 12.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"head_anchor": [
+				-1.0,
+				-79.0
+			],
+			"hit_frame": 0,
+			"hit_point": [
+				-35.0,
+				-67.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: VERMELHO e CAIU NA FINTA: BLOQUEIA e devolve um TAPINHA (cômico). 0 bloqueia (recua 2 px), 1 guarda fechada, 2 meio passo e arma, 3 CONTATO: a luva da frente encosta na testa do lutador (hit_frame; o lutador troca para fight_player_medida_puff), 4 ainda lá, 5 guarda. 0,5 s; depois idle. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_getup": {
+			"action": "getup",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_getup.png",
+			"fps": 6.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"head_anchor": [
+				-1.0,
+				-63.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: LEVANTA RINDO (2 quadros): 0 apoia a luva no joelho da frente e sobe, rindo; 1 de pé, guarda solta, rindo. Depois: spar_partner_box_idle. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_guard": {
+			"action": "guard",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_guard.png",
+			"fps": 12.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"head_anchor": [
+				-1.0,
+				-79.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: AMARELO (jab na guarda): 0 a luva bate na guarda fechada e ele recua 2 px, 1 guarda fechada, 2 volta à guarda. Nem pisca. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"head_anchor": [
+				-5.0,
+				-81.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: RECEBE NO CORPO (verde com c < 0,5, junto do body_shot): a reação hit_body da luta com o corpo do parceiro (7 quadros; o ar sai, dobra, volta à guarda). Começa no hit_frame do fight_player_body_shot. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"head_anchor": [
+				-5.0,
+				-81.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: RECEBE NO ROSTO (verde com c >= 0,5, junto do hook): a reação hit_head da luta com o corpo do parceiro (7 quadros; a cabeça vai de lado e para trás, volta). Começa no hit_frame do fight_player_hook. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_knockdown": {
+			"action": "knockdown",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_knockdown.png",
+			"fps": 10.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"head_anchor": [
+				7.0,
+				-74.0
+			],
+			"loop": true,
+			"loop_from": 3,
+			"note": "Polimento 2e, Na Medida: KNOCKDOWN SENTADO (DIRETO, 1,5 s): começa no hit_frame do fight_player_heavy. 0 os joelhos cedem, 1 desce, 2 senta de bunda na lona (pernas para a frente; escorrega 4 px para trás), 3-6 tonto: olhos girando + estrelinhas (loop_from 3). Sem sangue. No fim: spar_partner_box_getup. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_laugh": {
+			"action": "laugh",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_laugh.png",
+			"fps": 8.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"head_anchor": [
+				-2.0,
+				-81.0
+			],
+			"loop": true,
+			"note": "Polimento 2e, Na Medida: RI (caiu na finta): guarda solta na barriga, tronco e cabeça para trás, olho fechado, boca aberta; balança 1 px (loop). Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_open_body": {
+			"action": "open_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_open_body.png",
+			"fps": 12.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"head_anchor": [
+				-4.0,
+				-80.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: ABRE A GUARDA no CORPO (brecha com c < 0,5): 0 começa a subir, 1 luvas cobrindo a cabeça e cotovelos abertos (a barriga fica de fora). Segurar o quadro 1 enquanto a brecha estiver aberta; fechar = tocar ao contrário e voltar ao idle. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"spar_partner_box_open_head": {
+			"action": "open_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/minigame/spar_partner_box_open_head.png",
+			"fps": 12.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"head_anchor": [
+				-5.0,
+				-80.0
+			],
+			"loop": false,
+			"note": "Polimento 2e, Na Medida: ABRE A GUARDA no ROSTO (c >= 0,5): 0 começa a descer, 1 luvas na barriga e queixo para a frente (cara de 'vem'). Segurar o quadro 1; fechar = ao contrário. Virado para a ESQUERDA; desenhar x2 com o pivô em minigame_layout.medida.partner_feet. Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py (lutador: make_golpes_jogador.gd com golpes_p2e.json) + manifest_p2e.py.",
+			"pivot": [
+				56,
+				98
+			],
+			"scale": 2,
+			"who": "parceiro"
+		},
+		"fight_player_medida_puff_disc": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_medida_puff_disc.png",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-53.0
+					],
+					"hand_front": [
+						13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-54.0
+					],
+					"hand_front": [
+						13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo",
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"scale": 2,
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+		},
+		"fight_player_medida_puff_disc_layered": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"file": "res://assets/sprites/disciple/fight_player_medida_puff_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fight_player_medida_puff_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fight_player_medida_puff_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_medida_puff_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fight_player_medida_puff_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_medida_puff_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				7.0,
+				-78.0
+			],
+			"anchors": [
+				{
+					"face": "puff",
+					"head": [
+						7.0,
+						-68.0
+					],
+					"head_box": [
+						56,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						20,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-59.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "puff2",
+					"head": [
+						7.0,
+						-69.0
+					],
+					"head_box": [
+						56,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-60.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 2e): mesmos quadros, fps e pivô de fight_player_medida_puff_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 (minigame_layout.medida)."
+		},
+		"fight_player_medida_puff_glove_l1_disc": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_medida_puff_glove_l1_disc.png",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-53.0
+					],
+					"hand_front": [
+						13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-54.0
+					],
+					"hand_front": [
+						13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo",
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"scale": 2,
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+		},
+		"fight_player_medida_puff_glove_l1_disc_layered": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"file": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l1_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fight_player_medida_puff_glove_l1_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l1_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_medida_puff_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fight_player_medida_puff_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_medida_puff_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				7.0,
+				-78.0
+			],
+			"anchors": [
+				{
+					"face": "puff",
+					"head": [
+						7.0,
+						-68.0
+					],
+					"head_box": [
+						56,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						20,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-59.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "puff2",
+					"head": [
+						7.0,
+						-69.0
+					],
+					"head_box": [
+						56,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-60.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 2e): mesmos quadros, fps e pivô de fight_player_medida_puff_glove_l1_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 (minigame_layout.medida)."
+		},
+		"fight_player_medida_puff_glove_l2_disc": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_medida_puff_glove_l2_disc.png",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-53.0
+					],
+					"hand_front": [
+						13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-54.0
+					],
+					"hand_front": [
+						13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo",
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"scale": 2,
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+		},
+		"fight_player_medida_puff_glove_l2_disc_layered": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"file": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l2_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fight_player_medida_puff_glove_l2_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l2_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_medida_puff_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fight_player_medida_puff_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_medida_puff_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				7.0,
+				-78.0
+			],
+			"anchors": [
+				{
+					"face": "puff",
+					"head": [
+						7.0,
+						-68.0
+					],
+					"head_box": [
+						56,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						20,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-59.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "puff2",
+					"head": [
+						7.0,
+						-69.0
+					],
+					"head_box": [
+						56,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-60.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 2e): mesmos quadros, fps e pivô de fight_player_medida_puff_glove_l2_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 (minigame_layout.medida)."
+		},
+		"fight_player_medida_puff_glove_l3_disc": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_medida_puff_glove_l3_disc.png",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-53.0
+					],
+					"hand_front": [
+						13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-54.0
+					],
+					"hand_front": [
+						13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo",
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"scale": 2,
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+		},
+		"fight_player_medida_puff_glove_l3_disc_layered": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"file": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l3_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fight_player_medida_puff_glove_l3_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l3_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_medida_puff_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fight_player_medida_puff_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_medida_puff_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				7.0,
+				-78.0
+			],
+			"anchors": [
+				{
+					"face": "puff",
+					"head": [
+						7.0,
+						-68.0
+					],
+					"head_box": [
+						56,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						20,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-59.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "puff2",
+					"head": [
+						7.0,
+						-69.0
+					],
+					"head_box": [
+						56,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-60.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 2e): mesmos quadros, fps e pivô de fight_player_medida_puff_glove_l3_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 (minigame_layout.medida)."
+		},
+		"fight_player_medida_puff_glove_l4_disc": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_medida_puff_glove_l4_disc.png",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-53.0
+					],
+					"hand_front": [
+						13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-54.0
+					],
+					"hand_front": [
+						13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo",
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"scale": 2,
+			"note": "Polimento 2e, Na Medida: BUFANDO (vermelho e caiu na finta, D5: perde 1 ponto). Ombros caídos, guarda frouxa no peito, cabeça baixa e para a frente, bochecha cheia (0) e soltando o ar (1); loop durante a pausa de 0,9 s, a partir do hit_frame do spar_partner_box_block_tap. mouth_point = boca por quadro (relativa ao pivô; o sopro medida_fx_puff sai dali). Desenhar x2 com o pivô em minigame_layout.medida.fighter_feet."
+		},
+		"fight_player_medida_puff_glove_l4_disc_layered": {
+			"action": "medida_puff",
+			"facing": "direita",
+			"fps": 5.0,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"loop": true,
+			"pivot": [
+				56,
+				98
+			],
+			"mouth_point": [
+				[
+					13,
+					-64
+				],
+				[
+					13,
+					-65
+				]
+			],
+			"file": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l4_disc_body.png",
+			"palette_swap": "disciple_palette",
+			"same_as": "fight_player_medida_puff_glove_l4_disc",
+			"who": "discipulo",
+			"layers": {
+				"body": "res://assets/sprites/disciple/fight_player_medida_puff_glove_l4_disc_body.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_medida_puff_disc_top_tee.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_medida_puff_disc_socks.png",
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_medida_puff_disc_symbol_leg.png"
+				},
+				"head": {
+					"short": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_short.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_buzz.png",
+					"volume": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_volume.png",
+					"bun": "res://assets/sprites/disciple/fight_player_medida_puff_disc_head_bun.png"
+				},
+				"band": "res://assets/sprites/disciple/fight_player_medida_puff_disc_band.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_medida_puff_disc_front.png",
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				]
+			},
+			"head_anchor": [
+				7.0,
+				-78.0
+			],
+			"anchors": [
+				{
+					"face": "puff",
+					"head": [
+						7.0,
+						-68.0
+					],
+					"head_box": [
+						56,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						20,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-59.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				},
+				{
+					"face": "puff2",
+					"head": [
+						7.0,
+						-69.0
+					],
+					"head_box": [
+						56,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						55,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0.0,
+					"hip": [
+						0.0,
+						-36.0
+					],
+					"top": [
+						3.0,
+						-60.0
+					],
+					"tw": 0.2,
+					"view": "side",
+					"flipped": false
+				}
+			],
+			"note": "Discípulo EM CAMADAS (Polimento 2e): mesmos quadros, fps e pivô de fight_player_medida_puff_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 (minigame_layout.medida)."
 		}
 	},
 	"fight_layout": {
@@ -210369,6 +211607,99 @@
 				320,
 				343
 			]
+		},
+		"medida": {
+			"_nota": "Polimento 2e (Diretor de Arte): contrato da tela do NA MEDIDA (1x, 640x360). ESCALA x2: fundo 320x180 e folhas 112x104 nativas desenhadas com escala 2 (nearest); pés/pontos abaixo já em pixels da tela. HUD e barra são do UI/UX (aqui só a faixa reservada). Gerador: tools/art/make_arte_polimento2e.gd + poses_p2e.py + manifest_p2e.py. Prancha: docs/arte/mockups/polimento2e_prancha.png.",
+			"bar_band": [
+				0,
+				292,
+				640,
+				68
+			],
+			"bar_band_note": "faixa escura e lisa (d1) de y 292 para baixo: a barra (~384x20) centrada ali, ex. [128, 304, 384, 20].",
+			"bg": "medida_bg",
+			"draw_order": "medida_bg, Osmar, medida_ropes, parceiro, lutador, fx (sopro, números), HUD/barra.",
+			"fighter_actions": {
+				"direto": "fight_player_heavy",
+				"green_body": "fight_player_body_shot",
+				"green_head": "fight_player_hook",
+				"puff": "fight_player_medida_puff",
+				"red": "fight_player_jab (sem segurar o contato) e depois fight_player_medida_puff",
+				"yellow": "fight_player_jab"
+			},
+			"fighter_feet": [
+				268,
+				280
+			],
+			"fighter_idle": "fight_player_idle",
+			"fighter_note": "Ids sem o sufixo: o jogo acrescenta a luva (_glove_lN) e _disc / _disc_layered como no Choque. O medida_puff tem as 5 luvas e as camadas do discípulo. No hit_frame do golpe o parceiro troca de folha.",
+			"frame_size": [
+				112,
+				104
+			],
+			"frame_topleft": {
+				"fighter": [
+					156,
+					84
+				],
+				"osmar": [
+					368,
+					12
+				],
+				"partner": [
+					256,
+					84
+				]
+			},
+			"frame_topleft_note": "canto do quadro na tela = pés - pivô x 2. Pés em números pares: a grade de 2 px das folhas casa com a do fundo.",
+			"lamp": [
+				320,
+				0,
+				2,
+				56
+			],
+			"osmar_actions": {
+				"count": "medida_osmar_count",
+				"idle": "medida_osmar_idle",
+				"isso": "medida_osmar_isso"
+			},
+			"osmar_feet": [
+				480,
+				208
+			],
+			"osmar_note": "O Osmar fica fora das cordas, atrás e à direita da dupla. Balão da contagem: sai do head_anchor da folha (x2, a partir de osmar_feet), para cima e para a esquerda. Quadro 0 = 'um...', 1 = 'dois...'.",
+			"partner_actions": {
+				"block_tap": "spar_partner_box_block_tap",
+				"feint": "spar_partner_box_feint",
+				"getup": "spar_partner_box_getup",
+				"guard": "spar_partner_box_guard",
+				"hit_body": "spar_partner_box_hit_body",
+				"hit_head": "spar_partner_box_hit_head",
+				"idle": "spar_partner_box_idle",
+				"knockdown": "spar_partner_box_knockdown",
+				"laugh": "spar_partner_box_laugh",
+				"open_body": "spar_partner_box_open_body",
+				"open_head": "spar_partner_box_open_head"
+			},
+			"partner_feet": [
+				368,
+				280
+			],
+			"partner_note": "Sequência: idle -> open_body/open_head (segura o quadro 1 com a brecha aberta; a pose segue c < 0,5 corpo / c >= 0,5 rosto) -> verde: hit_body/hit_head; amarelo: guard; vermelho: block_tap (o lutador bufa no hit_frame 3); finta: feint na piscada, e se cair: block_tap e depois laugh; DIRETO: knockdown (loop 3-6) -> getup -> idle.",
+			"pivot": [
+				56,
+				98
+			],
+			"puff_fx": "medida_fx_puff: na boca do lutador (fight_player_medida_puff.mouth_point x2, a partir de fighter_feet).",
+			"ropes": "medida_ropes",
+			"scale": 2,
+			"text_wall": [
+				180,
+				60,
+				280,
+				108
+			],
+			"text_wall_note": "parede lisa atrás das cabeças (tela): PREPARAR e a frase em placa leem limpo aqui."
 		}
 	}
 }
