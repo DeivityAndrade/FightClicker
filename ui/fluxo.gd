@@ -172,6 +172,8 @@ func _abrir_treino(estado: String) -> void:
 			treino = TelaAparador.new()
 		"medida":
 			treino = TelaMedida.new()
+		"pegada":
+			treino = TelaPegada.new()
 		_:
 			treino = TelaDemo.new()
 	add_child(treino)

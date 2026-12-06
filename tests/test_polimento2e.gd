@@ -126,7 +126,7 @@ func _teste_dados() -> void:
 	checar_igual(mg.invite.kinds.medida.art, "boxing", "o convite do Na Medida é só do Boxe")
 	checar_igual(mg.draw.kinds.medida.slot, "train", "medida na vaga train")
 	checar(mg.draw.kinds.medida.gives_warm, "medida dá AQUECIDO")
-	checar_igual(mg.draw.kinds.keys(), ["spar", "pads", "medida", "demo"], "ordem do sorteio: spar, pads, medida, demo")
+	checar_igual(mg.draw.kinds.keys(), ["spar", "pads", "medida", "pegada", "demo"], "ordem do sorteio: spar, pads, medida, demo")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MinigamesData.CAMINHO))
 	DirAccess.make_dir_recursive_absolute("user://test/")
 	var tmp := "user://test/minigames_p2e.json"
@@ -630,7 +630,7 @@ func _teste_elegibilidade_e_convites() -> void:
 	checar(not tres, "nunca 3 da mesma vaga seguidos %s" % str(seq))
 	_liberar(g)
 	var h := _novo("p2e_eleg_jj", "bjj")
-	checar_igual(_elegiveis(h), ["spar", "demo"], "Jiu-jitsu: sem Aparador e sem Na Medida")
+	checar_igual(_elegiveis(h), ["spar", "pegada", "demo"], "Jiu-jitsu: Choque, Pegada (P2f), sem Aparador e sem Na Medida")
 	var rj := _abrir_n(h, 12)
 	checar(not ("medida" in rj[0]) and not ("pads" in rj[0]), "JJ nunca recebe os convites das artes")
 	checar_igual(rj[1], quando_bx, "ritmo: os mesmos instantes de convite com e sem Boxe")
@@ -669,7 +669,7 @@ func _teste_elegibilidade_e_convites() -> void:
 
 
 func g_vaga(k: String) -> String:
-	return "train" if k == "spar" or k == "medida" or k == "pads" else k
+	return "train" if k == "spar" or k == "medida" or k == "pads" or k == "pegada" else k
 
 
 # ---------------- prêmio ----------------

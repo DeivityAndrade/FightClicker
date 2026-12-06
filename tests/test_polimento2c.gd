@@ -96,7 +96,7 @@ func _teste_dados() -> void:
 	checar_igual(mg.demo.goal, 11, "meta de 11 acertos")
 	checar_igual(mg.draw.max_repeat, 2, "sorteio: nunca mais de 2 iguais")
 	checar(absf(mg.draw.last_mult - 0.5) < 1.0e-12, "sorteio: o último vale x0,5")
-	checar_igual(mg.draw.kinds.keys(), ["spar", "pads", "medida", "demo"], "ordem do sorteio: spar, pads, medida, demo (P2d, P2e)")
+	checar_igual(mg.draw.kinds.keys(), ["spar", "pads", "medida", "pegada", "demo"], "ordem do sorteio: spar, pads, medida, demo (P2d, P2e)")
 	# faixa e campos
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MinigamesData.CAMINHO))
 	d.demo.first_plank.width = 9.0
