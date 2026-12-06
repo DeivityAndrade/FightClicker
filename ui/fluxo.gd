@@ -165,11 +165,13 @@ func _abrir_treino(estado: String) -> void:
 		return
 	Dica.limpar()
 	_fechar_cartao()
-	match estado:  # "spar" (Choque), "pads" (Aparador, P2d) ou "demo" (Demonstração, P2c)
+	match estado:  # "spar" (Choque), "pads" (Aparador, P2d), "medida" (Na Medida, P2e) ou "demo" (Demonstração, P2c)
 		"spar":
 			treino = TelaChoque.new()
 		"pads":
 			treino = TelaAparador.new()
+		"medida":
+			treino = TelaMedida.new()
 		_:
 			treino = TelaDemo.new()
 	add_child(treino)
