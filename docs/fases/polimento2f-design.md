@@ -465,3 +465,8 @@ escolhem por índice determinístico (nº da raspada), nunca pelo `_rng_fala`.
 - **Arte:** x2 com fundo próprio (tatame), poses de chão do P1a com o parceiro no lugar do boneco + raspado, tapinhas, tempo; ícone `icon_pegada_16`.
 - **Decisões em aberto:** D1 (raspar na guarda não tira a rodada), D2 (encaixe foge da faixa), D4 (META = vencer a melhor de 3), D7 (Dudu generoso),
   D8 (pisca-pisca no melhor ritmo leva 1 rodada em 8%).
+
+## 14. Decisões do dono (2026-12-06)
+Todas pela recomendação: D1 raspou = volta 1 posição e a rodada segue; D2 o encaixe foge da faixa; D3 x2 com tatame próprio 320×180;
+D4 META = vencer a melhor de 3; D5 só botão esquerdo; D6 um parceiro, um fundo e um figurino em todo local; D7 Dudu fica em ~92% de AQUECIDO;
+D8 aceito o ritmo fixo levar 1 rodada (nunca a partida) em ~8% das partidas no Dudu.
