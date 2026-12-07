@@ -865,6 +865,38 @@ func iniciar(dados: Dictionary) -> void:
 	_iniciar_pre(dados)
 	if _pre == "":
 		_soltar_gesto()
+	_letreiro_plano_b(dados)
+
+
+## 9a2: o letreiro PLANO B! na entrada (só quando a luta usa a 2ª arte). Dura 0,95 s (pop, fica, some), por cima de tudo e fora do mundo (a
+## tremida não o desloca); não toca no relógio da luta, nem nos eventos, nem nos números de dano: é só um aviso do que mudou.
+const PLANO_B_Y := 54.0
+const PLANO_B_SEGUNDOS := 0.95
+
+
+func _letreiro_plano_b(dados: Dictionary) -> void:
+	if not bool(dados.get("plan_b", false)) or str(dados.get("plan_b_banner", "")) == "":
+		return
+	var texto := str(dados.get("plan_b_banner", "")).to_upper()
+	var w := roundf(UiTema.largura_visivel(texto)) * 2.0 + 24.0
+	if int(w) % 2 != 0:
+		w += 1.0
+	var selo := UiTema.nine_patch(self, "ui_seal_plan_b", Rect2(320.0 - w / 2.0, PLANO_B_Y, w, 28))
+	selo.name = "LetreiroPlanoB"
+	selo.z_index = 2460  # acima do HUD (500), dos letreiros (1100) e dos números; abaixo das janelas
+	selo.set_meta("ui_pos", "center_h")
+	selo.set_meta("ui_fundo_escuro", true)
+	selo.set_meta("ui_texto_dinamico", true)
+	var area := UiTema.area_nove("ui_seal_plan_b", selo.size)
+	UiTema.rotulo_centrado(selo, area, texto, UiTema.WHITE, 2)
+	selo.modulate.a = 0.0
+	selo.position.y = PLANO_B_Y + 6.0
+	var tw := selo.create_tween()
+	tw.tween_property(selo, "modulate:a", 1.0, 0.1)
+	tw.parallel().tween_property(selo, "position:y", PLANO_B_Y, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(PLANO_B_SEGUNDOS - 0.1 - 0.25)
+	tw.tween_property(selo, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(selo.queue_free)
 
 
 ## O gesto do John na entrada (só ele; o discípulo recebe {}); cabe nos 1,5 s da entrada. Com a entrada no ringue, vem depois dela.

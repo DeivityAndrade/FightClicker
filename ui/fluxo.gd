@@ -577,6 +577,21 @@ func abrir_escolha_arte() -> void:
 
 func _ao_arte_escolhida(_arte: String) -> void:
 	_fechar()
+	# 9a2: a 2ª arte nova ganha a fala do mentor (1ª vez de cada arte), antes do cartão de início.
+	var fala := GameState.fala_mentor_pendente()
+	if fala != "" and not GameState.fala_mentor(fala).is_empty():
+		var j := JanelaFalaMentor.new()
+		_abrir(j)
+		j.abrir_com(fala)
+		j.terminou.connect(func() -> void:
+			if janela == j:
+				_fechar()
+			_depois_da_arte())
+		return
+	_depois_da_arte()
+
+
+func _depois_da_arte() -> void:
 	if _cartao_depois_da_arte:
 		_cartao_depois_da_arte = false
 		var dados := _com_mural(GameState.cartao_inicio())  # agora com a arte ("ARTE: BOXE")

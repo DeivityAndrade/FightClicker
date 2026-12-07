@@ -24,7 +24,7 @@ const NIVEIS_NEBLINA := [40.0, 48.0, 56.0, 64.0]  # distância -> nível 0..3; a
 const KIND_SUFIXO := {"small": "s", "milestone": "b", "link": "l"}
 const RAIO_POR_KIND := {"small": 12.0, "milestone": 19.0, "link": 14.0}
 const METADE_ALTURA := {"small": 12.0, "milestone": 19.0, "link": 12.0}
-const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite"]  # 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
+const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite", "lineage"]  # 9a2: lineage (a região LINHAGEM); 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
 const CENTRO := ["body", "career", "style"]
 
 var sfx: Sfx
@@ -241,6 +241,7 @@ func _pintar_fundo() -> void:
 	_tiles["center"] = _imagem("map_tile_center_region")
 	_tiles["black_cat"] = _imagem("map_tile_black_cat_region")  # Ronda: telhado de telha à noite
 	_tiles["elite"] = _imagem("map_tile_elite_region")  # 8b2: mármore cinza com veios (a região ELITE)
+	_tiles["lineage"] = _imagem("map_tile_lineage_region")  # 9a2: terra escura com raízes (a região LINHAGEM)
 	var aberta := {}
 	for r in _info.regions:
 		aberta[str(r.id)] = bool(r.open)
