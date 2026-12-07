@@ -2969,7 +2969,8 @@
 						"orange": "map_node_s_owned_orange",
 						"steel": "map_node_s_owned_steel",
 						"night": "map_node_s_owned_night",
-						"marble": "map_node_s_owned_marble"
+						"marble": "map_node_s_owned_marble",
+						"root": "map_node_s_owned_root"
 					},
 					"buyable": "map_node_s_buyable",
 					"missing": "map_node_s_missing",
@@ -3046,7 +3047,8 @@
 					"muay_thai": "orange",
 					"center": "steel",
 					"black_cat": "night",
-					"elite": "marble"
+					"elite": "marble",
+					"lineage": "root"
 				},
 				"veil": "map_node_veil",
 				"veil_offset": [
@@ -3118,7 +3120,8 @@
 					"muay_thai": "ui_map_region_label_muay_thai",
 					"center": "ui_map_region_label_center",
 					"black_cat": "ui_map_region_label_black_cat",
-					"elite": "ui_map_region_label_elite"
+					"elite": "ui_map_region_label_elite",
+					"lineage": "ui_map_region_label_lineage"
 				},
 				"height": 13,
 				"icon": "icon_region_<região>_9",
@@ -3142,7 +3145,8 @@
 				"muay_thai": "icon_region_muay_thai",
 				"center": "icon_region_center",
 				"black_cat": "icon_region_black_cat",
-				"elite": "icon_region_elite"
+				"elite": "icon_region_elite",
+				"lineage": "icon_region_lineage"
 			},
 			"card": {
 				"panel": "ui_map_card",
@@ -3241,7 +3245,11 @@
 				"ctr_metro_6": "skill_ctr_metro",
 				"ctr_metro_7": "skill_ctr_metro",
 				"ctr_metro_8": "skill_ctr_metro",
-				"cat_lantern": "skill_black_cat_lantern"
+				"cat_lantern": "skill_black_cat_lantern",
+				"lin_mentor": "skill_lineage_mentor",
+				"lin_cruzado": "skill_lineage_cross",
+				"lin_escola": "skill_lineage_school",
+				"lin_raizes": "skill_lineage_roots"
 			},
 			"icon_rule": "Ícone 16x16 de um nó do mapa: icon_by_node[id] -> senão icon_by_effect[effect.type] (objeto: pela requires_art) -> senão o campo icon do nó. icon_by_node cobre os 39 nós do skill_tree.json v2: os 12 do centro com os skill_body_*/skill_career_*/skill_style_* de sempre, os pequenos novos com o ícone do tipo, os 6 marcos da 2ª passada com ícone próprio e as ligações com o ícone do tipo dentro da peça de ligação. O campo icon do JSON ainda aponta para icon_region_*/icon_legacy_16 nesses 6 marcos (dado do Designer); pela regra acima o manifest ganha.",
 			"milestone_icons": {
@@ -3311,7 +3319,8 @@
 				"center": "map_tile_center_region",
 				"_nota": "Fase 8a2: a região nova se chama 'center', mas em janela_mapa.gd a chave de ladrilho 'center' já é o miolo (body/career/style). Usar map_tile_center_region para a região CENTRO, e não deixar o miolo virar parede quando a região CENTRO está fechada (aberta.get('center') hoje confunde os dois). Ver fase8a2-manifest.md.",
 				"black_cat": "map_tile_black_cat_region",
-				"elite": "map_tile_elite_region"
+				"elite": "map_tile_elite_region",
+				"lineage": "map_tile_lineage_region"
 			},
 			"elite_node_icons": {
 				"elt_catraca": "skill_elt_catraca",
@@ -5998,7 +6007,15 @@
 			],
 			"profile": "FORTE",
 			"scale": 1.2
-		}
+		},
+		"plan_b": {
+			"seal": "ui_seal_plan_b",
+			"seal_text": "ui_seal_plan_b_text",
+			"text_color": "white",
+			"height": 13,
+			"note": "Fase 9a2: selo PLANO B da prévia e do letreiro da luta. Lutador: nenhum sprite novo, o plano B usa as folhas fight_player_*_disc(_layered) de sempre (as 28 ações valem para as 3 artes)."
+		},
+		"_nota_fase9a2_arte": "Fase 9a2 (Diretor de Arte): skill_map (região LINHAGEM, tom root, ícones dos 4 nós em icon_by_node), plan_b (selo). docs/fases/fase9a2-arte.md."
 	},
 	"palette_swap_glove": {
 		"r0": "#5a1a22",
@@ -218977,6 +218994,200 @@
 				}
 			],
 			"note": "Discípulo EM CAMADAS (Polimento 2f): mesmos quadros, fps, pivô e contatos de fight_player_pegada_time_glove_l4_disc; montar na ordem de layers.order e trocar as cores-chave (by_data_id.disciple_palette). Desenhar x2 POR CIMA do parceiro (minigame_layout.pegada)."
+		},
+		"icon_region_lineage": {
+			"file": "res://assets/sprites/ui/icon_region_lineage.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: ícone 16x16 da região LINHAGEM (a árvore da escola que abre em 2 galhos, as 2 artes, com raízes). Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"icon_region_lineage_9": {
+			"file": "res://assets/sprites/ui/icon_region_lineage_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: ícone 9x9 da região LINHAGEM (árvore pequena). Vai na plaquinha do mapa. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"map_node_b_owned_root": {
+			"file": "res://assets/sprites/ui/map/map_node_b_owned_root.png",
+			"frame_size": [
+				38,
+				38
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				19,
+				19
+			],
+			"note": "Fase 9a2: anel 'raiz' do marco comprado da LINHAGEM. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"map_node_s_owned_root": {
+			"file": "res://assets/sprites/ui/map/map_node_s_owned_root.png",
+			"frame_size": [
+				24,
+				24
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				12,
+				12
+			],
+			"note": "Fase 9a2: anel 'raiz' do nó pequeno comprado da LINHAGEM (troca de cor do anel azul: madeira e verde). Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"map_tile_lineage_region": {
+			"file": "res://assets/sprites/ui/map/map_tile_lineage_region.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: ladrilho 32x32 da região LINHAGEM (terra escura com raízes finas e musgo). Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"skill_lineage_cross": {
+			"file": "res://assets/sprites/ui/skill_lineage_cross.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: nó Cruzado (lin_cruzado, 16x16): 2 faixas de mão em X (azul e vermelha) com o nó de ouro. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"skill_lineage_mentor": {
+			"file": "res://assets/sprites/ui/skill_lineage_mentor.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: nó Segunda arte (lin_mentor, 16x16): o pergaminho do mentor aberto com o B do plano B. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"skill_lineage_roots": {
+			"file": "res://assets/sprites/ui/skill_lineage_roots.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: marco Raízes (lin_raizes, 16x16): árvore pequena com as raízes grossas embaixo da terra. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"skill_lineage_school": {
+			"file": "res://assets/sprites/ui/skill_lineage_school.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: nó Escola (lin_escola, 16x16): fachada com telhado vermelho, porta e bandeirinha verde. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"ui_map_region_label_lineage": {
+			"file": "res://assets/sprites/ui/map/ui_map_region_label_lineage.png",
+			"frame_size": [
+				16,
+				13
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: plaquinha da região LINHAGEM (9-slice 16x13, faixa escura com a ponta de madeira e filete verde; texto claro). Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py).",
+			"nine_slice": {
+				"left": 4,
+				"top": 1,
+				"right": 1,
+				"bottom": 1
+			}
+		},
+		"ui_seal_plan_b": {
+			"file": "res://assets/sprites/ui/ui_seal_plan_b.png",
+			"frame_size": [
+				18,
+				13
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: selo PLANO B (9-slice 18x13, 6/3/6/3; mesma altura da ui_seal_revenge). Contorno ink, borda gr3, fundo gr1. Texto pela UI: PLANO B em white (ou cream) 1x, centralizado, y 3. Prévia (cartão da passiva) e letreiro da luta. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py).",
+			"nine_slice": {
+				"left": 6,
+				"top": 3,
+				"right": 6,
+				"bottom": 3
+			}
+		},
+		"ui_seal_plan_b_text": {
+			"file": "res://assets/sprites/ui/ui_seal_plan_b_text.png",
+			"frame_size": [
+				33,
+				11
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: o mesmo selo já com PLANO B em letra 3x5 (33x11), para lugar pequeno onde a fonte não cabe. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
+		},
+		"region_lineage": {
+			"file": "res://assets/sprites/ui/icon_region_lineage.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9a2: atalho (data/linhagem.json region.icon) para icon_region_lineage. Gerador: tools/art/make_arte_fase9a2.gd (+ manifest_9a2.py)."
 		}
 	},
 	"fight_layout": {

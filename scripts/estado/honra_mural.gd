@@ -156,19 +156,21 @@ func _linha_o_que_falta(opp: Dictionary, jog: Array, adv: Array, rotulo: String)
 		var tat = gs.tatica
 		var j := jog.duplicate()
 		var a := adv.duplicate()
+		var mt: Luta = gs._linhagem.motor_para(a, tat, j)  # 9a2: escolhido aqui (thread principal), usado no segundo plano
 		gs._falta_fundo = {}
-		gs._falta_tarefa = WorkerThreadPool.add_task(func() -> void: gs._falta_fundo = _calcular_falta(j, a, tat, chave))
+		gs._falta_tarefa = WorkerThreadPool.add_task(func() -> void: gs._falta_fundo = _calcular_falta(j, a, tat, chave, mt))
 	return ""
 
 
-func _calcular_falta(jog: Array, adv: Array, tat: String, chave: String) -> Dictionary:
+func _calcular_falta(jog: Array, adv: Array, tat: String, chave: String, mt: Luta = null) -> Dictionary:
+	var mo: Luta = mt if mt != null else gs.motor
 	# Mesmo atributo que a prévia realça em vermelho (`destaque`); sem realce, o do motivo da derrota.
-	var atr = gs.motor.destaque(jog, adv)
+	var atr = mo.destaque(jog, adv)
 	var falta := -1.0
 	if atr != "":
-		falta = gs.motor.falta_para(jog, adv, tat, Luta.ATRIBUTOS.find(atr))
+		falta = mo.falta_para(jog, adv, tat, Luta.ATRIBUTOS.find(atr))
 	else:
-		var m = gs.motor.motivo(jog, adv, tat)
+		var m = mo.motivo(jog, adv, tat)
 		atr = str(m.attribute)
 		falta = float(m.faltaram)
 	var texto := ""
@@ -236,7 +238,7 @@ func mural() -> Dictionary:
 			"symbol": simbolo_na_entrada(e), "extra_key": extra,
 			"career_text": gs.preencher(gs.texto_ui("mural_career", "CARREIRA {n}"), {"n": int(e.campaign)}),
 			"wins_text": wins_texto,
-			"art_text": gs.nome_arte(arte).to_upper() if arte != "" else gs.texto_ui("mural_art_none", "—")})
+			"art_text": gs.nome_arte(arte).to_upper() if arte != "" else gs.texto_ui("mural_art_none", "—")}.merged(gs._linhagem.marca_do_mural(e)))  # 9a2: "ENSINA {ARTE}" (só com o nó lin_mentor)
 	var contam := mini(retratos_com_selo(), teto_retratos())
 	var por = float(gs.hall_cfg.get("portrait", {}).get("per_portrait", 0.0))
 	var pct := int(round(100.0 * por * contam))

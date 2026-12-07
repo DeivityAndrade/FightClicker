@@ -49,6 +49,10 @@ func e_james_nac(opp: Dictionary) -> bool:
 	return e_nacional(opp) and str(opp.get("rival", "")) == "james"
 
 
+## 9a2: o jeito com que a luta em fechamento foi lutada ("" fora de `concluir_luta`): o James estuda o do plano B quando foi ele que venceu.
+var tipo_luta := ""
+
+
 func tipo_do_jogador() -> String:
 	return str(gs.motor.passiva.get("type", ""))
 
@@ -107,7 +111,7 @@ func gravar_vitoria_sobre_james() -> void:
 	var camp := gs.numero_carreira()
 	if int(r.get("last_win_campaign", 0)) != camp:
 		r["prev_win_type"] = str(r.get("last_win_type", ""))
-	r["last_win_type"] = tipo_do_jogador()
+	r["last_win_type"] = tipo_luta if tipo_luta != "" else tipo_do_jogador()
 	r["last_win_campaign"] = camp
 
 
@@ -141,10 +145,11 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 ## Campos extras de `info_luta` (`opp_passive`) para os nacionais e os sinais por trava:
 ## `block_kind` = o tipo de passiva do jogador que a trava segura ("" se nenhum; é a chave de `signals_by_lock` do manifest),
 ## `block_text` já no texto certo, `studied` (James: tipo estudado ou ""), `read_tape` (James: a trava estudada vale contra o seu jeito).
-func completar_info_luta(opp: Dictionary, r: Dictionary) -> void:
+## `tipo_usado` (9a2): o jeito do motor que lutou (o do plano B, se foi ele); "" = o principal.
+func completar_info_luta(opp: Dictionary, r: Dictionary, tipo_usado: String = "") -> void:
 	var pv := passiva_efetiva(opp)
-	var tipo := tipo_do_jogador()
-	var kind := tipo if (tipo != "" and pv.get("locks", {}).has(tipo)) else ""
+	var tipo := tipo_usado if tipo_usado != "" else tipo_do_jogador()
+	var kind := tipo if (tipo != "" and gs.trava_ativa(pv, tipo)) else ""  # 9a2: só trava ativa (um x1,25 não segura nada)
 	r["block_kind"] = kind
 	if kind != "" and SINAL_DA_TRAVA.has(kind):
 		var t := gs.texto_ui("fight_opp_block_%s" % SINAL_DA_TRAVA[kind], "")

@@ -195,8 +195,9 @@ func _dec(x: float, casas: int) -> String:
 ## Linha da passiva na prévia, para uma tática: {name, kind, line, share, share_n, state}. {} sem passiva.
 ## `est` = Luta.estado_passiva da tática; `det` = Luta.chance_detalhada da mesma tática.
 ## Textos de data/ui_texts.json (passive_*); a UI só mostra. Nada aqui muda a luta.
-func passiva_da_previa(est: Dictionary, det: Dictionary, tatica_id: String) -> Dictionary:
-	var P: Dictionary = gs.motor.passiva
+## `motor` (9a2, opcional): o motor usado (plano B); vazio = o principal.
+func passiva_da_previa(est: Dictionary, det: Dictionary, tatica_id: String, motor: Luta = null) -> Dictionary:
+	var P: Dictionary = motor.passiva if motor != null else gs.motor.passiva
 	if P.is_empty() or est.is_empty():
 		return {}
 	var vit := int(det.get("wins", 0))

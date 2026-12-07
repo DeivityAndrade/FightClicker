@@ -623,11 +623,15 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 	var passivas := {}
 	var por_tatica := {}
 	var linhas := {}
+	var plano_b := {}
 	for t in gs.lutas.taticas:
-		var det: Dictionary = gs.motor.chance_detalhada(jog, adv, str(t.id), 0, cond)
-		riscos[t.id] = {"label": gs.motor.rotulo(det.chance), "chance": det.chance, "percent": gs._textos._porcentagem(det.chance)}
+		var mt: Luta = gs._linhagem.motor_para(adv, str(t.id), jog)  # 9a2: plano B só contra quem trava (e onde melhora)
+		var det: Dictionary = mt.chance_detalhada(jog, adv, str(t.id), 0, cond)
+		riscos[t.id] = {"label": mt.rotulo(det.chance), "chance": det.chance, "percent": gs._textos._porcentagem(det.chance)}
 		if com_passiva:
-			passivas[t.id] = gs._textos.passiva_da_previa(gs.motor.estado_passiva(jog, adv, t.id), det, t.id)
+			passivas[t.id] = gs._textos.passiva_da_previa(mt.estado_passiva(jog, adv, t.id), det, t.id, mt)
+		if gs.segunda_arte != "":
+			plano_b[t.id] = mt == gs.motor_b
 		if det.has("cond_wins"):
 			var pct: int = gs._textos._porcentagem(float(det.cond_wins) / float(det.n))
 			por_tatica[t.id] = pct
@@ -661,6 +665,7 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 		r["passive_share_n"] = atual.get("share_n", 0)
 		r["passive_tactics"] = passivas
 	r.merge(gs._liga.chaves_previa(opp))  # a passiva dele (ícone, nome, linha, se atrapalha o seu jeito)
+	r.merge(gs._linhagem.chaves_previa(adv, plano_b, tatica))  # 9a2: PLANO B (só com 2ª arte)
 	r.merge(_extras_chefe(b))
 	r.merge(gs._ringue.extras(b))
 	r.erase("blackout")  # a prévia não sabe do "momento" do campeão
@@ -692,7 +697,8 @@ func lutar(tatica_id: String) -> Dictionary:
 	var noite := _ringue_noite() if ringue else _noite()
 	var jog: Array = gs._luta._atributos_cru()
 	var semente := int(gs._rng_ronda.randi())
-	var res: Dictionary = gs.motor.lutar(jog, _array(b), tatica_id, semente, true)
+	var mu: Luta = gs._linhagem.motor_para(_array(b), tatica_id, jog)  # 9a2: o mesmo motor da prévia
+	var res: Dictionary = mu.lutar(jog, _array(b), tatica_id, semente, true)
 	var venceu := bool(res.win)
 	var sustou := str(_b.approach) == "scare"
 	var feito := _cumpriu(b, res, str(_b.approach))
@@ -779,7 +785,7 @@ func lutar(tatica_id: String) -> Dictionary:
 	# ---- a luta para a tela (formato do luta_atual(), sem passar por GameState.luta)
 	var salvo: Dictionary = gs._luta._resultado_salvo(res)
 	var luta := {"opponent": id, "tactic": tatica_id, "seed": semente, "player": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]}}
-	var info: Dictionary = gs._luta._montar_info_luta(_opp(b), res, salvo, luta)
+	var info: Dictionary = gs._luta._montar_info_luta(_opp(b), res, salvo, luta, mu)
 	info["arena"] = str(noite.get("arena", "arena_ringue")) if ringue else (str(b.arena) if chefe else "arena_alley")
 	info["art"] = arte_da_noite(id)
 	info["night"] = "ringue" if ringue else "alley"

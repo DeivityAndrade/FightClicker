@@ -14,6 +14,7 @@ const CAMINHO_CARREIRA := "res://data/career.json"
 const CAMINHO_ARVORE := "res://data/skill_tree.json"
 const CAMINHO_CENTRO := "res://data/center.json"  # 8a2: região CENTRO e nós da árvore
 const CAMINHO_ELITE := "res://data/elite.json"  # 8b2: região ELITE e nós da árvore
+const CAMINHO_LINHAGEM := "res://data/linhagem.json"  # 9a2: região LINHAGEM e nós da árvore
 const CAMINHO_RONDA := "res://data/ronda.json"  # Ronda: região GATO PRETO e nós da árvore
 
 # Tipos de efeito da árvore (Fase 4). Tipo desconhecido: nó ignorado.
@@ -23,7 +24,11 @@ const TIPOS_EFEITO := ["click_bonus", "passive_bonus", "money_bonus", "fame_bonu
 			# Ronda Noturna: dias de preparo só nas lutas da liga regional
 			"league_prep_days_bonus",
 			# Polimento 1 P1d: nós do fim de ramo
-			"frenzy_bonus", "sponsor_early", "crew_tier_mult", "start_money", "arrival_generator", "perk_bonus", "metronome_cap", "night_money"]
+			"frenzy_bonus", "sponsor_early", "crew_tier_mult", "start_money", "arrival_generator", "perk_bonus", "metronome_cap", "night_money",
+				# 9a2: LINHAGEM (segunda arte e força do plano B)
+				"second_art", "plan_b_bonus"]
+# 9a2: tipos que só aparecem em `bonus_ativos()` quando algum nó deles vale (a foto de quem não compra fica igual à da main)
+const TIPOS_EFEITO_9A := ["second_art", "plan_b_bonus"]
 # Intervalo mínimo do Metrônomo (garante <= 1,5 soco/s mesmo com dado errado) e máximo.
 const METRONOMO_INTERVALO_MIN := 0.3
 const METRONOMO_INTERVALO_MAX := 60.0
@@ -95,7 +100,7 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
 		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
-		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto") -> FightData:
+		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
@@ -121,7 +126,9 @@ static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios:
 	# 8b2: a região ELITE e os 4 nós vêm de data/elite.json (mesma regra; arquivo ausente = árvore da 8b1). Completa a vizinhança de `ctr_metro_8`.
 	if caminho_elite == "auto":
 		caminho_elite = CAMINHO_ELITE if caminho_arvore == CAMINHO_ARVORE else ""
-	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda), caminho_elite))
+	if caminho_linhagem == "auto":  # 9a2: região LINHAGEM (completa a vizinhança de `ctr_metro_8`)
+		caminho_linhagem = CAMINHO_LINHAGEM if caminho_arvore == CAMINHO_ARVORE else ""
+	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda), caminho_elite), caminho_linhagem))
 	return d
 
 

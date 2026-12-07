@@ -1,0 +1,150 @@
+{
+	"_doc": "Fase 9b (docs/fases/fase9b-design.md). Liga mundial: abre no COMPLEXO (local elite) com o cinturão nacional da campanha; as 4 lutas entram na escada DEPOIS dos 4 nacionais (o índice só cresce: 14 = Mundial 1 ... 17 = campeão mundial, 18 = escada completa). Arquivo ausente = jogo da 9a. passive.locks: as regras da 8a1 (agora valem na passiva inteira, 9a1). passive.read (só o campeão): {tipo da passiva PRINCIPAL do jogador: travas}; na luta vale locks = {seu_tipo: read[seu_tipo]} (sem arte = nada). Como o tipo do plano B fica sem entrada em locks, o plano B entra contra ele (regra da 9a). Nomes e textos: marcadores [NOME:...]/[TXT:...] até o Roteirista entregar (docs/fases/fase9b-textos.md).",
+	"id": "world",
+	"after": "opp_nac_champ",
+	"location": "elite",
+	"requires": "elite_location",
+	"fight_arena": "arena_mundial",
+	"opponents": [
+		{
+			"id": "opp_mun_1",
+			"location": "elite",
+			"league": "world",
+			"name": "[NOME:opp_mun_1]",
+			"description": "[TXT:opp_mun_1_desc]",
+			"entry": "[TXT:opp_mun_1_entry]",
+			"wins_line": "[TXT:opp_mun_1_wins]",
+			"loses_line": "[TXT:opp_mun_1_loses]",
+			"profile": "RAPIDO",
+			"strength": 6000000000,
+			"agility": 7000000000,
+			"endurance": 7000000000,
+			"prize_money": 250000,
+			"prize_fame": 700,
+			"prep_days": 12,
+			"belt": false,
+			"passive": {
+				"id": "adv_world_box",
+				"locks": {
+					"fast_hands": {
+						"ko_per_streak": 0.25,
+						"ko_cap": 0.25
+					},
+					"counter_punch": {
+						"ko_per_charge": 0.25,
+						"ko_cap": 0.25
+					}
+				}
+			}
+		},
+		{
+			"id": "opp_mun_2",
+			"location": "elite",
+			"league": "world",
+			"name": "[NOME:opp_mun_2]",
+			"description": "[TXT:opp_mun_2_desc]",
+			"entry": "[TXT:opp_mun_2_entry]",
+			"wins_line": "[TXT:opp_mun_2_wins]",
+			"loses_line": "[TXT:opp_mun_2_loses]",
+			"profile": "RESISTENTE",
+			"strength": 17500000000,
+			"agility": 14000000000,
+			"endurance": 38500000000,
+			"prize_money": 300000,
+			"prize_fame": 800,
+			"prep_days": 12,
+			"belt": false,
+			"passive": {
+				"id": "adv_world_ground",
+				"locks": {
+					"submission": {
+						"sub_base": 0.25,
+						"sub_cap": 0.25
+					},
+					"top_control": {
+						"td_base": 0.25,
+						"td_cap": 0.25
+					}
+				}
+			}
+		},
+		{
+			"id": "opp_mun_3",
+			"location": "elite",
+			"league": "world",
+			"name": "[NOME:opp_mun_3]",
+			"description": "[TXT:opp_mun_3_desc]",
+			"entry": "[TXT:opp_mun_3_entry]",
+			"wins_line": "[TXT:opp_mun_3_wins]",
+			"loses_line": "[TXT:opp_mun_3_loses]",
+			"profile": "FORTE",
+			"strength": 140000000000,
+			"agility": 70000000000,
+			"endurance": 140000000000,
+			"prize_money": 400000,
+			"prize_fame": 900,
+			"prep_days": 14,
+			"belt": false,
+			"passive": {
+				"id": "adv_world_kick",
+				"locks": {
+					"shin": {
+						"spin_ko": 0.25
+					},
+					"thai_clinch": {
+						"clinch_base": 0.3,
+						"clinch_cap": 0.3
+					}
+				}
+			}
+		},
+		{
+			"id": "opp_mun_champ",
+			"location": "elite",
+			"league": "world",
+			"name": "[NOME:opp_mun_champ]",
+			"description": "[TXT:opp_mun_champ_desc]",
+			"entry": "[TXT:opp_mun_champ_entry]",
+			"wins_line": "[TXT:opp_mun_champ_wins]",
+			"loses_line": "[TXT:opp_mun_champ_loses]",
+			"profile": "EQUILIBRADO",
+			"strength": 375000000000,
+			"agility": 375000000000,
+			"endurance": 500000000000,
+			"prize_money": 600000,
+			"prize_fame": 1200,
+			"prep_days": 14,
+			"belt": false,
+			"world_belt": true,
+			"moment": "legend_entrance",
+			"passive": {
+				"id": "adv_legend_read",
+				"read": {
+					"fast_hands": {
+						"ko_per_streak": 0.25,
+						"ko_cap": 0.25
+					},
+					"counter_punch": {
+						"ko_per_charge": 0.25,
+						"ko_cap": 0.25
+					},
+					"submission": {
+						"sub_base": 0.25,
+						"sub_cap": 0.25
+					},
+					"top_control": {
+						"td_base": 0.25,
+						"td_cap": 0.25
+					},
+					"shin": {
+						"spin_ko": 0.25
+					},
+					"thai_clinch": {
+						"clinch_base": 0.3,
+						"clinch_cap": 0.3
+					}
+				}
+			}
+		}
+	]
+}

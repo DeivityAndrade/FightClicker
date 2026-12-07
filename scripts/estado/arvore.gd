@@ -32,7 +32,8 @@ func _recalcular_bonus() -> void:
 func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 	var b := {}
 	for t in FightData.TIPOS_EFEITO:
-		b[t] = 0.0
+		if not (t in FightData.TIPOS_EFEITO_9A):  # 9a2: só entram quando algum nó deles vale
+			b[t] = 0.0
 	for id in ids:
 		var n: Dictionary = gs.lutas.no_da_arvore(str(id))
 		if n.is_empty():
@@ -45,7 +46,7 @@ func bonus_de(ids: Array, arte: String = "*") -> Dictionary:
 		if t == "metronome_start" or t == "preview_percent" or t == "rope_installed" or t == "metronome_cap" or t == "arrival_generator":
 			b[t] = maxf(float(b[t]), float(n.effect_value))
 		else:
-			b[t] = float(b[t]) + float(n.effect_value)
+			b[t] = float(b.get(t, 0.0)) + float(n.effect_value)
 	return b
 
 
@@ -125,6 +126,8 @@ func trava_aberta(trava: String) -> bool:
 		return not gs.permanente.get("arts_unlocked", []).is_empty()
 	if trava == "center":  # 8a2: aberta na 1ª mudança da linhagem para o centro
 		return bool(gs.permanente.get("center_reached", false))
+	if trava == "lineage":  # 9a2: 1º cinturão nacional da linhagem (ou o da campanha viva)
+		return int(gs.permanente.get("national_belts", 0)) > 0 or gs.cinturao_nacional()
 	if trava == "elite":  # 8b2: aberta na 1ª mudança da linhagem para o complexo
 		return bool(gs.permanente.get("elite_reached", false))
 	if trava.begins_with("black_cat:"):  # Ronda: nível da lenda do Gato Preto >= N
@@ -342,6 +345,8 @@ func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
 				else:
 					efeito = _agora(n, "tree_line_prep", {"n": int(valor)})
 					acao = "dias"
+			"second_art":  # 9a2: a escolha é na chegada à academia: vale na próxima
+				efeito = _proximo(n)
 			"league_prep_days_bonus":
 				if _proxima_luta_da_liga() < 0:
 					efeito = _proximo(n, "tree_line_no_fights")

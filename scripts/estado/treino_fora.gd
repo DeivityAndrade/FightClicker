@@ -111,7 +111,7 @@ func _elegivel(kind: String) -> bool:
 	if bool(k.get("requires_art", false)) and gs.arte_id == "":
 		return false
 	var art := str(k.get("art", ""))  # P2d: só quem tem esta arte ("" = qualquer)
-	if art != "" and gs.arte_id != art:
+	if art != "" and gs.arte_id != art and not (gs.segunda_arte != "" and gs.segunda_arte == art):  # 9a2: o minigame da 2ª arte também
 		return false
 	var m := str(k.get("requires_milestone", ""))
 	return m == "" or gs.marco(m)
@@ -215,7 +215,7 @@ func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -
 	var pk: Array = []
 	var tk := 0.0
 	for k in ids:
-		var w := float(kinds.get(str(k), {}).get("weight", 1.0))
+		var w := float(kinds.get(str(k), {}).get("weight", 1.0)) * _fator_arte(str(k))
 		if str(k) == ultimo:
 			w *= float(d.last_mult)
 		pk.append(w)
@@ -229,6 +229,21 @@ func sortear(eleg: Array, ultimo: String, seguidos: int, warm: bool, u: float) -
 		if y < acc2:
 			return str(ids[i])
 	return str(ids[-1])
+
+
+## 9a2: fator do peso de um minigame de arte na vaga train quando há 2ª arte: a principal fica com (1 - split), a 2ª com split.
+## Sem 2ª arte (ou o minigame sem arte, como o Choque) o fator é 1: o sorteio é idêntico ao da P2f.
+func _fator_arte(id: String) -> float:
+	if gs.segunda_arte == "" or not gs.linhagem.ativo:
+		return 1.0
+	var art := str(_kind_cfg(id).get("art", ""))
+	if art == "":
+		return 1.0
+	if art == gs.segunda_arte:
+		return gs.linhagem.split
+	if art == gs.arte_id:
+		return 1.0 - gs.linhagem.split
+	return 1.0
 
 
 ## Qual convite abre agora (sorteio com semente própria: não toca em nenhum sorteio do jogo e reabrir o jogo dá o mesmo).
@@ -563,7 +578,8 @@ func gastar_aquecido() -> void:
 func extras_previa(riscos: Dictionary, cru: Array, adv: Array, com_passiva: bool) -> Dictionary:
 	var ganhos := {}
 	for t in gs.lutas.taticas:
-		var sem: float = gs.motor.chance_detalhada(cru, adv, t.id).chance if com_passiva else gs.motor.chance(cru, adv, t.id)
+		var mt: Luta = gs._linhagem.motor_para(adv, t.id)  # 9a2: o mesmo motor da prévia (com AQUECIDO)
+		var sem: float = mt.chance_detalhada(cru, adv, t.id).chance if com_passiva else mt.chance(cru, adv, t.id)
 		ganhos[t.id] = int(riscos[t.id].percent) - int(gs._textos._porcentagem(sem))
 	var pct := int(round(100.0 * float(gs.minigames.spar.warm.attr_bonus)))
 	var atual: int = int(ganhos.get(gs.tatica, 0))

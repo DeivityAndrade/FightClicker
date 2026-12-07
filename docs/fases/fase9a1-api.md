@@ -19,5 +19,5 @@
 - `tests/test_fase9a1.gd`: motor, 180 casos da regra de trava, T14 (400 sementes, melhor tática). Medido: sem arte 14,0%, Mão rápida 31,8%, Contragolpista 41,5%, Finalização 34,5%, Por cima 50,7%, Canela 32,0%, Clinch 34,3%; desafio a x1,25 de 0,8% a 9,5%.
 
 ## Para a 9a2
-- Contra o Açougueiro o plano B **nunca entra** (decisão do Designer após o QA da 9a1): ele tem entrada em `locks` para todos os jeitos; 0 dos 12 casos dele em `fase9a_casos.json` são `plan_b: true`. Do lado da passiva principal vale `trava_ativa` (existe e algum mult < 1); do lado do plano B basta a entrada existir.
-- A regra `usa_b` (trava ativa = algum mult < 1) está em `tests/test_fase9a1.gd` (`_usa_b`): pode ser copiada para o estado.
+- Contra o Açougueiro o plano B **nunca entra**: ele tem entrada em `locks` para todos os jeitos (0 dos 12 casos dele em `fase9a_casos.json` são `plan_b: true`, nem com a Finalização como 2ª arte). A regra `usa_b` olha, do lado da passiva principal, `trava_ativa` (existe e algum mult < 1) e, do lado do plano B, só `locks.has` (qualquer valor).
+- Implementada na 9a2 em `scripts/estado/linhagem.gd` (`usa_b`, `trava_ativa`); a cópia de teste `_usa_b` em `tests/test_fase9a1.gd` continua valendo.
