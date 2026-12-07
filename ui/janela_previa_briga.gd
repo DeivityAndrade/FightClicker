@@ -249,10 +249,13 @@ func _escolher(id: String, tocou: bool) -> void:
 	_dica.text = str(GameState.lutas.tatica(id).get("hint", "")).to_upper()
 	_mostrar_risco(str(_dados.risks.get(id, {}).get("label", "")), tocou)
 	_mostrar_desafio(id)
+	if _cartao_adv != null:
+		_cartao_adv.atualizar_plano_b(id)  # 9a2: a linha "PLANO B: ..." segue a tática (como na prévia da liga)
 	if _cartao != null:
 		var bloco: Dictionary = _dados.get("passive_tactics", {}).get(id, {})
 		if not bloco.is_empty():
-			_cartao.montar(bloco, str(_dados.get("art", "")), tocou)
+			var plano_b := bool(_dados.get("plan_b_tactics", {}).get(id, false))
+			_cartao.montar(bloco, str(_dados.get("plan_b_art", _dados.get("art", ""))) if plano_b else str(_dados.get("art", "")), tocou, plano_b)
 
 
 ## A linha do desafio por tática. `surprise` não tem porcentagem: FEITO se houve SUSTO na aproximação, senão PERDIDO.

@@ -7,10 +7,10 @@ extends JanelaBase
 
 signal terminou
 
-const JANELA := Rect2(120, 102, 400, 152)
+const JANELA := Rect2(120, 104, 400, 152)
 const MOLDURA_X := 134.0
-const MOLDURA_Y := 130.0
-const BALAO := Rect2(212, 138, 284, 44)
+const MOLDURA_Y := 132.0
+const BALAO := Rect2(212, 140, 294, 44)
 const PASSO_LINHA := 9.0
 
 var _arte := ""

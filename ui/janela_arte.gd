@@ -29,9 +29,9 @@ const C_REGRA_Y := 50.0
 const C_OPC_Y := [74.0, 128.0]
 const C_VALE_Y := 183.0
 const SEG_TITULO_Y := 194.0
-const SEG_DICA_Y := 206.0
-const SEG_LINHA_Y := [217.0, 237.0]
-const SEG_ALT := 19.0
+const SEG_DICA_Y := 209.0
+const SEG_LINHA_Y := [221.0, 240.0]
+const SEG_ALT := 17.0
 
 var sfx: Sfx
 var _cartoes: Array[Dictionary] = []  # {id, area, fundo, ultima, container, botao, hover}
@@ -273,11 +273,15 @@ func _montar_segunda(c: Control, id: String) -> void:
 		linha["id"] = str(o.id)
 		linha["cor"] = _cor_arte(str(o.id))
 		linha["marca"] = _quadro(linha.borda, "ui_passive_goal_pip", 7, 7, 0, 4.0, 6.0)
-		BustoMentor.rect(linha.borda, str(o.get("mentor_kind", "disciple")), int(o.get("mentor_campaign", 0)), o.get("mentor_look", null), 14.0, 2.0, 0.5)
-		var nome := UiTema.rotulo(linha.borda, str(o.name).to_upper(), linha.cor, 32.0, 2.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT)
+		BustoMentor.rect(linha.borda, str(o.get("mentor_kind", "disciple")), int(o.get("mentor_campaign", 0)), o.get("mentor_look", null), 14.0, 1.0, 0.5)
+		# Uma linha só: retrato do mentor, o nome da arte à esquerda e "ENSINA: nome" encostado à direita (centrados na altura da opção).
+		var area_l := Rect2(0, 0, OPC_LARG, SEG_ALT)
+		var nome := UiTema.rotulo(linha.borda, str(o.name).to_upper(), linha.cor, 32.0, UiTema.y_texto(area_l), 0.0, HORIZONTAL_ALIGNMENT_LEFT)
 		UiTema.alinhar_motivo(nome, "left", "nome da 2ª arte ao lado do retrato do mentor, na linha da opção")
-		var ensina := UiTema.rotulo(linha.borda, str(o.taught_by).to_upper(), UiTema.G3, 32.0, 10.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT)
-		UiTema.alinhar_motivo(ensina, "left", "quem ensina, embaixo do nome da arte, na linha da opção")
+		var texto_e := str(o.taught_by).to_upper()
+		var ensina := UiTema.rotulo(linha.borda, texto_e, UiTema.G3, OPC_LARG / 2.0, UiTema.y_texto(area_l), OPC_LARG / 2.0 - 6.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiTema.alinhar_motivo(ensina, "right", "quem ensina, encostado à direita na linha da opção")
+		linha["ensina"] = ensina
 		linha["nome"] = nome
 		linha["botao"] = _botao_segunda(c, linha.borda, id, str(o.id))
 		_seg_opcoes[id].append(linha)
@@ -418,6 +422,8 @@ func _pintar_segunda(id: String) -> void:
 		(o.borda as ColorRect).color = UiTema.Y2 if marcada else UiTema.G1
 		(o.fundo as ColorRect).color = UiTema.D2.lightened(0.1) if marcada else UiTema.INK
 		(o.nome as Label).add_theme_color_override("font_color", UiTema.WHITE if marcada else o.cor)
+		if o.has("ensina"):
+			(o.ensina as Label).add_theme_color_override("font_color", UiTema.CREAM if marcada else UiTema.G3)
 		if o.has("marca"):
 			_definir_quadro(o.marca, 7, 1 if marcada else 0)
 			(o.marca as Control).modulate = Color.WHITE if marcada else Color(1, 1, 1, 0.6)
