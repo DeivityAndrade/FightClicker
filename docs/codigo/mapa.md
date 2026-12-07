@@ -280,3 +280,10 @@ Design: `docs/fases/polimento2f-design.md`; textos: `polimento2f-textos.md`; API
 - **Prêmio**: `_premio_pegada` (= Na Medida via `_treino_e_aquecido`; META = vencer a melhor de 3). `convite_ir()` com `pegada` devolve `rounds`, `round_s`, `wins_needed`, `duration_s` 41 (máximo), `first_time`.
 - **Save**: continua v13, sem campo novo (`open`/`last` aceitam "pegada"; `minigames_played.pegada`). `foto.gd` não muda.
 - **Textos**: chaves `pegada_*` e `invite_pegada` em `data/ui_texts.json`; `warm_kept` reaproveitada.
+
+## Fase 9a1: a trava dele vale na passiva inteira + novas travas do Açougueiro
+Design: `docs/fases/fase9a-design.md` (§5, D3, D4, D8); API curta: `docs/fases/fase9a1-api.md`; teste: `tests/test_fase9a1.gd` (casos em `tests/data/fase9a_casos.json`); medição: `tools/sim/fase9a_motor.gd`.
+- **Motor** (`scripts/luta.gd`): `preparar()` monta `pef = _passiva_ef(adv)` (a passiva do jogador com `campo x mult` das travas dele) e usa em `aplicar_passiva(t, pef)` (dano/sofrido da tática) e em `cen.pas`; os 5 laços (`_rodar_arte`, `_rodar_shin`, `_rodar_contra`, `_rodar_cima`, `_rodar_clinch`) leem `P` de `cen.pas` (vazio = `passiva`). Sem trava sobre o seu jeito `cen.pas == passiva`.
+- **Dados**: `data/ronda.json` (campeão Açougueiro): `counter_punch` {ko_per_charge 0,5, ko_cap 0,5, dodge_add 0,5, counter_power 0,5, damage_mult 0,8}; `submission` {sub_base 1,25, sub_cap 1,25}.
+- **Clinch** do Açougueiro 0,85 (clinch_base/clinch_cap). **Plano B (regra)**: contra quem tem `locks[tipo do plano B]` (qualquer valor) ele nunca entra; a principal usa "trava ativa" (algum mult < 1).
+- **Foto**: idêntica à main; só mudam lutas contra o Açougueiro com Contragolpista, Finalização e Clinch.

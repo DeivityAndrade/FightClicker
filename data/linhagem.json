@@ -1,0 +1,103 @@
+{
+	"_doc": "Fase 9a (docs/fases/fase9a-design.md): segunda arte como PLANO B na luta, ensinada por um mentor da linhagem, região LINHAGEM da árvore e o minigame com 2 artes. Arquivo ausente = jogo da P2f (nada muda). Contas de referência: tools/sim/fase9a_sim.py.",
+	"version": 1,
+	"unlock": {
+		"_doc": "A região LINHAGEM aparece com o cinturão nacional na linhagem (permanent.national_belts >= 1 ou cinturao_nacional() na campanha viva).",
+		"requires": "national_belt"
+	},
+	"plan_b": {
+		"_doc": "Plano B = a passiva 1 da 2ª arte, mais fraca. Entra quando a passiva do adversário tem locks[tipo da SUA passiva] com algum multiplicador < 1 e NÃO tem a entrada locks[tipo do plano B] (qualquer valor, mesmo >= 1: o Açougueiro, que tem entrada nos 6 jeitos, nunca abre plano B). Escolha POR TÁTICA: além da trava, o plano B só entra se a chance dele naquela tática (sementes 1..risk.samples, as da prévia) for MAIOR que a da principal; empate = principal. Cada campo de fields[tipo] é multiplicado por mult = base_mult + soma dos nós plan_b_bonus (nunca passa de max_mult). O plano B não usa o extra dos nós art_fight_bonus (extra 0). Sem a 2ª arte, ou contra quem não trava, nada muda.",
+		"base_mult": 0.6,
+		"max_mult": 0.8,
+		"fields": {
+			"fast_hands": ["ko_per_streak", "ko_cap"],
+			"submission": ["sub_base", "sub_cap"],
+			"shin": ["spin_ko", "crit_per_mark"]
+		}
+	},
+	"mentor": {
+		"_doc": "Quem ensina a 2ª arte: a entrada do roster (school.roster) com art == a 2ª arte e mais vitórias (wins); empate = a mais recente. Só aparecem como 2ª arte as artes de algum mentor do roster (o John não conta: sem arte). Fala única por arte na 1ª vez que ela é escolhida como 2ª arte (caixa pulável).",
+		"pick": "most_wins",
+		"line_seconds": 4.0,
+		"max_seconds": 15.0,
+		"lines": {
+			"boxing": ["lin_mentor_boxing_1", "lin_mentor_boxing_2"],
+			"bjj": ["lin_mentor_bjj_1", "lin_mentor_bjj_2"],
+			"muay_thai": ["lin_mentor_muay_thai_1", "lin_mentor_muay_thai_2"]
+		}
+	},
+	"minigame": {
+		"_doc": "Com a 2ª arte, o peso do minigame da arte principal na vaga train vira weight x (1 - second_art_split) e o da 2ª arte (invite.kinds[id].art == 2ª arte) entra na mesma vaga com weight x second_art_split. O prêmio usa a divisão do aparelho da arte PRINCIPAL. Sem a 2ª arte: sorteio idêntico ao da P2f.",
+		"second_art_split": 0.5
+	},
+	"skill_tree": {
+		"region": {
+			"id": "lineage",
+			"name": "LINHAGEM",
+			"lock": "lineage",
+			"icon": "region_lineage"
+		},
+		"nodes": [
+			{
+				"id": "lin_mentor",
+				"region": "lineage",
+				"kind": "small",
+				"pos": [18, 3],
+				"root": true,
+				"lock": "lineage",
+				"neighbors": ["ctr_metro_8", "lin_cruzado", "lin_escola"],
+				"cost": 5000,
+				"effect": {"type": "second_art", "value": 1},
+				"name": "[TXT:lin_node_mentor_name]",
+				"description": "[TXT:lin_node_mentor_desc]",
+				"effect_text": "SEGUNDA ARTE: PLANO B QUANDO TRAVAM O SEU JEITO",
+				"icon": "skill_lineage_mentor"
+			},
+			{
+				"id": "lin_cruzado",
+				"region": "lineage",
+				"kind": "small",
+				"pos": [20, 5],
+				"root": false,
+				"lock": "lineage",
+				"neighbors": ["lin_mentor", "lin_raizes"],
+				"cost": 8000,
+				"effect": {"type": "plan_b_bonus", "value": 0.1},
+				"name": "[TXT:lin_node_cruzado_name]",
+				"description": "[TXT:lin_node_cruzado_desc]",
+				"effect_text": "PLANO B MAIS FORTE (+{pct} PONTOS)",
+				"icon": "skill_lineage_cross"
+			},
+			{
+				"id": "lin_escola",
+				"region": "lineage",
+				"kind": "small",
+				"pos": [20, 1],
+				"root": false,
+				"lock": "lineage",
+				"neighbors": ["lin_mentor", "lin_raizes"],
+				"cost": 8000,
+				"effect": {"type": "gym_training_bonus", "value": 0.25},
+				"name": "[TXT:lin_node_escola_name]",
+				"description": "[TXT:lin_node_escola_desc]",
+				"effect_text": "TREINO FORA DA GARAGEM +{pct}%",
+				"icon": "skill_lineage_school"
+			},
+			{
+				"id": "lin_raizes",
+				"region": "lineage",
+				"kind": "milestone",
+				"pos": [22, 3],
+				"root": false,
+				"lock": "lineage",
+				"neighbors": ["lin_cruzado", "lin_escola"],
+				"cost": 12000,
+				"effect": {"type": "plan_b_bonus", "value": 0.1},
+				"name": "[TXT:lin_node_raizes_name]",
+				"description": "[TXT:lin_node_raizes_desc]",
+				"effect_text": "PLANO B MAIS FORTE (+{pct} PONTOS)",
+				"icon": "skill_lineage_roots"
+			}
+		]
+	}
+}

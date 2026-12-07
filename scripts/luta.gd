@@ -62,11 +62,13 @@ func _tatica(id: String) -> Dictionary:
 
 
 ## Tática do jogador com os multiplicadores de dano da passiva da arte (cópia; a original não muda).
-func aplicar_passiva(t: Dictionary) -> Dictionary:
-	if passiva.is_empty():
+## 9a1: `pas` (opcional) = a passiva já com as travas dele (`_passiva_ef`); vazio = a passiva crua.
+func aplicar_passiva(t: Dictionary, pas: Dictionary = {}) -> Dictionary:
+	var pp: Dictionary = pas if not pas.is_empty() else passiva
+	if pp.is_empty():
 		return t
-	var dm := float(passiva.damage_mult)
-	var tm := float(passiva.taken_mult)
+	var dm := float(pp.damage_mult)
+	var tm := float(pp.taken_mult)
 	if dm == 1.0 and tm == 1.0:
 		return t
 	var r := t.duplicate()
@@ -219,7 +221,9 @@ func _estado_shin(ej: Array, ea: Array, P: Dictionary, tp: Dictionary) -> Dictio
 func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
 	var ef_j := efetivos(jog)
 	var ef_a := efetivos(adv)
-	var tj := _tatica(tatica_id)
+	# 9a1: a trava dele vale na passiva inteira (dano, contragolpe...), não só nos campos da prévia (design 9a §5.2).
+	var pef: Dictionary = _passiva_ef(adv) if not passiva.is_empty() else {}
+	var tj := aplicar_passiva(dados.tatica(tatica_id) if not dados.tatica(tatica_id).is_empty() else NEUTRA, pef)
 	var ta := NEUTRA
 	var est := {}
 	var tp := {}
@@ -241,7 +245,7 @@ func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
 		"num": num,
 		# quem tem mais Agilidade efetiva ataca primeiro; empate: o jogador
 		"primeiro": 0 if ef_j[1] >= ef_a[1] else 1,
-		"est": est, "tp": tp,
+		"est": est, "tp": tp, "pas": pef,
 	}
 	# 8a1: passiva do adversário (só quem tem; os 6 de antes ficam com o cenário de sempre).
 	var pv := _pas_adv(adv)
@@ -448,7 +452,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 ## Resultado = o de sempre + finish ("damage"|"knockout"|"submission"|"points"), streak_peak, attempts,
 ## opp_counter_damage, grip_full_at (-1 sem JJ), tired_at (-1 sem Boxe). Eventos ganham streak, grip, tired, finish.
 func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
-	var P := passiva
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
 	var est: Dictionary = cen.est
 	var tp: Dictionary = cen.tp
 	var box: bool = P.type == "fast_hands"
@@ -655,7 +659,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 ## o adversário mais lento e sobem o crítico do jogador. Resultado = o de sempre + finish ("damage"|"spin_kick"|"points"),
 ## marks_peak, marks_full_at (-1 se não encheu), attempts, spins, opp_counter_damage. Eventos ganham marks, move ("kick"|"crit"|"spin"), finish.
 func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
-	var P := passiva
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
 	var est: Dictionary = cen.est
 	var tp: Dictionary = cen.tp
 	var frente: bool = float(P.need_ahead) >= 0.5
@@ -914,7 +918,7 @@ func _evento2(t: float, quem: int, tipo: String, contra: bool, dano: float, vida
 ## soma carga. A partir do `ko_from_round`, acerto seu com ele abaixo de `ko_life_max` e carga > 0 pode ser K.O. (metade fora do contragolpe).
 ## Não cansa. Resultado: finish "counter_ko", charge_peak, attempts. Eventos ganham `charge` (0-3 depois do evento).
 func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
-	var P := passiva
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
 	var est: Dictionary = cen.est
 	var limite: float = c.time_limit
 	var base: float = c.attack_interval
@@ -1036,7 +1040,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 ## mais rápido, ele esquiva metade e bate fraco, e a cada ataque normal dele ANTES de resolver r_arte < esc o faz levantar. Por cima, com ele
 ## abaixo de `stop_life_max`, cada acerto pode parar a luta. Resultado: finish "ground_stop", takedowns, stood_up, takedown_at, attempts.
 func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
-	var P := passiva
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
 	var est: Dictionary = cen.est
 	var limite: float = c.time_limit
 	var base: float = c.attack_interval
@@ -1177,7 +1181,7 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 ## resolver, r_arte < esc solta. Joelhada crítica com ele abaixo de `knee_life_max` pode derrubar. Resultado: finish "knee_ko",
 ## clinches, released, clinch_at, knees, attempts. Eventos ganham `clinch` (preso depois do evento) e `move` ("clinch"|"knee"|"hit").
 func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
-	var P := passiva
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
 	var est: Dictionary = cen.est
 	var limite: float = c.time_limit
 	var base: float = c.attack_interval
