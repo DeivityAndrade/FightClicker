@@ -26,7 +26,8 @@ func altura() -> float:
 
 
 ## (Re)monta o conteúdo com o bloco da tática. `bloco` = {name, kind, line, share, state}; `arte` = id da arte.
-func montar(bloco: Dictionary, arte: String, animar: bool) -> void:
+## `plano_b` (9a2): a passiva mostrada é a da 2ª arte (o selo PLANO B sobre a borda de cima, à direita).
+func montar(bloco: Dictionary, arte: String, animar: bool, plano_b: bool = false) -> void:
 	if _corpo != null:
 		_corpo.queue_free()
 	_corpo = Control.new()
@@ -60,6 +61,10 @@ func montar(bloco: Dictionary, arte: String, animar: bool) -> void:
 		_linha_com_icone(linha, y_linha, icone_linha)
 	else:
 		_texto(linha.size(), "\n".join(linha), UiTema.CREAM, y_linha)
+	if plano_b and not UiTema.sprite("ui_seal_plan_b_text").is_empty():
+		var selo := UiTema.textura_rect(_corpo, "ui_seal_plan_b_text", LARG - 33.0 - 8.0, -5)
+		selo.name = "SeloPlanoB"
+		UiTema.ignorar(selo, "o selo PLANO B fica sobre a borda de cima do cartão, no canto direito, de propósito")
 	var estado: Dictionary = bloco.get("state", {})
 	if boxe:
 		_indicador_boxe(estado, y_ind)

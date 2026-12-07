@@ -13,6 +13,8 @@ const PASSO := 10.0  # o rótulo de verdade gasta 10 px por linha (fonte 12 - 2 
 var _altura := 0.0
 var linha_rotulo: Label
 var hits_rotulo: Label
+var plano_rotulo: Label  # 9a2: "PLANO B: {passiva}" / "ELE TRAVA OS DOIS JEITOS" (só com 2ª arte; o texto muda com a tática)
+var _dados: Dictionary = {}
 
 
 func altura() -> float:
@@ -26,7 +28,13 @@ func montar(d: Dictionary) -> void:
 	var nome := str(d.get("opp_passive_name", "")).to_upper()
 	var linha := _quebrar(str(d.get("opp_passive_line", "")).to_upper(), INTERIOR)
 	var atrapalha := bool(d.get("opp_passive_hits", false))
-	var hits := _quebrar(str(d.get("opp_passive_hits_text", "")).to_upper(), INTERIOR)
+	_dados = d
+	# 9a2 (OBS-3): quando o seu jeito NÃO é travado (o Açougueiro contra a Finalização) o texto é o "AJUDA: ...", em verde, nunca o ATRAPALHA.
+	var aberto := str(d.get("opp_passive_open_text", ""))
+	var hits_texto := aberto if aberto != "" else str(d.get("opp_passive_hits_text", ""))
+	if aberto != "":
+		atrapalha = false
+	var hits := _quebrar(hits_texto.to_upper(), INTERIOR)
 	var icone := str(d.get("opp_passive_icon", ""))
 	var y := 6.0
 	var y_nome := y
@@ -34,7 +42,15 @@ func montar(d: Dictionary) -> void:
 	var y_linha := y
 	y += float(linha.size()) * PASSO + 4.0
 	var y_hits := y
-	y += float(hits.size()) * PASSO + 7.0  # 5 de margem + 2 da sombra do c_cartao
+	y += float(hits.size()) * PASSO
+	# 9a2: a linha do plano B reserva o espaço do texto mais comprido (a altura do cartão não muda com a tática).
+	var reserva := 0
+	var y_plano := y + 3.0
+	if _tem_plano_b():
+		for t in [_texto_plano_b(true), _texto_plano_b(false)]:
+			reserva = maxi(reserva, _quebrar(t.to_upper(), INTERIOR).size())
+		y += 3.0 + float(reserva) * PASSO
+	y += 7.0  # 5 de margem + 2 da sombra do c_cartao
 	_altura = y
 	size = Vector2(LARG, _altura)
 	UiTema.nine_patch(self, "c_cartao", Rect2(0, 0, LARG, _altura))
@@ -54,6 +70,35 @@ func montar(d: Dictionary) -> void:
 	UiTema.rotulo(faixa, nome, UiTema.R3, gx + (20.0 if tem_icone else 0.0), 4)
 	linha_rotulo = _texto(linha, UiTema.CREAM, y_linha)
 	hits_rotulo = _texto(hits, UiTema.R3 if atrapalha else UiTema.GR3, y_hits)
+	plano_rotulo = null
+	if _tem_plano_b():
+		plano_rotulo = _texto([], UiTema.GR3, y_plano)
+		plano_rotulo.name = "LinhaPlanoB"
+		plano_rotulo.size = Vector2(INTERIOR, float(reserva) * PASSO + 2.0)
+		plano_rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		atualizar_plano_b(str(d.get("tactic", "")))
+
+
+func _tem_plano_b() -> bool:
+	return bool(_dados.get("plan_b_both_locked", false)) or str(_dados.get("plan_b_name", "")) != ""
+
+
+## O texto da linha do plano B: `trava_os_dois` = "ELE TRAVA OS DOIS JEITOS"; senão "PLANO B: {passiva}".
+func _texto_plano_b(trava_os_dois: bool) -> String:
+	if trava_os_dois and bool(_dados.get("plan_b_both_locked", false)):
+		return UiTema.txt("plan_b_both_locked", "ELE TRAVA OS DOIS JEITOS")
+	return UiTema.txt("plan_b_preview_line", "PLANO B: {passiva}", {"passiva": str(_dados.get("plan_b_name", ""))})
+
+
+## Troca de tática na prévia: o plano B aparece só nas táticas em que ele luta (`plan_b_tactics`); contra quem trava os dois, a linha fica sempre.
+func atualizar_plano_b(tatica: String) -> void:
+	if plano_rotulo == null:
+		return
+	var os_dois := bool(_dados.get("plan_b_both_locked", false))
+	var usa := bool(_dados.get("plan_b_tactics", {}).get(tatica, false))
+	plano_rotulo.visible = os_dois or usa
+	plano_rotulo.text = _texto_plano_b(os_dois).to_upper() if plano_rotulo.visible else ""
+	UiTema.pintar(plano_rotulo, UiTema.R3 if os_dois else UiTema.GR3)
 
 
 func _texto(linhas: Array[String], cor: Color, y: float) -> Label:
