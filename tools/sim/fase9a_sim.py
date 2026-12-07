@@ -87,8 +87,10 @@ def trava_ativa(pv, tipo):
 
 
 def usa_b(tipo_main, tipo_b, pv):
-    """A regra: ele trava o seu jeito e NAO trava o do plano B."""
-    return bool(tipo_b) and trava_ativa(pv, tipo_main) and not trava_ativa(pv, tipo_b)
+    """A regra: ele trava o seu jeito (trava ativa, < 1) e NAO tem locks[tipo do plano B] (qualquer valor). Assim quem tem entrada para os
+    dois jeitos (Soberano, Acougueiro, inclusive a 'chave cedida' x1,25 dele) nunca abre o plano B (design 9a secao 2.1, decisao do 9a2)."""
+    tem_b = bool(((pv or {}).get("locks", {}) or {}).get(tipo_b))
+    return bool(tipo_b) and trava_ativa(pv, tipo_main) and not tem_b
 
 
 B = {"pas": None}          # plano B ativo no processo (um jogador por vez)

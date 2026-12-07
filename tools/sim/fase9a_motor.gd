@@ -63,11 +63,19 @@ func rodar_testes() -> void:
 	var pas: Dictionary = cp.passive.duplicate(true)
 	var medir_b := false
 	var inteira := false
+	var n_sem := 400
+	var so := ""  # so=muay_thai2: mede só essa combinação
 	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("n="):
+			n_sem = int(str(a).substr(2))
+		elif str(a).begins_with("so="):
+			so = str(a).substr(3)
 		if str(a).begins_with("cp="):
 			pas.locks.counter_punch = _travas(str(a).substr(3))
 		elif str(a).begins_with("sub="):
 			pas.locks.submission = _travas(str(a).substr(4))
+		elif str(a).begins_with("cl="):
+			pas.locks.thai_clinch = _travas(str(a).substr(3))
 		elif str(a) == "planob":
 			medir_b = true
 		elif str(a) == "inteira":
@@ -94,11 +102,15 @@ func rodar_testes() -> void:
 					var p2: Dictionary = pas.duplicate(true)
 					p2.locks.erase(str(m.passiva.type))
 					adv_r = [cp.strength, cp.agility, cp.endurance, p2]
-			var r: Array = _melhor(m, jog, adv_r, 400)
+			if so != "" and "%s%d" % [rg[0], rg[1]] != so:
+				continue
+			var r: Array = _melhor(m, jog, adv_r, n_sem)
 			linha += "  %s%d win %.0f%% des %.0f%%" % [str(rg[0]).left(3) if str(rg[0]) != "" else "sem", int(rg[1]), 100.0 * r[0], 100.0 * r[1]]
 		print(linha)
 	if medir_b:
 		_medir_planob(gs, gym)
+	if "acougueiro_b" in OS.get_cmdline_user_args():
+		_acougueiro_b(gs, gym, adv)
 	gs.aguardar_motivo()
 	gs.free()
 
@@ -135,6 +147,49 @@ func _medir_planob(gs: Node, gym: GymData) -> void:
 				wm += int(bool(m.lutar(jog, adv, str(t.id), s).win))
 				wb += int(bool(mb.lutar(jog, adv, str(t.id), s).win))
 			linha += "  %s %d/%d%s" % [str(t.id).left(3), wm, wb, " B" if wb > wm else ""]
+		print(linha)
+
+
+## Açougueiro com a 2ª arte Finalização (a única que ele não trava: sub x1,25 não é trava ativa). Por tática: plano B só se vencer mais
+## (as mesmas 400 sementes). Mede a melhor tática e o desafio (>= 80% da vida, só nas táticas >= 50%) com a escolha feita, x1,0 e x1,25.
+## Rodar com o motor da 9a1 (trava na passiva inteira já no motor): -- acougueiro_b
+func _acougueiro_b(gs: Node, gym: GymData, adv: Array) -> void:
+	var f := FileAccess.open("res://data/linhagem.json", FileAccess.READ)
+	var pb: Dictionary = (JSON.parse_string(f.get_as_text()) as Dictionary).plan_b
+	var b: Dictionary = gym.arte("bjj").passive.duplicate(true)
+	for campo in pb.fields[str(b.type)]:
+		b[campo] = float(b[campo]) * float(pb.base_mult)
+	var mb := Luta.new(gs.lutas)
+	mb.passiva = b
+	for esc in [1.0, 1.25]:
+		var linha := "acougueiro + 2a arte Finalizacao x%.2f:" % esc
+		for rg in [["boxing", 1], ["boxing", 2], ["muay_thai", 1], ["muay_thai", 2]]:
+			var v: Array = VETOR["%s|%d" % [rg[0], rg[1]]]
+			var jog: Array = [v[0] * esc, v[1] * esc, v[2] * esc]
+			var m := Luta.new(gs.lutas)
+			m.passiva = gym.arte(str(rg[0])).get("passive" if int(rg[1]) == 1 else "passive_2").duplicate(true)
+			var melhor := 0.0
+			var des := 0.0
+			var usou := ""
+			for t in gs.lutas.taticas:
+				var res := []
+				for mm in [m, mb]:
+					var w := 0
+					var c := 0
+					for s in range(1, 401):
+						var r: Dictionary = mm.lutar(jog, adv, str(t.id), s)
+						if bool(r.win):
+							w += 1
+							if float(r.pct_player) >= 0.8 - 1.0e-9:
+								c += 1
+					res.append([w / 400.0, c / 400.0])
+				var e: Array = res[1] if res[1][0] > res[0][0] else res[0]
+				if res[1][0] > res[0][0]:
+					usou += str(t.id).left(1)
+				melhor = maxf(melhor, e[0])
+				if e[0] >= 0.5:
+					des = maxf(des, e[1])
+			linha += "  %s%d win %.0f%% des %.0f%% (B em: %s)" % [str(rg[0]).left(3), int(rg[1]), 100.0 * melhor, 100.0 * des, usou if usou != "" else "-"]
 		print(linha)
 
 

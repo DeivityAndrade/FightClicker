@@ -6,7 +6,7 @@
 		"requires": "national_belt"
 	},
 	"plan_b": {
-		"_doc": "Plano B = a passiva 1 da 2ª arte, mais fraca. Entra quando a passiva do adversário tem locks[tipo da SUA passiva] e NÃO tem locks[tipo do plano B]. Escolha POR TÁTICA: além da trava, o plano B só entra se a chance dele naquela tática (sementes 1..risk.samples, as da prévia) for MAIOR que a da principal; empate = principal. Cada campo de fields[tipo] é multiplicado por mult = base_mult + soma dos nós plan_b_bonus (nunca passa de max_mult). O plano B não usa o extra dos nós art_fight_bonus (extra 0). Sem a 2ª arte, ou contra quem não trava, nada muda.",
+		"_doc": "Plano B = a passiva 1 da 2ª arte, mais fraca. Entra quando a passiva do adversário tem locks[tipo da SUA passiva] com algum multiplicador < 1 e NÃO tem a entrada locks[tipo do plano B] (qualquer valor, mesmo >= 1: o Açougueiro, que tem entrada nos 6 jeitos, nunca abre plano B). Escolha POR TÁTICA: além da trava, o plano B só entra se a chance dele naquela tática (sementes 1..risk.samples, as da prévia) for MAIOR que a da principal; empate = principal. Cada campo de fields[tipo] é multiplicado por mult = base_mult + soma dos nós plan_b_bonus (nunca passa de max_mult). O plano B não usa o extra dos nós art_fight_bonus (extra 0). Sem a 2ª arte, ou contra quem não trava, nada muda.",
 		"base_mult": 0.6,
 		"max_mult": 0.8,
 		"fields": {

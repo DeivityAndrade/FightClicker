@@ -1353,7 +1353,7 @@
    "art": "boxing",
    "passive": 1,
    "second_art": "bjj",
-   "plan_b": true
+   "plan_b": false
   },
   {
    "opponent": "opp_ringue_campeao",
@@ -1367,7 +1367,7 @@
    "art": "boxing",
    "passive": 2,
    "second_art": "bjj",
-   "plan_b": true
+   "plan_b": false
   },
   {
    "opponent": "opp_ringue_campeao",
@@ -1416,7 +1416,7 @@
    "art": "muay_thai",
    "passive": 1,
    "second_art": "bjj",
-   "plan_b": true
+   "plan_b": false
   },
   {
    "opponent": "opp_ringue_campeao",
@@ -1430,7 +1430,7 @@
    "art": "muay_thai",
    "passive": 2,
    "second_art": "bjj",
-   "plan_b": true
+   "plan_b": false
   }
  ],
  "lineage_nodes": [

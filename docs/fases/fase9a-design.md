@@ -28,7 +28,8 @@ das duas artes.
 ### 2.1 Quando entra (a regra)
 ```
 trava_ativa(pv, tipo)  = pv.locks[tipo] existe E algum multiplicador dele < 1
-usa_b(adv)             = tem 2ª arte E trava_ativa(pv, tipo da SUA passiva) E NÃO trava_ativa(pv, tipo do plano B)
+usa_b(adv)             = tem 2ª arte E trava_ativa(pv, tipo da SUA passiva) E NÃO pv.locks.has(tipo do plano B)
+                         (o lado do plano B olha só se a entrada EXISTE, qualquer valor: ver "Açougueiro e a Finalização" abaixo)
                          (pv = a passiva EFETIVA dele: o 4º item de _array_adversario; o James preparado já vem com o que estudou)
 motor_para(adv, tat)   = motor_b se usa_b(adv) E chance(motor_b, adv, tat) > chance(motor, adv, tat), senão motor
                          (chance = a da prévia: sementes 1..risk.samples; empate = principal. Escolha POR TÁTICA)
@@ -48,8 +49,12 @@ mult                   = min(max_mult, base_mult + Σ plan_b_bonus dos nós comp
   O resultado gravado (`career.fight.plan_b`) diz qual foi usado. Custo: 2 prévias por tática, só contra quem trava.
 - **Canela com `crit_per_mark`:** só com `spin_ko` a Canela era a 2ª arte dominante (58% das escolhas do robô); com a marca também enfraquecida
   cai para ≤ 50% (§3, escolha do robô).
-- **"Trava ativa" com multiplicador < 1:** a nova trava do Açougueiro na Finalização é ≥ 1 (§5), então não conta como trava (nem para o plano B,
-  nem para a linha "ATRAPALHA" da prévia).
+- **"Trava ativa" com multiplicador < 1** (lado da SUA passiva): a entrada do Açougueiro na Finalização é ×1,25 (§5), então não conta como trava
+  para quem luta com a Finalização (sem "ATRAPALHA", sem plano B: a principal já está livre).
+- **Açougueiro e a Finalização (decisão da 9a2):** do lado do plano B, **qualquer** entrada em `locks` fecha o plano B, mesmo ≥ 1. Ele tem entrada
+  nos 6 jeitos, então **nunca** abre plano B, como o Soberano. Motivo medido (motor real, `fase9a_motor.gd acougueiro_b`): com a regra antiga, a
+  Finalização como plano B (×0,6 × 1,25) levava **Boxe Contragolpista de 42% para 80%** (desafio ×1,25: 14%) e Boxe Mão rápida 32 → 45%, MT
+  Canela 32 → 41%, MT Clinch 30 → 43%: o Açougueiro saía da faixa 30–51% e a 2ª arte virava "escolha a Finalização para o Ringue".
 
 ### 2.2 Quem trava o quê (dados de hoje)
 | Seu jeito (tipo) | Travado por (dia) | Travado por (noite) | Plano B entra? |
@@ -154,9 +159,12 @@ Vetor = mediana de quem venceu o Vampiro, por combinação (o mesmo do P2b). Des
 | **JJ Finalização** | sub ×0,5 | **15%** (P2b) / 16% | **sub ×1,25** (ele não trava a chave) | **35%** | 0% / 1% |
 | JJ Por cima | queda ×0,5 | 51% | igual | **51%** | 0% / 9% |
 | MT Canela | rodado ×0,5 | 32% | igual | **32%** | 0% / 4% |
-| MT Clinch | clinch ×0,7 (P2b) | 30% | igual | **30%** | 0% / 7% |
-- **Toda combinação com arte em 30–51%; desafio ≤ 10% para quem chega (≤ 20%: cumpre).** Com a 2ª arte o número é **o mesmo**: ele trava os dois
-  jeitos, então o plano B nunca entra contra ele (a Finalização, que ele não trava, já luta com a principal).
+| MT Clinch | clinch ×0,7 (P2b) | 30% (2.500 sementes: 28%; QA 9a1: 26,6%) | **clinch ×0,85** (9a2, BUG-2) | **33%** (2.500 sementes) | 0% / 5% |
+- **Toda combinação com arte em 30–51%; desafio ≤ 10% para quem chega (≤ 20%: cumpre).** Com a 2ª arte o número é **o mesmo**: ele tem entrada em
+  `locks` para todos os jeitos, então o plano B nunca entra contra ele (§2.1; a Finalização como principal já luta livre, com ×1,25).
+- **Clinch (BUG-2 do QA da 9a1):** motor real, vetor próprio, 2.500 sementes, só a trava muda: ×0,7 = 28%, ×0,8 = 31%, **×0,85 = 33%**, ×0,9 =
+  34%; desafio ×1,25 sempre 4–5%. ×0,8 fica colado no piso (o QA mede ~1,5 ponto abaixo do meu número); ×0,85 deixa folga. Os casos do
+  Açougueiro (`fase8b4_casos.json` / T14) precisam ser gerados de novo com o `data/ronda.json` novo.
 - **Força total intocada** (2,77B / 1,54B / 3,39B). Só as travas de 2 jeitos mudaram, em `data/ronda.json`.
 - **Finalização:** nenhuma trava < 1 chega a 30% (sem trava nenhuma: 28%). O vetor de quem chega com a Finalização é o mais fraco (6,9B, quase
   tudo em RESISTÊNCIA). A saída é a Câmara Fria **não travar a chave** e ainda ceder um pouco: "no chão ele é pesado". O texto da passiva muda
@@ -211,13 +219,20 @@ a raiz e escolhe a 2ª arte pela regra do §3). As corridas usaram o preço anti
 | MT Canela (− / Fin / Mão) | 7 | 36:46 / 21:29–22:34 | 45% |
 | MT Clinch (−) | 8 | 39:39 / 21:05 | 50% |
 | MT Clinch (Fin / Mão) | 8 | 39:39 / 22:11 / 21:04 | 42% / 56% |
-- **Critério 6 (≤ 15%):** sem a 2ª arte, 18:04 a 23:10 = **28%** (vem do JJ Finalização, a linha mais fraca do robô depois do nacional).
-  **Com as 18 linhas, 18:04 a 23:48 = 32%.** As linhas com 2ª arte de JJ Por cima (+3:32 / +3:54) e Boxe Contragolpista (+2:41 / +3:00)
-  ficaram **mais lentas** que sem a 2ª arte, e com menos cinturões nacionais depois (54% → 40–50%); MT Clinch ficou igual (−0:01 / +1:06).
-  Causa provável: essas corridas compraram a LINHAGEM pelo preço **antigo** (65 mil), e esse Legado saiu dos nós de luta (ELITE e
-  CENTRO); o plano B em si nunca piora a chance (§3, "só se melhor"). Com 4 linhagens por linha, ±2 min também é ruído. **Pedido ao QA
-  da 9a2:** rodar de novo essas 6 linhas com o preço de 33 mil e 8 linhagens; se a 2ª arte continuar ≥ +2 min, baixar a LINHAGEM
-  para 26 mil (§4.1). Ver D5.
+- **Critério 6 (≤ 15%), 1ª medida (4 linhagens, LINHAGEM a 65 mil):** 18:04 a 23:48 = 32%; JJ Por cima e Boxe Contragolpista com a 2ª
+  arte saíam 2:40–3:55 mais lentos.
+- **Remedida da 9a2 (8 linhagens, LINHAGEM a 33 mil, regra nova do Açougueiro, 11 linhas):**
+
+| Combinação | Sem 2ª arte | Com 2ª arte | Diferença | Cinturão nacional depois |
+|---|---|---|---|---|
+| JJ Por cima | 22:50 | 23:35 (Mão) / 22:50 (Canela) | +0:45 / 0:00 | 56% / 56% / 56% |
+| Boxe Contragolpista | 22:14 | 20:58 (Fin) / 21:51 (Canela) | −1:16 / −0:23 | 46% / 50% / 46% |
+| MT Clinch | 21:41 | 22:29 (Fin) / 22:07 (Mão) | +0:48 / +0:26 | 36% / 40% / 36% |
+| Boxe Mão rápida (extremo rápido) | 19:20 | — | — | 64% |
+| JJ Finalização (extremo lento) | 23:36 | — | — | 44% |
+  A 2ª arte custa **no máximo +0:48** (meta: < 2 min), então **fica 33 mil** (26 mil não é preciso). Diferença entre a mais rápida e a mais
+  lenta: 19:20 a 23:36 = **22%** (≤ 28% aceito pelo dono no D5; ainda > 15%). A LINHAGEM fecha em 4–7 campanhas (mediana) em todas as 11.
+  A 1ª medida era o preço antigo + ruído de 4 linhagens. Ver D5.
 - **Ganho do plano B na campanha:** pequeno no tempo (o Soberano e o Açougueiro travam os dois jeitos); ele aparece nas derrotas que deixam de
   acontecer no James e nos regionais que travam (§3, ×0,85).
 - **Critério 7:** LINHAGEM fecha em **5 campanhas** (mediana; p25–p75 3–8; nunca em 3 de 72, todas do JJ Finalização) depois do 1º nacional,
@@ -263,6 +278,14 @@ a raiz e escolhe a 2ª arte pela regra do §3). As corridas usaram o preço anti
 noite), `honra_mural.gd` 166–171 ("o que falta"), `treino_fora.gd` 566 (ganho do AQUECIDO), `depuracao.gd` 62, `textos.gd` 199 (o cartão da
 passiva lê `motor.passiva`: receber o motor). **Não trocar:** `liga_nacional.tipo_do_jogador()` e `liga_regional.chaves_previa` (o "ATRAPALHA" fala
 do seu jeito principal) e `save_validacao.gd` 269.
+### 11.3b "ATRAPALHA" só com trava ativa (OBS-3 do QA da 9a1)
+Hoje `liga_regional.gd:48` (`chaves_previa`) e `liga_nacional.gd:147` (`completar_info_luta`, `block_kind`) usam `locks.has(tipo)`. Com a
+Finalização do Açougueiro (×1,25) isso mostra "ATRAPALHA" / "CADA JEITO SEU PESA PELA METADE" para quem luta com a Finalização, o que é falso.
+- **Lado da SUA passiva (prévia, `opp_passive_hits`, `block_kind`, sinais por trava):** usar `trava_ativa(pv, tipo)` = entrada existe **e** algum
+  multiplicador < 1. Com ×1,25: `opp_passive_hits` false, `block_kind` "", texto = `opp_passive_<id>_line_open` se existir
+  ([TXT:opp_passive_adv_acougueiro_line_open], "GUARDA FECHADA NO 1º ROUND. NO CHÃO, ELE CEDE"), senão o "NÃO ATRAPALHA" de sempre.
+- **Lado do plano B (`usa_b`, `both_locked`):** `locks.has(tipo do plano B)`, qualquer valor (§2.1). Uma função só em `_academia`
+  (`trava_ativa(pv, tipo)`) usada pelos dois arquivos.
 ### 11.4 Na luta (`luta_atual()` / `lutar()`)
 Chaves novas só com o plano B: `plan_b: true`, `plan_b_art`, `plan_b_banner`. `passive` e o estilo dos golpes vêm do motor usado (a 2ª arte).
 `concluir_luta`: `contar_vitoria_passiva` só se não foi plano B; `gravar_vitoria_sobre_james` grava `motor_para(adv).passiva.type`.
@@ -276,7 +299,8 @@ da arte ficam `weight × (1 − split)` / `weight × split`. O prêmio (`_treino
 - `plan_b.passives`: os campos enfraquecidos por arte e mult (0,6 / 0,7 / 0,8).
 - `rule`: 180 casos de `usa_b` (só a parte da trava) com os dados reais (todos os adversários do dia, o James com cada estudo, o Açougueiro), por exemplo:
   Mão rápida + Canela × Bigorna = **sim**; Mão rápida + Canela × Soberano = **não**; Finalização + Mão rápida × James que estudou a Finalização
-  = **sim**; × James que estudou a Mão rápida = **não** (a principal está livre); qualquer combinação × Açougueiro = **não**.
+  = **sim**; × James que estudou a Mão rápida = **não** (a principal está livre); qualquer combinação × Açougueiro = **não** (inclusive com a Finalização como 2ª arte: os 4 casos Boxe 1/2 e MT 1/2 + JJ foram de `true` para
+  `false` na correção da 9a2; o resto dos 180 casos não mudou).
 - `mult_by_nodes`: [] 0,6 · raiz 0,6 · +cruzado 0,7 · +raízes 0,8 · todos 0,8. `lineage_total` 33.000.
 - Motor real (`fase9a_motor.gd`, mesmos números do §5.1 com 400 sementes): o teste T14 refeito confere os 7 números ×1,0 e ×1,25.
 - Motor real, plano B por tática (`fase9a_motor.gd planob`, 200 sementes, vitórias principal / plano B): MT Canela + Boxe × Jequitibá
