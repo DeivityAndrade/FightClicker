@@ -1,6 +1,45 @@
-# Onde paramos (atualizado em 2026-11-26)
+# Onde paramos (atualizado em 2026-12-07)
 
 Documento do Produtor para retomar noutra sessão/conta. Vale sobre memórias antigas.
+
+## Situação agora (2026-12-07, manhã): PAUSADO NO MEIO DA 9a2 (limite semanal em 95%)
+O dono foi trabalhar e pediu para salvar tudo. Os agentes foram parados de propósito (limite semanal 95%; volta em 2026-12-11).
+
+### O que está pronto e na main
+| Bloco | PR | Resumo |
+|---|---|---|
+| Polimento 2 inteiro (P2a→P2f) | #75–#79 | Metrônomo/BUG-1, Demonstração na praça, Aparador (MT), Na Medida (Boxe), Pegada (JJ). Docs `polimento2*-*.md` |
+| Escopo da Fase 9 | #80 | `docs/fases/fase9-escopo.md` + decisões do dono no fim (D7: tela de configurações só na Fase 13) |
+| 9a design | #80 | `docs/fases/fase9a-design.md` (2ª arte como plano B, LINHAGEM 33 mil, decisões D1–D8 do dono no fim) |
+| 9a1 (motor + travas do Açougueiro) | #80 | trava vale na passiva inteira; Açougueiro: Contragolpista 44,7%, Finalização 33,2%, Clinch 0,85 → 32,9% (QA aprovado no reteste, Diretor aprovou) |
+| **9a2 — só a LÓGICA** | este PR | 2ª arte como plano B, região LINHAGEM, mentor que ensina, prévia honesta (OBS-3: "METADE" saiu), minigame com 2 artes, save v13. `run_tests` todo verde, `test_fase9a2` 151/151, foto idêntica para quem não compra a 2ª arte (só muda a região escondida no mapa). Textos (`fase9a2-textos.md`) e ícones (`fase9a2-arte.md`) também |
+| 9b conceito e mockups | este PR | `docs/fases/fase9b-conceito.md` (3 propostas de campeão, nomes da liga aprovados pelo dono) e `docs/arte/mockups/fase9b_campeoes.png` + `_A/_B/_C.png` |
+
+### O que NÃO está pronto (fazer nesta ordem)
+1. **Telas da 9a2 — pela metade, na branch `fase-9a2-telas-wip`** (não está na main: não passou no verificador de alinhamento).
+   O UI/UX parou no meio. Já mexidos: `ui/janela_arte.gd`, `janela_previa.gd`, `cartao_passiva.gd`, `cartao_adversario.gd`, `tela_luta.gd`,
+   `janela_mural.gd`, `janela_mapa.gd`, `janela_vitoria.gd`, `fluxo.gd` e novos `ui/busto_mentor.gd`, `ui/janela_fala_mentor.gd`.
+   Falta: terminar (lista no §13 [UI] do `fase9a-design.md` e no `fase9a2-api.md`), criar `tools/ui/audit/estados_9a2.gd`, rodar
+   `ui_audit --estados todos --estrito` até **0 problemas / ignore 12**, `run_tests` verde. Na hora de retomar: `git merge refs/heads/fase-9a2-telas-wip`
+   na branch nova da 9a2 (a partir da main) e mandar o UI/UX continuar.
+   - Pendência anotada: o Programador encurtou 5 nomes/descrições de nós da LINHAGEM (limite 16/44 letras); o UI/UX vê se o cartão comporta as versões longas.
+2. **QA da 9a2** (`fase9a2-qa.md`) → **revisão do Diretor** (`fase9a2-revisao.md`) → PR.
+3. **9b — Liga mundial:**
+   - **O dono precisa escolher o campeão mundial** entre A "O Poste" (Ladislau Prumo, recomendado), B "O Mesmo Cara" (Genésio Escala) e C "A Massa" (Cirilo Traço).
+     Ver a imagem `docs/arte/mockups/fase9b_campeoes.png`. Ele pediu os mockups e ainda não respondeu.
+   - Nomes aprovados: LIGA MUNDIAL, ESTÁDIO DAS MIL BANDEIRAS, MUNDOVISÃO, adversários Cadeado (Cássio Trinco), A Maré (Marisol Maré), O Pião (Bartolomeu Eixo), reserva A Costureira (Ofélia Rebite).
+   - O design (`docs/fases/fase9b-design.md`) **é só o cabeçalho**: o Designer foi parado. Arquivos dele também incompletos: `data/league_world.json`,
+     `tools/sim/fase9b_sim.py`, `fase9b_motor.gd`, `fase9b_vetores.json`. Recomeçar o Designer (pode aproveitar ou refazer).
+   - Regras herdadas para a 9b: medir toda trava nova no motor real; nunca mexer na força total do Açougueiro; critério 6 (tempo até o campeão) medido de novo (28% aceito; hoje 22%).
+4. Depois: 9c (templo na montanha, local 5) e 9d/9e (Gato Preto mundial) em paralelo; então Fases 10–14 (ver `docs/roadmap.md`).
+
+### Pendências com o dono (testes)
+- Jogar os 4 minigames novos (Demonstração, Aparador, Na Medida, Pegada) e o save `-Campeao` (o Açougueiro ainda parece chefe final? a Finalização dá vontade de tentar de novo?). Roteiros no fim de `polimento2f-revisao.md` e `fase9a1-revisao.md`.
+- Na Pegada: observar se a ponta vermelha da faixa no pé da barra parece "zona ruim" (A1 da revisão).
+
+### Lições desta rodada
+- Não pedir ao Designer para mudar arquivos de teste (`tests/data/*`) enquanto o QA está rodando (deu falso vermelho na 9a1).
+- Ver a captura de verdade antes de aceitar arte: o nó da Pegada parecia caveira e o braço do Osmar estava errado (o dono percebeu).
 
 ## Situação agora (2026-11-26, noite): RONDA 2a2 FECHADA
 A **Ronda 2a2** (o chefe **Apagão**, Nélson Volt) foi integrada na main. QA aprovado (`docs/fases/ronda2a2-qa.md`) e Diretor aprovado (`docs/fases/ronda2a2-revisao.md`).
