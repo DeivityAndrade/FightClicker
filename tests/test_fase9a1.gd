@@ -23,9 +23,9 @@ const FAIXAS := {
 	"boxing|1": [0.28, 0.36, 0.14],
 	"boxing|2": [0.38, 0.46, 0.09],
 	"bjj|1": [0.31, 0.39, 0.06],
-	"bjj|2": [0.47, 0.515, 0.13],
+	"bjj|2": [0.47, 0.51, 0.13],
 	"muay_thai|1": [0.28, 0.36, 0.08],
-	"muay_thai|2": [0.27, 0.34, 0.11],
+	"muay_thai|2": [0.30, 0.37, 0.10],
 }
 
 var gs: Node
@@ -66,8 +66,8 @@ func _teste_motor_trava_inteira() -> void:
 	checar(lk.counter_punch.dodge_add == 0.5 and lk.counter_punch.counter_power == 0.5 and absf(lk.counter_punch.damage_mult - 0.8) < 1e-9,
 		"ronda.json: Contragolpista x esquiva 0,5, contragolpe 0,5, dano 0,8")
 	checar(absf(lk.submission.sub_base - 1.25) < 1e-9 and absf(lk.submission.sub_cap - 1.25) < 1e-9, "ronda.json: Finalização sub x1,25")
-	checar(absf(lk.fast_hands.ko_per_streak - 0.5) < 1e-9 and absf(lk.top_control.td_base - 0.5) < 1e-9 and absf(lk.thai_clinch.clinch_base - 0.7) < 1e-9,
-		"ronda.json: as outras travas ficam como estavam (Clinch 0,7)")
+	checar(absf(lk.fast_hands.ko_per_streak - 0.5) < 1e-9 and absf(lk.top_control.td_base - 0.5) < 1e-9 and absf(lk.thai_clinch.clinch_base - 0.85) < 1e-9,
+		"ronda.json: as outras travas ficam como estavam (Clinch 0,85)")
 	var adv: Array = [cp.strength, cp.agility, cp.endurance, cp.passive]
 	var jog: Array = VETOR["boxing|2"]
 	var m := _luta_com("boxing", 2)
@@ -106,7 +106,8 @@ func _trava_ativa(pv: Dictionary, tipo: String) -> bool:
 
 
 func _usa_b(tipo_main: String, tipo_b: String, pv: Dictionary) -> bool:
-	return tipo_b != "" and _trava_ativa(pv, tipo_main) and not _trava_ativa(pv, tipo_b)
+	# plano B: o dado dele não pode ter a entrada do tipo do plano B (qualquer valor, mesmo >= 1; design 9a §2.1)
+	return tipo_b != "" and _trava_ativa(pv, tipo_main) and not pv.get("locks", {}).has(tipo_b)
 
 
 func _passiva_do_caso(c: Dictionary) -> Dictionary:
@@ -145,13 +146,13 @@ func _teste_casos_regra() -> void:
 			erros += 1
 			print("  caso diferente: ", JSON.stringify(c), " obtido ", got)
 	checar(erros == 0, "regra de trava: os 180 casos batem com os dados reais (erros %d)" % erros)
-	checar(sim == 26, "regra de trava: 26 casos 'sim' (obtido %d)" % sim)  # inclui 4 contra o Açougueiro: só quando o plano B seria a Finalização
+	checar(sim == 22, "regra de trava: 22 casos 'sim' (obtido %d)" % sim)
 	var cp: Dictionary = _campeao().passive
 	var contra := 0
 	for c in regra:
 		if str(c.opponent) == "opp_ringue_campeao" and not _usa_b(str(gym.arte(str(c.art)).get("passive" if int(c.passive) == 1 else "passive_2").type), str(gym.arte(str(c.second_art)).passive.type), cp):
 			contra += 1
-	checar(contra == 8, "regra de trava: contra o Açougueiro entra só quando o plano B é a Finalização (que ele não trava): 8 'não', 4 'sim' (obtido %d não)" % contra)
+	checar(contra == 12, "regra de trava: contra o Açougueiro o plano B nunca entra: 12 'não' (obtido %d)" % contra)
 
 
 # ---------------------------------------------------------------- T14 no motor real
@@ -192,6 +193,6 @@ func _teste_t14() -> void:
 				checar(r[1] <= fx[2] and r[1] <= 0.105, "T14 %s x1,25: desafio %.1f%% <= %.0f%%" % [chave, 100.0 * r[1], 100.0 * fx[2]])
 	for chave in viu:
 		if chave != "|0":
-			checar(viu[chave] >= 0.295 and viu[chave] <= 0.515, "T14 %s: com arte entre 30%% e 51%% (%.1f%%)" % [chave, 100.0 * viu[chave]])
+			checar(viu[chave] >= 0.30 and viu[chave] <= 0.51, "T14 %s: com arte entre 30%% e 51%% (%.1f%%)" % [chave, 100.0 * viu[chave]])
 	checar(absf(viu["boxing|2"] - 0.42) <= 0.04, "T14 Contragolpista ~42%% (%.1f%%)" % (100.0 * viu["boxing|2"]))
 	checar(absf(viu["bjj|1"] - 0.35) <= 0.04, "T14 Finalização ~35%% (%.1f%%)" % (100.0 * viu["bjj|1"]))

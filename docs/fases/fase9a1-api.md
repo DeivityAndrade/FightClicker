@@ -11,12 +11,12 @@
 ## Dados (`data/ronda.json`, Açougueiro `adv_acougueiro`)
 - `counter_punch`: ko_per_charge 0,5, ko_cap 0,5, **dodge_add 0,5, counter_power 0,5, damage_mult 0,8**.
 - `submission`: **sub_base 1,25, sub_cap 1,25** (ele não trava a chave; "no chão ele cede").
-- Resto igual (Mão rápida 0,5, Por cima 0,5, Canela 0,5, Clinch 0,7).
+- Resto igual (Mão rápida 0,5, Por cima 0,5, Canela 0,5, Clinch 0,85, antes 0,7: o QA achou 30,0% no limite).
 
 ## Provas
 - Foto (`tools/refatoracao/foto.gd`) idêntica à origin/main.
 - Comparação de 1.070 combinações (todos os adversários e o campeão × 7 artes/passivas × 3 forças × 4 táticas × 40 sementes): só mudam `opp_ringue_campeao` x Finalização e x Contragolpista.
-- `tests/test_fase9a1.gd`: motor, 180 casos da regra de trava, T14 (400 sementes, melhor tática). Medido: sem arte 14,0%, Mão rápida 31,8%, Contragolpista 41,5%, Finalização 34,5%, Por cima 50,7%, Canela 32,0%, Clinch 30,0%; desafio a x1,25 de 0,8% a 9,5%.
+- `tests/test_fase9a1.gd`: motor, 180 casos da regra de trava, T14 (400 sementes, melhor tática). Medido: sem arte 14,0%, Mão rápida 31,8%, Contragolpista 41,5%, Finalização 34,5%, Por cima 50,7%, Canela 32,0%, Clinch 34,3%; desafio a x1,25 de 0,8% a 9,5%.
 
 ## Para a 9a2
 - Contra o Açougueiro o plano B só entra quando a 2ª arte é a Finalização (ele não a trava): 4 dos 12 casos dele em `fase9a_casos.json` são `plan_b: true`. O §5.1 do design diz "nunca entra"; confirmar com o Designer.
