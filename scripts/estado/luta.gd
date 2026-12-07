@@ -47,8 +47,11 @@ func risco_tatica(tatica_id: String = "") -> Dictionary:
 	if opp.is_empty():
 		return {}
 	var t := gs.tatica if tatica_id == "" else tatica_id
-	var p := gs.motor.chance(_atributos_array(), _array_adversario(opp), t)
-	return {"label": gs.motor.rotulo(p), "chance": p}
+	var jog := _atributos_array()
+	var adv := _array_adversario(opp)
+	var mt: Luta = gs._linhagem.motor_para(adv, t, jog)  # 9a2: plano B só contra quem trava
+	var p := mt.chance(jog, adv, t)
+	return {"label": mt.rotulo(p), "chance": p}
 
 
 ## Dados da janela de prévia (calcula as 3 táticas: ~600 lutas). Não muda nada no jogo.
@@ -63,12 +66,16 @@ func previa() -> Dictionary:
 	var com_porcentagem := tem_previa_detalhada()
 	var com_passiva: bool = not gs.motor.passiva.is_empty()
 	var passivas := {}  # 7a1: linha da passiva de cada tática (a UI troca sem recalcular)
+	var plano_b := {}  # 9a2: {tática: o plano B vale nela}
 	for t in gs.lutas.taticas:
 		if com_passiva:
 			# Mesma conta de risco_tatica (chance_detalhada é a chance do motor), mais as vitórias pela passiva.
-			var det: Dictionary = gs.motor.chance_detalhada(jog, adv, t.id)
-			riscos[t.id] = {"label": gs.motor.rotulo(det.chance), "chance": det.chance}
-			passivas[t.id] = gs._textos.passiva_da_previa(gs.motor.estado_passiva(jog, adv, t.id), det, t.id)
+			var mt: Luta = gs._linhagem.motor_para(adv, t.id, jog)  # 9a2: plano B só contra quem trava (e onde melhora)
+			var det: Dictionary = mt.chance_detalhada(jog, adv, t.id)
+			riscos[t.id] = {"label": mt.rotulo(det.chance), "chance": det.chance}
+			passivas[t.id] = gs._textos.passiva_da_previa(mt.estado_passiva(jog, adv, t.id), det, t.id, mt)
+			if gs.segunda_arte != "":
+				plano_b[t.id] = mt == gs.motor_b
 		else:
 			riscos[t.id] = risco_tatica(t.id)
 		riscos[t.id]["percent"] = gs._textos._porcentagem(riscos[t.id].chance)
@@ -104,6 +111,7 @@ func previa() -> Dictionary:
 		r["passive_share_n"] = atual.get("share_n", 0)
 		r["passive_tactics"] = passivas
 	r.merge(gs._liga.chaves_previa(opp))  # 8a1: a passiva do adversario (so quem tem)
+	r.merge(gs._linhagem.chaves_previa(adv, plano_b, gs.tatica))  # 9a2: PLANO B (só com 2ª arte); troca o texto do cartão da passiva
 	if gs.aquecido():
 		r.merge(gs._treino.extras_previa(riscos, cru, adv, com_passiva))  # 7a2: a prévia mostra o AQUECIDO e o quanto ele pesa
 	return r
@@ -165,7 +173,9 @@ func atualizar_risco_hud() -> void:
 		_definir_risco_hud("", "")
 		return
 	gs._chave_risco = _chave_estado_risco()
-	_definir_risco_hud(opp.id, gs.motor.rotulo_rapido(_atributos_array(), _array_adversario(opp), gs.tatica))
+	var jog := _atributos_array()
+	var adv := _array_adversario(opp)
+	_definir_risco_hud(opp.id, gs._linhagem.motor_para(adv, gs.tatica, jog).rotulo_rapido(jog, adv, gs.tatica))  # 9a2: o motor da prévia
 
 
 func _definir_risco_hud(adversario: String, rotulo: String) -> void:
@@ -202,11 +212,15 @@ func lutar() -> Dictionary:
 	var opp := gs.proximo_adversario()
 	var jog := _atributos_array()
 	var semente := int(gs.rng.randi())
-	var res := gs.motor.lutar(jog, _array_adversario(opp), gs.tatica, semente, false)
+	var adv_l := _array_adversario(opp)
+	var mu: Luta = gs._linhagem.motor_para(adv_l, gs.tatica, jog)  # 9a2: plano B (a mesma escolha da prévia)
+	var res := mu.lutar(jog, adv_l, gs.tatica, semente, false)
 	var falas := gs._liga.falas_da_luta(bool(res.win))  # 8a1: o James: grava rival_spoke ja (o save logo abaixo leva junto)
 	gs.luta = {"opponent": opp.id, "tactic": gs.tatica, "seed": semente,
 		"player": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]},
 		"result": _resultado_salvo(res)}
+	if gs.motor_b != null and mu == gs.motor_b:
+		gs.luta["plan_b"] = true  # 9a2: opcional; só a tela de fim e o motivo leem
 	gs._motivo_cache = {}
 	gs._treino.gastar_aquecido()  # 7a2: o AQUECIDO vale só para esta luta (ganhe ou perca)
 	gs.salvar()
@@ -280,15 +294,17 @@ func luta_atual() -> Dictionary:
 	var opp := gs.lutas.adversario(gs.luta.opponent)
 	var p: Dictionary = gs.luta.player
 	var jog := [p.strength, p.agility, p.endurance]
-	var res := gs.motor.lutar(jog, _array_adversario(opp), gs.luta.tactic, int(gs.luta.seed), true)
+	var mu: Luta = gs._linhagem.motor_da_luta(gs.luta)  # 9a2: o motor gravado na luta
+	var res := mu.lutar(jog, _array_adversario(opp), gs.luta.tactic, int(gs.luta.seed), true)
 	var salvo: Dictionary = gs.luta.result
 	if bool(salvo.win) != bool(res.win) or bool(salvo.ko) != bool(res.ko):
 		push_warning("GameState: a luta salva não bate com a simulação (dados mudaram?); vale o resultado salvo.")
-	return _montar_info_luta(opp, res, salvo)
+	return _montar_info_luta(opp, res, salvo, {}, mu)
 
 
 ## `luta_d` (opcional): {opponent, tactic, seed, player} da luta; vazio = a da carreira (`gs.luta`). A noite de briga (Ronda 2a1) passa a dela.
-func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta_d: Dictionary = {}) -> Dictionary:
+## `usado` (opcional, 9a2): o motor que lutou (o do plano B ou o principal); vazio = o principal.
+func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta_d: Dictionary = {}, usado: Luta = null) -> Dictionary:
 	var L: Dictionary = luta_d if not luta_d.is_empty() else gs.luta
 	var c: Dictionary = gs.lutas.combate
 	var tj := gs.lutas.tatica(str(L.tactic))
@@ -301,7 +317,8 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 	# `liberados` é o gancho para a árvore de habilidades liberar golpes (ids de nós) no futuro.
 	var liberados: Array = []
 	# 7a1: Jiu-jitsu usa o estilo "bjj" (em pé e no chão); Boxe e sem arte seguem com "boxing".
-	var passiva: Dictionary = gs.motor.passiva
+	var plano_b: bool = usado != null and gs.motor_b != null and usado == gs.motor_b
+	var passiva: Dictionary = usado.passiva if usado != null else gs.motor.passiva
 	var tipo_passiva := str(passiva.get("type", ""))
 	var eh_top: bool = tipo_passiva == "top_control"  # 7b2: Por cima (Jiu-jitsu): chão pelo evento `ground`, sem pegada
 	var eh_cl: bool = tipo_passiva == "thai_clinch"  # 7b2: Clinch (Muay Thai): `clinch` preso, joelhada
@@ -407,13 +424,17 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		"counts": res.counts,
 		# 7a1: cenário (prefixo da arena), tipo da passiva ("" | fast_hands | submission) e dados para o HUD e o fim.
 		"arena": arena_da_luta(str(opp.id)), "passive": str(passiva.get("type", "")),
-		"art_passive": gs.passiva_carreira if gs.arte_id != "" else 0,
+		"art_passive": (1 if plano_b else gs.passiva_carreira) if gs.arte_id != "" else 0,
 		"streak_peak": int(res.get("streak_peak", 0)), "attempts": int(res.get("attempts", 0)),
 		"grip_full_at": float(res.get("grip_full_at", -1.0)), "tired_at": float(res.get("tired_at", -1.0)),
 		# `tires`: o lutador cansa nesta luta (Boxe fora do Defensivo). O evento `tired` só fica true quando `tires` é true.
 		"tires": bool(res.get("tires", false)),
 	}
-	var pas_adv := gs._liga.info_luta(opp)  # 8a1: passiva dele ({} = nenhuma): id, name, icon, block_text, guard_until, guard_*_text
+	if plano_b:  # 9a2: só com o plano B (letreiro curto na entrada; golpes, HUD e sinais já são os da 2ª arte)
+		info["plan_b"] = true
+		info["plan_b_art"] = gs.segunda_arte
+		info["plan_b_banner"] = gs.texto_ui("plan_b_fight_banner", "PLANO B!")
+	var pas_adv := gs._liga.info_luta(opp, str(passiva.get("type", "")))  # 8a1 (9a2: o tipo do motor que lutou): passiva dele ({} = nenhuma): id, name, icon, block_text, guard_until, guard_*_text
 	if not pas_adv.is_empty():
 		info["opp_passive"] = pas_adv
 		info["opp_blocks"] = int(res.get("opp_blocks", 0))
@@ -456,6 +477,8 @@ func concluir_luta() -> Dictionary:
 	var snap := gs.luta.duplicate(true)
 	var opp := gs.lutas.adversario(snap.opponent)
 	var resumo := {}
+	var plano_b: bool = bool(snap.get("plan_b", false))
+	gs._nacional.tipo_luta = gs._linhagem.tipo_da_luta(snap)  # 9a2: o James estuda o jeito com que a escola venceu (plano B incluso)
 	if snap.result.win:
 		var pote_antes := gs.legado_em_jogo()
 		gs.luta = {}
@@ -476,7 +499,7 @@ func concluir_luta() -> Dictionary:
 		var recorde := int(gs.permanente.best_wins) > 0 and gs.indice_escada > int(gs.permanente.best_wins)
 		var primeira_vitoria := gs._escola._gravar_marco("first_school_win", {}, false)
 		var artes_novas := gs._academia.liberar_por_vitoria(str(opp.id))  # 7b1: 1ª vitória contra o Kid libera o Muay Thai (mesmo save)
-		var meta := gs._academia.contar_vitoria_passiva(str(snap.result.get("finish", "")))  # 7b2: vitória pela 1ª passiva soma na meta (mesmo save)
+		var meta := {} if plano_b else gs._academia.contar_vitoria_passiva(str(snap.result.get("finish", "")))  # 7b2 (9a2: vitória no plano B não conta): vitória pela 1ª passiva soma na meta (mesmo save)
 		var garagem_salva := false
 		if opp.belt:
 			garagem_salva = gs._escola._gravar_marco("garage_saved", {"opponent": str(opp.id), "by_first": gs.lutador_atual() == "first"}, false)
@@ -522,6 +545,10 @@ func concluir_luta() -> Dictionary:
 		gs.luta = {}
 		gs._carreira._encerrar_carreira("defeat", snap, motivo)
 		resumo = {"win": false, "fim": gs.fim.duplicate(true)}
+	gs._nacional.tipo_luta = ""
+	if plano_b:
+		resumo["plan_b"] = true  # 9a2: "VENCEU NO PLANO B" (só a vitória lê; na derrota a tela de fim lê o motivo)
+		resumo["plan_b_win_line"] = gs.texto_ui("plan_b_win_line", "VENCEU NO PLANO B") if bool(resumo.get("win", false)) else ""
 	gs._motivo_cache = {}
 	gs.luta_resolvida.emit(resumo)
 	return resumo
@@ -546,15 +573,16 @@ func motivo_da_luta(snap: Dictionary = {}) -> Dictionary:
 
 
 func _calcular_motivo(snap: Dictionary) -> Dictionary:
+	var mu: Luta = gs._linhagem.motor_da_luta(snap)  # 9a2: o motor da luta (plano B ou principal)
 	var opp := gs.lutas.adversario(snap.opponent)
 	var p: Dictionary = snap.player
 	var jog := [p.strength, p.agility, p.endurance]
 	var adv := _array_adversario(opp)
 	var tat := str(snap.tactic)
 	var seed_i := int(snap.seed)
-	var chances := gs.motor.chances_por_tatica(jog, adv)
+	var chances := mu.chances_por_tatica(jog, adv)
 	var usada: float = chances.get(tat, 0.0)
-	var m := gs.motor.explicar(jog, adv, tat, seed_i, usada)
+	var m := mu.explicar(jog, adv, tat, seed_i, usada)
 	var res: Dictionary = m.res
 	var faltaram := -1.0
 	if m.faltaram >= 0.0:
@@ -574,9 +602,9 @@ func _calcular_motivo(snap: Dictionary) -> Dictionary:
 		"better_tactic": melhor,
 	}
 	# 7a1: com arte, 1 linha extra quando a passiva pesou ({id, n, r} ou {}); sem arte a chave nem existe (save igual ao de antes).
-	if not gs.motor.passiva.is_empty():
-		r["passive_note"] = gs.motor.nota_passiva(res, tat)
+	if not mu.passiva.is_empty():
+		r["passive_note"] = mu.nota_passiva(res, tat)
 	# 8a1: a passiva DELE pesou ({id, n}); so contra adversario com passiva (a chave nem existe nos outros)
 	if adv.size() > 3:
-		r["opp_note"] = gs.motor.nota_adversario(res, adv)
+		r["opp_note"] = mu.nota_adversario(res, adv)
 	return r

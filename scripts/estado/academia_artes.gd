@@ -318,7 +318,7 @@ func passivas_do_cartao(arte_id: String) -> Array:
 
 ## Escolhe a arte da carreira (1 clique). Vale a carreira inteira: não existe função de troca. Só com a escolha pendente
 ## e uma arte liberada. Salva na hora; zera `art_seconds`; guarda `last_art`.
-func escolher_arte(id: String, passiva: int = 0) -> bool:
+func escolher_arte(id: String, passiva: int = 0, segunda: String = "auto") -> bool:
 	if not escolha_arte_pendente() or gs.academia.arte(id).is_empty() or not (id in gs.permanente.arts_unlocked):
 		return false
 	# 7b2: `passiva` 0 = a marcada por padrão (a última escolhida, se vale); 1 ou 2 = escolha. A 2ª só com a meta batida.
@@ -327,7 +327,11 @@ func escolher_arte(id: String, passiva: int = 0) -> bool:
 		return false
 	if qual == 2 and not (passiva_liberada(id) and not gs.academia.arte(id).passive_2.is_empty()):
 		return false
+	var seg: Dictionary = gs._linhagem.resolver_segunda(id, segunda)  # 9a2: 2ª arte (plano B)
+	if not bool(seg.ok):
+		return false
 	gs.arte_id = id
+	gs._linhagem.aplicar_escolha(str(seg.id))
 	gs.passiva_carreira = qual
 	_garantir_campos_passiva()
 	gs.permanente["last_passive"][id] = qual
@@ -342,6 +346,9 @@ func escolher_arte(id: String, passiva: int = 0) -> bool:
 	gs.permanente_mudou.emit()
 	gs.economia_mudou.emit()
 	gs.atualizar_risco_hud()
+	var fala: String = gs._linhagem.fala_mentor_pendente()  # 9a2: o mentor ensina (1ª vez de cada arte)
+	if fala != "":
+		gs.segunda_arte_fala.emit(fala)
 	return true
 
 
@@ -395,6 +402,7 @@ func _atualizar_passiva() -> void:
 	var chave := "passive_2" if gs.passiva_carreira == 2 and not arte.get("passive_2", {}).is_empty() else "passive"
 	gs.motor.passiva = arte.get(chave, {}).duplicate(true)
 	gs.motor.extra_passiva = gs._arvore._b("art_fight_bonus") if not gs.motor.passiva.is_empty() else 0.0
+	gs._linhagem.refazer_motor_b()  # 9a2: plano B (a força muda com os nós plan_b_bonus)
 
 
 ## Tática do jogador já com os multiplicadores da passiva (cópia). Útil para testes e para a UI mostrar números.

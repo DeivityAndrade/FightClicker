@@ -48,8 +48,8 @@
 				"neighbors": ["ctr_metro_8", "lin_cruzado", "lin_escola"],
 				"cost": 5000,
 				"effect": {"type": "second_art", "value": 1},
-				"name": "[TXT:lin_node_mentor_name]",
-				"description": "[TXT:lin_node_mentor_desc]",
+				"name": "O mentor ensina",
+				"description": "Quem apanhou com a arte ensina. Quase.",
 				"effect_text": "SEGUNDA ARTE: PLANO B QUANDO TRAVAM O SEU JEITO",
 				"icon": "skill_lineage_mentor"
 			},
@@ -63,8 +63,8 @@
 				"neighbors": ["lin_mentor", "lin_raizes"],
 				"cost": 8000,
 				"effect": {"type": "plan_b_bonus", "value": 0.1},
-				"name": "[TXT:lin_node_cruzado_name]",
-				"description": "[TXT:lin_node_cruzado_desc]",
+				"name": "Treino cruzado",
+				"description": "Misturar as artes e levar um chute.",
 				"effect_text": "PLANO B MAIS FORTE (+{pct} PONTOS)",
 				"icon": "skill_lineage_cross"
 			},
@@ -78,8 +78,8 @@
 				"neighbors": ["lin_mentor", "lin_raizes"],
 				"cost": 8000,
 				"effect": {"type": "gym_training_bonus", "value": 0.25},
-				"name": "[TXT:lin_node_escola_name]",
-				"description": "[TXT:lin_node_escola_desc]",
+				"name": "Escola 2 artes",
+				"description": "Dois quadros na parede, uma conta.",
 				"effect_text": "TREINO FORA DA GARAGEM +{pct}%",
 				"icon": "skill_lineage_school"
 			},
@@ -93,8 +93,8 @@
 				"neighbors": ["lin_cruzado", "lin_escola"],
 				"cost": 12000,
 				"effect": {"type": "plan_b_bonus", "value": 0.1},
-				"name": "[TXT:lin_node_raizes_name]",
-				"description": "[TXT:lin_node_raizes_desc]",
+				"name": "Raízes",
+				"description": "Todo golpe tem um avô. Conheça os dois.",
 				"effect_text": "PLANO B MAIS FORTE (+{pct} PONTOS)",
 				"icon": "skill_lineage_roots"
 			}

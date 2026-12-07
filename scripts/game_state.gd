@@ -93,6 +93,7 @@ signal treino_fora_mudou(estado: String)  # o jogador foi para o minigame ("spar
 signal aquecido_mudou(ativo: bool)  # AQUECIDO guardado ou gasto (ícone perto do HUD da luta)
 
 # Ronda Noturna do Gato Preto (contrato: docs/codigo/mapa.md)
+signal segunda_arte_fala(arte: String)  # 9a2: depois do ESCOLHER com 2ª arte cuja fala do mentor ainda não passou (ver fala_mentor)
 signal capuz_mudou(noite: String)  # o capuz apareceu no prego (id da noite) ou saiu dele ("")
 signal ronda_mudou(estado: String)  # o jogador foi para a Ronda (id da noite) ou voltou para a sala ("")
 signal lenda_mudou(nivel: int)  # o nível da lenda do Gato Preto mudou
@@ -157,6 +158,9 @@ var marcas := 0  # Saco de chute: críticos acumulados (0..marks_max)
 var arte_segundos := 0.0  # Fase 5: career.art_seconds, tempo de carreira desde a escolha da arte
 var patrocinio_estado := ""  # 8a2: career.sponsor ("" | "offered" | "signed"); só é gravado quando != ""
 var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, patrocínio); vazio/ausente = jogo da 8a1
+var segunda_arte := ""  # 9a2: career.second_art (id da 2ª arte; "" = sem; vale a carreira inteira)
+var motor_b: Luta = null  # 9a2: motor do plano B (passiva 1 da 2ª arte enfraquecida); null sem 2ª arte
+var linhagem := LinhagemData.new()  # 9a2: data/linhagem.json (ausente = jogo da P2f)
 var elite := EliteData.new()  # 8b2: data/elite.json (Comissão técnica, reforços, 6ª melhoria, respeito do James); vazio/ausente = jogo da 8b1
 # Bloco `permanent` do save
 var permanente: Dictionary = {}
@@ -324,7 +328,9 @@ const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
 const _Ringue := preload("res://scripts/estado/ringue.gd")
 const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
+const _Linhagem := preload("res://scripts/estado/linhagem.gd")
 var _ronda := _Ronda.new(self)
+var _linhagem := _Linhagem.new(self)  # 9a2: segunda arte (plano B), mentor que ensina, prévia do plano B
 var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafone, Metrônomo 6-8, dinheiro do começo e da noite
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _ringue := _Ringue.new(self)  # 8b3: Ringue da Lua (destrave, quadro, Dossiê, arte da transformação)
@@ -398,6 +404,7 @@ func inicializar(pasta_save: String, caminho_config: String,
 	academia.validar_aparelhos(dados)
 	centro = CentroData.carregar()  # 8a2
 	centro.validar(dados, academia)
+	linhagem = LinhagemData.carregar()  # 9a2
 	elite = EliteData.carregar_elite()  # 8b2
 	elite.validar_elite(dados, academia)
 	_complexo.absorver()  # junta Comissão, 6ª melhoria e reforços às listas do centro e dos dados
@@ -929,7 +936,25 @@ func escolha_arte_primeira() -> bool: return _academia.escolha_arte_primeira()
 func artes_para_escolha() -> Array: return _academia.artes_para_escolha()
 ## Escolhe a arte da carreira (1 clique). Vale a carreira inteira: não existe função de troca. Só com a escolha pendente
 ## 7b2: `passiva` 0 = a marcada por padrão (a última escolhida, se vale), 1 ou 2; a 2ª só com a meta batida (senão devolve false).
-func escolher_arte(id: String, passiva: int = 0) -> bool: return _academia.escolher_arte(id, passiva)
+## 9a2: `segunda` = a 2ª arte (plano B): "auto" = a última escolhida se ainda vale, "" = nenhuma, id = essa (só artes de `segundas_artes_para`; inválida devolve false).
+func escolher_arte(id: String, passiva: int = 0, segunda: String = "auto") -> bool: return _academia.escolher_arte(id, passiva, segunda)
+## 9a2: fileira "2ª ARTE" da janela da arte para a principal `arte_id`: [{id, name, mentor_name, mentor_campaign, mentor_look, taught_by, passive_name, selected}]. [] sem o nó lin_mentor ou sem mentor de outra arte.
+func segundas_artes_para(arte_id: String) -> Array: return _linhagem.segundas_artes_para(arte_id)
+## 9a2: o nó lin_mentor está comprado (a janela da arte mostra a fileira, ou `second_art_no_mentor` se a lista vier vazia).
+func segunda_arte_liberada() -> bool: return _linhagem.segunda_arte_liberada()
+## 9a2: a entrada do roster que ensina `arte` (mais vitórias; empate: a mais recente); {} se nenhuma.
+func mentor_da_arte(arte: String) -> Dictionary: return _linhagem.mentor_da_arte(arte)
+## 9a2: arte cuja fala do mentor ainda não passou ("" = nada). A UI mostra `fala_mentor(arte)` e chama `fala_mentor_dita(arte)` (grava o marco).
+func fala_mentor_pendente() -> String: return _linhagem.fala_mentor_pendente()
+func fala_mentor_dita(arte: String) -> void: _linhagem.fala_mentor_dita(arte)
+## 9a2: {art, mentor {name, campaign, kind, look}, lines [{id, text}], line_seconds, max_seconds, voice}.
+func fala_mentor(arte: String) -> Dictionary: return _linhagem.fala_mentor(arte)
+## 9a2: o plano B contra um adversário ({} | {art, type, name, mult, line, both_locked}); `adv` = o array dele (_luta._array_adversario).
+func plano_b_info(adv: Array) -> Dictionary: return _linhagem.plano_b_info(adv)
+## 9a2: o motor que vale contra `adv` na tática (plano B só contra quem trava e só se for melhor).
+func motor_para(adv: Array, tatica: String, jog: Array = []) -> Luta: return _linhagem.motor_para(adv, tatica, jog)
+## 9a2: ele trava o seu jeito de verdade (existe e algum mult < 1)? Uma função só para a prévia, os sinais da luta e o plano B.
+func trava_ativa(pv: Variant, tipo: String) -> bool: return _linhagem.trava_ativa(pv, tipo)
 ## 7b2: opções de passiva do cartão da arte [{n, name, fight_text, icon, locked, locked_text, selected, progress}].
 func passivas_do_cartao(arte_id: String) -> Array: return _academia.passivas_do_cartao(arte_id)
 ## 7b2: meta da 2ª passiva da arte: {art, has, n, m, finish, finish_text, text, liberada} (text = "2/3 K.O. DE EMBALO").

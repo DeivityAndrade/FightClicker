@@ -1,0 +1,158 @@
+{
+	"icon_region_lineage": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_region_lineage.png"
+	},
+	"icon_region_lineage_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_region_lineage_9.png"
+	},
+	"map_node_b_owned_root": {
+		"fps": 0.0,
+		"frame_size": [
+			38,
+			38
+		],
+		"frames": 1,
+		"pivot": [
+			19,
+			19
+		],
+		"rel": "ui/map/map_node_b_owned_root.png"
+	},
+	"map_node_s_owned_root": {
+		"fps": 0.0,
+		"frame_size": [
+			24,
+			24
+		],
+		"frames": 1,
+		"pivot": [
+			12,
+			12
+		],
+		"rel": "ui/map/map_node_s_owned_root.png"
+	},
+	"map_tile_lineage_region": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/map/map_tile_lineage_region.png"
+	},
+	"skill_lineage_cross": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_lineage_cross.png"
+	},
+	"skill_lineage_mentor": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_lineage_mentor.png"
+	},
+	"skill_lineage_roots": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_lineage_roots.png"
+	},
+	"skill_lineage_school": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/skill_lineage_school.png"
+	},
+	"ui_map_region_label_lineage": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			13
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/map/ui_map_region_label_lineage.png"
+	},
+	"ui_seal_plan_b": {
+		"fps": 0.0,
+		"frame_size": [
+			18,
+			13
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/ui_seal_plan_b.png"
+	},
+	"ui_seal_plan_b_text": {
+		"fps": 0.0,
+		"frame_size": [
+			33,
+			11
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/ui_seal_plan_b_text.png"
+	}
+}

@@ -42,10 +42,12 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 	var tipo := str(gs.motor.passiva.get("type", ""))
 	var atrapalha := false
 	var texto := ""
+	# 9a2 (OBS-3): "ATRAPALHA" só com trava ATIVA (existe e algum mult < 1). Um x1,25 (a Finalização contra o Açougueiro) não atrapalha.
+	var aberta: bool = tipo != "" and pv.get("locks", {}).has(tipo) and not gs.trava_ativa(pv, tipo)
 	if pv.has("guard"):
 		atrapalha = true
 		texto = gs.texto_ui("opp_passive_guard_hits", "ATRAPALHA: TODOS NO 1º ROUND")
-	elif tipo != "" and pv.get("locks", {}).has(tipo):
+	elif tipo != "" and gs.trava_ativa(pv, tipo):
 		atrapalha = true
 		texto = gs.preencher(gs.texto_ui("opp_passive_hits", "ATRAPALHA: {jeito}"), {"jeito": gs.texto_ui("opp_passive_%s_jeito" % id, "")})
 	else:
@@ -53,12 +55,19 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 	var r := {"opp_passive_id": id, "opp_passive_name": gs.texto_ui("opp_passive_%s_name" % id, id.to_upper()),
 		"opp_passive_line": gs.texto_ui("opp_passive_%s_line" % id, ""), "opp_passive_hits": atrapalha,
 		"opp_passive_hits_text": texto, "opp_passive_icon": id}
+	if aberta:  # a trava dele não segura o seu jeito: linha própria (se existir) e a dica "AJUDA: ..."
+		var l_aberta := gs.texto_ui("opp_passive_%s_line_open" % id, "")
+		if l_aberta != "":
+			r["opp_passive_line"] = l_aberta
+		var d_aberta := gs.texto_ui("opp_passive_%s_hits_open" % id, "")
+		if d_aberta != "":
+			r["opp_passive_open_text"] = d_aberta
 	gs._nacional.ajustar_previa(opp, r)  # 8b1: campeão (METADE) e James preparado (ELE ESTUDOU...)
 	return r
 
 
 ## Dados da passiva dele para a tela de luta: {id, name, icon, block_text, guard_until, guard_text_closed, guard_text_open} ou {}.
-func info_luta(opp: Dictionary) -> Dictionary:
+func info_luta(opp: Dictionary, tipo_usado: String = "") -> Dictionary:
 	var pv = gs._nacional.passiva_efetiva(opp)
 	if not (pv is Dictionary) or pv.is_empty():
 		return {}
@@ -70,7 +79,7 @@ func info_luta(opp: Dictionary) -> Dictionary:
 		r["guard_until"] = float(pv.guard.rounds) * float(gs.lutas.combate.round_length)
 		r["guard_closed_text"] = gs.texto_ui("fight_guard_closed", "GUARDA FECHADA")
 		r["guard_open_text"] = gs.texto_ui("fight_guard_open", "A GUARDA ABRIU")
-	gs._nacional.completar_info_luta(opp, r)  # 8b1: block_kind (sinais por trava), studied e read_tape do James preparado
+	gs._nacional.completar_info_luta(opp, r, tipo_usado)  # 8b1: block_kind (sinais por trava), studied e read_tape do James preparado
 	return r
 
 

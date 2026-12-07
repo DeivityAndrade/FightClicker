@@ -92,6 +92,8 @@ func para_save() -> Dictionary:
 	salvo["career"].merge(gs._reforcos.para_save())  # P1d, opcionais: crew_upgrades, school_classes, school_gear, crew_click_upgrades, start_money_given
 	if gs._ronda.ronda_aberta():
 		salvo["career"]["black_cat_hood"] = gs.capuz.duplicate()  # Ronda, opcional: só com a Ronda aberta na linhagem
+	if gs.segunda_arte != "":
+		salvo["career"]["second_art"] = gs.segunda_arte  # 9a2, opcional: só com 2ª arte
 	if gs.patrocinio_estado != "":
 		salvo["career"]["sponsor"] = gs.patrocinio_estado  # 8a2, opcional: só quando há envelope ou contrato
 	return salvo
@@ -202,6 +204,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	# Fase 6a: escola (depois de permanente e fim: o padrão depende deles) e estado volátil das falas
 	gs.gestos_calcados = gs._escola._validar_gestos(c.get("gestured_gloves", []))
 	gs.escola = gs._escola._validar_escola(estado.get("school", null), not estado.is_empty())
+	gs._linhagem.validar_mentor()  # 9a2: a 2ª arte precisa de um mentor daquela arte no mural
 	# 7a2: convite do Osmar e AQUECIDO (precisam da escola e da arte já validadas); o minigame em andamento nunca é salvo
 	gs.treino_fora = ""
 	gs._treino_jogo = null
@@ -266,12 +269,15 @@ func _validar_luta(v: Variant) -> Dictionary:
 	# 7a1: `finish` é opcional (save antigo sem ele vale "damage" se ko, senão "points"; a UI usa luta_atual().result.finish).
 	# Incoerente (editado à mão) = campo descartado: precisa bater com `ko`/`win` e com a arte da carreira.
 	var fim := str(r.get("finish", ""))
-	var tipo_arte := str(gs.motor.passiva.get("type", ""))  # 7b2: a passiva que vale na carreira (1ª ou 2ª)
+	var com_b: bool = v.get("plan_b", false) == true and gs.motor_b != null  # 9a2: luta no plano B (opcional)
+	var tipo_arte := str(gs.motor_b.passiva.get("type", "")) if com_b else str(gs.motor.passiva.get("type", ""))  # 7b2: a passiva que vale na carreira (1ª ou 2ª)
 	var ko_ok: bool = luta_ok.result.ko
 	var ganhou: bool = luta_ok.result.win
 	var coerente: bool = (fim == "damage" and ko_ok) or (fim == "points" and not ko_ok) 		or (fim == "knockout" and ko_ok and ganhou and tipo_arte == "fast_hands") 		or (fim == "submission" and ko_ok and ganhou and tipo_arte == "submission") 		or (fim == "spin_kick" and ko_ok and ganhou and tipo_arte == "shin") 		or (fim == "counter_ko" and ko_ok and ganhou and tipo_arte == "counter_punch") 		or (fim == "ground_stop" and ko_ok and ganhou and tipo_arte == "top_control") 		or (fim == "knee_ko" and ko_ok and ganhou and tipo_arte == "thai_clinch")
 	if coerente and tipo_arte != "":  # sem arte o jogo nunca grava `finish`
 		luta_ok.result["finish"] = fim
+	if com_b:
+		luta_ok["plan_b"] = true
 	# Motivo calculado em lutar(); ausente (save antigo) = calculado sob demanda.
 	if motivo_salvo is Dictionary and not motivo_salvo.is_empty():
 		luta_ok["reason"] = motivo_salvo.duplicate(true)
@@ -297,6 +303,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)
 	_validar_passivas2(p, r)
+	gs._linhagem.validar_permanente(p, r)  # 9a2: last_second_art (só entra quando válido)
 	r["tree_last_node"] = _validar_ultimo_no(p.get("tree_last_node", ""), r.skill_nodes)  # Fase 5.4
 	return r
 
@@ -432,6 +439,7 @@ func _validar_local_e_arte(c: Dictionary) -> void:
 		else:
 			gs._avisar("Carreira salva com a 2ª passiva sem a meta batida ('%s'): voltou para a 1ª." % a)
 	gs.passiva_carreira = ap
+	gs._linhagem.validar_carreira(c)  # 9a2: career.second_art (o mentor é conferido depois da escola)
 	gs._academia._atualizar_passiva()
 
 
