@@ -469,11 +469,14 @@
 							},
 							"counter_punch": {
 								"ko_per_charge": 0.5,
-								"ko_cap": 0.5
+								"ko_cap": 0.5,
+								"dodge_add": 0.5,
+								"counter_power": 0.5,
+								"damage_mult": 0.8
 							},
 							"submission": {
-								"sub_base": 0.5,
-								"sub_cap": 0.5
+								"sub_base": 1.25,
+								"sub_cap": 1.25
 							},
 							"top_control": {
 								"td_base": 0.5,
@@ -488,7 +491,7 @@
 							}
 						}
 					},
-					"_doc_passive": "So pecas que ja existem: a guarda do Blindado (1o round, 60% do dano) + as travas do Campeao nacional (adv_champion, metade de cada jeito). O motor ja le guard e locks juntos.",
+					"_doc_passive": "So pecas que ja existem: a guarda do Blindado (1o round, 60% do dano) + as travas do Campeao nacional (adv_champion, metade de cada jeito). O motor ja le guard e locks juntos. Fase 9a (fase9a-design.md secao 5): remedido com o vetor proprio de cada combinacao. Contragolpista: metade da esquiva, do contragolpe e do K.O. + dano x0,8 (precisa da trava valer na passiva inteira, secao 5.2). Finalizacao: sub x1,25 (a unica que ele NAO trava: no chao ele cede). Clinch 0,7 (P2b).",
 					"challenge": {
 						"type": "clean_win",
 						"min_life": 0.8,
