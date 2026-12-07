@@ -2,7 +2,7 @@
 
 QA, 2026-12-06. Branch fase-9, commit 2b65e70. Sem tela nova nesta subfase (ui_audit nao se aplica).
 
-**Veredito: REPROVADO por 1 teste vermelho (BUG-1, do Programador) e 1 numero fora da faixa que o design chama de "30%" (BUG-2, do Designer). O motor em si esta correto e nao mexe em nada fora do Acougueiro.**
+**Veredito da 1a rodada: REPROVADO por 1 teste vermelho (BUG-1, do Programador) e 1 numero fora da faixa que o design chama de "30%" (BUG-2, do Designer). O motor em si esta correto e nao mexe em nada fora do Acougueiro.**
 
 ## Criterios
 | Criterio | Resultado | Evidencia |
@@ -49,3 +49,35 @@ O Contragolpista e a Finalizacao chegaram onde o design prometia (42% e 35%). O 
 
 ## Fora do escopo desta rodada
 `ui_audit` (nenhuma tela mudou), teto de economia (`fase9a_sim.py teto`, e da 9a2), save novo (continua v13).
+
+---
+# Reteste (commit e8d76eb)
+
+Designer: plano B nunca entra contra o Acougueiro; Clinch dele 0,85. Programador: ajustou `test_fase9a1` e regenerou `fase8b4_casos.json`.
+
+**Veredito do reteste: APROVADO. BUG-1 e BUG-2 corrigidos; pronto para o Diretor revisar.**
+
+| Item | Resultado | Evidencia |
+|---|---|---|
+| `run_tests.ps1` completo (APPDATA temporario) | OK | "TODOS OS TESTES PASSARAM" (60 arquivos, cena torta, cena principal 120 frames, guarda do save real) |
+| BUG-1 (`test_fase9a1` vermelho) | CORRIGIDO | passa dentro do run_tests |
+| `foto.gd` x origin/main | OK | SHA256 igual (621229 bytes) |
+| Amostra `qa_9a1_amostra` (2268 combinacoes) | OK | 23 diferentes, todas `opp_ringue_campeao` x boxing2 (11), bjj1 (4), muay_thai2 (8). Nenhuma outra luta muda |
+| `ronda.json` x main | OK | so as travas do Acougueiro (Contragolpista, Finalizacao x1,25, Clinch 0,70 -> 0,85) e o texto `_doc`; forca igual (7,7B) |
+| `fase8b4_casos.json` regenerado | Honesto | mesmas chaves; 47 de 63 identicos; 16 mudaram, todos boxing2/bjj1 (ja eram) e muay_thai2 (so `chance_200`, a previa); nenhum outro lutador/arte |
+| BUG-2 (Clinch) | CORRIGIDO | 26,6% -> **32,9%** (2500 sementes) |
+
+Motor real, `qa_9a1_acougueiro` com 2500 sementes por tatica (sementes 1001+), melhor tatica, x1,0 / desafio x1,25:
+| Combinacao | x1,0 | Faixa 30-51 | Desafio x1,25 |
+|---|---|---|---|
+| Mao rapida | 31,2% | OK | **10,4%** |
+| Contragolpista | 44,7% | OK | 3,3% |
+| Finalizacao | 33,2% | OK | 0,2% |
+| Por cima | 50,3% | OK | 8,5% |
+| Canela | **29,5%** | borda (0,5 abaixo) | 2,8% |
+| Clinch | 32,9% | OK | 4,6% |
+
+Observacoes novas (nenhuma e da 9a1: Mao rapida, Por cima e Canela sao identicas a main, com as travas de antes):
+- OBS-5 (Designer, baixa): Mao rapida com desafio x1,25 = 10,4% (limite do design 10%; o criterio duro do escopo e 20%, cumpre).
+- OBS-6 (Designer, baixa): Canela 29,5% com 2500 sementes (30,8% com 600); ruido de ~1 ponto na borda. Aceitar ou subir a trava de Canela 0,5 -> ~0,55.
+- OBS-3 (previa com texto "METADE" para Finalizacao/Clinch) segue para a 9a2, como combinado.
