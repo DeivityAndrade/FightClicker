@@ -159,12 +159,16 @@ Vetor = mediana de quem venceu o Vampiro, por combinação (o mesmo do P2b). Des
 | **JJ Finalização** | sub ×0,5 | **15%** (P2b) / 16% | **sub ×1,25** (ele não trava a chave) | **35%** | 0% / 1% |
 | JJ Por cima | queda ×0,5 | 51% | igual | **51%** | 0% / 9% |
 | MT Canela | rodado ×0,5 | 32% | igual | **32%** | 0% / 4% |
-| MT Clinch | clinch ×0,7 (P2b) | 30% (2.500 sementes: 28%; QA 9a1: 26,6%) | **clinch ×0,85** (9a2, BUG-2) | **33%** (2.500 sementes) | 0% / 5% |
+| MT Clinch | clinch ×0,7 (P2b) | 30% (2.500 sementes: 28%; QA 9a1: 26,6%) | **clinch ×0,85** (9a1, BUG-2) | **33%** (2.500 sementes) | 0% / 5% |
 - **Toda combinação com arte em 30–51%; desafio ≤ 10% para quem chega (≤ 20%: cumpre).** Com a 2ª arte o número é **o mesmo**: ele tem entrada em
   `locks` para todos os jeitos, então o plano B nunca entra contra ele (§2.1; a Finalização como principal já luta livre, com ×1,25).
 - **Clinch (BUG-2 do QA da 9a1):** motor real, vetor próprio, 2.500 sementes, só a trava muda: ×0,7 = 28%, ×0,8 = 31%, **×0,85 = 33%**, ×0,9 =
   34%; desafio ×1,25 sempre 4–5%. ×0,8 fica colado no piso (o QA mede ~1,5 ponto abaixo do meu número); ×0,85 deixa folga. Os casos do
   Açougueiro (`fase8b4_casos.json` / T14) precisam ser gerados de novo com o `data/ronda.json` novo.
+- **Números do QA da 9a1 no reteste (motor real, 2.500 sementes, ×1,0):** Mão rápida 31,2%, Contragolpista 44,7%, Finalização 33,2%,
+  Por cima 50,3%, Canela 29,5% (borda, igual à main), Clinch 32,9%. **Exceções aceitas na revisão da 9a1:** Mão rápida com desafio ×1,25
+  em 10,4% (vale o limite do escopo, 20%); Canela 29,5% como ruído, mas em observação: se o T14 de 2.500 sementes na 9a2 der < 29%, trava da
+  Canela 0,5 → 0,55 só em `data/ronda.json`.
 - **Força total intocada** (2,77B / 1,54B / 3,39B). Só as travas de 2 jeitos mudaram, em `data/ronda.json`.
 - **Finalização:** nenhuma trava < 1 chega a 30% (sem trava nenhuma: 28%). O vetor de quem chega com a Finalização é o mais fraco (6,9B, quase
   tudo em RESISTÊNCIA). A saída é a Câmara Fria **não travar a chave** e ainda ceder um pouco: "no chão ele é pesado". O texto da passiva muda
