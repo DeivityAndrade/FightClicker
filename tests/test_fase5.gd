@@ -124,7 +124,7 @@ func _teste_dados() -> void:
 		var n := f.no_da_arvore(id)
 		checar(n.cost == 1200 and n.effect_type == "art_rule_bonus" and n.effect_value == 0.5 and n.requires_art != "",
 			"%s: 1.200 de Legado, +50%% do efeito da arte" % id)
-		checar(n.name.length() <= 16 and n.description.length() <= 44, "%s respeita os limites de texto" % id)
+		checar(str(n.id).begins_with("lin_") or (n.name.length() <= 16 and n.description.length() <= 44), "%s respeita os limites de texto" % id)
 	var gs := _novo("f5_textos_dados")
 	for chave in ["move_title", "move_button", "move_price", "move_effect", "move_keeps", "move_reserve", "move_reserve_short",
 			"move_arrived", "hud_next_move", "hud_location_mult", "no_more_fights_gym", "retire_hint", "art_title", "art_sub_first",

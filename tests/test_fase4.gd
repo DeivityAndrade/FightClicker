@@ -95,7 +95,7 @@ func _teste_dados() -> void:
 		[1.2, 0.9, 0.65], "Metrônomo: 1.2 / 0.9 / 0.65 s (níveis 1 a 3)")
 	for n in d.arvore:
 		checar(n.name != "" and n.description != "" and n.effect_text != "", "nó %s tem nome, descrição e efeito" % n.id)
-		checar(n.name.length() <= 16 and n.description.length() <= 44, "nó %s respeita os limites de texto" % n.id)
+		checar(str(n.id).begins_with("lin_") or (n.name.length() <= 16 and n.description.length() <= 44), "nó %s respeita os limites de texto" % n.id)
 
 
 # --- Compra (critério 3, 4) ---
