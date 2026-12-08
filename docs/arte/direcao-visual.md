@@ -1841,3 +1841,59 @@ animação: `fase9c1_templo_vivo_tarde.gif` e `_manha.gif`; camadas: `fase9c1_te
 - **Placeholder / precisa de pixel artist:** montanhas, nuvens e mata são ruído e fórmulas (pedem forma pintada à mão, principalmente o
   paredão e a cachoeira); os aparelhos do templo ainda não existem (só o saco de couro amarrado da amostra); objetos pequenos (mala, nome
   riscado, marcas) leem bem em 2x e fracos em 1x.
+
+## 48. Fase 9c1 (Templo na montanha: arte final de jogo, CICLO DO DIA e objetos do Osmar)
+Desenho comum: `tools/art/templo_lib.gd` (a amostra `make_amostra_fase9c1_templo.gd` e a arte final usam o mesmo código).
+Gerador final: `tools/art/make_arte_fase9c1_templo.gd` (headless de uma pasta temporária: `--path <tmp> --script <repo>/tools/art/make_arte_fase9c1_templo.gd -- <repo>`;
+`--no-assets` = só pranchas; `--frames <pasta>` = quadros do GIF, comando do ffmpeg no topo do script). Grava `assets/sprites/temple/` e
+`tools/art/fase9c1_templo_sprites.json` (registro para o manifest, passo separado). Prancha: `mockups/fase9c1_templo_ciclo.png`;
+cada hora 1x: `mockups/fase9c1_templo_hora_<hora>.png`; GIF do ciclo acelerado: `mockups/fase9c1_templo_ciclo.gif`.
+- **Fundo aprovado mantido** (céu, serra, mar de nuvens, cachoeira, ruína, pilares). Polido o que estava fraco:
+  - **Chão:** lajes de largura variada por fiada, chanfro claro na borda de cima de cada laje, manchas e pintas, quinas lascadas, lajes
+    rachadas, 2–3 lajes que sumiram (terra com capim), musgo nas juntas crescendo para os cantos e para o pé do parapeito, tufos de capim
+    e florzinhas nas juntas. **Dois caminhos gastos em V** (da escadaria e do arco até o tablado): pedra mais lisa e clara que leva o olho
+    ao saco. Madeira do tablado lustrada onde o lutador pisa, sombra de contato dos lados do tablado.
+  - **Sombras por silhueta:** cada hora projeta a sombra da pedra que existe de verdade (pilares, viga, ruína com o vão do arco, parapeito,
+    postes da escadaria, mastro) na direção e no comprimento do sol. De manhã o sol entra pelo arco e desenha o vão no chão; à tarde a viga
+    deixa uma faixa de sombra; ao meio-dia as sombras ficam curtas; na madrugada não há sombra.
+  - **Tapete azul trocado por uma esteira de palha trançada** (trança cesto, y0/br3) com debrum azul da escola e pesponto, duas pedras
+    nos cantos, toalha dobrada e chinelos. Inteira acima do HUD de baixo (y 286..326).
+  - Saem da cena: o nome OSMAR riscado no parapeito e as marcas de altura no pilar (descartados pelo Roteirista). O degrau de cima da
+    escadaria ficou afundado no meio (só decoração, sem hover).
+- **Horas-chave (ids do `data/temple.json → day_cycle`; ordem do ciclo):** `dawn` MADRUGADA (céu azul-roxo, brilho rosa a leste,
+  estrela-d'alva, névoa grossa no vale, lampiões acesos, pedra fria 1 degrau) → `morning` MANHÃ (sol no arco, céu azul, nuvens brancas)
+  → `noon` MEIO-DIA (sol fora da tela, azul fundo, verdes vivos, sombras curtas) → `afternoon` TARDE (sol alto à direita, luz dourada,
+  céu azul virando creme) → `sunset` PÔR DO SOL (a amostra aprovada, rampa `ds`) → `night` NOITE (lua cheia, estrelas, nuvens prateadas,
+  luzes da cidade no vale e dos sítios na encosta, lampiões com poça de luz no chão, vaga-lumes, pedra fria 2 degraus) → volta.
+- **Escuro sem modulate:** a frente (terraço, objetos, bandeirolas) troca de cor **dentro da paleta**: na madrugada a pedra cinza vira
+  a pedra fria da mesma altura (g → st) e o resto desce 1 degrau na rampa; à noite desce mais 1 (g3→st2, g2→st1, g1→st0, g0→d2).
+  Perto dos lampiões a pedra volta 1–2 degraus (halo e poça). O fundo de cada hora já é pintado com a lista de 8 cores da hora.
+  **A gente não escurece** (sem modulate): à noite fica como luz de palco; se incomodar, o Artista de Personagens faz uma versão noturna.
+- **Troca entre horas: dither ordenado em 16 degraus.** A hora nova entra por cima da atual recortada por uma máscara Bayer 4x4
+  (`temple_dither_00..16`, 640x360: k de 16 pixels de cada bloco 4x4 opacos). Cada degrau troca 1/16 da tela; nenhum pixel sai da paleta.
+- **Duração proposta:** 1 volta = **12 min de sala ativa** (720 s), 6 partes iguais de 120 s: **72 s parado** na hora + **48 s de troca**
+  (16 degraus de 3 s). Uma estadia típica (~15 min) vê o dia inteiro. Abrir o templo sempre na **TARDE** (a 1ª chegada mostra o pôr do sol
+  em ~1 min). O relógio é só visual e não vai para o save.
+- **Objetos do Osmar (lista final do Roteirista, `fase9c1-textos.md` §1 e §4), cada um uma camada trocável por hora:**
+  `obj_cement_sack` saco de batata duro, BATATA desbotado e **carimbo laranja PREF.**, pendurado num cabo de vassoura envergado no vão do
+  arco (balança 1 px); `obj_suitcase` mala dura com 2 bandeiras inventadas e o **triângulo amarelo de cuidado com o boneco caindo**, no
+  nicho da ruína; `obj_post_score` **poste de madeira** mais alto que o Osmar, lascas na altura do queixo, corda de pegada desfiada e a
+  tábua **212 x 0** (o 0 grosso, repintado), solto no terraço na frente do pé direito da ruína (pés em 108,238, entra na ordem da gente);
+  `obj_step_sign` placa branca **900** no degrau de cima da escadaria.
+- **Placeholder / precisa de pixel artist:** as horas são a mesma pintura com outra lista de cores (à mão: nuvens de cada hora com forma
+  própria, lua e estrelas desenhadas, reflexo da lua no rio); a gente não tem versão noturna; os vaga-lumes e as luzes da cidade são pontos;
+  o carimbo PREF. e o "900" leem em 1x, o resto dos objetos pede 2x.
+- **Contrato para a UI/UX (tudo em `assets/sprites/temple/`, registro em `tools/art/fase9c1_templo_sprites.json`; `<h>` = id da hora).**
+  Ordem de desenho de uma hora (de trás para a frente, posições = canto de cima à esquerda):
+  `temple_sky_<h>` 640x360 (0,0) → `temple_cirrus_<h>` 640x360 (anda +1 px a cada 0,8 s, desenhar em x e x-640) → `temple_vista_<h>`
+  640x360 (0,0) → `temple_fall_<h>` 46x136 x6 a 10 fps (206,62) → `temple_mist_<h>` 640x36 x24 a 5 fps (0,150) → `temple_birds_<h>`
+  336x62 x48 a 10 fps (162,62; não existe em dawn e night) → `temple_terrace_<h>` 640x360 (0,0) → objetos de fundo
+  `temple_obj_cement_sack_<h>` 47x50 x3 (57,106; anim 0,0,1,1,0,0,2,2 a 3,33 fps), `temple_obj_suitcase_<h>` 26x18 (7,159),
+  `temple_obj_step_sign_<h>` 28x21 (540,197) → `temple_lamp` 9x14 x3 em (202,39) e (430,39) (quadro 0 se a hora não tem lampião; senão a
+  sequência `on` a 8 fps) → `temple_bunting_<h>` 640x40 x12 a 10 fps (0,26) → `temple_banner_<h>` 54x38 x8 a 10 fps (556,12) →
+  aparelhos, gente e `temple_obj_post_score_<h>` 42x92 (88,150) **ordenados por y** (o poste tem `sort_y` 238) → `temple_fireflies_night`
+  640x210 x24 a 5 fps (0,120), na frente de tudo. Posições e hover_rect exatos de cada objeto estão no JSON (`pos`, `hover_rect`, `spot`).
+  Viga, ganchos (258 e 336), chão até y 329, ponto de fuga e alvo: iguais ao complexo.
+- **Troca de hora sem modulate:** a hora atual desenha normal; a próxima desenha por cima dentro de um nó com `clip_children =
+  CLIP_CHILDREN_ONLY` cujo pai é `temple_dither_<k>` (k = 1..16, um degrau a cada 3 s). No 16 a próxima vira a atual e a máscara some.
+  As duas pilhas usam o mesmo relógio de animação (quadro = floor(t · fps) mod quadros), então a cachoeira e as bandeiras não pulam.
