@@ -6257,6 +6257,7 @@
 				"legend": "telao_bento_placa_14976",
 				"zero": "telao_bento_placa_zero",
 				"base": "telao_bento_placa_base",
+				"base_1": "telao_bento_placa_base_1",
 				"digits": "telao_bento_placa_digitos",
 				"row_y": 18,
 				"plate": [
@@ -228675,6 +228676,20 @@
 				0.0,
 				0.0
 			]
+		},
+		"telao_bento_placa_base_1": {
+			"file": "res://assets/sprites/world/telao_bento_placa_base_1.png",
+			"frame_size": [
+				178,
+				56
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9b: a mesma placa_base com DIA SEM CAIR no singular (para 1 dia); mesmas vagas das plaquinhas. Gerador: tools/art/make_arte_fase9b.gd (+ manifest_9b.py). direcao-visual.md §46."
 		}
 	},
 	"fight_layout": {

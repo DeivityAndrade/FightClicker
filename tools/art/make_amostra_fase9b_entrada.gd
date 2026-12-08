@@ -13,6 +13,7 @@ extends SceneTree
 ##
 ## Saída em <repo>/assets/sprites/world/ (um arquivo por peça, 1x):
 ##   telao_bento_montagem_a..c.png (178x56)    telao_bento_placa_14976.png / telao_bento_placa_zero.png (178x56)
+##   telao_bento_placa_base_1.png = a mesma base com "DIA SEM CAIR" (singular, para 1 dia).
 ##   telao_bento_placa_base.png (placa sem as plaquinhas, com "ESTÁ HÁ" e "DIAS SEM CAIR": para a contagem das campanhas
 ##   seguintes) + telao_bento_placa_digitos.png (11 plaquinhas 14x18: 0..9 em preto e o 0 vermelho no índice 10).
 ##   Montagem da contagem: fileira em y 18, plaquinha 14x18, folga 2, ponto = 4 px de largura (quadrado 2x2 no pé), centrada em x.
@@ -611,7 +612,7 @@ func stripes(im: Image, y0: int, h: int) -> void:
 		for x in W:
 			L.P(im, x, y, "ink" if posmod(x + y, 10) < 5 else "y1")
 
-func placa_fundo(linha1: bool) -> Image:
+func placa_fundo(linha1: bool, rotulo := "DIAS SEM CAIR") -> Image:
 	var im: Image = L.blank(W, H)
 	stripes(im, 0, 6)
 	stripes(im, 49, 7)
@@ -634,7 +635,7 @@ func placa_fundo(linha1: bool) -> Image:
 		L.P(im, int(p.x), int(p.y) - 1, "g3")
 	if linha1:
 		L.text_center(im, "ESTÁ HÁ", W / 2, 9, "ink")
-	L.text_center(im, "DIAS SEM CAIR", W / 2, 38, "ink")
+	L.text_center(im, rotulo, W / 2, 38, "ink")
 	return im
 
 func plaquinha(d: String, red := false) -> Image:
@@ -840,6 +841,7 @@ func _init() -> void:
 	(q.p1 as Image).save_png(out + "telao_bento_placa_14976.png")
 	(q.p0 as Image).save_png(out + "telao_bento_placa_zero.png")
 	placa_fundo(true).save_png(out + "telao_bento_placa_base.png")
+	placa_fundo(true, "DIA SEM CAIR").save_png(out + "telao_bento_placa_base_1.png")  # singular: "1 DIA SEM CAIR"
 	digitos().save_png(out + "telao_bento_placa_digitos.png")
 	var g: Image = L.blank(W * 2, H)
 	paste(g, q.ga, 0, 0)

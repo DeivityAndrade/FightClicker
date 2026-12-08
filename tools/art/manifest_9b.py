@@ -50,6 +50,8 @@ TELAO = {
     "telao_bento_placa_zero": ("world/telao_bento_placa_zero.png", [178, 56], 1, 0.0, "Fase 9b: placa zerada (0 DIAS SEM CAIR, o 0 em vermelho)."),
     "telao_bento_placa_base": ("world/telao_bento_placa_base.png", [178, 56], 1, 0.0,
                                "Fase 9b: placa sem as plaquinhas, para a contagem das campanhas seguintes (plaquinhas em placa_digitos)."),
+    "telao_bento_placa_base_1": ("world/telao_bento_placa_base_1.png", [178, 56], 1, 0.0,
+                                 "Fase 9b: a mesma placa_base com DIA SEM CAIR no singular (para 1 dia); mesmas vagas das plaquinhas."),
     "telao_bento_placa_digitos": ("world/telao_bento_placa_digitos.png", [14, 18], 11, 0.0,
                                   "Fase 9b: 11 plaquinhas 14x18: 0..9 em preto (quadros 0..9) e o 0 vermelho (quadro 10). Fileira em y 18, folga 2, ponto = 4 px, centrada."),
     "telao_fita_granulado": ("world/telao_fita_granulado.png", [178, 56], 2, 8.0, "Fase 9b: granulado de fita velha (2 quadros, transparente) por cima da montagem."),
@@ -130,7 +132,7 @@ def main():
     B["world_champ"] = {
         "montage": {"montage_stairs": "telao_bento_montagem_a", "montage_sacks": "telao_bento_montagem_b", "montage_eggs": "telao_bento_montagem_c"},
         "grain": "telao_fita_granulado",
-        "sign": {"legend": "telao_bento_placa_14976", "zero": "telao_bento_placa_zero", "base": "telao_bento_placa_base", "digits": "telao_bento_placa_digitos",
+        "sign": {"legend": "telao_bento_placa_14976", "zero": "telao_bento_placa_zero", "base": "telao_bento_placa_base", "base_1": "telao_bento_placa_base_1", "digits": "telao_bento_placa_digitos",
                  "row_y": 18, "plate": [14, 18], "gap": 2, "dot_w": 4, "dot": [1, 14, 2, 2], "glass": [231, 57, 178, 56]},
         "stool": "fight_bento_stool",
         "hermes": "",
