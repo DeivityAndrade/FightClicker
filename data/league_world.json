@@ -1,30 +1,29 @@
 {
-	"_doc": "Fase 9b (docs/fases/fase9b-design.md). Liga mundial: abre no COMPLEXO (local elite) com o cinturão nacional da campanha; as 4 lutas entram na escada DEPOIS dos 4 nacionais (o índice só cresce: 14 = Mundial 1 ... 17 = campeão mundial, 18 = escada completa). Arquivo ausente = jogo da 9a. passive.locks: as regras da 8a1 (agora valem na passiva inteira, 9a1). passive.read (só o campeão): {tipo da passiva PRINCIPAL do jogador: travas}; na luta vale locks = {seu_tipo: read[seu_tipo]} (sem arte = nada). Como o tipo do plano B fica sem entrada em locks, o plano B entra contra ele (regra da 9a). Nomes e textos: marcadores [NOME:...]/[TXT:...] até o Roteirista entregar (docs/fases/fase9b-textos.md).",
+	"_doc": "Fase 9b (docs/fases/fase9b-design.md). Liga mundial: abre no COMPLEXO (location elite) depois do campeão nacional (after); as 4 lutas entram na escada DEPOIS dos 4 nacionais (o índice só cresce: 14 = Mundial 1 ... 17 = campeão mundial, 18 = escada completa). Arquivo ausente = jogo da 9a. passive.locks e passive.guard: as regras de sempre (8a1/8b1; a trava vale na passiva inteira, 9a1). passive.read (só o campeão): {tipo da passiva PRINCIPAL do jogador: travas}; na luta vale guard + locks {seu_tipo: read[seu_tipo]} (sem arte = só a guarda). O tipo do plano B fica sem entrada em locks, então o plano B entra contra ele (regra da 9a). moment e sign: só apresentação, não mudam a luta. Textos: rascunho do conceito, o Roteirista refina (docs/fases/fase9b-textos.md).",
 	"id": "world",
 	"after": "opp_nac_champ",
 	"location": "elite",
-	"requires": "elite_location",
 	"fight_arena": "arena_mundial",
 	"opponents": [
 		{
 			"id": "opp_mun_1",
 			"location": "elite",
 			"league": "world",
-			"name": "[NOME:opp_mun_1]",
-			"description": "[TXT:opp_mun_1_desc]",
-			"entry": "[TXT:opp_mun_1_entry]",
-			"wins_line": "[TXT:opp_mun_1_wins]",
-			"loses_line": "[TXT:opp_mun_1_loses]",
+			"name": "Cássio Trinco",
+			"description": "O Cadeado. Prende o pulso antes do soco sair.",
+			"entry": "Solta a mão. Vamos ver quem abre primeiro.",
+			"wins_line": "Trancado. A chave fica comigo.",
+			"loses_line": "Abriu. Quem te deu a chave?",
 			"profile": "RAPIDO",
-			"strength": 6000000000,
-			"agility": 7000000000,
-			"endurance": 7000000000,
+			"strength": 4800000000,
+			"agility": 5600000000,
+			"endurance": 5600000000,
 			"prize_money": 250000,
 			"prize_fame": 700,
 			"prep_days": 12,
 			"belt": false,
 			"passive": {
-				"id": "adv_world_box",
+				"id": "adv_padlock",
 				"locks": {
 					"fast_hands": {
 						"ko_per_streak": 0.25,
@@ -41,11 +40,11 @@
 			"id": "opp_mun_2",
 			"location": "elite",
 			"league": "world",
-			"name": "[NOME:opp_mun_2]",
-			"description": "[TXT:opp_mun_2_desc]",
-			"entry": "[TXT:opp_mun_2_entry]",
-			"wins_line": "[TXT:opp_mun_2_wins]",
-			"loses_line": "[TXT:opp_mun_2_loses]",
+			"name": "Bartolomeu Eixo",
+			"description": "O Pião. Gira tanto que você erra o lado.",
+			"entry": "Qual é a frente? Boa pergunta.",
+			"wins_line": "Rodou, rodou e caiu.",
+			"loses_line": "Parei. Que tontura.",
 			"profile": "RESISTENTE",
 			"strength": 17500000000,
 			"agility": 14000000000,
@@ -55,7 +54,7 @@
 			"prep_days": 12,
 			"belt": false,
 			"passive": {
-				"id": "adv_world_ground",
+				"id": "adv_spin",
 				"locks": {
 					"submission": {
 						"sub_base": 0.25,
@@ -72,11 +71,11 @@
 			"id": "opp_mun_3",
 			"location": "elite",
 			"league": "world",
-			"name": "[NOME:opp_mun_3]",
-			"description": "[TXT:opp_mun_3_desc]",
-			"entry": "[TXT:opp_mun_3_entry]",
-			"wins_line": "[TXT:opp_mun_3_wins]",
-			"loses_line": "[TXT:opp_mun_3_loses]",
+			"name": "Marisol Maré",
+			"description": "A Maré. Quando você chega, ela já saiu.",
+			"entry": "Chega perto. Eu volto.",
+			"wins_line": "A maré sempre volta.",
+			"loses_line": "Baixou. Amanhã sobe de novo.",
 			"profile": "FORTE",
 			"strength": 140000000000,
 			"agility": 70000000000,
@@ -86,7 +85,7 @@
 			"prep_days": 14,
 			"belt": false,
 			"passive": {
-				"id": "adv_world_kick",
+				"id": "adv_tide",
 				"locks": {
 					"shin": {
 						"spin_ko": 0.25
@@ -102,23 +101,42 @@
 			"id": "opp_mun_champ",
 			"location": "elite",
 			"league": "world",
-			"name": "[NOME:opp_mun_champ]",
-			"description": "[TXT:opp_mun_champ_desc]",
-			"entry": "[TXT:opp_mun_champ_entry]",
-			"wins_line": "[TXT:opp_mun_champ_wins]",
-			"loses_line": "[TXT:opp_mun_champ_loses]",
-			"profile": "EQUILIBRADO",
-			"strength": 375000000000,
-			"agility": 375000000000,
-			"endurance": 500000000000,
+			"name": "Bento Arrimo",
+			"description": "O Poste do Cais. Há 41 anos sem cair.",
+			"entry": "trouxe banquinho.\nvai precisar.",
+			"wins_line": "segunda eu pego\nno cais. boa luta.",
+			"loses_line": "olha só. o chão\né duro mesmo.",
+			"profile": "RESISTENTE",
+			"strength": 430000000000,
+			"agility": 430000000000,
+			"endurance": 575000000000,
 			"prize_money": 600000,
 			"prize_fame": 1200,
 			"prep_days": 14,
 			"belt": false,
 			"world_belt": true,
-			"moment": "legend_entrance",
+			"moment": {
+				"_doc": "Só apresentação (não muda evento, sorteio, dano, chance nem prévia). Entrada antes do LUTAR, pulável. full = montagem (3 quadros) + placa + entrada; short = placa + entrada. full enquanto a escola nunca o derrubou (permanent.world_champ_sign ausente); depois, short. Ao vencer: a placa zera (zero_s) antes do cinturão. Derrota dele: pose loss_pose (de joelho na corda, levanta).",
+				"id": "legend_entrance",
+				"montage_frames": [
+					"montage_stairs",
+					"montage_sacks",
+					"montage_eggs"
+				],
+				"frame_s": 1.5,
+				"sign_s": 2.0,
+				"walk_s": 3.0,
+				"stool_s": 1.5,
+				"max_s": 12.0,
+				"zero_s": 2.5,
+				"loss_pose": "knee_rope"
+			},
 			"passive": {
 				"id": "adv_legend_read",
+				"guard": {
+					"rounds": 2,
+					"taken_mult": 0.6
+				},
 				"read": {
 					"fast_hands": {
 						"ko_per_streak": 0.25,
@@ -144,7 +162,16 @@
 						"clinch_cap": 0.3
 					}
 				}
-			}
+			},
+			"entry_again": "de novo vocês?\ntrouxe o banquinho.",
+			"sign": {
+				"_doc": "Placa DIAS SEM CAIR (design §5). Sem queda da escola na linhagem: legend_days. Depois: dias de campanha desde a última queda (permanent.world_champ_sign {campaign, day, banked}). cap = maior número mostrado.",
+				"legend_days": 14976,
+				"cap": 99999
+			},
+			"coach_preview_line": "lg_osmar_previa",
+			"coach_win_line": "lg_osmar_vitoria",
+			"james_preview_line": "lg_james_previa"
 		}
 	]
 }
