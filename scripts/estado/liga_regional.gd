@@ -63,6 +63,7 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 		if d_aberta != "":
 			r["opp_passive_open_text"] = d_aberta
 	gs._nacional.ajustar_previa(opp, r)  # 8b1: campeão (METADE) e James preparado (ELE ESTUDOU...)
+	gs._mundial.ajustar_previa(opp, r)  # 9b: o Bento (ELE LÊ O SEU JEITO), falas da prévia e a placa
 	return r
 
 
@@ -80,6 +81,7 @@ func info_luta(opp: Dictionary, tipo_usado: String = "") -> Dictionary:
 		r["guard_closed_text"] = gs.texto_ui("fight_guard_closed", "GUARDA FECHADA")
 		r["guard_open_text"] = gs.texto_ui("fight_guard_open", "A GUARDA ABRIU")
 	gs._nacional.completar_info_luta(opp, r, tipo_usado)  # 8b1: block_kind (sinais por trava), studied e read_tape do James preparado
+	gs._mundial.completar_info_luta(opp, r)  # 9b: read_kind e legend (só o Bento)
 	return r
 
 
@@ -104,6 +106,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 	if gs.lutas.liga.is_empty():
 		return r
 	r.merge(gs._nacional.ao_vencer(opp))  # 8b1: convite da liga nacional, cinturão nacional (as chaves só existem quando valem)
+	r.merge(gs._mundial.ao_vencer(opp))  # 9b: convite da liga mundial, cinturão mundial, placa zerada
 	if str(opp.id) == str(gs.lutas.liga.after):
 		r["league_opened"] = gs._escola._gravar_marco("regional_league_opened", {}, false)
 		if r.league_opened:
@@ -123,6 +126,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 ## Vem DEPOIS de `_reiniciar_falas`.
 func ao_carregar() -> void:
 	gs._nacional.ao_carregar()  # 8b1: liga nacional (save parado no centro); o regional abaixo só vale com a liga regional aberta
+	gs._mundial.ao_carregar()  # 9b: liga mundial (save parado no complexo)
 	if not liga_aberta():
 		return
 	if gs._escola._gravar_marco("regional_league_opened", {}, false) or not gs.escola.lines_seen.has("cl_liga_regional"):
@@ -285,3 +289,4 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 	r["regional_belts"] = gs._inteiro_valido(p.get("regional_belts", 0), 1.0e9)
 	r["first_regional_belt_campaign"] = gs._inteiro_valido(p.get("first_regional_belt_campaign", 0), 1.0e9)
 	gs._nacional.validar_permanente(p, r)  # 8b1: cinturões nacionais (só entram quando > 0)
+	gs._mundial.validar_permanente(p, r)  # 9b: cinturões mundiais e a placa DIAS SEM CAIR (opcionais)

@@ -122,6 +122,7 @@ func aposentar() -> Dictionary:
 # Soma o Legado e os recordes, cria `fim` e salva, tudo num único save.
 func _encerrar_carreira(tipo: String, snap: Dictionary, motivo: Dictionary) -> void:
 	var ganho := legado_se_perder() if tipo == "defeat" else int(previa_aposentar().total)
+	gs._mundial.ao_fim_de_carreira()  # 9b: os dias da campanha entram na placa DIAS SEM CAIR (mesmo salvar do Legado)
 	var caderno := ganho - (int(floor(legado_em_jogo() * parte_derrota() + 1.0e-9)) if tipo == "defeat" else int(previa_aposentar().total) - int(previa_aposentar().notebook))
 	gs.permanente["legacy_total"] = int(gs.permanente.legacy_total) + ganho
 	# Revanche: a derrota marca quem venceu; a aposentadoria limpa a marca (mesmo save do Legado).
@@ -145,7 +146,7 @@ func _encerrar_carreira(tipo: String, snap: Dictionary, motivo: Dictionary) -> v
 		"opponent": str(snap.get("opponent", "")), "tactic": str(snap.get("tactic", gs.tatica)),
 		"seed": int(snap.get("seed", 0)), "player": snap.get("player", {}).duplicate(),
 		"result": snap.get("result", {}).duplicate(), "reason": motivo_fim,
-		"summary": {"wins": gs.indice_escada, "belts": (1 if gs.cinturao else 0) + (1 if gs._liga.cinturao_regional() else 0) + (1 if gs._nacional.cinturao_nacional() else 0), "fame": gs.fama,
+		"summary": {"wins": gs.indice_escada, "belts": (1 if gs.cinturao else 0) + (1 if gs._liga.cinturao_regional() else 0) + (1 if gs._nacional.cinturao_nacional() else 0) + (1 if gs._mundial.cinturao_mundial() else 0), "fame": gs.fama,
 			"money_earned": gs.dinheiro_ganho, "play_seconds": gs.tempo_jogo, "art": gs.arte_id, "location": gs.local_id},
 	}
 	gs._sucessao._registrar_na_lista_da_escola(tipo, snap, ganho, honra_ganha)

@@ -3,7 +3,8 @@
 	"cast": {
 		"first": { "name": "John Bullet", "short": "john", "color": "r2", "voice": "first" },
 		"coach": { "name": "Osmar Brandão", "short": "osmar", "color": "y0", "voice": "coach" },
-		"rival": { "name": "James Blindado", "short": "james", "color": "b1", "voice": "rival" }
+		"rival": { "name": "James Blindado", "short": "james", "color": "b1", "voice": "rival" },
+		"hermes": { "name": "Seu Hermes", "short": "hermes", "color": "y0", "voice": "coach" }
 	},
 	"school_name": "Raízes Fight Club",
 	"voices": {
@@ -58,7 +59,12 @@
 		"james_nac_intro": { "priority": 10, "defer": false },
 		"james_nac_after": { "priority": 10, "defer": true },
 		"elite_arrival": { "priority": 6, "defer": true, "campaign_cap": 1 },
-		"james_respect": { "priority": 10, "defer": false }
+		"james_respect": { "priority": 10, "defer": false },
+		"world_league_opened": { "priority": 9, "defer": true },
+		"world_champ_seen": { "priority": 9, "defer": false },
+		"world_belt_first": { "priority": 9, "defer": true },
+		"james_world": { "priority": 10, "defer": false },
+		"hermes_corner": { "priority": 10, "defer": false }
 	},
 	"opening": {
 		"max_seconds": 20, "skip_hold_seconds": 0.5, "gap_between": 0.3, "first_line_at": 1.5,
@@ -84,6 +90,11 @@
 		{ "id": "cl_cinturao_regional", "speaker": "coach", "text": "o cinturão é do vale.\no resto a gente vê.", "trigger": "regional_belt_first", "repeat": "once", "conditions": { "milestone_present": ["regional_belt_first"] } },
 		{ "id": "cl_liga_nacional", "speaker": "coach", "text": "liga nacional. tem\ntelão e tudo.", "trigger": "national_league_opened", "repeat": "once", "conditions": { "milestone_present": ["national_league_opened"] } },
 		{ "id": "cl_cinturao_nacional", "speaker": "coach", "text": "cinturão nacional.\nnunca achei que ia ver um.", "trigger": "national_belt_first", "repeat": "once", "conditions": { "milestone_present": ["national_belt_first"] } },
+		{ "id": "cl_liga_mundial", "speaker": "coach", "text": "lá no fim tem um\nvelho que eu conheço.", "trigger": "world_league_opened", "repeat": "once", "conditions": { "milestone_present": ["world_league_opened"] } },
+		{ "id": "lg_osmar_previa", "speaker": "coach", "text": "esse é o poste.\neu não menti, viu?", "trigger": "world_champ_seen", "repeat": "once", "conditions": { "milestone_present": ["world_champ_seen"] } },
+		{ "id": "lg_osmar_vitoria", "speaker": "coach", "text": "trinta anos esperando\nalguém derrubar ele.", "trigger": "world_belt_first", "repeat": "once", "conditions": { "milestone_present": ["world_belt_first"] } },
+		{ "id": "lg_james_previa", "speaker": "rival", "text": "o poste? olha os pés\ndele, não as mãos.", "trigger": "james_world", "repeat": "once" },
+		{ "id": "lg_hermes", "speaker": "hermes", "text": "levanta, menino.\nsegunda tem turno.", "trigger": "hermes_corner", "repeat": "rest" },
 		{ "id": "cl_passar_posto", "speaker": "coach", "text": "a escola não para.\nquem sai ensina.", "trigger": "retire", "repeat": "once", "enabled": false, "conditions": { "location": "garage" } },
 
 		{ "id": "cl_compra_1", "speaker": "coach", "text": "a sala tá ficando gente.", "trigger": "big_purchase", "repeat": "rest", "group": "compra" },

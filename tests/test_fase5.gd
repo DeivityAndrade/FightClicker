@@ -107,7 +107,7 @@ func _teste_dados() -> void:
 	a.validar_aparelhos(d)
 	checar_igual([a.arte("boxing").apparatus, a.arte("bjj").apparatus], ["speed_bag", "grappling_dummy"], "artes apontam para os aparelhos")
 	var f := FightData.carregar()
-	checar_igual(f.adversarios.size(), 14, "14 adversários (6 de antes + 4 da liga regional, 8a1 + 4 da nacional, 8b1)")
+	checar_igual(f.adversarios.size(), 18, "18 adversários (6 de antes + 4 da liga regional, 8a1 + 4 da nacional, 8b1 + 4 da mundial, 9b)")
 	checar_igual([f.adversario("opp_gym_1").location, f.adversario("opp_gym_2").location, f.adversario("opp_tank").location],
 		["gym", "gym", "garage"], "Tonhão e Kid na academia; Muralha na garagem")
 	checar_igual([f.adversario("opp_gym_1").strength, f.adversario("opp_gym_1").agility, f.adversario("opp_gym_1").endurance,

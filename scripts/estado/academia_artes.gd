@@ -108,6 +108,7 @@ func mudar() -> bool:
 	var chegou_centro: bool = gs._centro.ao_mudar_para(gs.local_id)  # 8a2: marco e fala da chegada ao centro (sem cena)
 	var abriu_nacional: bool = gs._nacional.ao_mudar_para(gs.local_id)  # 8b1: marco da liga nacional (mesmo salvar da mudança)
 	var chegou_elite: bool = gs._complexo.ao_mudar_para(gs.local_id)  # 8b2: marco e fala da chegada ao complexo (sem cena)
+	var abriu_mundial: bool = gs._mundial.ao_mudar_para(gs.local_id)  # 9b: marco da liga mundial (mesmo salvar da mudança)
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)
 		gs.cena_sala = cena_id
@@ -135,6 +136,8 @@ func mudar() -> bool:
 		gs.disparar_gatilho("elite_arrival")  # 8b2: a fala do Osmar (1ª vez da linhagem: única)
 	if abriu_nacional:
 		gs._nacional.fala_pendente = true  # 8b1: a fala do Osmar (uma vez) sai depois da fala da chegada ao centro
+	if abriu_mundial:
+		gs._mundial.fala_pendente = true  # 9b: idem, depois da fala da chegada ao complexo
 	if cena_id != "":
 		gs.cena_sala_pedida.emit(cena_id)  # a escolha da arte espera o fim da cena (cena_sala_terminou)
 	return true
