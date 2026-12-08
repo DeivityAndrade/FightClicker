@@ -28,6 +28,7 @@ var _aquec: Control  # 7a2: a linha "AQUECIDO: +3% NOS ATRIBUTOS (+N NA CHANCE)"
 var _aquec_y := 0.0
 var _cartao: CartaoPassiva  # 7a1: a passiva da arte (só com arte), ao lado da janela
 var _cartao_adv: CartaoAdversario  # 8a1: a passiva DELE (só contra os regionais), do outro lado da janela
+var _falas_bento: Control  # 9b: as falas do Osmar e do James na 1ª prévia do Bento (saem 1 vez), embaixo do cartão dele
 var _t := 0.0
 var dia_da_luta := false  # Fase 5.3: prévia do dia (sem VOLTAR A TREINAR, sem X, sem Esc; com LUTAR e PASSAR O POSTO)
 
@@ -169,6 +170,7 @@ func _montar() -> void:
 
 	_montar_cartao_passiva()
 	_montar_cartao_adversario()
+	_montar_falas_bento()
 
 	# --- Botões ---
 	# Dois botões do mesmo tamanho, com 4 px entre eles, ocupando a largura útil da janela.
@@ -215,6 +217,46 @@ func _montar_cartao_adversario() -> void:
 	_cartao_adv.position = Vector2(152.0 - 4.0 - CartaoAdversario.LARG, 64.0)
 	painel.add_child(_cartao_adv)
 	_cartao_adv.montar(_dados)
+
+
+## 9b: na prévia do Bento, as falas do Osmar (1ª vez da linhagem) e do James (1 vez, com o respeito dele) numa caixa embaixo do cartão dele.
+## `previa_bento_vista()` grava os marcos: a fala sai uma vez só e não volta na próxima prévia.
+func _montar_falas_bento() -> void:
+	if not (_dados.get("legend_sign", null) is Dictionary) or _cartao_adv == null:
+		return
+	var vistas: Dictionary = GameState.previa_bento_vista()
+	var falas: Array = []
+	for chave in ["coach_fala", "james_fala"]:
+		var f: Variant = vistas.get(chave, {})
+		if f is Dictionary and str((f as Dictionary).get("text", "")) != "":
+			falas.append(f)
+	if falas.is_empty():
+		return
+	var pad := 6.0
+	var larg := CartaoAdversario.LARG
+	var linhas_total := 0
+	for f in falas:
+		linhas_total += 1 + str(f.text).split("\n").size()
+	var alt := pad + float(linhas_total) * 10.0 + float(falas.size() - 1) * 4.0 + 7.0
+	_falas_bento = Control.new()
+	_falas_bento.name = "FalasBento"
+	_falas_bento.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_falas_bento.position = Vector2(_cartao_adv.position.x, _cartao_adv.position.y + _cartao_adv.altura() + 6.0)
+	_falas_bento.size = Vector2(larg, alt)
+	painel.add_child(_falas_bento)
+	UiTema.nine_patch(_falas_bento, "c_cartao", Rect2(0, 0, larg, alt))
+	var yy := pad
+	for f in falas:
+		var quem: Dictionary = GameState.dialogos.personagem(str(f.speaker))
+		var nome := str(quem.get("short", str(f.speaker))).to_upper()
+		var ln := UiTema.rotulo(_falas_bento, nome, UiTema.Y1 if str(f.speaker) == "coach" else UiTema.B3, pad, yy, larg - pad * 2.0, HORIZONTAL_ALIGNMENT_LEFT)
+		UiTema.alinhar_motivo(ln, "left", "nome de quem fala, colado à esquerda da caixa de falas")
+		yy += 10.0
+		for l in str(f.text).split("\n"):
+			var lt := UiTema.rotulo(_falas_bento, str(l), UiTema.CREAM, pad, yy, larg - pad * 2.0, HORIZONTAL_ALIGNMENT_LEFT)
+			UiTema.alinhar_motivo(lt, "left", "fala em linhas curtas, coladas à esquerda da caixa de falas")
+			yy += 10.0
+		yy += 4.0
 
 
 func _atualizar_cartao(id: String, animar: bool) -> void:

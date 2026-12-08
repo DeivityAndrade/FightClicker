@@ -58,7 +58,9 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 	moldura("ui_end_frame_defeat", Rect2(110, 10, 420, 326))
 	faixa_titulo("defeat", Rect2(150, 20, 340, 22), str(t.title).to_upper(), UiTema.WHITE, 2)
 	var apoio := str(t.support)
-	if bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("national_belt", false)):
+	if bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("world_belt", false)):
+		apoio = UiTema.txt("belt_world_lost", apoio)  # 9b: perdeu para o campeão mundial
+	elif bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("national_belt", false)):
 		apoio = UiTema.txt("belt_national_lost", apoio)  # 8b1: perdeu para o campeão nacional
 	elif bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("regional_belt", false)):
 		apoio = UiTema.txt("belt_regional_lost", apoio)  # 8a1: perdeu para o dono do Cinturão do Vale
@@ -135,13 +137,38 @@ func _montar_retire(f: Dictionary, t: Dictionary) -> void:
 	var cinturao := belts > 0
 	var regional := GameState.cinturao_regional()
 	var nacional := GameState.has_method("cinturao_nacional") and GameState.cinturao_nacional()  # 8b1 (design: cinturao_nacional())
-	var amador := belts - (1 if regional else 0) - (1 if nacional else 0) > 0
+	var mundial := GameState.has_method("cinturao_mundial") and GameState.cinturao_mundial()  # 9b
+	var amador := belts - (1 if regional else 0) - (1 if nacional else 0) - (1 if mundial else 0) > 0
 	var luvas := UiTema.nome_luvas_penduradas()
 	if GameState.campanha_completa():
 		# Passou o posto depois de vencer o Kid: o selo da campanha completa fica preso no canto da moldura (como a folhinha do dia).
 		var selo := UiTema.textura_rect(painel, "seal_campaign_complete", 108.0, 4.0)
 		selo.name = "SeloCampanha"
-	if amador or regional or nacional:
+	if mundial:
+		# 9b: 4 cinturões não cabem grandes nos 420 px da moldura: o mundial vai grande (animado) e os 3 de antes viram ícones 16x16 ao lado.
+		var itens_m: Array = []
+		for par in [[amador, "icon_belt_amateur"], [regional, "icon_belt_regional"], [nacional, "icon_belt_national"]]:
+			if bool(par[0]):
+				itens_m.append({"nome": str(par[1]), "anim": false})
+		itens_m.append({"nome": "belt_world_big", "anim": true})
+		var total_m := 12.0 * float(itens_m.size() - 1)
+		for it in itens_m:
+			total_m += UiTema.tamanho_quadro(str(it.nome)).x
+		var xm := roundf(320.0 - total_m / 2.0)
+		for it in itens_m:
+			var nm := str(it.nome)
+			var qm := UiTema.tamanho_quadro(nm)
+			if bool(it.anim):
+				var cm := AnimSprite.new()
+				cm.definir(nm)
+				cm.position = Vector2(xm + UiTema.pivo(nm).x, 62.0 + 24.0 + (UiTema.pivo(nm).y - 24.0))
+				cm.tocar([0, 1, 2], 6.0, true)
+				painel.add_child(cm)
+			else:
+				UiTema.textura_rect(painel, nm, xm, 62.0 + roundf((52.0 - qm.y) / 2.0))
+			xm += qm.x + 12.0
+		UiTema.rotulo_centro(painel, UiTema.txt("belt_world_unlock", "VOCÊ ESTÁ NO TOPO DA LIGA").to_upper(), UiTema.Y1, 320.0, 115.0)
+	elif amador or regional or nacional:
 		# Luvas e cinturões lado a lado (8a1: o Cinturão do Vale também), o grupo centralizado na janela (o AnimSprite é desenhado a partir do pivô).
 		# 8b1: com o cinturão nacional são 3 cinturões grandes (352 px): as luvas saem da fileira para tudo caber nos 420 px da moldura.
 		var itens: Array = [] if nacional else [{"nome": luvas, "anim": false}]

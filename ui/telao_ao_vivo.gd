@@ -86,6 +86,9 @@ func montar(lutadores: Array, mundo: Node2D, cfg: Dictionary) -> void:
 func _montar_selo(cfg: Dictionary) -> void:
 	var f: Array = cfg.get("frame_rect", [226, 52, 188, 74])
 	var tira := Rect2(_vidro.position.x, _vidro.end.y + 1.0, 56.0, 11.0)
+	var sr: Variant = cfg.get("selo_rect", null)  # 9b: na arena mundial o AO VIVO pintado fica noutra tira (a da moldura maior)
+	if sr is Array and (sr as Array).size() >= 4:
+		tira = Rect2(float(sr[0]), float(sr[1]), float(sr[2]), float(sr[3]))
 	var fundo := ColorRect.new()
 	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fundo.color = UiTema.INK
@@ -96,9 +99,9 @@ func _montar_selo(cfg: Dictionary) -> void:
 	_ponto.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ponto.color = UiTema.R2
 	_ponto.size = Vector2(5, 5)
-	_ponto.position = Vector2(fundo.position.x + 3.0, fundo.position.y + 3.0)
+	_ponto.position = Vector2(fundo.position.x + 3.0, fundo.position.y + roundf((tira.size.y - 5.0) / 2.0))
 	add_child(_ponto)
-	_rotulo = UiTema.rotulo(self, UiTema.txt("live_tag", "AO VIVO"), UiTema.WHITE, fundo.position.x + 11.0, fundo.position.y + 2.0)
+	_rotulo = UiTema.rotulo(self, UiTema.txt("live_tag", "AO VIVO"), UiTema.WHITE, fundo.position.x + 11.0, fundo.position.y + roundf((tira.size.y - 7.0) / 2.0))
 	UiTema.alinhar_motivo(_rotulo, "left", "selo colado à esquerda da tira do telão, depois do ponto")
 	_rotulo.set_meta("ui_texto_dinamico", true)  # vira REPLAY durante o replay
 	fundo.set_meta("ui_align", "ignore")

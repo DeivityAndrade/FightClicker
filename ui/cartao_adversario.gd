@@ -13,6 +13,7 @@ const PASSO := 10.0  # o rótulo de verdade gasta 10 px por linha (fonte 12 - 2 
 var _altura := 0.0
 var linha_rotulo: Label
 var hits_rotulo: Label
+var placa_rotulo: Label  # 9b: "ESTÁ HÁ 14.976 DIAS SEM CAIR" (só contra o Bento)
 var plano_rotulo: Label  # 9a2: "PLANO B: {passiva}" / "ELE TRAVA OS DOIS JEITOS" (só com 2ª arte; o texto muda com a tática)
 var _dados: Dictionary = {}
 
@@ -50,6 +51,12 @@ func montar(d: Dictionary) -> void:
 		for t in [_texto_plano_b(true), _texto_plano_b(false)]:
 			reserva = maxi(reserva, _quebrar(t.to_upper(), INTERIOR).size())
 		y += 3.0 + float(reserva) * PASSO
+	# 9b: contra o Bento a placa DIAS SEM CAIR vem escrita no cartão (ele lê o seu jeito: a linha de cima já diz qual).
+	var sinal: Variant = d.get("legend_sign", {})
+	var placa_linhas: Array[String] = _quebrar(str((sinal as Dictionary).get("text", "")).to_upper(), INTERIOR) if sinal is Dictionary else []
+	var y_placa := y + 4.0
+	if not placa_linhas.is_empty():
+		y += 4.0 + float(placa_linhas.size()) * PASSO
 	y += 7.0  # 5 de margem + 2 da sombra do c_cartao
 	_altura = y
 	size = Vector2(LARG, _altura)
@@ -77,6 +84,10 @@ func montar(d: Dictionary) -> void:
 		plano_rotulo.size = Vector2(INTERIOR, float(reserva) * PASSO + 2.0)
 		plano_rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		atualizar_plano_b(str(d.get("tactic", "")))
+	placa_rotulo = null
+	if not placa_linhas.is_empty():
+		placa_rotulo = _texto(placa_linhas, UiTema.Y1, y_placa)
+		placa_rotulo.name = "LinhaPlaca"
 
 
 func _tem_plano_b() -> bool:

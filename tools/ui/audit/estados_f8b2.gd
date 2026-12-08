@@ -561,6 +561,7 @@ func _vitoria() -> void:
 		return
 	au._estado = "f8b2_vitoria_vaga"
 	var t := _cartao_texto(jn)
-	au._exigir(t.contains("A VAGA NO COMPLEXO ESPERA VOCÊ"), au._estado, "o aviso diz A VAGA NO COMPLEXO ESPERA VOCÊ: %s" % t)
+	# 9b: com a liga mundial no jogo, o aviso de baixo vira o convite dela (league_world_invite_title)
+	au._exigir(t.contains("A VAGA NO COMPLEXO ESPERA VOCÊ") or t.contains("CONVITE: LIGA MUNDIAL"), au._estado, "o aviso diz A VAGA NO COMPLEXO ou o CONVITE da liga mundial: %s" % t)
 	au._exigir(not t.contains("PRÓXIMA VERSÃO"), au._estado, "o aviso de versão saiu")
 	await au._ver("f8b2_vitoria_vaga")

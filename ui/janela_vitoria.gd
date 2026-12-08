@@ -15,8 +15,10 @@ func abrir_com(resumo: Dictionary, tocar_som: bool) -> void:
 	sfx = Sfx.new()
 	add_child(sfx)
 	var cinturao := bool(resumo.get("belt", false))
-	if bool(resumo.get("national_belt", false)):
-		_montar_cinturao_regional(resumo, true)  # 8b1: o campeão caiu: Cinturão Nacional (a mesma janela, com o cinturão e os textos nacionais)
+	if bool(resumo.get("world_belt", false)):
+		_montar_cinturao_regional(resumo, "world")  # 9b: o Bento caiu: Cinturão Mundial
+	elif bool(resumo.get("national_belt", false)):
+		_montar_cinturao_regional(resumo, "national")  # 8b1: o campeão caiu: Cinturão Nacional (a mesma janela, com o cinturão e os textos nacionais)
 	elif bool(resumo.get("regional_belt", false)):
 		_montar_cinturao_regional(resumo)  # 8a1: o James caiu: Cinturão do Vale
 	elif cinturao:
@@ -301,37 +303,58 @@ func _montar_cinturao(r: Dictionary) -> void:
 
 ## 8a1: o James caiu. Cinturão do Vale grande (2x, brilho em 3 quadros), a frase do Roteirista, os prêmios e o aviso "CENTRO DE TREINAMENTO
 ## LIBERADO" (a mudança chega na próxima versão). Mesma janela do cinturão amador, com o cinturão maior.
-func _montar_cinturao_regional(r: Dictionary, nacional: bool = false) -> void:
+func _montar_cinturao_regional(r: Dictionary, liga: String = "regional") -> void:
+	var nacional := liga == "national"
+	var mundial := liga == "world"  # 9b: o Bento caiu: Cinturão Mundial (a mesma janela, com o cinturão e os textos mundiais)
 	var sp := 14.0 if int(r.get("sponsor_money", 0)) > 0 and not GameState.patrocinio().is_empty() else 0.0  # 8a2: linha do patrocínio
-	moldura("ui_window", Rect2(150, 22, 340, 316 + sp))
-	faixa_titulo("victory", Rect2(156, 28, 328, 22), UiTema.txt("belt_national_title", "CINTURÃO NACIONAL") if nacional else UiTema.txt("belt_regional_title", "CINTURÃO DO VALE"), UiTema.Y1, 2)
+	var frase := UiTema.txt("belt_national_line", "O CAMPEÃO CAIU. O PAÍS CONHECE A RAÍZES") if nacional else UiTema.txt("belt_regional_line", "O BLINDADO CAIU. A RAÍZES É DO VALE")
+	if mundial:
+		frase = UiTema.txt("belt_world_again" if bool(r.get("world_belt_again", false)) else "belt_world_line", "O POSTE CAIU. O MUNDO CONHECE A RAÍZES")
+	# 9b: a frase do "de novo" tem 2 linhas: a janela cresce 10 px e sobe 5 (continua no meio)
+	var linhas_frase := _quebrar(frase.to_upper(), 316.0)
+	var mais := 10.0 * float(maxi(linhas_frase.size() - 1, 0))
+	var oy := -roundf(mais / 2.0)
+	moldura("ui_window", Rect2(150, 22 + oy, 340, 316 + sp + mais))
+	var titulo := UiTema.txt("belt_national_title", "CINTURÃO NACIONAL") if nacional else UiTema.txt("belt_regional_title", "CINTURÃO DO VALE")
+	if mundial:
+		titulo = UiTema.txt("belt_world_title", "CINTURÃO MUNDIAL")
+	faixa_titulo("victory", Rect2(156, 28 + oy, 328, 22), titulo, UiTema.Y1, 2)
 	var cint := AnimSprite.new()
-	cint.definir("belt_national_big" if nacional else "belt_regional_big")
-	cint.position = Vector2(320, 106)  # o pivô fica no meio do cinturão (60, 26)
+	cint.definir("belt_world_big" if mundial else ("belt_national_big" if nacional else "belt_regional_big"))
+	cint.position = Vector2(320, 106 + oy)  # o pivô fica no meio do cinturão (60, 26)
 	cint.scale = Vector2(2, 2)
 	cint.tocar([0, 1, 2], 6.0, true)
 	painel.add_child(cint)
-	var frase := UiTema.txt("belt_national_line", "O CAMPEÃO CAIU. O PAÍS CONHECE A RAÍZES") if nacional else UiTema.txt("belt_regional_line", "O BLINDADO CAIU. A RAÍZES É DO VALE")
-	UiTema.rotulo_centro(painel, frase.to_upper(), UiTema.CREAM, 320.0, 164.0)
+	var yf := 164.0 + oy
+	for t in linhas_frase:
+		UiTema.rotulo_centro(painel, str(t), UiTema.CREAM, 320.0, yf)
+		yf += 10.0
+	var d := mais + oy  # tudo abaixo da frase desce o que a frase cresceu (e sobe o que a janela subiu)
 	var larg := _largura_ganhos(r, 1)
 	var x_linhas := roundf(320.0 - larg / 2.0)
-	_linhas_ganhos(r, x_linhas, 180.0, 1, true)
-	_linha_patrocinio(r, 232.0)
-	divisor(166, 232 + sp, 308)
-	linha_icone("icon_legacy", UiTema.txt("hud_legacy_run", "LEGADO EM JOGO"), UiTema.P2, 172, 239 + sp)
-	var v := UiTema.rotulo(painel, str(int(r.legacy_run)), UiTema.P2, 0, 239 + sp)
+	_linhas_ganhos(r, x_linhas, 180.0 + d, 1, true)
+	_linha_patrocinio(r, 232.0 + d)
+	divisor(166, 232 + sp + d, 308)
+	linha_icone("icon_legacy", UiTema.txt("hud_legacy_run", "LEGADO EM JOGO"), UiTema.P2, 172, 239 + sp + d)
+	var v := UiTema.rotulo(painel, str(int(r.legacy_run)), UiTema.P2, 0, 239 + sp + d)
 	v.position.x = roundf(468.0 - UiTema.largura(v.text))
 	# Aviso (NÃO é botão): o centro de treinamento abre e o MUDAR espera no HUD (8a2).
-	var caixa := fundo_cor(Rect2(166, 256 + sp, 308, 30), UiTema.INK, true)
-	UiTema.textura_rect(caixa, "icon_belt_national_9" if nacional else "icon_belt_regional_9", 8, 6)
+	var caixa := fundo_cor(Rect2(166, 256 + sp + d, 308, 30), UiTema.INK, true)
+	UiTema.textura_rect(caixa, "icon_belt_world_9" if mundial else ("icon_belt_national_9" if nacional else "icon_belt_regional_9"), 8, 6)
 	var t1 := UiTema.txt("belt_national_unlock", "COMPLEXO DE ELITE LIBERADO") if nacional else 		UiTema.txt("belt_regional_unlock_done" if bool(GameState.permanente.get("center_reached", false)) else "belt_regional_unlock", "CENTRO DE TREINAMENTO LIBERADO")
-	# 8b1: com a liga nacional no jogo, o aviso de baixo vira o convite dela (no lugar de "o centro espera").
+	# 8b1: com a liga nacional no jogo, o aviso de baixo vira o convite dela (no lugar de "o centro espera"); 9b: ao vencer o Soberano
+	# com a liga mundial no jogo, vira o convite da liga mundial.
 	var t2 := UiTema.txt("belt_national_soon", "A VAGA NO COMPLEXO ESPERA VOCÊ") if nacional else 		(UiTema.txt("league_national_invite_title", "CONVITE: LIGA NACIONAL") if GameState.lutas.indice_cinturao_nacional() >= 0 else UiTema.txt("belt_regional_soon", "O CENTRO ESPERA: USE O MUDAR"))
+	if nacional and bool(r.get("world_invite", false)):
+		t2 = UiTema.txt("league_world_invite_title", "CONVITE: LIGA MUNDIAL")
+	if mundial:
+		t1 = UiTema.txt("belt_world_unlock", "VOCÊ ESTÁ NO TOPO DA LIGA")
+		t2 = UiTema.txt("belt_world_soon", "A PAREDE DA ACADEMIA GANHOU UM PREGO NOVO")
 	var l1 := UiTema.rotulo(caixa, t1.to_upper(), UiTema.Y1, 22, 6, 280)
 	var l2 := UiTema.rotulo(caixa, t2.to_upper(), UiTema.G3, 22, 17, 280)
 	UiTema.alinhar_motivo(l1, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")
 	UiTema.alinhar_motivo(l2, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")
-	var b := botao_texto(Rect2(240, 298 + sp, 160, 28), UiTema.txt("victory_continue", "CONTINUAR"), UiTema.WHITE, "ui_button_normal", 1, "", true)
+	var b := botao_texto(Rect2(240, 298 + sp + d, 160, 28), UiTema.txt("victory_continue", "CONTINUAR"), UiTema.WHITE, "ui_button_normal", 1, "", true)
 	b.pressed.connect(func() -> void: continuar_pedido.emit())
 
 
