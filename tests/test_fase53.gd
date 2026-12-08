@@ -64,7 +64,7 @@ func _teste_dados() -> void:
 	for o in gs.lutas.adversarios:
 		preps.append(o.prep_days)
 	checar_igual(preps.slice(0, 6), [12, 13, 10, 16, 24, 16], "prep_days dos 6 adversários de antes")
-	checar_igual(preps.slice(6), [16, 16, 16, 20, 16, 16, 18, 18], "prep_days da liga regional (8a1) e da nacional (8b1)")
+	checar_igual(preps.slice(6), [16, 16, 16, 20, 16, 16, 18, 18, 12, 12, 14, 14], "prep_days da liga regional (8a1), da nacional (8b1) e da mundial (9b)")
 	checar_igual([gs.dia_campanha(), gs.fight_day, gs.dias_para_luta()], [1, 13, 12], "campanha nova: Dia 1, data = 1 + 12")
 	checar(not gs.no_dia_da_luta() and gs.sala_ativa(), "começa com a sala ativa")
 	_liberar(gs)

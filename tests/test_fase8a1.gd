@@ -68,7 +68,7 @@ func _liberar(g: Node) -> void:
 
 # --- Dados ---
 func _teste_dados() -> void:
-	checar_igual(dados.adversarios.size(), 14, "escada = 6 de antes + 4 regionais + 4 nacionais (8b1)")
+	checar_igual(dados.adversarios.size(), 18, "escada = 6 de antes + 4 regionais + 4 nacionais (8b1) + 4 mundiais (9b)")
 	checar_igual(dados.adversarios.slice(6, 10).map(func(a: Dictionary) -> String: return a.id), REGIONAIS, "ordem da liga")
 	for i in 6:
 		checar(dados.adversarios[i].get("passive", {}).is_empty() and dados.adversarios[i].get("league", "") == "", "%s: sem passiva nem liga" % dados.adversarios[i].id)

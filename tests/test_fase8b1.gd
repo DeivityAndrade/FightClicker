@@ -54,9 +54,9 @@ func _gs_no_james(nome: String, arte: String, passiva: int) -> Node:
 
 # --- Dados ---
 func _teste_dados_8b() -> void:
-	checar_igual(dados.adversarios.size(), 14, "escada = 6 + 4 regionais + 4 nacionais")
-	checar_igual(dados.adversarios.slice(10).map(func(a: Dictionary) -> String: return a.id), NACIONAIS, "ordem da liga nacional")
-	checar_igual(dados.ligas.size(), 2, "duas ligas lidas")
+	checar_igual(dados.adversarios.size(), 18, "escada = 6 + 4 regionais + 4 nacionais + 4 mundiais (9b)")
+	checar_igual(dados.adversarios.slice(10, 14).map(func(a: Dictionary) -> String: return a.id), NACIONAIS, "ordem da liga nacional")
+	checar_igual(dados.ligas.size(), 3, "três ligas lidas (9b: a mundial)")
 	checar_igual(dados.arena_da_liga(dados.adversario("opp_nac_1")), "arena_nacional", "arena nacional por liga")
 	checar_igual(dados.arena_da_liga(dados.adversario("opp_reg_1")), "arena_regional", "arena regional continua")
 	checar_igual(dados.indice_cinturao_nacional(), 13, "o campeao da o cinturao nacional")
@@ -283,7 +283,7 @@ func _teste_escada_ate_o_campeao() -> void:
 		if not bool(ultimo.win):
 			break
 	checar_igual(vistos, NACIONAIS, "a escada termina no campeao nacional")
-	checar(gs.escada_completa() and gs.estado_escada() == "end" and gs.cinturao_nacional(), "depois do campeao: campanha completa e cinturao nacional")
+	checar(gs.estado_escada() == "move" and gs.cinturao_nacional(), "depois do campeao: cinturao nacional e a liga mundial pede o complexo (9b)")
 	checar(bool(ultimo.get("national_belt", false)) and bool(ultimo.get("first_national_belt", false)), "resumo: national_belt e first_national_belt")
 	checar_igual(int(gs.permanente.national_belts), 1, "linhagem: 1 cinturao nacional")
 	checar_igual(int(gs.permanente.first_national_belt_campaign), gs.numero_carreira(), "linhagem: campanha do 1o cinturao nacional")

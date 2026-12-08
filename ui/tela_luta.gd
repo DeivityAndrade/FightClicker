@@ -163,7 +163,7 @@ var _ropes_side: Sprite2D
 var _facho: AnimSprite
 var _cinturao: AnimSprite
 var _cinturao_ativo := false
-var _telao: TelaoAoVivo  # 8b1: o telão ao vivo (só na arena nacional)
+var _telao: TelaoAoVivo  # 8b1: o telão ao vivo (arena nacional; 9b: e a mundial)
 
 
 func _ready() -> void:
@@ -248,6 +248,15 @@ func _montar(opp_id: String) -> void:
 	_cinturao = null
 	_cinturao_ativo = false
 	_telao = null
+	_bm = {}
+	_bm_fase = ""
+	_bm_escuro = false
+	_bm_banco = null
+	_bm_hermes = null
+	_bm_ov = null
+	_bm_toalha = null
+	_bm_telao = null
+	_zero_ate = -1.0
 	_esc_t = 0.0
 	_esc_segurando = false
 	var by: Dictionary = UiTema.manifest().get("by_data_id", {})
@@ -303,11 +312,12 @@ func _montar(opp_id: String) -> void:
 		_facho.visible = false
 
 	var pos_j := _vetor(lay.get("player_pos", [296, 318]))
-	var pos_o := _vetor(lay.get("opponent_pos", [346, 318]))
+	var pos_o := _vetor(lay.get("opponent_pos", [346, 318])) + Vector2(float(by.get(opp_id, {}).get("fight_dx", 0.0)), 0.0)  # 9b: a guarda larga do Bento não invade a do jogador
 
 	_l.append(_novo_lutador(0, pos_j, 1.0))
 	_l.append(_novo_lutador(1, pos_o, _escala_opp))
 	_montar_telao(lay)
+	_montar_banquinho()  # 9b
 
 	for nome in ["fx_fight_hit", "fx_fight_crit", "fx_whoosh", "fx_block", "fx_dust_fall", "fx_guard_clink"]:
 		if UiTema.sprite(nome).is_empty():
@@ -393,9 +403,9 @@ func _montar(opp_id: String) -> void:
 
 ## 8b1: o telão ao vivo da arena nacional (config em fight_layout.arenas.arena_nacional.screen). Outras arenas: nada muda.
 func _montar_telao(lay: Dictionary) -> void:
-	if _arena_pre != "arena_nacional":
+	if _arena_pre != "arena_nacional" and _arena_pre != "arena_mundial":  # 9b: o telão ao vivo vale também na arena mundial
 		return
-	var cfg: Dictionary = lay.get("arenas", {}).get("arena_nacional", {}).get("screen", {})
+	var cfg: Dictionary = lay.get("arenas", {}).get(_arena_pre, {}).get("screen", {})
 	if cfg.is_empty():
 		return
 	_telao = TelaoAoVivo.new()
@@ -451,7 +461,7 @@ func _montar_letreiros_2() -> void:
 ## Nome do ícone 9x9 da passiva dele (aberta = a chapa aberta do Blindado depois dos 5,33 s).
 ## 8b4: o adversário tem a guarda do 1º round (o Blindado; o Açougueiro soma essa guarda com as travas do Campeão).
 func _guarda_do_adv() -> bool:
-	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro"]
+	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro", "adv_legend_read"]
 
 
 func _icone_passiva_adv(aberta: bool) -> String:
@@ -494,10 +504,12 @@ func _montar_sinais_adversario() -> void:
 ## 8a1: o cinturão do Vale erguido nas luvas da vitória (só contra o dono do cinturão regional, e só se o jogador vencer).
 func _montar_cinturao_erguido(opp_id: String) -> void:
 	var opp: Dictionary = GameState.lutas.adversario(opp_id)
-	if not bool(opp.get("regional_belt", false)) or UiTema.sprite("belt_regional_raised").is_empty():
+	var mundial := bool(opp.get("world_belt", false))  # 9b: o Bento caiu: o cinturão mundial nas luvas
+	var nome_cint := "belt_world_raised" if mundial else "belt_regional_raised"
+	if not (bool(opp.get("regional_belt", false)) or mundial) or UiTema.sprite(nome_cint).is_empty():
 		return
 	_cinturao = AnimSprite.new()
-	_cinturao.definir("belt_regional_raised")
+	_cinturao.definir(nome_cint)
 	_cinturao.z_index = 405
 	_cinturao.visible = false
 	_mundo.add_child(_cinturao)
@@ -2268,6 +2280,9 @@ func _info_entrada() -> Dictionary:
 
 
 func _iniciar_pre(dados: Dictionary) -> void:
+	if _bm_ativo() and not pular_entrada:  # 9b: o campeão mundial tem entrada própria (a do jogador não entra: já cheia o bastante)
+		_iniciar_bento(dados)
+		return
 	if _ringue and float(dados.get("entrance_s", 0.0)) > 0.0 and str(dados.get("entrance_banner", "")) != "" and not pular_entrada:
 		_iniciar_entrada_ringue(dados)
 		return
@@ -2472,6 +2487,9 @@ func _pular_entrada_ringue() -> void:
 
 
 func _passo_pre(delta: float) -> void:
+	if _pre == "bento":
+		_passo_bento(delta)
+		return
 	if _pre == "ringue":
 		_pre_t += delta
 		if _rg_fase == "humano" and _pre_t >= float(luta.get("entrance_s", 1.5)) * 0.5:
@@ -2517,6 +2535,450 @@ func _finalizar_entrada() -> void:
 		_iniciar_falas("intro")
 	else:
 		_soltar_gesto()
+
+
+# --- 9b: o campeão mundial (Bento Arrimo): a luz cai, montagem e placa no telão, ele entra com o banquinho; a placa zera na vitória ---
+# Só apresentação (o relógio da luta fica parado em -intro_seconds, como a do James; mesma semente = mesmo resultado). Pulável: clique,
+# espaço, PULAR ou ESC segurado levam direto ao fim (luz de volta, banquinho no canto, ele no lugar). Dados: luta.legend_moment.
+
+var _bm: Dictionary = {}  # luta.legend_moment ({} = sem momento)
+var _bm_fase := ""  # "" | "montagem" | "placa" | "entra" | "banco"
+var _bm_escuro := false
+var _bm_cfg: Dictionary = {}  # fight_layout.arenas.<arena>
+var _bm_telao: Control  # a tela do telão (178x56 no vidro) com a montagem e a placa por cima do telão ao vivo
+var _bm_img: TextureRect
+var _bm_grao: TextureRect
+var _bm_grao_atlas: AtlasTexture
+var _bm_placa: Control
+var _bm_banco: AnimSprite
+var _bm_hermes: AnimSprite
+var _bm_ov: AnimSprite  # folha de entrada / pose de derrota do Bento (128x136, pivô 64,130) por cima da folha de luta
+var _bm_toalha: AnimSprite
+var _bm_quadro := -1
+var _zero_ate := -1.0  # a placa zerada fica no telão até este _t (a janela do cinturão só vem depois)
+var _tween_bm: Tween
+
+
+func _bm_ativo() -> bool:
+	return not _bm.is_empty() and _arena_pre == "arena_mundial" and not _bm_cfg.is_empty()
+
+
+## O banquinho do Bento fica no canto do desafiante durante a luta inteira (só nasce na luta contra ele).
+func _montar_banquinho() -> void:
+	_bm = {}
+	_bm_cfg = UiTema.manifest().get("fight_layout", {}).get("arenas", {}).get(_arena_pre, {})
+	var m: Variant = luta.get("legend_moment", {})
+	if not (m is Dictionary) or (m as Dictionary).is_empty() or _arena_pre != "arena_mundial":
+		return
+	_bm = m
+	var info: Dictionary = _bm_cfg.get("stool", {})
+	var nome := str(info.get("sprite", "fight_bento_stool"))
+	if not UiTema.sprite(nome).is_empty():
+		var p: Array = info.get("spot", [150, 334])
+		_bm_banco = _anim(nome, Vector2(float(p[0]), float(p[1])), int(info.get("z", 45)))
+		_bm_banco.parar(0)
+	# Seu Hermes: figurante de canto, ao lado do banquinho, a luta inteira (só apresentação)
+	var h := _acao_bento("hermes_idle")
+	if h != "" and not UiTema.sprite(h).is_empty():
+		_bm_hermes = _anim(h, _canto_hermes(), 44)
+		_bm_hermes.tocar([0, 1, 2, 3], float(UiTema.sprite(h).get("fps", 3.0)), true)
+
+
+## Nome do sprite de uma ação só do Bento (entrance, stool_drop, robe_off, knee_rope, hermes_idle, hermes_towel, towel_fly).
+func _acao_bento(acao: String) -> String:
+	return str(UiTema.manifest().get("by_data_id", {}).get("opp_mun_champ", {}).get("actions", {}).get(acao, ""))
+
+
+func _canto_hermes() -> Vector2:
+	var p: Array = _bm_cfg.get("stool", {}).get("spot", [150, 334])
+	return Vector2(float(p[0]) - 40.0, float(p[1]) - 2.0)
+
+
+func _iniciar_bento(dados: Dictionary) -> void:
+	_pre = "bento"
+	_pre_t = 0.0
+	_bm_fase = ""
+	_bm_quadro = -1
+	sfx.publico(-16.0)
+	_mostrar_pular(true)
+	(_l[1].spr as AnimSprite).visible = false
+	(_l[1].sombra as Sprite2D).visible = false
+	if _bm_banco != null:
+		_bm_banco.visible = false
+	if _bm_hermes != null:
+		_bm_hermes.visible = false
+	_montar_telao_bento()
+	_bm_mostrar_quadro(0)
+	_publico_cheer(false)
+
+
+## A tela do telão (vidro 178x56) por cima do telão ao vivo: montagem em 3 quadros parados com granulado, depois a placa.
+func _montar_telao_bento() -> void:
+	var cfg: Dictionary = _bm_cfg.get("screen", {})
+	var g: Array = cfg.get("glass_rect", [231, 57, 178, 56])
+	_bm_telao = Control.new()
+	_bm_telao.name = "TelaoBento"
+	_bm_telao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bm_telao.position = Vector2(float(g[0]), float(g[1]))
+	_bm_telao.size = Vector2(float(g[2]), float(g[3]))
+	_bm_telao.z_index = 570
+	_bm_telao.clip_contents = true
+	UiTema.ignorar(_bm_telao, "tela do telão da entrada do Bento: posição e tamanho vêm da arte (glass_rect do manifest)")
+	_mundo.add_child(_bm_telao)
+	_bm_img = TextureRect.new()
+	_bm_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bm_img.size = _bm_telao.size
+	_bm_img.stretch_mode = TextureRect.STRETCH_KEEP
+	_bm_telao.add_child(_bm_img)
+	_bm_placa = Control.new()
+	_bm_placa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bm_placa.size = _bm_telao.size
+	_bm_placa.visible = false
+	_bm_telao.add_child(_bm_placa)
+	var gr := str(UiTema.manifest().get("by_data_id", {}).get("world_champ", {}).get("grain", "telao_fita_granulado"))
+	if not UiTema.sprite(gr).is_empty():
+		_bm_grao_atlas = AtlasTexture.new()
+		_bm_grao_atlas.atlas = UiTema.textura(gr)
+		_bm_grao_atlas.region = Rect2(0, 0, 178, 56)
+		_bm_grao = TextureRect.new()
+		_bm_grao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bm_grao.texture = _bm_grao_atlas
+		_bm_grao.size = _bm_telao.size
+		_bm_telao.add_child(_bm_grao)
+
+
+func _bm_mostrar_quadro(i: int) -> void:
+	var frames: Array = _bm.get("frames", [])
+	if frames.is_empty() or _bm_img == null:
+		return
+	i = clampi(i, 0, frames.size() - 1)
+	if i == _bm_quadro:
+		return
+	_bm_quadro = i
+	var mapa: Dictionary = UiTema.manifest().get("by_data_id", {}).get("world_champ", {}).get("montage", {})
+	var nome := str(mapa.get(str(frames[i]), str(frames[i])))
+	if not UiTema.sprite(nome).is_empty():
+		_bm_img.texture = UiTema.textura(nome)
+	if i > 0:
+		_flash_tela(0.12)  # a fita troca de cena
+
+
+## A luz do estádio cai (ou volta): as 4 camadas escuras entram ao mesmo tempo, sem modulate.
+func _bm_luz(escuro: bool) -> void:
+	if escuro == _bm_escuro:
+		return
+	_bm_escuro = escuro
+	var d: Dictionary = _bm_cfg.get("dark", {})
+	var pre := _arena_pre
+	var bg := str(d.get("bg", pre + "_dark_bg")) if escuro else pre + "_bg"
+	var atras := str(d.get("crowd_back", pre + "_dark_crowd_back")) if escuro else pre + "_crowd_back"
+	var frente := str(d.get("crowd_front", pre + "_dark_crowd_front")) if escuro else pre + "_crowd_front"
+	var cordas := str(d.get("ropes_side", pre + "_dark_ropes_side")) if escuro else pre + "_ropes_side"
+	if not UiTema.sprite(bg).is_empty():
+		_bg_spr.texture = UiTema.textura(bg)
+	if not UiTema.sprite(atras).is_empty():
+		_publico_tras.definir(atras)
+		_publico_tras.tocar([0, 1], 2.0, true)
+	if not UiTema.sprite(frente).is_empty():
+		_publico_frente.definir(frente)
+		_publico_frente.tocar([0, 1], 2.0, true)
+	if _ropes_side != null and not UiTema.sprite(cordas).is_empty():
+		_ropes_side.texture = UiTema.textura(cordas)
+
+
+func _bm_dias_para_digitos(n: int) -> String:
+	var s := str(maxi(n, 0))
+	var r := ""
+	while s.length() > 3:
+		r = "." + s.substr(s.length() - 3) + r
+		s = s.substr(0, s.length() - 3)
+	return s + r
+
+
+## A placa DIAS SEM CAIR no vidro do telão: pronta (14.976 da lenda, ou a zerada) ou a base com as plaquinhas dos dias (campanhas seguintes).
+func _bm_montar_placa(dias: int, lenda: bool, zero: bool) -> void:
+	for c in _bm_placa.get_children():
+		c.queue_free()
+	var cfg: Dictionary = UiTema.manifest().get("by_data_id", {}).get("world_champ", {}).get("sign", {})
+	if zero or (not lenda and dias <= 0):
+		UiTema.textura_rect(_bm_placa, str(cfg.get("zero", "telao_bento_placa_zero")), 0, 0)
+	elif lenda:
+		UiTema.textura_rect(_bm_placa, str(cfg.get("legend", "telao_bento_placa_14976")), 0, 0)
+	else:
+		UiTema.textura_rect(_bm_placa, str(cfg.get("base", "telao_bento_placa_base")), 0, 0)
+		var s := _bm_dias_para_digitos(dias)
+		var pw := float((cfg.get("plate", [14, 18]) as Array)[0])
+		var ph := float((cfg.get("plate", [14, 18]) as Array)[1])
+		var gap := float(cfg.get("gap", 2))
+		var dw := float(cfg.get("dot_w", 4))
+		var tot := 0.0
+		for i in s.length():
+			tot += (dw if s[i] == "." else pw) + (gap if i > 0 else 0.0)
+		var x := roundf((178.0 - tot) / 2.0)
+		var y := float(cfg.get("row_y", 18))
+		var dig: Texture2D = UiTema.textura(str(cfg.get("digits", "telao_bento_placa_digitos")))
+		for i in s.length():
+			if s[i] == ".":
+				var ponto := ColorRect.new()
+				ponto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ponto.color = UiTema.INK
+				ponto.position = Vector2(x + 1.0, y + 14.0)
+				ponto.size = Vector2(2, 2)
+				_bm_placa.add_child(ponto)
+				x += dw + gap
+			else:
+				var at := AtlasTexture.new()
+				at.atlas = dig
+				at.region = Rect2(pw * float(int(s[i])), 0, pw, ph)
+				var tr := TextureRect.new()
+				tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tr.texture = at
+				tr.position = Vector2(x, y)
+				tr.size = Vector2(pw, ph)
+				_bm_placa.add_child(tr)
+				x += pw + gap
+	_bm_placa.visible = true
+
+
+func _passo_bento(delta: float) -> void:
+	_pre_t += delta
+	var n := (_bm.get("frames", []) as Array).size()
+	var fq := float(_bm.get("frame_s", 1.5))
+	var t_mont := float(n) * fq
+	var t_placa := t_mont + float(_bm.get("sign_s", 2.0))
+	var t_andar := t_placa + float(_bm.get("walk_s", 3.0))
+	var t_total := t_andar + float(_bm.get("stool_s", 1.5))
+	if _bm_grao_atlas != null:
+		_bm_grao_atlas.region = Rect2(178.0 * float(int(_t * 6.0) % 2), 0, 178, 56)
+	if _pre_t < t_mont:
+		_bm_fase = "montagem"
+		_bm_mostrar_quadro(int(_pre_t / fq))
+	elif _pre_t < t_placa:
+		if _bm_fase != "placa":
+			_bm_fase = "placa"
+			_bm_luz(true)
+			_tremer(1, 0.15)
+			sfx.por_id("metal_bump", 0.6)
+			_bm_img.visible = false
+			_bm_montar_placa(int(_bm.get("sign_days", 0)), bool(_bm.get("sign_legend", true)), false)
+			_bm_placa.modulate.a = 0.0
+			_tween_bm = create_tween()
+			_tween_bm.tween_property(_bm_placa, "modulate:a", 1.0, 0.25)
+	elif _pre_t < t_andar:
+		if _bm_fase != "entra":
+			_bm_fase = "entra"
+			_bm_comecar_a_andar()
+		_bm_andar((_pre_t - t_placa) / maxf(float(_bm.get("walk_s", 3.0)), 0.1))
+	elif _pre_t < t_total:
+		if _bm_fase != "banco":
+			_bm_fase = "banco"
+			_bm_andar(1.0)
+			_bm_largar_banco()
+	else:
+		_finalizar_bento()
+
+
+func _bm_comecar_a_andar() -> void:
+	var l: Dictionary = _l[1]
+	(l.sombra as Sprite2D).visible = true
+	var e := _acao_bento("entrance")
+	if e != "" and not UiTema.sprite(e).is_empty():  # a folha de entrada é maior (128x136, pivô 64,130): fica por cima da folha de luta, escondida
+		_bm_ov = AnimSprite.new()
+		_bm_ov.definir(e)
+		_bm_ov.z_index = Z_LUTADOR
+		_mundo.add_child(_bm_ov)
+		_bm_ov.tocar([0, 1, 2, 3], float(UiTema.sprite(e).get("fps", 4.0)) * 1.5, true)
+	else:
+		(l.spr as AnimSprite).visible = true
+		_repouso(1)
+	if _bm_hermes != null:
+		_bm_hermes.visible = true
+	sfx.publico(-12.0)
+
+
+## Ele vem da direita, a pé (passo com quique de 2 px), até o lugar dele; Seu Hermes uns passos atrás.
+func _bm_andar(u: float) -> void:
+	u = clampf(u, 0.0, 1.0)
+	var l: Dictionary = _l[1]
+	var base: Vector2 = l.base
+	var x := roundf(lerpf(base.x + 380.0, base.x, u))
+	var balanco := 0.0 if u >= 1.0 else -roundf(absf(sin(u * 30.0)) * 2.0)
+	var alvo := (_bm_ov as Node2D) if _bm_ov != null else (l.spr as Node2D)
+	alvo.position = Vector2(x, base.y + balanco)
+	(l.sombra as Sprite2D).position = Vector2(x, base.y - 1.0)
+	if _bm_hermes != null and u < 1.0:
+		_bm_hermes.position = Vector2(x + 60.0, base.y + balanco)
+
+
+## Chegou: larga o banquinho (folha stool_drop; no quadro de pico o banquinho encosta no chão e quica no canto), tira o roupão (robe_off) e vira idle.
+func _bm_largar_banco() -> void:
+	var l: Dictionary = _l[1]
+	if _bm_hermes != null:  # Seu Hermes vai para o canto
+		var tw_h := create_tween()
+		tw_h.tween_property(_bm_hermes, "position", _canto_hermes(), 0.5)
+	var drop := _acao_bento("stool_drop")
+	if _bm_ov == null or drop == "" or UiTema.sprite(drop).is_empty():
+		_bm_banco_quica()
+		(l.spr as AnimSprite).visible = true
+		_repouso(1)
+		return
+	_bm_ov.definir(drop)
+	var fps_d := float(UiTema.sprite(drop).get("fps", 6.0)) * 1.5
+	var pico := int(UiTema.sprite(drop).get("peak_frame", 4))
+	var n := int(UiTema.sprite(drop).get("frames", 6))
+	var seq: Array = []
+	for k in n:
+		seq.append(k)
+	_bm_ov.tocar(seq, fps_d, false, _bm_tirar_roupao)
+	get_tree().create_timer(float(pico) / fps_d).timeout.connect(func() -> void:
+		if ativa and _bm_fase == "banco":
+			_bm_banco_quica())
+
+
+func _bm_tirar_roupao() -> void:
+	if _bm_ov == null or not is_instance_valid(_bm_ov):
+		return
+	var robe := _acao_bento("robe_off")
+	if robe == "" or UiTema.sprite(robe).is_empty():
+		_bm_entregar()
+		return
+	_bm_ov.definir(robe)
+	var seq2: Array = []
+	for k in int(UiTema.sprite(robe).get("frames", 5)):
+		seq2.append(k)
+	_bm_ov.tocar(seq2, float(UiTema.sprite(robe).get("fps", 5.0)) * 1.6, false, _bm_entregar)
+
+
+func _bm_banco_quica() -> void:
+	if _bm_banco == null:
+		return
+	_bm_banco.visible = true
+	_bm_banco.parar(1)  # quique ao largar
+	_tremer(1, 0.12)
+	sfx.por_id("metal_bump", 0.8)
+	var tw := create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_callback(func() -> void:
+		if _bm_banco != null and is_instance_valid(_bm_banco):
+			_bm_banco.parar(0))
+
+
+## A folha de entrada termina: o lugar volta para a folha de luta (o último quadro do robe_off é o idle[0]).
+func _bm_entregar() -> void:
+	if _bm_ov != null and is_instance_valid(_bm_ov):
+		_bm_ov.queue_free()
+	_bm_ov = null
+	var l: Dictionary = _l[1]
+	(l.spr as AnimSprite).position = l.base
+	(l.spr as AnimSprite).visible = true
+	_repouso(1)
+
+
+## Fim da entrada (ou pulada): a luz volta, o telão volta a ser a luta ao vivo, banquinho no canto, ele no lugar; segue a fala dele.
+func _finalizar_bento() -> void:
+	if _pre != "bento":
+		return
+	if _tween_bm != null and _tween_bm.is_valid():
+		_tween_bm.kill()
+	var luz_voltou := _bm_escuro
+	_bm_luz(false)
+	if luz_voltou:
+		_flash_tela(0.4)
+		sfx.publico(-10.0)
+	if _bm_telao != null and is_instance_valid(_bm_telao):
+		_bm_telao.queue_free()
+	_bm_telao = null
+	_bm_img = null
+	_bm_placa = null
+	_bm_grao = null
+	_bm_grao_atlas = null
+	if _bm_hermes != null:
+		_bm_hermes.visible = true
+		_bm_hermes.position = _canto_hermes()
+	if _bm_ov != null and is_instance_valid(_bm_ov):
+		_bm_ov.queue_free()
+	_bm_ov = null
+	var l: Dictionary = _l[1]
+	(l.spr as AnimSprite).visible = true
+	(l.sombra as Sprite2D).visible = true
+	(l.spr as AnimSprite).position = l.base
+	(l.sombra as Sprite2D).position = (l.base as Vector2) + Vector2(0, -1)
+	if _bm_banco != null:
+		_bm_banco.visible = true
+		var p: Array = _bm_cfg.get("stool", {}).get("spot", [150, 334])
+		_bm_banco.position = Vector2(float(p[0]), float(p[1]))
+		_bm_banco.parar(0)
+	_bm_fase = ""
+	_pre = ""
+	_mostrar_pular(false)
+	_repouso(1)
+	var linha := str(luta.get("intro_line", "")).replace("\\n", "\n")
+	if linha != "":
+		_ap_falas = [{"id": "legend_entry", "speaker": "rival", "text": linha, "name": "bento"}]
+		_iniciar_falas("intro")
+	else:
+		_guarda_fechada = _guarda_do_adv()
+		_soltar_gesto()
+
+
+## Vitória do jogador: o telão mostra a placa que valia e a zera (0 DIAS SEM CAIR, o 0 em vermelho). Dura `zero_s`; só depois vem a janela do cinturão.
+## Ele caiu: pose knee_rope (cai de joelho, agarra a corda, a toalha do Seu Hermes cai no ombro dele, levanta) no lugar da folha de luta.
+func _bm_pose_de_joelho() -> void:
+	var nome := _acao_bento(str(_bm.get("loss_pose", "knee_rope")))
+	if nome == "" or UiTema.sprite(nome).is_empty():
+		return
+	var l: Dictionary = _l[1]
+	(l.spr as AnimSprite).visible = false
+	_bm_ov = AnimSprite.new()
+	_bm_ov.definir(nome)
+	_bm_ov.position = l.base
+	_bm_ov.z_index = Z_LUTADOR
+	_mundo.add_child(_bm_ov)
+	var seq: Array = []
+	for k in int(UiTema.sprite(nome).get("frames", 7)):
+		seq.append(k)
+	var fps := float(UiTema.sprite(nome).get("fps", 5.0))
+	_bm_ov.tocar(seq, fps, false)
+	if _bm_hermes != null:
+		var ht := _acao_bento("hermes_towel")
+		if ht != "" and not UiTema.sprite(ht).is_empty():
+			_bm_hermes.definir(ht)
+			_bm_hermes.tocar([0, 1, 2, 3, 4], float(UiTema.sprite(ht).get("fps", 6.0)), false, func() -> void:
+				if _bm_hermes != null and is_instance_valid(_bm_hermes):
+					_bm_hermes.definir(_acao_bento("hermes_idle"))
+					_bm_hermes.tocar([0, 1, 2, 3], 3.0, true))
+		var tf := _acao_bento("towel_fly")
+		if tf != "" and not UiTema.sprite(tf).is_empty():
+			_bm_toalha = _anim(tf, _bm_hermes.position + Vector2(10, -70), Z_LUTADOR + 5)
+			_bm_toalha.tocar([0, 1, 2], 10.0, true)
+			var tw := create_tween()
+			tw.tween_interval(0.33)
+			tw.tween_property(_bm_toalha, "position", (l.base as Vector2) + Vector2(-8, -64), 0.4)
+			tw.tween_callback(func() -> void:
+				if _bm_toalha != null and is_instance_valid(_bm_toalha):
+					_bm_toalha.visible = false)
+
+
+func _iniciar_placa_zero() -> void:
+	var cfg: Dictionary = _bm_cfg.get("screen", {})
+	if _bm.is_empty() or cfg.is_empty():
+		return
+	var zs := float(_bm.get("zero_s", 2.5))
+	_zero_ate = _t + zs
+	_bm_pose_de_joelho()
+	if _telao != null:
+		_telao.visible = false
+	_montar_telao_bento()
+	_bm_img.visible = false
+	_bm_montar_placa(int(_bm.get("sign_days", 0)), bool(_bm.get("sign_legend", true)), false)
+	_tween_bm = create_tween()
+	_tween_bm.tween_interval(0.7)
+	_tween_bm.tween_callback(func() -> void:
+		_bm_montar_placa(0, false, true)
+		_tremer(1, 0.18)
+		_flash_tela(0.25)
+		sfx.por_id("metal_bump", 0.9)
+		_publico_cheer(true))
 
 
 func _falando_apresentacao() -> bool:
@@ -2573,10 +3035,13 @@ func _proxima_fala() -> void:
 	# De pé (apresentação, venceu, perdeu por pontos) o balão só evita a cabeça do jogador; com ele no chão, o corpo todo.
 	_balao.zona = ZONA_CORPO_JOGADOR if (_ap_tipo == "outro" and bool(luta.result.get("win", false)) and bool(luta.result.get("ko", false))) else ZONA_CABECA_JOGADOR
 	var texto := str(f.get("text", ""))
+	var onde := _cabeca_da_fala()
+	if f.get("cabeca", null) is Array:  # 9b: balão de canto (Seu Hermes): a ponta aponta para o ponto dado
+		onde = Vector2(float((f.cabeca as Array)[0]), float((f.cabeca as Array)[1]))
 	# 8b2: o respeito do James (5 balões, pulável): cada balão dura 3,5 s e fecha sozinho (clique avança, PULAR fecha tudo).
 	_balao.duracao_fixa = float(luta.get("respect_seconds", DURACAO_RESPEITO)) if str(f.get("id", "")).begins_with("rival_jn_respect") else 0.0
 	_balao.nome_fala = str(f.get("name", ""))
-	var coube := _balao.mostrar(str(f.get("id", "")), str(f.get("speaker", "rival")), texto, _cabeca_da_fala(), 46.0, [])
+	var coube := _balao.mostrar(str(f.get("id", "")), str(f.get("speaker", "rival")), texto, onde, 46.0, [])
 	_balao.nome_fala = ""
 	_balao.duracao_fixa = 0.0
 	if not coube:
@@ -2641,6 +3106,9 @@ func _fim_falas() -> void:
 
 ## PULAR (botão, ESC segurado 0,5 s): encerra a apresentação na hora. Ninguém pula a luta por aqui.
 func _encerrar_falas() -> void:
+	if _pre == "bento":  # 9b: PULAR / ESC segurado na entrada do Bento
+		_finalizar_bento()
+		return
 	if not _falando_apresentacao():
 		return
 	_ap_falas = []
@@ -2668,6 +3136,10 @@ func _iniciar_outro() -> void:
 		for item in lista:
 			if item is Dictionary and str((item as Dictionary).get("text", "")) != "":
 				varias.append(item)
+	if luta.has("legend_zero"):  # 9b: o campeão mundial: a fala dele (e a do Seu Hermes na derrota do jogador) e, na vitória, a placa zerada
+		varias = _falas_fim_bento()
+		if bool(luta.result.get("win", false)):
+			_iniciar_placa_zero()
 	if varias.is_empty() and (not (f is Dictionary) or (f as Dictionary).is_empty() or str((f as Dictionary).get("text", "")) == ""):
 		_outro = 2
 		return
@@ -2682,6 +3154,22 @@ func _iniciar_outro() -> void:
 
 
 ## Os letreiros do fim (K.O.!, FINALIZOU!, TEMPO!...) saem (0,2 s) quando o balão do James entra: nada cobre a fala.
+## 9b: a fala de fim do Bento (`loses_line` se o jogador venceu, `wins_line` se ele venceu) e, na derrota do jogador, o balão de canto do
+## Seu Hermes (`hermes_fala`; fica junto do banquinho, e o clique ou o PULAR cortam como em qualquer fala).
+func _falas_fim_bento() -> Array:
+	var ganhou := bool(luta.result.get("win", false))
+	var linha := str(luta.get("loses_line" if ganhou else "wins_line", ""))
+	var lista: Array = []
+	if linha != "":
+		lista.append({"id": "legend_end_" + ("lost" if ganhou else "won"), "speaker": "rival", "text": linha, "name": "bento"})
+	var h: Variant = luta.get("hermes_fala", {})
+	if not ganhou and h is Dictionary and str((h as Dictionary).get("text", "")) != "":
+		var p: Array = _bm_cfg.get("stool", {}).get("spot", [150, 334])
+		lista.append({"id": str(h.get("id", "lg_hermes")), "speaker": "hermes", "text": str(h.text), "name": "hermes",
+			"cabeca": [float(p[0]), float(p[1]) - 40.0]})
+	return lista
+
+
 func _apagar_letreiros_do_fim() -> void:
 	var nos: Array = [_banner_ko, _banner_spin, _banner_sub_img, _banner, _banner_sub, _banner_fundo]
 	nos.append_array(_banners_fim.values())
@@ -2702,6 +3190,8 @@ func _gui_input(event: InputEvent) -> void:
 func _clique_geral() -> void:
 	if _mm_ativo:
 		_pular_momento()
+	elif _pre == "bento":
+		_finalizar_bento()
 	elif _pre == "ringue":
 		_pular_entrada_ringue()
 	elif _pre == "letreiro":
@@ -2913,7 +3403,7 @@ func _process(delta: float) -> void:
 			_iniciar_outro()
 		if _outro == 1:
 			_passo_falas(delta)
-		if _outro == 2:
+		if _outro == 2 and _t >= _zero_ate:  # 9b: a placa zerada fica no telão até o fim dela
 			_finalizar()
 
 

@@ -302,7 +302,7 @@ func _fins() -> void:
 			await au._ver("f8b1_vitoria_cinturao_nacional")
 	if au._quer("f8b1_fim_retire_nacional"):
 		au._novo_jogo()
-		au.gs.indice_escada = au.gs.lutas.adversarios.size()
+		au.gs.indice_escada = au.gs.lutas.indice_cinturao_nacional() + 1  # 9b: depois do Soberano (a escada ganhou os mundiais)
 		au.gs.cinturao = true
 		au.gs.fama = 3900
 		au.gs.aposentar()

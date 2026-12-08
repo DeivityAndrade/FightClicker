@@ -1,0 +1,275 @@
+{
+	"adv_legend_read": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_legend_read.png"
+	},
+	"adv_legend_read_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_legend_read_9.png"
+	},
+	"adv_padlock": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_padlock.png"
+	},
+	"adv_padlock_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_padlock_9.png"
+	},
+	"adv_spin": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_spin.png"
+	},
+	"adv_spin_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_spin_9.png"
+	},
+	"adv_tide": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_tide.png"
+	},
+	"adv_tide_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_tide_9.png"
+	},
+	"arena_mundial_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_bg.png"
+	},
+	"arena_mundial_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_crowd_back.png"
+	},
+	"arena_mundial_crowd_front": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_crowd_front.png"
+	},
+	"arena_mundial_dark_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_dark_bg.png"
+	},
+	"arena_mundial_dark_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_dark_crowd_back.png"
+	},
+	"arena_mundial_dark_crowd_front": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_dark_crowd_front.png"
+	},
+	"arena_mundial_dark_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_dark_ropes_side.png"
+	},
+	"arena_mundial_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "fight/arena_mundial_ropes_side.png"
+	},
+	"belt_world_big": {
+		"fps": 6.0,
+		"frame_size": [
+			120,
+			52
+		],
+		"frames": 3,
+		"pivot": [
+			60,
+			26
+		],
+		"rel": "ui/belt_world_big.png"
+	},
+	"belt_world_raised": {
+		"fps": 6.0,
+		"frame_size": [
+			40,
+			22
+		],
+		"frames": 3,
+		"pivot": [
+			20,
+			15
+		],
+		"rel": "fight/belt_world_raised.png"
+	},
+	"fight_bento_stool": {
+		"fps": 8.0,
+		"frame_size": [
+			30,
+			28
+		],
+		"frames": 2,
+		"pivot": [
+			15,
+			27
+		],
+		"rel": "fight/fight_bento_stool.png"
+	},
+	"icon_belt_world": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_belt_world.png"
+	},
+	"icon_belt_world_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_belt_world_9.png"
+	}
+}

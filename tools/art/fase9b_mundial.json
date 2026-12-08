@@ -1,0 +1,8903 @@
+{
+	"by_data_id": {
+		"opp_mun_1": {
+			"_nota": "Fase 9b (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = a pose da passiva (poses em tools/art/poses_9b.py). Corpo em tools/art/mundial_lib.gd.",
+			"actions": {
+				"block": "opp_mun_1_block",
+				"dodge": "opp_mun_1_dodge",
+				"fall": "opp_mun_1_fall",
+				"fall_spin": "opp_mun_1_fall_spin",
+				"ground_bottom_idle": "opp_mun_1_ground_bottom_idle",
+				"ground_hit": "opp_mun_1_ground_hit",
+				"ground_punch": "opp_mun_1_ground_punch",
+				"heavy": "opp_mun_1_heavy",
+				"held_clinch": "opp_mun_1_held_clinch",
+				"hit": "opp_mun_1_hit",
+				"hit_body": "opp_mun_1_hit_body",
+				"hit_clinch": "opp_mun_1_hit_clinch",
+				"hit_head": "opp_mun_1_hit_head",
+				"hit_leg": "opp_mun_1_hit_leg",
+				"hit_spin": "opp_mun_1_hit_spin",
+				"hit_up": "opp_mun_1_hit_up",
+				"idle": "opp_mun_1_idle",
+				"jab": "opp_mun_1_jab",
+				"ko": "opp_mun_1_ko",
+				"ko_back": "opp_mun_1_ko_back",
+				"ko_knees": "opp_mun_1_ko_knees",
+				"limp": "opp_mun_1_limp",
+				"limp_heavy": "opp_mun_1_limp_heavy",
+				"padlock": "opp_mun_1_padlock",
+				"signature": "opp_mun_1_padlock",
+				"tap_out": "opp_mun_1_tap_out",
+				"tired": "opp_mun_1_tired",
+				"victory": "opp_mun_1_victory"
+			},
+			"color": "st3",
+			"facing": "esquerda",
+			"name_hint": "Cássio Trinco",
+			"portrait": "portrait_opp_mun_1",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346.0,
+				318.0
+			],
+			"profile": "RAPIDO",
+			"scale": 1.08
+		},
+		"opp_mun_2": {
+			"_nota": "Fase 9b (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = a pose da passiva (poses em tools/art/poses_9b.py). Corpo em tools/art/mundial_lib.gd.",
+			"actions": {
+				"block": "opp_mun_2_block",
+				"dodge": "opp_mun_2_dodge",
+				"fall": "opp_mun_2_fall",
+				"fall_spin": "opp_mun_2_fall_spin",
+				"ground_bottom_idle": "opp_mun_2_ground_bottom_idle",
+				"ground_hit": "opp_mun_2_ground_hit",
+				"ground_punch": "opp_mun_2_ground_punch",
+				"heavy": "opp_mun_2_heavy",
+				"held_clinch": "opp_mun_2_held_clinch",
+				"hit": "opp_mun_2_hit",
+				"hit_body": "opp_mun_2_hit_body",
+				"hit_clinch": "opp_mun_2_hit_clinch",
+				"hit_head": "opp_mun_2_hit_head",
+				"hit_leg": "opp_mun_2_hit_leg",
+				"hit_spin": "opp_mun_2_hit_spin",
+				"hit_up": "opp_mun_2_hit_up",
+				"idle": "opp_mun_2_idle",
+				"jab": "opp_mun_2_jab",
+				"ko": "opp_mun_2_ko",
+				"ko_back": "opp_mun_2_ko_back",
+				"ko_knees": "opp_mun_2_ko_knees",
+				"limp": "opp_mun_2_limp",
+				"limp_heavy": "opp_mun_2_limp_heavy",
+				"signature": "opp_mun_2_spin",
+				"spin": "opp_mun_2_spin",
+				"tap_out": "opp_mun_2_tap_out",
+				"tired": "opp_mun_2_tired",
+				"victory": "opp_mun_2_victory"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "Bartolomeu Eixo",
+			"portrait": "portrait_opp_mun_2",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346.0,
+				318.0
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.04
+		},
+		"opp_mun_3": {
+			"_nota": "Fase 9b (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = a pose da passiva (poses em tools/art/poses_9b.py). Corpo em tools/art/mundial_lib.gd.",
+			"actions": {
+				"block": "opp_mun_3_block",
+				"dodge": "opp_mun_3_dodge",
+				"fall": "opp_mun_3_fall",
+				"fall_spin": "opp_mun_3_fall_spin",
+				"ground_bottom_idle": "opp_mun_3_ground_bottom_idle",
+				"ground_hit": "opp_mun_3_ground_hit",
+				"ground_punch": "opp_mun_3_ground_punch",
+				"heavy": "opp_mun_3_heavy",
+				"held_clinch": "opp_mun_3_held_clinch",
+				"hit": "opp_mun_3_hit",
+				"hit_body": "opp_mun_3_hit_body",
+				"hit_clinch": "opp_mun_3_hit_clinch",
+				"hit_head": "opp_mun_3_hit_head",
+				"hit_leg": "opp_mun_3_hit_leg",
+				"hit_spin": "opp_mun_3_hit_spin",
+				"hit_up": "opp_mun_3_hit_up",
+				"idle": "opp_mun_3_idle",
+				"jab": "opp_mun_3_jab",
+				"ko": "opp_mun_3_ko",
+				"ko_back": "opp_mun_3_ko_back",
+				"ko_knees": "opp_mun_3_ko_knees",
+				"limp": "opp_mun_3_limp",
+				"limp_heavy": "opp_mun_3_limp_heavy",
+				"signature": "opp_mun_3_tide",
+				"tap_out": "opp_mun_3_tap_out",
+				"tide": "opp_mun_3_tide",
+				"tired": "opp_mun_3_tired",
+				"victory": "opp_mun_3_victory"
+			},
+			"color": "b2",
+			"facing": "esquerda",
+			"name_hint": "Marisol Maré",
+			"portrait": "portrait_opp_mun_3",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346.0,
+				318.0
+			],
+			"profile": "FORTE",
+			"scale": 1.12
+		},
+		"opp_mun_champ": {
+			"_nota": "Fase 9b (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = a pose da passiva (poses em tools/art/poses_9b.py). Corpo em tools/art/mundial_lib.gd.",
+			"actions": {
+				"block": "opp_mun_champ_block",
+				"dodge": "opp_mun_champ_dodge",
+				"entrance": "opp_mun_champ_entrance",
+				"fall": "opp_mun_champ_fall",
+				"fall_spin": "opp_mun_champ_fall_spin",
+				"ground_bottom_idle": "opp_mun_champ_ground_bottom_idle",
+				"ground_hit": "opp_mun_champ_ground_hit",
+				"ground_punch": "opp_mun_champ_ground_punch",
+				"heavy": "opp_mun_champ_heavy",
+				"held_clinch": "opp_mun_champ_held_clinch",
+				"hermes_idle": "opp_mun_champ_hermes_idle",
+				"hermes_towel": "opp_mun_champ_hermes_towel",
+				"hit": "opp_mun_champ_hit",
+				"hit_body": "opp_mun_champ_hit_body",
+				"hit_clinch": "opp_mun_champ_hit_clinch",
+				"hit_head": "opp_mun_champ_hit_head",
+				"hit_leg": "opp_mun_champ_hit_leg",
+				"hit_spin": "opp_mun_champ_hit_spin",
+				"hit_up": "opp_mun_champ_hit_up",
+				"idle": "opp_mun_champ_idle",
+				"jab": "opp_mun_champ_jab",
+				"knee_rope": "opp_mun_champ_knee_rope",
+				"ko": "opp_mun_champ_ko",
+				"ko_back": "opp_mun_champ_ko_back",
+				"ko_knees": "opp_mun_champ_ko_knees",
+				"limp": "opp_mun_champ_limp",
+				"limp_heavy": "opp_mun_champ_limp_heavy",
+				"robe_off": "opp_mun_champ_robe_off",
+				"signature": "opp_mun_champ_stand_firm",
+				"stand_firm": "opp_mun_champ_stand_firm",
+				"stool_drop": "opp_mun_champ_stool_drop",
+				"stool_prop": "opp_mun_champ_stool",
+				"tap_out": "opp_mun_champ_tap_out",
+				"tired": "opp_mun_champ_tired",
+				"towel_fly": "opp_mun_champ_towel_fly",
+				"victory": "opp_mun_champ_victory"
+			},
+			"color": "y1",
+			"corner": {
+				"_nota": "Fase 9b: o treinador do Bento no canto dele (figurante, só apresentação).",
+				"actions": {
+					"idle": "opp_mun_champ_hermes_idle",
+					"towel": "opp_mun_champ_hermes_towel"
+				},
+				"name_hint": "Seu Hermes"
+			},
+			"facing": "esquerda",
+			"name_hint": "Bento Arrimo",
+			"portrait": "portrait_opp_mun_champ",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"pos": [
+				346.0,
+				318.0
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.15
+		}
+	},
+	"sprites": {
+		"opp_mun_1_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_block.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-76.0
+					],
+					"hand_front": [
+						-12.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-75.0
+					],
+					"hand_front": [
+						-10.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-76.0
+					],
+					"hand_front": [
+						-11.0,
+						-72.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'block' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_dodge.png",
+			"fps": 16.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-64.0
+					],
+					"hand_front": [
+						-13.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-60.0
+					],
+					"hand_front": [
+						-9.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-62.0
+					],
+					"hand_front": [
+						-10.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-65.0
+					],
+					"hand_front": [
+						-14.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'dodge' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-17.0,
+						-50.0
+					],
+					"hand_front": [
+						-22.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						-13.0,
+						-58.0
+					],
+					"hand_front": [
+						-19.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-65.0
+					],
+					"hand_front": [
+						7.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-39.0
+					],
+					"hand_front": [
+						18.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-4.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-11.0
+					],
+					"hand_front": [
+						5.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-14.0
+					],
+					"hand_front": [
+						4.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-19.0
+					],
+					"hand_front": [
+						1.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 10.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-67.0
+					],
+					"hand_front": [
+						-4.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-60.0
+					],
+					"hand_front": [
+						2.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-48.0
+					],
+					"hand_front": [
+						0.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						19.0,
+						-32.0
+					],
+					"hand_front": [
+						6.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						35.0,
+						-13.0
+					],
+					"hand_front": [
+						15.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-9.0
+					],
+					"hand_front": [
+						17.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-26.0
+					],
+					"hand_front": [
+						-5.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-25.0
+					],
+					"hand_front": [
+						-4.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-24.0
+					],
+					"hand_front": [
+						-3.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-23.0
+					],
+					"hand_front": [
+						-2.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-1.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-13.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-14.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-19.0
+					],
+					"hand_front": [
+						-14.0,
+						-37.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-19.0
+					],
+					"hand_front": [
+						-14.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-21.0
+					],
+					"hand_front": [
+						-12.0,
+						-34.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-19.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-14.0,
+				-37.0
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_heavy.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-67.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-67.0
+					],
+					"hand_front": [
+						-13.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-39.0,
+						-67.0
+					],
+					"hand_front": [
+						-18.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-36.0,
+						-67.0
+					],
+					"hand_front": [
+						-17.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-69.0
+					],
+					"hand_front": [
+						-19.0,
+						-64.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-39.0,
+				-67.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'heavy' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-56.0
+					],
+					"hand_front": [
+						-16.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-53.0
+					],
+					"hand_front": [
+						-16.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-51.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-51.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-53.0
+					],
+					"hand_front": [
+						-16.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-59.0
+					],
+					"hand_front": [
+						-12.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-66.0
+					],
+					"hand_front": [
+						-8.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-65.0
+					],
+					"hand_front": [
+						-10.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-66.0
+					],
+					"hand_front": [
+						-16.0,
+						-64.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'hit' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-46.0
+					],
+					"hand_front": [
+						-9.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-41.0
+					],
+					"hand_front": [
+						-6.0,
+						-37.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-41.0
+					],
+					"hand_front": [
+						-6.0,
+						-37.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-48.0
+					],
+					"hand_front": [
+						-9.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-57.0
+					],
+					"hand_front": [
+						-14.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-62.0
+					],
+					"hand_front": [
+						-8.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-60.0
+					],
+					"hand_front": [
+						-4.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-63.0
+					],
+					"hand_front": [
+						-8.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-65.0
+					],
+					"hand_front": [
+						-11.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-65.0
+					],
+					"hand_front": [
+						-13.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-65.0
+					],
+					"hand_front": [
+						-7.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-64.0
+					],
+					"hand_front": [
+						-4.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-65.0
+					],
+					"hand_front": [
+						-7.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-66.0
+					],
+					"hand_front": [
+						-11.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-66.0
+					],
+					"hand_front": [
+						-13.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-56.0
+					],
+					"hand_front": [
+						-12.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-52.0
+					],
+					"hand_front": [
+						-11.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-52.0
+					],
+					"hand_front": [
+						-11.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-55.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-59.0
+					],
+					"hand_front": [
+						-13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-67.0
+					],
+					"hand_front": [
+						-4.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-60.0
+					],
+					"hand_front": [
+						2.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-60.0
+					],
+					"hand_front": [
+						2.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-60.0
+					],
+					"hand_front": [
+						2.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-60.0
+					],
+					"hand_front": [
+						-5.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-59.0
+					],
+					"hand_front": [
+						-13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-63.0
+					],
+					"hand_front": [
+						-14.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-65.0
+					],
+					"hand_front": [
+						-9.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-63.0
+					],
+					"hand_front": [
+						-5.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-62.0
+					],
+					"hand_front": [
+						-4.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-63.0
+					],
+					"hand_front": [
+						-7.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-64.0
+					],
+					"hand_front": [
+						-11.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_idle.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-68.0
+					],
+					"hand_front": [
+						-15.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-69.0
+					],
+					"hand_front": [
+						-15.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-68.0
+					],
+					"hand_front": [
+						-15.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-68.0
+					],
+					"hand_front": [
+						-15.0,
+						-70.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Cadeado (substitui o idle do rig): guarda FECHADA, luvas coladas nas bochechas e cotovelos no corpo; quica curto na ponta dos pés.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_jab.png",
+			"fps": 16.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-66.0
+					],
+					"hand_front": [
+						-13.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-66.0
+					],
+					"hand_front": [
+						-33.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-66.0
+					],
+					"hand_front": [
+						-27.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-66.0
+					],
+					"hand_front": [
+						-18.0,
+						-64.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-33.0,
+				-66.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'jab' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ko.png",
+			"fps": 11.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-43.0
+					],
+					"hand_front": [
+						-6.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-36.0
+					],
+					"hand_front": [
+						-6.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						38.0,
+						-51.0
+					],
+					"hand_front": [
+						9.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						42.0,
+						-17.0
+					],
+					"hand_front": [
+						5.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						42.0,
+						-16.0
+					],
+					"hand_front": [
+						5.0,
+						-2.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'ko' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-68.0
+					],
+					"hand_front": [
+						-3.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-69.0
+					],
+					"hand_front": [
+						8.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						31.0,
+						-59.0
+					],
+					"hand_front": [
+						25.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						42.0,
+						-37.0
+					],
+					"hand_front": [
+						38.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-9.0
+					],
+					"hand_front": [
+						17.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						48.0,
+						-5.0
+					],
+					"hand_front": [
+						17.0,
+						-10.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-2.0,
+						-44.0
+					],
+					"hand_front": [
+						-7.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-35.0
+					],
+					"hand_front": [
+						-7.0,
+						-31.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-22.0
+					],
+					"hand_front": [
+						-7.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-21.0
+					],
+					"hand_front": [
+						-8.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						-34.0,
+						-21.0
+					],
+					"hand_front": [
+						-38.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						-43.0,
+						-10.0
+					],
+					"hand_front": [
+						-15.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-43.0,
+						-9.0
+					],
+					"hand_front": [
+						-15.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-3.0,
+						-59.0
+					],
+					"hand_front": [
+						-13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-59.0
+					],
+					"hand_front": [
+						-13.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-58.0
+					],
+					"hand_front": [
+						-13.0,
+						-50.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-58.0
+					],
+					"hand_front": [
+						-13.0,
+						-50.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-55.0
+					],
+					"hand_front": [
+						-9.0,
+						-31.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-55.0
+					],
+					"hand_front": [
+						-9.0,
+						-31.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-54.0
+					],
+					"hand_front": [
+						-9.0,
+						-30.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-54.0
+					],
+					"hand_front": [
+						-9.0,
+						-30.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_padlock": {
+			"action": "padlock",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_padlock.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-68.0
+					],
+					"hand_front": [
+						-15.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-75.0
+					],
+					"hand_front": [
+						-15.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-75.0
+					],
+					"hand_front": [
+						-15.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-75.0
+					],
+					"hand_front": [
+						-14.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-75.0
+					],
+					"hand_front": [
+						-15.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-68.0
+					],
+					"hand_front": [
+						-15.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Cadeado (assinatura, TRANCOU / LEU O CONTRA): junta as duas luvas na frente do rosto como um cadeado fechando (pico = quadro 2), segura, espia por cima da luva da frente e tranca de novo.",
+			"peak_frame": 2.0,
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						7.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						9.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						9.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_tired.png",
+			"fps": 7.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-52.0
+					],
+					"hand_front": [
+						-16.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-52.0
+					],
+					"hand_front": [
+						-16.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-56.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'tired' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_1_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_1/opp_mun_1_victory.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						1.0,
+						-89.0
+					],
+					"hand_front": [
+						-10.0,
+						-90.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-89.0
+					],
+					"hand_front": [
+						-10.0,
+						-90.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-89.0
+					],
+					"hand_front": [
+						-14.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-89.0
+					],
+					"hand_front": [
+						-10.0,
+						-90.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela. Ação 'victory' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_block.png",
+			"fps": 11.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-73.0
+					],
+					"hand_front": [
+						-11.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-72.0
+					],
+					"hand_front": [
+						-9.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-73.0
+					],
+					"hand_front": [
+						-10.0,
+						-70.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'block' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_dodge.png",
+			"fps": 12.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-61.0
+					],
+					"hand_front": [
+						-12.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-58.0
+					],
+					"hand_front": [
+						-8.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-59.0
+					],
+					"hand_front": [
+						-9.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-62.0
+					],
+					"hand_front": [
+						-14.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'dodge' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-17.0,
+						-48.0
+					],
+					"hand_front": [
+						-21.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-56.0
+					],
+					"hand_front": [
+						-19.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-62.0
+					],
+					"hand_front": [
+						6.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						23.0,
+						-37.0
+					],
+					"hand_front": [
+						17.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-4.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-10.0
+					],
+					"hand_front": [
+						4.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-13.0
+					],
+					"hand_front": [
+						3.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-18.0
+					],
+					"hand_front": [
+						1.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 10.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-64.0
+					],
+					"hand_front": [
+						-4.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-58.0
+					],
+					"hand_front": [
+						2.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-46.0
+					],
+					"hand_front": [
+						0.0,
+						-50.0
+					]
+				},
+				{
+					"hand_back": [
+						19.0,
+						-31.0
+					],
+					"hand_front": [
+						6.0,
+						-34.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-12.0
+					],
+					"hand_front": [
+						15.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-8.0
+					],
+					"hand_front": [
+						17.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-1.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-1.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-25.0
+					],
+					"hand_front": [
+						-5.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-24.0
+					],
+					"hand_front": [
+						-4.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-23.0
+					],
+					"hand_front": [
+						-3.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-22.0
+					],
+					"hand_front": [
+						-2.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-13.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-14.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-19.0
+					],
+					"hand_front": [
+						-14.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-19.0
+					],
+					"hand_front": [
+						-14.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-20.0
+					],
+					"hand_front": [
+						-12.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-21.0
+					],
+					"hand_front": [
+						-1.0,
+						-19.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-14.0,
+				-35.0
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_heavy.png",
+			"fps": 11.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-64.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-64.0
+					],
+					"hand_front": [
+						-12.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-37.0,
+						-64.0
+					],
+					"hand_front": [
+						-18.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-34.0,
+						-64.0
+					],
+					"hand_front": [
+						-17.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-67.0
+					],
+					"hand_front": [
+						-19.0,
+						-61.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-37.0,
+				-64.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'heavy' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						-15.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-51.0
+					],
+					"hand_front": [
+						-16.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-49.0
+					],
+					"hand_front": [
+						-11.0,
+						-47.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-49.0
+					],
+					"hand_front": [
+						-11.0,
+						-47.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-51.0
+					],
+					"hand_front": [
+						-16.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-57.0
+					],
+					"hand_front": [
+						-11.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit.png",
+			"fps": 11.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-63.0
+					],
+					"hand_front": [
+						-7.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-62.0
+					],
+					"hand_front": [
+						-9.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-63.0
+					],
+					"hand_front": [
+						-16.0,
+						-61.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'hit' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-44.0
+					],
+					"hand_front": [
+						-8.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-40.0
+					],
+					"hand_front": [
+						-6.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-40.0
+					],
+					"hand_front": [
+						-6.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-46.0
+					],
+					"hand_front": [
+						-9.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-55.0
+					],
+					"hand_front": [
+						-14.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-59.0
+					],
+					"hand_front": [
+						-7.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-58.0
+					],
+					"hand_front": [
+						-4.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-60.0
+					],
+					"hand_front": [
+						-7.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-10.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-63.0
+					],
+					"hand_front": [
+						-12.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-63.0
+					],
+					"hand_front": [
+						-6.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-62.0
+					],
+					"hand_front": [
+						-4.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-63.0
+					],
+					"hand_front": [
+						-7.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-63.0
+					],
+					"hand_front": [
+						-11.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-63.0
+					],
+					"hand_front": [
+						-12.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-54.0
+					],
+					"hand_front": [
+						-11.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-50.0
+					],
+					"hand_front": [
+						-10.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-50.0
+					],
+					"hand_front": [
+						-10.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-53.0
+					],
+					"hand_front": [
+						-11.0,
+						-47.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-57.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-64.0
+					],
+					"hand_front": [
+						-4.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-58.0
+					],
+					"hand_front": [
+						2.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-58.0
+					],
+					"hand_front": [
+						2.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						15.0,
+						-58.0
+					],
+					"hand_front": [
+						2.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-58.0
+					],
+					"hand_front": [
+						-5.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-57.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-60.0
+					],
+					"hand_front": [
+						-14.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-63.0
+					],
+					"hand_front": [
+						-9.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-61.0
+					],
+					"hand_front": [
+						-5.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-59.0
+					],
+					"hand_front": [
+						-4.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-60.0
+					],
+					"hand_front": [
+						-6.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-62.0
+					],
+					"hand_front": [
+						-10.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_idle.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-56.0
+					],
+					"hand_front": [
+						-22.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-56.0
+					],
+					"hand_front": [
+						-23.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-56.0
+					],
+					"hand_front": [
+						-22.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-56.0
+					],
+					"hand_front": [
+						-21.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Pião (substitui o idle do rig): base baixa e larga, mãos à frente prontas para pegar; o peso balança de um lado para o outro, como pião que está parando.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_jab.png",
+			"fps": 12.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-63.0
+					],
+					"hand_front": [
+						-12.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-63.0
+					],
+					"hand_front": [
+						-32.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-63.0
+					],
+					"hand_front": [
+						-26.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-63.0
+					],
+					"hand_front": [
+						-18.0,
+						-61.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-32.0,
+				-63.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'jab' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ko.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-42.0
+					],
+					"hand_front": [
+						-6.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-34.0
+					],
+					"hand_front": [
+						-6.0,
+						-34.0
+					]
+				},
+				{
+					"hand_back": [
+						36.0,
+						-49.0
+					],
+					"hand_front": [
+						8.0,
+						-50.0
+					]
+				},
+				{
+					"hand_back": [
+						41.0,
+						-17.0
+					],
+					"hand_front": [
+						5.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						41.0,
+						-16.0
+					],
+					"hand_front": [
+						5.0,
+						-2.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'ko' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-66.0
+					],
+					"hand_front": [
+						-3.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-66.0
+					],
+					"hand_front": [
+						8.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						30.0,
+						-57.0
+					],
+					"hand_front": [
+						24.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						40.0,
+						-36.0
+					],
+					"hand_front": [
+						37.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-6.0
+					],
+					"hand_front": [
+						17.0,
+						-11.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-9.0
+					],
+					"hand_front": [
+						17.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						46.0,
+						-5.0
+					],
+					"hand_front": [
+						17.0,
+						-9.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-2.0,
+						-42.0
+					],
+					"hand_front": [
+						-7.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-33.0
+					],
+					"hand_front": [
+						-7.0,
+						-29.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-21.0
+					],
+					"hand_front": [
+						-6.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-20.0
+					],
+					"hand_front": [
+						-8.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						-32.0,
+						-20.0
+					],
+					"hand_front": [
+						-37.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						-42.0,
+						-10.0
+					],
+					"hand_front": [
+						-15.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-42.0,
+						-9.0
+					],
+					"hand_front": [
+						-15.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-3.0,
+						-57.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-57.0
+					],
+					"hand_front": [
+						-12.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-56.0
+					],
+					"hand_front": [
+						-12.0,
+						-48.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-56.0
+					],
+					"hand_front": [
+						-12.0,
+						-48.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-53.0
+					],
+					"hand_front": [
+						-8.0,
+						-30.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-53.0
+					],
+					"hand_front": [
+						-8.0,
+						-30.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-52.0
+					],
+					"hand_front": [
+						-8.0,
+						-29.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-52.0
+					],
+					"hand_front": [
+						-8.0,
+						-29.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_spin": {
+			"action": "spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_spin.png",
+			"fps": 8.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-56.0
+					],
+					"hand_front": [
+						-22.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-60.0
+					],
+					"hand_front": [
+						-12.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-59.0
+					],
+					"hand_front": [
+						-27.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-19.0,
+						-59.0
+					],
+					"hand_front": [
+						-23.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-56.0
+					],
+					"hand_front": [
+						-22.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-56.0
+					],
+					"hand_front": [
+						-22.0,
+						-52.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Pião (assinatura, GIROU / SAIU DA CHAVE): torce o tronco, gira com as pernas cruzadas e os braços abertos (poeira), aterrissa na outra base (pico = quadro 3) e volta.",
+			"peak_frame": 3.0,
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						7.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						9.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						9.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-16.0
+					],
+					"hand_front": [
+						11.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-52.0
+					],
+					"hand_front": [
+						-16.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-50.0
+					],
+					"hand_front": [
+						-16.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-50.0
+					],
+					"hand_front": [
+						-16.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-52.0
+					],
+					"hand_front": [
+						-16.0,
+						-54.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'tired' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_2_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_2/opp_mun_2_victory.png",
+			"fps": 7.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						1.0,
+						-85.0
+					],
+					"hand_front": [
+						-9.0,
+						-86.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-85.0
+					],
+					"hand_front": [
+						-9.0,
+						-86.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-85.0
+					],
+					"hand_front": [
+						-14.0,
+						-77.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-85.0
+					],
+					"hand_front": [
+						-9.0,
+						-86.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom. Ação 'victory' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_block.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-78.0
+					],
+					"hand_front": [
+						-12.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-77.0
+					],
+					"hand_front": [
+						-10.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-78.0
+					],
+					"hand_front": [
+						-11.0,
+						-75.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'block' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_dodge.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-66.0
+					],
+					"hand_front": [
+						-13.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-63.0
+					],
+					"hand_front": [
+						-9.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-64.0
+					],
+					"hand_front": [
+						-10.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-67.0
+					],
+					"hand_front": [
+						-15.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'dodge' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-18.0,
+						-52.0
+					],
+					"hand_front": [
+						-22.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-13.0,
+						-60.0
+					],
+					"hand_front": [
+						-20.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-67.0
+					],
+					"hand_front": [
+						7.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						26.0,
+						-40.0
+					],
+					"hand_front": [
+						19.0,
+						-45.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-4.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-11.0
+					],
+					"hand_front": [
+						5.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-14.0
+					],
+					"hand_front": [
+						4.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-19.0
+					],
+					"hand_front": [
+						1.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 10.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-69.0
+					],
+					"hand_front": [
+						-4.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-63.0
+					],
+					"hand_front": [
+						2.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-49.0
+					],
+					"hand_front": [
+						0.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-34.0
+					],
+					"hand_front": [
+						7.0,
+						-37.0
+					]
+				},
+				{
+					"hand_back": [
+						36.0,
+						-13.0
+					],
+					"hand_front": [
+						16.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-9.0
+					],
+					"hand_front": [
+						18.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-27.0
+					],
+					"hand_front": [
+						-5.0,
+						-25.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-26.0
+					],
+					"hand_front": [
+						-4.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-25.0
+					],
+					"hand_front": [
+						-3.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-24.0
+					],
+					"hand_front": [
+						-2.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						-1.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-13.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						-15.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-20.0
+					],
+					"hand_front": [
+						-15.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-20.0
+					],
+					"hand_front": [
+						-15.0,
+						-39.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-21.0
+					],
+					"hand_front": [
+						-12.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-22.0
+					],
+					"hand_front": [
+						0.0,
+						-20.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-15.0,
+				-38.0
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_heavy.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-69.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-69.0
+					],
+					"hand_front": [
+						-13.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-69.0
+					],
+					"hand_front": [
+						-19.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-37.0,
+						-69.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-66.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-40.0,
+				-69.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'heavy' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-65.0
+					],
+					"hand_front": [
+						-16.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-58.0
+					],
+					"hand_front": [
+						-17.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-55.0
+					],
+					"hand_front": [
+						-17.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-53.0
+					],
+					"hand_front": [
+						-12.0,
+						-50.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-53.0
+					],
+					"hand_front": [
+						-12.0,
+						-50.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-55.0
+					],
+					"hand_front": [
+						-17.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-62.0
+					],
+					"hand_front": [
+						-12.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-64.0
+					],
+					"hand_front": [
+						-14.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-68.0
+					],
+					"hand_front": [
+						-8.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-67.0
+					],
+					"hand_front": [
+						-10.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-68.0
+					],
+					"hand_front": [
+						-17.0,
+						-66.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'hit' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-48.0
+					],
+					"hand_front": [
+						-9.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-43.0
+					],
+					"hand_front": [
+						-6.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-43.0
+					],
+					"hand_front": [
+						-6.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-50.0
+					],
+					"hand_front": [
+						-10.0,
+						-45.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-59.0
+					],
+					"hand_front": [
+						-15.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-64.0
+					],
+					"hand_front": [
+						-8.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-63.0
+					],
+					"hand_front": [
+						-4.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-65.0
+					],
+					"hand_front": [
+						-8.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-67.0
+					],
+					"hand_front": [
+						-11.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-68.0
+					],
+					"hand_front": [
+						-13.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-68.0
+					],
+					"hand_front": [
+						-7.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-67.0
+					],
+					"hand_front": [
+						-4.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-67.0
+					],
+					"hand_front": [
+						-7.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-68.0
+					],
+					"hand_front": [
+						-12.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-68.0
+					],
+					"hand_front": [
+						-13.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-58.0
+					],
+					"hand_front": [
+						-12.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-54.0
+					],
+					"hand_front": [
+						-11.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-54.0
+					],
+					"hand_front": [
+						-11.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-57.0
+					],
+					"hand_front": [
+						-12.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-69.0
+					],
+					"hand_front": [
+						-4.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-63.0
+					],
+					"hand_front": [
+						2.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-63.0
+					],
+					"hand_front": [
+						2.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-63.0
+					],
+					"hand_front": [
+						2.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-62.0
+					],
+					"hand_front": [
+						-6.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-65.0
+					],
+					"hand_front": [
+						-15.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-67.0
+					],
+					"hand_front": [
+						-9.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-65.0
+					],
+					"hand_front": [
+						-6.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-64.0
+					],
+					"hand_front": [
+						-4.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-65.0
+					],
+					"hand_front": [
+						-7.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-67.0
+					],
+					"hand_front": [
+						-11.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-68.0
+					],
+					"hand_front": [
+						-16.0,
+						-65.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_idle.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-74.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-75.0
+					],
+					"hand_front": [
+						-18.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-74.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-74.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Maré (substitui o idle do rig): guarda alta de muay thai, calcanhar da frente leve; o corpo sobe e desce no ritmo e a trança balança.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_jab.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-68.0
+					],
+					"hand_front": [
+						-13.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-68.0
+					],
+					"hand_front": [
+						-35.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-68.0
+					],
+					"hand_front": [
+						-28.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-68.0
+					],
+					"hand_front": [
+						-19.0,
+						-66.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-35.0,
+				-68.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'jab' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ko.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-45.0
+					],
+					"hand_front": [
+						-7.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-37.0
+					],
+					"hand_front": [
+						-7.0,
+						-37.0
+					]
+				},
+				{
+					"hand_back": [
+						39.0,
+						-53.0
+					],
+					"hand_front": [
+						9.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						44.0,
+						-18.0
+					],
+					"hand_front": [
+						6.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						44.0,
+						-17.0
+					],
+					"hand_front": [
+						6.0,
+						-2.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'ko' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-71.0
+					],
+					"hand_front": [
+						-3.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-72.0
+					],
+					"hand_front": [
+						8.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						32.0,
+						-61.0
+					],
+					"hand_front": [
+						25.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						43.0,
+						-39.0
+					],
+					"hand_front": [
+						40.0,
+						-45.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-10.0
+					],
+					"hand_front": [
+						18.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						49.0,
+						-5.0
+					],
+					"hand_front": [
+						18.0,
+						-10.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-2.0,
+						-45.0
+					],
+					"hand_front": [
+						-7.0,
+						-41.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-36.0
+					],
+					"hand_front": [
+						-7.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-22.0
+					],
+					"hand_front": [
+						-7.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-21.0
+					],
+					"hand_front": [
+						-8.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						-35.0,
+						-22.0
+					],
+					"hand_front": [
+						-39.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						-45.0,
+						-11.0
+					],
+					"hand_front": [
+						-16.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-45.0,
+						-10.0
+					],
+					"hand_front": [
+						-16.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-13.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-52.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-57.0
+					],
+					"hand_front": [
+						-9.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-57.0
+					],
+					"hand_front": [
+						-9.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-56.0
+					],
+					"hand_front": [
+						-9.0,
+						-31.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-56.0
+					],
+					"hand_front": [
+						-9.0,
+						-31.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						8.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						10.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						10.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						12.0,
+						-6.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_tide": {
+			"action": "tide",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_tide.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-74.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-73.0
+					],
+					"hand_front": [
+						-10.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-73.0
+					],
+					"hand_front": [
+						-7.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-73.0
+					],
+					"hand_front": [
+						-7.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-73.0
+					],
+					"hand_front": [
+						-12.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-74.0
+					],
+					"hand_front": [
+						-18.0,
+						-72.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Maré (assinatura, JÁ SAIU / ESCAPOU!): recua deslizando (a maré baixa), segura longe (pico = quadro 3) e volta para a guarda (a maré sobe), a trança atrasada no balanço.",
+			"peak_frame": 3.0,
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_tired.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-11.0,
+						-56.0
+					],
+					"hand_front": [
+						-17.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-54.0
+					],
+					"hand_front": [
+						-17.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-54.0
+					],
+					"hand_front": [
+						-17.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-56.0
+					],
+					"hand_front": [
+						-17.0,
+						-58.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'tired' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_3_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_3/opp_mun_3_victory.png",
+			"fps": 8.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						1.0,
+						-92.0
+					],
+					"hand_front": [
+						-10.0,
+						-93.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-92.0
+					],
+					"hand_front": [
+						-10.0,
+						-93.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-92.0
+					],
+					"hand_front": [
+						-15.0,
+						-83.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-92.0
+					],
+					"hand_front": [
+						-10.0,
+						-93.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis. Ação 'victory' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_block.png",
+			"fps": 9.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-20.0,
+						-76.0
+					],
+					"hand_front": [
+						-22.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-75.0
+					],
+					"hand_front": [
+						-20.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-76.0
+					],
+					"hand_front": [
+						-21.0,
+						-72.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'block' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_dodge.png",
+			"fps": 11.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-15.0,
+						-63.0
+					],
+					"hand_front": [
+						-20.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						-15.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-61.0
+					],
+					"hand_front": [
+						-16.0,
+						-59.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-64.0
+					],
+					"hand_front": [
+						-21.0,
+						-62.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'dodge' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_entrance.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9b: ENTRADA do Bento Arrimo (campeão mundial): anda devagar no lugar, sem pressa, de roupão de lona de carga (FRÁGIL nas costas, ESTE LADO PARA CIMA), a toalha de rosto encardida no ombro e o BANQUINHO de canto pendurado nas costas pela mão de trás. Loop enquanto ele entra a pé (walk_s 3,0); depois vem actions.stool_drop. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_mun_champ_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-18.0,
+						-53.0
+					],
+					"hand_front": [
+						-23.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-62.0
+					],
+					"hand_front": [
+						-21.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-69.0
+					],
+					"hand_front": [
+						7.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						27.0,
+						-41.0
+					],
+					"hand_front": [
+						20.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-5.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-12.0
+					],
+					"hand_front": [
+						6.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						5.0,
+						-14.0
+					],
+					"hand_front": [
+						4.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-20.0
+					],
+					"hand_front": [
+						2.0,
+						-19.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 10.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-71.0
+					],
+					"hand_front": [
+						-5.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-64.0
+					],
+					"hand_front": [
+						2.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-51.0
+					],
+					"hand_front": [
+						0.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						21.0,
+						-35.0
+					],
+					"hand_front": [
+						7.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						37.0,
+						-14.0
+					],
+					"hand_front": [
+						16.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-9.0
+					],
+					"hand_front": [
+						18.0,
+						-15.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-28.0
+					],
+					"hand_front": [
+						-5.0,
+						-25.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-26.0
+					],
+					"hand_front": [
+						-3.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-26.0
+					],
+					"hand_front": [
+						-3.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-25.0
+					],
+					"hand_front": [
+						-2.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-24.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						-13.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						-15.0,
+						-13.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-21.0
+					],
+					"hand_front": [
+						-15.0,
+						-39.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-21.0
+					],
+					"hand_front": [
+						-15.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-22.0
+					],
+					"hand_front": [
+						-12.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-23.0
+					],
+					"hand_front": [
+						0.0,
+						-21.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-15.0,
+				-39.0
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_heavy.png",
+			"fps": 9.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-71.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-71.0
+					],
+					"hand_front": [
+						-14.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-41.0,
+						-71.0
+					],
+					"hand_front": [
+						-20.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-71.0
+					],
+					"hand_front": [
+						-18.0,
+						-74.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-74.0
+					],
+					"hand_front": [
+						-21.0,
+						-68.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-41.0,
+				-71.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'heavy' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 9.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-67.0
+					],
+					"hand_front": [
+						-16.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-60.0
+					],
+					"hand_front": [
+						-17.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-56.0
+					],
+					"hand_front": [
+						-17.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-54.0
+					],
+					"hand_front": [
+						-13.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-9.0,
+						-54.0
+					],
+					"hand_front": [
+						-13.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-56.0
+					],
+					"hand_front": [
+						-17.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-63.0
+					],
+					"hand_front": [
+						-13.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-66.0
+					],
+					"hand_front": [
+						-14.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hermes_idle": {
+			"action": "hermes_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hermes_idle.png",
+			"fps": 3.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9b: SEU HERMES (90 anos, treinador do Bento, figurante de canto): parado no canto do Bento, balde de lata na mão, esponja, palito no canto da boca, boné do sindicato; respira e mexe o palito. Mesmo quadro e pivô das folhas do Bento: alinhar o pivô no chão do canto. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_mun_champ_hermes_towel": {
+			"action": "hermes_towel",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hermes_towel.png",
+			"fps": 6.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"loop": false,
+			"note": "Fase 9b: Seu Hermes joga a toalha NO OMBRO do Bento (não no ringue): 0 toalha pendurada na mão, balde no chão; 1 ergue; 2 atira (peak_frame 2: a toalha sai da mão; a tela leva actions.towel_fly do Hermes até o ombro do Bento); 3 acompanha; 4 parado. Balão opcional lg_hermes 'levanta, menino.\\nsegunda tem turno.' Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"peak_frame": 2,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_mun_champ_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit.png",
+			"fps": 9.5,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 3.0,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-66.0
+					],
+					"hand_front": [
+						-15.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-64.0
+					],
+					"hand_front": [
+						-17.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-20.0,
+						-66.0
+					],
+					"hand_front": [
+						-24.0,
+						-63.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'hit' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-49.0
+					],
+					"hand_front": [
+						-9.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-44.0
+					],
+					"hand_front": [
+						-6.0,
+						-39.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-44.0
+					],
+					"hand_front": [
+						-6.0,
+						-39.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-51.0
+					],
+					"hand_front": [
+						-10.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-61.0
+					],
+					"hand_front": [
+						-15.0,
+						-57.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-66.0
+					],
+					"hand_front": [
+						-8.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-64.0
+					],
+					"hand_front": [
+						-5.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-67.0
+					],
+					"hand_front": [
+						-8.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-69.0
+					],
+					"hand_front": [
+						-12.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-70.0
+					],
+					"hand_front": [
+						-14.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-69.0
+					],
+					"hand_front": [
+						-7.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-69.0
+					],
+					"hand_front": [
+						-4.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-69.0
+					],
+					"hand_front": [
+						-7.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-70.0
+					],
+					"hand_front": [
+						-12.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-70.0
+					],
+					"hand_front": [
+						-14.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-58.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-55.0
+					],
+					"hand_front": [
+						-12.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-55.0
+					],
+					"hand_front": [
+						-12.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-58.0
+					],
+					"hand_front": [
+						-12.0,
+						-52.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-63.0
+					],
+					"hand_front": [
+						-14.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-71.0
+					],
+					"hand_front": [
+						-5.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-64.0
+					],
+					"hand_front": [
+						2.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-64.0
+					],
+					"hand_front": [
+						2.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-64.0
+					],
+					"hand_front": [
+						2.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-64.0
+					],
+					"hand_front": [
+						-6.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-63.0
+					],
+					"hand_front": [
+						-14.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-67.0
+					],
+					"hand_front": [
+						-15.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						0.0,
+						-69.0
+					],
+					"hand_front": [
+						-10.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-67.0
+					],
+					"hand_front": [
+						-6.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-66.0
+					],
+					"hand_front": [
+						-4.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-67.0
+					],
+					"hand_front": [
+						-7.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-1.0,
+						-69.0
+					],
+					"hand_front": [
+						-11.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-70.0
+					],
+					"hand_front": [
+						-16.0,
+						-67.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_idle.png",
+			"fps": 3.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-31.0,
+						-65.0
+					],
+					"hand_front": [
+						-33.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-31.0,
+						-66.0
+					],
+					"hand_front": [
+						-33.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-31.0,
+						-66.0
+					],
+					"hand_front": [
+						-33.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-31.0,
+						-65.0
+					],
+					"hand_front": [
+						-33.0,
+						-54.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Bento (substitui o idle do rig): o muro inclinado. Mão da frente baixa e comprida medindo a distância, a de trás embaixo do queixo; respira devagar (os ombros sobem 1 px).",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_jab.png",
+			"fps": 11.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-13.0,
+						-70.0
+					],
+					"hand_front": [
+						-14.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-70.0
+					],
+					"hand_front": [
+						-36.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-70.0
+					],
+					"hand_front": [
+						-29.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-15.0,
+						-70.0
+					],
+					"hand_front": [
+						-20.0,
+						-68.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-36.0,
+				-70.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'jab' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_knee_rope": {
+			"action": "knee_rope",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_knee_rope.png",
+			"fps": 5.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 9b (loss_pose do moment): o Bento PERDEU. 0 cambaleia, 1 o joelho cede, 2 cai de joelho estendendo a mão de trás, 3 agarra a corda com a cabeça baixa (peak_frame 3: segurar enquanto o balão 'olha só. o chão / é duro mesmo.' estiver na tela), 4 a toalha que o Seu Hermes jogou cai no ombro dele (sincronizar com o quadro 3 de actions.hermes_towel), 5 levanta puxando a corda, 6 de pé com a toalha (hold_last). A mão agarra a corda a rope_y px acima do pé (pivô): a corda do ringue precisa passar ali; se não passar, a tela pode desenhar só o trecho da corda atrás da mão. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"peak_frame": 3,
+			"pivot": [
+				64,
+				130
+			],
+			"rope_y": -79
+		},
+		"opp_mun_champ_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ko.png",
+			"fps": 8.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						0.0,
+						-46.0
+					],
+					"hand_front": [
+						-7.0,
+						-47.0
+					]
+				},
+				{
+					"hand_back": [
+						1.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						40.0,
+						-54.0
+					],
+					"hand_front": [
+						9.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						45.0,
+						-18.0
+					],
+					"hand_front": [
+						6.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						45.0,
+						-17.0
+					],
+					"hand_front": [
+						6.0,
+						-2.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'ko' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-73.0
+					],
+					"hand_front": [
+						-3.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						17.0,
+						-73.0
+					],
+					"hand_front": [
+						9.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-63.0
+					],
+					"hand_front": [
+						26.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						45.0,
+						-40.0
+					],
+					"hand_front": [
+						41.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-7.0
+					],
+					"hand_front": [
+						18.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-10.0
+					],
+					"hand_front": [
+						19.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						51.0,
+						-5.0
+					],
+					"hand_front": [
+						18.0,
+						-10.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 7.0,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-2.0,
+						-47.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-37.0
+					],
+					"hand_front": [
+						-7.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-23.0
+					],
+					"hand_front": [
+						-7.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-22.0
+					],
+					"hand_front": [
+						-8.0,
+						-18.0
+					]
+				},
+				{
+					"hand_back": [
+						-36.0,
+						-22.0
+					],
+					"hand_front": [
+						-40.0,
+						-17.0
+					]
+				},
+				{
+					"hand_back": [
+						-46.0,
+						-11.0
+					],
+					"hand_front": [
+						-16.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-46.0,
+						-10.0
+					],
+					"hand_front": [
+						-16.0,
+						-5.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-3.0,
+						-63.0
+					],
+					"hand_front": [
+						-14.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-63.0
+					],
+					"hand_front": [
+						-14.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-14.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-3.0,
+						-62.0
+					],
+					"hand_front": [
+						-14.0,
+						-53.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-5.0,
+						-59.0
+					],
+					"hand_front": [
+						-9.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-59.0
+					],
+					"hand_front": [
+						-9.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-58.0
+					],
+					"hand_front": [
+						-9.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						-5.0,
+						-58.0
+					],
+					"hand_front": [
+						-9.0,
+						-32.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_robe_off": {
+			"action": "robe_off",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_robe_off.png",
+			"fps": 5.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"loop": false,
+			"note": "Fase 9b: abre o roupão, tira (pendurado na mão de trás) e joga para trás, no chão; o quadro 4 é o idle[0] da luta no mesmo pivô (troca para actions.idle sem pulo). A toalha sai junto com o roupão. Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_mun_champ_stand_firm": {
+			"action": "stand_firm",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_stand_firm.png",
+			"fps": 6.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 6.0,
+			"hands": [
+				{
+					"hand_back": [
+						-31.0,
+						-65.0
+					],
+					"hand_front": [
+						-33.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-26.0,
+						-69.0
+					],
+					"hand_front": [
+						-29.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-26.0,
+						-69.0
+					],
+					"hand_front": [
+						-29.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-26.0,
+						-69.0
+					],
+					"hand_front": [
+						-29.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-26.0,
+						-69.0
+					],
+					"hand_front": [
+						-29.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-31.0,
+						-65.0
+					],
+					"hand_front": [
+						-33.0,
+						-54.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Bento (assinatura, NÃO CAIU / AGUENTOU!): recebe o soco de guarda fechada, a cabeça vira 1 quadro e os pés não saem do lugar (pico = quadro 2: 'nem mexeu'); balança a cabeça devagar e volta ao muro.",
+			"peak_frame": 2.0,
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_stool": {
+			"action": "stool_prop",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_stool.png",
+			"fps": 1.0,
+			"frame_size": [
+				18,
+				18
+			],
+			"frames": 1,
+			"loop": false,
+			"note": "Fase 9b: ADEREÇO, o banquinho de canto de madeira remendada (tábua nova, pregos, rachadura, cantoneira de lata), de pé. Quadro 18x18, pivô (9,17) = os pés do banquinho no chão. Fica no canto do desafiante a partir do fim do actions.stool_drop. Não se corta (design 9b §4.2).",
+			"pivot": [
+				9,
+				17
+			]
+		},
+		"opp_mun_champ_stool_drop": {
+			"action": "stool_drop",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_stool_drop.png",
+			"fps": 6.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"loop": false,
+			"note": "Fase 9b: tira o banquinho das costas, desce na frente e LARGA no chão (peak_frame 4 = o banquinho encosta no chão: pode tocar metal_bump). O banquinho fica desenhado nos quadros 4-5 a 27 px à frente dele; depois a tela troca por actions.stool_prop no canto do desafiante (stool_s 1,5). Quadro MAIOR que o da luta (128x136): alinhar pelo pivô (64,130) no mesmo ponto do chão do adversário.",
+			"peak_frame": 4,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"opp_mun_champ_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 8.0,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						8.0,
+						-23.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						10.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						10.0,
+						-21.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-17.0
+					],
+					"hand_front": [
+						13.0,
+						-6.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_tired.png",
+			"fps": 5.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-18.0,
+						-53.0
+					],
+					"hand_front": [
+						-24.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-51.0
+					],
+					"hand_front": [
+						-24.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-51.0
+					],
+					"hand_front": [
+						-24.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-53.0
+					],
+					"hand_front": [
+						-24.0,
+						-55.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Ação 'tired' do rig comum, virado para a esquerda. Fase 9b.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"opp_mun_champ_towel_fly": {
+			"action": "towel_fly",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_towel_fly.png",
+			"fps": 10.0,
+			"frame_size": [
+				14,
+				11
+			],
+			"frames": 3,
+			"loop": true,
+			"note": "Fase 9b: ADEREÇO, a toalha de rosto encardida girando no ar (14x11, pivô no centro 7,5), para a tela levar da mão do Seu Hermes (quadro 2 do hermes_towel) até o ombro do Bento (quadro 4 do knee_rope).",
+			"pivot": [
+				7,
+				5
+			]
+		},
+		"opp_mun_champ_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_mun_champ/opp_mun_champ_victory.png",
+			"fps": 3.0,
+			"frame_size": [
+				112.0,
+				104.0
+			],
+			"frames": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-23.0,
+						-52.0
+					],
+					"hand_front": [
+						-20.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-24.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-24.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-36.0
+					]
+				},
+				{
+					"hand_back": [
+						-23.0,
+						-52.0
+					],
+					"hand_front": [
+						-20.0,
+						-36.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto. Bento vence (substitui o victory do rig): 'segunda eu pego no cais'. Não pula nem ergue os braços: baixa a guarda, toca a fita da mão na sobrancelha (o cumprimento do cais) e acena com a cabeça.",
+			"pivot": [
+				56.0,
+				98.0
+			]
+		},
+		"portrait_opp_mun_1": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_mun_1.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da prévia. Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		},
+		"portrait_opp_mun_2": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_mun_2.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da prévia. Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		},
+		"portrait_opp_mun_3": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_mun_3.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da prévia. Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		},
+		"portrait_opp_mun_champ": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_mun_champ.png",
+			"fps": 0.0,
+			"frame_size": [
+				32.0,
+				32.0
+			],
+			"frames": 1.0,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da prévia. Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto.",
+			"pivot": [
+				0.0,
+				0.0
+			]
+		}
+	}
+}

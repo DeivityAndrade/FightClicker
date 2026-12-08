@@ -15,9 +15,9 @@ func rodar_testes() -> void:
 
 func _teste_dados_reais() -> void:
 	var d := FightData.carregar()
-	checar_igual(d.adversarios.size(), 14, "14 adversários (4 da garagem + 2 da academia + 4 da liga regional + 4 da nacional)")
+	checar_igual(d.adversarios.size(), 18, "18 adversários (4 da garagem + 2 da academia + 4 da liga regional + 4 da nacional + 4 da mundial)")
 	checar_igual(d.adversarios.map(func(a: Dictionary) -> String: return a.id),
-		["opp_warmup", "opp_strong", "opp_fast", "opp_tank", "opp_gym_1", "opp_gym_2", "opp_reg_1", "opp_reg_2", "opp_reg_3", "opp_james", "opp_nac_1", "opp_nac_2", "opp_james_nac", "opp_nac_champ"], "ordem da escada")
+		["opp_warmup", "opp_strong", "opp_fast", "opp_tank", "opp_gym_1", "opp_gym_2", "opp_reg_1", "opp_reg_2", "opp_reg_3", "opp_james", "opp_nac_1", "opp_nac_2", "opp_james_nac", "opp_nac_champ", "opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"], "ordem da escada")
 	var dudu := d.adversario("opp_warmup")
 	checar_igual([dudu.strength, dudu.agility, dudu.endurance], [1200.0, 100.0, 800.0], "Dudu 1.20K / 100 / 800")
 	checar_igual([dudu.prize_money, dudu.prize_fame, dudu.belt], [50.0, 10.0, false], "Dudu: $50, 10 de fama")

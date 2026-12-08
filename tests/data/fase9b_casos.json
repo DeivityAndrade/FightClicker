@@ -1,0 +1,548 @@
+{
+	"fim_de_carreira": [
+		{
+			"banked": 9,
+			"campanha": 12,
+			"dia_final": 70,
+			"sinal_antes": {
+				"banked": 0,
+				"campaign": 12,
+				"day": 61
+			}
+		},
+		{
+			"banked": 64,
+			"campanha": 13,
+			"dia_final": 55
+		}
+	],
+	"momento": [
+		{
+			"eventos": 19,
+			"ko": false,
+			"seed": 706147463,
+			"t_end": 16.0,
+			"win": true
+		}
+	],
+	"passiva_bento": [
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"fast_hands": {
+						"ko_cap": 0.25,
+						"ko_per_streak": 0.25
+					}
+				}
+			},
+			"tipo": "fast_hands"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"counter_punch": {
+						"ko_cap": 0.25,
+						"ko_per_charge": 0.25
+					}
+				}
+			},
+			"tipo": "counter_punch"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"submission": {
+						"sub_base": 0.25,
+						"sub_cap": 0.25
+					}
+				}
+			},
+			"tipo": "submission"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"top_control": {
+						"td_base": 0.25,
+						"td_cap": 0.25
+					}
+				}
+			},
+			"tipo": "top_control"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"shin": {
+						"spin_ko": 0.25
+					}
+				}
+			},
+			"tipo": "shin"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read",
+				"locks": {
+					"thai_clinch": {
+						"clinch_base": 0.3,
+						"clinch_cap": 0.3
+					}
+				}
+			},
+			"tipo": "thai_clinch"
+		},
+		{
+			"passiva": {
+				"guard": {
+					"rounds": 2.0,
+					"taken_mult": 0.6
+				},
+				"id": "adv_legend_read"
+			},
+			"tipo": ""
+		}
+	],
+	"placa": [
+		{
+			"campanha_atual": 1,
+			"dia": 40,
+			"dias": -1,
+			"nome": "sem queda",
+			"sinal": {}
+		},
+		{
+			"campanha_atual": 12,
+			"dia": 70,
+			"dias": 9,
+			"nome": "mesma campanha: dia 70 - 61 = 9",
+			"sinal": {
+				"banked": 0.0,
+				"campaign": 12.0,
+				"day": 61.0
+			}
+		},
+		{
+			"campanha_atual": 13,
+			"dia": 55,
+			"dias": 64,
+			"nome": "campanha seguinte (dia 55): 9 + 55 = 64",
+			"sinal": {
+				"banked": 9.0,
+				"campaign": 12.0,
+				"day": 61.0
+			}
+		},
+		{
+			"campanha_atual": 5,
+			"dia": 7,
+			"dias": 37,
+			"nome": "várias campanhas: 30 + 7",
+			"sinal": {
+				"banked": 30.0,
+				"campaign": 2.0,
+				"day": 10.0
+			}
+		},
+		{
+			"campanha_atual": 5,
+			"dia": 700,
+			"dias": 99999,
+			"nome": "teto 99.999",
+			"sinal": {
+				"banked": 99990.0,
+				"campaign": 2.0,
+				"day": 10.0
+			}
+		},
+		{
+			"campanha_atual": 12,
+			"dia": 62,
+			"dias": 1,
+			"nome": "1 dia",
+			"sinal": {
+				"banked": 0.0,
+				"campaign": 12.0,
+				"day": 61.0
+			}
+		},
+		{
+			"campanha_atual": 3,
+			"dia": 40,
+			"dias": 0,
+			"nome": "vitória zera",
+			"sinal": {
+				"banked": 0,
+				"campaign": 3,
+				"day": 40
+			}
+		}
+	],
+	"usa_b": [
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "boxing",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": true
+		},
+		{
+			"art": "bjj",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "muay_thai",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_champ",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_1",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_2",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_3",
+			"passive": 1,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "boxing",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_champ",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": true
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_1",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_2",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": false
+		},
+		{
+			"art": "muay_thai",
+			"opponent": "opp_mun_3",
+			"passive": 2,
+			"second_art": "bjj",
+			"usa_b": true
+		}
+	]
+}

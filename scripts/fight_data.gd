@@ -8,6 +8,7 @@ const CAMINHO_LUTAS := "res://data/fights.json"
 const CAMINHO_ADVERSARIOS := "res://data/opponents.json"
 const CAMINHO_LIGA := "res://data/league_regional.json"  # 8a1: a liga regional entra na escada depois do Kid
 const CAMINHO_LIGA_NACIONAL := "res://data/league_national.json"  # 8b1: a liga nacional entra depois dos regionais
+const CAMINHO_LIGA_MUNDIAL := "res://data/league_world.json"  # 9b: a liga mundial entra depois da nacional
 const TIPOS_PASSIVA_JOGADOR := ["fast_hands", "submission", "shin", "counter_punch", "top_control", "thai_clinch"]
 const CAMINHO_LOJA := "res://data/shop.json"
 const CAMINHO_CARREIRA := "res://data/career.json"
@@ -100,7 +101,7 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
 		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
-		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto") -> FightData:
+		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto", caminho_liga_mundial: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
@@ -115,6 +116,11 @@ static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios:
 			caminho_liga_nacional = CAMINHO_LIGA_NACIONAL if liga_auto else ""
 		if caminho_liga_nacional != "" and FileAccess.file_exists(caminho_liga_nacional) and not d.liga.is_empty():
 			d._ler_liga(TrainingData._ler_json(caminho_liga_nacional))
+			# 9b: a liga mundial só entra com a nacional lida (o `after` dela é o campeão nacional); arquivo ausente = jogo da 9a
+			if caminho_liga_mundial == "auto":
+				caminho_liga_mundial = CAMINHO_LIGA_MUNDIAL if caminho_liga_nacional == CAMINHO_LIGA_NACIONAL else ""
+			if caminho_liga_mundial != "" and FileAccess.file_exists(caminho_liga_mundial) and d.ligas.size() >= 2:
+				d._ler_liga(TrainingData._ler_json(caminho_liga_mundial))
 	d._ler_loja(TrainingData._ler_json(caminho_loja))
 	d._ler_carreira(TrainingData._ler_json(caminho_carreira))
 	# 8a2: a região CENTRO e os 3 nós vêm de data/center.json (só com a árvore de sempre; arquivo ausente = árvore da 8a1).
@@ -223,6 +229,14 @@ func liga_por_id(id: String) -> Dictionary:
 func indice_cinturao_nacional() -> int:
 	for i in adversarios.size():
 		if adversarios[i].get("national_belt", false):
+			return i
+	return -1
+
+
+## 9b: índice do campeão mundial (o 1º com `world_belt`), -1 se não há liga mundial.
+func indice_cinturao_mundial() -> int:
+	for i in adversarios.size():
+		if adversarios[i].get("world_belt", false):
 			return i
 	return -1
 
@@ -406,6 +420,8 @@ func _ler_liga(dados: Dictionary) -> void:
 		a["national_belt"] = item.get("national_belt", false) == true  # 8b1: o campeão nacional
 		a["rival"] = str(item.get("rival", "")) if str(item.get("rival", "")) == "james" else ""  # 8b1: o James preparado
 		a["passive"] = _validar_passiva_adv(item.get("passive", null), id)
+		if liga_id == "world":  # 9b: campos só da liga mundial (o campeão); o resto da escada não ganha chave nova
+			_campos_mundiais(a, item, id)
 		novos.append(a)
 	if novos.is_empty():
 		return
@@ -421,6 +437,28 @@ func _ler_liga(dados: Dictionary) -> void:
 		liga = nova
 
 
+## 9b: campos do campeão mundial: world_belt, entry_again, falas do Osmar/James, `moment` e `sign` (só apresentação).
+func _campos_mundiais(a: Dictionary, item: Dictionary, id: String) -> void:
+	a["world_belt"] = item.get("world_belt", false) == true
+	for chave in ["entry_again", "coach_preview_line", "coach_win_line", "james_preview_line"]:
+		if str(item.get(chave, "")) != "":
+			a[chave] = str(item[chave])
+	var m = item.get("moment", null)
+	if m is Dictionary:
+		var frames: Array = []
+		for f in m.get("montage_frames", []):
+			frames.append(str(f))
+		a["moment"] = {"id": TrainingData._txt(m, "id", "legend_entrance"), "montage_frames": frames,
+			"frame_s": TrainingData._num(m, "frame_s", 1.5, 0.1, 10.0, id + ".moment."), "sign_s": TrainingData._num(m, "sign_s", 2.0, 0.1, 10.0, id + ".moment."),
+			"walk_s": TrainingData._num(m, "walk_s", 3.0, 0.1, 10.0, id + ".moment."), "stool_s": TrainingData._num(m, "stool_s", 1.5, 0.1, 10.0, id + ".moment."),
+			"max_s": TrainingData._num(m, "max_s", 12.0, 1.0, 30.0, id + ".moment."), "zero_s": TrainingData._num(m, "zero_s", 2.5, 0.1, 10.0, id + ".moment."),
+			"loss_pose": TrainingData._txt(m, "loss_pose", "")}
+	var sg = item.get("sign", null)
+	if sg is Dictionary:
+		a["sign"] = {"legend_days": int(TrainingData._num(sg, "legend_days", 14976.0, 0.0, 99999.0, id + ".sign.")),
+			"cap": int(TrainingData._num(sg, "cap", 99999.0, 1.0, 9999999.0, id + ".sign."))}
+
+
 ## Passiva do adversário: {id, locks {tipo: {campo: mult 0-5}}, guard {rounds 1-3, taken_mult 0-1}}. Inválida = {} (sem passiva, com aviso).
 func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 	if v == null:
@@ -432,6 +470,9 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 	var ok := _validar_travas(v.get("locks", {}), id)
 	if not ok.is_empty():
 		r["locks"] = ok
+	var leitura := _validar_travas(v.get("read", {}), id)  # 9b: só o campeão mundial; na luta vira `locks` do tipo principal do jogador
+	if not leitura.is_empty():
+		r["read"] = leitura
 	var estudo := _validar_travas(v.get("study", {}), id)  # 8b1: só o James preparado; na luta vira `locks` do tipo estudado
 	if not estudo.is_empty():
 		r["study"] = estudo
@@ -443,7 +484,7 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 			r["guard"] = {"rounds": int(rounds), "taken_mult": float(tm)}
 		else:
 			push_warning("FightData: guarda de '%s' inválida; ignorada." % id)
-	if not r.has("locks") and not r.has("guard") and not r.has("study"):
+	if not r.has("locks") and not r.has("guard") and not r.has("study") and not r.has("read"):
 		push_warning("FightData: passiva '%s' de '%s' sem trava nem guarda; sem passiva." % [r.id, id])
 		return {}
 	return r

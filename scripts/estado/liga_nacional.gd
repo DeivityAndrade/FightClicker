@@ -84,6 +84,8 @@ func passiva_efetiva(opp: Dictionary) -> Dictionary:
 	var pv = opp.get("passive", {})
 	if not (pv is Dictionary) or pv.is_empty():
 		return {}
+	if pv.has("read"):
+		return gs._mundial.passiva_lida(pv)  # 9b: o Bento lê o jeito principal do jogador
 	if not pv.has("study"):
 		return pv
 	var r := {"id": str(pv.id)}
@@ -165,7 +167,7 @@ func completar_info_luta(opp: Dictionary, r: Dictionary, tipo_usado: String = ""
 ## acertos críticos e o golpe final (`fall`). O UI repete esses momentos no telão. [] fora da liga nacional.
 func marcas_do_telao(opp: Dictionary, eventos: Array) -> Array:
 	var r: Array = []
-	if not e_nacional(opp):
+	if not e_nacional(opp) and not gs._mundial.e_mundial(opp):
 		return r
 	for i in eventos.size():
 		var e: Dictionary = eventos[i]

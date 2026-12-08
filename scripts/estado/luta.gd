@@ -215,7 +215,9 @@ func lutar() -> Dictionary:
 	var adv_l := _array_adversario(opp)
 	var mu: Luta = gs._linhagem.motor_para(adv_l, gs.tatica, jog)  # 9a2: plano B (a mesma escolha da prévia)
 	var res := mu.lutar(jog, adv_l, gs.tatica, semente, false)
-	var falas := gs._liga.falas_da_luta(bool(res.win))  # 8a1: o James: grava rival_spoke ja (o save logo abaixo leva junto)
+	var falas := gs._liga.falas_da_luta(bool(res.win))
+	if gs._mundial.e_bento(opp):
+		gs._mundial.previa_vista()  # 9b: as falas da prévia (Osmar e James) saem 1 vez; marca mesmo se a UI não chamou  # 8a1: o James: grava rival_spoke ja (o save logo abaixo leva junto)
 	gs.luta = {"opponent": opp.id, "tactic": gs.tatica, "seed": semente,
 		"player": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]},
 		"result": _resultado_salvo(res)}
@@ -439,8 +441,10 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		info["opp_passive"] = pas_adv
 		info["opp_blocks"] = int(res.get("opp_blocks", 0))
 		info["guard_absorbed"] = float(res.get("guard_absorbed", 0.0))
-	if gs._nacional.e_nacional(opp):
-		info["screen_marks"] = gs._nacional.marcas_do_telao(opp, eventos)  # 8b1: telão ao vivo (crítico e queda para o replay)
+	if gs._nacional.e_nacional(opp) or gs._mundial.e_mundial(opp):
+		info["screen_marks"] = gs._nacional.marcas_do_telao(opp, eventos)  # 8b1 (9b: também a liga mundial): telão ao vivo (crítico e queda para o replay)
+	if gs._mundial.e_mundial(opp):
+		info.merge(gs._mundial.extras_luta(opp, bool(salvo.win)))  # 9b: momento, falas e placa do Bento (só apresentação)
 	if eh_mt:  # 7b1: dados do HUD das marcas e do letreiro (só com Muay Thai)
 		info["marks_max"] = int(passiva.marks_max)
 		info["limp_from_marks"] = int(passiva.limp_from_marks)

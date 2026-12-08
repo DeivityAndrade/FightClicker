@@ -245,6 +245,7 @@ func _tick_falas(delta: float) -> void:
 
 func _resolver_gatilhos(delta: float) -> void:
 	gs._nacional.tick_fala()  # 8b1: a fala da abertura da liga nacional espera a da chegada ao centro
+	gs._mundial.tick_fala()  # 9b: a da liga mundial espera a da chegada ao complexo
 	if not gs._vaga.is_empty() and gs.sala_ativa() and not gs._saida_tocando:  # 6c1: a vaga não envelhece durante a saída do John
 		gs._vaga["espera"] = float(gs._vaga.espera) + delta
 		if float(gs._vaga.espera) > float(gs.dialogos.comments.get("defer_max_seconds", 15.0)) and not bool(gs._vaga.get("persiste", false)):

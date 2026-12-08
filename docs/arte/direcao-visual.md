@@ -1777,3 +1777,36 @@ minigame_layout.pads` (constantes no topo do gerador e do poses_p2d.py: mudar no
   tatame e no reboco); o aparador é um mapa fixo que não gira (à mão: o aparador inclinando no impacto, a tira esticando); o
   rodado não mostra as costas (o rig não tem vista de costas); o "ISSO!" e o riso do Osmar são 2-3 pixels de boca; o brilho do
   ouro é simples. Tamanhos, pivôs e pontos fixos: trocar os PNG não muda nada no código.
+
+## 46. Fase 9b (Liga Mundial: ESTÁDIO DAS MIL BANDEIRAS, telão MUNDOVISÃO, a placa no telão, banquinho, passivas, cinturão mundial)
+Gerador: `tools/art/make_arte_fase9b.gd` (headless de uma pasta temporária: `--path <tmp> --script <repo>/tools/art/make_arte_fase9b.gd -- <repo>`;
+`--no-assets` depois do repo = só a prancha). Grava `tools/art/fase9b_arte_sprites.json` para o registro no manifest (passo separado).
+Prancha ampliada 2x: `mockups/fase9b_arena.png`; arena vazia 1x: `mockups/fase9b_arena_vazia.png`.
+- **Arena `arena_mundial`** (640x360, mesmo contrato: y 0..45 ink, pés em 318, chão livre 200..440, cordas da frente 0 px em
+  200..440, público da frente 0 px em 138..502): degrau acima do ginásio nacional = **estádio aberto à noite**. Céu com estrelas,
+  4 torres de refletor, borda do anel em curva coroada por mastros com **bandeiras inventadas**, anel de cima lotado com
+  bandeirinhas, faixa de camarotes, faixa de LED (LIGA MUNDIAL / ESTÁDIO DAS MIL BANDEIRAS), anel de baixo com bandeiras grandes,
+  placas da beira do gramado (bandeiras + globo), **gramado** com listras de corte e tablado preto com borda de ouro. Câmera em
+  cabo no lugar da grua. Mesa da MUNDOVISÃO com 3 narradores (o do fone amarelo é o tradutor).
+- **Ringue:** mesma geometria; lona branca, saia preta com filete de ouro, MUNDOVISÃO e bandeirinhas, cordas de ouro/branco/ouro,
+  emblema preto com aro de ouro, LIGA MUNDIAL e 2 globos. Postes de trás azul (você) e vermelho (ele), da frente de ouro.
+- **Bandeiras inventadas:** 12 desenhos (`flag()` no gerador), nenhuma é tricolor lisa nem cruz simples: sol de canto, diagonal
+  com ponto, onda, roda, xadrez de canto, triângulo, meia-lua deitada, âncora, estrela de 4 pontas, zigue-zague, degraus, canto em L.
+- **Globo da MUNDOVISÃO:** continentes inventados (2 manchas), meridiano e equador de ouro. Não é o mapa da Terra.
+- **Telão:** vidro e vagas de retrato **no mesmo lugar do nacional** (vidro 231,57 178x56; vagas 248,66 e 360,66; o scan é o
+  `arena_nacional_screen_scan`). A moldura cresce para os lados (188,49 264x82): asa esquerda com o globo e MUNDO/VISÃO, asa
+  direita com o placar de 12 bandeiras, letreiro AO VIVO + bandeirinhas + MUNDOVISÃO. As peças da entrada do Bento
+  (`assets/sprites/world/telao_bento_*`, 178x56, amostra aprovada) entram no vidro 1x sem mudança.
+- **A luz cai:** `arena_mundial_dark_*` (bg, crowd_back, crowd_front, ropes_side) = as mesmas camadas 2 passos abaixo na rampa
+  (lona 3), refletores apagados, telão aceso com halo, celulares acesos na torcida, vidro preto para a placa. Trocar as 4 camadas
+  ao mesmo tempo (nada de modulate: fica na paleta).
+- **Banquinho do Bento** (`fight_bento_stool`, 30x28, pivô 15,27 nos pés; 0 parado, 1 quique ao largar): madeira br1..br3,
+  perna da frente direita trocada (madeira nova) com fita de lona, chapinha de lata com 2 pregos, prego torto aparente na quina.
+  Ponto sugerido: pés em (150,334), canto do desafiante, fora do chão livre. O banquinho nas costas do Bento é do Artista.
+- **Passivas** (escudinho vermelho = dele): `adv_padlock` cadeado de latão; `adv_spin` pião com faixa vermelha girando;
+  `adv_tide` onda que quebra para trás; `adv_legend_read` cabeço de amarração do cais com a corda, coroinha de ouro (campeão).
+- **Cinturão mundial:** topo da escada (amador → Vale → nacional → mundial). Couro roxo-real (p0) com borda de ouro, placa
+  redonda de ouro com o globo em esmalte, louros e 12 pedrinhas coloridas, 6 plaquinhas laterais com bandeiras inventadas.
+  Mesmos tamanhos e pegadas: grande 120x52 (pivô 60,26), erguido 40x22 (pivô 20,15), ícones 16 e 9.
+- **Placeholder / precisa de pixel artist:** torcida e bandeirinhas são ruído repetido; as torres e a câmera em cabo pedem volume;
+  a placa do cinturão pede louros e globo desenhados à mão; os ícones do pião e da maré leem fracos em 9x9.

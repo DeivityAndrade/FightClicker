@@ -321,6 +321,7 @@ const _SaveValidacao := preload("res://scripts/estado/save_validacao.gd")
 const _TreinoFora := preload("res://scripts/estado/treino_fora.gd")
 const _LigaRegional := preload("res://scripts/estado/liga_regional.gd")
 const _LigaNacional := preload("res://scripts/estado/liga_nacional.gd")
+const _LigaMundial := preload("res://scripts/estado/liga_mundial.gd")
 const _Centro := preload("res://scripts/estado/centro.gd")
 const _Complexo := preload("res://scripts/estado/complexo.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
@@ -339,6 +340,7 @@ var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
 var _liga := _LigaRegional.new(self)
 var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
+var _mundial := _LigaMundial.new(self)  # 9b: liga mundial, Bento (lê o jeito), cinturão mundial, placa DIAS SEM CAIR
 var _treino := _TreinoFora.new(self)
 var _depur := _Depuracao.new(self)
 var _textos := _Textos.new(self)
@@ -1256,6 +1258,19 @@ func cinturao_nacional() -> bool: return _nacional.cinturao_nacional()
 func james_estudou() -> String: return _nacional.estudado()
 ## 8b1: a passiva que vale contra `opp` (o James preparado já com a trava estudada).
 func passiva_do_adversario(opp: Dictionary) -> Dictionary: return _nacional.passiva_efetiva(opp)
+# ===== 9b: repasses para scripts/estado/liga_mundial.gd =====
+## 9b: a liga mundial existe nos dados.
+func liga_mundial_existe() -> bool: return _mundial.existe()
+## 9b: a liga mundial está aberta (a escada passou do campeão nacional).
+func liga_mundial_aberta() -> bool: return _mundial.liga_aberta()
+## 9b: cinturão mundial (a escada passou do Bento).
+func cinturao_mundial() -> bool: return _mundial.cinturao_mundial()
+## 9b: dias na placa DIAS SEM CAIR (-1 = nunca derrubado: a UI mostra `legend_days`).
+func placa_dias() -> int: return _mundial.placa_dias()
+## 9b: {days, legend, full_entrance, text} da placa.
+func placa_info() -> Dictionary: return _mundial.placa_info()
+## 9b: a UI chama ao mostrar a prévia do Bento: grava os marcos das falas e devolve {coach_line, coach_fala, james_line, james_fala}.
+func previa_bento_vista() -> Dictionary: return _mundial.previa_vista()
 ## 8b1: marcas do telão ao vivo da arena nacional: [{index, t, who, kind "crit"|"fall"}] (eventos de `luta_atual()`).
 func marcas_do_telao(opp: Dictionary, eventos: Array) -> Array: return _nacional.marcas_do_telao(opp, eventos)
 
