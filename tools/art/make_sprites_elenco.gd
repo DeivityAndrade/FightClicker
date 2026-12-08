@@ -40,7 +40,8 @@ const PORTRAIT_BG := {"opp_warmup": ["gr0", "gr1"], "opp_strong": ["r0", "r1"], 
 	"opp_reg_1": ["r0", "st1"], "opp_reg_2": ["g0", "g2"], "opp_reg_3": ["b0", "b2"], "opp_james": ["d1", "y0"],
 	"opp_alley_tire": ["gr0", "gr1"], "opp_alley_bike": ["p0", "p1"], "opp_alley_gate": ["st0", "st1"],
 	"opp_nac_1": ["br1", "y0"], "opp_nac_2": ["gr0", "gr1"], "opp_nac_champ": ["p0", "y0"],
-	"opp_ringue_lobo": ["b0", "b1"], "opp_ringue_vampiro": ["p0", "p1"], "opp_ringue_campeao": ["st0", "st1"]}
+	"opp_ringue_lobo": ["b0", "b1"], "opp_ringue_vampiro": ["p0", "p1"], "opp_ringue_campeao": ["st0", "st1"],
+	"opp_mun_1": ["st0", "y0"], "opp_mun_2": ["r0", "y0"], "opp_mun_3": ["b0", "b2"], "opp_mun_champ": ["br1", "y0"]}
 
 var L
 var P
@@ -239,6 +240,10 @@ const REG_NOTE := {
 	"opp_ringue_lobo": "Clóvis Barreto 'O Lobo do Condomínio' (Ringue da Lua, 8b3): já transformado, lobisomem EM PÉ e curvado, o maior do jogo, dorso e ombros enormes com crina deitada para trás, braços até o joelho com garras creme, perna de lobo (digitígrada), focinho comprido com dentes, olho amarelo, pelagem marrom-preta em 3 tons com contorno de luz da lua; sobra da roupa de síndico: bermuda cinza em farrapo, gola e o crachá no cordão azul. Sem sangue.",
 	"opp_ringue_vampiro": "Lúcio Vespertino 'O Poeta do Sereno' (Ringue da Lua, 8b3): vampiro emo gótico de uns 50 anos, alto e magro, rosto pálido com sulcos, olheira roxa, delineador, olho vermelho, presas só de boca aberta, cabelo PRETO comprido com franja varrida; camisa vinho, jabô creme, calça preta justa, cinto de tachinhas com corrente, bota de plataforma, capa preta com forro vinho e gola alta (camada atrás do corpo). Punhos nus pálidos. Sem sangue.",
 	"opp_ringue_campeao": "Dermeval Nogueira 'O Açougueiro' (campeão do Ringue da Lua, 8b4, versão B escolhida pelo dono): grandalhão de ombros enormes e barriga, cabeça afundada entre os ombros, TOUCA DE REDE de frigorífico, VISEIRA de câmara fria embaçada (rosto nunca à mostra: só a mancha do olho e um brilho), camiseta escura, AVENTAL BRANCO até abaixo do joelho, calça escura dentro da GALOCHA branca, mãos nuas, CUTELO enfiado no cordão do avental. SANGUE SÓ NO VISUAL DELE (exceção do dono): avental, mãos/antebraços, cutelo, viseira e galochas; nenhum golpe faz sangue sair. 100% original.",
+	"opp_mun_1": "Cássio Trinco 'O Cadeado' (rápido, liga mundial, 9b): chaveiro de rua, seco e alto, na ponta dos pés, guarda FECHADA colada no rosto; cabelo preto rente com entradas, bigode grosso, chave de latão de brinco; sem camisa com o CADEADO de latão no peito numa corrente grossa; calção cinza-aço com cós de latão e a fechadura na coxa, molho de chaves no cós; bota de boxe alta preta com cadarço de latão; luvas cinza-aço com a listra amarela.",
+	"opp_mun_2": "Bartolomeu Eixo 'O Pião' (resistente, liga mundial, 9b): baixo e largo, base baixa; cabeça raspada com o TUFO em ponta no alto, barba preta cheia, orelha de couve-flor; quimono vermelho de trama grossa com lapela clara, as faixas do pião (amarela e verde) na barra das mangas e da calça; faixa preta com ponteira vermelha; descalço; luvas de couro marrom.",
+	"opp_mun_3": "Marisol Maré 'A Maré' (forte, liga mundial, 9b): alta, ombro de remadora, perna comprida; TRANÇA longa com búzio na ponta, argola dourada; top azul-marinho; calção de muay thai azul-claro largo com a ONDA branca na barra e o cós dourado alto; braçadeiras de corda de rede, tornozeleira; descalça; luvas azuis.",
+	"opp_mun_champ": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto.",
 	"opp_james_nac": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola.",
 }
 
@@ -313,11 +318,16 @@ const OPPS_NAC := ["opp_nac_1", "opp_nac_2", "opp_nac_champ"]
 const OPPS_RINGUE := ["opp_ringue_lobo", "opp_ringue_vampiro"]   # 8b3 (modo "ringue")
 var RL = null   # ringue_lua_lib.gd (só no modo ringue)
 const OPPS_CAMPEAO := ["opp_ringue_campeao"]   # 8b4 (modo "campeao")
-const RINGUE_ALL := ["opp_ringue_lobo", "opp_ringue_vampiro", "opp_ringue_campeao"]
+const OPPS_MUNDIAL := ["opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"]   # 9b (modo "mundial"; corpo em mundial_lib.gd)
+## "RINGUE_ALL" = todo adversário desenhado por uma biblioteca própria (8b3, 8b4 e, desde a 9b, a liga mundial).
+const RINGUE_ALL := ["opp_ringue_lobo", "opp_ringue_vampiro", "opp_ringue_campeao", "opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"]
 var AL = null   # acougueiro_lib.gd (só no modo campeao)
+var ML = null   # mundial_lib.gd (só no modo mundial, 9b)
 
 ## Biblioteca do corpo de quem é do Ringue da Lua (8b3: ringue_lua_lib; 8b4: acougueiro_lib). Mesma interface.
 func lib_of(oid: String):
+	if oid in OPPS_MUNDIAL:
+		return ML
 	return AL if oid in OPPS_CAMPEAO else RL
 
 ## ---------------------------------------------------------------- Ronda 2a1: os 3 bandidos do beco (modo "alley")
@@ -698,6 +708,20 @@ func opp_def(oid: String) -> Dictionary:
 		"opp_ringue_campeao":   # pesado: inclinado para a frente, base baixa e larga, cabeça afundada entre os ombros; devagar
 			return {"s": 1.2, "am": 1.0, "lean": 4.0, "crouch": 3.0, "head_d": V(4, 2), "neck_k": 1.0, "shk": 1.3, "stance": [2, -6],
 				"toes": false, "fps_k": 0.85, "build": {}}
+		# ---------------- Fase 9b (liga mundial). Corpo, cabeça, roupa e adereços em mundial_lib.gd.
+		"opp_mun_1":   # Cadeado: seco e alto, reto, na ponta dos pés; ritmo rápido
+			return {"s": 1.08, "am": 1.0, "lean": 1.0, "head_d": V(1, 0), "neck_k": 1.05, "shk": 1.0, "stance": [1, -1],
+				"toes": true, "fps_k": 1.15, "build": {}}
+		"opp_mun_2":   # Pião: baixo e largo, base baixa e aberta, cabeça entre os ombros
+			return {"s": 1.04, "am": 1.0, "lean": 2.0, "crouch": 4.0, "head_d": V(2, 2), "neck_k": 0.85, "shk": 1.25, "stance": [3, -5],
+				"toes": false, "fps_k": 0.9, "build": {}}
+		"opp_mun_3":   # Maré: alta, ereta, perna comprida
+			return {"s": 1.12, "am": 1.0, "lean": -0.5, "head_d": V(0, 0), "neck_k": 1.05, "shk": 1.05, "stance": [0, -2],
+				"toes": false, "fps_k": 1.0, "build": {}}
+		"opp_mun_champ":   # Bento: o muro inclinado (curvado para a frente), base curta e larga, devagar
+			return {"s": 1.15, "am": 1.0, "lean": 5.0, "crouch": 3.0, "head_d": V(4, 3), "neck_k": 1.0, "shk": 1.3, "stance": [2, -5],
+				"toes": false, "fps_k": 0.8, "build": {},
+				"hands_adj": {"block": [8, 4, 8, 4], "hit": [6, 4, 6, 4], "dodge": [5, 4, 5, 4], "tired": [6, 4, 6, 4]}}
 	return {}
 
 func make_opp_build(oid: String) -> Dictionary:
@@ -995,6 +1019,11 @@ func make_portrait(oid: String, b: Dictionary) -> Image:
 		p["hf"] = V(24, -51) * s
 		p["hb"] = V(18, -55) * s
 		AL.prep(oid, p, "idle", 0, Vector2i(112, 104), V(55, 98))
+	elif oid in OPPS_MUNDIAL:   # 9b: a guarda de cada um (Bento com a mão da frente baixa)
+		if oid == "opp_mun_champ":
+			p["hf"] = V(33, -54)
+			p["hb"] = V(31, -65)
+		ML.prep(oid, p, "idle", 0, Vector2i(112, 104), V(55, 98))
 	elif oid in OPPS_RINGUE:   # 8b3: as garras/punhos baixos não entram no recorte; a cabeça é a do bicho
 		p["hf"] = V(24, -34) * s if oid == "opp_ringue_lobo" else p.hf
 		p["hb"] = V(18, -38) * s if oid == "opp_ringue_lobo" else p.hb
@@ -1005,6 +1034,8 @@ func make_portrait(oid: String, b: Dictionary) -> Image:
 	var hc := V(56, 98) + (p.head as Vector2)
 	if oid == "opp_ringue_campeao":   # 8b4: a cabeça é mais alta (touca) e o rosto (viseira) fica à frente da âncora
 		hc += V(2, -1)
+	if oid == "opp_mun_champ":   # 9b: cabeça maior (16x18) e o rosto à frente da âncora
+		hc += V(1, 1)
 	if oid == "opp_ringue_vampiro":   # 8b3: o rosto dele fica à frente da âncora (franja + nariz); centra o rosto, não a nuca
 		hc += V(3, -1)
 	var crop: Image = fr.get_region(Rect2i(int(hc.x) - 15, int(hc.y) - 13, 32, 32))
@@ -2236,6 +2267,73 @@ func run_campeao(args: Array) -> void:
 	f.close()
 	print("ok campeao: %d entradas" % entradas.size())
 
+# ================================================================ Fase 9b: LIGA MUNDIAL (modo "mundial")
+## Uso: ... make_sprites_elenco.gd -- <saida> <antigos> mundial <exp_golpes> <exp_7a1> <exp_7b1> <exp_8a1> <exp_9b>
+##          <golpes_8a1_adv.json> <golpes_9b_adv.json>
+## Igual ao modo campeao, para os 4 da liga mundial (Cadeado, Pião, Maré e o campeão Bento Arrimo): as 9 ações do rig, as
+## 16 reações de sempre e as poses do golpes_9b_adv.json (idle de cada um, vitória do Bento e as assinaturas padlock /
+## spin / tide / stand_firm). Corpo: mundial_lib.gd. Grava <saida>/opponents/..., retratos e <saida>/fase9b_mundial.json
+## (quem registra no manifest é um passo separado). A entrada do Bento, o joelho na corda e o Seu Hermes são do
+## make_sprites_fase9b.gd.
+const MUNDIAL_INFO := {
+	"opp_mun_1": {"name_hint": "Cássio Trinco", "profile": "RAPIDO", "color": "st3", "frame": "ui_portrait_frame", "sig": "padlock"},
+	"opp_mun_2": {"name_hint": "Bartolomeu Eixo", "profile": "RESISTENTE", "color": "r2", "frame": "ui_portrait_frame", "sig": "spin"},
+	"opp_mun_3": {"name_hint": "Marisol Maré", "profile": "FORTE", "color": "b2", "frame": "ui_portrait_frame", "sig": "tide"},
+	"opp_mun_champ": {"name_hint": "Bento Arrimo", "profile": "RESISTENTE", "color": "y1", "frame": "ui_portrait_frame_gold", "sig": "stand_firm"}}
+const MUNDIAL_NOTA := "Fase 9b (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários. actions.signature = a pose da passiva (poses em tools/art/poses_9b.py). Corpo em tools/art/mundial_lib.gd."
+
+func run_mundial(args: Array) -> void:
+	var base: String = get_script().resource_path.get_base_dir()
+	ML = load(base + "/mundial_lib.gd").new(L, P, ROOT)
+	var listas := []
+	for i in range(3, 8):
+		listas.append(JSON.parse_string(FileAccess.get_file_as_string(args[i])))
+	var src8: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[8])) as Dictionary).reactions
+	var srcN: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[9])) as Dictionary).reactions
+	var so := OPPS_MUNDIAL
+	if args.size() > 10:
+		so = [args[10]]
+	var entradas := {}
+	var by := {}
+	for oid in so:
+		var b := make_opp_build(oid)
+		var acoes := {}
+		var newf := {}
+		for a in ACTIONS:
+			var id: String = oid + "_" + a
+			REG[id] = reg_entry(oid, a)
+			REG[id]["note"] = str(REG[id].note).replace("Fase 8a1.", "Fase 9b.")
+			var fr := gen_fight(oid, b, a)
+			save_sheet(out_dir + res_to_rel(spr(id).file), id, fr)
+			entradas[id] = REG[id]
+			acoes[a] = id
+		for li in 5:
+			var sx: Dictionary = {}
+			if li == 3:
+				sx = src8
+			elif li == 4:
+				sx = srcN
+			reg_reacoes(oid, b, listas[li], sx, entradas, acoes, newf)
+		for id in entradas:
+			if str(id).begins_with(oid + "_"):
+				entradas[id]["note"] = str(entradas[id].get("note", "")).replace("Fase 8a1.", "Fase 9b.")
+		var por := make_portrait(oid, b)
+		por.save_png(out_dir + "opponents/portrait_%s.png" % oid)
+		var pe: Dictionary = (M.sprites["portrait_" + REG_TEMPLATE] as Dictionary).duplicate(true)
+		pe["file"] = "res://assets/sprites/opponents/portrait_%s.png" % oid
+		pe["facing"] = "direita"
+		pe["note"] = "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê e da prévia. " + REG_NOTE[oid]
+		entradas["portrait_" + oid] = pe
+		var inf: Dictionary = MUNDIAL_INFO[oid]
+		acoes["signature"] = oid + "_" + str(inf.sig)
+		by[oid] = {"actions": acoes, "portrait": "portrait_" + oid, "portrait_frame": inf.frame, "pos": [346, 318],
+			"facing": "esquerda", "name_hint": inf.name_hint, "profile": inf.profile, "color": inf.color,
+			"scale": float(opp_def(oid).s), "_nota": MUNDIAL_NOTA}
+	var f := FileAccess.open(out_dir + "fase9b_mundial.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"sprites": entradas, "by_data_id": by}, "	"))
+	f.close()
+	print("ok mundial: %d entradas" % entradas.size())
+
 # ================================================================ main
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -2257,6 +2355,11 @@ func _init() -> void:
 		return
 	if args.size() > 9 and args[2] == "alley":
 		run_alley(args)
+		_write_report()
+		quit()
+		return
+	if args.size() > 9 and args[2] == "mundial":
+		run_mundial(args)
 		_write_report()
 		quit()
 		return
