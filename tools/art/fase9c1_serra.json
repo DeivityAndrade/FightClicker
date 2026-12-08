@@ -1,0 +1,123 @@
+{
+	"by_data_id": {
+		"temple_climbers": {
+			"_nota": "Proposta: a Dona Neusa aparece com 1+ unidade (pessoas_desenhadas('temple_climbers') > 0); cada reforço comprado põe a pessoa dele na cena (crew_people). Cada uma com floor_shadow nos pés. pos = proposta do Artista de Personagens; o Diretor de Arte confirma no layout do templo.",
+			"crew_people": {
+				"climb_up_1": "climber_arlindo",
+				"climb_up_2": "climber_jussara",
+				"climb_up_3": "climber_cleber",
+				"climb_up_4": "climber_baltazar"
+			},
+			"people": [
+				"climber_neusa"
+			]
+		}
+	},
+	"sprites": {
+		"climber_arlindo": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/characters/climber_arlindo_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Seu Arlindo (reforço 1, Corrimão): boné azul de carteiro, bigode branco, camisa amarela, bermuda, meia branca, bolsa a tiracolo com envelope. Laço: 0 mão no peito, 1 levanta o dedo, 2 dedo no alto falando (faltam só uns 40), 3 sacode o dedo. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				252,
+				231
+			],
+			"shows_when": "reforço climb_up_1 comprado"
+		},
+		"climber_baltazar": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_baltazar_idle.png",
+			"fps": 4.0,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Baltazar (reforço 4, Alojamento): o mais largo; boina, nariz torto, orelha de lutador, barba grisalha, camiseta listrada do cais, mochila com o travesseiro amarrado. Laço: 0 parado, 1 jab de velho, 2 aponta o nariz torto com o polegar (orgulho), 3 volta. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				92,
+				238
+			],
+			"shows_when": "reforço climb_up_4 comprado"
+		},
+		"climber_cleber": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/characters/climber_cleber_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Cléber (reforço 3, Lanterna): o mais alto e magro; camisa social, gravata frouxa, tênis neon, lanterna de cabeça acesa, celular no alto. Laço: 0 olha o celular, 1 ergue na ponta dos pés, 2 tenta do outro lado, 3 olha de novo (sem sinal, a tela pisca). Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				468,
+				336
+			],
+			"shows_when": "reforço climb_up_3 comprado"
+		},
+		"climber_jussara": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_jussara_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Jussara (reforço 2, Café): cabelão de escova, avental preto com tesoura e pente no bolso, argola dourada, garrafa térmica vermelha e copinho. Laço: 0 oferece o copo, 1 inclina a garrafa, 2 o café cai no copo, 3 oferece de novo com um sorriso. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				232,
+				292
+			],
+			"shows_when": "reforço climb_up_2 comprado"
+		},
+		"climber_neusa": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_neusa_idle.png",
+			"fps": 6.0,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Dona Neusa Prado (gerador, 1ª unidade): baixinha, casaco rosa-claro, cachos brancos, óculos, braços cruzados como o Osmar com a garrafa térmica verde em pé no braço, tênis rosa. Laço: bate o pé (0 parada, 1 levanta o pé, 2 bate e ergue a sobrancelha, 3 levanta de novo). Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				152,
+				233
+			],
+			"shows_when": "1+ unidade de temple_climbers"
+		}
+	}
+}
