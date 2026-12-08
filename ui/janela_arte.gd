@@ -23,6 +23,15 @@ const OPC_ALT := 52.0
 const OPC_Y := [138.0, 194.0]
 const LARG_BOTAO := 120.0
 const ALT_BOTAO := 20.0
+# 9a2: o cartão compacto (sem a ilustração) com a fileira da 2ª arte; coordenadas do cartão.
+const C_TAGLINE_Y := 28.0
+const C_REGRA_Y := 50.0
+const C_OPC_Y := [74.0, 128.0]
+const C_VALE_Y := 183.0
+const SEG_TITULO_Y := 194.0
+const SEG_DICA_Y := 209.0
+const SEG_LINHA_Y := [221.0, 240.0]
+const SEG_ALT := 17.0
 
 var sfx: Sfx
 var _cartoes: Array[Dictionary] = []  # {id, area, fundo, ultima, container, botao, hover}
@@ -30,12 +39,17 @@ var _escolhida := ""
 var _sel: Dictionary = {}  # arte -> passiva marcada (1 ou 2); a que vale quando o cartão é clicado
 var _opcoes: Dictionary = {}  # arte -> [{n, borda, fundo, botao, nome, estrela, trancada, cor}]
 var _t := 0.0
+# 9a2: fileira "2ª ARTE (PLANO B)" (só com o nó lin_mentor). Sem a ilustração do aparelho o cartão ganha 58 px para ela.
+var _com_segunda := false
+var _seg: Dictionary = {}  # arte principal -> id da 2ª arte marcada ("" = NENHUMA)
+var _seg_opcoes: Dictionary = {}  # arte principal -> [{id, borda, fundo, nome, cor, botao}] (id "" = NENHUMA)
 
 
 func abrir_com() -> void:
 	sfx = Sfx.new()
 	add_child(sfx)
 	var artes: Array = GameState.artes_para_escolha()
+	_com_segunda = GameState.segunda_arte_liberada()
 	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("art_window", {})
 	var tres := artes.size() >= 3
 	var janela := JANELA_3 if tres else JANELA
@@ -120,22 +134,34 @@ func _montar_cartao(arte: Dictionary, r: Rect2, fundos: Control, cliques: Contro
 	UiTema.textura_rect(cab, str(por_id.get("icon", "art_" + id)), 3, 1)
 	UiTema.rotulo_centrado(cab, UiTema.area_nove(cab_nome, Vector2(178, 20)), str(arte.name).to_upper(), UiTema.WHITE, 2, false, "center_h")
 
-	# Ilustração do aparelho (72x56) no meio do cartão.
-	var ilus := UiTema.textura_rect(c, str(por_id.get("card_art", "art_card_" + id)), floorf((r.size.x - 72.0) / 2.0), 28)
-	ilus.set_meta("ui_pos", "center_h")
+	# Ilustração do aparelho (72x56) no meio do cartão. Com a 2ª arte liberada ela sai: o espaço vira a fileira do plano B.
+	var dy_tag := 90.0
+	var dy_regra := 114.0
+	var opc_y: Array = OPC_Y
+	var y_vale := 250.0
+	if _com_segunda:
+		dy_tag = C_TAGLINE_Y
+		dy_regra = C_REGRA_Y
+		opc_y = C_OPC_Y
+		y_vale = C_VALE_Y
+	else:
+		var ilus := UiTema.textura_rect(c, str(por_id.get("card_art", "art_card_" + id)), floorf((r.size.x - 72.0) / 2.0), 28)
+		ilus.set_meta("ui_pos", "center_h")
 
 	# Textos: tagline, regra, traço de luta, "vale a carreira inteira". Cada um centralizado, até 2 linhas em 174 px.
-	_texto(c, str(arte.tagline).to_upper(), UiTema.CREAM, 90.0, r.size.x)
-	_texto(c, str(arte.rule_text).to_upper(), UiTema.P2, 114.0, r.size.x)
+	_texto(c, str(arte.tagline).to_upper(), UiTema.CREAM, dy_tag, r.size.x)
+	_texto(c, str(arte.rule_text).to_upper(), UiTema.P2, dy_regra, r.size.x)
 	# 7b2: as 2 opções de passiva (a 2ª trancada mostra o cadeado e a meta "N/3"). Clicar numa opção só a marca;
 	# a arte é escolhida pelo ESCOLHER ou pelo resto do cartão, com a passiva marcada.
 	var passivas: Array = arte.get("passives", [])
 	_sel[id] = int(arte.get("passive_default", 1))
 	_opcoes[id] = []
-	for k in mini(passivas.size(), OPC_Y.size()):
-		_opcoes[id].append(_montar_opcao(c, id, passivas[k], float(OPC_Y[k]), por_id))
+	for k in mini(passivas.size(), opc_y.size()):
+		_opcoes[id].append(_montar_opcao(c, id, passivas[k], float(opc_y[k]), por_id))
 	_pintar(id)
-	_texto(c, UiTema.txt("art_whole_career", "VALE A CARREIRA INTEIRA"), UiTema.G2, 250.0, r.size.x)
+	_texto(c, UiTema.txt("art_whole_career", "VALE A CARREIRA INTEIRA"), UiTema.G2, y_vale, r.size.x)
+	if _com_segunda:
+		_montar_segunda(c, id)
 
 	# Botão ESCOLHER, centralizado no cartão.
 	var b := UiTema.botao(c, Rect2(floorf((r.size.x - LARG_BOTAO) / 2.0), 262, LARG_BOTAO, ALT_BOTAO), "c_btn_foco")
@@ -209,6 +235,87 @@ func _montar_opcao(c: Control, id: String, p: Dictionary, y: float, por_id: Dict
 	botao.pressed.connect(func() -> void: _marcar(id, n))
 	c.add_child(botao)
 	return {"n": n, "borda": borda, "fundo": fundo, "botao": botao, "nome": nome, "marca": marca, "trancada": trancada, "cor": cor, "texto": texto_label}
+
+
+## 9a2: a fileira "2ª ARTE (PLANO B)" do cartão: título + NENHUMA na mesma linha, a dica e até 2 opções (retrato do mentor, a arte e
+## "ENSINA: nome"). Vem marcada com a última escolha válida (`selected`); sem mentor de outra arte mostra `second_art_no_mentor`.
+func _montar_segunda(c: Control, id: String) -> void:
+	var opcoes: Array = GameState.segundas_artes_para(id)
+	_seg[id] = ""
+	for o in opcoes:
+		if bool(o.get("selected", false)):
+			_seg[id] = str(o.id)
+	_seg_opcoes[id] = []
+	var titulo := UiTema.rotulo(c, UiTema.txt("second_art_title", "2ª ARTE (PLANO B)"), UiTema.GR3, OPC_X + 2.0, SEG_TITULO_Y + 3.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT)
+	UiTema.alinhar_motivo(titulo, "left", "título da fileira da 2ª arte, colado à esquerda da linha, com o chip NENHUMA à direita")
+	if opcoes.is_empty():
+		_texto(c, UiTema.txt("second_art_no_mentor", "NENHUM MENTOR LUTOU OUTRA ARTE"), UiTema.G2, SEG_DICA_Y + 4.0, c.size.x)
+		return
+	# Chip NENHUMA, encostado à direita da linha do título.
+	var texto_n := UiTema.txt("second_art_none", "NENHUMA")
+	var w := roundf(UiTema.largura_visivel(texto_n)) + 12.0
+	if int(w) % 2 != 0:
+		w += 1.0
+	var chip := _caixa_segunda(c, Rect2(OPC_X + OPC_LARG - w, SEG_TITULO_Y, w, 13.0))
+	var area := Rect2(1, 1, w - 2.0, 11.0)
+	var nome_n := UiTema.rotulo_centrado(chip.borda, area, texto_n, UiTema.G3)
+	nome_n.name = "Nenhuma"
+	chip["nome"] = nome_n
+	chip["id"] = ""
+	chip["cor"] = UiTema.G3
+	chip["botao"] = _botao_segunda(c, chip.borda, id, "")
+	_seg_opcoes[id].append(chip)
+	# A dica de quando o plano B entra, centrada na linha de baixo.
+	_texto(c, UiTema.txt("second_art_hint", "ENTRA QUANDO TRAVAM O SEU JEITO"), UiTema.G2, SEG_DICA_Y, c.size.x)
+	for k in mini(opcoes.size(), SEG_LINHA_Y.size()):
+		var o: Dictionary = opcoes[k]
+		var linha := _caixa_segunda(c, Rect2(OPC_X, float(SEG_LINHA_Y[k]), OPC_LARG, SEG_ALT))
+		linha["id"] = str(o.id)
+		linha["cor"] = _cor_arte(str(o.id))
+		linha["marca"] = _quadro(linha.borda, "ui_passive_goal_pip", 7, 7, 0, 4.0, 6.0)
+		BustoMentor.rect(linha.borda, str(o.get("mentor_kind", "disciple")), int(o.get("mentor_campaign", 0)), o.get("mentor_look", null), 14.0, 1.0, 0.5)
+		# Uma linha só: retrato do mentor, o nome da arte à esquerda e "ENSINA: nome" encostado à direita (centrados na altura da opção).
+		var area_l := Rect2(0, 0, OPC_LARG, SEG_ALT)
+		var nome := UiTema.rotulo(linha.borda, str(o.name).to_upper(), linha.cor, 32.0, UiTema.y_texto(area_l), 0.0, HORIZONTAL_ALIGNMENT_LEFT)
+		UiTema.alinhar_motivo(nome, "left", "nome da 2ª arte ao lado do retrato do mentor, na linha da opção")
+		var texto_e := str(o.taught_by).to_upper()
+		var ensina := UiTema.rotulo(linha.borda, texto_e, UiTema.G3, OPC_LARG / 2.0, UiTema.y_texto(area_l), OPC_LARG / 2.0 - 6.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiTema.alinhar_motivo(ensina, "right", "quem ensina, encostado à direita na linha da opção")
+		linha["ensina"] = ensina
+		linha["nome"] = nome
+		linha["botao"] = _botao_segunda(c, linha.borda, id, str(o.id))
+		_seg_opcoes[id].append(linha)
+	_pintar_segunda(id)
+
+
+## Caixa de uma opção da 2ª arte: borda 1 px + fundo escuro (o texto dentro é claro). Devolve {borda, fundo}.
+func _caixa_segunda(c: Control, r: Rect2) -> Dictionary:
+	var borda := ColorRect.new()
+	borda.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	borda.position = r.position
+	borda.size = r.size
+	borda.set_meta("ui_fundo_escuro", true)
+	c.add_child(borda)
+	var fundo := ColorRect.new()
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fundo.position = Vector2(1, 1)
+	fundo.size = r.size - Vector2(2, 2)
+	borda.add_child(fundo)
+	return {"borda": borda, "fundo": fundo}
+
+
+func _botao_segunda(c: Control, sobre: Control, id: String, segunda: String) -> Button:
+	var botao := Button.new()
+	botao.focus_mode = Control.FOCUS_NONE
+	botao.flat = true
+	botao.position = sobre.position
+	botao.size = sobre.size
+	for e in ["normal", "hover", "pressed", "disabled", "focus"]:
+		botao.add_theme_stylebox_override(e, StyleBoxEmpty.new())
+	botao.set_meta("segunda", segunda)
+	botao.pressed.connect(func() -> void: _marcar_segunda(id, segunda))
+	c.add_child(botao)
+	return botao
 
 
 ## Quadro `q` de uma folha horizontal (cada quadro lw x lh).
@@ -301,6 +408,27 @@ func _marcar(id: String, n: int) -> void:
 		return
 
 
+## 9a2: marca a 2ª arte (ou NENHUMA) da arte principal `id`; vale para o ESCOLHER dela.
+func _marcar_segunda(id: String, segunda: String) -> void:
+	if _escolhida != "":
+		return
+	_seg[id] = segunda
+	_pintar_segunda(id)
+
+
+func _pintar_segunda(id: String) -> void:
+	for o in _seg_opcoes.get(id, []):
+		var marcada: bool = str(o.id) == str(_seg.get(id, ""))
+		(o.borda as ColorRect).color = UiTema.Y2 if marcada else UiTema.G1
+		(o.fundo as ColorRect).color = UiTema.D2.lightened(0.1) if marcada else UiTema.INK
+		(o.nome as Label).add_theme_color_override("font_color", UiTema.WHITE if marcada else o.cor)
+		if o.has("ensina"):
+			(o.ensina as Label).add_theme_color_override("font_color", UiTema.CREAM if marcada else UiTema.G3)
+		if o.has("marca"):
+			_definir_quadro(o.marca, 7, 1 if marcada else 0)
+			(o.marca as Control).modulate = Color.WHITE if marcada else Color(1, 1, 1, 0.6)
+
+
 ## Seleção clara: a marcada tem borda dourada, fundo mais claro, nome branco e a estrela cheia; as outras ficam apagadas.
 func _pintar(id: String) -> void:
 	for o in _opcoes.get(id, []):
@@ -327,7 +455,8 @@ func _texto(c: Control, texto: String, cor: Color, y: float, largura_cartao: flo
 func _escolher(id: String) -> void:
 	if _escolhida != "":
 		return
-	if not GameState.escolher_arte(id, int(_sel.get(id, 0))):
+	var segunda := str(_seg.get(id, "")) if _com_segunda else "auto"
+	if not GameState.escolher_arte(id, int(_sel.get(id, 0)), segunda):
 		return
 	_escolhida = id
 	sfx.no_aprendido()

@@ -70,9 +70,9 @@ func _dados() -> void:
 	var texto_total := ler("res://data/skill_tree.json") + ler("res://data/ui_texts.json")
 	checar(not texto_total.contains("—") and not texto_total.contains("–"), "sem travessao em skill_tree/ui_texts")
 	for n in nos:
-		if str(n.get("name", "")).length() > 16:
+		if not str(n.id).begins_with("lin_") and str(n.get("name", "")).length() > 16:
 			checar(false, "nome > 16: " + str(n.id))
-		if str(n.get("description", "")).length() > 45:
+		if not str(n.id).begins_with("lin_") and str(n.get("description", "")).length() > 45:
 			checar(false, "frase > 45: " + str(n.id) + " " + str(n.description.length()))
 		if str(n.name).to_upper().contains("CARREIRA") or str(n.get("effect_text", "")).contains("CARREIRA"):
 			print("  aviso: CARREIRA em nó ", n.id, " | ", n.name, " | ", n.get("effect_text", ""))

@@ -218,11 +218,16 @@ func _montar_cartao_adversario() -> void:
 
 
 func _atualizar_cartao(id: String, animar: bool) -> void:
+	if _cartao_adv != null:
+		_cartao_adv.atualizar_plano_b(id)  # 9a2: a linha "PLANO B: ..." segue a tática
 	if _cartao == null:
 		return
 	var bloco: Dictionary = _dados.get("passive_tactics", {}).get(id, {})
 	if not bloco.is_empty():
-		_cartao.montar(bloco, str(_dados.get("art", "")), animar)
+		# 9a2: com a 2ª arte, o bloco da tática que usa o plano B é o da passiva dela (o cartão leva o selo PLANO B).
+		var plano_b := bool(_dados.get("plan_b_tactics", {}).get(id, false))
+		_cartao.montar(bloco, str(_dados.get("plan_b_art", _dados.get("art", ""))) if plano_b else str(_dados.get("art", "")), animar, plano_b)
+
 
 
 ## 7a2: linha do AQUECIDO (chama + texto) centralizada na janela. O "+N NA CHANCE" muda com a tática; a chance mostrada já vem

@@ -49,7 +49,8 @@ func _montar_normal(r: Dictionary) -> void:
 	var xj := 320.0 - lj / 2.0
 	# 7b2: uma linha a mais para a meta da 2ª passiva ("2/3 K.O. DE EMBALO") ou, quando abre, o aviso único NOVO JEITO DE LUTAR.
 	var sp := _altura_patrocinio(r)  # 8a2: a linha PATROCÍNIO ...: +$n entra entre o Legado em jogo e o PRÓXIMO
-	var extra := _altura_passiva(r) + _altura_liga(r) + sp
+	var pb := _altura_plano_b(r)  # 9a2: a linha VENCEU NO PLANO B
+	var extra := _altura_passiva(r) + _altura_liga(r) + sp + pb
 	var corr := -roundf(extra / 2.0)  # a janela cresce para os dois lados (continua no meio)
 	var topo := (42.0 if revanche else 72.0) + corr
 	var dy := (32.0 if revanche else 0.0) + corr  # deslocamento do miolo (posições originais + dy)
@@ -74,10 +75,18 @@ func _montar_normal(r: Dictionary) -> void:
 	if str(r.get("next_name", "")) != "":
 		UiTema.rotulo_centro(painel, UiTema.txt("victory_next", "PRÓXIMO: {nome}", {"nome": str(r.next_name)}),
 			UiTema.WHITE, 320.0, 212.0 + dy + sp)
-	_bloco_passiva(r, xj, lj, 228.0 + dy + sp)
-	_bloco_liga(r, xj, lj, 228.0 + dy + sp + _altura_passiva(r))
+	if pb > 0.0:
+		var lpb := UiTema.rotulo_centro(painel, str(r.get("plan_b_win_line", "")).to_upper(), UiTema.GR3, 320.0, 228.0 + dy + sp)
+		lpb.name = "LinhaPlanoB"
+	_bloco_passiva(r, xj, lj, 228.0 + dy + sp + pb)
+	_bloco_liga(r, xj, lj, 228.0 + dy + sp + pb + _altura_passiva(r))
 	var b := botao_texto(Rect2(240, 242.0 + dy + extra, 160, 28), UiTema.txt("victory_continue", "CONTINUAR"), UiTema.WHITE, "ui_button_normal", 1, "", true)
 	b.pressed.connect(func() -> void: continuar_pedido.emit())
+
+
+## 9a2: 14 px a mais quando a vitória foi no plano B (a linha "VENCEU NO PLANO B").
+func _altura_plano_b(r: Dictionary) -> float:
+	return 14.0 if bool(r.get("plan_b", false)) and str(r.get("plan_b_win_line", "")) != "" else 0.0
 
 
 ## 8a2: 14 px a mais na janela quando o contrato está assinado e esta vitória pagou o bônus (resumo.sponsor_money).

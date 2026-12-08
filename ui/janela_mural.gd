@@ -168,10 +168,12 @@ func _cartao(e: Dictionary, x: float, y: float, primeiro: bool) -> void:
 	busto.size = Vector2(56, 60)  # o busto 28x30 em 2x
 	UiTema.ignorar(busto, "o busto fica empilhado de propósito sobre o fundo c_mural_fundo dentro do furo da moldura (3,3)")
 	moldura_t.add_child(busto)
+	if bool(e.get("teaches", false)):
+		_marca_ensina(moldura_t, str(e.get("teaches_text", "")))
 	if bool(e.sealed):
-		var selo := UiTema.textura_rect(card, "ui_mural_seal", fx + 48.0, 48)
+		var selo := UiTema.textura_rect(card, "ui_mural_seal", fx + 48.0, 2.0 if bool(e.get("teaches", false)) else 48.0)
 		selo.name = "Selo"
-		UiTema.ignorar(selo, "o selo sai da moldura de propósito, no canto de baixo à direita do retrato")
+		UiTema.ignorar(selo, "o selo sai da moldura de propósito, no canto à direita do retrato (embaixo; em cima se o retrato leva a faixa ENSINA)")
 	for i in linhas.size():
 		var l: Dictionary = linhas[i]
 		var yy := TEXTO_Y + LINHA_H * float(i)
@@ -182,6 +184,21 @@ func _cartao(e: Dictionary, x: float, y: float, primeiro: bool) -> void:
 			UiTema.rotulo(card, str(l.texto), l.cor, x0 + 12.0, yy)
 		else:
 			UiTema.rotulo_centro(card, str(l.texto), l.cor, CELULA_W / 2.0, yy)
+
+
+## 9a2: a faixa verde "ENSINA {ARTE}" na base do retrato (o selo R sobe para o canto de cima nesse retrato, para não cobrir o texto) do mentor que ensina uma 2ª arte (só com o nó lin_mentor). Quebra em 2 linhas
+## ("ENSINA" / "MUAY THAI"); o selo é o do plano B (9-slice) e cobre a largura toda da moldura (62 px: sobram 50 px dentro das margens do selo).
+func _marca_ensina(moldura_t: Control, texto: String) -> void:
+	if texto == "":
+		return
+	var linhas: Array = _quebrar(texto.to_upper(), 50.0)
+	var alt := 6.0 + 9.0 * float(linhas.size())
+	var faixa := UiTema.nine_patch(moldura_t, "ui_seal_plan_b", Rect2(0, 3.0 + 60.0 - alt, 62, alt))
+	faixa.name = "MarcaEnsina"
+	faixa.set_meta("ui_fundo_escuro", true)
+	faixa.set_meta("ui_pos", "center_h")
+	var l := UiTema.rotulo(faixa, "\n".join(PackedStringArray(linhas)), UiTema.WHITE, 6.0, 1.0, 50.0, HORIZONTAL_ALIGNMENT_CENTER, false)
+	UiTema.alinhar(l, "center_h")
 
 
 func _busto(e: Dictionary) -> Texture2D:
