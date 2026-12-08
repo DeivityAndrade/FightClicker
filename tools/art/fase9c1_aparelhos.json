@@ -1,0 +1,520 @@
+{
+	"bag_l0_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l0_hit_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l0_hit_temple.png"
+	},
+	"bag_l0_idle_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l0_idle_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l0_idle_temple.png"
+	},
+	"bag_l0_side_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l0_side_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l0_side_temple.png"
+	},
+	"bag_l1_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l1_hit_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l1_hit_temple.png"
+	},
+	"bag_l1_idle_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l1_idle_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l1_idle_temple.png"
+	},
+	"bag_l1_side_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			40,
+			76
+		],
+		"frames": 4,
+		"from": "bag_l1_side_gym",
+		"pivot": [
+			20,
+			0
+		],
+		"rel": "equipment/bag_l1_side_temple.png"
+	},
+	"grappling_dummy_l0_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			66,
+			60
+		],
+		"frames": 3,
+		"from": "grappling_dummy_l0_hit",
+		"pivot": [
+			32,
+			57
+		],
+		"rel": "equipment/grappling_dummy_l0_hit_temple.png"
+	},
+	"grappling_dummy_l0_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			66,
+			60
+		],
+		"frames": 1,
+		"from": "grappling_dummy_l0_idle",
+		"pivot": [
+			32,
+			57
+		],
+		"rel": "equipment/grappling_dummy_l0_idle_temple.png"
+	},
+	"grappling_dummy_l0_rest_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			66,
+			30
+		],
+		"frames": 1,
+		"from": "grappling_dummy_l0_rest_gym",
+		"pivot": [
+			32,
+			27
+		],
+		"rel": "equipment/grappling_dummy_l0_rest_temple.png"
+	},
+	"grappling_dummy_l1_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			66,
+			60
+		],
+		"frames": 3,
+		"from": "grappling_dummy_l1_hit",
+		"pivot": [
+			32,
+			57
+		],
+		"rel": "equipment/grappling_dummy_l1_hit_temple.png"
+	},
+	"grappling_dummy_l1_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			66,
+			60
+		],
+		"frames": 1,
+		"from": "grappling_dummy_l1_idle",
+		"pivot": [
+			32,
+			57
+		],
+		"rel": "equipment/grappling_dummy_l1_idle_temple.png"
+	},
+	"grappling_dummy_l1_rest_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			66,
+			30
+		],
+		"frames": 1,
+		"from": "grappling_dummy_l1_rest_gym",
+		"pivot": [
+			32,
+			27
+		],
+		"rel": "equipment/grappling_dummy_l1_rest_temple.png"
+	},
+	"kick_bag_l0_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			34,
+			80
+		],
+		"frames": 4,
+		"from": "kick_bag_l0_hit",
+		"pivot": [
+			17,
+			0
+		],
+		"rel": "equipment/kick_bag_l0_hit_temple.png"
+	},
+	"kick_bag_l0_idle_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			34,
+			80
+		],
+		"frames": 4,
+		"from": "kick_bag_l0_idle",
+		"pivot": [
+			17,
+			0
+		],
+		"rel": "equipment/kick_bag_l0_idle_temple.png"
+	},
+	"kick_bag_l0_rest_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			80,
+			28
+		],
+		"frames": 1,
+		"from": "kick_bag_l0_rest_gym",
+		"pivot": [
+			40,
+			25
+		],
+		"rel": "equipment/kick_bag_l0_rest_temple.png"
+	},
+	"kick_bag_l1_hit_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			34,
+			80
+		],
+		"frames": 4,
+		"from": "kick_bag_l1_hit",
+		"pivot": [
+			17,
+			0
+		],
+		"rel": "equipment/kick_bag_l1_hit_temple.png"
+	},
+	"kick_bag_l1_idle_temple": {
+		"fps": 3.0,
+		"frame_size": [
+			34,
+			80
+		],
+		"frames": 4,
+		"from": "kick_bag_l1_idle",
+		"pivot": [
+			17,
+			0
+		],
+		"rel": "equipment/kick_bag_l1_idle_temple.png"
+	},
+	"kick_bag_l1_rest_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			80,
+			28
+		],
+		"frames": 1,
+		"from": "kick_bag_l1_rest_gym",
+		"pivot": [
+			40,
+			25
+		],
+		"rel": "equipment/kick_bag_l1_rest_temple.png"
+	},
+	"rope_l0_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			18,
+			40
+		],
+		"frames": 1,
+		"from": "rope_l0_idle_gym",
+		"pivot": [
+			9,
+			0
+		],
+		"rel": "equipment/rope_l0_idle_temple.png"
+	},
+	"rope_l0_swing_back_temple": {
+		"fps": 24.0,
+		"frame_size": [
+			48,
+			80
+		],
+		"frames": 7,
+		"from": "rope_l0_swing_back_gym",
+		"pivot": [
+			22,
+			75
+		],
+		"rel": "equipment/rope_l0_swing_back_temple.png"
+	},
+	"rope_l0_swing_temple": {
+		"fps": 24.0,
+		"frame_size": [
+			48,
+			80
+		],
+		"frames": 7,
+		"from": "rope_l0_swing_gym",
+		"pivot": [
+			22,
+			75
+		],
+		"rel": "equipment/rope_l0_swing_temple.png"
+	},
+	"rope_l1_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			18,
+			40
+		],
+		"frames": 1,
+		"from": "rope_l1_idle_gym",
+		"pivot": [
+			9,
+			0
+		],
+		"rel": "equipment/rope_l1_idle_temple.png"
+	},
+	"rope_l1_swing_back_temple": {
+		"fps": 24.0,
+		"frame_size": [
+			48,
+			80
+		],
+		"frames": 7,
+		"from": "rope_l1_swing_back_gym",
+		"pivot": [
+			22,
+			75
+		],
+		"rel": "equipment/rope_l1_swing_back_temple.png"
+	},
+	"rope_l1_swing_temple": {
+		"fps": 24.0,
+		"frame_size": [
+			48,
+			80
+		],
+		"frames": 7,
+		"from": "rope_l1_swing_gym",
+		"pivot": [
+			22,
+			75
+		],
+		"rel": "equipment/rope_l1_swing_temple.png"
+	},
+	"speed_bag_l0_hit_temple": {
+		"fps": 18.0,
+		"frame_size": [
+			44,
+			84
+		],
+		"frames": 5,
+		"from": "speed_bag_l0_hit",
+		"pivot": [
+			22,
+			81
+		],
+		"rel": "equipment/speed_bag_l0_hit_temple.png"
+	},
+	"speed_bag_l0_idle_temple": {
+		"fps": 2.0,
+		"frame_size": [
+			44,
+			84
+		],
+		"frames": 2,
+		"from": "speed_bag_l0_idle",
+		"pivot": [
+			22,
+			81
+		],
+		"rel": "equipment/speed_bag_l0_idle_temple.png"
+	},
+	"speed_bag_l0_wall_swing_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			48,
+			52
+		],
+		"frames": 6,
+		"from": "speed_bag_l0_wall_swing_gym",
+		"pivot": [
+			24,
+			0
+		],
+		"rel": "equipment/speed_bag_l0_wall_swing_temple.png"
+	},
+	"speed_bag_l0_wall_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			48,
+			52
+		],
+		"frames": 1,
+		"from": "speed_bag_l0_wall_gym",
+		"pivot": [
+			24,
+			0
+		],
+		"rel": "equipment/speed_bag_l0_wall_temple.png"
+	},
+	"speed_bag_l1_hit_temple": {
+		"fps": 18.0,
+		"frame_size": [
+			44,
+			84
+		],
+		"frames": 5,
+		"from": "speed_bag_l1_hit",
+		"pivot": [
+			22,
+			81
+		],
+		"rel": "equipment/speed_bag_l1_hit_temple.png"
+	},
+	"speed_bag_l1_idle_temple": {
+		"fps": 2.0,
+		"frame_size": [
+			44,
+			84
+		],
+		"frames": 2,
+		"from": "speed_bag_l1_idle",
+		"pivot": [
+			22,
+			81
+		],
+		"rel": "equipment/speed_bag_l1_idle_temple.png"
+	},
+	"speed_bag_l1_wall_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			48,
+			52
+		],
+		"frames": 1,
+		"from": "speed_bag_l1_wall_gym",
+		"pivot": [
+			24,
+			0
+		],
+		"rel": "equipment/speed_bag_l1_wall_temple.png"
+	},
+	"treadmill_l0_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 1,
+		"from": "treadmill_l0_idle_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l0_idle_temple.png"
+	},
+	"treadmill_l0_run_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 4,
+		"from": "treadmill_l0_run_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l0_run_temple.png"
+	},
+	"treadmill_l0_side_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 1,
+		"from": "treadmill_l0_side_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l0_side_temple.png"
+	},
+	"treadmill_l1_idle_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 1,
+		"from": "treadmill_l1_idle_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l1_idle_temple.png"
+	},
+	"treadmill_l1_run_temple": {
+		"fps": 12.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 4,
+		"from": "treadmill_l1_run_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l1_run_temple.png"
+	},
+	"treadmill_l1_side_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			86,
+			42
+		],
+		"frames": 1,
+		"from": "treadmill_l1_side_gym",
+		"pivot": [
+			43,
+			41
+		],
+		"rel": "equipment/treadmill_l1_side_temple.png"
+	}
+}

@@ -1897,3 +1897,23 @@ cada hora 1x: `mockups/fase9c1_templo_hora_<hora>.png`; GIF do ciclo acelerado: 
 - **Troca de hora sem modulate:** a hora atual desenha normal; a próxima desenha por cima dentro de um nó com `clip_children =
   CLIP_CHILDREN_ONLY` cujo pai é `temple_dither_<k>` (k = 1..16, um degrau a cada 3 s). No 16 a próxima vira a atual e a máscara some.
   As duas pilhas usam o mesmo relógio de animação (quadro = floor(t · fps) mod quadros), então a cachoeira e as bandeiras não pulam.
+
+## 49. Fase 9c1 (os 6 aparelhos _temple)
+Gerador: `tools/art/make_arte_fase9c1_aparelhos.gd` (headless de uma pasta temporária, `-- <repo> [--no-assets]`). Grava
+`assets/sprites/equipment/<aparelho>_l0|l1_<quadro>_temple.png` (37 folhas) e o registro `tools/art/fase9c1_aparelhos.json`
+(formato do `fase8b2_sprites.json`: rel, frame_size, frames, fps, pivot, from). Prancha: `mockups/fase9c1_aparelhos.png`.
+- **Regra:** a mesma do complexo (fonte = versão _gym, senão a da garagem; mesma forma, quadros, pivô, fps e encaixe), mas cada cor da
+  fonte vira um **material do templo** com textura (lona com trama, corda torcida, madeira com veio, pedra com pintas, palha trançada,
+  couro) e cada aparelho ganha detalhes por cima, sem mudar a silhueta.
+- **Saco de lona curtida** (`bag_*_temple`): l0 lona crua com 2 cintas de corda e remendo de couro costurado; l1 couro curtido com 3 voltas
+  de corda, costura e medalhão de bronze. **Escadaria** (`treadmill_*_temple`): esteira de madeira da reforma com ripas de madeira velha,
+  pés de pedra e uma lousinha no lugar do painel, com riscos de giz contando degraus. **Corda de sino** (`rope_*_temple`): l0 corda
+  natural com cabos de madeira velha; l1 corda vermelha e crua torcidas, cabos de madeira nova e 2 sininhos. **Pera de couro na pedra**
+  (`speed_bag_*_temple`): laje de pedra em cima, poste de madeira velha amarrado com corda, pera de couro (l1 escuro com bronze); a de
+  parede é uma tábua com **mão-francesa** que sai do pilar direito. **Boneco de corda trançada** (`grappling_dummy_*_temple`): l0 corda
+  crua; l1 sisal com tranças cruas; os dois sentados numa esteira de palha. **Tronco enrolado** (`kick_bag_*_temple`): l0 enrolado em lona
+  crua com cintas de corda e o toco aparecendo embaixo; l1 casca escura com uma tira de lona em espiral, cintas de corda e argola de bronze.
+- **Pontos:** os do complexo. Exceção: no templo não há parede atrás da corda no gancho (296,166); sugestão de ponto `rope_hook` no templo
+  = prego no pilar esquerdo em (176,112). Os aparelhos não mudam com a hora do dia (como a gente).
+- **Placeholder / precisa de pixel artist:** é repintura da forma do complexo; a escadaria ainda tem a silhueta de esteira (degraus de
+  verdade pedem outro desenho e outra animação do lutador); o boneco e o tronco pedem textura trançada desenhada à mão.
