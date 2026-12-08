@@ -1,0 +1,97 @@
+class_name TemploData
+extends EliteData
+## Fase 9c1: conteúdo do Templo na Montanha (data/temple.json): o gerador que só existe lá (gente que sobe a serra), os 4 reforços dele,
+## a 7ª melhoria dos aparelhos, a chegada, o anúncio, os objetos do Arco 5 e a dica de 2ª arte contra o campeão mundial.
+## Reaproveita a leitura do EliteData/CentroData (geradores, melhorias, reforços). O local (locations.json) entra por fora.
+## Arquivo ausente = jogo da 9b. Campo ruim sai com aviso (mesma regra de sempre).
+
+const CAMINHO_TEMPLO := "res://data/temple.json"
+
+var chegada: Dictionary = {}  # {milestone, permanent_flag, trigger, first_line, again_group, max_seconds}
+var ciclo: Dictionary = {}  # {seconds, phases [ids]}: o céu do templo (só visual)
+var anuncio: Dictionary = {}  # {title_key, line_key, notice_title_key, notice_line_key, notice_milestone}
+var objetos: Array[Dictionary] = []  # [{id, spot, sprite, source_line, hover_key}]
+var dica_bento: Dictionary = {}  # {opponent, by_type {tipo: {art, weak}}, line_key, line_weak_key, choice_tag_key, choice_requires_milestone}
+
+
+static func carregar_templo(caminho: String = CAMINHO_TEMPLO) -> TemploData:
+	var d := TemploData.new()
+	if FileAccess.file_exists(caminho):
+		var dados: Dictionary = TrainingData._ler_json(caminho)
+		d._ler(dados)
+		if d.ativo:
+			var t := TrainingData.new()
+			t._ler_reforcos(dados.get("crew_upgrades", []))
+			d.reforcos = t.reforcos
+			d.chegada = d._dict(dados.get("arrival", null))
+			d.anuncio = d._dict(dados.get("announce", null))
+			d.ciclo = d._ler_ciclo(dados.get("day_cycle", null))
+			d.objetos = d._ler_objetos(dados.get("objects", []))
+			d.dica_bento = d._ler_dica(dados.get("bento_plan_b_tip", null))
+	return d
+
+
+func validar_templo(dados: TrainingData, academia: GymData) -> void:
+	validar_elite(dados, academia)
+	if not ativo:
+		chegada = {}
+		anuncio = {}
+		ciclo = {}
+		objetos = []
+		dica_bento = {}
+
+
+func _dict(v: Variant) -> Dictionary:
+	return (v as Dictionary).duplicate(true) if v is Dictionary else {}
+
+
+func _ler_objetos(v: Variant) -> Array[Dictionary]:
+	var r: Array[Dictionary] = []
+	if not (v is Array):
+		return r
+	var ids := {}
+	for item in v:
+		if not (item is Dictionary):
+			continue
+		var id := str(item.get("id", ""))
+		var hover := str(item.get("hover_key", ""))
+		if id == "" or ids.has(id) or hover == "":
+			push_warning("TemploData: objeto '%s' sem id/hover ou repetido: ignorado." % id)
+			continue
+		ids[id] = true
+		r.append({"id": id, "spot": str(item.get("spot", "")), "sprite": str(item.get("sprite", id)),
+			"source_line": str(item.get("source_line", "")), "hover_key": hover})
+	return r
+
+
+func _ler_dica(v: Variant) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var tabela := {}
+	var bruto = v.get("by_type", {})
+	if bruto is Dictionary:
+		for tipo in bruto:
+			var e = bruto[tipo]
+			if e is Dictionary and str(e.get("art", "")) != "":
+				tabela[str(tipo)] = {"art": str(e.art), "weak": bool(e.get("weak", false)) if typeof(e.get("weak", false)) == TYPE_BOOL else false}
+	if tabela.is_empty():
+		push_warning("TemploData: bento_plan_b_tip sem tabela: dica desligada.")
+		return {}
+	return {"opponent": str(v.get("opponent", "")), "by_type": tabela,
+		"line_key": str(v.get("line_key", "bento_tip_line")), "line_weak_key": str(v.get("line_weak_key", "bento_tip_line_weak")),
+		"choice_tag_key": str(v.get("choice_tag_key", "bento_tip_choice_tag")),
+		"choice_requires_milestone": str(v.get("choice_requires_milestone", ""))}
+
+
+func _ler_ciclo(v: Variant) -> Dictionary:
+	var fases: Array = []
+	if v is Dictionary and v.get("phases", null) is Array:
+		for f in v.phases:
+			if f is String and f != "":
+				fases.append(f)
+	if fases.is_empty():
+		fases = ["morning", "afternoon", "sunset", "night", "dawn"]
+	var seg := 600.0
+	if v is Dictionary:
+		seg = TrainingData._num(v, "seconds", 600.0, 10.0, 86400.0, "day_cycle.")
+	return {"seconds": seg, "phases": fases}

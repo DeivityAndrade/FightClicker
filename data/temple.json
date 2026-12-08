@@ -6,9 +6,9 @@
 		"move": { "id": "move_temple", "cost": 500000, "currency": "money", "requires": "world_belt" },
 		"name": "Templo na Montanha",
 		"short_name": "TEMPLO",
-		"ambience": "Pedra fria, vento na porta e uma vista que ninguém paga para ter.",
+		"ambience": "Pedra velha, vento de graça e uma vista que ninguém cobra.",
 		"move_button": "MUDAR",
-		"move_description": "Sai do complexo. Mais treino, gente subindo a serra e as histórias do Osmar."
+		"move_description": "Sobe a serra. Mais treino, mais gente e as provas das histórias do Osmar."
 	},
 	"generators": [
 		{
@@ -20,19 +20,19 @@
 			"draw_thresholds": [1, 5, 12, 25],
 			"name": "Gente que sobe a serra",
 			"short_name": "SUBIDORES",
-			"description": "Sobem 900 degraus para treinar. Descem conversando.",
-			"appears_as": "Gente de casaco e mochila, chegando pela escada de pedra e treinando no pátio"
+			"description": "A Dona Neusa subiu primeiro. E esperou você.",
+			"appears_as": "Gente comum de casaco e mochila, subindo a escada de pedra e treinando no terraço"
 		}
 	],
 	"crew_upgrades": [
 		{ "id": "climb_up_1", "generator": "temple_climbers", "need": 1, "cost": 500000000000, "mult": 2, "icon": "icon_crew_upgrade",
-		  "name": "Corrimão novo", "description": "Ninguém mais desce rolando.", "effect_text": "SUBIDORES RENDEM x2" },
+		  "name": "Corrimão do Seu Arlindo", "description": "Carteiro aposentado. Faltam sempre só 40.", "effect_text": "SUBIDORES RENDEM x2" },
 		{ "id": "climb_up_2", "generator": "temple_climbers", "need": 3, "cost": 1500000000000, "mult": 2, "icon": "icon_crew_upgrade",
-		  "name": "Garrafa de café no portão", "description": "Quem chega, esquenta. Quem esquenta, treina.", "effect_text": "SUBIDORES RENDEM x2" },
+		  "name": "Café da Jussara no portão", "description": "Serve café e corta franja. Ninguém pediu.", "effect_text": "SUBIDORES RENDEM x2" },
 		{ "id": "climb_up_3", "generator": "temple_climbers", "need": 6, "cost": 4000000000000, "mult": 2, "icon": "icon_crew_upgrade",
-		  "name": "Lanterna na trilha", "description": "Agora sobem também de madrugada.", "effect_text": "SUBIDORES RENDEM x2" },
+		  "name": "Lanterna do Cléber", "description": "Sobe no escuro. O sinal acaba no degrau 300.", "effect_text": "SUBIDORES RENDEM x2" },
 		{ "id": "climb_up_4", "generator": "temple_climbers", "need": 10, "cost": 12000000000000, "mult": 2, "icon": "icon_crew_upgrade",
-		  "name": "Alojamento", "description": "Quem sobe, fica. Quem fica, volta melhor.", "effect_text": "SUBIDORES RENDEM x2" }
+		  "name": "Alojamento do Baltazar", "description": "Veio por uma noite. Faz três anos.", "effect_text": "SUBIDORES RENDEM x2" }
 	],
 	"apparatus_upgrades": [
 		{ "apparatus": "punching_bag", "id": "bag_temple", "location": "temple", "cost": 300000000000, "multiplier": 3, "visual_level": 1,
@@ -53,8 +53,14 @@
 		"permanent_flag": "temple_reached",
 		"trigger": "temple_arrival",
 		"first_line": "cl_primeiro_templo",
+		"first_lines": ["cl_primeiro_templo", "cl_primeiro_templo_2", "cl_primeiro_templo_3"],
 		"again_group": "templo_volta",
 		"max_seconds": 15
+	},
+	"day_cycle": {
+		"_doc": "So visual (UI/UX): o ceu do templo muda aos poucos. Uma volta completa = `seconds` de sala ativa; fases em ordem, partes iguais. Nao muda nenhum numero.",
+		"seconds": 600,
+		"phases": ["morning", "afternoon", "sunset", "night", "dawn"]
 	},
 	"announce": {
 		"_doc": "Tela do cinturao mundial: na 1a vitoria da linhagem sobre o campeao mundial (marco world_belt_first gravado AGORA), belt_world_unlock vira temple_unlocked_title e belt_world_soon vira temple_unlocked_line. Save antigo que ja tem o cinturao mundial (permanent.world_belts >= 1) e nunca viu o aviso (marco temple_notice_seen ausente): aviso unico ao carregar, no padrao de aviso do jogo.",
@@ -67,12 +73,12 @@
 	"objects": [
 		{ "id": "obj_cement_sack", "spot": "temple_obj_cement_sack_spot", "sprite": "temple_obj_cement_sack",
 		  "source_line": "cl_compra_3", "hover_key": "temple_obj_cement_sack_hover" },
-		{ "id": "obj_three_pins", "spot": "temple_obj_three_pins_spot", "sprite": "temple_obj_three_pins",
-		  "source_line": "cl_primeira_derrota", "hover_key": "temple_obj_three_pins_hover" },
-		{ "id": "obj_post_marks", "spot": "temple_obj_post_marks_spot", "sprite": "temple_obj_post_marks",
-		  "source_line": "cl_arte_3", "hover_key": "temple_obj_post_marks_hover" },
-		{ "id": "obj_worn_step", "spot": "temple_obj_worn_step_spot", "sprite": "temple_obj_worn_step",
-		  "source_line": "cl_arte_4", "hover_key": "temple_obj_worn_step_hover" }
+		{ "id": "obj_suitcase", "spot": "temple_obj_suitcase_spot", "sprite": "temple_obj_suitcase",
+		  "source_line": "cl_primeira_derrota", "hover_key": "temple_obj_suitcase_hover" },
+		{ "id": "obj_post_score", "spot": "temple_obj_post_score_spot", "sprite": "temple_obj_post_score",
+		  "source_line": "cl_derrota_2", "hover_key": "temple_obj_post_score_hover" },
+		{ "id": "obj_step_sign", "spot": "temple_obj_step_sign_spot", "sprite": "temple_obj_step_sign",
+		  "source_line": "cl_arte_4", "hover_key": "temple_obj_step_sign_hover" }
 	],
 	"bento_plan_b_tip": {
 		"_doc": "Dica de 2a arte contra o campeao mundial (so texto; nenhum numero muda). Chave = tipo da passiva PRINCIPAL; art = a 2a arte que mais ajuda no motor real (fase9b_motor.gd so=opp_mun_champ, treino x0,85); weak = nenhuma 2a arte muda muito (o texto diz isso).",

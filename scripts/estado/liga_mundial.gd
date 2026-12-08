@@ -78,6 +78,7 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 	r["coach_line"] = str(falas.get("coach_line", ""))
 	r["james_line"] = str(falas.get("james_line", ""))
 	r["legend_sign"] = placa_info()
+	gs._templo.ajustar_previa(r)  # 9c1: dica de 2ª arte (plan_b_tip_line), só texto
 
 
 ## Campos extras de `info_luta` do Bento: `read_kind` (= `block_kind`, o jeito lido que a trava segurou) e `legend`.
@@ -240,6 +241,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 			gs.permanente["first_world_belt_campaign"] = gs.numero_carreira()
 		r["first_world_belt"] = gs._escola._gravar_marco("world_belt_first", {}, false)
 		r["world_belt_again"] = not r.first_world_belt
+		gs._templo.ao_vencer_bento(r)  # 9c1: TEMPLO NA MONTANHA LIBERADO (só na 1ª da linhagem)
 		if r.first_world_belt:
 			gs.disparar_gatilho("world_belt_first")
 		# a placa zera: a escola o derrubou HOJE (campanha e dia de agora)

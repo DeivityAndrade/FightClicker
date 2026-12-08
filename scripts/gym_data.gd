@@ -9,7 +9,7 @@ const CAMINHO_ARTES := "res://data/arts.json"
 
 const REGRAS: Array[String] = ["manual_click_bonus", "crew_time_bonus", "click_crit_bonus"]  # 7b1: click_crit_bonus (Muay Thai)
 const PADRAO_LOCAL := "garage"
-const REQUISITOS: Array[String] = ["belt", "regional_belt", "national_belt"]  # 8b2: "national_belt" = cinturão nacional (o do complexo)
+const REQUISITOS: Array[String] = ["belt", "regional_belt", "national_belt", "world_belt"]  # 8b2: "national_belt" = cinturão nacional (o do complexo); 9c1: "world_belt" = cinturão mundial (o do templo)
 
 var local_padrao := PADRAO_LOCAL
 var locais: Array[Dictionary] = []
@@ -124,7 +124,7 @@ func _montar_local(item: Dictionary, id: String) -> Dictionary:
 				push_warning("GymData: move.currency de '%s' deve ser 'money' (só $ nesta fase): usando 'money'." % id)
 			var req := str(bruto.get("requires", "belt"))
 			if not (req in REQUISITOS):  # 8a2: "belt" (cinturão amador) ou "regional_belt" (Cinturão do Vale)
-				push_warning("GymData: move.requires de '%s' deve ser 'belt', 'regional_belt' ou 'national_belt': usando 'belt'." % id)
+				push_warning("GymData: move.requires de '%s' deve ser 'belt', 'regional_belt', 'national_belt' ou 'world_belt': usando 'belt'." % id)
 				req = "belt"
 			var mid := str(bruto.get("id", ""))
 			mv = {"id": mid if mid != "" else "move_" + id, "cost": float(custo), "currency": "money", "requires": req}

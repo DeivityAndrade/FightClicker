@@ -21,6 +21,12 @@
 		  "name": "Complexo Pico Azul",
 		  "ambience": "Tem catraca, elevador e gente de jaleco.",
 		  "move_button": "MUDAR",
-		  "move_description": "Sai do centro. Mais treino, comissão técnica e aparelhos de laboratório." }
+		  "move_description": "Sai do centro. Mais treino, comissão técnica e aparelhos de laboratório." },
+		{ "id": "temple", "training_mult": 16.0, "apparatus_suffix": "_temple", "fight_arena": "arena_mundial",
+		  "move": { "id": "move_temple", "cost": 500000, "currency": "money", "requires": "world_belt" },
+		  "name": "Templo na Montanha",
+		  "ambience": "Pedra fria, vento na porta e uma vista que ninguém paga para ter.",
+		  "move_button": "MUDAR",
+		  "move_description": "Sai do complexo. Mais treino, gente subindo a serra e as histórias do Osmar." }
 	]
 }

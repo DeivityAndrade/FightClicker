@@ -332,15 +332,15 @@
    "source_line": "cl_compra_3"
   },
   {
-   "id": "obj_three_pins",
+   "id": "obj_suitcase",
    "source_line": "cl_primeira_derrota"
   },
   {
-   "id": "obj_post_marks",
-   "source_line": "cl_arte_3"
+   "id": "obj_post_score",
+   "source_line": "cl_derrota_2"
   },
   {
-   "id": "obj_worn_step",
+   "id": "obj_step_sign",
    "source_line": "cl_arte_4"
   }
  ],
