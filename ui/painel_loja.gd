@@ -1066,6 +1066,15 @@ func _nome_que_cabe(nome: String, largura: float) -> String:
 		if not (p in ["DE", "DA", "DO", "DAS", "DOS"]):
 			palavras.append(p)
 	var curto := " ".join(palavras)
+	if palavras.size() > 2 and UiTema.largura_visivel(curto) > largura - 4.0:
+		# 9c1: nome de 3+ palavras que não cabe com folga: tira as últimas palavras inteiras (e a preposição que sobrar), não o meio da palavra
+		var p2: Array = palavras.duplicate()
+		while p2.size() > 2 and UiTema.largura_visivel(" ".join(p2)) > largura - 4.0:
+			p2.pop_back()
+		while p2.size() > 1 and str(p2[-1]) in ["NA", "NO", "EM", "COM", "PARA", "E"]:
+			p2.pop_back()
+		if UiTema.largura_visivel(" ".join(p2)) <= largura - 4.0:
+			return " ".join(p2)
 	while UiTema.largura_visivel(curto) > largura and curto.length() > 3:
 		curto = curto.left(curto.length() - 1).strip_edges()
 		if UiTema.largura_visivel(curto + ".") <= largura:

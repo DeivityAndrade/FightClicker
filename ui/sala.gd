@@ -39,6 +39,8 @@ signal osmar_convite
 
 ## Ronda: o capuz no prego foi clicado (a sala só avisa; o Fluxo abre a tela da Ronda).
 signal capuz_clicado
+## 9c1: o templo abriu (1ª tela da chegada): a Garagem esconde o HUD por ~1,5 s para a vista aparecer inteira.
+signal vista_do_templo
 
 var sfx: Sfx
 var _area := area()  # 6d2: a sala ocupa a tela (manifest.room_rect = 0,18,640,312)
@@ -53,6 +55,9 @@ var _corrente: Corrente
 var _seta: Seta
 var _lampada: AnimSprite
 var _bg: Sprite2D  # garage_bg ou gym_bg (Fase 5)
+var _cenario: CenarioTemplo  # 9c1: o templo em camadas por hora (no lugar do _bg)
+var _gente_serra: Dictionary = {}  # 9c1: reforço (climb_up_N) -> {sprite, sombra, visivel}
+var _fios_parede: Array[ColorRect] = []  # 9c1: os fios que seguram o mural e o cartaz do James na viga
 var _bg_nome := ""
 var _tubos: Array[AnimSprite] = []  # tubos da academia (a luz da garagem é a lâmpada)
 var _pera: AnimSprite  # speed_bag: na parede (descanso) ou em pé no centro (foco)
@@ -204,6 +209,7 @@ func _ready() -> void:
 	GameState.melhoria_comprada.connect(_ao_melhorar)
 	GameState.gerador_mudou.connect(_ao_gerador)
 	GameState.gerador_pago_mudou.connect(_ao_gerador_pago)
+	GameState.reforco_comprado.connect(func(_id: String) -> void: _atualizar_pessoas(true))  # 9c1: a gente da serra chega com o reforço
 	GameState.luva_mudou.connect(_ao_luva)
 	GameState.carreira_mudou.connect(_ao_carreira)
 	GameState.auto_socou.connect(_ao_auto_socou)
@@ -252,6 +258,9 @@ func _montar() -> void:
 
 	_bg = _novo_estatico("garage_bg", -100)
 	_bg_nome = "garage_bg"
+	_cenario = CenarioTemplo.new()  # 9c1: só aparece no templo; o resto da sala (aparelhos, gente, Osmar) é o mesmo
+	_mundo.add_child(_cenario)
+	_cenario.ativar(false)
 	# Metrônomo na prateleira do fundo: depois do fundo e antes das pessoas (nada passa na frente dele).
 	_metronomo = _novo_anim("metronome_l1", "", -60)
 	_metronomo.position = UiTema.pos("metronome_l1")
@@ -317,6 +326,7 @@ func _montar() -> void:
 				sombra.texture = null  # 8b2: a Comissão é uma área de parede (bancada e TV), sem sombra de gente no chão
 			lista.append({"sprite": sp, "sombra": sombra, "visivel": false})
 		_pessoas[gid] = lista
+	_montar_gente_serra()
 
 	for i in POOL_FX:
 		_fx_impacto.append(_novo_fx("fx_impact"))
@@ -372,6 +382,8 @@ func _novo_fx(nome: String) -> AnimSprite:
 
 func _aplicar_layout() -> void:
 	_aplicar_local()
+	if _metronomo != null and _metronomo.visible:
+		_metronomo.position = _pos_metronomo()
 	var foco := _foco()
 	var nb := GameState.nivel_visual(SACO)
 	var nr := GameState.nivel_visual(CORDA)
@@ -461,6 +473,20 @@ func _pose_repouso() -> void:
 	_sombra_lutador.z_index = _lutador.z_index - 1
 
 
+## 9c1: complexo e templo dividem os itens de parede do centro (o templo tem pontos próprios `temple_*` no layout).
+func _local_alto() -> bool:
+	return GameState.local_id == "elite" or GameState.local_id == "temple"
+
+
+## 9c1: o ponto de parede do local atual: no templo, `temple_<chave sem prefixo>` se existir; senão o da chave dada.
+func _ponto_parede(chave: String, chave_templo: String) -> Array:
+	var lay: Dictionary = UiTema.manifest().get("layout", {})
+	if GameState.local_id == "temple" and lay.has(chave_templo):
+		return lay[chave_templo]
+	var p = lay.get(chave, [])
+	return p if p is Array else []
+
+
 ## Nome do sprite com o sufixo do local (academia: "_gym", se existir no manifest).
 func _n(base: String) -> String:
 	return UiTema.com_local(base)
@@ -474,6 +500,10 @@ func _aplicar_local() -> void:
 		_bg_nome = nome
 		_bg.texture = UiTema.textura(nome)
 		_bg.position = UiTema.pos(nome)
+	var templo := GameState.no_templo()  # 9c1: o templo tem cenário próprio (camadas por hora), sem lâmpada nem tubo
+	if templo != _cenario.visible:
+		_cenario.ativar(templo)
+	_bg.visible = not templo
 	var tubos := str(info.get("light", "lamp")) == "gym_tube"
 	_lampada.visible = not tubos and not bool(info.get("no_lamp", false))  # 8a2: no centro o fundo já tem os painéis de LED (sem lâmpada)
 	for t in _tubos:
@@ -519,7 +549,39 @@ func _aplicar_arte(id: String, foco: String) -> void:
 		a.parar(0)
 
 
+## 9c1: a gente que sobe a serra: a Dona Neusa é a 1ª unidade (people do gerador); cada reforço comprado põe a pessoa dele (crew_people).
+func _montar_gente_serra() -> void:
+	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("temple_climbers", {})
+	var mapa: Dictionary = info.get("crew_people", {})
+	for rid in mapa:
+		var nome := str(mapa[rid])
+		if UiTema.sprite(nome).is_empty():
+			continue
+		var sp := _novo_anim(nome, "", 0)
+		sp.position = UiTema.pos(nome)
+		sp.z_index = int(sp.position.y)
+		sp.tocar([0, 1, 2, 3], float(UiTema.sprite(nome).get("fps", 5.0)), true)
+		var sombra := Sprite2D.new()
+		sombra.texture = UiTema.textura("floor_shadow")
+		sombra.position = sp.position + Vector2(0, -1)
+		sombra.z_index = sp.z_index - 1
+		_mundo.add_child(sombra)
+		sp.visible = false
+		sombra.visible = false
+		_gente_serra[str(rid)] = {"sprite": sp, "sombra": sombra, "visivel": false}
+
+
 func _atualizar_pessoas(animar: bool) -> void:
+	for rid in _gente_serra:
+		var dg: Dictionary = _gente_serra[rid]
+		var deve := GameState.no_templo() and str(rid) in GameState.reforcos_comprados
+		if deve == dg.visivel:
+			continue
+		dg.visivel = deve
+		dg.sprite.visible = deve
+		dg.sombra.visible = deve
+		if deve and animar:
+			_entrada_pessoa(dg.sprite)
 	for gid in _pessoas:
 		var n := GameState.pessoas_desenhadas(gid)
 		var lista: Array = _pessoas[gid]
@@ -820,7 +882,16 @@ func _aplicar_metronomo() -> void:
 	if nivel <= 0:
 		return
 	_metronomo.definir("metronome_l%d" % clampi(nivel, 1, 3))  # acima de 3 níveis no data/: usa o l3
-	_metronomo.position = UiTema.pos("metronome_l1")
+	_metronomo.position = _pos_metronomo()
+
+
+## 9c1: o metrônomo mora na prateleira do fundo; no templo (sem parede) fica em cima do parapeito, ao lado do pilar direito.
+func _pos_metronomo() -> Vector2:
+	if GameState.local_id == "temple":
+		var p: Array = UiTema.manifest().get("by_data_id", {}).get("temple", {}).get("metronome", {}).get("pos", [])
+		if p.size() == 2:
+			return Vector2(float(p[0]), float(p[1]))
+	return UiTema.pos("metronome_l1")
 
 
 func _ao_metronomo(nivel: int) -> void:
@@ -1324,8 +1395,8 @@ func _ao_carreira() -> void:
 
 ## Luz da sala: lâmpada da garagem (crítico: balança; de vez em quando pisca) ou tubo da direita da academia (falha).
 func _piscar_luz(forte: bool) -> void:
-	if GameState.local_id == "center" or GameState.local_id == "elite":
-		return  # 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita); 8b2: o complexo também não
+	if GameState.local_id == "center" or GameState.local_id == "elite" or GameState.local_id == "temple":
+		return  # 9c1: o templo tem os lampiões do cenário. 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita); 8b2: o complexo também não
 	if GameState.local_id != "gym" or _tubos.is_empty():
 		if not _lampada.esta_tocando():
 			_lampada.tocar([1, 0, 1, 0] if forte else [2, 0], 10.0 if forte else 12.0)
@@ -1353,6 +1424,10 @@ func _ao_local(local: String) -> void:
 	if antes == "center" and local == "elite" and GameState.cena_sala == "":  # 8b2: o complexo também não tem cena: corte seco, o letreiro e o crachá
 		_festa_academia("move_arrived_elite", "BEM-VINDO AO COMPLEXO PICO AZUL!")
 		_mostrar_cracha()
+		return
+	if antes == "elite" and local == "temple" and GameState.cena_sala == "":  # 9c1: o templo também não tem cena: corte seco, a vista e o letreiro
+		vista_do_templo.emit()
+		_festa_academia("move_arrived_temple", "900 DEGRAUS. BEM-VINDO!")
 		return
 	if antes != "gym" and local == "gym" and GameState.cena_sala == "":  # 6c1: a cena da 1ª chegada já é a festa da academia
 		_chegada_pendente = true
@@ -2002,7 +2077,7 @@ func _atualizar_mural() -> void:
 	_mural.position = Vector2(float(spot[0]), float(spot[1]))
 	_mural.parar(quadro)
 	var cr: Array = info.get("click_rect", [spot[0], spot[1], 54, 22])
-	_mural_rect = Rect2(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3]))
+	_mural_rect = Rect2(float(spot[0]), float(spot[1]), float(cr[2]), float(cr[3]))  # 9c1: o canto é o do ponto do local (o templo tem o mural na viga)
 
 
 ## Ronda: ficha do recorte do local atual no manifest (sprite_by_level / zoom_by_level).
@@ -2010,6 +2085,8 @@ func _info_recorte() -> Dictionary:
 	var chave := "clipping_spot_info"
 	if GameState.local_id == "gym":
 		chave = "gym_clipping_spot_info"
+	elif GameState.local_id == "temple":
+		chave = "temple_clipping_black_cat_spot_info"  # 9c1: sprites do centro, ponto e click_rect do pilar esquerdo
 	elif GameState.local_id == "center" or GameState.local_id == "elite":
 		chave = "center_clipping_black_cat_spot_info"  # 8b2: o complexo usa os sprites e os pontos do centro (mesma parede lisa)
 	var d = UiTema.manifest().get("layout", {}).get(chave, {})
@@ -2131,9 +2208,9 @@ func _atualizar_cartaz_nac() -> void:
 		return
 	var lay: Dictionary = UiTema.manifest().get("layout", {})
 	var info: Dictionary = lay.get("center_league_poster_spot_info", {})
-	var spot: Array = lay.get("center_league_poster_spot", [])
+	var spot: Array = _ponto_parede("center_league_poster_spot", "temple_league_poster_spot")
 	var nome := str(info.get("sprite", "wall_poster_league_national_center"))
-	var ver := (GameState.local_id == str(info.get("location", "center")) or GameState.local_id == "elite") and GameState.marco(str(info.get("requires_milestone", "national_league_opened"))) 		and not ("wall_objects" in _cena_oculta) and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	var ver := (GameState.local_id == str(info.get("location", "center")) or _local_alto()) and GameState.marco(str(info.get("requires_milestone", "national_league_opened"))) 		and not ("wall_objects" in _cena_oculta) and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
 	_cartaz_n.visible = ver
 	if not ver:
 		_cartaz_n_rect = Rect2()
@@ -2217,9 +2294,9 @@ func _atualizar_clipvale() -> void:
 	if _clipvale == null:
 		return
 	var info: Dictionary = UiTema.manifest().get("layout", {}).get("center_clipping_spot_info", {})
-	var spot: Array = UiTema.manifest().get("layout", {}).get("center_clipping_spot", [])
+	var spot: Array = _ponto_parede("center_clipping_spot", "temple_clipping_spot")
 	var nome := str(info.get("sprite", "wall_clipping_regional_framed"))
-	var ver := (GameState.local_id == "center" or GameState.local_id == "elite") and not GameState.recorte_do_vale().is_empty() and not ("wall_objects" in _cena_oculta) 		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
+	var ver := (GameState.local_id == "center" or _local_alto()) and not GameState.recorte_do_vale().is_empty() and not ("wall_objects" in _cena_oculta) 		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
 	_clipvale.visible = ver
 	if not ver:
 		_clipvale_rect = Rect2()
@@ -2261,9 +2338,9 @@ func _atualizar_assinado() -> void:
 		return
 	var lay: Dictionary = UiTema.manifest().get("layout", {})
 	var info: Dictionary = lay.get("elite_james_poster_spot_info", {})
-	var spot: Array = lay.get("elite_james_poster_spot", [])
+	var spot: Array = _ponto_parede("elite_james_poster_spot", "temple_james_poster_spot")
 	var nome := str(info.get("sprite", "wall_poster_james_signed_elite"))
-	var ver := GameState.local_id == "elite" and GameState.james_respeita() and not ("wall_objects" in _cena_oculta) \
+	var ver := _local_alto() and GameState.james_respeita() and not ("wall_objects" in _cena_oculta) \
 		and spot.size() == 2 and not UiTema.sprite(nome).is_empty()
 	_assinado.visible = ver
 	if not ver:
@@ -2395,6 +2472,8 @@ func _atualizar_recortes_beco() -> void:
 		chave = "gym_alley_clipping_spot"
 	elif GameState.local_id == "center":
 		chave = "center_alley_clipping_spot"
+	elif GameState.local_id == "temple":
+		chave = "temple_alley_clipping_spot"  # 9c1: no alto da ruína, à esquerda do arco
 	elif GameState.local_id == "elite":
 		chave = "elite_alley_clipping_spot"  # 8b2: pontos próprios (os do centro caem atrás do cartaz do James)
 	var lay: Dictionary = UiTema.manifest().get("layout", {})
@@ -2425,6 +2504,34 @@ func _atualizar_recortes_beco() -> void:
 		_beco_texto = str(info.get("object_text_by_id", {}).get(id, ""))
 
 
+## 9c1: no templo o mural e o cartaz do James assinado ficam pendurados na viga por dois fios (o templo não tem parede).
+func _atualizar_fios() -> void:
+	var itens: Array = []
+	if GameState.local_id == "temple":
+		if _mural != null and _mural.visible:
+			itens.append(_mural_rect)
+		if _assinado != null and _assinado.visible:
+			itens.append(_assinado_rect)
+	var n := 0
+	for r in itens:
+		for x in [r.position.x + 4.0, r.end.x - 5.0]:
+			if n >= _fios_parede.size():
+				var c := ColorRect.new()
+				c.color = BR0
+				c.z_index = -34
+				c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				c.set_meta("ui_align_ignore", "fio do mural na viga do templo: acompanha a posição dele")
+				_mundo.add_child(c)
+				_fios_parede.append(c)
+			var f: ColorRect = _fios_parede[n]
+			f.position = Vector2(roundf(x), 33.0)
+			f.size = Vector2(1.0, maxf(1.0, r.position.y - 33.0))
+			f.visible = true
+			n += 1
+	for i in range(n, _fios_parede.size()):
+		_fios_parede[i].visible = false
+
+
 func _atualizar_parede() -> void:
 	_atualizar_recortes_beco()
 	_atualizar_capuz()
@@ -2435,6 +2542,7 @@ func _atualizar_parede() -> void:
 	_atualizar_envelope()
 	_atualizar_mural()
 	_atualizar_recorte()
+	_atualizar_fios()
 	if _parede.is_empty():
 		return
 	var garagem := GameState.local_id == "garage" and not ("wall_objects" in _cena_oculta)
@@ -2450,7 +2558,7 @@ func _atualizar_parede() -> void:
 			if not foto.is_empty():
 				var fp: Array = foto.spot
 				s.position = Vector2(float(fp[0]), float(fp[1]))
-				s.parar(1 if (bool(foto.get("tilted", true)) or GameState.local_id == "center" or GameState.local_id == "elite") else 0)  # 8a2: no centro ela está sempre torta, de propósito
+				s.parar(1 if (bool(foto.get("tilted", true)) or GameState.local_id == "center" or _local_alto()) else 0)  # 8a2: no centro ela está sempre torta, de propósito
 			continue
 		match k:
 			"notice_debt":
@@ -2472,6 +2580,9 @@ func _texto_parede(p: Vector2) -> String:
 	var staff := _texto_comissao(p)
 	if staff != "":
 		return staff
+	var objeto := _texto_objeto_templo(p)  # 9c1: os 4 objetos do Osmar no templo
+	if objeto != "":
+		return objeto
 	if _cartaz_n != null and _cartaz_n.visible and _cartaz_n_rect.has_point(p):
 		return GameState.texto_ui("national_poster_hover", "CONVITE: LIGA NACIONAL")  # 8b1
 	if _cartaz != null and _cartaz.visible and _cartaz_rect.has_point(p):
@@ -2530,6 +2641,18 @@ func _texto_parede(p: Vector2) -> String:
 				return d.texto_objeto("team_photo")
 			"school_symbol":
 				return d.texto_objeto("garage_saved_seal", "title")
+	return ""
+
+
+## 9c1: hover dos objetos do Osmar no templo (só texto, sem clique). A área vem do manifest (hover_rect da folha do objeto).
+func _texto_objeto_templo(p: Vector2) -> String:
+	if not GameState.no_templo():
+		return ""
+	for o in GameState.objetos_do_templo():
+		var info: Dictionary = UiTema.sprite(str(o.sprite) + "_afternoon")
+		var r: Array = info.get("hover_rect", [])
+		if r.size() == 4 and Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])).has_point(p):
+			return str(o.hover)
 	return ""
 
 

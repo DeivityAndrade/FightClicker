@@ -269,6 +269,8 @@ func _montar_fala() -> void:
 	GameState.fala_pedida.connect(_ao_fala_pedida)
 	GameState.fala_cancelada.connect(func(id: String) -> void: _balao.cancelar(id))
 	_balao.falando.connect(_sala.definir_falando)
+	_balao.fechou.connect(_ao_balao_do_templo)  # 9c1: os 3 balões da 1ª chegada ao templo tocam em sequência
+	_sala.vista_do_templo.connect(_vista_do_templo)
 	# 7a2: o balão do convite do Osmar (IR). O Osmar com o balão aberto também vale como IR.
 	_convite = BalaoConvite.new()
 	add_child(_convite)
@@ -285,6 +287,37 @@ func _montar_fala() -> void:
 	cena_ui.alvos = [_hud, _esq, _prox, _dir, _barra, _botao_mapa, _faixa, $FaixaAssistido]
 	add_child(cena_ui)
 	_cena_ui = cena_ui
+
+
+## 9c1: chegada ao templo: a interface some por ~1,5 s e volta num fade; a vista (sem texto por cima) é a primeira coisa da tela.
+## Só na 1ª chegada da linhagem (a fala `cl_primeiro_templo` ainda não foi vista).
+func _vista_do_templo() -> void:
+	if bool(GameState.escola.get("lines_seen", {}).has("cl_primeiro_templo")) or cena_forcada:
+		return
+	var alvos: Array = [_hud, _esq, _prox, _dir, _barra, _botao_mapa, _faixa]
+	for a in alvos:
+		if a != null:
+			a.modulate.a = 0.0
+	var tw := create_tween().set_parallel(true)
+	for a in alvos:
+		if a != null:
+			tw.tween_property(a, "modulate:a", 1.0, 0.45).set_delay(1.5)
+
+
+## 9c1: um dos 3 balões da 1ª chegada ao templo fechou: abre o próximo (ids em `chegada_do_templo().first_lines`; só o 1º sai pelo gatilho).
+func _ao_balao_do_templo(id_: String, _quem: String) -> void:
+	if GameState.local_id != "temple" or _fluxo.ocupado():
+		return
+	var ids: Array = GameState.chegada_do_templo().get("first_lines", [])
+	var i := ids.find(id_)
+	if i < 0 or i + 1 >= ids.size():
+		return
+	var proximo := str(ids[i + 1])
+	var texto: String = GameState.dialogos.texto_balao(GameState.dialogos.linha(proximo))
+	var faixa_y := -1.0
+	if _faixa != null and _faixa.visible:
+		faixa_y = _faixa.position.y + _faixa.size.y
+	_balao.mostrar(proximo, "coach", texto, _sala.ponto_cabeca("coach"), faixa_y, _sala.cabecas_a_evitar("coach"))
 
 
 ## O GameState pediu uma fala: o balão nasce preso à cabeça de quem fala (nunca cobre o alvo; sem espaço, a fala some).

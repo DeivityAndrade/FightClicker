@@ -57,6 +57,11 @@ func montar(d: Dictionary) -> void:
 	var y_placa := y + 4.0
 	if not placa_linhas.is_empty():
 		y += 4.0 + float(placa_linhas.size()) * PASSO
+	# 9c1: contra o Bento, a dica de qual 2ª arte ajuda mais (só texto; some se a 2ª arte certa já está na carreira)
+	var dica_linhas: Array[String] = _quebrar(str(d.get("plan_b_tip_line", "")).to_upper(), INTERIOR)
+	var y_dica := y + 4.0
+	if not dica_linhas.is_empty():
+		y += 4.0 + float(dica_linhas.size()) * PASSO
 	y += 7.0  # 5 de margem + 2 da sombra do c_cartao
 	_altura = y
 	size = Vector2(LARG, _altura)
@@ -88,6 +93,9 @@ func montar(d: Dictionary) -> void:
 	if not placa_linhas.is_empty():
 		placa_rotulo = _texto(placa_linhas, UiTema.Y1, y_placa)
 		placa_rotulo.name = "LinhaPlaca"
+	if not dica_linhas.is_empty():
+		var dica_rotulo := _texto(dica_linhas, UiTema.GR3, y_dica)
+		dica_rotulo.name = "LinhaDicaBento"
 
 
 func _tem_plano_b() -> bool:

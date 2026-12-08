@@ -196,7 +196,8 @@ func _chegada() -> void:
 	au._exigir(au.gs.cena_sala == "", au._estado, "a chegada ao complexo não toca cena")
 	au._exigir(au.gs.marco("elite_arrival"), au._estado, "o marco elite_arrival foi gravado")
 	au._exigir(au.gs.dinheiro >= 149999.0 and au.gs.dinheiro <= 150001.0, au._estado, "pagou $100.000 (sobra %s)" % str(au.gs.dinheiro))
-	au._exigir(au._botao_mudar() == null, au._estado, "depois da chegada o cartão da mudança some")
+	var bm: Button = au._botao_mudar()
+	au._exigir(bm == null or bm.disabled, au._estado, "depois da chegada o cartão da mudança some ou fica apagado (9c1: o próximo local é o templo, ainda trancado)")
 	var sala := _sala()
 	au._exigir(sala._cracha != null and sala._cracha.visible, au._estado, "o crachá da chegada aparece")
 	if sala._cracha != null:

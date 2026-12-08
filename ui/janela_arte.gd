@@ -266,7 +266,15 @@ func _montar_segunda(c: Control, id: String) -> void:
 	chip["botao"] = _botao_segunda(c, chip.borda, id, "")
 	_seg_opcoes[id].append(chip)
 	# A dica de quando o plano B entra, centrada na linha de baixo.
-	_texto(c, UiTema.txt("second_art_hint", "ENTRA QUANDO TRAVAM O SEU JEITO"), UiTema.G2, SEG_DICA_Y, c.size.x)
+	# 9c1: o cartão cuja 2ª arte ajuda contra o Bento troca a dica genérica pela etiqueta "CONTRA O POSTE: {ARTE}" (só texto; não marca nada)
+	var etiqueta := ""
+	for o in opcoes:
+		if bool(o.get("bento_tip", false)) and str(o.get("bento_tip_tag", "")) != "":
+			etiqueta = "%s: %s" % [str(o.bento_tip_tag), str(o.name)]
+	if etiqueta != "":
+		_texto(c, etiqueta.to_upper(), UiTema.Y1, SEG_DICA_Y, c.size.x)
+	else:
+		_texto(c, UiTema.txt("second_art_hint", "ENTRA QUANDO TRAVAM O SEU JEITO"), UiTema.G2, SEG_DICA_Y, c.size.x)
 	for k in mini(opcoes.size(), SEG_LINHA_Y.size()):
 		var o: Dictionary = opcoes[k]
 		var linha := _caixa_segunda(c, Rect2(OPC_X, float(SEG_LINHA_Y[k]), OPC_LARG, SEG_ALT))

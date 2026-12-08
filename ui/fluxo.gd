@@ -711,6 +711,24 @@ func _checar_pendencias() -> void:
 	if janela == null and not tela.visible and GameState.escolha_arte_pendente():
 		abrir_escolha_arte()  # fechou o jogo sem escolher a arte: a janela abre de novo antes de tudo
 	_checar_dia()  # fechou o jogo no dia da luta: abre direto na prévia do dia
+	_checar_aviso_templo()
+
+
+## 9c1: o aviso único do save antigo com o cinturão mundial. Nunca por cima de luta, cena, fala, minigame, Ronda ou janela.
+func _checar_aviso_templo() -> void:
+	if ocupado() or GameState.cena_sala != "" or GameState.sucessao_estado() != "none" or GameState.tem_balao() 			or GameState.acoes_bloqueadas() or GameState.menu_aberto:
+		return
+	var a: Dictionary = GameState.aviso_templo()
+	if a.is_empty():
+		return
+	var j := JanelaAvisoTemplo.new()
+	_abrir(j)
+	Dica.limpar()
+	j.abrir_com(a)
+	j.fechou.connect(func() -> void:
+		GameState.aviso_templo_visto()
+		if janela == j:
+			_fechar())
 
 
 # --- Janelas ---
