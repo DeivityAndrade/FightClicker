@@ -124,18 +124,27 @@ func objetos() -> Array:
 
 
 # ---------------------------------------------------------------- ciclo do dia (só visual)
-## O céu do templo: {phase (id), index, fraction (0..1 dentro da fase), cycle (0..1 na volta toda), seconds}. Anda com o relógio da
-## campanha (só conta com a sala ativa). Não muda nenhum número do jogo.
+## O céu do templo (só visual): {phase (fase mostrada), next_phase, step (0 = parado na fase; 1..steps = degrau da troca em dither,
+## `steps` = a próxima já cobre tudo), steps, index, fraction (0..1 dentro da parte), cycle (0..1 na volta), seconds}. A volta começa na
+## `start_phase` (tarde) no 0 s da campanha e anda com `segundos_campanha` (só conta com a sala ativa). Não muda nenhum número do jogo.
 func ciclo_do_dia() -> Dictionary:
 	if not gs.templo.ativo:
 		return {}
 	var c: Dictionary = gs.templo.ciclo
 	var fases: Array = c.phases
+	var n := fases.size()
 	var seg: float = c.seconds
+	var parte := seg / float(n)
 	var volta := fposmod(gs.segundos_campanha, seg) / seg
-	var pos := volta * fases.size()
-	var i := mini(int(floor(pos)), fases.size() - 1)
-	return {"phase": str(fases[i]), "index": i, "fraction": pos - float(i), "cycle": volta, "seconds": seg}
+	var pos := volta * n
+	var k := mini(int(floor(pos)), n - 1)
+	var dentro := (pos - float(k)) * parte  # segundos dentro da parte
+	var i := (k + maxi(0, fases.find(str(c.start_phase)))) % n
+	var step := 0
+	if dentro >= float(c.hold_seconds):
+		step = clampi(int(floor((dentro - float(c.hold_seconds)) / float(c.step_seconds))) + 1, 1, int(c.steps))
+	return {"phase": str(fases[i]), "next_phase": str(fases[(i + 1) % n]), "step": step, "steps": int(c.steps), "index": i,
+		"fraction": pos - float(k), "cycle": volta, "seconds": seg}
 
 
 # ---------------------------------------------------------------- dica de 2ª arte contra o Bento (só texto)

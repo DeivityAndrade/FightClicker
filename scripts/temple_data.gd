@@ -90,8 +90,14 @@ func _ler_ciclo(v: Variant) -> Dictionary:
 			if f is String and f != "":
 				fases.append(f)
 	if fases.is_empty():
-		fases = ["morning", "afternoon", "sunset", "night", "dawn"]
-	var seg := 600.0
+		fases = ["dawn", "morning", "noon", "afternoon", "sunset", "night"]
+	var c := {"seconds": 720.0, "phases": fases, "start_phase": "afternoon", "hold_seconds": 72.0, "steps": 16, "step_seconds": 3.0}
 	if v is Dictionary:
-		seg = TrainingData._num(v, "seconds", 600.0, 10.0, 86400.0, "day_cycle.")
-	return {"seconds": seg, "phases": fases}
+		c.seconds = TrainingData._num(v, "seconds", 720.0, 10.0, 86400.0, "day_cycle.")
+		c.hold_seconds = TrainingData._num(v, "hold_seconds", 72.0, 0.0, 86400.0, "day_cycle.")
+		c.steps = int(TrainingData._num(v, "steps", 16.0, 1.0, 256.0, "day_cycle."))
+		c.step_seconds = TrainingData._num(v, "step_seconds", 3.0, 0.1, 3600.0, "day_cycle.")
+		c.start_phase = str(v.get("start_phase", "afternoon"))
+	if not (c.start_phase in fases):
+		c.start_phase = fases[0]
+	return c

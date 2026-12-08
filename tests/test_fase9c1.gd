@@ -428,18 +428,28 @@ func _teste_sem_capuz_no_templo() -> void:
 
 func _teste_ciclo_do_dia() -> void:
 	var gs := _no_templo("f9c1_ciclo")
-	var fases: Array = gs.templo.ciclo.phases
-	var seg: float = gs.templo.ciclo.seconds
+	checar_igual(gs.templo.ciclo.phases, ["dawn", "morning", "noon", "afternoon", "sunset", "night"], "6 fases na ordem da arte")
+	checar_igual(float(gs.templo.ciclo.seconds), 720.0, "volta de 720 s")
 	gs.segundos_campanha = 0.0
 	var c0: Dictionary = gs.ciclo_do_dia()
-	checar(c0.phase == fases[0] and c0.index == 0 and absf(float(c0.cycle)) < 1.0e-9, "ciclo comeca na manha")
-	gs.segundos_campanha = seg * 0.5
+	checar(c0.phase == "afternoon" and c0.next_phase == "sunset" and c0.step == 0, "o templo abre na tarde, parado")
+	gs.segundos_campanha = 71.9
+	checar_igual(int(gs.ciclo_do_dia().step), 0, "72 s parado")
+	gs.segundos_campanha = 72.0
+	checar_igual(int(gs.ciclo_do_dia().step), 1, "a troca comeca no degrau 1")
+	gs.segundos_campanha = 75.0
+	checar_igual(int(gs.ciclo_do_dia().step), 2, "3 s por degrau")
+	gs.segundos_campanha = 119.9
+	checar_igual(int(gs.ciclo_do_dia().step), 16, "ultimo degrau = 16")
+	gs.segundos_campanha = 120.0
 	var c1: Dictionary = gs.ciclo_do_dia()
-	checar(int(c1.index) == int(floor(0.5 * fases.size())) and float(c1.cycle) == 0.5, "meio da volta")
-	gs.segundos_campanha = seg * 3.25
+	checar(c1.phase == "sunset" and c1.step == 0, "depois de 120 s: por do sol, parado")
+	gs.segundos_campanha = 600.0
+	checar_igual(str(gs.ciclo_do_dia().phase), "noon", "6a parte (a partir da tarde): meio-dia")
+	gs.segundos_campanha = 720.0 * 3.25
 	checar(absf(float(gs.ciclo_do_dia().cycle) - 0.25) < 1.0e-9, "a volta recomeca")
 	var antes: float = gs.mult_local()
-	gs.segundos_campanha = seg * 0.9
+	gs.segundos_campanha = 720.0 * 0.9
 	checar_igual(gs.mult_local(), antes, "o ciclo nao muda nenhum numero")
 	_liberar(gs)
 

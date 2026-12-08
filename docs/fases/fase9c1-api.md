@@ -19,7 +19,7 @@ Tudo em `GameState` (repasses de `scripts/estado/templo.gd`). Textos de rascunho
 
 ## Objetos e ciclo do dia
 - `objetos_do_templo()` -> `[{id, spot, sprite, hover, source_line}]` (só no templo). `spot` é o nome do ponto no manifest (`temple_obj_<id>_spot`), `hover` de 1 linha. Sem clique e sem prêmio.
-- `ciclo_do_dia()` -> `{phase ("morning"|"afternoon"|"sunset"|"night"|"dawn"), index, fraction (0..1 dentro da fase), cycle (0..1 na volta), seconds}`; `{}` sem o templo. Anda com o relógio da campanha (para quando a sala não está ativa). Uma volta = 600 s (`temple.json -> day_cycle.seconds`). Só visual.
+- `ciclo_do_dia()` -> `{phase ("morning"|"afternoon"|"sunset"|"night"|"dawn"), index, fraction (0..1 dentro da fase), cycle (0..1 na volta), seconds}`; `{}` sem o templo. Anda com o relógio da campanha (para quando a sala não está ativa). Uma volta = 720 s, 6 partes de 120 s (72 s parada + 16 degraus de 3 s); abre na tarde; `step` 0 = parado, 1..16 = degrau da troca (`temple.json -> day_cycle`). Só visual.
 
 ## Dica de 2ª arte contra o Bento (só texto)
 - Prévia do Bento (`previa()`): `plan_b_tip_line` e `plan_b_tip_art` (só quando a 2ª arte está liberada e a da carreira não é a da dica). Mostre abaixo de "ELE LÊ O SEU {JEITO}" / "PLANO B: ...".

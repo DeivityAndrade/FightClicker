@@ -58,9 +58,13 @@
 		"max_seconds": 15
 	},
 	"day_cycle": {
-		"_doc": "So visual (UI/UX): o ceu do templo muda aos poucos. Uma volta completa = `seconds` de sala ativa; fases em ordem, partes iguais. Nao muda nenhum numero.",
-		"seconds": 600,
-		"phases": ["morning", "afternoon", "sunset", "night", "dawn"]
+		"_doc": "So visual (UI/UX), contrato em docs/arte/direcao-visual.md par.48: uma volta = `seconds` de sala ativa, em partes iguais (uma por fase); cada parte = `hold_seconds` parada + o resto em `steps` degraus de `step_seconds` (dither). O templo sempre abre em `start_phase`. Nao muda nenhum numero.",
+		"seconds": 720,
+		"phases": ["dawn", "morning", "noon", "afternoon", "sunset", "night"],
+		"start_phase": "afternoon",
+		"hold_seconds": 72,
+		"steps": 16,
+		"step_seconds": 3
 	},
 	"announce": {
 		"_doc": "Tela do cinturao mundial: na 1a vitoria da linhagem sobre o campeao mundial (marco world_belt_first gravado AGORA), belt_world_unlock vira temple_unlocked_title e belt_world_soon vira temple_unlocked_line. Save antigo que ja tem o cinturao mundial (permanent.world_belts >= 1) e nunca viu o aviso (marco temple_notice_seen ausente): aviso unico ao carregar, no padrao de aviso do jogo.",
