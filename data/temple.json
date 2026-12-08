@@ -1,0 +1,93 @@
+{
+	"_doc": "Fase 9c1 (docs/fases/fase9c1-design.md). Templo na montanha (local 5, 'temple'): mudanca depois do cinturao mundial, gerador que so existe no templo e os 4 reforcos dele, a 7a melhoria dos aparelhos (so compravel no templo), os objetos do Arco 5 (historias do Osmar), a fala de chegada, o anuncio TEMPLO NA MONTANHA LIBERADO (e o aviso unico para save antigo) e a dica de 2a arte contra o campeao mundial. Arquivo ausente = jogo da 9b. Valores do Designer; nomes e textos sao rascunho (o Roteirista refina em fase9c1-textos.md).",
+	"location": "temple",
+	"location_data": {
+		"id": "temple", "training_mult": 16.0, "apparatus_suffix": "_temple", "fight_arena": "arena_mundial",
+		"move": { "id": "move_temple", "cost": 500000, "currency": "money", "requires": "world_belt" },
+		"name": "Templo na Montanha",
+		"short_name": "TEMPLO",
+		"ambience": "Pedra fria, vento na porta e uma vista que ninguém paga para ter.",
+		"move_button": "MUDAR",
+		"move_description": "Sai do complexo. Mais treino, gente subindo a serra e as histórias do Osmar."
+	},
+	"generators": [
+		{
+			"id": "temple_climbers",
+			"location": "temple",
+			"base_cost": 200000000000,
+			"growth": 1.25,
+			"production": 500000,
+			"draw_thresholds": [1, 5, 12, 25],
+			"name": "Gente que sobe a serra",
+			"short_name": "SUBIDORES",
+			"description": "Sobem 900 degraus para treinar. Descem conversando.",
+			"appears_as": "Gente de casaco e mochila, chegando pela escada de pedra e treinando no pátio"
+		}
+	],
+	"crew_upgrades": [
+		{ "id": "climb_up_1", "generator": "temple_climbers", "need": 1, "cost": 500000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Corrimão novo", "description": "Ninguém mais desce rolando.", "effect_text": "SUBIDORES RENDEM x2" },
+		{ "id": "climb_up_2", "generator": "temple_climbers", "need": 3, "cost": 1500000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Garrafa de café no portão", "description": "Quem chega, esquenta. Quem esquenta, treina.", "effect_text": "SUBIDORES RENDEM x2" },
+		{ "id": "climb_up_3", "generator": "temple_climbers", "need": 6, "cost": 4000000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Lanterna na trilha", "description": "Agora sobem também de madrugada.", "effect_text": "SUBIDORES RENDEM x2" },
+		{ "id": "climb_up_4", "generator": "temple_climbers", "need": 10, "cost": 12000000000000, "mult": 2, "icon": "icon_crew_upgrade",
+		  "name": "Alojamento", "description": "Quem sobe, fica. Quem fica, volta melhor.", "effect_text": "SUBIDORES RENDEM x2" }
+	],
+	"apparatus_upgrades": [
+		{ "apparatus": "punching_bag", "id": "bag_temple", "location": "temple", "cost": 300000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Saco de lona curtida", "description": "Pendurado na viga velha. A viga aguenta." },
+		{ "apparatus": "treadmill", "id": "treadmill_temple", "location": "temple", "cost": 300000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Escadaria", "description": "Não tem botão. Tem degrau." },
+		{ "apparatus": "jump_rope", "id": "rope_temple", "location": "temple", "cost": 300000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Corda de sino", "description": "Pula no ritmo do sino. O sino não erra." },
+		{ "apparatus": "speed_bag", "id": "tech_boxing_temple", "location": "temple", "cost": 600000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Pera de couro na pedra", "description": "Presa na rocha. O eco volta da montanha." },
+		{ "apparatus": "grappling_dummy", "id": "tech_bjj_temple", "location": "temple", "cost": 600000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Boneco de corda trançada", "description": "Trançado à mão. Pesa o que deve." },
+		{ "apparatus": "kick_bag", "id": "tech_mt_temple", "location": "temple", "cost": 600000000000, "multiplier": 3, "visual_level": 1,
+		  "name": "Tronco enrolado", "description": "Tronco de verdade com lona. A canela aprende." }
+	],
+	"arrival": {
+		"milestone": "temple_arrival",
+		"permanent_flag": "temple_reached",
+		"trigger": "temple_arrival",
+		"first_line": "cl_primeiro_templo",
+		"again_group": "templo_volta",
+		"max_seconds": 15
+	},
+	"announce": {
+		"_doc": "Tela do cinturao mundial: na 1a vitoria da linhagem sobre o campeao mundial (marco world_belt_first gravado AGORA), belt_world_unlock vira temple_unlocked_title e belt_world_soon vira temple_unlocked_line. Save antigo que ja tem o cinturao mundial (permanent.world_belts >= 1) e nunca viu o aviso (marco temple_notice_seen ausente): aviso unico ao carregar, no padrao de aviso do jogo.",
+		"title_key": "temple_unlocked_title",
+		"line_key": "temple_unlocked_line",
+		"notice_title_key": "temple_notice_title",
+		"notice_line_key": "temple_notice_line",
+		"notice_milestone": "temple_notice_seen"
+	},
+	"objects": [
+		{ "id": "obj_cement_sack", "spot": "temple_obj_cement_sack_spot", "sprite": "temple_obj_cement_sack",
+		  "source_line": "cl_compra_3", "hover_key": "temple_obj_cement_sack_hover" },
+		{ "id": "obj_three_pins", "spot": "temple_obj_three_pins_spot", "sprite": "temple_obj_three_pins",
+		  "source_line": "cl_primeira_derrota", "hover_key": "temple_obj_three_pins_hover" },
+		{ "id": "obj_post_marks", "spot": "temple_obj_post_marks_spot", "sprite": "temple_obj_post_marks",
+		  "source_line": "cl_arte_3", "hover_key": "temple_obj_post_marks_hover" },
+		{ "id": "obj_worn_step", "spot": "temple_obj_worn_step_spot", "sprite": "temple_obj_worn_step",
+		  "source_line": "cl_arte_4", "hover_key": "temple_obj_worn_step_hover" }
+	],
+	"bento_plan_b_tip": {
+		"_doc": "Dica de 2a arte contra o campeao mundial (so texto; nenhum numero muda). Chave = tipo da passiva PRINCIPAL; art = a 2a arte que mais ajuda no motor real (fase9b_motor.gd so=opp_mun_champ, treino x0,85); weak = nenhuma 2a arte muda muito (o texto diz isso).",
+		"opponent": "opp_mun_champ",
+		"by_type": {
+			"fast_hands": { "art": "bjj", "weak": false },
+			"counter_punch": { "art": "muay_thai", "weak": false },
+			"submission": { "art": "muay_thai", "weak": true },
+			"top_control": { "art": "muay_thai", "weak": true },
+			"shin": { "art": "bjj", "weak": false },
+			"thai_clinch": { "art": "bjj", "weak": false }
+		},
+		"line_key": "bento_tip_line",
+		"line_weak_key": "bento_tip_line_weak",
+		"choice_tag_key": "bento_tip_choice_tag",
+		"choice_requires_milestone": "world_champ_seen"
+	}
+}

@@ -1810,3 +1810,34 @@ Prancha ampliada 2x: `mockups/fase9b_arena.png`; arena vazia 1x: `mockups/fase9b
   Mesmos tamanhos e pegadas: grande 120x52 (pivô 60,26), erguido 40x22 (pivô 20,15), ícones 16 e 9.
 - **Placeholder / precisa de pixel artist:** torcida e bandeirinhas são ruído repetido; as torres e a câmera em cabo pedem volume;
   a placa do cinturão pede louros e globo desenhados à mão; os ícones do pião e da maré leem fracos em 9x9.
+
+## 47. Fase 9c1 (Templo na montanha: AMOSTRA para o dono, antes do cenário completo)
+Gerador: `tools/art/make_amostra_fase9c1_templo.gd` (headless de uma pasta temporária: `--path <tmp> --script <repo>/tools/art/make_amostra_fase9c1_templo.gd -- <repo>`;
+`--frames <pasta>` grava os 48 quadros da animação; o GIF sai com o ffmpeg, comando no topo do script). Só grava mockups, nenhum sprite.
+Prancha: `mockups/fase9c1_amostra_templo.png`; cena 1x/2x: `fase9c1_templo_tarde(_x2).png`, `fase9c1_templo_manha(_x2).png`;
+animação: `fase9c1_templo_vivo_tarde.gif` e `_manha.gif`; camadas: `fase9c1_templo_camadas_tarde.png`.
+- **Ideia:** a 1ª tela sem paredes. Terraço de pedra antiga no alto da serra, aberto para um vale com **mar de nuvens**. É o lugar das
+  histórias do Osmar que a escola reforma: **pedra velha com musgo** (ruína com arco, 2 pilares, parapeito quebrado) + **madeira nova**
+  (viga, tablado do treino, escada de mão, remendo do parapeito, mastro). Nada de templo de filme: a "cara" vem da **serra brasileira**
+  (domo e dedo de granito, **araucárias**, cachoeira) e de coisas nossas (bandeirolas de festa, moringa, lampião, o R pintado na pedra).
+  Sem monge e sem urso (escopo da 9c: isso é Fase 10; a linha 5 da tabela do §8 fica substituída por esta seção).
+- **Camadas (paralaxe, de trás para a frente):** céu com gradiente e sol, cirros, serra longe, serra perto (dedo de granito), mar de nuvens
+  de trás, paredão da cachoeira + encosta de mata, vale com o rio (buraco nas nuvens), mar de nuvens da frente, névoa, cachoeira, pássaros,
+  terraço. Cada camada é uma imagem 640x360 separada: no jogo podem andar em velocidades diferentes (cirros e névoa já andam na amostra).
+- **Vida ambiente (48 quadros, laço sem emenda):** cachoeira corre, névoa nasce/anda/some, bando de pássaros e um gavião planando,
+  bandeirolas e bandeira da escola ao vento, lampiões tremulam (à tarde), saco de cimento e saco do treino balançam 1 px.
+- **Horas:** tarde (pôr do sol, sol à direita, lampiões acesos) e manhã (sol nascendo dentro do arco, céu azul, nuvens brancas). Tudo o que
+  está longe usa uma lista de 8 cores por hora (perspectiva aérea); a frente usa a paleta normal com a "luz de borda" da hora.
+- **Cores novas (a 1 rampa permitida ao local 5 pelo §3):** rampa `ds` do céu do entardecer, `ds0 #6b3f78`, `ds1 #a8587e`, `ds2 #d86f6e`,
+  `ds3 #f6a35e`. Motivo: entre o roxo (p0/p1) e o ouro (y1) a paleta só tinha saltos grandes; sem esses 4 tons o céu e o mar de nuvens
+  viram faixas duras. A manhã não usa cor nova.
+- **Objetos das histórias do Osmar (candidatos; o Roteirista fecha a fala de origem e o hover):** saco de batata cheio de cimento pendurado
+  no arco ("no meu tempo era cimento num saco de batata"), mala com 3 adesivos de países no nicho da ruína ("eu caí em três países"),
+  OSMAR riscado no parapeito (o velho esteve aqui), marcas de altura no pilar direito, a dele e uma bem mais alta ("eu apanhei de um poste").
+- **Contrato da tela mantido:** viga y 26..33 com ganchos em 258 e 336, saco no centro (336,183), lutador (303,272), chão até y 329 com o
+  mesmo ponto de fuga, zona do alvo livre. **Não tem parede do fundo:** o que era pendurado nela (mural, metrônomo, recortes, cartazes,
+  nicho dos cinturões) precisa de pontos novos na ruína e nos pilares no cenário completo; pera na face esquerda do pilar direito
+  (mesmo ponto 436,46); corda num prego do pilar esquerdo (sugestão 190,118). O painel fixado (x 506+) cobre só decoração (mastro, escadaria).
+- **Placeholder / precisa de pixel artist:** montanhas, nuvens e mata são ruído e fórmulas (pedem forma pintada à mão, principalmente o
+  paredão e a cachoeira); os aparelhos do templo ainda não existem (só o saco de couro amarrado da amostra); objetos pequenos (mala, nome
+  riscado, marcas) leem bem em 2x e fracos em 1x.
