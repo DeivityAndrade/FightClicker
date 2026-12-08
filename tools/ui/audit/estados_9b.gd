@@ -9,13 +9,14 @@ const NOMES := [
 	"f9b_hud_mundial_14", "f9b_hud_mundial_hoje",
 	"f9b_previa_cadeado", "f9b_previa_bento", "f9b_previa_bento_depois", "f9b_previa_bento_plano_b",
 	"f9b_luta_telao",
-	"f9b_entrada_montagem", "f9b_entrada_placa", "f9b_entrada_anda", "f9b_entrada_banco", "f9b_entrada_curta", "f9b_entrada_dias", "f9b_entrada_pulada",
+	"f9b_entrada_montagem", "f9b_entrada_placa", "f9b_entrada_anda", "f9b_entrada_banco", "f9b_entrada_curta", "f9b_entrada_dias", "f9b_placa_1dia", "f9b_entrada_pulada",
 	"f9b_fim_hermes", "f9b_fim_placa_zero",
 	"f9b_vitoria_convite", "f9b_vitoria_mundial", "f9b_vitoria_mundial_de_novo", "f9b_fim_retire_mundial", "f9b_fim_derrota_bento",
 ]
 const VIDRO := Rect2(231, 57, 178, 56)
 
 var au
+var _placa_total := -1  # >= 0: a placa mostra exatamente esse total de dias (na campanha atual)
 var _dias_marca := -1  # >= 0: o Bento já foi derrubado numa campanha anterior (a placa mostra os dias)
 
 
@@ -73,6 +74,8 @@ func _montar(arte: String, idx: int, passiva: int = 1, segunda: String = "") -> 
 	au.gs.risco_hud_ativo = false
 	if _dias_marca >= 0:
 		au.gs.permanente["world_champ_sign"] = {"campaign": 1, "day": 1, "banked": _dias_marca}
+	if _placa_total >= 0:
+		au.gs.permanente["world_champ_sign"] = {"campaign": au.gs.numero_carreira(), "day": au.gs.dia_campanha() - _placa_total, "banked": 0}
 
 
 func _atr(idx: int, f: float) -> Dictionary:
@@ -265,7 +268,7 @@ func _entrada_pronta(nome: String, k_dias: int = -1) -> Node:
 
 func _entradas() -> void:
 	_marca_dias(-1)
-	if not _quer_prefixo("f9b_entrada_"):
+	if not _quer_prefixo("f9b_entrada_") and not au._quer("f9b_placa_1dia"):
 		return
 	if au._quer("f9b_entrada_montagem") or au._quer("f9b_entrada_placa") or au._quer("f9b_entrada_anda") or au._quer("f9b_entrada_banco") or au._quer("f9b_entrada_pulada"):
 		var tela: Node = await _entrada_pronta("f9b_entrada_montagem")
@@ -322,6 +325,16 @@ func _entradas() -> void:
 			await _tempo(t3, 0.8, 0.4)
 			au._exigir(t3._bm_placa != null and t3._bm_placa.get_child_count() > 3, au._estado, "a placa tem as plaquinhas dos dias")
 			await au._ver("f9b_entrada_dias")
+	if au._quer("f9b_placa_1dia"):
+		_placa_total = 1
+		var t4: Node = await _entrada_pronta("f9b_placa_1dia", 1)
+		_placa_total = -1
+		if t4 != null:
+			await _tempo(t4, 0.05, 0.3)
+			await _tempo(t4, 0.8, 0.4)
+			au._exigir(t4._bm_placa != null and t4._bm_placa.get_child_count() >= 2, au._estado, "a placa de 1 dia tem a plaquinha do 1")
+			au._exigir(t4._bm_placa.get_child_count() > 0 and (t4._bm_placa.get_child(0) as TextureRect).texture == load("res://assets/sprites/world/telao_bento_placa_base_1.png"), au._estado, "a placa usa a base singular (DIA SEM CAIR)")
+			await au._ver("f9b_placa_1dia")
 
 
 # ---------------------------------------------------------------------------------------------

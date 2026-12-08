@@ -2705,7 +2705,10 @@ func _bm_montar_placa(dias: int, lenda: bool, zero: bool) -> void:
 	elif lenda:
 		UiTema.textura_rect(_bm_placa, str(cfg.get("legend", "telao_bento_placa_14976")), 0, 0)
 	else:
-		UiTema.textura_rect(_bm_placa, str(cfg.get("base", "telao_bento_placa_base")), 0, 0)
+		var base_id := str(cfg.get("base", "telao_bento_placa_base"))
+		if dias == 1 and cfg.has("base_1"):
+			base_id = str(cfg.get("base_1"))  # singular: "1 DIA SEM CAIR"
+		UiTema.textura_rect(_bm_placa, base_id, 0, 0)
 		var s := _bm_dias_para_digitos(dias)
 		var pw := float((cfg.get("plate", [14, 18]) as Array)[0])
 		var ph := float((cfg.get("plate", [14, 18]) as Array)[1])
