@@ -150,3 +150,4 @@ subfase só, e o cenário pesa na arte enquanto a árvore pesa nos números. Div
 - Dividir em 9c1 e 9c2: sim.
 - **O templo tem que ser bem diferente de tudo o que veio antes, com uma vista muito bonita.** Quando o jogador chegar, a reação tem que ser "uau, que incrível". A arte do templo é a prioridade de capricho da 9c1.
 - No resto (P2 a P6), valem as recomendações do Diretor.
+- **Começar mais à frente, em degraus (dono, 2026-12-08):** o nó "começar na academia" vira uma escada de nós. Cada compra adianta o local de início em um passo: academia (2º), depois centro (3º), depois complexo (4º), e assim por diante. Cada degrau fica mais caro que o anterior e só abre depois que a linhagem já chegou ao local seguinte. O Designer da 9c2 define o custo, o % que fica e os itens de cada degrau, e se o último local tem um limite.
