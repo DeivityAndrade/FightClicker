@@ -311,3 +311,10 @@ Formato do `elite.json`: `location_data`, `generators[1]`, `crew_upgrades[4]`, `
 - **Dica de 2ª arte contra o Bento** (só texto): Boxe Mão → JJ; Boxe Contra → MT; MT Canela e Clinch → JJ; JJ → "o que pesa é o treino". Prévia × real 3,1 pontos.
 - **Nada muda antes:** 66/66 jogadores iguais até o 1º cinturão mundial. **Teto 9,3%** (prêmios mundiais dentro; mundiais ≤ 6,7%); o corte ×1,5 não é preciso.
 - Save v13 só com campos opcionais. Dados em `data/temple.json`, rascunhos de texto em `ui_texts.json`, casos em `tests/data/fase9c1_casos.json`.
+
+## Decisões do dono sobre o design (2026-12-08)
+- O dono aprovou a amostra do templo ("gostei muito do fundo e do visual") e o design, com as recomendações D1 a D6.
+- **O tempo passa aos poucos no templo:** o céu vai mudando devagar (manhã, tarde, pôr do sol, noite, madrugada). É só visual e não muda nenhum número.
+- O Diretor de Arte tem liberdade para corrigir o que estiver mais fraco (chão de pedra e tapete).
+- **Personagens e histórias "MUITO bem pensados e divertidos":** valem para os objetos do Osmar, para a gente que sobe a serra (gerador e reforços) e para as falas de chegada.
+- Os objetos da arte e os do design são unificados pelo Roteirista numa lista final só.
