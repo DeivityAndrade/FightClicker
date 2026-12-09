@@ -195,3 +195,7 @@ dojo) e 10f2 (região DOJO), como a 9c.
 - O maior risco é a arte do Gato Preto dar poder de dia; a proposta é ela ser só plano B, medida no teto.
 - 8 perguntas para o dono (P1–P8), cada uma com recomendação; as mais importantes são P2 (como a arte funciona), P3 (Capivarão como aliado)
   e P4 (onde entra o urso).
+
+
+## Decisão do dono (2026-12-09)
+Aprovado o plano todo, com as recomendações P1 a P8.
