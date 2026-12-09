@@ -48,7 +48,10 @@ func proximo_adversario() -> Dictionary:
 
 # Adversário sem `location` (garagem) luta em qualquer local; os de outro local só nele.
 func _local_permite(opp: Dictionary) -> bool:
-	return str(opp.location) == gs.academia.local_padrao or str(opp.location) == gs.local_id
+	if str(opp.location) == gs.academia.local_padrao or str(opp.location) == gs.local_id:
+		return true
+	# 9c2: quem nasceu adiantado (degrau) ainda luta, no local em que está, com os adversários dos locais que pulou
+	return gs.start_nivel > 0 and gs._templo.local_ate(str(opp.location), gs.local_id)
 
 
 ## true se o próximo adversário só luta em outro local (a UI mostra o MUDAR / "PRÓXIMA: MUDE PARA A ACADEMIA").

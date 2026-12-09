@@ -395,6 +395,18 @@ func _validar_start_attrs(p: Dictionary, r: Dictionary) -> void:
 		r["start_attrs"] = saida
 
 
+## `a` vem antes de `b` (ou é o mesmo) na ordem dos locais? Só vale para quem nasceu adiantado (`_local_permite` confere `start_nivel`).
+func local_ate(a: String, b: String) -> bool:
+	var i := -1
+	var j := -1
+	for k in gs.academia.locais.size():
+		if gs.academia.locais[k].id == a:
+			i = k
+		if gs.academia.locais[k].id == b:
+			j = k
+	return i >= 0 and j >= 0 and i <= j
+
+
 ## O local atual está dentro do que a campanha adiantou (índice <= o do degrau)? Então ele vale mesmo sem o cinturão nesta campanha.
 func local_adiantado(local: String) -> bool:
 	var d := _degrau(gs.start_nivel)

@@ -120,7 +120,7 @@
 			{ "id": "elt_start_center", "region": "elite", "kind": "milestone", "pos": [26, -4], "root": false, "lock": "elite",
 			  "neighbors": ["elt_pico"], "cost": 75000,
 			  "effect": { "type": "start_location", "value": 1 },
-			  "name": "Crachá do centro", "description": "O armário já tem seu nome. A foto, torta.",
+			  "name": "Crachá do centro", "description": "O armário já tem seu nome. A foto já torta.",
 			  "effect_text": "A CAMPANHA COMEÇA NO CENTRO", "icon": "skill_start_ahead" },
 			{ "id": "tpl_gate", "region": "temple", "kind": "small", "pos": [26, 0], "root": true, "lock": "temple",
 			  "neighbors": ["elt_pico", "tpl_steps", "tpl_bell"], "cost": 25000,
