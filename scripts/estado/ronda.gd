@@ -105,6 +105,12 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		var ringue: Dictionary = gs._beco.validar_ringue(v.get("ringue", null), r, chefe, nivel)  # 8b3: a chave do Ringue (opcional)
 		if not ringue.is_empty():
 			d["ringue"] = ringue
+		var mundo: Dictionary = gs._beco.validar_mundo(v.get("world", null), r, ringue, lenda_v)  # 10a: a chave mundial (opcional)
+		if not mundo.is_empty():
+			d["world"] = mundo
+		var vistos: Array = gs._mundo.validar_vistos(v.get("world_seen", []))
+		if not vistos.is_empty():
+			d["world_seen"] = vistos
 		# 8b3 §7: falas do Osmar sobre a lenda (canal próprio): devida 1..6 (fora = nada) e as já ditas (1..6, sem repetir)
 		var devida: int = gs._inteiro_valido(v.get("legend_line_due", 0), 99.0)
 		if devida >= 1 and devida <= _FALAS_LENDA_MAX:
@@ -131,7 +137,7 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 				d["hood_viseira"] = v.hood_viseira
 			else:
 				gs._avisar("Escolha do capuz de viseira salva sem o desafio do campeão: descartada.")
-		if rodadas > 0 or d.open_campaign > 0 or lenda_v > 0 or not beco.is_empty() or not chefe.is_empty() or not ringue.is_empty():
+		if rodadas > 0 or d.open_campaign > 0 or lenda_v > 0 or not beco.is_empty() or not chefe.is_empty() or not ringue.is_empty() or not mundo.is_empty():
 			r["black_cat"] = d
 	var nivel_r := _cfg().nivel_de(int(r.get("black_cat", {}).get("legend", 0))) if not _cfg().vazio else 0
 	for id in r.get("skill_nodes", []):
@@ -175,7 +181,10 @@ func _escolher_noite() -> String:
 
 
 func _fechada_para_o_capuz() -> bool:
-	return _cfg().vazio or gs.ronda_ativa != "" or gs._complexo.no_complexo()  # 8b2: sem capuz (nem Esconderijo) no complexo
+	if _cfg().vazio or gs.ronda_ativa != "":
+		return true
+	# 8b2: sem capuz (nem Esconderijo) no complexo; 10a: ele volta lá (e no templo) só quando a chave mundial tem o que fazer
+	return gs._complexo.no_complexo() and not gs._mundo.tem_noite()
 
 
 ## Chamado todo quadro dentro do bloco de tick da carreira. `dt` = tempo de sala deste quadro (0 com a sala parada).
@@ -194,6 +203,7 @@ func tick(dt: float) -> void:
 
 ## Chamado no fim do tick: avisa a UI quando o capuz aparece ou some do prego.
 func atualizar_visivel() -> void:
+	gs._mundo.checar_abertura()  # 10a: marco e gatilho da fala do Osmar quando a chave abre
 	var v := capuz_visivel()
 	if v != gs._capuz_vis:
 		gs._capuz_vis = v
@@ -233,6 +243,8 @@ func _ruas() -> Array:
 ## Clicou no capuz (ou no IR de um cartão do Esconderijo). NÃO grava nada (o capuz continua no prego do save); abre a Ronda
 ## e congela o jogo. Sem argumento (ou "scare") = o SUSTO de sempre; ("alley", bandido) = a aproximação da briga (2a1).
 func ronda_ir(noite_id: String = "", bandido_id: String = "") -> Dictionary:
+	if noite_id == "world":  # 10a: a chave mundial só abre no complexo e no templo (a trava está em `_mundo.pode_ir`)
+		return gs._beco.ir(bandido_id) if gs._beco.e_mundo(bandido_id) else {}
 	if gs._complexo.no_complexo():  # 8b2: a noite não existe no complexo (decisão do Diretor)
 		return {}
 	if noite_id == "alley" or noite_id == "ringue":
@@ -275,7 +287,7 @@ func tick_jogo(delta: float) -> void:
 	var j = gs._ronda_jogo
 	if j == null:
 		return
-	if gs.ronda_ativa == "alley" or gs.ronda_ativa == "ringue":
+	if gs.ronda_ativa in ["alley", "ringue", "world"]:
 		gs._beco.tick(delta)  # briga de beco: aproximação, prévia (sem relógio) e prêmio
 		return
 	j.avancar(delta)
@@ -294,7 +306,7 @@ func ronda_concluir() -> Dictionary:
 		return {}
 	if not gs._ronda_premio.is_empty():
 		return gs._ronda_premio
-	if gs.ronda_ativa == "alley" or gs.ronda_ativa == "ringue":
+	if gs.ronda_ativa in ["alley", "ringue", "world"]:
 		return gs._beco.sair()  # SAIR da aproximação/prévia: nada gravado, o capuz fica no prego
 	var j: RondaLogica = gs._ronda_jogo
 	if j.fase != "fim":

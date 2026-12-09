@@ -5,10 +5,11 @@ extends RefCounted
 ## Número fora da faixa volta ao padrão com aviso; tipo de noite com `kind` desconhecido sai com aviso.
 
 const CAMINHO := "res://data/ronda.json"
-const KINDS := ["stealth_scare", "alley_fight", "ringue_fight"]  # lógicas de noite que existem (SUSTO, briga de beco 2a1, Ringue da Lua 8b3)
+const KINDS := ["stealth_scare", "alley_fight", "ringue_fight", "world_fight"]  # lógicas de noite que existem (SUSTO, briga de beco 2a1, Ringue da Lua 8b3)
 const DESAFIOS := ["surprise", "early_finish", "clean_win", "surprise_early"]  # tipos de desafio dos bandidos
 const REQUISITOS := ["legend_level", "milestone"]  # chaves aceitas em `requires` da briga
 const REQUISITOS_RINGUE := ["legend_level", "boss_won", "national_belts_min"]  # chaves aceitas em `requires` do Ringue (8b3)
+const REQUISITOS_MUNDO := ["world_belts_min", "ringue_won", "legend_min"]  # chaves aceitas em `requires` da chave mundial (10a)
 const REQUISITOS_CHEFE := ["legend_level", "all_bandits", "regional_belts_min", "legend_min"]  # chaves aceitas em `requires` do chefe (2a2)
 
 var vazio := true
@@ -78,6 +79,10 @@ func _ler(d: Dictionary) -> void:
 				continue
 			noites[str(id)] = n
 			ordem.append(str(id))
+			if str(id) == "world":  # 10a: os pontos do prego no complexo e no templo entram junto dos de sempre
+				for k in n.hood_spot_by_location:
+					if not capuz.spot_by_location.has(k):
+						capuz.spot_by_location[k] = n.hood_spot_by_location[k]
 	var lg = d.get("legend", {})
 	if lg is Dictionary:
 		var lv = lg.get("levels", null)
@@ -107,6 +112,8 @@ func _noite(id: String, b: Dictionary, todas: Dictionary = {}) -> Dictionary:
 		return {}
 	if kind == "ringue_fight":
 		return _noite_ringue(id, b)
+	if kind == "world_fight":
+		return _noite_mundo(id, b)
 	if kind == "alley_fight":
 		return _noite_beco(id, b, todas.get("scare", {}) if todas.get("scare", {}) is Dictionary else {})
 	var p := "nights.%s." % id
@@ -257,6 +264,110 @@ func _noite_ringue(id: String, b: Dictionary) -> Dictionary:
 	return r
 
 
+## Chave mundial (10a): a noite da briga em chave de degraus, só no complexo e no templo. Sem a `alley` ou sem vilão = ignorada.
+func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
+	var p := "nights.%s." % id
+	var beco: Dictionary = noites.get("alley", {})
+	if beco.is_empty():
+		_aviso("%s: precisa da noite 'alley' antes dela em night_order: ignorada." % p)
+		return {}
+	var rq := {"world_belts_min": 0, "ringue_won": "", "legend_min": 0}
+	var ok_rq := true
+	var rb = b.get("requires", null)
+	if rb is Dictionary:
+		for k in rb:
+			if not (str(k) in REQUISITOS_MUNDO):
+				_aviso("%srequires.%s desconhecido: chave indisponível." % [p, str(k)])
+				ok_rq = false
+		rq = {"world_belts_min": int(_quieto(rb, "world_belts_min", 0.0, 0.0, 999.0)), "ringue_won": str(rb.get("ringue_won", "")),
+			"legend_min": int(_quieto(rb, "legend_min", 0.0, 0.0, 1.0e9))}
+	else:
+		ok_rq = false
+	var r := beco.duplicate(true)
+	r.erase("bandits")
+	r.erase("boss")
+	var locais: Array = []
+	for x in (b.get("locations", []) if b.get("locations", []) is Array else []):
+		locais.append(str(x))
+	var pist = b.get("clues", {})
+	var pd: Dictionary = pist if pist is Dictionary else {}
+	var cap = b.get("capivarao", {})
+	var cd: Dictionary = cap if cap is Dictionary else {}
+	var lin: Dictionary = {}
+	for k in (cd.get("lines", {}) if cd.get("lines", {}) is Dictionary else {}):
+		lin[str(k)] = str(cd.lines[k])
+	var com = b.get("comic", {})
+	var cmd: Dictionary = com if com is Dictionary else {}
+	var capa = cmd.get("cover", {})
+	var paginas: Array = []
+	for pg in (cmd.get("pages", []) if cmd.get("pages", []) is Array else []):
+		if pg is Dictionary and str(pg.get("id", "")) != "":
+			paginas.append({"id": str(pg.id), "fighter": str(pg.get("fighter", "")), "image": str(pg.get("image", "")),
+				"image_rare": str(pg.get("image_rare", "")), "title": str(pg.get("title", "")), "artist": str(pg.get("artist", "")),
+				"caption": str(pg.get("caption", ""))})
+	var spots := {}
+	var hs = b.get("hood_spot_by_location", {})
+	for k in (hs if hs is Dictionary else {}):
+		spots[str(k)] = str(hs[k])
+	r.merge({"id": id, "kind": "world_fight", "name": str(b.get("name", "")), "arena": str(b.get("arena", "arena_noite_mundial")), "requires": rq,
+		"disponivel": ok_rq and not locais.is_empty(), "entrance_s": _quieto(b, "entrance_s", 1.5, 0.0, 30.0), "tip": str(b.get("tip", beco.get("tip", ""))),
+		"locations": locais, "hood_spot_by_location": spots,
+		"clues": {"ally": str(pd.get("ally", "")), "max": int(_quieto(pd, "max", 2.0, 0.0, 9.0)), "guard_add": _quieto(pd, "guard_add", 0.1, 0.0, 1.0),
+			"lock_add": _quieto(pd, "lock_add", 0.2, 0.0, 1.0)},
+		"capivarao": {"bust": str(cd.get("bust", "")), "lines": lin},
+		"comic": {"cover": {"id": str(capa.get("id", "")), "image": str(capa.get("image", "")), "title": str(capa.get("title", ""))} if capa is Dictionary else {},
+			"pages": paginas}}, true)
+	var lutadores: Array = []
+	var vistos: Array[String] = []
+	var lista = b.get("fighters", [])
+	for item in (lista if lista is Array else []):
+		if not (item is Dictionary) or str(item.get("id", "")) == "":
+			_aviso("%sfighters: lutador sem id: ignorado." % p)
+			continue
+		var passo := int(_quieto(item, "step", 0.0, 0.0, 99.0))
+		var d: Dictionary
+		if item.get("hidden", false) == true:
+			d = {"id": str(item.id), "hidden": true, "style": {}, "challenge": {}, "passive": {}}
+		else:
+			d = _bandido(item, p + "fighters.", vistos)
+			if d.is_empty():
+				continue
+			d["hidden"] = false
+			d["anon"] = str(item.get("anon", ""))
+			d["entrance_banner"] = str(item.get("entrance_banner", ""))
+			var cl: Array = []
+			for x in (item.get("clue_lines", []) if item.get("clue_lines", []) is Array else []):
+				cl.append(str(x))
+			d["clue_lines"] = cl
+			d["moment"] = (item.moment as Dictionary).duplicate(true) if item.get("moment", null) is Dictionary else {}
+			d["signal"] = (item.signal as Dictionary).duplicate(true) if item.get("signal", null) is Dictionary else {}
+		d["step"] = passo if passo > 0 else lutadores.size() + 1
+		vistos.append(str(d.id))
+		lutadores.append(d)
+	lutadores.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x.step) < int(y.step))
+	if not lutadores.any(func(x: Dictionary) -> bool: return not bool(x.hidden)):
+		_aviso("noite '%s' sem lutador válido: ignorada." % id)
+		return {}
+	r["fighters"] = lutadores
+	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
+	return r
+
+
+## Todos os lutadores com luta (bandidos, chefe, Ringue e chave mundial): para a validação e a aproximação.
+func _todos_lutadores() -> Array:
+	var beco: Dictionary = noites.get("alley", {})
+	var todos: Array = beco.get("bandits", []).duplicate()
+	if not beco.get("boss", {}).is_empty():
+		todos.append(beco.boss)
+	for rf in noites.get("ringue", {}).get("fighters", []):
+		if not bool(rf.hidden):
+			todos.append(rf)
+	for wf in noites.get("world", {}).get("fighters", []):
+		if not bool(wf.hidden):
+			todos.append(wf)
+	return todos
+
+
 ## 8b4: campos opcionais do campeão do Ringue (momento, troféu, título, camada do menu, capuz de viseira, falas do Osmar e do James).
 ## Ausente = o degrau não tem prêmio (Lobo e Vampiro seguem como na 8b3).
 func _extras_ringue(item: Dictionary, d: Dictionary) -> void:
@@ -357,14 +468,7 @@ func _chefe(item: Variant, p: String, vistos: Array[String]) -> Dictionary:
 ## Termina a validação com os dados do jogo: passiva do bandido (a mesma regra da liga) e estilo (a opção tem de existir no
 ## disciples.json, com `requires` igual a "black_cat_style:<id>"). Inválido = sem passiva / sem estilo, com aviso.
 func validar_com(lutas: FightData, disc: DiscipulosData) -> void:
-	var beco: Dictionary = noites.get("alley", {})
-	var todos: Array = beco.get("bandits", []).duplicate()
-	if not beco.get("boss", {}).is_empty():
-		todos.append(beco.boss)
-	for rf in noites.get("ringue", {}).get("fighters", []):
-		if not bool(rf.hidden):
-			todos.append(rf)
-	for b in todos:
+	for b in _todos_lutadores():
 		if not b.passive.is_empty() and lutas != null:
 			b["passive"] = lutas._validar_passiva_adv(b.passive, str(b.id))
 		var st: Dictionary = b.style
@@ -379,13 +483,7 @@ func validar_com(lutas: FightData, disc: DiscipulosData) -> void:
 ## Bloco da aproximação de um bandido, no formato que a RondaLogica lê (1 ocorrência, night_s = approach_s). {} se o id não existe.
 func cfg_aproximacao(bandido_id: String) -> Dictionary:
 	var beco: Dictionary = noites.get("alley", {})
-	var todos: Array = beco.get("bandits", []).duplicate()
-	if not beco.get("boss", {}).is_empty():
-		todos.append(beco.boss)
-	for rf in noites.get("ringue", {}).get("fighters", []):
-		if not bool(rf.hidden):
-			todos.append(rf)
-	for b in todos:
+	for b in _todos_lutadores():
 		if str(b.id) == bandido_id:
 			var c := beco.duplicate()
 			c["occurrences"] = [b.approach]

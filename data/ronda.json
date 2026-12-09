@@ -27,7 +27,8 @@
 	"night_order": [
 		"scare",
 		"alley",
-		"ringue"
+		"ringue",
+		"world"
 	],
 	"nights": {
 		"_doc": "Gancho do futuro: cada tipo de noite tem id, kind (qual logica/tela roda), requires (quando fica disponivel), duracao e a regra de lenda. Tipo novo = bloco novo aqui + logica nova; o capuz, o relogio, a lenda, o save e a tela de premio ja servem. Hoje so 'scare' (Estatua no telhado).",

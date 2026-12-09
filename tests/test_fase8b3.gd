@@ -124,7 +124,7 @@ func _teste_dados_e_textos() -> void:
 	var gs := _novo("r8b3_dados")
 	var cfg: RondaData = gs.ronda_cfg
 	checar(cfg.avisos.is_empty(), "ronda.json sem avisos do validador (%s)" % str(cfg.avisos))
-	checar_igual(str(cfg.ordem), str(["scare", "alley", "ringue"]), "night_order: scare, alley, ringue")
+	checar_igual(str(cfg.ordem), str(["scare", "alley", "ringue", "world"]), "night_order: scare, alley, ringue, world (10a)")
 	var n: Dictionary = cfg.noites.ringue
 	checar(n.kind == "ringue_fight" and n.disponivel and n.arena == "arena_ringue" and float(n.entrance_s) == 1.5, "noite ringue lida")
 	checar_igual(n.requires, {"legend_level": 6, "boss_won": "apagao", "national_belts_min": 1}, "requires das 3 travas")
