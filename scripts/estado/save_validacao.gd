@@ -94,6 +94,8 @@ func para_save() -> Dictionary:
 		salvo["career"]["black_cat_hood"] = gs.capuz.duplicate()  # Ronda, opcional: só com a Ronda aberta na linhagem
 	if gs.segunda_arte != "":
 		salvo["career"]["second_art"] = gs.segunda_arte  # 9a2, opcional: só com 2ª arte
+	if gs.start_nivel > 0:
+		salvo["career"]["start_level"] = gs.start_nivel  # 9c2, opcional: só quando a campanha nasceu adiantada
 	if gs.patrocinio_estado != "":
 		salvo["career"]["sponsor"] = gs.patrocinio_estado  # 8a2, opcional: só quando há envelope ou contrato
 	return salvo
@@ -419,6 +421,7 @@ func _horario_local(unix: int) -> String:
 
 # career.location e career.art: inexistente volta ao padrão (arte fora das liberadas vira ""), tudo com aviso.
 func _validar_local_e_arte(c: Dictionary) -> void:
+	gs._templo.validar_carreira(c)  # 9c2: career.start_level (antes de conferir o local: o degrau vale sem o cinturão)
 	var l := str(c.get("location", ""))
 	if gs.academia.local(l).is_empty():
 		if c.has("location"):

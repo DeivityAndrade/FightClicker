@@ -48,7 +48,10 @@ func proximo_adversario() -> Dictionary:
 
 # Adversário sem `location` (garagem) luta em qualquer local; os de outro local só nele.
 func _local_permite(opp: Dictionary) -> bool:
-	return str(opp.location) == gs.academia.local_padrao or str(opp.location) == gs.local_id
+	if str(opp.location) == gs.academia.local_padrao or str(opp.location) == gs.local_id:
+		return true
+	# 9c2: quem nasceu adiantado (degrau) ainda luta, no local em que está, com os adversários dos locais que pulou
+	return gs.start_nivel > 0 and gs._templo.local_ate(str(opp.location), gs.local_id)
 
 
 ## true se o próximo adversário só luta em outro local (a UI mostra o MUDAR / "PRÓXIMA: MUDE PARA A ACADEMIA").
@@ -189,6 +192,7 @@ func _reiniciar_campanha() -> void:
 	gs._reforcos.aplicar_inicio()  # P1d: nó Vaquinha da rua
 	gs._honra._aplicar_inicio_do_hall()
 	gs.nivel_metronomo = mini(int(gs._arvore._b("metronome_start")), gs.metronomo_niveis())
+	gs._templo.aplicar_inicio_adiantado()  # 9c2: degrau comprado = a campanha nasce na academia/centro (depois de tudo que zera)
 
 
 # O começo da campanha, na ordem da 6a: cartão, escolha da arte (a UI trata "arte antes do cartão") e a fala da derrota.
@@ -203,6 +207,8 @@ func _emitir_inicio_da_campanha() -> void:
 			and int(fim_anterior.get("campaign", 0)) == numero_carreira() - 1:
 		gs.disparar_gatilho("after_defeat")
 		gs._derrota_rearmada = true
+	if gs.start_nivel > 0:  # 9c2: a fala curta do Osmar (única por local: `repeat once`) na campanha que nasce adiantada
+		gs.disparar_gatilho("start_ahead_first_" + gs.local_id)
 
 
 func _zerar_carreira() -> void:
@@ -230,6 +236,7 @@ func _zerar_carreira() -> void:
 		gs.geradores_pagos[g.id] = 0
 	# Fase 5: toda carreira começa na garagem e sem arte (a janela de arte vem logo depois, se já liberou)
 	gs.local_id = gs.academia.local_padrao
+	gs.start_nivel = 0  # 9c2: `_templo.aplicar_inicio_adiantado` refaz depois
 	gs.arte_id = ""
 	gs.passiva_carreira = 1  # 7b2: a passiva se escolhe junto com a arte
 	gs.segunda_arte = ""  # 9a2: a 2ª arte também
@@ -279,9 +286,10 @@ func resumo_legado() -> Dictionary:
 ## Cartão "o que você trouxe" ({} sem nós): {title, career, nodes}. A UI mostra por até 1,8 s.
 func cartao_inicio() -> Dictionary:
 	var r := resumo_legado()
-	if r.count == 0 and gs.arte_id == "":
+	if r.count == 0 and gs.arte_id == "" and gs.start_nivel == 0:
 		return {}
 	# Fase 5: `art` / `art_text` ("ARTE: BOXE") só depois da escolha (a UI chama de novo ao fechar a janela de arte)
 	return {"title": gs.preencher(gs.texto_ui("career_card_title_named", "{nome}: O QUE VOCÊ TROUXE"), {"nome": gs.nome_lutador().to_upper()}),
 		"career": numero_carreira(), "name": gs.nome_lutador(), "nodes": r.nodes, "art": gs.arte_id,
-		"art_text": gs.preencher(gs.texto_ui("career_card_art", "ARTE: {nome}"), {"nome": gs.nome_arte(gs.arte_id).to_upper()}) if gs.arte_id != "" else ""}
+		"art_text": gs.preencher(gs.texto_ui("career_card_art", "ARTE: {nome}"), {"nome": gs.nome_arte(gs.arte_id).to_upper()}) if gs.arte_id != "" else ""}.merged(
+			{"start_level": gs.start_nivel, "start_text": gs.comeco_adiantado().get("text", "")} if gs.start_nivel > 0 else {})  # 9c2: só nasce adiantada

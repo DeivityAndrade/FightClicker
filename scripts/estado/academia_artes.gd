@@ -340,6 +340,7 @@ func escolher_arte(id: String, passiva: int = 0, segunda: String = "auto") -> bo
 	if not bool(seg.ok):
 		return false
 	gs.arte_id = id
+	gs._templo.montar_aparelho_da_arte()  # 9c2: o degrau do centro já traz o aparelho da arte
 	gs._linhagem.aplicar_escolha(str(seg.id))
 	gs.passiva_carreira = qual
 	_garantir_campos_passiva()

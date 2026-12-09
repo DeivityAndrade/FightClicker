@@ -252,6 +252,7 @@ func corrigir_local_sem_cinturao() -> void:
 
 ## permanent.temple_reached e temple_campaign (só gravados quando verdadeiro). Sem cinturão mundial na linhagem = removido, com aviso.
 func validar_permanente(p: Dictionary, r: Dictionary) -> void:
+	_validar_start_attrs(p, r)  # 9c2: independe do templo
 	if not (typeof(p.get("temple_reached", false)) == TYPE_BOOL and p.get("temple_reached", false)):
 		return
 	if int(r.get("world_belts", 0)) < 1:
@@ -259,3 +260,216 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		return
 	r["temple_reached"] = true
 	r["temple_campaign"] = maxi(1, gs._inteiro_valido(p.get("temple_campaign", 0), 1.0e9))
+
+
+# ---------------------------------------------------------------- 9c2: começar mais à frente (efeito `start_location`)
+## Dados: temple.json -> start_ahead (TemploData.inicio). Cada degrau comprado adianta um local (soma, limitada por max_level).
+## A campanha nova começa no local com a mudança paga, os aparelhos básicos montados e parte da força do último discípulo.
+func _degraus() -> Array:
+	return gs.templo.inicio.get("locations", [])
+
+
+func _degrau(nivel: int) -> Dictionary:
+	var l := _degraus()
+	return l[nivel - 1] if nivel >= 1 and nivel <= l.size() else {}
+
+
+func _teto_degrau() -> int:
+	return mini(int(gs.templo.inicio.get("max_level", 0)), _degraus().size())
+
+
+## Degraus COMPRADOS na árvore (vale na próxima campanha). 0 sem os dados ou sem compra.
+func degraus_comprados() -> int:
+	if _degraus().is_empty():
+		return 0
+	var b: Dictionary = gs._arvore.bonus_de(gs.permanente.get("skill_nodes", []))
+	return clampi(int(float(b.get("start_location", 0.0)) + 1.0e-6), 0, _teto_degrau())
+
+
+## Degrau que a campanha NOVA vai usar (a foto dos nós: `nos_ativos_ids`, tirada ao começar a campanha).
+func nivel_de_inicio() -> int:
+	if _degraus().is_empty():
+		return 0
+	return clampi(int(gs._arvore._b("start_location") + 1.0e-6), 0, _teto_degrau())
+
+
+## Atributos que a campanha recebe no degrau: `attr_share` x registro da linhagem (`permanent.start_attrs[local]`);
+## sem registro, os atributos do adversário âncora. [F, A, R].
+func atributos_do_degrau(d: Dictionary) -> Array:
+	var base: Array = [0.0, 0.0, 0.0]
+	var reg = gs.permanente.get("start_attrs", {}).get(str(d.location), null)
+	if reg is Array and reg.size() == 3:
+		base = reg
+	else:
+		var opp: Dictionary = gs.lutas.adversario(str(d.anchor_opponent))
+		if not opp.is_empty():
+			base = [float(opp.strength), float(opp.agility), float(opp.endurance)]
+	var s := float(d.attr_share)
+	return [float(base[0]) * s, float(base[1]) * s, float(base[2]) * s]
+
+
+## Chamada por `_reiniciar_campanha` (depois de zerar e dos efeitos de início): põe a campanha no local do degrau.
+## Sem cena, sem marco de 1ª chegada, sem dinheiro. Grava `gs.start_nivel` (vai para `career.start_level`).
+func aplicar_inicio_adiantado() -> void:
+	gs.start_nivel = 0
+	var nivel := nivel_de_inicio()
+	var d := _degrau(nivel)
+	if d.is_empty() or gs.academia.local(str(d.location)).is_empty():
+		return
+	gs.start_nivel = nivel
+	gs.local_id = str(d.location)
+	if gs.permanente.arts_unlocked.is_empty() and not gs.academia.artes.is_empty():
+		gs.permanente["arts_unlocked"] = gs.academia.ids_artes_iniciais()
+	for ap in gs.dados.aparelhos:  # só os de toda carreira (o da arte entra na escolha da arte)
+		if not gs.aparelho_montado(str(ap.id)):
+			gs.aparelhos_montados_ids.append(str(ap.id))
+		gs.niveis_melhoria[ap.id] = mini(int(d.apparatus_level), ap.upgrades.size())
+	var a := atributos_do_degrau(d)
+	gs.atributos["strength"] = a[0]
+	gs.atributos["agility"] = a[1]
+	gs.atributos["endurance"] = a[2]
+	gs._reforcos.aplicar_chegada(false)  # Parceiros da academia (nó gym_sparring_crew) já no começo
+	gs._academia._atualizar_passiva()
+	gs._chave_melhor = ""
+
+
+## Chamada por `escolher_arte`: no degrau com `art_apparatus`, o aparelho da arte já vem montado (nível 0, sem caixa nem foco novo).
+func montar_aparelho_da_arte() -> void:
+	var d := _degrau(gs.start_nivel)
+	if d.is_empty() or not bool(d.art_apparatus):
+		return
+	for ap in gs.dados.aparelhos_arte:
+		if str(ap.art) == gs.arte_id and not gs.aparelho_montado(str(ap.id)):
+			gs.aparelhos_montados_ids.append(str(ap.id))
+
+
+## Vitória sobre o adversário âncora de algum degrau: grava os atributos atuais (sem AQUECIDO) em `permanent.start_attrs[local]`.
+## Sem salvar: quem chama salva no mesmo save da vitória. Sobrescreve a cada vitória.
+func registrar_ancora(opp_id: String) -> void:
+	for d in _degraus():
+		if str(d.anchor_opponent) != opp_id:
+			continue
+		if not (gs.permanente.get("start_attrs", null) is Dictionary):
+			gs.permanente["start_attrs"] = {}
+		var a: Array = gs._luta._atributos_cru()
+		gs.permanente["start_attrs"][str(d.location)] = [float(a[0]), float(a[1]), float(a[2])]
+
+
+## `career.start_level` (opcional, 0..2): nunca passa do que os nós comprados dão (com aviso). Chamada ao carregar, com o permanent já pronto.
+func validar_carreira(c: Dictionary) -> void:
+	gs.start_nivel = 0
+	var bruto = c.get("start_level", 0)
+	if typeof(bruto) != TYPE_INT and typeof(bruto) != TYPE_FLOAT:
+		return
+	var n := int(bruto)
+	if n <= 0:
+		return
+	var teto := degraus_comprados()
+	if n > teto:
+		gs._avisar("Campanha salva começou num degrau não comprado (%d): ajustado para %d." % [n, teto])
+		n = teto
+	gs.start_nivel = n
+
+
+## `permanent.start_attrs`: {local: [F, A, R]}, números finitos >= 0, local conhecido. Entrada ruim é removida, com aviso; vazio nem é gravado.
+func _validar_start_attrs(p: Dictionary, r: Dictionary) -> void:
+	var bruto = p.get("start_attrs", null)
+	if bruto == null:
+		return
+	var saida := {}
+	if bruto is Dictionary:
+		for k in bruto:
+			var v = bruto[k]
+			var ok: bool = v is Array and v.size() == 3 and not gs.academia.local(str(k)).is_empty()
+			if ok:
+				for x in v:
+					if (typeof(x) != TYPE_FLOAT and typeof(x) != TYPE_INT) or not is_finite(float(x)) or float(x) < 0.0:
+						ok = false
+			if ok:
+				saida[str(k)] = [float(v[0]), float(v[1]), float(v[2])]
+			else:
+				gs._avisar("Força de começo salva inválida ('%s'): removida." % str(k))
+	else:
+		gs._avisar("Força de começo salva inválida: removida.")
+	if not saida.is_empty():
+		r["start_attrs"] = saida
+
+
+## `a` vem antes de `b` (ou é o mesmo) na ordem dos locais? Só vale para quem nasceu adiantado (`_local_permite` confere `start_nivel`).
+func local_ate(a: String, b: String) -> bool:
+	var i := -1
+	var j := -1
+	for k in gs.academia.locais.size():
+		if gs.academia.locais[k].id == a:
+			i = k
+		if gs.academia.locais[k].id == b:
+			j = k
+	return i >= 0 and j >= 0 and i <= j
+
+
+## O local atual está dentro do que a campanha adiantou (índice <= o do degrau)? Então ele vale mesmo sem o cinturão nesta campanha.
+func local_adiantado(local: String) -> bool:
+	var d := _degrau(gs.start_nivel)
+	if d.is_empty():
+		return false
+	var i := -1
+	var j := -1
+	for k in gs.academia.locais.size():
+		if gs.academia.locais[k].id == local:
+			i = k
+		if gs.academia.locais[k].id == d.location:
+			j = k
+	return i >= 0 and j >= 0 and i <= j
+
+
+# ---------------------------------------------------------------- 9c2: leituras para a UI
+## Degrau de um nó `start_location` (o n-ésimo desses nós na árvore = degrau n): {level, location, location_name, node_id, share_pct,
+## apparatus_level, art_apparatus, anchor_opponent, anchor_name}; {} se não é nó de degrau.
+func degrau_do_no(node_id: String) -> Dictionary:
+	var k := 0
+	for n in gs.lutas.arvore:
+		if n.effect_type != "start_location":
+			continue
+		k += 1
+		if str(n.id) == node_id:
+			return _info_degrau(k, node_id)
+	return {}
+
+
+func _info_degrau(nivel: int, node_id: String) -> Dictionary:
+	var d := _degrau(nivel)
+	if d.is_empty():
+		return {}
+	var opp: Dictionary = gs.lutas.adversario(str(d.anchor_opponent))
+	var reg = gs.permanente.get("start_attrs", {}).get(str(d.location), null)
+	return {"level": nivel, "location": str(d.location), "location_name": str(gs.academia.local(str(d.location)).get("name", "")),
+		"node_id": node_id, "share_pct": int(round(100.0 * float(d.attr_share))), "apparatus_level": int(d.apparatus_level),
+		"art_apparatus": bool(d.art_apparatus), "anchor_opponent": str(d.anchor_opponent), "anchor_name": str(opp.get("name", "")),
+		"has_record": reg is Array and reg.size() == 3, "attrs_next": atributos_do_degrau(d),
+		"text": gs.texto_ui("start_ahead_card_" + str(d.location), ""), "bought": nivel <= degraus_comprados()}
+
+
+## A escada inteira para a árvore: [{level, ...}] na ordem dos degraus (cada item como em `degrau_do_no`, com `bought`).
+func degraus() -> Array:
+	var r: Array = []
+	var k := 0
+	for n in gs.lutas.arvore:
+		if n.effect_type != "start_location":
+			continue
+		k += 1
+		var i := _info_degrau(k, str(n.id))
+		if not i.is_empty():
+			r.append(i)
+	return r
+
+
+## A campanha atual começou adiantada? {} se não; senão {level, max_level, location, location_name, share_pct, apparatus_level,
+## art_apparatus, text ("COMEÇA NA ACADEMIA")}.
+func comeco_adiantado() -> Dictionary:
+	var d := _degrau(gs.start_nivel)
+	if d.is_empty():
+		return {}
+	return {"level": gs.start_nivel, "max_level": _teto_degrau(), "location": str(d.location),
+		"location_name": str(gs.academia.local(str(d.location)).get("name", "")), "share_pct": int(round(100.0 * float(d.attr_share))),
+		"apparatus_level": int(d.apparatus_level), "art_apparatus": bool(d.art_apparatus),
+		"text": gs.texto_ui("start_ahead_card_" + str(d.location), "")}

@@ -1,0 +1,154 @@
+{
+ "_doc": "Fase 9c2 (docs/fases/fase9c2-design.md). Gerado por tools/sim/fase9c2_sim.py exportar a partir de data/temple.json.",
+ "nodes": [
+  {
+   "id": "ctr_start_gym",
+   "region": "center",
+   "lock": "center",
+   "cost": 40000,
+   "effect": {
+    "type": "start_location",
+    "value": 1
+   }
+  },
+  {
+   "id": "elt_start_center",
+   "region": "elite",
+   "lock": "elite",
+   "cost": 75000,
+   "effect": {
+    "type": "start_location",
+    "value": 1
+   }
+  },
+  {
+   "id": "tpl_gate",
+   "region": "temple",
+   "lock": "temple",
+   "cost": 25000,
+   "effect": {
+    "type": "passive_bonus",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "tpl_steps",
+   "region": "temple",
+   "lock": "temple",
+   "cost": 30000,
+   "effect": {
+    "type": "click_bonus",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "tpl_bell",
+   "region": "temple",
+   "lock": "temple",
+   "cost": 40000,
+   "effect": {
+    "type": "gym_training_bonus",
+    "value": 0.5
+   }
+  }
+ ],
+ "start_ahead": {
+  "_doc": "Fase 9c2 (docs/fases/fase9c2-design.md par.2). Comecar mais a frente, em degraus: efeito de no 'start_location' (value = 1: CADA degrau comprado adianta UM local; soma, limitada por max_level: 1 academia, 2 centro). A campanha nova comeca no local, com a mudanca paga, os aparelhos basicos montados no nivel 'apparatus_level', o aparelho da arte montado se 'art_apparatus', e 'attr_share' dos atributos (F, A, R) que o ultimo discipulo da linhagem tinha ao vencer 'anchor_opponent' (permanent.start_attrs[location]; sem registro = os atributos do proprio adversario). As lutas nao mudam (mesma escada, mesma ordem). 'max_level' = ultimo degrau desta fase: o CENTRO (comecar no complexo leva o discipulo ao campeao mundial cedo demais; ver D3 do design).",
+  "max_level": 2,
+  "locations": [
+   {
+    "level": 1,
+    "location": "gym",
+    "anchor_opponent": "opp_james",
+    "attr_share": 0.5,
+    "apparatus_level": 1,
+    "art_apparatus": false
+   },
+   {
+    "level": 2,
+    "location": "center",
+    "anchor_opponent": "opp_nac_champ",
+    "attr_share": 0.25,
+    "apparatus_level": 2,
+    "art_apparatus": true
+   }
+  ]
+ },
+ "exemplos_inicio": [
+  {
+   "level": 1,
+   "location": "gym",
+   "sem_registro": {
+    "attrs": [
+     30000000.0,
+     100000000.0,
+     150000000.0
+    ]
+   },
+   "com_registro": {
+    "start_attrs": [
+     120000000.0,
+     80000000.0,
+     250000000.0
+    ],
+    "attrs": [
+     60000000.0,
+     40000000.0,
+     125000000.0
+    ]
+   },
+   "apparatus_level": 1,
+   "art_apparatus": false
+  },
+  {
+   "level": 2,
+   "location": "center",
+   "sem_registro": {
+    "attrs": [
+     600000000.0,
+     600000000.0,
+     1100000000.0
+    ]
+   },
+   "com_registro": {
+    "start_attrs": [
+     4000000000.0,
+     3000000000.0,
+     12000000000.0
+    ],
+    "attrs": [
+     1000000000.0,
+     750000000.0,
+     3000000000.0
+    ]
+   },
+   "apparatus_level": 2,
+   "art_apparatus": true
+  }
+ ],
+ "nivel_por_compra": [
+  {
+   "comprados": [],
+   "start_level": 0
+  },
+  {
+   "comprados": [
+    "ctr_start_gym"
+   ],
+   "start_level": 1
+  },
+  {
+   "comprados": [
+    "elt_start_center"
+   ],
+   "start_level": 1
+  },
+  {
+   "comprados": [
+    "ctr_start_gym",
+    "elt_start_center"
+   ],
+   "start_level": 2
+  }
+ ]
+}

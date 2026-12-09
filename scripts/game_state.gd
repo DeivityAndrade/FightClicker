@@ -158,6 +158,7 @@ var marcas := 0  # Saco de chute: críticos acumulados (0..marks_max)
 var arte_segundos := 0.0  # Fase 5: career.art_seconds, tempo de carreira desde a escolha da arte
 var patrocinio_estado := ""  # 8a2: career.sponsor ("" | "offered" | "signed"); só é gravado quando != ""
 var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, patrocínio); vazio/ausente = jogo da 8a1
+var start_nivel := 0  # 9c2: career.start_level (degrau de "começar mais à frente" com que a campanha nasceu; 0 = garagem)
 var segunda_arte := ""  # 9a2: career.second_art (id da 2ª arte; "" = sem; vale a carreira inteira)
 var motor_b: Luta = null  # 9a2: motor do plano B (passiva 1 da 2ª arte enfraquecida); null sem 2ª arte
 var linhagem := LinhagemData.new()  # 9a2: data/linhagem.json (ausente = jogo da P2f)
@@ -1326,6 +1327,13 @@ func ciclo_do_dia() -> Dictionary: return _templo.ciclo_do_dia()
 func dica_bento() -> Dictionary: return _templo.dica_bento()
 ## Etiqueta "CONTRA O POSTE" da janela da arte: a dica de `arte_id` (passiva 0 = a marcada) ou {} se não vale.
 func dica_bento_da_escolha(arte_id: String, passiva: int = 0) -> Dictionary: return _templo.dica_da_escolha(arte_id, passiva)
+# ===== 9c2: começar mais à frente (em scripts/estado/templo.gd) =====
+## A campanha atual nasceu adiantada? {} se não; senão {level, max_level, location, location_name, share_pct, apparatus_level, art_apparatus, text}.
+func comeco_adiantado() -> Dictionary: return _templo.comeco_adiantado()
+## A escada de degraus para a árvore: [{level, location, location_name, node_id, share_pct, apparatus_level, art_apparatus, anchor_opponent, anchor_name, has_record, attrs_next, text, bought}].
+func degraus_do_comeco() -> Array: return _templo.degraus()
+## Quantos degraus estão comprados (vale na próxima campanha) e o que a campanha atual usou.
+func degraus_comprados() -> int: return _templo.degraus_comprados()
 
 
 # ===== Ronda Noturna do Gato Preto: repasses para scripts/estado/ronda.gd =====

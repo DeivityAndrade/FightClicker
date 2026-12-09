@@ -496,6 +496,7 @@ func concluir_luta() -> Dictionary:
 		gs.indice_escada += 1
 		if opp.belt:
 			gs.cinturao = true
+		gs._templo.registrar_ancora(str(opp.id))  # 9c2: a força com que venceu o James/Soberano vira o começo do próximo (mesmo save)
 		gs._liga.registrar_luta(opp, true)  # 8a1: placar contra o James
 		var liga := gs._liga.ao_vencer(opp)  # 8a1: abre a liga (Kid) / cinturao regional (James); marcos e falas do Osmar
 		# Fase 6a: marcos da escola, gravados no mesmo save do prêmio. A garagem só é salva por vitória AO VIVO

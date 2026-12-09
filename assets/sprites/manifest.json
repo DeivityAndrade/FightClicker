@@ -3306,7 +3306,8 @@
 					"center": "steel",
 					"black_cat": "night",
 					"elite": "marble",
-					"lineage": "root"
+					"lineage": "root",
+					"temple": "marble"
 				},
 				"veil": "map_node_veil",
 				"veil_offset": [
@@ -3379,7 +3380,8 @@
 					"center": "ui_map_region_label_center",
 					"black_cat": "ui_map_region_label_black_cat",
 					"elite": "ui_map_region_label_elite",
-					"lineage": "ui_map_region_label_lineage"
+					"lineage": "ui_map_region_label_lineage",
+					"temple": "ui_map_region_label_temple"
 				},
 				"height": 13,
 				"icon": "icon_region_<região>_9",
@@ -3404,7 +3406,8 @@
 				"center": "icon_region_center",
 				"black_cat": "icon_region_black_cat",
 				"elite": "icon_region_elite",
-				"lineage": "icon_region_lineage"
+				"lineage": "icon_region_lineage",
+				"temple": "icon_region_temple"
 			},
 			"card": {
 				"panel": "ui_map_card",
@@ -3578,7 +3581,8 @@
 				"_nota": "Fase 8a2: a região nova se chama 'center', mas em janela_mapa.gd a chave de ladrilho 'center' já é o miolo (body/career/style). Usar map_tile_center_region para a região CENTRO, e não deixar o miolo virar parede quando a região CENTRO está fechada (aberta.get('center') hoje confunde os dois). Ver fase8a2-manifest.md.",
 				"black_cat": "map_tile_black_cat_region",
 				"elite": "map_tile_elite_region",
-				"lineage": "map_tile_lineage_region"
+				"lineage": "map_tile_lineage_region",
+				"temple": "map_tile_temple_region"
 			},
 			"elite_node_icons": {
 				"elt_catraca": "skill_elt_catraca",
@@ -219772,6 +219776,82 @@
 				"right": 1,
 				"bottom": 1
 			}
+		},
+		"skill_start_ahead": {
+			"file": "res://assets/sprites/ui/skill_start_ahead.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9c2: nó 16x16 dos 2 degraus do começo adiantado (escada com bandeira). Gerador: tools/art/make_arte_fase9c2.gd."
+		},
+		"icon_region_temple_9": {
+			"file": "res://assets/sprites/ui/icon_region_temple_9.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9c2: região TEMPLO 9x9 para a plaquinha do mapa. Gerador: tools/art/make_arte_fase9c2.gd."
+		},
+		"region_temple": {
+			"file": "res://assets/sprites/temple/icon_region_temple.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9c2: atalho (data/temple.json skill_tree.region.icon) para o ícone da região TEMPLO."
+		},
+		"ui_map_region_label_temple": {
+			"file": "res://assets/sprites/ui/map/ui_map_region_label_temple.png",
+			"frame_size": [
+				16,
+				13
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9c2: plaquinha da região TEMPLO (9-slice 16x13, faixa escura com a ponta de pedra e filete dourado; texto claro).",
+			"nine_slice": {
+				"left": 4,
+				"top": 1,
+				"right": 1,
+				"bottom": 1
+			}
+		},
+		"map_tile_temple_region": {
+			"file": "res://assets/sprites/ui/map/map_tile_temple_region.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"note": "Fase 9c2: ladrilho 32x32 da região TEMPLO (lajes de pedra da serra)."
 		},
 		"ui_seal_plan_b": {
 			"file": "res://assets/sprites/ui/ui_seal_plan_b.png",
