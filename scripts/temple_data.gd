@@ -11,6 +11,7 @@ var chegada: Dictionary = {}  # {milestone, permanent_flag, trigger, first_line,
 var ciclo: Dictionary = {}  # {seconds, phases [ids]}: o céu do templo (só visual)
 var anuncio: Dictionary = {}  # {title_key, line_key, notice_title_key, notice_line_key, notice_milestone}
 var objetos: Array[Dictionary] = []  # [{id, spot, sprite, source_line, hover_key}]
+var inicio: Dictionary = {}  # 9c2: {max_level, locations [{level, location, anchor_opponent, attr_share, apparatus_level, art_apparatus}]}; {} = sem degraus
 var dica_bento: Dictionary = {}  # {opponent, by_type {tipo: {art, weak}}, line_key, line_weak_key, choice_tag_key, choice_requires_milestone}
 
 
@@ -28,6 +29,7 @@ static func carregar_templo(caminho: String = CAMINHO_TEMPLO) -> TemploData:
 			d.ciclo = d._ler_ciclo(dados.get("day_cycle", null))
 			d.objetos = d._ler_objetos(dados.get("objects", []))
 			d.dica_bento = d._ler_dica(dados.get("bento_plan_b_tip", null))
+			d.inicio = d._ler_inicio(dados.get("start_ahead", null))
 	return d
 
 
@@ -81,6 +83,35 @@ func _ler_dica(v: Variant) -> Dictionary:
 		"line_key": str(v.get("line_key", "bento_tip_line")), "line_weak_key": str(v.get("line_weak_key", "bento_tip_line_weak")),
 		"choice_tag_key": str(v.get("choice_tag_key", "bento_tip_choice_tag")),
 		"choice_requires_milestone": str(v.get("choice_requires_milestone", ""))}
+
+
+## 9c2: "começar mais à frente". Degrau com campo ruim sai com aviso; os degraus ficam em ordem e sem buraco (1, 2, ...).
+func _ler_inicio(v: Variant) -> Dictionary:
+	if not (v is Dictionary) or not (v.get("locations", null) is Array):
+		return {}
+	var por_nivel := {}
+	for item in v.locations:
+		if not (item is Dictionary):
+			continue
+		var nivel := int(TrainingData._num(item, "level", 0.0, 0.0, 99.0, "start_ahead."))
+		var local := str(item.get("location", ""))
+		var ancora := str(item.get("anchor_opponent", ""))
+		if nivel < 1 or local == "" or ancora == "" or por_nivel.has(nivel):
+			push_warning("TemploData: degrau de começo inválido ou repetido (nível %d): ignorado." % nivel)
+			continue
+		por_nivel[nivel] = {"level": nivel, "location": local, "anchor_opponent": ancora,
+			"attr_share": TrainingData._num(item, "attr_share", 0.0, 0.0, 1.0, "start_ahead."),
+			"apparatus_level": int(TrainingData._num(item, "apparatus_level", 0.0, 0.0, 7.0, "start_ahead.")),
+			"art_apparatus": bool(item.get("art_apparatus", false)) if typeof(item.get("art_apparatus", false)) == TYPE_BOOL else false}
+	var lista: Array = []
+	var n := 1
+	while por_nivel.has(n):
+		lista.append(por_nivel[n])
+		n += 1
+	if lista.is_empty():
+		return {}
+	var teto := int(TrainingData._num(v, "max_level", float(lista.size()), 0.0, 99.0, "start_ahead."))
+	return {"max_level": mini(teto, lista.size()), "locations": lista}
 
 
 func _ler_ciclo(v: Variant) -> Dictionary:

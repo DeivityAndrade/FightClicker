@@ -64,7 +64,7 @@ func rodar_testes() -> void:
 
 func _teste_dados() -> void:
 	var d := FightData.carregar()
-	checar_igual(d.arvore.size(), 69, "69 nós no mapa (4 da LINHAGEM, 9a2 + 12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda + 12 do P1d + 4 da ELITE, 8b2)")
+	checar_igual(d.arvore.size(), 74, "74 nós no mapa (5 da 9c2: 3 do TEMPLO + 2 degraus, 4 da LINHAGEM, 9a2 + 12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda + 12 do P1d + 4 da ELITE, 8b2)")
 	var total := 0
 	var ramos := {}
 	var barato_por_ramo := {}
@@ -95,7 +95,9 @@ func _teste_dados() -> void:
 		[1.2, 0.9, 0.65], "Metrônomo: 1.2 / 0.9 / 0.65 s (níveis 1 a 3)")
 	for n in d.arvore:
 		checar(n.name != "" and n.description != "" and n.effect_text != "", "nó %s tem nome, descrição e efeito" % n.id)
-		checar(str(n.id).begins_with("lin_") or (n.name.length() <= 16 and n.description.length() <= 44), "nó %s respeita os limites de texto" % n.id)
+		# 9c2: os 5 nós novos (tpl_*, degraus) seguem o limite do Roteirista (nome 18, descrição 45); o UI/UX confere o encaixe no alinhamento
+		var nos_9c2: bool = str(n.id).begins_with("tpl_") or n.effect_type == "start_location"
+		checar(str(n.id).begins_with("lin_") or (nos_9c2 and n.name.length() <= 18 and n.description.length() <= 45) or (n.name.length() <= 16 and n.description.length() <= 44), "nó %s respeita os limites de texto" % n.id)
 
 
 # --- Compra (critério 3, 4) ---

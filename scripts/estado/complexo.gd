@@ -131,7 +131,7 @@ func id_depois_respeito(ganhou: bool, primeira: bool) -> String:
 ## Save com career.location "elite" sem o cinturão nacional (escada antes do fim): volta para o centro, com aviso; Comissão zerada,
 ## reforços dela descartados e a 6ª melhoria volta a 5 (o complexo não existe para esse save).
 func corrigir_local_sem_cinturao() -> void:
-	if not gs.elite.ativo or gs.local_id != gs.elite.local or gs.cinturao_nacional():
+	if not gs.elite.ativo or gs.local_id != gs.elite.local or gs.cinturao_nacional() or gs._templo.local_adiantado(gs.local_id):  # 9c2: idem
 		return
 	var i := 0
 	for k in gs.academia.locais.size():

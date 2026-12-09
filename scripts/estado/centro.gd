@@ -163,7 +163,7 @@ func recorte_do_vale() -> Dictionary:
 ## Save com career.location "center" mas sem o Cinturão do Vale (escada antes do fim): volta para o local de antes (a academia), com
 ## aviso; alunos zerados e a 5ª melhoria volta a 4 (o centro não existe para esse save).
 func corrigir_local_sem_cinturao() -> void:
-	if not gs.centro.ativo or gs.local_id != gs.centro.local or gs.cinturao_regional():
+	if not gs.centro.ativo or gs.local_id != gs.centro.local or gs.cinturao_regional() or gs._templo.local_adiantado(gs.local_id):  # 9c2: degrau comprado começa aqui sem o cinturão
 		return
 	var i := 0
 	for k in gs.academia.locais.size():

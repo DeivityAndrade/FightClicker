@@ -47,7 +47,7 @@ func rodar_testes() -> void:
 
 func _teste_dados() -> void:
 	var d := FightData.carregar()
-	checar_igual(d.arvore.size(), 69, "69 nós carregados (+4 da LINHAGEM, 9a2) (+12 do P1d + 4 da ELITE, 8b2; 39 + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda)")
+	checar_igual(d.arvore.size(), 74, "74 nós carregados (+5 da 9c2: TEMPLO e degraus) (+4 da LINHAGEM, 9a2) (+12 do P1d + 4 da ELITE, 8b2; 39 + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda)")
 	checar_igual(d.no_da_arvore("gar_rope").region, "garage", "região lida")
 	checar(d.no_da_arvore("body_jab").root and "gar_tape" in d.no_da_arvore("body_jab").neighbors, "raiz e vizinhos lidos")
 	checar("gar_rope" in d.no_da_arvore("gar_tape").neighbors, "vizinhança simétrica")
@@ -221,11 +221,11 @@ func _teste_legado() -> void:
 func _teste_mapa_api() -> void:
 	var gs := _novo("f54_api")
 	var mapa: Array = gs.arvore_mapa()
-	checar_igual(mapa.size(), 69, "arvore_mapa traz os 69 nós")
+	checar_igual(mapa.size(), 74, "arvore_mapa traz os 74 nós")
 	var n: Dictionary = mapa.filter(func(x): return x.id == "link_shout")[0]
 	checar(n.needs_shout and n.pos is Vector2 and n.state == "hidden", "campos do mapa (needs_shout, pos, state)")
 	var info: Dictionary = gs.arvore_mapa_info()
-	checar(info.unit_px == 40.0 and info.regions.size() == 14, "info do mapa (14 regiões com a LINHAGEM, 9a2, com o CENTRO, 8a2, o GATO PRETO, Ronda, e a ELITE, 8b2)")
+	checar(info.unit_px == 40.0 and info.regions.size() == 15, "info do mapa (15 regiões com o TEMPLO, 9c2, com a LINHAGEM, 9a2, com o CENTRO, 8a2, o GATO PRETO, Ronda, e a ELITE, 8b2)")
 	_liberar(gs)
 
 

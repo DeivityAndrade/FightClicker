@@ -128,6 +128,8 @@ func trava_aberta(trava: String) -> bool:
 		return bool(gs.permanente.get("center_reached", false))
 	if trava == "lineage":  # 9a2: 1º cinturão nacional da linhagem (ou o da campanha viva)
 		return int(gs.permanente.get("national_belts", 0)) > 0 or gs.cinturao_nacional()
+	if trava == "temple":  # 9c2: aberta na 1ª subida da linhagem ao templo
+		return bool(gs.permanente.get("temple_reached", false))
 	if trava == "elite":  # 8b2: aberta na 1ª mudança da linhagem para o complexo
 		return bool(gs.permanente.get("elite_reached", false))
 	if trava.begins_with("black_cat:"):  # Ronda: nível da lenda do Gato Preto >= N
@@ -347,6 +349,8 @@ func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
 					acao = "dias"
 			"second_art":  # 9a2: a escolha é na chegada à academia: vale na próxima
 				efeito = _proximo(n)
+			"start_location":  # 9c2: o local do começo só muda na campanha seguinte (o nó fica fora da foto desta)
+				efeito = _proximo(n)
 			"league_prep_days_bonus":
 				if _proxima_luta_da_liga() < 0:
 					efeito = _proximo(n, "tree_line_no_fights")
@@ -379,7 +383,7 @@ func _aplicar_no_agora(n: Dictionary, so_calcula: bool) -> Dictionary:
 	if so_calcula:
 		return efeito
 	# Aplica: a foto ganha o nó, os bônus e a passiva do motor são refeitos.
-	if not (str(n.id) in gs.nos_ativos_ids):
+	if not (str(n.id) in gs.nos_ativos_ids) and t != "start_location":  # 9c2: o degrau só vale na campanha seguinte
 		gs.nos_ativos_ids.append(str(n.id))
 	_recalcular_bonus()
 	gs._academia._atualizar_passiva()
@@ -440,6 +444,8 @@ func arvore_mapa() -> Array:
 		item["buy_line"] = str(previa.get("line", ""))
 		item["sealed_name"] = gs.texto_ui("node_sealed_name", "???") if estado == "sealed" else ""
 		item["sealed_text"] = gs.preencher(gs.texto_ui("node_sealed", "PRECISA DA LENDA NÍVEL {n}"), {"n": str(n.lock).substr(10)}) if estado == "sealed" else ""
+		if n.effect_type == "start_location":
+			item["start_step"] = gs._templo.degrau_do_no(str(n.id))  # 9c2: o degrau da escada (a chave só existe nos nós de degrau)
 		item["needs_shout"] = n.effect_type == "crew_click_bonus" and not gs.crew_click_comprado
 		item["art_only_text"] = gs.preencher(gs.texto_ui("tree_style_art_only", "SÓ VALE JOGANDO DE {nome}"),
 			{"nome": str(gs.academia.arte(n.requires_art).get("name", "")).to_upper()}) if n.requires_art != "" else ""
