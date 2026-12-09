@@ -99,5 +99,44 @@
 		"line_weak_key": "bento_tip_line_weak",
 		"choice_tag_key": "bento_tip_choice_tag",
 		"choice_requires_milestone": "world_champ_seen"
+	},
+	"start_ahead": {
+		"_doc": "Fase 9c2 (docs/fases/fase9c2-design.md par.2). Comecar mais a frente, em degraus: efeito de no 'start_location' (value = 1: CADA degrau comprado adianta UM local; soma, limitada por max_level: 1 academia, 2 centro). A campanha nova comeca no local, com a mudanca paga, os aparelhos basicos montados no nivel 'apparatus_level', o aparelho da arte montado se 'art_apparatus', e 'attr_share' dos atributos (F, A, R) que o ultimo discipulo da linhagem tinha ao vencer 'anchor_opponent' (permanent.start_attrs[location]; sem registro = os atributos do proprio adversario). As lutas nao mudam (mesma escada, mesma ordem). 'max_level' = ultimo degrau desta fase: o CENTRO (comecar no complexo leva o discipulo ao campeao mundial cedo demais; ver D3 do design).",
+		"max_level": 2,
+		"locations": [
+			{ "level": 1, "location": "gym", "anchor_opponent": "opp_james", "attr_share": 0.5, "apparatus_level": 1, "art_apparatus": false },
+			{ "level": 2, "location": "center", "anchor_opponent": "opp_nac_champ", "attr_share": 0.25, "apparatus_level": 2, "art_apparatus": true }
+		]
+	},
+	"skill_tree": {
+		"_doc": "Fase 9c2. Regiao TEMPLO (trava 'temple' = permanent.temple_reached, 3 nos) e os 2 degraus do 'comecar mais a frente': degrau 1 na regiao CENTRO (trava center), degrau 2 na ELITE (trava elite). Cada degrau fica no FIM da regiao do local seguinte (degrau 1 depois do ctr_metro_8, degrau 2 depois do elt_pico): so aparece com a regiao quase cheia e a trava aberta. Os efeitos somam (+1 local cada), entao a ordem nao importa. Nenhum no antigo muda; o Programador completa a vizinhanca dos nos antigos citados em 'neighbors' (ctr_door, elt_pico), como fez com gym_league na 8a2.",
+		"region": { "id": "temple", "name": "TEMPLO", "lock": "temple", "icon": "region_temple" },
+		"nodes": [
+			{ "id": "ctr_start_gym", "region": "center", "kind": "milestone", "pos": [18, -4], "root": false, "lock": "center",
+			  "neighbors": ["ctr_metro_8"], "cost": 40000,
+			  "effect": { "type": "start_location", "value": 1 },
+			  "name": "Chave da academia", "description": "O Seu Zé deixou a chave. A academia abre cedo.",
+			  "effect_text": "A CAMPANHA COMEÇA NA ACADEMIA", "icon": "skill_start_ahead" },
+			{ "id": "elt_start_center", "region": "elite", "kind": "milestone", "pos": [26, -4], "root": false, "lock": "elite",
+			  "neighbors": ["elt_pico"], "cost": 75000,
+			  "effect": { "type": "start_location", "value": 1 },
+			  "name": "Crachá do centro", "description": "A Raízes guarda um armário com o seu nome.",
+			  "effect_text": "A CAMPANHA COMEÇA NO CENTRO", "icon": "skill_start_ahead" },
+			{ "id": "tpl_gate", "region": "temple", "kind": "small", "pos": [26, 0], "root": true, "lock": "temple",
+			  "neighbors": ["elt_pico", "tpl_steps", "tpl_bell"], "cost": 25000,
+			  "effect": { "type": "passive_bonus", "value": 0.5 },
+			  "name": "Portão destrancado", "description": "Quem sobe a serra já chega treinando.",
+			  "effect_text": "+{pct}% TREINO/S DA EQUIPE", "icon": "skill_body_crew" },
+			{ "id": "tpl_steps", "region": "temple", "kind": "small", "pos": [28, -1], "root": false, "lock": "temple",
+			  "neighbors": ["tpl_gate"], "cost": 30000,
+			  "effect": { "type": "click_bonus", "value": 0.5 },
+			  "name": "Degrau por degrau", "description": "Mil degraus. A mão aprende a subir junto.",
+			  "effect_text": "+{pct}% TREINO POR CLIQUE", "icon": "skill_body_jab" },
+			{ "id": "tpl_bell", "region": "temple", "kind": "milestone", "pos": [28, 1], "root": false, "lock": "temple",
+			  "neighbors": ["tpl_gate"], "cost": 40000,
+			  "effect": { "type": "gym_training_bonus", "value": 0.5 },
+			  "name": "Sino velho", "description": "Toca uma vez por dia. Todo mundo levanta.",
+			  "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" }
+		]
 	}
 }
