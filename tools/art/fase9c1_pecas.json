@@ -1,0 +1,187 @@
+{
+	"icon_climbers": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: retrato 16x16 dos SUBIDORES (gente que sobe a serra) para o painel EQUIPE: a Dona Neusa, recorte do climber_neusa (como o icon_students).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_climbers.png",
+		"replaces": "icon_students"
+	},
+	"icon_location_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 9c1: ícone 9x9 do local TEMPLO (pico com o portal; no lugar do icon_location_elite).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_location_temple.png",
+		"replaces": "icon_location_elite"
+	},
+	"icon_move_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: mudança para o templo 16x16 = a escadaria de pedra subindo até o portal (no lugar do crachá).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_move_temple.png",
+		"replaces": "icon_move_elite"
+	},
+	"icon_move_temple_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 9c1: escadaria 9x9 (bloco PRÓXIMA e dicas).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_move_temple_9.png",
+		"replaces": "icon_move_elite_9"
+	},
+	"icon_region_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: ícone 16x16 da região do TEMPLO (a serra com o portal no topo e o pôr do sol).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_region_temple.png",
+		"replaces": "icon_region_elite"
+	},
+	"menu_parede_templo": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: fundo do menu principal depois de chegar ao templo (640x360 em 0,0, mesmo lugar do menu_parede): a vista do templo no pôr do sol, a cena aprovada, sem gente. A faixa (y 26..114), o logo e os botões (x 244..396) continuam por cima. Os cartazes da parede (parede.json) não combinam com o céu aberto: com este fundo, não desenhar as camadas da parede.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "menu/menu_parede_templo.png",
+		"replaces": "menu_parede (assets/sprites/menu/menu_parede.png)"
+	},
+	"temple_notice_board": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			2,
+			54,
+			42,
+			32
+		],
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			32
+		],
+		"frames": 2,
+		"layer": "wall",
+		"note": "Fase 9c1: QUADRO DE AVISOS de madeira da reforma (42x32): tábuas escuras numa moldura de ripas novas, 5 papéis presos com tachinhas coloridas (lista, a escadaria rabiscada com 900, papel de tirinhas com 2 arrancadas), prego e barbante. Pendurado na ruína, à esquerda do arco, acima dos recortes do beco (3,92). Quadro 0 = normal, 1 = hover (contorno amarelo e moldura 1 degrau mais clara). Clique abre o pop-up (UI/UX + Roteirista).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			2,
+			54
+		],
+		"rel": "temple/temple_notice_board.png",
+		"replaces": "wall_mural (no templo não há mural)",
+		"z": -45
+	},
+	"ui_badge_temple_zoom": {
+		"fps": 0.0,
+		"frame_size": [
+			80,
+			56
+		],
+		"frames": 1,
+		"note": "Fase 9c1: placa grande da chegada ao templo (80x56, mostrada em 2x): tábua da reforma pendurada por uma corda, o portal e TEMPLO NA MONTANHA pirografados, o R da escola queimado e 900 (os degraus).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_badge_temple_zoom.png",
+		"replaces": "ui_badge_elite_zoom"
+	},
+	"ui_move_card_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol.",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple.png",
+		"replaces": "ui_move_card_elite"
+	},
+	"ui_move_card_temple_dim": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (sem dinheiro: cinza).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple_dim.png",
+		"replaces": "ui_move_card_elite_dim"
+	},
+	"ui_move_card_temple_ready": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (dá para pagar: céu mais claro).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple_ready.png",
+		"replaces": "ui_move_card_elite_ready"
+	}
+}
