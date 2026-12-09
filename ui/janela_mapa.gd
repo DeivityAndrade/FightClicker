@@ -24,7 +24,7 @@ const NIVEIS_NEBLINA := [40.0, 48.0, 56.0, 64.0]  # distância -> nível 0..3; a
 const KIND_SUFIXO := {"small": "s", "milestone": "b", "link": "l"}
 const RAIO_POR_KIND := {"small": 12.0, "milestone": 19.0, "link": 14.0}
 const METADE_ALTURA := {"small": 12.0, "milestone": 19.0, "link": 12.0}
-const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite", "lineage"]  # 9a2: lineage (a região LINHAGEM); 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
+const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite", "lineage", "temple"]  # 9a2: lineage (a região LINHAGEM); 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
 const CENTRO := ["body", "career", "style"]
 
 var sfx: Sfx
@@ -242,6 +242,7 @@ func _pintar_fundo() -> void:
 	_tiles["black_cat"] = _imagem("map_tile_black_cat_region")  # Ronda: telhado de telha à noite
 	_tiles["elite"] = _imagem("map_tile_elite_region")  # 8b2: mármore cinza com veios (a região ELITE)
 	_tiles["lineage"] = _imagem("map_tile_lineage_region")  # 9a2: terra escura com raízes (a região LINHAGEM)
+	_tiles["temple"] = _imagem("map_tile_temple_region")  # 9c2: lajes de pedra da serra (a região TEMPLO)
 	var aberta := {}
 	for r in _info.regions:
 		aberta[str(r.id)] = bool(r.open)
@@ -1056,6 +1057,10 @@ func mostrar_cartao(id: String) -> void:
 	]
 	if lacrado:
 		linhas = [{"texto": str(it.sealed_name).to_upper(), "cor": UiTema.COL_TEXT_1}, {"texto": str(it.sealed_text).to_upper(), "cor": UiTema.Y1}]
+	if it.has("start_step") and not lacrado:  # 9c2: o nó de degrau diz qual degrau é e que só vale na PRÓXIMA campanha
+		var degrau: Dictionary = it.start_step
+		var maximo := GameState.degraus_do_comeco().size()
+		linhas.append({"texto": UiTema.txt("map_start_step", "", {"n": int(degrau.level), "max": maximo, "pct": int(degrau.share_pct)}), "cor": UiTema.COL_TEXT_2})
 	if str(it.art_only_text) != "" and not lacrado:
 		linhas.append({"texto": str(it.art_only_text).to_upper(), "cor": UiTema.COL_TEXT_2})
 	if bool(it.needs_shout) and not lacrado:
@@ -1096,7 +1101,14 @@ func mostrar_cartao(id: String) -> void:
 	var mouse := painel.get_local_mouse_position()
 	if not alvo_no.grow(10.0).has_point(mouse):
 		mouse = centro_tela
-	c.position = Dica.posicionar(Vector2(CARTAO_L, altura), mouse, alvo_no, VP.grow(-2.0))
+	# 9c2: a coluna do zoom (canto de baixo da direita, 3 botões) fica livre: o cartão nunca a cobre.
+	var limite_cartao := VP.grow(-2.0)
+	var pos_cartao := Dica.posicionar(Vector2(CARTAO_L, altura), mouse, alvo_no, limite_cartao)
+	var zona_zoom := Rect2(VP.end.x - 24.0, VP.end.y - 64.0, 24.0, 64.0)
+	if Rect2(pos_cartao, Vector2(CARTAO_L, altura)).intersects(zona_zoom):
+		limite_cartao.size.x -= 26.0
+		pos_cartao = Dica.posicionar(Vector2(CARTAO_L, altura), mouse, alvo_no, limite_cartao)
+	c.position = pos_cartao
 	painel.add_child(c)
 	_cartao = c
 	_cartao_id = id

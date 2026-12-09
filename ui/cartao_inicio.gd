@@ -18,9 +18,12 @@ var _fechado := false
 ## dados = `GameState.cartao_inicio()`: {title, career, nodes:[{id, name, effect_text, icon}]}.
 static func montar(pai: Node, dados: Dictionary, x: float, y: float) -> Control:
 	var nos: Array = dados.get("nodes", [])
+	if str(dados.get("start_text", "")) != "":  # 9c2: a linha COMEÇA NA... já diz o degrau: o nó dele não repete na lista
+		nos = nos.filter(func(n) -> bool: return str(GameState.lutas.no_da_arvore(str(n.get("id", ""))).get("effect_type", "")) != "start_location")
 	var arte_texto := str(dados.get("art_text", ""))  # Fase 5: "ARTE: BOXE" como 1ª linha
 	var mural_texto := str(dados.get("mural_text", ""))  # 6c2: "O MURAL: +N% DE TREINO" (só com bônus)
-	var altura := 28.0 + 14.0 * (nos.size() + (1 if arte_texto != "" else 0) + (1 if mural_texto != "" else 0))  # 26 + 2 da sombra do c_cartao
+	var inicio_texto := str(dados.get("start_text", ""))  # 9c2: "COMEÇA NA ACADEMIA" (só com a campanha nascida adiantada)
+	var altura := 28.0 + 14.0 * (nos.size() + (1 if arte_texto != "" else 0) + (1 if mural_texto != "" else 0) + (1 if inicio_texto != "" else 0))  # 26 + 2 da sombra do c_cartao
 	var c := Control.new()
 	c.position = Vector2(x, y)
 	c.size = Vector2(LARGURA, altura)
@@ -58,6 +61,16 @@ static func montar(pai: Node, dados: Dictionary, x: float, y: float) -> Control:
 		_fio(lm, larg_int)
 		UiTema.textura_rect(lm, "icon_honor_16", 2, -1)
 		UiTema.rotulo(lm, mural_texto.to_upper(), UiTema.G0, 22, UiTema.y_texto(Rect2(0, 0, larg_int, 14)))
+		yy += 14.0
+	if inicio_texto != "":
+		var li := Control.new()
+		li.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		li.position = Vector2(5, yy)
+		li.size = Vector2(larg_int, 14)
+		c.add_child(li)
+		_fio(li, larg_int)
+		UiTema.textura_rect(li, "skill_start_ahead", 2, -1)
+		UiTema.rotulo(li, inicio_texto.to_upper(), UiTema.BR1, 22, UiTema.y_texto(Rect2(0, 0, larg_int, 14)))
 		yy += 14.0
 	for n in nos:
 		# Cada linha é um Control: o ícone de 16 px "encosta 1 px acima" (a arte pede) e não se sobrepõe ao da linha vizinha.

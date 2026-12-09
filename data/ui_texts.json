@@ -949,6 +949,7 @@
 	"map_region_temple": "TEMPLO",
 	"start_ahead_card_gym": "COMEÇA NA ACADEMIA",
 	"start_ahead_card_center": "COMEÇA NO CENTRO",
+	"map_start_step": "DEGRAU {n} DE {max}: {pct}% DA FORÇA",
 	"sponsor_envelope": "PROPOSTA",
 	"sponsor_signed": "CONTRATO ASSINADO",
 	"sponsor_arrived": "CHEGOU UMA PROPOSTA PARA A RAÍZES",
