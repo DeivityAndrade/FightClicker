@@ -300,6 +300,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._liga.validar_permanente(p, r)  # 8a1: cinturoes regionais (opcionais)
 	gs._centro.validar_permanente(p, r)  # 8a2: center_reached (só entra quando verdadeiro)
 	gs._complexo.validar_permanente(p, r)  # 8b2: elite_reached / elite_campaign (só entram quando verdadeiros)
+	gs._templo.validar_permanente(p, r)  # 9c1: temple_reached / temple_campaign (precisa de world_belts, já validado)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)
 	_validar_passivas2(p, r)
@@ -445,6 +446,7 @@ func _validar_local_e_arte(c: Dictionary) -> void:
 
 # Escada além do 1º adversário de outro local com a carreira na garagem (save editado): vai para esse local.
 func _corrigir_local_pela_escada() -> void:
+	gs._templo.corrigir_local_sem_cinturao()  # 9c1: "temple" sem o Cinturão Mundial volta para o complexo
 	gs._complexo.corrigir_local_sem_cinturao()  # 8b2: "elite" sem o Cinturão Nacional volta para o centro
 	gs._centro.corrigir_local_sem_cinturao()  # 8a2: "center" sem o Cinturão do Vale volta para a academia
 	for i in gs.lutas.adversarios.size():

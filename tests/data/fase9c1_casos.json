@@ -1,0 +1,373 @@
+{
+ "_doc": "Fase 9c1 (docs/fases/fase9c1-design.md). Gerado por tools/sim/fase9c1_sim.py exportar a partir de data/temple.json.",
+ "move": {
+  "cost": 500000,
+  "requires": "world_belt",
+  "training_mult": 16.0
+ },
+ "mult_local": [
+  {
+   "gym_training_bonus": 0.0,
+   "mult": 16.0
+  },
+  {
+   "gym_training_bonus": 0.5,
+   "mult": 24.0
+  },
+  {
+   "gym_training_bonus": 1.25,
+   "mult": 36.0
+  }
+ ],
+ "climbers_cost": [
+  {
+   "n": 0,
+   "cost": 200000000000.0
+  },
+  {
+   "n": 1,
+   "cost": 250000000000.0
+  },
+  {
+   "n": 2,
+   "cost": 313000000000.0
+  },
+  {
+   "n": 3,
+   "cost": 391000000000.0
+  },
+  {
+   "n": 4,
+   "cost": 489000000000.0
+  },
+  {
+   "n": 5,
+   "cost": 611000000000.0
+  },
+  {
+   "n": 6,
+   "cost": 763000000000.0
+  },
+  {
+   "n": 7,
+   "cost": 954000000000.0
+  },
+  {
+   "n": 8,
+   "cost": 1200000000000.0
+  },
+  {
+   "n": 9,
+   "cost": 1500000000000.0
+  },
+  {
+   "n": 10,
+   "cost": 1870000000000.0
+  },
+  {
+   "n": 11,
+   "cost": 2330000000000.0
+  },
+  {
+   "n": 12,
+   "cost": 2920000000000.0
+  },
+  {
+   "n": 13,
+   "cost": 3640000000000.0
+  },
+  {
+   "n": 14,
+   "cost": 4550000000000.0
+  },
+  {
+   "n": 15,
+   "cost": 5690000000000.0
+  },
+  {
+   "n": 16,
+   "cost": 7110000000000.0
+  },
+  {
+   "n": 17,
+   "cost": 8890000000000.0
+  },
+  {
+   "n": 18,
+   "cost": 11200000000000.0
+  },
+  {
+   "n": 19,
+   "cost": 13900000000000.0
+  },
+  {
+   "n": 20,
+   "cost": 17400000000000.0
+  },
+  {
+   "n": 21,
+   "cost": 21700000000000.0
+  },
+  {
+   "n": 22,
+   "cost": 27200000000000.0
+  },
+  {
+   "n": 23,
+   "cost": 33900000000000.0
+  },
+  {
+   "n": 24,
+   "cost": 42400000000000.0
+  },
+  {
+   "n": 25,
+   "cost": 53000000000000.0
+  },
+  {
+   "n": 26,
+   "cost": 66200000000000.0
+  },
+  {
+   "n": 27,
+   "cost": 82800000000000.0
+  },
+  {
+   "n": 28,
+   "cost": 104000000000000.0
+  },
+  {
+   "n": 29,
+   "cost": 130000000000000.0
+  },
+  {
+   "n": 30,
+   "cost": 162000000000000.0
+  },
+  {
+   "n": 31,
+   "cost": 202000000000000.0
+  },
+  {
+   "n": 32,
+   "cost": 253000000000000.0
+  },
+  {
+   "n": 33,
+   "cost": 316000000000000.0
+  },
+  {
+   "n": 34,
+   "cost": 395000000000000.0
+  },
+  {
+   "n": 35,
+   "cost": 494000000000000.0
+  },
+  {
+   "n": 36,
+   "cost": 617000000000000.0
+  },
+  {
+   "n": 37,
+   "cost": 771000000000000.0
+  },
+  {
+   "n": 38,
+   "cost": 963000000000000.0
+  },
+  {
+   "n": 39,
+   "cost": 1210000000000000.0
+  },
+  {
+   "n": 40,
+   "cost": 1510000000000000.0
+  }
+ ],
+ "climbers_production": [
+  {
+   "qtd": 1,
+   "refs": 0,
+   "base_s": 500000
+  },
+  {
+   "qtd": 1,
+   "refs": 1,
+   "base_s": 1000000
+  },
+  {
+   "qtd": 1,
+   "refs": 2,
+   "base_s": 2000000
+  },
+  {
+   "qtd": 1,
+   "refs": 3,
+   "base_s": 4000000
+  },
+  {
+   "qtd": 1,
+   "refs": 4,
+   "base_s": 8000000
+  },
+  {
+   "qtd": 5,
+   "refs": 0,
+   "base_s": 2500000
+  },
+  {
+   "qtd": 5,
+   "refs": 1,
+   "base_s": 5000000
+  },
+  {
+   "qtd": 5,
+   "refs": 2,
+   "base_s": 10000000
+  },
+  {
+   "qtd": 5,
+   "refs": 3,
+   "base_s": 20000000
+  },
+  {
+   "qtd": 5,
+   "refs": 4,
+   "base_s": 40000000
+  },
+  {
+   "qtd": 10,
+   "refs": 0,
+   "base_s": 5000000
+  },
+  {
+   "qtd": 10,
+   "refs": 1,
+   "base_s": 10000000
+  },
+  {
+   "qtd": 10,
+   "refs": 2,
+   "base_s": 20000000
+  },
+  {
+   "qtd": 10,
+   "refs": 3,
+   "base_s": 40000000
+  },
+  {
+   "qtd": 10,
+   "refs": 4,
+   "base_s": 80000000
+  }
+ ],
+ "climbers_upgrades": [
+  {
+   "id": "climb_up_1",
+   "need": 1,
+   "cost": 500000000000,
+   "mult": 2
+  },
+  {
+   "id": "climb_up_2",
+   "need": 3,
+   "cost": 1500000000000,
+   "mult": 2
+  },
+  {
+   "id": "climb_up_3",
+   "need": 6,
+   "cost": 4000000000000,
+   "mult": 2
+  },
+  {
+   "id": "climb_up_4",
+   "need": 10,
+   "cost": 12000000000000,
+   "mult": 2
+  }
+ ],
+ "apparatus_upgrades": [
+  {
+   "apparatus": "punching_bag",
+   "id": "bag_temple",
+   "cost": 300000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "treadmill",
+   "id": "treadmill_temple",
+   "cost": 300000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "jump_rope",
+   "id": "rope_temple",
+   "cost": 300000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "speed_bag",
+   "id": "tech_boxing_temple",
+   "cost": 600000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "grappling_dummy",
+   "id": "tech_bjj_temple",
+   "cost": 600000000000,
+   "multiplier": 3
+  },
+  {
+   "apparatus": "kick_bag",
+   "id": "tech_mt_temple",
+   "cost": 600000000000,
+   "multiplier": 3
+  }
+ ],
+ "objects": [
+  {
+   "id": "obj_cement_sack",
+   "source_line": "cl_compra_3"
+  },
+  {
+   "id": "obj_suitcase",
+   "source_line": "cl_primeira_derrota"
+  },
+  {
+   "id": "obj_post_score",
+   "source_line": "cl_derrota_2"
+  },
+  {
+   "id": "obj_step_sign",
+   "source_line": "cl_arte_4"
+  }
+ ],
+ "bento_plan_b_tip": {
+  "fast_hands": {
+   "art": "bjj",
+   "weak": false
+  },
+  "counter_punch": {
+   "art": "muay_thai",
+   "weak": false
+  },
+  "submission": {
+   "art": "muay_thai",
+   "weak": true
+  },
+  "top_control": {
+   "art": "muay_thai",
+   "weak": true
+  },
+  "shin": {
+   "art": "bjj",
+   "weak": false
+  },
+  "thai_clinch": {
+   "art": "bjj",
+   "weak": false
+  }
+ }
+}

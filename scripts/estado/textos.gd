@@ -428,6 +428,9 @@ func textos_fim(f: Dictionary = {}) -> Dictionary:
 		saida["passive_note"] = nota_adv.text
 		saida["passive_note_tip"] = nota_adv.tip
 		saida["passive_note_id"] = nota_adv.id
+	var dica_bento: String = gs._templo.dica_do_fim(f)  # 9c1: 3ª dica contra o Bento (a 2ª arte que mais ajuda)
+	if dica_bento != "":
+		saida["bento_tip"] = dica_bento
 	return saida
 
 

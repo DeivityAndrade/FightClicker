@@ -186,12 +186,14 @@ func segundas_artes_para(arte_id: String) -> Array:
 	if not segunda_arte_liberada():
 		return r
 	var padrao := segunda_padrao(arte_id)
+	var dica: Dictionary = gs._templo.dica_da_escolha(arte_id)  # 9c1: etiqueta "CONTRA O POSTE" (só texto)
 	for a in _artes_com_mentor(arte_id):
 		var m := mentor_da_arte(str(a.id))
 		r.append({"id": str(a.id), "name": str(a.name), "mentor_name": str(m.get("name", "")), "mentor_campaign": int(m.get("campaign", 0)),
 			"mentor_look": m.get("look", null), "mentor_kind": str(m.get("kind", "")),
 			"taught_by": gs.preencher(gs.texto_ui("second_art_taught_by", "ENSINA: {nome}"), {"nome": str(m.get("name", "")).to_upper()}),
-			"passive_name": gs.texto_ui("passive_%s_name" % a.id, str(a.name)), "selected": a.id == padrao})
+			"passive_name": gs.texto_ui("passive_%s_name" % a.id, str(a.name)), "selected": a.id == padrao}.merged(
+			{"bento_tip": true, "bento_tip_tag": gs._templo.texto_etiqueta()} if not dica.is_empty() and str(dica.art) == str(a.id) else {}))
 	return r
 
 

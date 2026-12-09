@@ -350,6 +350,9 @@ func _montar_cinturao_regional(r: Dictionary, liga: String = "regional") -> void
 	if mundial:
 		t1 = UiTema.txt("belt_world_unlock", "VOCÊ ESTÁ NO TOPO DA LIGA")
 		t2 = UiTema.txt("belt_world_soon", "A PAREDE DA ACADEMIA GANHOU UM PREGO NOVO")
+		if bool(r.get("temple_unlocked", false)):  # 9c1: 1ª vitória da linhagem sobre o Bento: o templo abre (textos do resumo)
+			t1 = str(r.get("temple_title", t1))
+			t2 = str(r.get("temple_line", t2))
 	var l1 := UiTema.rotulo(caixa, t1.to_upper(), UiTema.Y1, 22, 6, 280)
 	var l2 := UiTema.rotulo(caixa, t2.to_upper(), UiTema.G3, 22, 17, 280)
 	UiTema.alinhar_motivo(l1, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")

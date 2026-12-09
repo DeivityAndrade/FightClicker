@@ -18,3 +18,6 @@ TEMPLO, que é o próximo destino do Legado; ou uma subfase própria logo depois
 - Critério de sempre: **foto idêntica** para quem não compra o nó; teto ≤ 10% medido com tudo junto.
 - Cuidado para não esvaziar a garagem e a academia: talvez o nó só valha a partir do 3º discípulo, ou custe uma parte do Legado por
   campanha em que for usado.
+
+## Atualização do dono (2026-12-08): degraus
+Cada compra adianta o começo em um local: garagem, depois academia, depois centro, depois complexo, e assim por diante. São degraus cada vez mais caros, cada um aberto depois que a linhagem já chegou ao local seguinte. Vai para a 9c2.

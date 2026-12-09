@@ -937,7 +937,265 @@
 			"when": "um por bandido vencido (permanent.alley); desenhar na ordem de order (o último fica por cima)",
 			"hover": "o texto object_text_by_id do bandido vencido mais recente (o último de order que já foi vencido)",
 			"_nota": "Fase 8b2: parede livre entre o R e a porta de vidro, acima do metrônomo. Parede lisa (conferido no gerador)."
-		}
+		},
+		"temple_coach_spot": [
+			196,
+			236
+		],
+		"temple_mentor_spot": [
+			48,
+			252
+		],
+		"temple_mentor_2_spot": [
+			236,
+			254
+		],
+		"temple_mural_spot": [
+			266,
+			38
+		],
+		"temple_photo_spot": [
+			156,
+			108
+		],
+		"temple_clipping_black_cat_spot": [
+			150,
+			134
+		],
+		"temple_league_poster_spot": [
+			148,
+			44
+		],
+		"temple_clipping_spot": [
+			459,
+			112
+		],
+		"temple_james_poster_spot": [
+			372,
+			40
+		],
+		"temple_metronome_spot": [
+			506,
+			172
+		],
+		"temple_photo_spot_info": {
+			"location": "temple",
+			"size": [
+				18,
+				21
+			],
+			"click_rect": [
+				156,
+				108,
+				18,
+				21
+			],
+			"layer": "wall",
+			"z": -45,
+			"_nota": "Fase 9c1: o templo nao tem parede; pendurado no pilar/viga. Ver direcao-visual.md 48."
+		},
+		"temple_clipping_black_cat_spot_info": {
+			"location": "temple",
+			"anchor": "canto de cima à esquerda",
+			"size": [
+				23,
+				28
+			],
+			"layer": "wall",
+			"z": -45,
+			"object_text": "black_cat_clipping",
+			"click_rect": [
+				150,
+				134,
+				23,
+				28
+			],
+			"sprite_by_level": [
+				"wall_clipping_black_cat_center",
+				"wall_clipping_black_cat_center_l1",
+				"wall_clipping_black_cat_center_l2",
+				"wall_clipping_black_cat_center_l3",
+				"wall_clipping_black_cat_center_l4",
+				"wall_clipping_black_cat_center_l5"
+			],
+			"zoom_by_level": [
+				"ui_clipping_black_cat_zoom",
+				"ui_clipping_black_cat_zoom_l1",
+				"ui_clipping_black_cat_zoom_l2",
+				"ui_clipping_black_cat_zoom_l3",
+				"ui_clipping_black_cat_zoom_l4",
+				"ui_clipping_black_cat_zoom_l5"
+			],
+			"level_rule": "Ronda: a partir da lenda nível 1 troca o sprite pelo do nível (sprite_by_level[n]); o hover usa clipping_text_by_level do ronda.json e o zoom zoom_by_level[n]. Mesmo ponto e tamanho em todos os níveis."
+		},
+		"temple_league_poster_spot_info": {
+			"location": "temple",
+			"size": [
+				38,
+				54
+			],
+			"click_rect": [
+				148,
+				44,
+				38,
+				54
+			],
+			"layer": "wall",
+			"z": -45,
+			"_nota": "Fase 9c1: o templo nao tem parede; pendurado no pilar/viga. Ver direcao-visual.md 48."
+		},
+		"temple_clipping_spot_info": {
+			"location": "temple",
+			"size": [
+				36,
+				36
+			],
+			"click_rect": [
+				459,
+				112,
+				36,
+				36
+			],
+			"layer": "wall",
+			"z": -45,
+			"_nota": "Fase 9c1: o templo nao tem parede; pendurado no pilar/viga. Ver direcao-visual.md 48."
+		},
+		"temple_james_poster_spot_info": {
+			"location": "temple",
+			"size": [
+				46,
+				62
+			],
+			"click_rect": [
+				372,
+				40,
+				46,
+				62
+			],
+			"layer": "wall",
+			"z": -45,
+			"_nota": "Fase 9c1: o templo nao tem parede; pendurado no pilar/viga. Ver direcao-visual.md 48."
+		},
+		"temple_obj_cement_sack_spot": [
+			57,
+			106
+		],
+		"temple_obj_cement_sack_spot_info": {
+			"location": "temple",
+			"sprite_by_hour": "temple_obj_cement_sack_<hora>",
+			"click_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"layer": "wall",
+			"z": -80,
+			"_nota": "Fase 9c1: objeto do Osmar (so hover, sem clique)."
+		},
+		"temple_obj_post_score_spot": [
+			88,
+			150
+		],
+		"temple_obj_post_score_spot_info": {
+			"location": "temple",
+			"sprite_by_hour": "temple_obj_post_score_<hora>",
+			"click_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"layer": "wall",
+			"z": 0,
+			"_nota": "Fase 9c1: objeto do Osmar (so hover, sem clique)."
+		},
+		"temple_obj_step_sign_spot": [
+			540,
+			197
+		],
+		"temple_obj_step_sign_spot_info": {
+			"location": "temple",
+			"sprite_by_hour": "temple_obj_step_sign_<hora>",
+			"click_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"layer": "wall",
+			"z": -80,
+			"_nota": "Fase 9c1: objeto do Osmar (so hover, sem clique)."
+		},
+		"temple_obj_suitcase_spot": [
+			7,
+			159
+		],
+		"temple_obj_suitcase_spot_info": {
+			"location": "temple",
+			"sprite_by_hour": "temple_obj_suitcase_<hora>",
+			"click_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"layer": "wall",
+			"z": -80,
+			"_nota": "Fase 9c1: objeto do Osmar (so hover, sem clique)."
+		},
+		"temple_alley_clipping_spot": {
+			"tire": [
+				3,
+				92
+			],
+			"bike": [
+				23,
+				92
+			],
+			"gate": [
+				13,
+				108
+			]
+		},
+		"temple_alley_clipping_spot_info": {
+			"location": "temple",
+			"anchor": "canto de cima à esquerda (cada ponto)",
+			"size": [
+				15,
+				18
+			],
+			"layer": "wall",
+			"z": -45,
+			"order": [
+				"tire",
+				"bike",
+				"gate"
+			],
+			"sprite_by_id": {
+				"tire": "wall_clipping_alley_tire_center",
+				"bike": "wall_clipping_alley_bike_center",
+				"gate": "wall_clipping_alley_gate_center"
+			},
+			"object_text_by_id": {
+				"tire": "alley_tire_clipping",
+				"bike": "alley_bike_clipping",
+				"gate": "alley_gate_clipping"
+			},
+			"click_rect": [
+				3,
+				92,
+				35,
+				34
+			],
+			"when": "um por bandido vencido (permanent.alley); desenhar na ordem de order (o último fica por cima)",
+			"hover": "o texto object_text_by_id do bandido vencido mais recente (o último de order que já foi vencido)",
+			"_nota": "Fase 9c1: recortes do beco no alto da ruina, a esquerda do arco (o templo nao tem parede)."
+		},
+		"temple_notice_board_spot": [
+			38,
+			324
+		]
 	},
 	"by_data_id": {
 		"first_fighter": {
@@ -6283,7 +6541,113 @@
 			"hermes": "",
 			"_nota": "Fase 9b (UI/UX): peças da entrada do Bento. montage: id do quadro (league_world.json moment.montage_frames) -> sprite do telão; sign: placa pronta (legend/zero) ou base + plaquinhas (digits) para a contagem; hermes: sprite do Seu Hermes quando o Artista entregar (vazio = só o Bento entra)."
 		},
-		"_nota_fase9b_arte": "Fase 9b: fight_layout.arenas.arena_mundial (+ dark, stool, screen), belt_world, opp_passives (adv_padlock, adv_spin, adv_tide, adv_legend_read), world_champ, dublês opp_mun_*. direcao-visual.md §46."
+		"_nota_fase9b_arte": "Fase 9b: fight_layout.arenas.arena_mundial (+ dark, stool, screen), belt_world, opp_passives (adv_padlock, adv_spin, adv_tide, adv_legend_read), world_champ, dublês opp_mun_*. direcao-visual.md §46.",
+		"temple_climbers": {
+			"people": [
+				"climber_neusa"
+			],
+			"crew_people": {
+				"climb_up_1": "climber_arlindo",
+				"climb_up_2": "climber_jussara",
+				"climb_up_3": "climber_cleber",
+				"climb_up_4": "climber_baltazar"
+			},
+			"icon": "icon_climbers",
+			"_nota": "Fase 9c1: Dona Neusa aparece com 1+ unidade; cada reforco climb_up_N comprado poe a pessoa dele na cena (crew_people). icon = icon_students como substituto ate o Diretor de Arte desenhar o icone dos SUBIDORES. Proposta: a Dona Neusa aparece com 1+ unidade (pessoas_desenhadas('temple_climbers') > 0); cada reforço comprado põe a pessoa dele na cena (crew_people). Cada uma com floor_shadow nos pés. pos = proposta do Artista de Personagens; o Diretor de Arte confirma no layout do templo."
+		},
+		"temple": {
+			"bg": "temple_terrace_afternoon",
+			"no_lamp": true,
+			"scene": "temple",
+			"icon": "icon_location_temple",
+			"suffix": "_temple",
+			"sprite_rule": "nome do sprite + _temple (bag_l1_idle -> bag_l1_idle_temple); enquanto o aparelho verdadeiro nao existe, e o dubla do complexo.",
+			"fighter": {
+				"foco_saco": [
+					303,
+					272
+				],
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_esteira": [
+					339,
+					269
+				],
+				"foco_pera": [
+					303,
+					272
+				],
+				"foco_boneco": [
+					303,
+					272
+				],
+				"note": "O lutador fica nos MESMOS pontos da garagem. Com a pera ou o boneco em foco, usa o fighter_idle/punch no ponto do saco (303,272)."
+			},
+			"metronome": {
+				"pos": [
+					506,
+					172
+				],
+				"note": "Em cima do parapeito, ao lado do pilar direito."
+			},
+			"people_pos": {
+				"neighbor_1": [
+					84,
+					322
+				],
+				"neighbor_2": [
+					126,
+					322
+				],
+				"neighbor_3": [
+					590,
+					322
+				],
+				"uncle_1": [
+					400,
+					324
+				],
+				"uncle_2": [
+					484,
+					262
+				],
+				"coach_1": [
+					548,
+					250
+				],
+				"note": "Fase 6d2: os mesmos pontos da garagem (sala larga). Vizinhos 1 e 2 na frente à esquerda, tio 1 na frente à direita do alvo, tio 2 no fundo à direita da porta; vizinho 3 e Prof. Nelson no canto direito (x >= 506), atrás do painel quando ele está fixado (aprovado pelo dono)."
+			},
+			"students_pos": {
+				"student_1": [
+					390,
+					250
+				],
+				"student_2": [
+					436,
+					257
+				],
+				"student_3": [
+					530,
+					316
+				],
+				"student_4": [
+					102,
+					292
+				]
+			},
+			"no_scenes": "Sem cena no templo: a chegada e a vista por ~1,5 s e os 3 baloes do Osmar.",
+			"move_icon": "icon_move_temple",
+			"move_icon_9": "icon_move_temple_9",
+			"move_card": {
+				"normal": "ui_move_card_temple",
+				"ready": "ui_move_card_temple_ready",
+				"dim": "ui_move_card_temple_dim"
+			},
+			"move_zoom": "ui_badge_temple_zoom",
+			"note": "Fase 9c1 (UI/UX): local 5, cenario em camadas por hora (templo_sprites.json). Icones, cartao e placa do templo: fase9c1_pecas.json."
+		}
 	},
 	"palette_swap_glove": {
 		"r0": "#5a1a22",
@@ -228690,6 +229054,3393 @@
 				0
 			],
 			"note": "Fase 9b: a mesma placa_base com DIA SEM CAIR no singular (para 1 dia); mesmas vagas das plaquinhas. Gerador: tools/art/make_arte_fase9b.gd (+ manifest_9b.py). direcao-visual.md §46."
+		},
+		"temple_banner_afternoon": {
+			"file": "res://assets/sprites/temple/temple_banner_afternoon.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_banner_dawn": {
+			"file": "res://assets/sprites/temple/temple_banner_dawn.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_banner_morning": {
+			"file": "res://assets/sprites/temple/temple_banner_morning.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_banner_night": {
+			"file": "res://assets/sprites/temple/temple_banner_night.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_banner_noon": {
+			"file": "res://assets/sprites/temple/temple_banner_noon.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_banner_sunset": {
+			"file": "res://assets/sprites/temple/temple_banner_sunset.png",
+			"fps": 10,
+			"frame_size": [
+				54,
+				38
+			],
+			"frames": 8,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				556,
+				12
+			],
+			"z": -35
+		},
+		"temple_birds_afternoon": {
+			"file": "res://assets/sprites/temple/temple_birds_afternoon.png",
+			"fps": 10,
+			"frame_size": [
+				336,
+				62
+			],
+			"frames": 48,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				162,
+				62
+			],
+			"z": -95
+		},
+		"temple_birds_morning": {
+			"file": "res://assets/sprites/temple/temple_birds_morning.png",
+			"fps": 10,
+			"frame_size": [
+				336,
+				62
+			],
+			"frames": 48,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				162,
+				62
+			],
+			"z": -95
+		},
+		"temple_birds_noon": {
+			"file": "res://assets/sprites/temple/temple_birds_noon.png",
+			"fps": 10,
+			"frame_size": [
+				336,
+				62
+			],
+			"frames": 48,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				162,
+				62
+			],
+			"z": -95
+		},
+		"temple_birds_sunset": {
+			"file": "res://assets/sprites/temple/temple_birds_sunset.png",
+			"fps": 10,
+			"frame_size": [
+				336,
+				62
+			],
+			"frames": 48,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				162,
+				62
+			],
+			"z": -95
+		},
+		"temple_bunting_afternoon": {
+			"file": "res://assets/sprites/temple/temple_bunting_afternoon.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_bunting_dawn": {
+			"file": "res://assets/sprites/temple/temple_bunting_dawn.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_bunting_morning": {
+			"file": "res://assets/sprites/temple/temple_bunting_morning.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_bunting_night": {
+			"file": "res://assets/sprites/temple/temple_bunting_night.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_bunting_noon": {
+			"file": "res://assets/sprites/temple/temple_bunting_noon.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_bunting_sunset": {
+			"file": "res://assets/sprites/temple/temple_bunting_sunset.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				40
+			],
+			"frames": 12,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				26
+			],
+			"z": -36
+		},
+		"temple_cirrus_afternoon": {
+			"file": "res://assets/sprites/temple/temple_cirrus_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_cirrus_dawn": {
+			"file": "res://assets/sprites/temple/temple_cirrus_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_cirrus_morning": {
+			"file": "res://assets/sprites/temple/temple_cirrus_morning.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_cirrus_night": {
+			"file": "res://assets/sprites/temple/temple_cirrus_night.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_cirrus_noon": {
+			"file": "res://assets/sprites/temple/temple_cirrus_noon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_cirrus_sunset": {
+			"file": "res://assets/sprites/temple/temple_cirrus_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"scroll_px_per_s": 1.25,
+			"z": -99
+		},
+		"temple_dither_00": {
+			"file": "res://assets/sprites/temple/temple_dither_00.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 0 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_01": {
+			"file": "res://assets/sprites/temple/temple_dither_01.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 1 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_02": {
+			"file": "res://assets/sprites/temple/temple_dither_02.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 2 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_03": {
+			"file": "res://assets/sprites/temple/temple_dither_03.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 3 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_04": {
+			"file": "res://assets/sprites/temple/temple_dither_04.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 4 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_05": {
+			"file": "res://assets/sprites/temple/temple_dither_05.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 5 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_06": {
+			"file": "res://assets/sprites/temple/temple_dither_06.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 6 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_07": {
+			"file": "res://assets/sprites/temple/temple_dither_07.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 7 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_08": {
+			"file": "res://assets/sprites/temple/temple_dither_08.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 8 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_09": {
+			"file": "res://assets/sprites/temple/temple_dither_09.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 9 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_10": {
+			"file": "res://assets/sprites/temple/temple_dither_10.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 10 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_11": {
+			"file": "res://assets/sprites/temple/temple_dither_11.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 11 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_12": {
+			"file": "res://assets/sprites/temple/temple_dither_12.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 12 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_13": {
+			"file": "res://assets/sprites/temple/temple_dither_13.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 13 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_14": {
+			"file": "res://assets/sprites/temple/temple_dither_14.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 14 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_15": {
+			"file": "res://assets/sprites/temple/temple_dither_15.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 15 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_dither_16": {
+			"file": "res://assets/sprites/temple/temple_dither_16.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 16 de 16 pixels de cada bloco 4x4 opacos. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_fall_afternoon": {
+			"file": "res://assets/sprites/temple/temple_fall_afternoon.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fall_dawn": {
+			"file": "res://assets/sprites/temple/temple_fall_dawn.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fall_morning": {
+			"file": "res://assets/sprites/temple/temple_fall_morning.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fall_night": {
+			"file": "res://assets/sprites/temple/temple_fall_night.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fall_noon": {
+			"file": "res://assets/sprites/temple/temple_fall_noon.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fall_sunset": {
+			"file": "res://assets/sprites/temple/temple_fall_sunset.png",
+			"fps": 10,
+			"frame_size": [
+				46,
+				136
+			],
+			"frames": 6,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				206,
+				62
+			],
+			"z": -97
+		},
+		"temple_fireflies_night": {
+			"file": "res://assets/sprites/temple/temple_fireflies_night.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				210
+			],
+			"frames": 24,
+			"loop": true,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Vaga-lumes: na frente de tudo (cantos, longe do alvo). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				120
+			],
+			"z": 50
+		},
+		"temple_lamp": {
+			"anim": {
+				"off": [
+					0
+				],
+				"on": [
+					1,
+					1,
+					1,
+					2,
+					1,
+					1,
+					2,
+					2,
+					1,
+					1,
+					1,
+					1
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_lamp.png",
+			"fps": 8,
+			"frame_size": [
+				9,
+				14
+			],
+			"frames": 3,
+			"note": "Fase 9c1: lampião (9x14) pendurado na viga. 0 apagado, 1-2 aceso. O halo já está pintado nas camadas da hora (dawn, sunset, night). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"positions": {
+				"lamp_1": [
+					202,
+					39
+				],
+				"lamp_2": [
+					430,
+					39
+				]
+			},
+			"z": -38
+		},
+		"temple_mist_afternoon": {
+			"file": "res://assets/sprites/temple/temple_mist_afternoon.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_mist_dawn": {
+			"file": "res://assets/sprites/temple/temple_mist_dawn.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_mist_morning": {
+			"file": "res://assets/sprites/temple/temple_mist_morning.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_mist_night": {
+			"file": "res://assets/sprites/temple/temple_mist_night.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_mist_noon": {
+			"file": "res://assets/sprites/temple/temple_mist_noon.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_mist_sunset": {
+			"file": "res://assets/sprites/temple/temple_mist_sunset.png",
+			"fps": 5,
+			"frame_size": [
+				640,
+				36
+			],
+			"frames": 24,
+			"loop": true,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				150
+			],
+			"z": -96
+		},
+		"temple_obj_cement_sack_afternoon": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_afternoon.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_cement_sack_dawn": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_dawn.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_cement_sack_morning": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_morning.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_cement_sack_night": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_night.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_cement_sack_noon": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_noon.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_cement_sack_sunset": {
+			"anim": {
+				"idle": [
+					0,
+					0,
+					1,
+					1,
+					0,
+					0,
+					2,
+					2
+				]
+			},
+			"file": "res://assets/sprites/temple/temple_obj_cement_sack_sunset.png",
+			"fps": 3.33333333333333,
+			"frame_size": [
+				47,
+				50
+			],
+			"frames": 3,
+			"hover_rect": [
+				57,
+				106,
+				47,
+				50
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				57,
+				106
+			],
+			"spot": "temple_obj_cement_sack_spot",
+			"z": -80
+		},
+		"temple_obj_post_score_afternoon": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_post_score_dawn": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_post_score_morning": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_morning.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_post_score_night": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_night.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_post_score_noon": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_noon.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_post_score_sunset": {
+			"file": "res://assets/sprites/temple/temple_obj_post_score_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				92
+			],
+			"frames": 1,
+			"hover_rect": [
+				88,
+				150,
+				42,
+				92
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				88,
+				150
+			],
+			"sort_y": 238,
+			"spot": "temple_obj_post_score_spot",
+			"z": 0
+		},
+		"temple_obj_step_sign_afternoon": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_step_sign_dawn": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_step_sign_morning": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_morning.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_step_sign_night": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_night.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_step_sign_noon": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_noon.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_step_sign_sunset": {
+			"file": "res://assets/sprites/temple/temple_obj_step_sign_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				21
+			],
+			"frames": 1,
+			"hover_rect": [
+				540,
+				197,
+				28,
+				21
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				540,
+				197
+			],
+			"spot": "temple_obj_step_sign_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_afternoon": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_dawn": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_morning": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_morning.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_night": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_night.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_noon": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_noon.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_obj_suitcase_sunset": {
+			"file": "res://assets/sprites/temple/temple_obj_suitcase_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				26,
+				18
+			],
+			"frames": 1,
+			"hover_rect": [
+				7,
+				159,
+				26,
+				18
+			],
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				7,
+				159
+			],
+			"spot": "temple_obj_suitcase_spot",
+			"z": -80
+		},
+		"temple_sky_afternoon": {
+			"file": "res://assets/sprites/temple/temple_sky_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_sky_dawn": {
+			"file": "res://assets/sprites/temple/temple_sky_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_sky_morning": {
+			"file": "res://assets/sprites/temple/temple_sky_morning.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_sky_night": {
+			"file": "res://assets/sprites/temple/temple_sky_night.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_sky_noon": {
+			"file": "res://assets/sprites/temple/temple_sky_noon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_sky_sunset": {
+			"file": "res://assets/sprites/temple/temple_sky_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco). Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"temple_terrace_afternoon": {
+			"file": "res://assets/sprites/temple/temple_terrace_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_terrace_dawn": {
+			"file": "res://assets/sprites/temple/temple_terrace_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_terrace_morning": {
+			"file": "res://assets/sprites/temple/temple_terrace_morning.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_terrace_night": {
+			"file": "res://assets/sprites/temple/temple_terrace_night.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_terrace_noon": {
+			"file": "res://assets/sprites/temple/temple_terrace_noon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_terrace_sunset": {
+			"file": "res://assets/sprites/temple/temple_terrace_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -90
+		},
+		"temple_vista_afternoon": {
+			"file": "res://assets/sprites/temple/temple_vista_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"temple_vista_dawn": {
+			"file": "res://assets/sprites/temple/temple_vista_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"temple_vista_morning": {
+			"file": "res://assets/sprites/temple/temple_vista_morning.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"temple_vista_night": {
+			"file": "res://assets/sprites/temple/temple_vista_night.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"temple_vista_noon": {
+			"file": "res://assets/sprites/temple/temple_vista_noon.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"temple_vista_sunset": {
+			"file": "res://assets/sprites/temple/temple_vista_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -98
+		},
+		"climber_arlindo": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/characters/climber_arlindo_idle.png",
+			"fps": 5,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Seu Arlindo (reforço 1, Corrimão): boné azul de carteiro, bigode branco, camisa amarela, bermuda, meia branca, bolsa a tiracolo com envelope. Laço: 0 mão no peito, 1 levanta o dedo, 2 dedo no alto falando (faltam só uns 40), 3 sacode o dedo. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				252,
+				231
+			],
+			"shows_when": "reforço climb_up_1 comprado"
+		},
+		"climber_baltazar": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_baltazar_idle.png",
+			"fps": 4,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Baltazar (reforço 4, Alojamento): o mais largo; boina, nariz torto, orelha de lutador, barba grisalha, camiseta listrada do cais, mochila com o travesseiro amarrado. Laço: 0 parado, 1 jab de velho, 2 aponta o nariz torto com o polegar (orgulho), 3 volta. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				92,
+				238
+			],
+			"shows_when": "reforço climb_up_4 comprado"
+		},
+		"climber_cleber": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/characters/climber_cleber_idle.png",
+			"fps": 5,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Cléber (reforço 3, Lanterna): o mais alto e magro; camisa social, gravata frouxa, tênis neon, lanterna de cabeça acesa, celular no alto. Laço: 0 olha o celular, 1 ergue na ponta dos pés, 2 tenta do outro lado, 3 olha de novo (sem sinal, a tela pisca). Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				468,
+				336
+			],
+			"shows_when": "reforço climb_up_3 comprado"
+		},
+		"climber_jussara": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_jussara_idle.png",
+			"fps": 5,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Jussara (reforço 2, Café): cabelão de escova, avental preto com tesoura e pente no bolso, argola dourada, garrafa térmica vermelha e copinho. Laço: 0 oferece o copo, 1 inclina a garrafa, 2 o café cai no copo, 3 oferece de novo com um sorriso. Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				232,
+				292
+			],
+			"shows_when": "reforço climb_up_2 comprado"
+		},
+		"climber_neusa": {
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/climber_neusa_idle.png",
+			"fps": 6,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Fase 9c1 (Artista de Personagens): Dona Neusa Prado (gerador, 1ª unidade): baixinha, casaco rosa-claro, cachos brancos, óculos, braços cruzados como o Osmar com a garrafa térmica verde em pé no braço, tênis rosa. Laço: bate o pé (0 parada, 1 levanta o pé, 2 bate e ergue a sobrancelha, 3 levanta de novo). Já virado para o lado certo (não espelhar). Sombra: floor_shadow nos pés. Gerador: tools/art/make_sprites_fase9c1_serra.gd.",
+			"pivot": [
+				22,
+				67
+			],
+			"pos": [
+				152,
+				233
+			],
+			"shows_when": "1+ unidade de temple_climbers"
+		},
+		"bag_l0_hit_temple": {
+			"file": "res://assets/sprites/equipment/bag_l0_hit_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				]
+			},
+			"loop": false,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l0_hit_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"bag_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/bag_l0_idle_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				],
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l0_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"bag_l0_side_temple": {
+			"file": "res://assets/sprites/equipment/bag_l0_side_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l0_side_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"bag_l1_hit_temple": {
+			"file": "res://assets/sprites/equipment/bag_l1_hit_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				]
+			},
+			"loop": false,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l1_hit_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"bag_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/bag_l1_idle_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				],
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l1_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"bag_l1_side_temple": {
+			"file": "res://assets/sprites/equipment/bag_l1_side_temple.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 9c1: versao do TEMPLO de bag_l1_side_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l0_hit_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_hit_temple.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l0_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_idle_temple.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l0_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l0_rest_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_rest_temple.png",
+			"frame_size": [
+				66,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				27
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 270,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l0_rest_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l1_hit_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_hit_temple.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l1_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_idle_temple.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l1_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"grappling_dummy_l1_rest_temple": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_rest_temple.png",
+			"frame_size": [
+				66,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				27
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 270,
+			"note": "Fase 9c1: versao do TEMPLO de grappling_dummy_l1_rest_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l0_hit_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_hit_temple.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l0_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_idle_temple.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": true,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l0_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l0_rest_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_rest_temple.png",
+			"frame_size": [
+				80,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				40,
+				25
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 306,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l0_rest_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l1_hit_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_hit_temple.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l1_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_idle_temple.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": true,
+			"sort_y": 266,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l1_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"kick_bag_l1_rest_temple": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_rest_temple.png",
+			"frame_size": [
+				80,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				40,
+				25
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 306,
+			"note": "Fase 9c1: versao do TEMPLO de kick_bag_l1_rest_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/rope_l0_idle_temple.png",
+			"frame_size": [
+				18,
+				40
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				9,
+				0
+			],
+			"positions": {
+				"prego": [
+					176,
+					112
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 9c1: versao do TEMPLO de rope_l0_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l0_swing_back_temple": {
+			"file": "res://assets/sprites/equipment/rope_l0_swing_back_temple.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda ATRÁS do personagem (desenhar POR BAIXO do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 9c1: versao do TEMPLO de rope_l0_swing_back_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l0_swing_temple": {
+			"file": "res://assets/sprites/equipment/rope_l0_swing_temple.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda NA FRENTE do personagem (desenhar POR CIMA do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 9c1: versao do TEMPLO de rope_l0_swing_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/rope_l1_idle_temple.png",
+			"frame_size": [
+				18,
+				40
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				9,
+				0
+			],
+			"positions": {
+				"prego": [
+					176,
+					112
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 9c1: versao do TEMPLO de rope_l1_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l1_swing_back_temple": {
+			"file": "res://assets/sprites/equipment/rope_l1_swing_back_temple.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda ATRÁS do personagem (desenhar POR BAIXO do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 9c1: versao do TEMPLO de rope_l1_swing_back_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"rope_l1_swing_temple": {
+			"file": "res://assets/sprites/equipment/rope_l1_swing_temple.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda NA FRENTE do personagem (desenhar POR CIMA do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 9c1: versao do TEMPLO de rope_l1_swing_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l0_hit_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_hit_temple.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 5,
+			"fps": 18.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": false,
+			"sort_y": 268,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l0_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_idle_temple.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 2,
+			"fps": 2.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": true,
+			"sort_y": 268,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l0_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l0_wall_swing_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_wall_swing_temple.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 6,
+			"fps": 12.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"loop": false,
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l0_wall_swing_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l0_wall_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_wall_temple.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l0_wall_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l1_hit_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_hit_temple.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 5,
+			"fps": 18.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": false,
+			"sort_y": 268,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l1_hit (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_idle_temple.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 2,
+			"fps": 2.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": true,
+			"sort_y": 268,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l1_idle (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"speed_bag_l1_wall_temple": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_wall_temple.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 9c1: versao do TEMPLO de speed_bag_l1_wall_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l0_idle_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_idle_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				],
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l0_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l0_run_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_run_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				]
+			},
+			"loop": true,
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l0_run_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l0_side_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_side_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l0_side_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l1_idle_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_idle_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				],
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l1_idle_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l1_run_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_run_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				]
+			},
+			"loop": true,
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l1_run_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"treadmill_l1_side_temple": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_side_temple.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 9c1: versao do TEMPLO de treadmill_l1_side_gym (sufixo _temple): mesma forma, quadros, pivo e anim; pele de templo. Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
+		},
+		"garage_crate_temple": {
+			"file": "res://assets/sprites/garage/garage_crate_gym.png",
+			"frame_size": [
+				26,
+				19
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				16,
+				20
+			],
+			"pos": [
+				116,
+				234
+			],
+			"layer": "sorted",
+			"sort_y": 250,
+			"point": "gym_mentor_spot",
+			"note": "DUBLE (9c1): folha do templo ainda nao desenhada; usa a do complexo (garage_crate_elite). Trocar pelo sprite verdadeiro.",
+			"note_6d2": "Fase 6d2: ponto novo; a luz dos tubos no ponto novo dá a mesma do antigo (arquivo igual)."
+		},
+		"wall_mural_temple": {
+			"file": "res://assets/sprites/gym/wall_mural_gym.png",
+			"frame_size": [
+				55,
+				23
+			],
+			"frames": 4,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				176,
+				128
+			],
+			"point": "gym_mural_spot",
+			"layer": "wall",
+			"z": -45,
+			"loop": false,
+			"note": "DUBLE (9c1): folha do templo ainda nao desenhada; usa a do complexo (wall_mural_elite). Trocar pelo sprite verdadeiro."
+		},
+		"wall_photo_old_temple": {
+			"file": "res://assets/sprites/gym/wall_photo_old_gym.png",
+			"frame_size": [
+				18,
+				21
+			],
+			"frames": 2,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				212,
+				158
+			],
+			"point": "gym_photo_spot",
+			"layer": "wall",
+			"z": -45,
+			"loop": false,
+			"anim": {
+				"straight": [
+					0
+				],
+				"tilt": [
+					0,
+					1
+				],
+				"crooked": [
+					1
+				]
+			},
+			"note": "DUBLE (9c1): folha do templo ainda nao desenhada; usa a do complexo (wall_photo_old_elite). Trocar pelo sprite verdadeiro."
+		},
+		"wall_clipping_black_cat_temple": {
+			"file": "res://assets/sprites/gym/wall_clipping_black_cat_gym.png",
+			"frame_size": [
+				23,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				340,
+				60
+			],
+			"point": "gym_clipping_spot",
+			"layer": "wall",
+			"z": -45,
+			"note": "DUBLE (9c1): folha do templo ainda nao desenhada; usa a do complexo (wall_clipping_black_cat_elite). Trocar pelo sprite verdadeiro."
+		},
+		"icon_climbers": {
+			"file": "res://assets/sprites/temple/icon_climbers.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 9c1: retrato 16x16 dos SUBIDORES (gente que sobe a serra) para o painel EQUIPE: a Dona Neusa, recorte do climber_neusa (como o icon_students).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_location_temple": {
+			"file": "res://assets/sprites/temple/icon_location_temple.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 9c1: ícone 9x9 do local TEMPLO (pico com o portal; no lugar do icon_location_elite).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_move_temple": {
+			"file": "res://assets/sprites/temple/icon_move_temple.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 9c1: mudança para o templo 16x16 = a escadaria de pedra subindo até o portal (no lugar do crachá).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_move_temple_9": {
+			"file": "res://assets/sprites/temple/icon_move_temple_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 9c1: escadaria 9x9 (bloco PRÓXIMA e dicas).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_region_temple": {
+			"file": "res://assets/sprites/temple/icon_region_temple.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 9c1: ícone 16x16 da região do TEMPLO (a serra com o portal no topo e o pôr do sol).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"menu_parede_templo": {
+			"file": "res://assets/sprites/menu/menu_parede_templo.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 9c1: fundo do menu principal depois de chegar ao templo (640x360 em 0,0, mesmo lugar do menu_parede): a vista do templo no pôr do sol, a cena aprovada, sem gente. A faixa (y 26..114), o logo e os botões (x 244..396) continuam por cima. Os cartazes da parede (parede.json) não combinam com o céu aberto: com este fundo, não desenhar as camadas da parede.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_badge_temple_zoom": {
+			"file": "res://assets/sprites/temple/ui_badge_temple_zoom.png",
+			"fps": 0,
+			"frame_size": [
+				80,
+				56
+			],
+			"frames": 1,
+			"note": "Fase 9c1: placa grande da chegada ao templo (80x56, mostrada em 2x): tábua da reforma pendurada por uma corda, o portal e TEMPLO NA MONTANHA pirografados, o R da escola queimado e 900 (os degraus).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_temple": {
+			"file": "res://assets/sprites/temple/ui_move_card_temple.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_temple_dim": {
+			"file": "res://assets/sprites/temple/ui_move_card_temple_dim.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (sem dinheiro: cinza).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_temple_ready": {
+			"file": "res://assets/sprites/temple/ui_move_card_temple_ready.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (dá para pagar: céu mais claro).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"temple_notice_board_afternoon": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "afternoon",
+			"lamp_lit": false,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora afternoon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
+		},
+		"temple_notice_board_dawn": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "dawn",
+			"lamp_lit": true,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora dawn. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
+		},
+		"temple_notice_board_morning": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_morning.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "morning",
+			"lamp_lit": false,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora morning. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
+		},
+		"temple_notice_board_night": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_night.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "night",
+			"lamp_lit": true,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora night. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
+		},
+		"temple_notice_board_noon": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_noon.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "noon",
+			"lamp_lit": false,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora noon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
+		},
+		"temple_notice_board_sunset": {
+			"anim": {
+				"hover": [
+					1
+				],
+				"normal": [
+					0
+				]
+			},
+			"click_rect": [
+				4,
+				242,
+				64,
+				84
+			],
+			"file": "res://assets/sprites/temple/temple_notice_board_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				68,
+				88
+			],
+			"frames": 2,
+			"hour": "sunset",
+			"lamp_lit": true,
+			"layer": "aparelho",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora sunset. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+			"pivot": [
+				36,
+				84
+			],
+			"pos": [
+				38,
+				324
+			],
+			"sort_y": 324,
+			"top_left": [
+				2,
+				240
+			]
 		}
 	},
 	"fight_layout": {

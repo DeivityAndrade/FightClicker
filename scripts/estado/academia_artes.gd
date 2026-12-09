@@ -65,6 +65,8 @@ func _texto_local(chave: String, local: String) -> String:
 ## 8b2: "national_belt" = cinturão nacional (o do complexo).
 func _requisito_cumprido(destino: Dictionary) -> bool:
 	var req := str(destino.move.get("requires", "belt"))
+	if req == "world_belt":  # 9c1: cinturão mundial (o do templo)
+		return gs.cinturao_mundial()
 	if req == "national_belt":
 		return gs.cinturao_nacional()
 	if req == "regional_belt":
@@ -109,6 +111,7 @@ func mudar() -> bool:
 	var abriu_nacional: bool = gs._nacional.ao_mudar_para(gs.local_id)  # 8b1: marco da liga nacional (mesmo salvar da mudança)
 	var chegou_elite: bool = gs._complexo.ao_mudar_para(gs.local_id)  # 8b2: marco e fala da chegada ao complexo (sem cena)
 	var abriu_mundial: bool = gs._mundial.ao_mudar_para(gs.local_id)  # 9b: marco da liga mundial (mesmo salvar da mudança)
+	var chegou_templo: bool = gs._templo.ao_mudar_para(gs.local_id)  # 9c1: marco e fala da chegada ao templo (sem cena)
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)
 		gs.cena_sala = cena_id
@@ -134,6 +137,9 @@ func mudar() -> bool:
 	if chegou_elite:
 		gs.permanente_mudou.emit()  # a região ELITE da árvore abriu (permanent.elite_reached)
 		gs.disparar_gatilho("elite_arrival")  # 8b2: a fala do Osmar (1ª vez da linhagem: única)
+	if chegou_templo:
+		gs.permanente_mudou.emit()  # permanent.temple_reached mudou (a região TEMPLO da árvore é da 9c2)
+		gs.disparar_gatilho("temple_arrival")  # 9c1: a fala do Osmar (1ª vez da linhagem: única; depois: as que se revezam)
 	if abriu_nacional:
 		gs._nacional.fala_pendente = true  # 8b1: a fala do Osmar (uma vez) sai depois da fala da chegada ao centro
 	if abriu_mundial:

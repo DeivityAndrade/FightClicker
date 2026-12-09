@@ -80,11 +80,15 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 			extra += ": " + str(t.tactic_name).to_upper()
 		linhas.append({"texto": extra, "cor": UiTema.Y1})
 	# Quando lutar (Fase 4): "VOLTE A ENFRENTAR ELE QUANDO A PRÉVIA FICAR VERDE". Vazio na derrota por azar.
-	if str(t.get("wait_green", "")) != "":
+	# 9c1: com a 3ª dica do Bento a caixa já tem 7 linhas: "ESPERE O VERDE" (a prévia já mostra a cor) cede o lugar.
+	if str(t.get("wait_green", "")) != "" and str(t.get("bento_tip", "")) == "":
 		linhas.append({"texto": str(t.wait_green).to_upper(), "cor": UiTema.GR3, "sep": 3})
 	# Fase 5: dica extra (derrota na academia / com arte): mais uma linha na caixa, só se o rodapé ainda couber nos botões.
 	if str(t.get("tip_extra", "")) != "":
 		linhas.append({"texto": str(t.tip_extra).to_upper(), "cor": UiTema.Y1})
+	# 9c1: derrota para o Bento: a 3ª dica, a 2ª arte que ajuda mais contra ele (só texto)
+	if str(t.get("bento_tip", "")) != "":
+		linhas.append({"texto": str(t.bento_tip).to_upper(), "cor": UiTema.Y1})
 	# 7a1: nota da passiva da arte (só com arte e quando a passiva pesou) + a dica dela, logo depois da estatística.
 	# A caixa só tem espaço para ~6 linhas sem encostar nos botões: com a nota, a dica genérica de atributo e a dica extra da
 	# arte (que dizem o mesmo por outro caminho) cedem o lugar; a nota e a dica dela são mais específicas.

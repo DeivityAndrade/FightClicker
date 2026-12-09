@@ -1,0 +1,398 @@
+{
+	"icon_climbers": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: retrato 16x16 dos SUBIDORES (gente que sobe a serra) para o painel EQUIPE: a Dona Neusa, recorte do climber_neusa (como o icon_students).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_climbers.png",
+		"replaces": "icon_students"
+	},
+	"icon_location_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 9c1: ícone 9x9 do local TEMPLO (pico com o portal; no lugar do icon_location_elite).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_location_temple.png",
+		"replaces": "icon_location_elite"
+	},
+	"icon_move_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: mudança para o templo 16x16 = a escadaria de pedra subindo até o portal (no lugar do crachá).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_move_temple.png",
+		"replaces": "icon_move_elite"
+	},
+	"icon_move_temple_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 9c1: escadaria 9x9 (bloco PRÓXIMA e dicas).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_move_temple_9.png",
+		"replaces": "icon_move_elite_9"
+	},
+	"icon_region_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 9c1: ícone 16x16 da região do TEMPLO (a serra com o portal no topo e o pôr do sol).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/icon_region_temple.png",
+		"replaces": "icon_region_elite"
+	},
+	"menu_parede_templo": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: fundo do menu principal depois de chegar ao templo (640x360 em 0,0, mesmo lugar do menu_parede): a vista do templo no pôr do sol, a cena aprovada, sem gente. A faixa (y 26..114), o logo e os botões (x 244..396) continuam por cima. Os cartazes da parede (parede.json) não combinam com o céu aberto: com este fundo, não desenhar as camadas da parede.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "menu/menu_parede_templo.png",
+		"replaces": "menu_parede (assets/sprites/menu/menu_parede.png)"
+	},
+	"temple_notice_board_afternoon": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "afternoon",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora afternoon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_afternoon.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_dawn": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "dawn",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora dawn. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_dawn.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_morning": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "morning",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora morning. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_morning.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_night": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "night",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora night. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_night.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_noon": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "noon",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora noon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_noon.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_sunset": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "sunset",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora sunset. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_sunset.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"ui_badge_temple_zoom": {
+		"fps": 0.0,
+		"frame_size": [
+			80,
+			56
+		],
+		"frames": 1,
+		"note": "Fase 9c1: placa grande da chegada ao templo (80x56, mostrada em 2x): tábua da reforma pendurada por uma corda, o portal e TEMPLO NA MONTANHA pirografados, o R da escola queimado e 900 (os degraus).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_badge_temple_zoom.png",
+		"replaces": "ui_badge_elite_zoom"
+	},
+	"ui_move_card_temple": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol.",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple.png",
+		"replaces": "ui_move_card_elite"
+	},
+	"ui_move_card_temple_dim": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (sem dinheiro: cinza).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple_dim.png",
+		"replaces": "ui_move_card_elite_dim"
+	},
+	"ui_move_card_temple_ready": {
+		"fps": 0.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 1,
+		"note": "Fase 9c1: cartão da mudança para o templo (20x20): escadaria e portal sobre o pôr do sol (dá para pagar: céu mais claro).",
+		"pivot": [
+			0.0,
+			0.0
+		],
+		"rel": "temple/ui_move_card_temple_ready.png",
+		"replaces": "ui_move_card_elite_ready"
+	}
+}

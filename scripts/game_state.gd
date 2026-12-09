@@ -161,6 +161,7 @@ var centro := CentroData.new()  # 8a2: data/center.json (alunos, 5ª melhoria, p
 var segunda_arte := ""  # 9a2: career.second_art (id da 2ª arte; "" = sem; vale a carreira inteira)
 var motor_b: Luta = null  # 9a2: motor do plano B (passiva 1 da 2ª arte enfraquecida); null sem 2ª arte
 var linhagem := LinhagemData.new()  # 9a2: data/linhagem.json (ausente = jogo da P2f)
+var templo := TemploData.new()  # 9c1: data/temple.json (gente que sobe a serra, reforços, 7ª melhoria, objetos, dica); vazio/ausente = jogo da 9b
 var elite := EliteData.new()  # 8b2: data/elite.json (Comissão técnica, reforços, 6ª melhoria, respeito do James); vazio/ausente = jogo da 8b1
 # Bloco `permanent` do save
 var permanente: Dictionary = {}
@@ -324,6 +325,7 @@ const _LigaNacional := preload("res://scripts/estado/liga_nacional.gd")
 const _LigaMundial := preload("res://scripts/estado/liga_mundial.gd")
 const _Centro := preload("res://scripts/estado/centro.gd")
 const _Complexo := preload("res://scripts/estado/complexo.gd")
+const _Templo := preload("res://scripts/estado/templo.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
@@ -338,6 +340,7 @@ var _ringue := _Ringue.new(self)  # 8b3: Ringue da Lua (destrave, quadro, Dossi�
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
+var _templo := _Templo.new(self)  # 9c1: Templo na Montanha (local 5), gerador, 7ª melhoria, aviso, objetos, dica do Bento
 var _liga := _LigaRegional.new(self)
 var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
 var _mundial := _LigaMundial.new(self)  # 9b: liga mundial, Bento (lê o jeito), cinturão mundial, placa DIAS SEM CAIR
@@ -410,6 +413,9 @@ func inicializar(pasta_save: String, caminho_config: String,
 	elite = EliteData.carregar_elite()  # 8b2
 	elite.validar_elite(dados, academia)
 	_complexo.absorver()  # junta Comissão, 6ª melhoria e reforços às listas do centro e dos dados
+	templo = TemploData.carregar_templo()  # 9c1
+	templo.validar_templo(dados, academia)
+	_templo.absorver()  # junta gerador, 7ª melhoria e reforços do templo
 	local_id = academia.local_padrao
 	lutas = dados_lutas if dados_lutas != null else FightData.carregar()
 	motor = Luta.new(lutas)
@@ -1299,6 +1305,27 @@ func james_respeita() -> bool: return _complexo.respeitado()
 func respeito_do_james() -> Dictionary: return _complexo.respeito_info()
 ## Cartaz assinado do James no complexo: {spot, text, hover} depois do respeito; {} antes.
 func cartaz_do_james() -> Dictionary: return _complexo.cartaz_do_james()
+
+
+# ===== 9c1: repasses para scripts/estado/templo.gd =====
+## O jogador está no Templo na Montanha (local 5)?
+func no_templo() -> bool: return _templo.no_templo()
+## O templo existe nos dados? (false = jogo da 9b.)
+func templo_existe() -> bool: return _templo.existe()
+## Aviso único do save antigo com cinturão mundial: {title, line} ou {}. Sem efeito colateral. Ver docs/fases/fase9c1-api.md.
+func aviso_templo() -> Dictionary: return _templo.aviso_pendente()
+## A tela fechou o aviso do templo: grava o marco `temple_notice_seen` e salva.
+func aviso_templo_visto() -> bool: return _templo.aviso_visto()
+## Objetos do Arco 5 no cenário: [{id, spot, sprite, hover, source_line}] (só no templo).
+func objetos_do_templo() -> Array: return _templo.objetos()
+## Dados da chegada: {first_line, again_group, max_seconds, trigger}.
+func chegada_do_templo() -> Dictionary: return _templo.chegada_info()
+## O céu do templo (só visual): {phase, index, fraction, cycle, seconds}; {} sem o templo.
+func ciclo_do_dia() -> Dictionary: return _templo.ciclo_do_dia()
+## Dica de 2ª arte contra o Bento que vale agora: {art, art_name, weak, line} ou {}.
+func dica_bento() -> Dictionary: return _templo.dica_bento()
+## Etiqueta "CONTRA O POSTE" da janela da arte: a dica de `arte_id` (passiva 0 = a marcada) ou {} se não vale.
+func dica_bento_da_escolha(arte_id: String, passiva: int = 0) -> Dictionary: return _templo.dica_da_escolha(arte_id, passiva)
 
 
 # ===== Ronda Noturna do Gato Preto: repasses para scripts/estado/ronda.gd =====

@@ -71,7 +71,7 @@ func _teste_dados_e_casos() -> void:
 	var gs := _novo("f8b2_dados")
 	checar(gs.elite.ativo and gs.elite.local == "elite", "elite.json lido")
 	checar_igual(gs.academia.destino_mudanca("center").id, "elite", "destino do centro = complexo")
-	checar(gs.academia.destino_mudanca("elite").is_empty(), "do complexo nao ha destino")
+	checar_igual(gs.academia.destino_mudanca("elite").id, "temple", "9c1: depois do complexo vem o templo")
 	var loc: Dictionary = gs.academia.local("elite")
 	checar_igual(str(loc.move.requires), "national_belt", "complexo pede o cinturao nacional")
 	checar_igual(loc.move.cost, float(casos.move.cost), "custo da mudanca (casos)")
@@ -94,7 +94,7 @@ func _teste_dados_e_casos() -> void:
 	# 6a melhoria (casos)
 	for m0 in casos.apparatus_upgrades:
 		var lista: Array = gs.centro.melhorias_do(str(m0.apparatus))
-		var m: Dictionary = lista[lista.size() - 1]
+		var m: Dictionary = lista.filter(func(x: Dictionary) -> bool: return x.id == m0.id)[0]  # 9c1: a 7a (templo) vem depois da 6a
 		checar(str(m.id) == str(m0.id) and float(m.cost) == float(m0.cost) and float(m.multiplier) == float(m0.multiplier) and str(m.location) == "elite",
 			"6a melhoria %s: %s, x%s" % [m0.id, m0.cost, m0.multiplier])
 	# multiplicador do complexo com os bonus de Ventilador/Piso/ELITE
@@ -140,8 +140,8 @@ func _teste_mudanca_e_reserva() -> void:
 	checar_igual(gs.estado_mudanca(), "ready", "com os dois: pronto")
 	checar(gs.mudar(), "mudar() leva ao complexo")
 	checar(gs.local_id == "elite" and gs.dinheiro == 0.0, "no complexo e sem o dinheiro")
-	checar(gs.mudanca().is_empty() and gs.estado_mudanca() == "none", "no complexo nao ha mudanca")
-	checar_igual(gs.reserva_mudanca(), 0.0, "no complexo nao ha reserva")
+	checar(gs.mudanca().location == "temple" and gs.estado_mudanca() == "missing", "9c1: no complexo com o Bento vencido o destino e o templo (sem o dinheiro)")
+	checar_igual(gs.reserva_mudanca(), 500000.0, "9c1: a reserva e a do templo")
 	checar(gs.no_complexo() and gs.em_academia() and not gs.no_centro(), "no_complexo()/em_academia()")
 	checar_igual(gs.mult_local(), 8.0, "treino x8 no complexo")
 	checar_igual(gs.sufixo_aparelhos(), "_elite", "sufixo _elite")

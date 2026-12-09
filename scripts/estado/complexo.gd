@@ -31,8 +31,9 @@ func absorver() -> void:
 	gs.dados.reforcos.append_array(e.reforcos)
 
 
+## 9c1: "do complexo em diante" (o templo também não tem Ronda nem Ringue: o complexo e o templo são a volta da vitória).
 func no_complexo() -> bool:
-	return gs.elite.ativo and gs.local_id == gs.elite.local
+	return gs.elite.ativo and gs._reforcos.local_alcanca(gs.elite.local)
 
 
 ## Chamada por mudar() com o local já trocado: na chegada ao complexo abre a região ELITE (1ª vez da linhagem) e grava o marco

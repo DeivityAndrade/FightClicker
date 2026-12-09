@@ -1810,3 +1810,116 @@ Prancha ampliada 2x: `mockups/fase9b_arena.png`; arena vazia 1x: `mockups/fase9b
   Mesmos tamanhos e pegadas: grande 120x52 (pivô 60,26), erguido 40x22 (pivô 20,15), ícones 16 e 9.
 - **Placeholder / precisa de pixel artist:** torcida e bandeirinhas são ruído repetido; as torres e a câmera em cabo pedem volume;
   a placa do cinturão pede louros e globo desenhados à mão; os ícones do pião e da maré leem fracos em 9x9.
+
+## 47. Fase 9c1 (Templo na montanha: AMOSTRA para o dono, antes do cenário completo)
+Gerador: `tools/art/make_amostra_fase9c1_templo.gd` (headless de uma pasta temporária: `--path <tmp> --script <repo>/tools/art/make_amostra_fase9c1_templo.gd -- <repo>`;
+`--frames <pasta>` grava os 48 quadros da animação; o GIF sai com o ffmpeg, comando no topo do script). Só grava mockups, nenhum sprite.
+Prancha: `mockups/fase9c1_amostra_templo.png`; cena 1x/2x: `fase9c1_templo_tarde(_x2).png`, `fase9c1_templo_manha(_x2).png`;
+animação: `fase9c1_templo_vivo_tarde.gif` e `_manha.gif`; camadas: `fase9c1_templo_camadas_tarde.png`.
+- **Ideia:** a 1ª tela sem paredes. Terraço de pedra antiga no alto da serra, aberto para um vale com **mar de nuvens**. É o lugar das
+  histórias do Osmar que a escola reforma: **pedra velha com musgo** (ruína com arco, 2 pilares, parapeito quebrado) + **madeira nova**
+  (viga, tablado do treino, escada de mão, remendo do parapeito, mastro). Nada de templo de filme: a "cara" vem da **serra brasileira**
+  (domo e dedo de granito, **araucárias**, cachoeira) e de coisas nossas (bandeirolas de festa, moringa, lampião, o R pintado na pedra).
+  Sem monge e sem urso (escopo da 9c: isso é Fase 10; a linha 5 da tabela do §8 fica substituída por esta seção).
+- **Camadas (paralaxe, de trás para a frente):** céu com gradiente e sol, cirros, serra longe, serra perto (dedo de granito), mar de nuvens
+  de trás, paredão da cachoeira + encosta de mata, vale com o rio (buraco nas nuvens), mar de nuvens da frente, névoa, cachoeira, pássaros,
+  terraço. Cada camada é uma imagem 640x360 separada: no jogo podem andar em velocidades diferentes (cirros e névoa já andam na amostra).
+- **Vida ambiente (48 quadros, laço sem emenda):** cachoeira corre, névoa nasce/anda/some, bando de pássaros e um gavião planando,
+  bandeirolas e bandeira da escola ao vento, lampiões tremulam (à tarde), saco de cimento e saco do treino balançam 1 px.
+- **Horas:** tarde (pôr do sol, sol à direita, lampiões acesos) e manhã (sol nascendo dentro do arco, céu azul, nuvens brancas). Tudo o que
+  está longe usa uma lista de 8 cores por hora (perspectiva aérea); a frente usa a paleta normal com a "luz de borda" da hora.
+- **Cores novas (a 1 rampa permitida ao local 5 pelo §3):** rampa `ds` do céu do entardecer, `ds0 #6b3f78`, `ds1 #a8587e`, `ds2 #d86f6e`,
+  `ds3 #f6a35e`. Motivo: entre o roxo (p0/p1) e o ouro (y1) a paleta só tinha saltos grandes; sem esses 4 tons o céu e o mar de nuvens
+  viram faixas duras. A manhã não usa cor nova.
+- **Objetos das histórias do Osmar (candidatos; o Roteirista fecha a fala de origem e o hover):** saco de batata cheio de cimento pendurado
+  no arco ("no meu tempo era cimento num saco de batata"), mala com 3 adesivos de países no nicho da ruína ("eu caí em três países"),
+  OSMAR riscado no parapeito (o velho esteve aqui), marcas de altura no pilar direito, a dele e uma bem mais alta ("eu apanhei de um poste").
+- **Contrato da tela mantido:** viga y 26..33 com ganchos em 258 e 336, saco no centro (336,183), lutador (303,272), chão até y 329 com o
+  mesmo ponto de fuga, zona do alvo livre. **Não tem parede do fundo:** o que era pendurado nela (mural, metrônomo, recortes, cartazes,
+  nicho dos cinturões) precisa de pontos novos na ruína e nos pilares no cenário completo; pera na face esquerda do pilar direito
+  (mesmo ponto 436,46); corda num prego do pilar esquerdo (sugestão 190,118). O painel fixado (x 506+) cobre só decoração (mastro, escadaria).
+- **Placeholder / precisa de pixel artist:** montanhas, nuvens e mata são ruído e fórmulas (pedem forma pintada à mão, principalmente o
+  paredão e a cachoeira); os aparelhos do templo ainda não existem (só o saco de couro amarrado da amostra); objetos pequenos (mala, nome
+  riscado, marcas) leem bem em 2x e fracos em 1x.
+
+## 48. Fase 9c1 (Templo na montanha: arte final de jogo, CICLO DO DIA e objetos do Osmar)
+Desenho comum: `tools/art/templo_lib.gd` (a amostra `make_amostra_fase9c1_templo.gd` e a arte final usam o mesmo código).
+Gerador final: `tools/art/make_arte_fase9c1_templo.gd` (headless de uma pasta temporária: `--path <tmp> --script <repo>/tools/art/make_arte_fase9c1_templo.gd -- <repo>`;
+`--no-assets` = só pranchas; `--frames <pasta>` = quadros do GIF, comando do ffmpeg no topo do script). Grava `assets/sprites/temple/` e
+`tools/art/fase9c1_templo_sprites.json` (registro para o manifest, passo separado). Prancha: `mockups/fase9c1_templo_ciclo.png`;
+cada hora 1x: `mockups/fase9c1_templo_hora_<hora>.png`; GIF do ciclo acelerado: `mockups/fase9c1_templo_ciclo.gif`.
+- **Fundo aprovado mantido** (céu, serra, mar de nuvens, cachoeira, ruína, pilares). Polido o que estava fraco:
+  - **Chão:** lajes de largura variada por fiada, chanfro claro na borda de cima de cada laje, manchas e pintas, quinas lascadas, lajes
+    rachadas, 2–3 lajes que sumiram (terra com capim), musgo nas juntas crescendo para os cantos e para o pé do parapeito, tufos de capim
+    e florzinhas nas juntas. **Dois caminhos gastos em V** (da escadaria e do arco até o tablado): pedra mais lisa e clara que leva o olho
+    ao saco. Madeira do tablado lustrada onde o lutador pisa, sombra de contato dos lados do tablado.
+  - **Sombras por silhueta:** cada hora projeta a sombra da pedra que existe de verdade (pilares, viga, ruína com o vão do arco, parapeito,
+    postes da escadaria, mastro) na direção e no comprimento do sol. De manhã o sol entra pelo arco e desenha o vão no chão; à tarde a viga
+    deixa uma faixa de sombra; ao meio-dia as sombras ficam curtas; na madrugada não há sombra.
+  - **Tapete azul trocado por uma esteira de palha trançada** (trança cesto, y0/br3) com debrum azul da escola e pesponto, duas pedras
+    nos cantos, toalha dobrada e chinelos. Inteira acima do HUD de baixo (y 286..326).
+  - Saem da cena: o nome OSMAR riscado no parapeito e as marcas de altura no pilar (descartados pelo Roteirista). O degrau de cima da
+    escadaria ficou afundado no meio (só decoração, sem hover).
+- **Horas-chave (ids do `data/temple.json → day_cycle`; ordem do ciclo):** `dawn` MADRUGADA (céu azul-roxo, brilho rosa a leste,
+  estrela-d'alva, névoa grossa no vale, lampiões acesos, pedra fria 1 degrau) → `morning` MANHÃ (sol no arco, céu azul, nuvens brancas)
+  → `noon` MEIO-DIA (sol fora da tela, azul fundo, verdes vivos, sombras curtas) → `afternoon` TARDE (sol alto à direita, luz dourada,
+  céu azul virando creme) → `sunset` PÔR DO SOL (a amostra aprovada, rampa `ds`) → `night` NOITE (lua cheia, estrelas, nuvens prateadas,
+  luzes da cidade no vale e dos sítios na encosta, lampiões com poça de luz no chão, vaga-lumes, pedra fria 2 degraus) → volta.
+- **Escuro sem modulate:** a frente (terraço, objetos, bandeirolas) troca de cor **dentro da paleta**: na madrugada a pedra cinza vira
+  a pedra fria da mesma altura (g → st) e o resto desce 1 degrau na rampa; à noite desce mais 1 (g3→st2, g2→st1, g1→st0, g0→d2).
+  Perto dos lampiões a pedra volta 1–2 degraus (halo e poça). O fundo de cada hora já é pintado com a lista de 8 cores da hora.
+  **A gente não escurece** (sem modulate): à noite fica como luz de palco; se incomodar, o Artista de Personagens faz uma versão noturna.
+- **Troca entre horas: dither ordenado em 16 degraus.** A hora nova entra por cima da atual recortada por uma máscara Bayer 4x4
+  (`temple_dither_00..16`, 640x360: k de 16 pixels de cada bloco 4x4 opacos). Cada degrau troca 1/16 da tela; nenhum pixel sai da paleta.
+- **Duração proposta:** 1 volta = **12 min de sala ativa** (720 s), 6 partes iguais de 120 s: **72 s parado** na hora + **48 s de troca**
+  (16 degraus de 3 s). Uma estadia típica (~15 min) vê o dia inteiro. Abrir o templo sempre na **TARDE** (a 1ª chegada mostra o pôr do sol
+  em ~1 min). O relógio é só visual e não vai para o save.
+- **Objetos do Osmar (lista final do Roteirista, `fase9c1-textos.md` §1 e §4), cada um uma camada trocável por hora:**
+  `obj_cement_sack` saco de batata duro, BATATA desbotado e **carimbo laranja PREF.**, pendurado num cabo de vassoura envergado no vão do
+  arco (balança 1 px); `obj_suitcase` mala dura com 2 bandeiras inventadas e o **triângulo amarelo de cuidado com o boneco caindo**, no
+  nicho da ruína; `obj_post_score` **poste de madeira** mais alto que o Osmar, lascas na altura do queixo, corda de pegada desfiada e a
+  tábua **212 x 0** (o 0 grosso, repintado), solto no terraço na frente do pé direito da ruína (pés em 108,238, entra na ordem da gente);
+  `obj_step_sign` placa branca **900** no degrau de cima da escadaria.
+- **Placeholder / precisa de pixel artist:** as horas são a mesma pintura com outra lista de cores (à mão: nuvens de cada hora com forma
+  própria, lua e estrelas desenhadas, reflexo da lua no rio); a gente não tem versão noturna; os vaga-lumes e as luzes da cidade são pontos;
+  o carimbo PREF. e o "900" leem em 1x, o resto dos objetos pede 2x.
+- **Contrato para a UI/UX (tudo em `assets/sprites/temple/`, registro em `tools/art/fase9c1_templo_sprites.json`; `<h>` = id da hora).**
+  Ordem de desenho de uma hora (de trás para a frente, posições = canto de cima à esquerda):
+  `temple_sky_<h>` 640x360 (0,0) → `temple_cirrus_<h>` 640x360 (anda +1 px a cada 0,8 s, desenhar em x e x-640) → `temple_vista_<h>`
+  640x360 (0,0) → `temple_fall_<h>` 46x136 x6 a 10 fps (206,62) → `temple_mist_<h>` 640x36 x24 a 5 fps (0,150) → `temple_birds_<h>`
+  336x62 x48 a 10 fps (162,62; não existe em dawn e night) → `temple_terrace_<h>` 640x360 (0,0) → objetos de fundo
+  `temple_obj_cement_sack_<h>` 47x50 x3 (57,106; anim 0,0,1,1,0,0,2,2 a 3,33 fps), `temple_obj_suitcase_<h>` 26x18 (7,159),
+  `temple_obj_step_sign_<h>` 28x21 (540,197) → `temple_lamp` 9x14 x3 em (202,39) e (430,39) (quadro 0 se a hora não tem lampião; senão a
+  sequência `on` a 8 fps) → `temple_bunting_<h>` 640x40 x12 a 10 fps (0,26) → `temple_banner_<h>` 54x38 x8 a 10 fps (556,12) →
+  aparelhos, gente e `temple_obj_post_score_<h>` 42x92 (88,150) **ordenados por y** (o poste tem `sort_y` 238) → `temple_fireflies_night`
+  640x210 x24 a 5 fps (0,120), na frente de tudo. Posições e hover_rect exatos de cada objeto estão no JSON (`pos`, `hover_rect`, `spot`).
+  Viga, ganchos (258 e 336), chão até y 329, ponto de fuga e alvo: iguais ao complexo.
+- **Troca de hora sem modulate:** a hora atual desenha normal; a próxima desenha por cima dentro de um nó com `clip_children =
+  CLIP_CHILDREN_ONLY` cujo pai é `temple_dither_<k>` (k = 1..16, um degrau a cada 3 s). No 16 a próxima vira a atual e a máscara some.
+  As duas pilhas usam o mesmo relógio de animação (quadro = floor(t · fps) mod quadros), então a cachoeira e as bandeiras não pulam.
+
+## 49. Fase 9c1 (os 6 aparelhos _temple)
+Gerador: `tools/art/make_arte_fase9c1_aparelhos.gd` (headless de uma pasta temporária, `-- <repo> [--no-assets]`). Grava
+`assets/sprites/equipment/<aparelho>_l0|l1_<quadro>_temple.png` (37 folhas) e o registro `tools/art/fase9c1_aparelhos.json`
+(formato do `fase8b2_sprites.json`: rel, frame_size, frames, fps, pivot, from). Prancha: `mockups/fase9c1_aparelhos.png`.
+- **Regra:** a mesma do complexo (fonte = versão _gym, senão a da garagem; mesma forma, quadros, pivô, fps e encaixe), mas cada cor da
+  fonte vira um **material do templo** com textura (lona com trama, corda torcida, madeira com veio, pedra com pintas, palha trançada,
+  couro) e cada aparelho ganha detalhes por cima, sem mudar a silhueta.
+- **Saco de lona curtida** (`bag_*_temple`): l0 lona crua com 2 cintas de corda e remendo de couro costurado; l1 couro curtido com 3 voltas
+  de corda, costura e medalhão de bronze. **Escadaria** (`treadmill_*_temple`): esteira de madeira da reforma com ripas de madeira velha,
+  pés de pedra e uma lousinha no lugar do painel, com riscos de giz contando degraus. **Corda de sino** (`rope_*_temple`): l0 corda
+  natural com cabos de madeira velha; l1 corda vermelha e crua torcidas, cabos de madeira nova e 2 sininhos. **Pera de couro na pedra**
+  (`speed_bag_*_temple`): laje de pedra em cima, poste de madeira velha amarrado com corda, pera de couro (l1 escuro com bronze); a de
+  parede é uma tábua com **mão-francesa** que sai do pilar direito. **Boneco de corda trançada** (`grappling_dummy_*_temple`): l0 corda
+  crua; l1 sisal com tranças cruas; os dois sentados numa esteira de palha. **Tronco enrolado** (`kick_bag_*_temple`): l0 enrolado em lona
+  crua com cintas de corda e o toco aparecendo embaixo; l1 casca escura com uma tira de lona em espiral, cintas de corda e argola de bronze.
+- **Pontos:** os do complexo. Exceção: no templo não há parede atrás da corda no gancho (296,166); sugestão de ponto `rope_hook` no templo
+  = prego no pilar esquerdo em (176,112). Os aparelhos não mudam com a hora do dia (como a gente).
+- **Placeholder / precisa de pixel artist:** é repintura da forma do complexo; a escadaria ainda tem a silhueta de esteira (degraus de
+  verdade pedem outro desenho e outra animação do lutador); o boneco e o tronco pedem textura trançada desenhada à mão.
+
+## 50. Quadro de avisos do templo (9c1)
+- Estrutura em pé no chão do terraço, não placa na parede: 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral e capim no pé.
+- `temple_notice_board_<hora>` (6 horas), sprite 68x88 (desenho 64x84), 2 quadros: 0 normal, 1 hover (contorno `y1`). Pivô nos pés (36,84); pés em (38,324) no canto da frente à esquerda; `sort_y` 324 (entra na ordem da gente); `click_rect` (4,242,64,84).
+- A noite é troca de cor na paleta, como o resto do terraço; o lampião acende em dawn, sunset e night e clareia o painel ao redor.
+- Gerador: `tools/art/make_arte_fase9c1_pecas.gd`; dados em `tools/art/fase9c1_pecas.json`.

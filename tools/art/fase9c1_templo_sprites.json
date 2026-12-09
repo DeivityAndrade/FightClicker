@@ -1,0 +1,1982 @@
+{
+	"temple_banner_afternoon": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_afternoon.png",
+		"z": -35
+	},
+	"temple_banner_dawn": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_dawn.png",
+		"z": -35
+	},
+	"temple_banner_morning": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_morning.png",
+		"z": -35
+	},
+	"temple_banner_night": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_night.png",
+		"z": -35
+	},
+	"temple_banner_noon": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_noon.png",
+		"z": -35
+	},
+	"temple_banner_sunset": {
+		"fps": 10.0,
+		"frame_size": [
+			54,
+			38
+		],
+		"frames": 8,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			556,
+			12
+		],
+		"rel": "temple/temple_banner_sunset.png",
+		"z": -35
+	},
+	"temple_birds_afternoon": {
+		"fps": 10.0,
+		"frame_size": [
+			336,
+			62
+		],
+		"frames": 48,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			162,
+			62
+		],
+		"rel": "temple/temple_birds_afternoon.png",
+		"z": -95
+	},
+	"temple_birds_morning": {
+		"fps": 10.0,
+		"frame_size": [
+			336,
+			62
+		],
+		"frames": 48,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			162,
+			62
+		],
+		"rel": "temple/temple_birds_morning.png",
+		"z": -95
+	},
+	"temple_birds_noon": {
+		"fps": 10.0,
+		"frame_size": [
+			336,
+			62
+		],
+		"frames": 48,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			162,
+			62
+		],
+		"rel": "temple/temple_birds_noon.png",
+		"z": -95
+	},
+	"temple_birds_sunset": {
+		"fps": 10.0,
+		"frame_size": [
+			336,
+			62
+		],
+		"frames": 48,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			162,
+			62
+		],
+		"rel": "temple/temple_birds_sunset.png",
+		"z": -95
+	},
+	"temple_bunting_afternoon": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_afternoon.png",
+		"z": -36
+	},
+	"temple_bunting_dawn": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_dawn.png",
+		"z": -36
+	},
+	"temple_bunting_morning": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_morning.png",
+		"z": -36
+	},
+	"temple_bunting_night": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_night.png",
+		"z": -36
+	},
+	"temple_bunting_noon": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_noon.png",
+		"z": -36
+	},
+	"temple_bunting_sunset": {
+		"fps": 10.0,
+		"frame_size": [
+			640,
+			40
+		],
+		"frames": 12,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			26
+		],
+		"rel": "temple/temple_bunting_sunset.png",
+		"z": -36
+	},
+	"temple_cirrus_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_afternoon.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_cirrus_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_dawn.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_cirrus_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_morning.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_cirrus_night": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_night.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_cirrus_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_noon.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_cirrus_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Cirros: andam 1 px a cada 0,8 s para a direita; desenhar 2 vezes (x e x-640).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_cirrus_sunset.png",
+		"scroll_px_per_s": 1.25,
+		"z": -99
+	},
+	"temple_dither_00": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 0 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_00.png"
+	},
+	"temple_dither_01": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 1 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_01.png"
+	},
+	"temple_dither_02": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 2 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_02.png"
+	},
+	"temple_dither_03": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 3 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_03.png"
+	},
+	"temple_dither_04": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 4 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_04.png"
+	},
+	"temple_dither_05": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 5 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_05.png"
+	},
+	"temple_dither_06": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 6 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_06.png"
+	},
+	"temple_dither_07": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 7 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_07.png"
+	},
+	"temple_dither_08": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 8 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_08.png"
+	},
+	"temple_dither_09": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 9 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_09.png"
+	},
+	"temple_dither_10": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 10 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_10.png"
+	},
+	"temple_dither_11": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 11 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_11.png"
+	},
+	"temple_dither_12": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 12 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_12.png"
+	},
+	"temple_dither_13": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 13 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_13.png"
+	},
+	"temple_dither_14": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 14 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_14.png"
+	},
+	"temple_dither_15": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 15 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_15.png"
+	},
+	"temple_dither_16": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: máscara da troca de hora (Bayer 4x4): 16 de 16 pixels de cada bloco 4x4 opacos.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "temple/temple_dither_16.png"
+	},
+	"temple_fall_afternoon": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_afternoon.png",
+		"z": -97
+	},
+	"temple_fall_dawn": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_dawn.png",
+		"z": -97
+	},
+	"temple_fall_morning": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_morning.png",
+		"z": -97
+	},
+	"temple_fall_night": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_night.png",
+		"z": -97
+	},
+	"temple_fall_noon": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_noon.png",
+		"z": -97
+	},
+	"temple_fall_sunset": {
+		"fps": 10.0,
+		"frame_size": [
+			46,
+			136
+		],
+		"frames": 6,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Cachoeira (recorte com o paredão e as nuvens da frente já por cima).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			206,
+			62
+		],
+		"rel": "temple/temple_fall_sunset.png",
+		"z": -97
+	},
+	"temple_fireflies_night": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			210
+		],
+		"frames": 24,
+		"loop": true,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Vaga-lumes: na frente de tudo (cantos, longe do alvo).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			120
+		],
+		"rel": "temple/temple_fireflies_night.png",
+		"z": 50
+	},
+	"temple_lamp": {
+		"anim": {
+			"off": [
+				0
+			],
+			"on": [
+				1,
+				1,
+				1,
+				2,
+				1,
+				1,
+				2,
+				2,
+				1,
+				1,
+				1,
+				1
+			]
+		},
+		"fps": 8.0,
+		"frame_size": [
+			9,
+			14
+		],
+		"frames": 3,
+		"note": "Fase 9c1: lampião (9x14) pendurado na viga. 0 apagado, 1-2 aceso. O halo já está pintado nas camadas da hora (dawn, sunset, night).",
+		"pivot": [
+			0,
+			0
+		],
+		"positions": {
+			"lamp_1": [
+				202,
+				39
+			],
+			"lamp_2": [
+				430,
+				39
+			]
+		},
+		"rel": "temple/temple_lamp.png",
+		"z": -38
+	},
+	"temple_mist_afternoon": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_afternoon.png",
+		"z": -96
+	},
+	"temple_mist_dawn": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_dawn.png",
+		"z": -96
+	},
+	"temple_mist_morning": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_morning.png",
+		"z": -96
+	},
+	"temple_mist_night": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_night.png",
+		"z": -96
+	},
+	"temple_mist_noon": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_noon.png",
+		"z": -96
+	},
+	"temple_mist_sunset": {
+		"fps": 5.0,
+		"frame_size": [
+			640,
+			36
+		],
+		"frames": 24,
+		"loop": true,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			150
+		],
+		"rel": "temple/temple_mist_sunset.png",
+		"z": -96
+	},
+	"temple_obj_cement_sack_afternoon": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_afternoon.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_cement_sack_dawn": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_dawn.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_cement_sack_morning": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_morning.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_cement_sack_night": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_night.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_cement_sack_noon": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_noon.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_cement_sack_sunset": {
+		"anim": {
+			"idle": [
+				0,
+				0,
+				1,
+				1,
+				0,
+				0,
+				2,
+				2
+			]
+		},
+		"fps": 3.33333333333333,
+		"frame_size": [
+			47,
+			50
+		],
+		"frames": 3,
+		"hover_rect": [
+			57,
+			106,
+			47,
+			50
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			57,
+			106
+		],
+		"rel": "temple/temple_obj_cement_sack_sunset.png",
+		"spot": "temple_obj_cement_sack_spot",
+		"z": -80
+	},
+	"temple_obj_post_score_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_afternoon.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_post_score_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_dawn.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_post_score_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_morning.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_post_score_night": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_night.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_post_score_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_noon.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_post_score_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			42,
+			92
+		],
+		"frames": 1,
+		"hover_rect": [
+			88,
+			150,
+			42,
+			92
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			88,
+			150
+		],
+		"rel": "temple/temple_obj_post_score_sunset.png",
+		"sort_y": 238,
+		"spot": "temple_obj_post_score_spot",
+		"z": 0
+	},
+	"temple_obj_step_sign_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_afternoon.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_step_sign_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_dawn.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_step_sign_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_morning.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_step_sign_night": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_night.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_step_sign_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_noon.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_step_sign_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			28,
+			21
+		],
+		"frames": 1,
+		"hover_rect": [
+			540,
+			197,
+			28,
+			21
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			540,
+			197
+		],
+		"rel": "temple/temple_obj_step_sign_sunset.png",
+		"spot": "temple_obj_step_sign_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_afternoon.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_dawn.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_morning.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_night": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_night.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_noon.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_obj_suitcase_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			26,
+			18
+		],
+		"frames": 1,
+		"hover_rect": [
+			7,
+			159,
+			26,
+			18
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			7,
+			159
+		],
+		"rel": "temple/temple_obj_suitcase_sunset.png",
+		"spot": "temple_obj_suitcase_spot",
+		"z": -80
+	},
+	"temple_sky_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_afternoon.png",
+		"z": -100
+	},
+	"temple_sky_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_dawn.png",
+		"z": -100
+	},
+	"temple_sky_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_morning.png",
+		"z": -100
+	},
+	"temple_sky_night": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_night.png",
+		"z": -100
+	},
+	"temple_sky_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_noon.png",
+		"z": -100
+	},
+	"temple_sky_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Céu, astro e estrelas (opaco).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_sky_sunset.png",
+		"z": -100
+	},
+	"temple_terrace_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_afternoon.png",
+		"z": -90
+	},
+	"temple_terrace_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_dawn.png",
+		"z": -90
+	},
+	"temple_terrace_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_morning.png",
+		"z": -90
+	},
+	"temple_terrace_night": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_night.png",
+		"z": -90
+	},
+	"temple_terrace_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_noon.png",
+		"z": -90
+	},
+	"temple_terrace_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Terraço: chão, parapeito, ruína, pilares, viga (ganchos 258 e 336), mastro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_terrace_sunset.png",
+		"z": -90
+	},
+	"temple_vista_afternoon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora afternoon (TARDE). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_afternoon.png",
+		"z": -98
+	},
+	"temple_vista_dawn": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora dawn (MADRUGADA). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_dawn.png",
+		"z": -98
+	},
+	"temple_vista_morning": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora morning (MANHÃ). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_morning.png",
+		"z": -98
+	},
+	"temple_vista_night": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora night (NOITE). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_night.png",
+		"z": -98
+	},
+	"temple_vista_noon": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora noon (MEIO-DIA). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_noon.png",
+		"z": -98
+	},
+	"temple_vista_sunset": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 9c1: templo, hora sunset (PÔR DO SOL). Ver direcao-visual.md §48. Serra, mar de nuvens, paredão, vale.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "temple/temple_vista_sunset.png",
+		"z": -98
+	}
+}

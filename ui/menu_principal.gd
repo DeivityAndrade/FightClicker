@@ -134,6 +134,16 @@ func _ler_tem_save() -> bool:
 	return _gs().has_method("tem_save") and bool(_gs().call("tem_save"))
 
 
+## 9c1: o jogador já chegou ao templo (permanent.temple_reached): o fundo do menu passa a ser a vista do templo, sem os cartazes.
+func _ler_templo() -> bool:
+	if dados_teste.has("templo"):
+		return bool(dados_teste.templo)
+	if not dados_teste.is_empty():
+		return false  # dados de teste sem a chave: o menu de sempre
+	var p = _gs().get("permanente")
+	return p is Dictionary and bool(p.get("temple_reached", false))
+
+
 ## Camadas da parede já filtradas, na ordem do parede.json: [{id, file, pos, size}].
 func _ler_camadas() -> Array:
 	var todas: Array = []
@@ -198,8 +208,9 @@ func _montar_parede() -> void:
 	parede.size = TELA
 	UiTema.ignorar(parede, "cenário: parede de cartazes em camadas coladas de propósito (a tira CAMPEÕES cobre o cartaz da Liga)")
 	add_child(parede)
-	_imagem(parede, "menu_parede", Vector2.ZERO)
-	for c in _ler_camadas():
+	var templo := _ler_templo()
+	_imagem(parede, "menu_parede_templo" if templo else "menu_parede", Vector2.ZERO)
+	for c in ([] if templo else _ler_camadas()):  # 9c1: a vista aberta do templo não combina com os cartazes colados
 		var arq := str(c.file)
 		var t := TextureRect.new()
 		t.name = str(c.id)

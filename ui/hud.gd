@@ -200,8 +200,8 @@ func _reposicionar() -> void:
 	var largura_local := UiTema.largura_visivel(_local.text) + (12.0 if na_academia else 0.0)
 	_local.visible = fim + 8.0 < xr - largura_local
 	_local_icone.visible = _local.visible and na_academia
-	if GameState.local_id == "elite":  # 8b2: o complexo tem o ícone dele (o pico azul); os outros locais seguem com o da academia
-		var ic := str(UiTema.manifest().get("by_data_id", {}).get("elite", {}).get("icon", "icon_location_gym"))
+	if GameState.local_id == "elite" or GameState.local_id == "temple":  # 8b2: o complexo tem o ícone dele (o pico azul); os outros locais seguem com o da academia
+		var ic := str(UiTema.manifest().get("by_data_id", {}).get(GameState.local_id, {}).get("icon", "icon_location_gym"))
 		_local_icone.texture = UiTema.textura(ic if not UiTema.sprite(ic).is_empty() else "icon_location_gym")
 	else:
 		_local_icone.texture = UiTema.textura("icon_location_gym")
