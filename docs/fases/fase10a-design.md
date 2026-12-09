@@ -271,3 +271,7 @@ aplicadas** (a mesma conta do simulador, `com_pistas`): prévia, luta e motivo u
   no Nonato, +0 a +4 no Magno.
 - **Prêmios só visuais:** ficha, **página de quadrinho** (rara com o desafio), estilo. **Teto = o da 9c2 (8,4–8,7%)**: a noite não dá economia.
 - **Achado:** com o começo adiantado da 9c2 o campeão do Ringue ficou longe (67% sem até a 20ª); por isso a trava pede o Vampiro (D2).
+
+
+## Decisão do dono (2026-12-09)
+Aprovado D1 a D8 pela recomendação, inclusive D2 (a trava é o Vampiro vencido). A amostra ajustada também foi aprovada: coelho menor, sentado na beira do ringue; Nonato sem relógio.
