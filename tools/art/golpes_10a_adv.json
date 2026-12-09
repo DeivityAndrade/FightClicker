@@ -1,0 +1,1817 @@
+{
+ "_sobre": "Fase 10a: poses dos vilões da chave mundial (rig comum; make_golpes_jogador.gd só expande, make_sprites_elenco.gd modo viloes10a desenha com viloes10a_lib.gd). 'rename' = nome da ação no manifest. Gerado por tools/art/poses_10a.py.",
+ "moves": {},
+ "reactions": {
+  "magno_idle": {
+   "_ideia": "Magno (substitui o idle do rig): reto, na ponta dos pés, queixo erguido, guarda alta e solta; sobe e desce de leve e a cauda da casaca vai atrás.",
+   "who": [
+    "night_w1"
+   ],
+   "n": 4,
+   "fps": 5.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      17.5,
+      -58.8
+     ],
+     "hb": [
+      11.4,
+      -66.7
+     ],
+     "pf": [
+      -0.4,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "tail_sw": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -38
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      5,
+      -72
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      17.5,
+      -59.6
+     ],
+     "hb": [
+      11.4,
+      -67.4
+     ],
+     "pf": [
+      -0.4,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "ball",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "tail_sw": 0.8,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -36.5
+     ],
+     "top": [
+      2,
+      -60.5
+     ],
+     "head": [
+      5,
+      -70.5
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      17.5,
+      -58.8
+     ],
+     "hb": [
+      11.4,
+      -66.7
+     ],
+     "pf": [
+      -0.4,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "tail_sw": 1.4,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      17.8,
+      -58.6
+     ],
+     "hb": [
+      11.4,
+      -66.7
+     ],
+     "pf": [
+      -0.4,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "tail_sw": 0.4,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true,
+   "rename": "idle"
+  },
+  "nonato_idle": {
+   "_ideia": "Nonato (substitui o idle do rig): guarda alta à moda antiga, o braço da frente esticado MEDINDO (vai e volta), o punho de trás no queixo; respira devagar (o peito sobe 1 px).",
+   "who": [
+    "night_w2"
+   ],
+   "n": 4,
+   "fps": 3.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      25,
+      -60.2
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      5,
+      -72
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24.4,
+      -61
+     ],
+     "hb": [
+      12.7,
+      -67.2
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23,
+      -59.8
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true,
+   "rename": "idle"
+  },
+  "nonato_victory": {
+   "_ideia": "Nonato vence (substitui o victory do rig): 'luta pontual'. Não pula: baixa a guarda, põe a luva de trás nas costas, ergue a da frente até o rosto (o cumprimento antigo) e acena com a cabeça.",
+   "who": [
+    "night_w2"
+   ],
+   "n": 4,
+   "fps": 3.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      6,
+      -73
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      18,
+      -55
+     ],
+     "hb": [
+      -4,
+      -42
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -1,
+      0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "gkf": "up",
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      6,
+      -73
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      19,
+      -75
+     ],
+     "hb": [
+      -4,
+      -42
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -1,
+      0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "gkf": "up",
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      7,
+      -71.5
+     ],
+     "hrot": 10.0,
+     "tw": 0.0,
+     "hf": [
+      19,
+      -75
+     ],
+     "hb": [
+      -4,
+      -42
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -1,
+      0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "gkf": "up",
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      6,
+      -73
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      19,
+      -75
+     ],
+     "hb": [
+      -4,
+      -42
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -1,
+      0.2
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "gkf": "up",
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true,
+   "rename": "victory"
+  },
+  "glow": {
+   "_ideia": "Nonato BRILHANTE (adv_brilho, rounds 1 e 2): a mesma guarda do idle com o corpo meio transparente, 1 tom acima, os pés somem um pouco e o halo maior respira. Para a tela usar no lugar do idle enquanto a guarda vale.",
+   "who": [
+    "night_w2"
+   ],
+   "n": 4,
+   "fps": 4.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "ph": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      25,
+      -60.2
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "ph": 1.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -62
+     ],
+     "head": [
+      5,
+      -72
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      24.4,
+      -61
+     ],
+     "hb": [
+      12.7,
+      -67.2
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "ph": 2.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23,
+      -59.8
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "ph": 3.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "pass_through": {
+   "_ideia": "Nonato (assinatura, ATRAVESSOU): o soco passa por dentro dele; o corpo brilhante ondula na altura do peito e um anel frio atravessa (pico = quadro 1). Ele nem pisca: os pés não saem do lugar.",
+   "who": [
+    "night_w2"
+   ],
+   "n": 5,
+   "fps": 10.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": -3.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "wave": 3.0,
+     "wave_y": -55.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": -2.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "wave": 2.0,
+     "wave_y": -55.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "wave": 1.0,
+     "wave_y": -55.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "at": 4,
+     "ease": "inout"
+    }
+   ],
+   "peak_frame": 1
+  },
+  "glow_off": {
+   "_ideia": "Nonato, O BRILHO APAGOU (fim da guarda): o brilho falha duas vezes, faíscas frias caem, ele olha a luva da frente (sólida de novo) e volta à guarda. O último quadro = idle[0] (sólido).",
+   "who": [
+    "night_w2"
+   ],
+   "n": 6,
+   "fps": 8.0,
+   "hit_frame": 0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 1.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 0.15,
+     "sparks": 1.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 0.8,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      6,
+      -70
+     ],
+     "hrot": 14.0,
+     "tw": 0.0,
+     "hf": [
+      21,
+      -57
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 0.0,
+     "sparks": 1.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      6,
+      -70
+     ],
+     "hrot": 12.0,
+     "tw": 0.0,
+     "hf": [
+      21,
+      -57
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "glow": 0.0,
+     "sparks": 0.6,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -37
+     ],
+     "top": [
+      2,
+      -61
+     ],
+     "head": [
+      5,
+      -71
+     ],
+     "hrot": 0.0,
+     "tw": 0.0,
+     "hf": [
+      23.6,
+      -60
+     ],
+     "hb": [
+      12.7,
+      -66.4
+     ],
+     "pf": [
+      -0.2,
+      1
+     ],
+     "pb": [
+      -0.3,
+      1
+     ],
+     "far_glove_front": false,
+     "shoef": "flat",
+     "shoeb": "flat",
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1,
+      0.15
+     ],
+     "kb": [
+      1,
+      0.15
+     ],
+     "face": "normal",
+     "fx": "",
+     "prop": "",
+     "pp": [
+      0,
+      0
+     ],
+     "pa": 0.0,
+     "bsw": 0.0,
+     "legs_swap": false,
+     "at": 5,
+     "ease": "inout"
+    }
+   ],
+   "peak_frame": 3
+  }
+ }
+}
