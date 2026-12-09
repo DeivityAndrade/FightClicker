@@ -44,6 +44,7 @@ var _aba_treino: Control  # conteúdo da aba TREINO (dentro de _janela_treino, q
 var _janela_treino: Control
 var _rolagem := 0.0
 var _rolagem_max := 0.0
+var _subidores_rolado := false  # 9c1: já levou a lista até o cartão SUBIDORES nesta chegada ao templo
 var _altura_treino := 0.0
 var _seta_cima: SetaRolagem
 var _seta_baixo: SetaRolagem
@@ -257,6 +258,7 @@ func _trocar_aba(nome: String) -> void:
 	_janela_treino.visible = nome == ABA_TREINO
 	_janela_loja.visible = nome == ABA_LOJA
 	_rolagem = 0.0
+	_subidores_rolado = false  # voltou à aba EQUIPE: com 0 unidades a lista vai de novo até o SUBIDORES
 	_aba_treino.position.y = 0.0
 	_aba_loja.position.y = 0.0
 	for id in _tab:
@@ -1034,6 +1036,7 @@ func atualizar() -> void:
 	_atualizar_material(bloqueado)
 	_reposicionar_loja()
 	_ajustar_rolagem(false)
+	_rolar_aos_subidores()
 	_alerta_loja.visible = _loja_tem_compra() and _aba != ABA_LOJA
 	_alerta_loja.text = "!" if _alerta_loja.visible else ""
 	_fechar_no_dia()
@@ -1131,6 +1134,22 @@ func _rolar_a(valor: float) -> void:
 	conteudo.position.y = -_rolagem
 	_seta_cima.visible = _rolagem > 0.0
 	_seta_baixo.visible = _rolagem < _rolagem_max
+
+
+## 9c1: no templo, enquanto o gerador novo (SUBIDORES) tem 0 unidades, a aba EQUIPE abre rolada até o cartão dele (1 vez por chegada ou
+## troca de aba; o jogador pode rolar depois). Depois da 1ª unidade volta ao comportamento normal. Não muda a ordem nem os números.
+func _rolar_aos_subidores() -> void:
+	var deve := GameState.no_templo() and _aba == ABA_TREINO and _gens.has("temple_climbers") and GameState.quantidade_gerador("temple_climbers") <= 0
+	if not deve:
+		_subidores_rolado = false
+		return
+	if _subidores_rolado:
+		return
+	var cartao: Control = _gens["temple_climbers"].cartao
+	if not cartao.visible or _rolagem_max <= 0.0:
+		return  # ainda sem altura (1º quadro): tenta de novo no próximo atualizar()
+	_subidores_rolado = true
+	_rolar_para(cartao)
 
 
 ## Leva o cartão para dentro da janela (clique na marca de fita ou no botão de foco trancado).

@@ -215,6 +215,18 @@ func _chegar(primeira: bool) -> bool:
 	return true
 
 
+## R1 do QA: no templo com 0 unidades a aba EQUIPE já mostra o cartão SUBIDORES inteiro dentro da janela, sem o jogador rolar.
+func _subidores_inteiro(nome: String) -> void:
+	var p = _painel()
+	var item: Dictionary = p._gens.get("temple_climbers", {})
+	au._exigir(not item.is_empty() and item.cartao.visible, nome, "o cartão SUBIDORES existe na aba EQUIPE")
+	if item.is_empty():
+		return
+	var topo: float = float(item.cartao.position.y) - float(p._rolagem)
+	var base: float = topo + float(item.cartao.size.y)
+	au._exigir(topo >= 0.0 and base <= float(p.ALTURA_JANELA), nome, "o cartão SUBIDORES aparece inteiro sem rolar (topo %.0f, base %.0f, janela %.0f)" % [topo, base, float(p.ALTURA_JANELA)])
+
+
 func _chegada() -> void:
 	if not (au._quer("f9c1_chegada") or au._quer("f9c1_chegada_baloes")):
 		if au._quer("f9c1_chegada_volta"):
@@ -241,6 +253,7 @@ func _chegada() -> void:
 		await au._ver("f9c1_chegada")  # a vista inteira (sem HUD)
 	await au._esperar(2.4)
 	au._exigir(hud.modulate.a > 0.99, au._estado, "depois da vista a interface volta (alfa %.2f)" % hud.modulate.a)
+	_subidores_inteiro(au._estado)
 	if au._quer("f9c1_chegada_baloes"):
 		au._estado = "f9c1_chegada_baloes"
 		var ids: Array = au.gs.chegada_do_templo().first_lines
@@ -302,6 +315,7 @@ func _horas() -> void:
 		_sala()._cenario.forcar("afternoon", 0)
 		await au._esperar(0.4)
 		_conferir_templo("f9c1_templo_vazio")
+		_subidores_inteiro("f9c1_templo_vazio")
 		au._exigir(_gente_visivel().is_empty(), au._estado, "sem o gerador não há gente da serra (%s)" % str(_gente_visivel()))
 		await au._ver("f9c1_templo_vazio")
 	if au._quer("f9c1_templo_1_unidade"):
@@ -310,6 +324,7 @@ func _horas() -> void:
 		_sala()._cenario.forcar("afternoon", 0)
 		await au._esperar(0.4)
 		_conferir_templo("f9c1_templo_1_unidade")
+		au._exigir(_painel()._rolagem == 0.0, au._estado, "com 1 unidade a lista não é rolada sozinha (%s)" % str(_painel()._rolagem))
 		var g1 := _gente_visivel()
 		au._exigir(g1.size() == 1 and g1[0] == "climber_neusa", au._estado, "com 1 unidade só a Dona Neusa aparece (%s)" % str(g1))
 		await au._ver("f9c1_templo_1_unidade")
