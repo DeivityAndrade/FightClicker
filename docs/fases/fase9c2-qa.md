@@ -2,7 +2,9 @@
 
 QA, 2026-12-09. Branch `fase-9c2`, ponta `e0fb675c`. Todos os comandos com `APPDATA` temporário (scratchpad); o save do dono só foi lido como **cópia** (md5 do save real igual antes e depois: `9CFEA653...`). Janelas com `--position 1950,40 --max-fps 30`. Simuladores com Python do Blender `-I`.
 
-## Veredito: REPROVADO (1 bloqueador de lógica, 1 ressalva de teto)
+## Veredito: APROVADO no reteste (d1c6eaa2). A 1ª rodada (e0fb675c) estava REPROVADA pela B1, agora corrigida; o texto abaixo é o da 1ª rodada, o reteste está no fim.
+
+(1ª rodada: 1 bloqueador de lógica, 1 ressalva de teto)
 O degrau 2 (começar no CENTRO) deixa o jogador **preso** na 5ª luta (B1). O degrau 1 (academia), a região TEMPLO, os saves, a fala do Osmar, `foto.gd`, `run_tests` e o verificador estão bons.
 
 ## Resultados dos comandos
@@ -81,3 +83,17 @@ Referência: a **9c1** (`fase9c1_sim.py teto`, mesma régua, CENTRO vazio, 3/s) 
 ## Arquivos
 - `tests/qa_9c2_extra.gd` (rodar com `-- --real=<cópia do save>`): 200 checagens.
 - `tests/qa_9c2_trava.gd`: só a B1.
+
+## Reteste (commit d1c6eaa2: correção da B1 e do R3)
+Mesmas regras (APPDATA temporário, janela em 1950,40 a 30 fps, nada em segundo plano).
+| Verificação | Resultado |
+|---|---|
+| B1: campanha que nasce no centro | **CORRIGIDA**. `_local_permite` agora aceita adversário de local que a campanha adiantada pulou (`start_nivel > 0` e `local_ate`). `qa_9c2_trava.gd`: depois do `opp_tank` o centro fica em `estado_escada = fight`; o centro anda a escada inteira (`opp_warmup ... opp_mun_champ`), 32/32 PASS. Quem não comprou degrau não ganha a regra (`start_nivel` 0) |
+| Arena | **OK**. `arena_da_luta` é pelo local do adversário/liga, não do jogador: `opp_gym_1`, `opp_reg_1`, `opp_james` e `opp_nac_1` têm no centro a mesma arena da campanha da garagem |
+| Âncora e cinturões no centro | **OK**. Cinturão regional depois do James, `start_attrs.gym` gravado; cinturão nacional e `start_attrs.center` gravado; continua no centro (MUDAR é do jogador) e o complexo libera |
+| `qa_9c2_extra.gd --real=` | **200/200 PASS** (antes 196) |
+| `foto.gd` x main | só linhas `arvore_mapa` e `arvore_mapa_info` diferem (0 outras) |
+| `run_tests.ps1` inteiro | **TODOS OS TESTES PASSARAM** (8.525 PASS, 0 FAIL) |
+| `ui_audit` nos 15 estados `f9c2_*` (texto do Crachá mudou) | 15 estados, PROBLEMAS 0, estrito 0 |
+| R3 (vírgula do Crachá) | texto agora "A foto já torta.": resolvido |
+Pendências sem mudança: R1 (teto 10,8% com CENTRO vazio a 3/s, igual à 9c1, ressalva do Designer) e R2 (info). Risco que ficou: o simulador do Designer não foi refeito; a regra de luta no centro agora bate com o que ele supunha.

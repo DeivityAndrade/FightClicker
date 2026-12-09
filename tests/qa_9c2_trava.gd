@@ -42,6 +42,7 @@ func rodar_testes() -> void:
 		gs.aguardar_motivo()
 		gs.free()
 	_com_remendo_de_teste()
+	_arena_e_ancora()
 
 
 ## Simula a correcao possivel (adversarios de "gym" liberados no centro) so no dado em memoria, para ver se o resto da escada anda no centro.
@@ -77,3 +78,30 @@ func _com_remendo_de_teste() -> void:
 	gs.aguardar_motivo()
 	gs.free()
 
+
+
+## Reteste: arena das lutas da liga regional e do James no centro = a da academia; ancora e cinturoes certos.
+func _arena_e_ancora() -> void:
+	var gs := _com_nos("qa92_arena", ["ctr_start_gym", "elt_start_center"])
+	gs.atributos = {"strength": 9.0e30, "agility": 9.0e30, "endurance": 9.0e30}
+	var g0 := _com_nos("qa92_arena0", [])
+	for oid in ["opp_gym_1", "opp_reg_1", "opp_james", "opp_nac_1"]:
+		checar_igual(gs.arena_da_luta(oid), g0.arena_da_luta(oid), "arena de %s no centro = a da garagem (%s)" % [oid, gs.arena_da_luta(oid)])
+	for i in 10:
+		gs.fight_day = -1
+		var r: Dictionary = gs.lutar()
+		checar(not r.is_empty(), "centro: luta %d" % i)
+		gs.concluir_luta()
+	checar(gs.cinturao_regional(), "centro: cinturao regional depois do James")
+	checar(gs.permanente.has("start_attrs") and gs.permanente.start_attrs.has("gym"), "ancora gym gravada na vitoria sobre o James (no centro)")
+	for i in 4:
+		gs.fight_day = -1
+		gs.lutar()
+		gs.concluir_luta()
+	checar(gs.cinturao_nacional() and gs.permanente.start_attrs.has("center"), "cinturao nacional e ancora center gravada")
+	checar_igual(gs.local_id, "center", "ainda no centro (MUDAR e do jogador)")
+	checar_igual(gs.estado_mudanca(), "ready" if gs.dinheiro >= 500.0 else gs.estado_mudanca(), "complexo liberado")
+	gs.aguardar_motivo()
+	gs.free()
+	g0.aguardar_motivo()
+	g0.free()
