@@ -251,3 +251,9 @@ shopping), circo (lona no estacionamento), fantasma (ginásio por trás), astró
 Busca mental (e para o Diretor repetir) nos 6 nomes e em "Souvenir", "Zepelim", "Sumiço", "Nonato", "Eclipse", "Naufrágio": nenhum nome de herói,
 vilão, lutador ou filme conhecido. Mágico, pirata, astróloga e turista são **arquétipos comuns**, sem roupa ou golpe icônico de nenhuma obra. Sem
 sangue em nenhuma proposta.
+
+
+## Escolha do dono (2026-12-09)
+- **Degrau 1:** 1C Magno Sumiço.
+- **Degrau 2:** 2A Seu Nonato.
+- **Capitão Naufrágio:** fica guardado como o vilão da 10c (capítulo final do Gato Preto).
