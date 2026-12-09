@@ -509,6 +509,26 @@ func _fechar_mapa() -> void:
 
 
 
+# --- 9c1: o quadro de avisos de madeira do templo (pop-up com recortes, cartazes e cinturões; o mural da escola abre dali) ---
+
+func abrir_avisos(aba: String = "") -> void:
+	if janela != null or tela.visible:
+		return
+	if GameState.sucessao_estado() != "none" or GameState.cena_sala != "" or GameState.acoes_bloqueadas():
+		return
+	var j := JanelaAvisos.new()
+	_abrir(j)
+	Dica.limpar()
+	j.abrir_com(aba)
+	j.fechar_pedido.connect(func() -> void:
+		if janela == j:
+			_fechar())
+	j.mural_pedido.connect(func() -> void:
+		if janela == j:
+			_fechar()
+			abrir_mural())
+
+
 # --- Fase 6c2: o mural da escola (parede da sala em qualquer hora; botão MURAL da tela de fim, onde o hall compra) ---
 
 func abrir_mural() -> void:
@@ -782,6 +802,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif janela is JanelaPatrocinio:
 			_fechar()  # Esc = AGORA NÃO
+			get_viewport().set_input_as_handled()
+		elif janela is JanelaAvisos:
+			_fechar()
 			get_viewport().set_input_as_handled()
 		elif janela is JanelaMural:
 			_fechar_mural()

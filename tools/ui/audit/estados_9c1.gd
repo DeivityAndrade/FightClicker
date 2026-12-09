@@ -1,8 +1,8 @@
 extends RefCounted
 ## Estados do ui_audit.gd: Fase 9c1 (Templo na Montanha). Cartão da mudança (sem cinturão mundial não existe; sem dinheiro; pronto), a chegada
 ## (a vista sem HUD por ~1,5 s e os 3 balões do Osmar em sequência), a sala do templo nas 6 horas do dia (cheia, vazia, 1 unidade), a troca de hora
-## em degraus de dither, o relógio do jogo, os 4 objetos do Osmar com hover, os itens de parede (mural, foto, recortes, cartazes, metrônomo) nos pilares
-## e na viga, a aba EQUIPE com a gente da serra e os reforços, a 7ª melhoria, o anúncio na vitória sobre o Bento, o aviso único do save antigo e a dica
+## em degraus de dither, o relógio do jogo, os 4 objetos do Osmar com hover, o templo SEM itens de parede (o quadro de avisos de madeira e o pop-up dele nas 3 abas, vazio e com o mural da escola), o metrônomo e o fundo
+## do menu principal com e sem o templo, a aba EQUIPE com a gente da serra e os reforços, a 7ª melhoria, o anúncio na vitória sobre o Bento, o aviso único do save antigo e a dica
 ## da 2ª arte contra o Bento (prévia, fim e janela da arte). Roda com o auditor `au` (núcleo em tools/ui/ui_audit.gd).
 
 const HORAS := ["dawn", "morning", "noon", "afternoon", "sunset", "night"]
@@ -10,7 +10,8 @@ const NOMES := [
 	"f9c1_mudar_travado", "f9c1_mudar_faltando", "f9c1_mudar_pronto", "f9c1_chegada", "f9c1_chegada_baloes", "f9c1_chegada_volta",
 	"f9c1_hora_dawn", "f9c1_hora_morning", "f9c1_hora_noon", "f9c1_hora_afternoon", "f9c1_hora_sunset", "f9c1_hora_night",
 	"f9c1_templo_vazio", "f9c1_templo_1_unidade", "f9c1_troca_4", "f9c1_troca_9", "f9c1_troca_14", "f9c1_relogio",
-	"f9c1_objeto_cement", "f9c1_objeto_suitcase", "f9c1_objeto_post", "f9c1_objeto_step", "f9c1_parede_cheia", "f9c1_parede_mural_zoom",
+	"f9c1_objeto_cement", "f9c1_objeto_suitcase", "f9c1_objeto_post", "f9c1_objeto_step", "f9c1_parede_cheia", "f9c1_quadro_hover", "f9c1_avisos_recortes", "f9c1_avisos_cartazes", "f9c1_avisos_cinturoes",
+	"f9c1_avisos_vazio", "f9c1_avisos_mural", "f9c1_menu_templo", "f9c1_menu_sem_templo",
 	"f9c1_equipe_gente", "f9c1_equipe_reforcos", "f9c1_aparelho_7a", "f9c1_aparelho_7a_maximo",
 	"f9c1_vitoria_templo", "f9c1_aviso_templo", "f9c1_aviso_templo_agora", "f9c1_aviso_nao_repete",
 	"f9c1_previa_dica", "f9c1_fim_dica", "f9c1_arte_etiqueta",
@@ -328,7 +329,7 @@ func _troca() -> void:
 		for m in _cenario()._mascaras:
 			if m.visible and m.texture != null and str(m.texture.resource_path).ends_with("temple_dither_%02d.png" % int(q[1])):
 				vis += 1
-		au._exigir(vis == 4, au._estado, "as 4 máscaras mostram temple_dither_%02d (%d)" % [int(q[1]), vis])
+		au._exigir(vis == 5, au._estado, "as 5 máscaras (fundo, meio, poste, quadro de avisos, vaga-lumes) mostram temple_dither_%02d (%d)" % [int(q[1]), vis])
 		await au._ver(q[0])
 	if au._quer("f9c1_relogio"):
 		_montar("boxing", "temple", 900000.0, 3, 1)
@@ -382,6 +383,11 @@ func _objetos() -> void:
 		await au._ver(nome)
 
 
+## Sem usar o class_name (o preload do estado compila antes do autoload GameState existir).
+func _eh_script(no: Node, arquivo: String) -> bool:
+	return no != null and no.get_script() != null and str(no.get_script().resource_path).ends_with(arquivo)
+
+
 func _eh_aviso(no: Node) -> bool:
 	return no != null and no.get_script() != null and str(no.get_script().resource_path).ends_with("janela_aviso_templo.gd")
 
@@ -391,56 +397,113 @@ func _tema() -> GDScript:
 
 
 # ---------------------------------------------------------------------------------------------
-# Itens de parede do complexo, agora nos pilares e na viga
+# Sem itens de parede: o quadro de avisos de madeira (hover, clique, pop-up) e o metrônomo
 # ---------------------------------------------------------------------------------------------
 
 func _parede_cheia() -> void:
 	au.gs._escola._gravar_marco("garage_saved", {}, false)
 	au.gs._escola._gravar_marco("garage_saved_seen", {}, false)
+	au.gs._escola._gravar_marco("regional_league_opened", {}, false)
 	au.gs._escola._gravar_marco("national_league_opened", {}, false)
 	au.gs._escola._gravar_marco("rival_respect", {}, false)
-	au.gs.nivel_metronomo = 3
+	au.gs.permanente["first_regional_belt_campaign"] = 3  # a campanha atual: o cartaz vencido traz o nome do lutador
+	if not au.gs.permanente.has("black_cat"):
+		au.gs.permanente["black_cat"] = {}
+	au.gs.permanente["black_cat"]["alley"] = {"tire": {"won": 1, "lost": 0, "first_win_campaign": 2, "challenge": false},
+		"bike": {"won": 1, "lost": 0, "first_win_campaign": 2, "challenge": false}}
+
+
+func _avisos() -> Node:
+	return _fluxo().janela
 
 
 func _parede() -> void:
-	if not (au._quer("f9c1_parede_cheia") or au._quer("f9c1_parede_mural_zoom")):
+	var nomes := ["f9c1_parede_cheia", "f9c1_quadro_hover", "f9c1_avisos_recortes", "f9c1_avisos_cartazes", "f9c1_avisos_cinturoes", "f9c1_avisos_vazio", "f9c1_avisos_mural"]
+	var quer := false
+	for n in nomes:
+		quer = quer or au._quer(n)
+	if not quer:
 		return
-	for nome in ["f9c1_parede_cheia", "f9c1_parede_mural_zoom"]:
+	for nome in nomes:
 		if not au._quer(nome):
 			continue
 		_montar("boxing", "temple", 900000.0, 12, 2)
-		_parede_cheia()
+		if nome != "f9c1_avisos_vazio":
+			_parede_cheia()
+		else:
+			au.gs.permanente["regional_belts"] = 0
+			au.gs.permanente["national_belts"] = 0
+			au.gs.permanente["world_belts"] = 0
+			au.gs.permanente["first_regional_belt_campaign"] = 0
+		au.gs.nivel_metronomo = 3
 		await au._abrir()
 		_sala()._cenario.forcar("sunset", 0)
 		await au._esperar(0.5)
 		_conferir_templo(nome)
 		var sala := _sala()
 		var tela := Rect2(0, 0, 640, 360)
-		var alvo := Rect2(310, 180, 52, 94)
-		var itens := {"mural": [sala._mural, sala._mural_rect], "recorte do vulto": [sala._recorte, sala._recorte_rect],
-			"cartaz nacional": [sala._cartaz_n, sala._cartaz_n_rect], "recorte do Vale": [sala._clipvale, sala._clipvale_rect],
-			"cartaz do James": [sala._assinado, sala._assinado_rect]}
-		var rects: Array = []
-		for k in itens:
-			var no = itens[k][0]
-			var rc: Rect2 = itens[k][1]
-			au._exigir(no != null and no.visible, nome, "o item de parede '%s' aparece no templo" % k)
-			if no != null and no.visible:
-				au._exigir(tela.encloses(rc), nome, "'%s' cabe na tela: %s" % [k, au._fmt(rc)])
-				au._exigir(not rc.intersects(alvo), nome, "'%s' não cobre o alvo" % k)
-				for outro in rects:
-					au._exigir(not rc.intersects(outro[1]), nome, "'%s' não se sobrepõe a '%s'" % [k, outro[0]])
-				rects.append([k, rc])
+		# nada de parede no templo
+		for k in ["_mural", "_recorte", "_cartaz", "_cartaz_n", "_clipvale", "_assinado"]:
+			var no = sala.get(k)
+			au._exigir(no == null or not no.visible, nome, "o item de parede %s não aparece no templo" % k)
+		for k in sala._beco_recortes:
+			au._exigir(not sala._beco_recortes[k].visible, nome, "o recorte do beco %s não aparece no templo" % k)
 		var foto = sala._parede.get("photo_old_gym", {})
-		au._exigir(not foto.is_empty() and foto.sprite.visible, nome, "a foto antiga aparece no pilar")
-		au._exigir(sala._metronomo.visible and sala._metronomo.position.is_equal_approx(Vector2(506, 172)), nome, "o metrônomo está em cima do parapeito (%s)" % str(sala._metronomo.position))
-		au._exigir(sala._fios_parede.size() >= 2 and sala._fios_parede[0].visible, nome, "o mural e o cartaz pendem da viga por fios")
-		if nome == "f9c1_parede_mural_zoom":
-			var tip: String = sala._texto_parede(sala._mural_rect.get_center())
-			au._exigir(tip != "", nome, "o hover do mural responde no templo")
-			sala._hover_em(sala._mural_rect.get_center())
+		au._exigir(foto.is_empty() or not foto.sprite.visible, nome, "a foto antiga não aparece no templo")
+		# o quadro de avisos
+		var q = sala._quadro
+		var por_hora: bool = sala._cenario.tem_quadro()
+		au._exigir(por_hora or (q != null and q.visible), nome, "o quadro de avisos de madeira aparece (%s)" % ("folha por hora" if por_hora else "folha única"))
+		au._exigir(tela.encloses(sala._quadro_rect), nome, "o quadro cabe na tela: %s" % au._fmt(sala._quadro_rect))
+		au._exigir(sala._texto_parede(sala._quadro_rect.get_center()) != "", nome, "o hover do quadro responde")
+		au._exigir(not sala._quadro_rect.intersects(Rect2(310, 180, 52, 94)), nome, "o quadro não cobre o alvo")
+		# o metrônomo ficou numa posição visível (a sala termina em x 508, onde começa o painel lateral)
+		au._exigir(sala._metronomo.visible and sala._metronomo.position.x + 18.0 <= 508.0, nome, "o metrônomo cabe na sala (%s)" % str(sala._metronomo.position))
+		if nome == "f9c1_parede_cheia":
+			await au._ver(nome)
+		elif nome == "f9c1_quadro_hover":
+			sala._hover_em(sala._quadro_rect.get_center())
 			await au._esperar(0.4)
-		await au._ver(nome)
+			var quadro_hover := false
+			if por_hora:
+				for f in sala._cenario._quadro_g.get_children():
+					quadro_hover = quadro_hover or (f is Sprite2D and f.frame == 1)
+			else:
+				quadro_hover = q.frame == 1
+			au._exigir(quadro_hover, nome, "no hover o quadro troca para o contorno amarelo")
+			await au._ver(nome)
+		else:
+			var fx := _fluxo()
+			var cliques := [0]
+			sala.avisos_clicado.connect(func() -> void: cliques[0] += 1)
+			sala._clique_em(sala._quadro_rect.get_center())
+			await au._esperar(0.6)
+			au._exigir(cliques[0] == 1, nome, "clicar no quadro emite avisos_clicado")
+			au._exigir(_eh_script(fx.janela, "janela_avisos.gd"), nome, "o clique abre o pop-up dos avisos")
+			if _eh_script(fx.janela, "janela_avisos.gd"):
+				var j = fx.janela
+				var abas := {"f9c1_avisos_recortes": "clippings", "f9c1_avisos_cartazes": "posters", "f9c1_avisos_cinturoes": "belts", "f9c1_avisos_vazio": "belts"}
+				if abas.has(nome):
+					j.aba = str(abas[nome])
+					j._montar()
+					await au._esperar(0.3)
+				au._exigir(tela.encloses(j.painel.get_global_rect()), nome, "o pop-up cabe na tela")
+				var rotulos := 0
+				for l in j._conteudo.find_children("*", "Label", true, false):
+					if l.visible and str(l.text) != "":
+						rotulos += 1
+						au._exigir(tela.encloses(l.get_global_rect()), nome, "o texto '%s' cabe na tela" % str(l.text))
+				if nome == "f9c1_avisos_vazio":
+					j._mensagem_vazia()  # as abas do templo nunca ficam todas vazias (a foto antiga e os cinturões sempre existem): chama a mensagem direto
+					await au._esperar(0.2)
+					au._exigir(j._conteudo.find_child("AvisosVazio", true, false) != null, nome, "a aba sem nada diz que não há nada pendurado")
+				else:
+					au._exigir(rotulos > 0, nome, "a aba %s tem texto" % j.aba)
+				if nome == "f9c1_avisos_mural":
+					j.mural_pedido.emit()
+					await au._esperar(0.6)
+					au._exigir(_eh_script(fx.janela, "janela_mural.gd"), nome, "o botão MURAL DA ESCOLA abre o mural da escola")
+				await au._ver(nome)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -603,3 +666,22 @@ func _janelas() -> void:
 					au._exigir(Rect2(0, 0, 640, 360).encloses(l.get_global_rect()), au._estado, "a etiqueta cabe na tela")
 			au._exigir(tem, au._estado, "um cartão traz a etiqueta CONTRA O POSTE")
 		await au._ver("f9c1_arte_etiqueta")
+
+	for q in [["f9c1_menu_templo", true], ["f9c1_menu_sem_templo", false]]:
+		if not au._quer(q[0]):
+			continue
+		au._novo_jogo()
+		var m = load("res://ui/menu_principal.gd").new()
+		m.dados_teste = {"tem_save": true, "templo": q[1], "camadas": ["soco", "luta_sabado", "luvas_velhas", "aluga_se"], "volume_geral": 0.8, "volume_efeitos": 0.5, "tela_cheia": false}
+		m.animar = false
+		au._cena = m
+		au.root.add_child(m)
+		await au.process_frame
+		m.ir_para_ms(860.0)
+		await au._esperar(0.2)
+		au._estado = q[0]
+		var fundo: TextureRect = m.get_node("Parede").get_child(0)
+		var esperado := "menu_parede_templo" if q[1] else "menu_parede"
+		au._exigir(fundo.texture != null and str(fundo.texture.resource_path).ends_with(esperado + ".png"), q[0], "o fundo do menu é %s (%s)" % [esperado, str(fundo.texture.resource_path) if fundo.texture != null else "sem textura"])
+		au._exigir((m.get_node("Parede").get_child_count() == 2) == bool(q[1]), q[0], "com o templo não há camadas de cartaz (filhos da parede: %d)" % m.get_node("Parede").get_child_count())
+		await au._ver(q[0])

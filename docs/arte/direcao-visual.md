@@ -1917,3 +1917,9 @@ Gerador: `tools/art/make_arte_fase9c1_aparelhos.gd` (headless de uma pasta tempo
   = prego no pilar esquerdo em (176,112). Os aparelhos não mudam com a hora do dia (como a gente).
 - **Placeholder / precisa de pixel artist:** é repintura da forma do complexo; a escadaria ainda tem a silhueta de esteira (degraus de
   verdade pedem outro desenho e outra animação do lutador); o boneco e o tronco pedem textura trançada desenhada à mão.
+
+## 50. Quadro de avisos do templo (9c1)
+- Estrutura em pé no chão do terraço, não placa na parede: 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral e capim no pé.
+- `temple_notice_board_<hora>` (6 horas), sprite 68x88 (desenho 64x84), 2 quadros: 0 normal, 1 hover (contorno `y1`). Pivô nos pés (36,84); pés em (38,324) no canto da frente à esquerda; `sort_y` 324 (entra na ordem da gente); `click_rect` (4,242,64,84).
+- A noite é troca de cor na paleta, como o resto do terraço; o lampião acende em dawn, sunset e night e clareia o painel ao redor.
+- Gerador: `tools/art/make_arte_fase9c1_pecas.gd`; dados em `tools/art/fase9c1_pecas.json`.

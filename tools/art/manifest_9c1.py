@@ -15,6 +15,7 @@ PATH = os.path.join(ROOT, "assets", "sprites", "manifest.json")
 META_TEMPLO = os.path.join(ROOT, "tools", "art", "fase9c1_templo_sprites.json")
 META_SERRA = os.path.join(ROOT, "tools", "art", "fase9c1_serra.json")
 META_APAR = os.path.join(ROOT, "tools", "art", "fase9c1_aparelhos.json")
+META_PECAS = os.path.join(ROOT, "tools", "art", "fase9c1_pecas.json")  # Diretor de Arte: quadro de avisos, icones, cartao da mudanca, fundo do menu
 COPY_KEYS = ("positions", "loop", "sort_y", "sort_y_offset", "layer", "z", "anim", "hit_frame", "facing", "frames_note", "tick_frames", "hands")
 PREGO_CORDA = [176, 112]  # no templo nao ha parede atras de (296,166): a corda pende do prego do pilar esquerdo
 GEN = " Gerador: tools/art/make_arte_fase9c1_templo.gd (+ manifest_9c1.py). direcao-visual.md 48."
@@ -103,6 +104,16 @@ def main():
         e["note"] = "%s: folha do templo ainda nao desenhada; usa a do complexo (%s). Trocar pelo sprite verdadeiro." % (DUBLE_TAG, sid)
         S[novo] = e
         dubles += 1
+    # 3b) pecas do Diretor de Arte (quadro de avisos, icones, cartao da mudanca, fundo do menu): entram como estao
+    pecas = json.load(open(META_PECAS, encoding="utf-8")) if os.path.exists(META_PECAS) else {}
+    for sid, d in pecas.items():
+        e = {k: inteiro(v) for k, v in d.items() if k not in ("rel", "replaces")}
+        e["file"] = "res://assets/sprites/" + d["rel"]
+        S[sid] = dict(sorted(e.items()))
+    if "temple_notice_board" not in pecas:  # o quadro agora e a estrutura em pe, com uma folha por hora (temple_notice_board_<hora>)
+        S.pop("temple_notice_board", None)
+        LY.pop("temple_notice_board_spot", None)
+        LY.pop("temple_notice_board_spot_info", None)
     # 4) aliases de interface (icone e cartao da mudanca ainda sao os do complexo)
     # 5) pontos
     for k, v in PONTOS.items():
@@ -127,6 +138,11 @@ def main():
             LY[d["spot"] + "_info"] = {"location": LOCATION_ID, "sprite_by_hour": sid[:-len("_afternoon")] + "_<hora>",
                                        "click_rect": inteiro(d["hover_rect"]), "layer": "wall", "z": inteiro(d.get("z", -80)),
                                        "_nota": "Fase 9c1: objeto do Osmar (so hover, sem clique)."}
+    if "temple_notice_board" in S:
+        nb = S["temple_notice_board"]
+        LY["temple_notice_board_spot"] = list(nb["pos"])
+        LY["temple_notice_board_spot_info"] = {"location": LOCATION_ID, "size": list(nb["frame_size"]), "click_rect": list(nb["click_rect"]),
+                                               "layer": "wall", "z": nb.get("z", -45), "_nota": "Fase 9c1: quadro de avisos de madeira; o clique abre o pop-up."}
     # 6) o local
     el = copy.deepcopy(B["elite"])
     pts = dict(el["points"])
@@ -140,12 +156,22 @@ def main():
         "bg": "temple_terrace_afternoon", "no_lamp": True, "scene": "temple", "icon": "icon_location_elite", "suffix": SUFFIX,
         "sprite_rule": "nome do sprite + _temple (bag_l1_idle -> bag_l1_idle_temple); enquanto o aparelho verdadeiro nao existe, e o dubla do complexo.",
         "fighter": el["fighter"], "metronome": {"pos": PONTOS["temple_metronome_spot"], "note": "Em cima do parapeito, ao lado do pilar direito."},
-        "people_pos": el["people_pos"], "students_pos": el["students_pos"], "points": pts, "chain": el["chain"],
+        "people_pos": dict(el["people_pos"], neighbor_1=[84, 322]), "students_pos": dict(el["students_pos"], student_4=[102, 292]),  # o quadro de avisos ocupa x 2..70: a aluna 4 e o vizinho 1 saem de tras dele "points": pts, "chain": el["chain"],
         "no_scenes": "Sem cena no templo: a chegada e a vista por ~1,5 s e os 3 baloes do Osmar.",
         "move_icon": "icon_move_elite", "move_icon_9": "icon_move_elite_9",
         "move_card": copy.deepcopy(el["move_card"]), "move_zoom": "ui_badge_elite_zoom",
         "note": "Fase 9c1 (UI/UX): local 5, cenario em camadas por hora (templo_sprites.json). Icone, cartao e cracha sao os do complexo ate o Diretor de Arte desenhar os do templo.",
     }
+    if "icon_location_temple" in S:
+        t = B[LOCATION_ID]
+        t.update({"icon": "icon_location_temple", "move_icon": "icon_move_temple", "move_icon_9": "icon_move_temple_9",
+                  "move_card": {"normal": "ui_move_card_temple", "ready": "ui_move_card_temple_ready", "dim": "ui_move_card_temple_dim"},
+                  "move_zoom": "ui_badge_temple_zoom"})
+        t["note"] = "Fase 9c1 (UI/UX): local 5, cenario em camadas por hora (templo_sprites.json). Icones, cartao e placa do templo: fase9c1_pecas.json."
+    if "temple_notice_board_afternoon" in S:
+        LY["temple_notice_board_spot"] = list(S["temple_notice_board_afternoon"]["pos"])
+    if "icon_climbers" in S:
+        B[GEN_ID]["icon"] = "icon_climbers"
     out = json.dumps(m, indent="\t", ensure_ascii=False).replace("\n", "\r\n") + "\r\n"
     if out == raw:
         print("manifest: 9c1 ja aplicada")

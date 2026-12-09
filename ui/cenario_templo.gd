@@ -16,6 +16,8 @@ const Z_VAGALUME := 650
 const HORAS_COM_LAMPIAO := ["dawn", "sunset", "night"]
 const OBJ_FUNDO := ["temple_obj_cement_sack", "temple_obj_suitcase", "temple_obj_step_sign"]
 const OBJ_POSTE := "temple_obj_post_score"
+const OBJ_QUADRO := "temple_notice_board"  # estrutura de madeira em pé no terraço: uma folha por hora, na ordem por y (sort_y da folha)
+const Z_QUADRO_PADRAO := 240
 const FASE_INICIAL := "afternoon"
 
 var _t := 0.0
@@ -29,6 +31,9 @@ var _tras: Node2D
 var _meio: Node2D
 var _poste: Node2D
 var _fogo: Node2D
+var _quadro_g: Node2D
+var _quadro_p: Node2D
+var _quadro_sobre := false
 var _tras_p: Node2D
 var _meio_p: Node2D
 var _poste_p: Node2D
@@ -46,6 +51,9 @@ func _ready() -> void:
 	_meio_p = _grupo(Z_MEIO, true)
 	_poste = _grupo(Z_POSTE, false)
 	_poste_p = _grupo(Z_POSTE, true)
+	var zq := int(UiTema.sprite(OBJ_QUADRO + "_afternoon").get("sort_y", Z_QUADRO_PADRAO))
+	_quadro_g = _grupo(zq, false)
+	_quadro_p = _grupo(zq, true)
 	_fogo = _grupo(Z_VAGALUME, false)
 	_fogo_p = _grupo(Z_VAGALUME, true)
 	set_process(false)
@@ -102,6 +110,26 @@ func forcar(fase: String, degrau: int = 0) -> void:
 	_atualizar(true)
 
 
+## O quadro de avisos de madeira tem folha por hora (a arte nova)? Senão a sala usa a folha única de antes.
+func tem_quadro() -> bool:
+	return not UiTema.sprite(OBJ_QUADRO + "_afternoon").is_empty()
+
+
+## Área clicável do quadro (coordenadas da tela base) lida da folha da tarde; vazio sem a folha por hora.
+func quadro_rect() -> Rect2:
+	var r: Array = UiTema.sprite(OBJ_QUADRO + "_afternoon").get("click_rect", [])
+	return Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])) if r.size() == 4 else Rect2()
+
+
+## Hover: o quadro 1 da folha (contorno amarelo) nas duas pilhas, a da hora e a da próxima.
+func quadro_hover(sobre: bool) -> void:
+	_quadro_sobre = sobre
+	for g in [_quadro_g, _quadro_p]:
+		for f in g.get_children():
+			if f is Sprite2D:
+				f.frame = mini(1 if sobre else 0, f.hframes - 1)
+
+
 func hora_atual() -> String:
 	return _hora
 
@@ -153,7 +181,7 @@ func _atualizar(forte: bool) -> void:
 
 
 func _limpar_proxima() -> void:
-	for g in [_tras_p, _meio_p, _poste_p, _fogo_p]:
+	for g in [_tras_p, _meio_p, _poste_p, _quadro_p, _fogo_p]:
 		_esvaziar(g)
 	_podar_anims()
 
@@ -175,7 +203,8 @@ func _montar_hora(hora: String, proxima: bool) -> void:
 	var meio := _meio_p if proxima else _meio
 	var poste := _poste_p if proxima else _poste
 	var fogo := _fogo_p if proxima else _fogo
-	for g in [tras, meio, poste, fogo]:
+	var quadro := _quadro_p if proxima else _quadro_g
+	for g in [tras, meio, poste, quadro, fogo]:
 		_esvaziar(g)
 	_podar_anims()
 	_adicionar(tras, "temple_sky_" + hora)
@@ -191,6 +220,9 @@ func _montar_hora(hora: String, proxima: bool) -> void:
 	_adicionar(meio, "temple_bunting_" + hora)
 	_adicionar(meio, "temple_banner_" + hora)
 	_adicionar(poste, "%s_%s" % [OBJ_POSTE, hora])
+	var qs := _adicionar(quadro, "%s_%s" % [OBJ_QUADRO, hora], false)
+	if qs != null and _quadro_sobre:
+		qs.frame = mini(1, qs.hframes - 1)
 	_adicionar(fogo, "temple_fireflies_" + hora)
 
 
@@ -204,7 +236,7 @@ func _adicionar(pai: Node2D, nome: String, animado: bool = true) -> Sprite2D:
 	s.texture = UiTema.textura(nome)
 	var n := int(info.get("frames", 1))
 	s.hframes = maxi(n, 1)
-	var p: Array = info.get("pos", [0, 0])
+	var p: Array = info.get("top_left", info.get("pos", [0, 0]))  # folha com pivô nos pés (quadro de avisos) traz o canto de cima em top_left
 	s.position = Vector2(float(p[0]), float(p[1]))
 	pai.add_child(s)
 	if animado and n > 1:

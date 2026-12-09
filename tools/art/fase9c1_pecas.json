@@ -89,7 +89,7 @@
 		"rel": "menu/menu_parede_templo.png",
 		"replaces": "menu_parede (assets/sprites/menu/menu_parede.png)"
 	},
-	"temple_notice_board": {
+	"temple_notice_board_afternoon": {
 		"anim": {
 			"hover": [
 				1
@@ -99,30 +99,241 @@
 			]
 		},
 		"click_rect": [
-			2,
-			54,
-			42,
-			32
+			4,
+			242,
+			64,
+			84
 		],
 		"fps": 0.0,
 		"frame_size": [
-			42,
-			32
+			68,
+			88
 		],
 		"frames": 2,
-		"layer": "wall",
-		"note": "Fase 9c1: QUADRO DE AVISOS de madeira da reforma (42x32): tábuas escuras numa moldura de ripas novas, 5 papéis presos com tachinhas coloridas (lista, a escadaria rabiscada com 900, papel de tirinhas com 2 arrancadas), prego e barbante. Pendurado na ruína, à esquerda do arco, acima dos recortes do beco (3,92). Quadro 0 = normal, 1 = hover (contorno amarelo e moldura 1 degrau mais clara). Clique abre o pop-up (UI/UX + Roteirista).",
+		"hour": "afternoon",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora afternoon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
 		"pivot": [
-			0,
-			0
+			36,
+			84
 		],
 		"pos": [
-			2,
-			54
+			38,
+			324
 		],
-		"rel": "temple/temple_notice_board.png",
-		"replaces": "wall_mural (no templo não há mural)",
-		"z": -45
+		"rel": "temple/temple_notice_board_afternoon.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_dawn": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "dawn",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora dawn. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_dawn.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_morning": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "morning",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora morning. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_morning.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_night": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "night",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora night. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_night.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_noon": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "noon",
+		"lamp_lit": false,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora noon. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_noon.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
+	},
+	"temple_notice_board_sunset": {
+		"anim": {
+			"hover": [
+				1
+			],
+			"normal": [
+				0
+			]
+		},
+		"click_rect": [
+			4,
+			242,
+			64,
+			84
+		],
+		"fps": 0.0,
+		"frame_size": [
+			68,
+			88
+		],
+		"frames": 2,
+		"hour": "sunset",
+		"lamp_lit": true,
+		"layer": "aparelho",
+		"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora sunset. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up.",
+		"pivot": [
+			36,
+			84
+		],
+		"pos": [
+			38,
+			324
+		],
+		"rel": "temple/temple_notice_board_sunset.png",
+		"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+		"sort_y": 324,
+		"top_left": [
+			2,
+			240
+		]
 	},
 	"ui_badge_temple_zoom": {
 		"fps": 0.0,

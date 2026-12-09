@@ -291,95 +291,233 @@ func make_climbers_icon() -> void:
 		"retrato 16x16 dos SUBIDORES (gente que sobe a serra) para o painel EQUIPE: a Dona Neusa, recorte do climber_neusa (como o icon_students).")
 
 # ================================================================== quadro de avisos de madeira (peça nova, clicável)
-const BOARD_POS := Vector2i(2, 54)   # canto de cima à esquerda do sprite (42x32), na ruína, à esquerda do arco
-func notice_board() -> Image:
-	var w := 40
-	var h := 30
+## QUADRO DE AVISOS em pé no chão do terraço: 2 postes grossos, telhadinho de tábuas (pintura azul da escola descascando, musgo),
+## moldura, painel de tábuas com papéis pregados (rasgados, um pendurado por 1 prego), lampião no beiral, capim no pé.
+## Sprite 68x88 (o desenho tem 64x84 + contorno + 1 px livre para o contorno do hover). Pés em (34,82) do sprite.
+const BOARD_W := 64
+const BOARD_H := 84
+const BOARD_PIVOT := Vector2i(34, 82)
+const BOARD_FEET := Vector2i(38, 324)          # pés no chão do terraço (canto da frente à esquerda; sprite de x 2 a 69)
+const BOARD_LAMP := Vector2i(59, 22)           # chama do lampião (coordenadas do desenho 64x84)
+
+func board_base(lit: bool) -> Image:
+	var w := BOARD_W
+	var h := BOARD_H
 	var im: Image = L.blank(w, h)
-	# moldura de ripas da reforma (madeira nova) e fundo de tábuas mais escuras
-	L.R(im, 0, 0, w, h, "br2")
-	L.R(im, 0, 0, w, 1, "y0")
-	L.R(im, 0, h - 1, w, 1, "br1")
-	L.R(im, 0, 0, 1, h, "br3")
-	for y in range(3, h - 3):
-		for x in range(3, w - 3):
-			var c := "br1" if ((y - 3) / 6) % 2 == 0 else "br0"
-			if (y - 3) % 6 == 5:
-				c = "d1"
-			elif hsh(x / 3, y, 70) > 0.85:
-				c = "br2" if c == "br1" else "br1"
+	# --- postes grossos (madeira velha), do beiral ao chão
+	for px in [5, 53]:
+		for y in range(12, 81):
+			for x in range(px, px + 6):
+				var fx = x - px
+				var c := "br1"
+				if fx == 0:
+					c = "br0"
+				elif fx >= 4:
+					c = "br2"
+				if hsh(x, y / 4, 80) > 0.86:
+					c = "br0" if c != "br0" else "d1"
+				P(im, x, y, c)
+		# pé enterrado: terra e pedrinha
+		L.R(im, px - 1, 79, 8, 2, "br0")
+		P(im, px + 6, 79, "g1")
+	# --- travessa de baixo (prateleirinha)
+	L.R(im, 9, 63, 46, 3, "br2")
+	L.R(im, 9, 63, 46, 1, "br3")
+	L.R(im, 9, 66, 46, 1, "br0")
+	# --- moldura e painel de tábuas
+	L.R(im, 9, 17, 46, 46, "br2")
+	L.R(im, 9, 17, 46, 1, "y0")
+	L.R(im, 9, 17, 1, 46, "br3")
+	for y in range(20, 60):
+		for x in range(12, 52):
+			var plank := (x - 12) / 8
+			var c := "br1" if plank % 2 == 0 else "br2"
+			if (x - 12) % 8 == 0:
+				c = "br0"
+			elif hsh(x, y / 3, 81 + plank) > 0.88:
+				c = "br0" if c == "br1" else "br1"
 			P(im, x, y, c)
-	L.R(im, 2, 2, w - 4, 1, "br0")
-	L.R(im, 2, 2, 1, h - 4, "br0")
-	# papéis presos (uns tortos), cada um com a tachinha de uma cor
-	var papers := [[5, 5, 10, 9, "cream", "r2"], [17, 4, 8, 11, "white", "b2"], [27, 6, 9, 8, "cream", "y1"],
-		[6, 16, 12, 9, "white", "gr2"], [21, 17, 13, 8, "cream", "r2"]]
-	for i in papers.size():
-		var pp: Array = papers[i]
-		L.R(im, pp[0], pp[1], pp[2], pp[3], pp[4])
-		L.R(im, pp[0] + 1, pp[1] + pp[3], pp[2], 1, "d1")   # sombrinha
-		# linhas de texto (rabisco) ou desenho
-		match i:
+	L.R(im, 11, 19, 42, 1, "br0")   # sombra da moldura em cima
+	L.R(im, 11, 19, 1, 42, "br0")
+	# pintura azul da escola na moldura, descascando
+	for x in range(9, 55):
+		for y in [17, 18, 60, 61, 62]:
+			if hsh(x, y, 82) > 0.45:
+				P(im, x, y, "b2" if y == 17 else "b1")
+	for y in range(17, 63):
+		for x in [9, 10, 53, 54]:
+			if hsh(x, y, 83) > 0.5:
+				P(im, x, y, "b1" if x < 20 else "b0")
+	# --- papéis pregados (amarelados), uns rasgados
+	var papers := [[14, 22, 11, 13, "cream", 0], [27, 21, 12, 10, "white", 1], [41, 23, 9, 12, "cream", 2],
+		[14, 39, 10, 11, "white", 3], [26, 35, 13, 14, "cream", 4], [41, 40, 9, 9, "cream", 5]]
+	for pp in papers:
+		var x0: int = pp[0]
+		var y0: int = pp[1]
+		var pw: int = pp[2]
+		var ph: int = pp[3]
+		var kind: int = pp[5]
+		for y in ph:
+			for x in pw:
+				var xx := x0 + x
+				var yy := y0 + y
+				# rasgado: borda de baixo serrilhada nos papéis 1 e 5
+				if (kind == 1 or kind == 5) and y >= ph - 3 and hsh(x, kind, 84) * 3.0 < float(y - (ph - 3)):
+					continue
+				# papel 3 pendurado por 1 prego: torto (desloca 1 px por 4 linhas)
+				if kind == 3:
+					xx += y / 4
+				var c: String = pp[4]
+				if x == pw - 1 or y == ph - 1:
+					c = "g3"
+				P(im, xx, yy, c)
+		# rabiscos e o que cada um tem
+		match kind:
 			0:
-				for ly in [pp[1] + 3, pp[1] + 5, pp[1] + 7]:
-					L.R(im, pp[0] + 2, ly, pp[2] - 4 - (ly % 3), 1, "g1")
+				L.R(im, x0 + 2, y0 + 2, pw - 4, 1, "r1")
+				for ly in [y0 + 5, y0 + 7, y0 + 9]:
+					L.R(im, x0 + 2, ly, pw - 4 - (ly % 3), 1, "g1")
 			1:
-				# a escadaria rabiscada com 900
-				for k in 3:
-					L.R(im, pp[0] + 1 + k * 2, pp[1] + 8 - k * 2, 2, 1, "d2")
-					L.R(im, pp[0] + 3 + k * 2, pp[1] + 6 - k * 2, 1, 2, "d2")
-				P(im, pp[0] + 2, pp[1] + 3, "r1")
-				P(im, pp[0] + 3, pp[1] + 3, "r1")
+				for ly in [y0 + 2, y0 + 4]:
+					L.R(im, x0 + 2, ly, pw - 4, 1, "g1")
 			2:
-				L.R(im, pp[0] + 2, pp[1] + 3, pp[2] - 4, 1, "r1")
-				L.R(im, pp[0] + 2, pp[1] + 5, pp[2] - 5, 1, "g1")
+				# o R da escola em miniatura
+				for p in [[3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [4, 3], [5, 4], [4, 5], [5, 6], [5, 7]]:
+					P(im, x0 + p[0], y0 + p[1], "b1")
+				L.R(im, x0 + 2, y0 + 9, pw - 4, 1, "g1")
 			3:
-				# papel de tirinhas para arrancar (2 já foram)
-				L.R(im, pp[0] + 2, pp[1] + 2, pp[2] - 4, 1, "g1")
-				for k in 5:
-					var tx: int = pp[0] + 1 + k * 2
-					if k == 1 or k == 3:
-						L.R(im, tx, pp[1] + 5, 1, 4, "br1")
-					else:
-						L.R(im, tx, pp[1] + 5, 1, 4, pp[4])
-						P(im, tx, pp[1] + 6, "g1")
-					P(im, tx + 1, pp[1] + 5, "g2")
+				for ly in [2, 4, 6]:
+					L.R(im, x0 + 2 + ly / 4, y0 + ly, pw - 5, 1, "g1")
 			4:
-				for ly in [pp[1] + 2, pp[1] + 4, pp[1] + 6]:
-					L.R(im, pp[0] + 2, ly, pp[2] - 3 - (ly % 4), 1, "g1")
-		P(im, pp[0] + pp[2] / 2, pp[1], pp[5])
-		P(im, pp[0] + pp[2] / 2, pp[1] + 1, "ink")
-	# canto dobrado no papel branco de cima
-	P(im, 24, 4, "g3")
-	P(im, 24, 5, "g3")
-	P(im, 23, 4, "br1")
-	# prego no meio de cima com o barbante de pendurar (vai até o prego da pedra, acima)
-	P(im, w / 2, 0, "st3")
-	P(im, w / 2, 1, "st0")
+				# papel de tirinhas para arrancar (3 já foram)
+				L.R(im, x0 + 2, y0 + 2, pw - 4, 1, "g1")
+				L.R(im, x0 + 2, y0 + 4, pw - 6, 1, "g1")
+				for k in 6:
+					var tx := x0 + 1 + k * 2
+					if k == 1 or k == 2 or k == 4:
+						L.R(im, tx, y0 + 8, 1, 6, "br1")
+					else:
+						P(im, tx + 1, y0 + 9, "g2")
+			5:
+				L.R(im, x0 + 2, y0 + 2, pw - 4, 1, "g1")
+		# prego(s)
+		P(im, x0 + pw / 2, y0, "st3")
+		if kind != 3:
+			P(im, x0 + 1, y0 + 1, "st2")
+	# restos de papel arrancado (só o pedaço preso no prego)
+	for p in [[46, 50], [21, 54]]:
+		P(im, p[0], p[1], "st3")
+		L.R(im, p[0] - 1, p[1] + 1, 3, 2, "cream")
+		P(im, p[0], p[1] + 3, "g3")
+	# barbante cruzando de um prego a outro, com um papelzinho pendurado
+	for i in 15:
+		var x := 26 + i
+		var y := 52 + int(sin(i / 14.0 * PI) * 3.0)
+		P(im, x, y, "g3")
+	L.R(im, 32, 55, 4, 5, "white")
+	P(im, 33, 57, "g1")
+	# --- telhadinho: tábuas inclinadas, beiral grosso, pintura descascando, musgo em cima
+	for x in w:
+		var top := 2 + int(absf(x - w / 2.0) / 9.0)   # cumeeira no meio, cai para os lados
+		for y in range(top, 13):
+			var c := "br1"
+			if y == 12 or y == 11:
+				c = "br0" if y == 12 else "br1"   # beiral grosso
+			elif (x + 1) % 6 == 0:
+				c = "br0"                          # juntas das tábuas
+			else:
+				# pintura azul descascando
+				c = "b1" if hsh(x / 2, y / 2, 85) > 0.42 else ("br2" if hsh(x, y, 86) > 0.5 else "br1")
+				if y == top:
+					c = "b2" if c == "b1" else "br3"
+			P(im, x, y, c)
+		# musgo e capim no alto do telhado
+		if hsh(x, 0, 87) > 0.45:
+			P(im, x, top, "gr1" if hsh(x, 1, 87) > 0.4 else "gr2")
+			if hsh(x, 2, 87) > 0.7:
+				P(im, x, top - 1, "gr1")
+		if hsh(x, 3, 87) > 0.8 and x % 6 != 5:
+			P(im, x, top + 1, "gr0")
+	# sombra do beiral no painel
+	for x in range(9, 55):
+		if x % 2 == 0:
+			P(im, x, 17, "br1")
+	# --- lampião pendurado na ponta direita do beiral
+	P(im, BOARD_LAMP.x, 13, "d1")
+	P(im, BOARD_LAMP.x, 14, "d1")
+	L.R(im, BOARD_LAMP.x - 2, 15, 5, 1, "st0")
+	L.R(im, BOARD_LAMP.x - 2, 16, 5, 6, "st0")
+	L.R(im, BOARD_LAMP.x - 1, 17, 3, 4, "y1" if lit else "st2")
+	if lit:
+		P(im, BOARD_LAMP.x, 18, "y2")
+		P(im, BOARD_LAMP.x, 19, "y2")
+	else:
+		P(im, BOARD_LAMP.x - 1, 17, "white")
+	L.R(im, BOARD_LAMP.x - 2, 22, 5, 1, "br2")
+	# --- capim no pé dos postes e entre eles
+	for i in 40:
+		var x := int(hsh(i, 1, 88) * w)
+		var near := absf(x - 8) < 7 or absf(x - 56) < 7
+		if not near and hsh(i, 2, 88) > 0.4:
+			continue
+		var hh := 2 + int(hsh(i, 3, 88) * 5)
+		for k in hh:
+			P(im, x, 81 - k, "gr1" if k < hh - 1 else "gr2")
+		if hsh(i, 4, 88) > 0.85:
+			P(im, x, 81 - hh, ["y1", "white", "r3"][i % 3])
 	return im
 
+## a mesma peça numa hora: troca de cor na paleta (como o terraço) e o lampião aceso quando a hora tem lampião
+func board_for_hour(h: String) -> Array:
+	T.set_hour(h)
+	var HR: Dictionary = T.HR
+	var lit: bool = HR.lamps
+	var base := board_base(lit)
+	var dark: int = HR.dark
+	for y in base.get_height():
+		for x in base.get_width():
+			var c := base.get_pixel(x, y)
+			if c.a == 0.0:
+				continue
+			var ll := 0
+			if lit:
+				var d := Vector2(x - BOARD_LAMP.x, (y - 19) * 1.2).length()
+				var v := clampf((30.0 - d) / 12.0, 0.0, 2.0) if dark > 0 else clampf((14.0 - d) / 14.0 * 1.4, 0.0, 1.0)
+				var b := int(floor(v))
+				ll = b + (1 if v - b > (L.BAYER[y % 4][x % 4] + 0.5) / 16.0 else 0)
+			var lvl := dark - ll
+			# o lampião e a chama nunca escurecem
+			if Vector2i(x, y).distance_to(Vector2i(BOARD_LAMP.x, 19)) < 3.5:
+				lvl = 0
+			if lvl != 0:
+				base.set_pixel(x, y, T.night(c, lvl))
+	var outl = L.outlined(base)           # 66x86
+	var normal: Image = L.blank(BOARD_W + 4, BOARD_H + 4)
+	blend(normal, outl, 1, 1)
+	var hover: Image = L.blank(BOARD_W + 4, BOARD_H + 4)
+	blend(hover, L.outlined(outl, "y1"), 0, 0)
+	return [normal, hover]
+
 func make_notice_board() -> void:
-	var base := notice_board()
-	var W2 := base.get_width() + 2
-	var H2 := base.get_height() + 2
-	var normal: Image = L.blank(W2, H2)
-	blend(normal, L.outlined(base), 0, 0)
-	# destaque do hover: contorno de 1 px amarelo por fora do ink + a moldura clareia 1 degrau
-	var hover: Image = L.blank(W2, H2)
-	var lit := base.duplicate()
-	for y in lit.get_height():
-		for x in lit.get_width():
-			var c = lit.get_pixel(x, y)
-			if c.a > 0.0 and (x <= 2 or y <= 2 or x >= lit.get_width() - 3 or y >= lit.get_height() - 3):
-				lit.set_pixel(x, y, L.shade(c, 1))
-	blend(hover, L.outlined(lit, "y1"), 0, 0)
-	F["temple_notice_board"] = [normal, hover]
-	META["temple_notice_board"] = {"rel": "temple/temple_notice_board.png", "frame_size": [W2, H2], "frames": 2, "fps": 0.0,
-		"pivot": [0, 0], "pos": [BOARD_POS.x, BOARD_POS.y], "click_rect": [BOARD_POS.x, BOARD_POS.y, W2, H2],
-		"anim": {"normal": [0], "hover": [1]}, "layer": "wall", "z": -45, "replaces": "wall_mural (no templo não há mural)",
-		"note": "Fase 9c1: QUADRO DE AVISOS de madeira da reforma (42x32): tábuas escuras numa moldura de ripas novas, 5 papéis presos com tachinhas coloridas (lista, a escadaria rabiscada com 900, papel de tirinhas com 2 arrancadas), prego e barbante. Pendurado na ruína, à esquerda do arco, acima dos recortes do beco (3,92). Quadro 0 = normal, 1 = hover (contorno amarelo e moldura 1 degrau mais clara). Clique abre o pop-up (UI/UX + Roteirista)."}
-	if not NO_ASSETS:
-		strip([normal, hover]).save_png(R + "assets/sprites/temple/temple_notice_board.png")
+	T = load(R + "tools/art/templo_lib.gd").new()
+	T.setup(R)
+	var spr_pivot := BOARD_PIVOT + Vector2i(2, 2)   # +1 do contorno, +1 da folga do hover
+	var top_left := BOARD_FEET - spr_pivot
+	for h in T.ORDER:
+		var fr := board_for_hour(h)
+		var id = "temple_notice_board_" + h
+		F[id] = fr
+		META[id] = {"rel": "temple/" + id + ".png", "frame_size": [fr[0].get_width(), fr[0].get_height()], "frames": 2, "fps": 0.0,
+			"pivot": [spr_pivot.x, spr_pivot.y], "pos": [BOARD_FEET.x, BOARD_FEET.y], "top_left": [top_left.x, top_left.y],
+			"sort_y": BOARD_FEET.y, "click_rect": [top_left.x + 2, top_left.y + 2, BOARD_W, BOARD_H],
+			"anim": {"normal": [0], "hover": [1]}, "layer": "aparelho", "hour": h, "lamp_lit": T.HR.lamps,
+			"replaces": "wall_mural (no templo não há mural; peça nova, clicável)",
+			"note": "Fase 9c1: QUADRO DE AVISOS em pé (desenho 64x84 num sprite 68x88): 2 postes grossos, telhadinho de tábuas com a pintura azul da escola descascando e musgo, moldura, painel de tábuas com papéis pregados (rasgados, um torto num prego só, um de tirinhas, restos arrancados, barbante), lampião no beiral (aceso em dawn/sunset/night) e capim no pé. Hora %s. pos = pés (pivô) no canto da frente à esquerda; entra na ordem da gente por sort_y. Quadro 0 normal, 1 hover (contorno amarelo). Clique abre o pop-up." % h}
+		if not NO_ASSETS:
+			strip(fr).save_png(R + "assets/sprites/temple/" + id + ".png")
+	if not NO_ASSETS and FileAccess.file_exists(R + "assets/sprites/temple/temple_notice_board.png"):
+		DirAccess.remove_absolute(R + "assets/sprites/temple/temple_notice_board.png")   # versão pequena na ruína (descartada)
+
 
 # ================================================================== fundo do menu principal no templo
 func make_menu_bg() -> void:
@@ -410,15 +548,15 @@ func tile_x(dst: Image, src: Image, x0: int, y: int, w: int) -> void:
 
 func make_board() -> void:
 	var BW := 1312
-	var b: Image = L.blank(BW, 2200)
-	L.R(b, 0, 0, BW, 2200, "ink")
+	var b: Image = L.blank(BW, 2600)
+	L.R(b, 0, 0, BW, 2600, "ink")
 	L.text(b, "FASE 9C1 - PEÇAS DO TEMPLO (NO LUGAR DOS DUBLÊS)", 16, 10, "y1", 2, "d1")
 	label(b, "À ESQUERDA DE CADA PAR: O QUE ERA. À DIREITA: A VERSÃO DO TEMPLO. AMPLIADO 4X (PLACA E QUADRO 3X).", 16, 32, "cream")
 	var x := 16
 	var y := 52
 	var rowh := 0
 	var order := ["icon_location_temple", "icon_region_temple", "icon_move_temple", "icon_move_temple_9", "ui_move_card_temple",
-		"ui_move_card_temple_ready", "ui_move_card_temple_dim", "icon_climbers", "ui_badge_temple_zoom", "temple_notice_board"]
+		"ui_move_card_temple_ready", "ui_move_card_temple_dim", "icon_climbers", "ui_badge_temple_zoom"]
 	for id in order:
 		if not META.has(id):
 			continue
@@ -448,19 +586,32 @@ func make_board() -> void:
 		rowh = maxi(rowh, fr[0].get_height() * k + 12)
 		x += need + 14
 	y += rowh + 40
-	# 1) o quadro de avisos na cena (tarde), normal e com o mouse em cima
-	T.set_hour("afternoon")
-	T.build_layers()
-	var sc: Image = T.compose(0, true, false)
-	var sc2: Image = sc.duplicate()
-	blend(sc, F["temple_notice_board"][0], BOARD_POS.x, BOARD_POS.y)
-	blend(sc2, F["temple_notice_board"][1], BOARD_POS.x, BOARD_POS.y)
-	label(b, "QUADRO DE AVISOS NA RUÍNA, À ESQUERDA DO ARCO (2,54; 42X32). ESQUERDA: NORMAL. DIREITA: HOVER (RECORTE 3X).", 16, y, "y1")
-	blend(b, sc, 16, y + 14)
-	var cr := Rect2i(0, 40, 90, 110)
-	blend(b, scaled(sc.get_region(cr), 3), 672, y + 14)
-	blend(b, scaled(sc2.get_region(cr), 3), 672 + 280, y + 14)
-	y += 14 + 360 + 20
+	# 1) o quadro de avisos na cena: tarde e noite (com gente para escala), e o recorte 3x com o hover
+	var tl: Array = META["temple_notice_board_afternoon"].top_left
+	label(b, "QUADRO DE AVISOS EM PÉ NO CANTO DA FRENTE À ESQUERDA (PÉS EM %d,%d; SORT_Y %d). TARDE E NOITE." % [BOARD_FEET.x, BOARD_FEET.y, BOARD_FEET.y], 16, y, "y1")
+	var hi := 0
+	for h in ["afternoon", "night"]:
+		T.set_hour(h)
+		T.build_layers()
+		var sc: Image = T.compose(0, true, false)
+		var sc2: Image = sc.duplicate()
+		blend(sc, F["temple_notice_board_" + h][0], int(tl[0]), int(tl[1]))
+		blend(sc2, F["temple_notice_board_" + h][1], int(tl[0]), int(tl[1]))
+		blend(b, sc, 16 + hi * 656, y + 14)
+		var cr := Rect2i(0, 230, 110, 100)
+		blend(b, scaled(sc.get_region(cr), 3), 16 + hi * 656, y + 14 + 366)
+		blend(b, scaled(sc2.get_region(cr), 3), 16 + hi * 656 + 336, y + 14 + 366)
+		hi += 1
+	label(b, "RECORTES 3X: NORMAL E HOVER (QUADRO 1, CONTORNO AMARELO).", 16, y + 14 + 366 + 304, "g3")
+	y += 14 + 366 + 320 + 10
+	# as 6 horas lado a lado (2x)
+	label(b, "AS 6 HORAS (temple_notice_board_<hora>), 2X; O LAMPIÃO ACENDE EM DAWN, SUNSET E NIGHT.", 16, y, "y1")
+	var hx := 16
+	for h in T.ORDER:
+		blend(b, scaled(F["temple_notice_board_" + h][0], 2), hx, y + 14)
+		label(b, h, hx, y + 14 + 180, "g3")
+		hx += 150
+	y += 14 + 180 + 24
 	# 2) o menu principal com o fundo do templo
 	var mn: Image = F["menu_parede_templo"][0].duplicate()
 	var faixa := menu_img("menu_faixa_moldura")
