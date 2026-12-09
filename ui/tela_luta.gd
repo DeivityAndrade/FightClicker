@@ -68,6 +68,9 @@ var _ultimo_publico := -10.0
 var _t := 0.0
 var _opp_id := ""
 var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena do beco; nada vai para a carreira)
+var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
+var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
+var _ult_atravessou := -10.0
 var _ringue := false  # 8b3: a noite é o Ringue da Lua (`night == "ringue"`; também conta como `_alley`): arena do telhado, entrada com transformação
 var _mm_ativo := false  # 8b4: o "momento" do campeão (a luz apaga, as correntes descem, ele volta mais perto); só visual
 var _mm_id := 0
@@ -227,6 +230,12 @@ func _montar(opp_id: String) -> void:
 	_opp_id = opp_id
 	_balao.fechar_agora(false)
 	_opp_pass = luta.get("opp_passive", {}) if luta.get("opp_passive", {}) is Dictionary else {}
+	if _mundo_noite and luta.get("signal", {}) is Dictionary:  # 10a: os textos dos sinais vêm em `luta.signal` (já traduzidos)
+		var sg: Dictionary = luta.signal
+		_opp_pass = _opp_pass.duplicate()
+		_opp_pass["block_text"] = str(sg.get("block_text", _opp_pass.get("block_text", "")))
+		_opp_pass["guard_closed_text"] = str(sg.get("guard_text", _opp_pass.get("guard_closed_text", "")))
+		_opp_pass["guard_open_text"] = str(sg.get("guard_open_text", _opp_pass.get("guard_open_text", "")))
 	_opp_icone = null
 	_opp_sinais.clear()
 	_tween_sinais.clear()
@@ -318,6 +327,8 @@ func _montar(opp_id: String) -> void:
 	_l.append(_novo_lutador(1, pos_o, _escala_opp))
 	_montar_telao(lay)
 	_montar_banquinho()  # 9b
+	if _mn != null:
+		_mn.montar()  # 10a
 
 	for nome in ["fx_fight_hit", "fx_fight_crit", "fx_whoosh", "fx_block", "fx_dust_fall", "fx_guard_clink"]:
 		if UiTema.sprite(nome).is_empty():
@@ -461,7 +472,7 @@ func _montar_letreiros_2() -> void:
 ## Nome do ícone 9x9 da passiva dele (aberta = a chapa aberta do Blindado depois dos 5,33 s).
 ## 8b4: o adversário tem a guarda do 1º round (o Blindado; o Açougueiro soma essa guarda com as travas do Campeão).
 func _guarda_do_adv() -> bool:
-	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro", "adv_legend_read"]
+	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro", "adv_legend_read", "adv_brilho"]
 
 
 func _icone_passiva_adv(aberta: bool) -> String:
@@ -642,9 +653,9 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	ret.flip_h = true
 	if _alley and not _bandido_conhecido():
 		var sil := str(info_o.get("portrait_silhouette", ""))
-		if _ringue:
+		if _ringue or _mundo_noite:
 			sil = str(_arte_noite.get("silhouette", sil))
-		if (bool(luta.get("boss", false)) or _ringue) and sil != "" and not UiTema.sprite(sil).is_empty():
+		if (bool(luta.get("boss", false)) or _ringue or _mundo_noite) and sil != "" and not UiTema.sprite(sil).is_empty():
 			ret.texture = UiTema.textura(sil)  # 2a2: o chefe é a silhueta feita à mão até vencer
 		else:
 			ret.modulate = UiTema.INK  # silhueta, igual à prévia: ele ainda não tem ficha
@@ -688,6 +699,11 @@ func _bandido_conhecido() -> bool:
 	var id := str(luta.get("bandit", ""))
 	var conhecido := false
 	var premio: Dictionary = luta.get("night_prize", {})
+	if _mundo_noite:  # 10a: a ficha da chave mundial também nasce ao LUTAR
+		for f in GameState.dossie_mundo():
+			if str(f.get("fighter", "")) == str(luta.get("fighter", "")):
+				conhecido = bool(f.get("known", false))
+		return conhecido and not bool(premio.get("dossier_new", false))
 	if _ringue:  # 8b3: a ficha do Ringue nasce ao LUTAR; antes da 1ª vitória ele é silhueta e "O HOMEM DE ..."
 		for f in GameState.dossie_ringue():
 			if str(f.get("fighter", "")) == str(luta.get("fighter", "")):
@@ -706,6 +722,12 @@ func _bandido_conhecido() -> bool:
 
 ## Noite de briga: o que o HUD mostra do bandido (o apelido e o perfil; o nome verdadeiro só vem com a vitória, no Dossiê).
 func _dados_bandido() -> Dictionary:
+	if _mundo_noite:  # 10a: apelido depois de vencer; antes, o anônimo (O HOMEM DA CARTOLA / O VELHO DE LUVA DE TIRA)
+		for b in (GameState.ronda_cfg.noites.get("world", {}).get("fighters", []) as Array):
+			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
+				var nome_w := UiTema.txt(str(b.nickname), "???") if _bandido_conhecido() else UiTema.txt(str(b.anon), UiTema.txt(str(b.nickname), "???"))
+				return {"name": nome_w, "profile": str(b.profile)}
+		return {"name": UiTema.txt("fighter_name_hidden", "???"), "profile": ""}
 	if _ringue:  # 8b3: apelido depois de vencer; antes, o anônimo (O HOMEM DO CRACHÁ / O HOMEM DE CAPA)
 		for b in (GameState.ronda_cfg.noites.get("ringue", {}).get("fighters", []) as Array):
 			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
@@ -851,8 +873,10 @@ func iniciar(dados: Dictionary) -> void:
 	CapuzViseira.esquecer()  # 8b4: o capuz de viseira (liga/desliga) vale desde o primeiro quadro
 	luta = dados
 	finalizada = false
-	_alley = str(dados.get("night", "")) in ["alley", "ringue"]
+	_alley = str(dados.get("night", "")) in ["alley", "ringue", "world"]
 	_ringue = str(dados.get("night", "")) == "ringue"
+	_mundo_noite = str(dados.get("night", "")) == "world"  # 10a
+	_mn = LutaMundo.new(self) if _mundo_noite else null
 	_rg_ov = null
 	_rg_fase = ""
 	_arte_noite = dados.get("art", {}) if _alley and dados.get("art", {}) is Dictionary else {}
@@ -922,6 +946,8 @@ func _agendar_tudo() -> void:
 	_combo = 0
 	_agendar_apagao()
 	_agendar_momento()
+	if _mn != null:
+		_mn.agendar()  # 10a: o lençol do Magno
 	# Abertura: "1º ROUND", depois "LUTEM!" com o sino.
 	_cue(-intro + 0.05, func() -> void:
 		_texto_banner(UiTema.txt("fight_round", "{n}º ROUND", {"n": 1}), UiTema.WHITE, 2)
@@ -945,7 +971,8 @@ func _agendar_tudo() -> void:
 	# 8a1: o Blindado fecha a guarda (sinal GUARDA FECHADA logo depois do LUTEM!) e abre aos 5,33 s (A GUARDA ABRIU).
 	var guarda_ate := float(_opp_pass.get("guard_until", 0.0))
 	if guarda_ate > 0.0:
-		_cue(0.25, func() -> void: _sinal_adversario("closed"))
+		if str(_opp_pass.get("id", "")) != "adv_brilho":  # o Nonato avisa a cada acerto na guarda (ATRAVESSOU), não no começo
+			_cue(0.25, func() -> void: _sinal_adversario("closed"))
 		if guarda_ate < fim_real - 0.3:
 			_cue(guarda_ate, func() -> void: _abrir_guarda())
 
@@ -1303,6 +1330,8 @@ func _agendar_evento(e: Dictionary) -> void:
 		_bloqueio_ate = t - antes + 0.45
 	# O golpe sai `hit_frame / fps` antes: o contato cai exatamente em `t`.
 	_cue(t - antes, func() -> void: _tocar(quem, anim))
+	if _mn != null and alvo == 1 and bool(e.get("opp_block", false)):
+		_mn.avisar(t)  # 10a: a cartola do Magno treme 1 s antes do SUMIU!
 	if str(e.kind) == "takedown":
 		var fall_len := 0.0
 		var sf := UiTema.sprite(_nome(alvo, reacao))
@@ -1457,6 +1486,8 @@ func _repouso(i: int) -> void:
 ## Pose de repouso em pé. Muay Thai (7b1): o jogador fica na guarda tailandesa (mt_idle) e o adversário manca com 2 marcas
 ## (limp) ou 3 (limp_heavy; sem ela, limp). Sem a folha nova, o idle de sempre.
 func _idle_da_arte(i: int) -> String:
+	if i == 1 and _guarda_fechada and str(_opp_pass.get("id", "")) == "adv_brilho":
+		return "glow" if _existe_anim(1, "glow") else "idle"  # 10a: o Nonato brilha enquanto a guarda vale
 	if i == 1 and _guarda_fechada and _existe_anim(1, "guard"):
 		return "guard"  # 8a1: o Blindado no 1º round: guarda fechada no lugar do idle
 	if _passiva == "counter_punch" and i == 0 and _existe_anim(0, "block"):
@@ -1546,6 +1577,9 @@ func _acertou(e: Dictionary) -> void:
 		_tocar_fx("fx_guard_clink", contato, quem == 1)  # o golpe bate na guarda: faísca de aço no lugar do impacto
 		if tipo == "crit":
 			_tocar_fx("fx_fight_crit", contato, quem == 1)
+		if _mn != null and _clock - _ult_atravessou > 0.9:
+			_ult_atravessou = _clock
+			_sinal_adversario("closed")  # 10a: ATRAVESSOU (o Nonato, no brilho)
 	else:
 		_tocar_fx("fx_fight_hit", contato, quem == 1)
 		if tipo == "crit":
@@ -2177,6 +2211,8 @@ func _sinal_pequeno(chave: String) -> void:
 func _sinal_adversario(chave: String, trava: String = "") -> void:
 	if _pre != "" or _outro != 0:
 		return
+	if _mn != null and _mn.sinal(chave):
+		return
 	if trava != "" and _opp_sinais.has("block:" + trava):
 		chave = "block:" + trava  # 8b1: o sinal do jeito que a trava segurou
 	var sp: Sprite2D = _opp_sinais.get(chave)
@@ -2221,7 +2257,10 @@ func _abrir_guarda() -> void:
 		return
 	_guarda_fechada = false
 	if str(_l[1].estado) == "idle":
-		_repouso(1)
+		if str(_opp_pass.get("id", "")) == "adv_brilho" and _existe_anim(1, "glow_off"):
+			_tocar(1, "glow_off")  # 10a: o brilho apaga e ele volta ao idle
+		else:
+			_repouso(1)
 	var aberto := _icone_passiva_adv(true)
 	if _opp_icone != null and aberto != "" and not UiTema.sprite(aberto).is_empty():
 		_opp_icone.texture = UiTema.textura(aberto)
@@ -2282,6 +2321,8 @@ func _info_entrada() -> Dictionary:
 func _iniciar_pre(dados: Dictionary) -> void:
 	if _bm_ativo() and not pular_entrada:  # 9b: o campeão mundial tem entrada própria (a do jogador não entra: já cheia o bastante)
 		_iniciar_bento(dados)
+		return
+	if _mn != null and _mn.entrada(dados):  # 10a: a entrada da chave mundial (letreiro + folha; Nonato: o ginásio acende)
 		return
 	if _ringue and float(dados.get("entrance_s", 0.0)) > 0.0 and str(dados.get("entrance_banner", "")) != "" and not pular_entrada:
 		_iniciar_entrada_ringue(dados)
@@ -2487,6 +2528,9 @@ func _pular_entrada_ringue() -> void:
 
 
 func _passo_pre(delta: float) -> void:
+	if _pre == "mundo":
+		_mn.passo(delta)
+		return
 	if _pre == "bento":
 		_passo_bento(delta)
 		return
@@ -3195,6 +3239,8 @@ func _clique_geral() -> void:
 		_pular_momento()
 	elif _pre == "bento":
 		_finalizar_bento()
+	elif _pre == "mundo":
+		_mn.terminar()
 	elif _pre == "ringue":
 		_pular_entrada_ringue()
 	elif _pre == "letreiro":
@@ -3234,6 +3280,8 @@ func _tick_esc(delta: float) -> void:
 	if _esc_t >= alvo:
 		_esc_segurando = false
 		_esc_t = 0.0
+		if _pre == "mundo":
+			_mn.terminar()
 		if _pre == "ringue":
 			_pular_entrada_ringue()
 		if _pre == "letreiro":
@@ -3363,6 +3411,8 @@ func _process(delta: float) -> void:
 		UiTema.aplicar_visual_disc(_l[0].spr)  # Fase 6b1: o visual escolhido do discípulo
 	_t += delta
 	_tick_esc(delta)
+	if _mn != null:
+		_mn.passo_arena(delta)
 	if _pre != "":
 		# 8a1: entrada no ringue / apresentação do James: o relógio da luta espera (a tela segue viva: barras, números, tremida).
 		_passo_pre(delta)
@@ -3432,7 +3482,7 @@ func _finalizar() -> void:
 	_mostrar_pular(false)
 	if _alley:
 		# Noite de briga: o resultado já foi gravado no LUTAR (GameState.briga_lutar); a carreira não sabe da luta.
-		terminou.emit({"night": "ringue" if _ringue else "alley", "win": bool(luta.result.get("win", false)), "prize": luta.get("night_prize", {})})
+		terminou.emit({"night": "world" if _mundo_noite else ("ringue" if _ringue else "alley"), "win": bool(luta.result.get("win", false)), "prize": luta.get("night_prize", {})})
 		return
 	var resumo := GameState.concluir_luta()  # aplica o resultado UMA vez e salva
 	terminou.emit(resumo)

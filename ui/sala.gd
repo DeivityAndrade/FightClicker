@@ -2142,6 +2142,9 @@ func _atualizar_capuz() -> void:
 	var c: Dictionary = GameState.capuz_info() if not ("wall_objects" in _cena_oculta) else {}
 	var spot: Array = c.get("spot", [])
 	var nome := UiTema.com_local("hood_on_nail")
+	var info_c = UiTema.manifest().get("layout", {}).get(str(c.get("spot_name", "")) + "_info", {})
+	if str(c.get("spot_name", "")) in ["elite_hood_spot", "temple_hood_spot"] and info_c is Dictionary and not UiTema.sprite(str((info_c as Dictionary).get("sprite", ""))).is_empty():
+		nome = str((info_c as Dictionary).get("sprite", ""))  # 10a: o prego do complexo e do templo (chave mundial) usa o capuz da parede da academia
 	if c.is_empty() or spot.size() != 2 or UiTema.sprite(nome).is_empty():
 		_capuz.visible = false
 		_capuz_rect = Rect2()

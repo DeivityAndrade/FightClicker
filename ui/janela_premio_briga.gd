@@ -6,7 +6,19 @@ extends JanelaPremioRonda
 ## Ronda 2a2 (o chefe, `boss`): na vitória vêm também o capacete (normal e/ou o raro aceso), o título da imprensa e o cartaz no menu.
 
 
+## 10a: a noite da chave mundial (o prêmio traz `world`).
+func _mundo() -> bool:
+	return str(_premio.get("night", "")) == "world"
+
+
+## 10a: 1ª vitória sobre um degrau da chave (a janela diz DEGRAU VENCIDO e a linha do degrau; nas repetições vale a de BRIGA GANHA).
+func _degrau_novo() -> bool:
+	return _mundo() and bool(_premio.get("win", false)) and int(_premio.get("step_won", 0)) > 0
+
+
 func _titulo_da_janela(_sobe: bool) -> String:
+	if _degrau_novo():
+		return UiTema.txt("world_win_title", "DEGRAU VENCIDO").to_upper()
 	if str(_premio.get("night", "")) == "ringue" and bool(_premio.get("win", false)):
 		return str(_premio.get("title", _premio.get("win_title", UiTema.txt("ringue_win_title", "DEGRAU VENCIDO")))).to_upper()
 	return str(_premio.get("title", UiTema.txt("alley_prize_title", "BRIGA GANHA"))).to_upper()
@@ -26,6 +38,12 @@ func _linhas(sobe: bool) -> Array:
 			r.append({"h": 9.0 * float(n) + 7.0, "f": func(y: float) -> void: _texto(sube, UiTema.Y1, y, n)})
 	if venceu:
 		var linha := str(p.get("line", "")).to_upper()
+		if _degrau_novo():
+			var ultimo := 0
+			for f in GameState.dossie_mundo():
+				if not bool(f.get("hidden", false)):
+					ultimo = maxi(ultimo, int(f.get("step", 0)))
+			linha = UiTema.txt("world_win_line_final" if int(p.get("step_won", 0)) >= ultimo else "world_win_line", "").to_upper()
 		if linha != "":
 			var n2 := _linhas_de(linha)
 			r.append({"h": 9.0 * float(n2) + 7.0, "f": func(y: float) -> void: _texto(linha, UiTema.G3, y, n2)})
@@ -62,8 +80,41 @@ func _linhas(sobe: bool) -> Array:
 			r.append({"h": 9.0 * float(n4) + 8.0, "f": func(y: float) -> void: _texto(sub, UiTema.G3, y, n4)})
 		if bool(p.get("revenge", false)):
 			r.append({"h": 22.0, "f": func(y: float) -> void: _carimbo_revanche(y)})
+	if _mundo():
+		r.append_array(_linhas_mundo(venceu))
 	r.append({"h": 32.0, "f": func(y: float) -> void: _bolinhas(y, nivel, sobe)})
 	r.append({"h": 40.0, "f": func(y: float) -> void: _botao_voltar(y)})
+	return r
+
+
+## 10a: o que só a chave mundial acrescenta: a pista nova do Capivarão (derrota), a página do álbum (vitória) e a fala dele.
+func _linhas_mundo(venceu: bool) -> Array:
+	var p := _premio
+	var r: Array = []
+	if int(p.get("clue_new", 0)) > 0:
+		var novo := str(p.get("clue_new_line", "")).to_upper()
+		if novo != "":
+			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(novo, UiTema.Y1, y)})
+		var pista := str(p.get("clue_line", "")).to_upper()
+		if pista != "":
+			var np := _linhas_de(pista)
+			r.append({"h": 9.0 * float(np) + 6.0, "f": func(y: float) -> void: _texto(pista, UiTema.G3, y, np)})
+	if venceu:
+		var pagina := ""
+		var cor: Color = UiTema.Y1
+		if str(p.get("comic_rare_new", "")) != "":
+			pagina = UiTema.txt("world_page_rare", "PÁGINA RARA NO ÁLBUM").to_upper()
+			cor = UiTema.Y2
+		elif str(p.get("comic_page_new", "")) != "":
+			pagina = UiTema.txt("world_page_new", "PÁGINA NOVA NO ÁLBUM").to_upper()
+		if pagina != "":
+			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(pagina, cor, y)})
+	var fala := str(p.get("ally_line", "")).to_upper()
+	if fala != "":
+		var nome := UiTema.txt("capi_name", "CAPIVARÃO").to_upper()
+		var nf := _linhas_de(fala)
+		r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(nome, UiTema.Y1, y)})
+		r.append({"h": 9.0 * float(nf) + 6.0, "f": func(y: float) -> void: _texto(fala, UiTema.CREAM, y, nf)})
 	return r
 
 

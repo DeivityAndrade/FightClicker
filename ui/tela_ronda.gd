@@ -97,7 +97,7 @@ static func retangulo(a: Array) -> Rect2:
 func abrir(info_: Dictionary) -> void:
 	CapuzViseira.esquecer()  # 8b4
 	info = info_
-	_alley = str(info_.get("night", "")) in ["alley", "ringue"]  # 8b3: o Ringue é a mesma noite da briga
+	_alley = str(info_.get("night", "")) in ["alley", "ringue", "world"]  # 8b3: o Ringue (e 10a: a chave mundial) é a mesma noite da briga
 	position = Vector2.ZERO
 	size = TELA
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -599,6 +599,14 @@ func _atualizar_hud(e: Dictionary) -> void:
 				sabe = bool(f.get("known", false))
 		if not sabe:
 			nome = UiTema.txt("ringue_occ_%s_anon" % quem.replace("opp_ringue_", ""), nome)
+	elif str(info.get("night", "")) == "world":  # 10a: "MAGNO, COM O COELHO" entrega o nome: antes da 1ª vitória vale a versão anônima
+		var quem_w := str(info.get("fighter", ""))
+		var sabe_w := false
+		for f in GameState.dossie_mundo():
+			if str(f.get("fighter", "")) == quem_w:
+				sabe_w = bool(f.get("known", false))
+		if not sabe_w:
+			nome = UiTema.txt("world_occ_%s_anon" % quem_w.replace("night_", ""), nome)
 	elif _alley and str(info.get("night", "")) == "alley" and not _bandido_conhecido(str(info.get("bandit", ""))):
 		nome = UiTema.txt("alley_occ_%s_anon" % str(info.get("bandit", "")), nome)  # 2a1 B2: sem nome até a 1ª vitória
 	if _rotulo_ocorrencia.text != nome.to_upper():

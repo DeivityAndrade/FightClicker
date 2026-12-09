@@ -1195,7 +1195,63 @@
 		"temple_notice_board_spot": [
 			38,
 			324
-		]
+		],
+		"elite_hood_spot": [
+			520,
+			68
+		],
+		"elite_hood_spot_info": {
+			"location": "elite",
+			"sprite": "hood_on_nail_gym",
+			"anchor": "pivô = cabeça do prego (8,1)",
+			"size": [
+				16,
+				22
+			],
+			"layer": "wall",
+			"z": -44,
+			"frames": {
+				"idle": 0,
+				"hover": 1
+			},
+			"object_text": "hood_hover",
+			"click_rect": [
+				510,
+				67,
+				20,
+				24
+			],
+			"when": "GameState.capuz_visivel() != '' (so com a chave mundial aberta e algo a fazer)",
+			"_nota": "Fase 10a: capuz no COMPLEXO, só para a chave mundial. Parede de concreto entre o recorte do vulto (482..504) e a vitrine de cinturões (x >= 534), abaixo do PICO AZUL. Juntar a hood.spot_by_location ao ligar."
+		},
+		"temple_hood_spot": [
+			477,
+			66
+		],
+		"temple_hood_spot_info": {
+			"location": "temple",
+			"sprite": "hood_on_nail_gym",
+			"anchor": "pivô = cabeça do prego (8,1)",
+			"size": [
+				16,
+				22
+			],
+			"layer": "wall",
+			"z": -44,
+			"frames": {
+				"idle": 0,
+				"hover": 1
+			},
+			"object_text": "hood_hover",
+			"click_rect": [
+				467,
+				65,
+				20,
+				24
+			],
+			"when": "GameState.capuz_visivel() != '' (so com a chave mundial aberta e algo a fazer)",
+			"_nota": "Fase 10a: capuz no TEMPLO, só para a chave mundial. Pilar de pedra da direita do portal, acima do recorte (459,112) e abaixo das bandeirolas. Como o templo é a céu aberto, o capuz no prego do pilar é o mesmo sinal da cidade."
+		}
 	},
 	"by_data_id": {
 		"first_fighter": {
@@ -5041,7 +5097,19 @@
 					"thai_clinch": "ui_banner_opp_slippery"
 				}
 			},
-			"_nota_9b": "Fase 9b: Cadeado, Pião e Maré travam uma arte inteira (sinais da trava de sempre). O Bento fecha a guarda 2 rounds (signal_closed/open) e o sinal do jeito lido sai pela trava que segurou (signals_by_lock)."
+			"_nota_9b": "Fase 9b: Cadeado, Pião e Maré travam uma arte inteira (sinais da trava de sempre). O Bento fecha a guarda 2 rounds (signal_closed/open) e o sinal do jeito lido sai pela trava que segurou (signals_by_lock).",
+			"adv_sumico": {
+				"icon": "adv_sumico",
+				"icon_9": "adv_sumico_9",
+				"note": "Fase 10a: SOME E VOLTA. Sem banner de texto: o sinal SUMIU! e o icone da cartola + o texto da luta (ui/luta_mundo.gd)."
+			},
+			"adv_brilho": {
+				"icon": "adv_brilho",
+				"icon_9": "adv_brilho_9",
+				"icon_open": "adv_brilho_open",
+				"icon_open_9": "adv_brilho_open_9",
+				"note": "Fase 10a: BRILHO. ATRAVESSOU na guarda e O BRILHO APAGOU na abertura: icone + texto da luta (ui/luta_mundo.gd)."
+			}
 		},
 		"opp_james_portrait_frame": {
 			"frame": "ui_portrait_frame_gold",
@@ -6651,6 +6719,179 @@
 			},
 			"move_zoom": "ui_badge_temple_zoom",
 			"note": "Fase 9c1 (UI/UX): local 5, cenario em camadas por hora (templo_sprites.json). Icones, cartao e placa do templo: fase9c1_pecas.json."
+		},
+		"night_w1": {
+			"_nota": "Fase 10a (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários nas ações de luta; as folhas grandes (entrance, transform = o momento, e as do Magno com a cartola subindo) têm quadro e pivô próprios no registro (AnimSprite usa o pivô de cada folha). Poses em tools/art/poses_10a.py e make_sprites_fase10a.gd; corpo em tools/art/viloes10a_lib.gd (amostra aprovada: make_amostra_fase10a.gd).",
+			"actions": {
+				"block": "night_w1_block",
+				"dodge": "night_w1_dodge",
+				"entrance": "night_w1_entrance",
+				"fall": "night_w1_fall",
+				"fall_spin": "night_w1_fall_spin",
+				"ground_bottom_idle": "night_w1_ground_bottom_idle",
+				"ground_hit": "night_w1_ground_hit",
+				"ground_punch": "night_w1_ground_punch",
+				"heavy": "night_w1_heavy",
+				"held_clinch": "night_w1_held_clinch",
+				"hit": "night_w1_hit",
+				"hit_body": "night_w1_hit_body",
+				"hit_clinch": "night_w1_hit_clinch",
+				"hit_head": "night_w1_hit_head",
+				"hit_leg": "night_w1_hit_leg",
+				"hit_spin": "night_w1_hit_spin",
+				"hit_up": "night_w1_hit_up",
+				"idle": "night_w1_idle",
+				"jab": "night_w1_jab",
+				"ko": "night_w1_ko",
+				"ko_back": "night_w1_ko_back",
+				"ko_knees": "night_w1_ko_knees",
+				"limp": "night_w1_limp",
+				"limp_heavy": "night_w1_limp_heavy",
+				"rabbit": "night_w1_rabbit",
+				"signature": "night_w1_vanish",
+				"tap_out": "night_w1_tap_out",
+				"tired": "night_w1_tired",
+				"transform": "night_w1_transform",
+				"vanish": "night_w1_vanish",
+				"victory": "night_w1_victory",
+				"warn": "night_w1_warn"
+			},
+			"color": "p1",
+			"facing": "esquerda",
+			"name_hint": "Magno Sumiço",
+			"portrait": "portrait_night_w1",
+			"portrait_frame": "ui_portrait_frame",
+			"portrait_silhouette": "portrait_night_w1_silhouette",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RAPIDO",
+			"scale": 1.14
+		},
+		"night_w2": {
+			"_nota": "Fase 10a (Artista de Personagens). Mesmo quadro 112x104 e pivô (56,98) dos outros adversários nas ações de luta; as folhas grandes (entrance, transform = o momento, e as do Magno com a cartola subindo) têm quadro e pivô próprios no registro (AnimSprite usa o pivô de cada folha). Poses em tools/art/poses_10a.py e make_sprites_fase10a.gd; corpo em tools/art/viloes10a_lib.gd (amostra aprovada: make_amostra_fase10a.gd).",
+			"actions": {
+				"block": "night_w2_block",
+				"dodge": "night_w2_dodge",
+				"entrance": "night_w2_entrance",
+				"fall": "night_w2_fall",
+				"fall_spin": "night_w2_fall_spin",
+				"glow": "night_w2_glow",
+				"glow_off": "night_w2_glow_off",
+				"ground_bottom_idle": "night_w2_ground_bottom_idle",
+				"ground_hit": "night_w2_ground_hit",
+				"ground_punch": "night_w2_ground_punch",
+				"heavy": "night_w2_heavy",
+				"held_clinch": "night_w2_held_clinch",
+				"hit": "night_w2_hit",
+				"hit_body": "night_w2_hit_body",
+				"hit_clinch": "night_w2_hit_clinch",
+				"hit_head": "night_w2_hit_head",
+				"hit_leg": "night_w2_hit_leg",
+				"hit_spin": "night_w2_hit_spin",
+				"hit_up": "night_w2_hit_up",
+				"idle": "night_w2_idle",
+				"jab": "night_w2_jab",
+				"ko": "night_w2_ko",
+				"ko_back": "night_w2_ko_back",
+				"ko_knees": "night_w2_ko_knees",
+				"limp": "night_w2_limp",
+				"limp_heavy": "night_w2_limp_heavy",
+				"pass_through": "night_w2_pass_through",
+				"signature": "night_w2_pass_through",
+				"tap_out": "night_w2_tap_out",
+				"tired": "night_w2_tired",
+				"transform": "night_w2_transform",
+				"victory": "night_w2_victory"
+			},
+			"color": "b2",
+			"facing": "esquerda",
+			"name_hint": "Seu Nonato",
+			"portrait": "portrait_night_w2",
+			"portrait_frame": "ui_portrait_frame",
+			"portrait_silhouette": "portrait_night_w2_silhouette",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.1
+		},
+		"chave_mundial": {
+			"_nota": "Fase 10a: mapa da chave de 3 degraus (aba CHAVE MUNDIAL do Esconderijo). Mesmo desenho e vagas da ui_ringue_bracket; vencido/trancado reaproveitam as pecas do Ringue.",
+			"bracket": {
+				"sprite": "ui_world_bracket",
+				"size": [
+					300,
+					160
+				],
+				"slots": [
+					[
+						22,
+						98
+					],
+					[
+						132,
+						62
+					],
+					[
+						242,
+						26
+					]
+				],
+				"slot_frame": [
+					36,
+					36
+				],
+				"portrait_offset": [
+					2,
+					2
+				],
+				"name_plate_offset": [
+					-17,
+					39
+				],
+				"name_plate_size": [
+					70,
+					11
+				],
+				"won_overlay": "ui_ringue_slot_won",
+				"won_offset": [
+					-6,
+					0
+				],
+				"lock_overlay": "ui_ringue_slot_lock",
+				"mystery": "ui_world_slot_mystery",
+				"current_overlays": [
+					"ui_world_atual_1",
+					"ui_world_atual_2",
+					"ui_world_atual_3"
+				]
+			},
+			"key_icon": "icon_world_key",
+			"key_icon_9": "icon_world_key_9",
+			"clue_icon_9": "icon_world_clue_9",
+			"clue_empty_9": "icon_world_clue_empty_9",
+			"clue_icon": "icon_world_clue",
+			"clue_empty": "icon_world_clue_empty",
+			"album_icon": "icon_world_album",
+			"album_icon_9": "icon_world_album_9",
+			"bust": "capivarao_bust",
+			"bust_frame": "capivarao_bust_frame",
+			"cover": "comic_world_cover",
+			"page_missing": "comic_page_missing",
+			"steps": [
+				{
+					"portrait": "portrait_night_w1",
+					"portrait_silhouette": "portrait_night_w1_silhouette"
+				},
+				{
+					"portrait": "portrait_night_w2",
+					"portrait_silhouette": "portrait_night_w2_silhouette"
+				},
+				{}
+			]
 		}
 	},
 	"palette_swap_glove": {
@@ -232521,6 +232762,5621 @@
 				2,
 				240
 			]
+		},
+		"night_w1_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_block.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-80
+					],
+					"hand_front": [
+						-13,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-79
+					],
+					"hand_front": [
+						-10,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-80
+					],
+					"hand_front": [
+						-11,
+						-76
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'block' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_dodge.png",
+			"fps": 15.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-67
+					],
+					"hand_front": [
+						-14,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-64
+					],
+					"hand_front": [
+						-9,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-65
+					],
+					"hand_front": [
+						-10,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'dodge' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-14,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-14,
+						-91
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Entrada (letreiro): de pé, reto, a mão de trás nas costas; toca a aba da cartola e ergue 2 px, com o meio sorriso. Loop de 2 quadros. Fase 10a: make_sprites_fase10a.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_fall.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-52
+					],
+					"hand_front": [
+						-23,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-62
+					],
+					"hand_front": [
+						-21,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-68
+					],
+					"hand_front": [
+						7,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						26,
+						-41
+					],
+					"hand_front": [
+						19,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-5
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-11
+					],
+					"hand_front": [
+						6,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-20
+					],
+					"hand_front": [
+						1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-71
+					],
+					"hand_front": [
+						-5,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-50
+					],
+					"hand_front": [
+						0,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						21,
+						-34
+					],
+					"hand_front": [
+						7,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						36,
+						-14
+					],
+					"hand_front": [
+						16,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-9
+					],
+					"hand_front": [
+						18,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-27
+					],
+					"hand_front": [
+						-5,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-26
+					],
+					"hand_front": [
+						-3,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-26
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-25
+					],
+					"hand_front": [
+						-2,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-13,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-15,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-22
+					],
+					"hand_front": [
+						-12,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-39
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_heavy.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-71
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-71
+					],
+					"hand_front": [
+						-14,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-41,
+						-71
+					],
+					"hand_front": [
+						-19,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-38,
+						-71
+					],
+					"hand_front": [
+						-18,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-73
+					],
+					"hand_front": [
+						-21,
+						-67
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-41,
+				-71
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'heavy' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-66
+					],
+					"hand_front": [
+						-16,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-59
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-54
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-54
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-13,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-70
+					],
+					"hand_front": [
+						-8,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-10,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-70
+					],
+					"hand_front": [
+						-17,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'hit' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-48
+					],
+					"hand_front": [
+						-9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-44
+					],
+					"hand_front": [
+						-6,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-44
+					],
+					"hand_front": [
+						-6,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-50
+					],
+					"hand_front": [
+						-10,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-61
+					],
+					"hand_front": [
+						-15,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-65
+					],
+					"hand_front": [
+						-8,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-64
+					],
+					"hand_front": [
+						-5,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-66
+					],
+					"hand_front": [
+						-8,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-68
+					],
+					"hand_front": [
+						-11,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-69
+					],
+					"hand_front": [
+						-14,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-70
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-69
+					],
+					"hand_front": [
+						-7,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-69
+					],
+					"hand_front": [
+						-7,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-69
+					],
+					"hand_front": [
+						-12,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-69
+					],
+					"hand_front": [
+						-13,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-58
+					],
+					"hand_front": [
+						-12,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-71
+					],
+					"hand_front": [
+						-5,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-63
+					],
+					"hand_front": [
+						-6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-69
+					],
+					"hand_front": [
+						-10,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-66
+					],
+					"hand_front": [
+						-6,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-65
+					],
+					"hand_front": [
+						-4,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-68
+					],
+					"hand_front": [
+						-11,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Magno (substitui o idle do rig): reto, na ponta dos pés, queixo erguido, guarda alta e solta; sobe e desce de leve e a cauda da casaca vai atrás.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_jab.png",
+			"fps": 15.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-70
+					],
+					"hand_front": [
+						-14,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-70
+					],
+					"hand_front": [
+						-35,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-70
+					],
+					"hand_front": [
+						-29,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-70
+					],
+					"hand_front": [
+						-19,
+						-67
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-35,
+				-70
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'jab' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ko.png",
+			"fps": 11,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-46
+					],
+					"hand_front": [
+						-7,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-38
+					],
+					"hand_front": [
+						-7,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						40,
+						-54
+					],
+					"hand_front": [
+						9,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'ko' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-72
+					],
+					"hand_front": [
+						-3,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-73
+					],
+					"hand_front": [
+						9,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						33,
+						-62
+					],
+					"hand_front": [
+						26,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-40
+					],
+					"hand_front": [
+						40,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-10
+					],
+					"hand_front": [
+						18,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-46
+					],
+					"hand_front": [
+						-7,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-23
+					],
+					"hand_front": [
+						-7,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-22
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-35,
+						-22
+					],
+					"hand_front": [
+						-40,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-46,
+						-11
+					],
+					"hand_front": [
+						-16,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-46,
+						-10
+					],
+					"hand_front": [
+						-16,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_limp.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-58
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-58
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_rabbit": {
+			"action": "rabbit",
+			"facing": "frente",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_rabbit.png",
+			"fps": 2,
+			"frame_size": [
+				32,
+				56
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "O COELHO do Magno (10a, amostra aprovada: menor que um adulto, sentado de verdade numa cadeira dobrável da beira do ringue). Cinza, orelhas caídas até o ombro, barriga e focinho claros, braços cruzados, pálpebra pesada (tédio de quem já viu o truque), dentinhos e bigodes. Sprite separado com a cadeira e a sombra: pivô (16,52) = o chão no meio da cadeira (pôr na fileira de cadeiras da beira do ringue, ao lado de cadeiras vazias). Loop: parado, parado, pisca devagar, tique na orelha. Ninguém explica o coelho. Fase 10a: make_sprites_fase10a.gd.",
+			"pivot": [
+				16,
+				52
+			]
+		},
+		"night_w1_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						8,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_tired.png",
+			"fps": 6.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Ação 'tired' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_transform.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-10,
+						-90
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. O MOMENTO (moment.sheet, 1 s, só visual): tira a cartola, vira de boca para cima na mão erguida e o LENÇOL estrelado sai em arco para cobrir o ringue (pico 5, segurar enquanto a arena 'muda de lugar'); a fumaça sobe e ele volta à guarda (7 = idle[0] com um resto de fumaça). Fase 10a: make_sprites_fase10a.gd.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_vanish": {
+			"action": "vanish",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_vanish.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-74
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-74
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. SUMIU! (assinatura, opp_block da trava adv_sumico): some de baixo para cima numa nuvem de fumaça com estrelinhas roxas e douradas; no pico (quadro 3) só a cartola fica no ar; volta inteiro na guarda (6 = idle). Fase 10a: make_sprites_fase10a.gd.",
+			"peak_frame": 3,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_victory.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-19,
+						-90
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-49
+					],
+					"hand_front": [
+						-24,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-48
+					],
+					"hand_front": [
+						-26,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-49
+					],
+					"hand_front": [
+						-24,
+						-59
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. Magno vence (substitui o victory do rig: com a cartola erguida ele não cabe no 112x104): tira a cartola (estrelinhas) e faz a reverência de palco, a cauda da casaca subindo; a mão de trás nas costas. Loop. Fase 10a: make_sprites_fase10a.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w1_warn": {
+			"action": "warn",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w1/night_w1_warn.png",
+			"fps": 8,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo. O AVISO (sinal da trava adv_sumico, tell_s 1 s): a cartola sobe da cabeça e treme, com os risquinhos amarelos; quem vê bate na volta. Loop. Fase 10a: make_sprites_fase10a.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_block.png",
+			"fps": 11,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-77
+					],
+					"hand_front": [
+						-12,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-76
+					],
+					"hand_front": [
+						-10,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-77
+					],
+					"hand_front": [
+						-11,
+						-74
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'block' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_dodge.png",
+			"fps": 12.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-65
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-62
+					],
+					"hand_front": [
+						-9,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-63
+					],
+					"hand_front": [
+						-10,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'dodge' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-46
+					],
+					"hand_front": [
+						-14,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-46
+					],
+					"hand_front": [
+						-14,
+						-44
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Entrada (letreiro): de pé, reto, luvas baixas, olha as cadeiras vazias e acena com a cabeça (fantasma sólido). Loop de 2 quadros. Fase 10a: make_sprites_fase10a.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_fall.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-51
+					],
+					"hand_front": [
+						-22,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-59
+					],
+					"hand_front": [
+						-20,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-66
+					],
+					"hand_front": [
+						7,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						25,
+						-40
+					],
+					"hand_front": [
+						18,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-4
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-11
+					],
+					"hand_front": [
+						5,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-19
+					],
+					"hand_front": [
+						1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-48
+					],
+					"hand_front": [
+						0,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-33
+					],
+					"hand_front": [
+						7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-13
+					],
+					"hand_front": [
+						15,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_glow": {
+			"action": "glow",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_glow.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-28,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-74
+					],
+					"hand_front": [
+						-27,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-25,
+						-66
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Nonato BRILHANTE (adv_brilho, rounds 1 e 2): a mesma guarda do idle com o corpo meio transparente, 1 tom acima, os pés somem um pouco e o halo maior respira. Para a tela usar no lugar do idle enquanto a guarda vale.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_glow_off": {
+			"action": "glow_off",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_glow_off.png",
+			"fps": 8,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-23,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-23,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Nonato, O BRILHO APAGOU (fim da guarda): o brilho falha duas vezes, faíscas frias caem, ele olha a luva da frente (sólida de novo) e volta à guarda. O último quadro = idle[0] (sólido).",
+			"peak_frame": 3,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-26
+					],
+					"hand_front": [
+						-5,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-25
+					],
+					"hand_front": [
+						-4,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-25
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-24
+					],
+					"hand_front": [
+						-2,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-13,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						-15,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-20
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-12,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-22
+					],
+					"hand_front": [
+						0,
+						-20
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-37
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_heavy.png",
+			"fps": 11,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-68
+					],
+					"hand_front": [
+						-13,
+						-69
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-68
+					],
+					"hand_front": [
+						-19,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-36,
+						-68
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-70
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-40,
+				-68
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'heavy' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-64
+					],
+					"hand_front": [
+						-15,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-52
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-54
+					],
+					"hand_front": [
+						-17,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-13,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit.png",
+			"fps": 11,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-8,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-66
+					],
+					"hand_front": [
+						-10,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-17,
+						-65
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'hit' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-47
+					],
+					"hand_front": [
+						-9,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-42
+					],
+					"hand_front": [
+						-6,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-49
+					],
+					"hand_front": [
+						-9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-58
+					],
+					"hand_front": [
+						-15,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-63
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-62
+					],
+					"hand_front": [
+						-4,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-64
+					],
+					"hand_front": [
+						-8,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-66
+					],
+					"hand_front": [
+						-4,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-67
+					],
+					"hand_front": [
+						-11,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-57
+					],
+					"hand_front": [
+						-12,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-53
+					],
+					"hand_front": [
+						-11,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-56
+					],
+					"hand_front": [
+						-12,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						15,
+						-62
+					],
+					"hand_front": [
+						2,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-61
+					],
+					"hand_front": [
+						-6,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-64
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-66
+					],
+					"hand_front": [
+						-9,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-64
+					],
+					"hand_front": [
+						-6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-63
+					],
+					"hand_front": [
+						-4,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-64
+					],
+					"hand_front": [
+						-7,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-66
+					],
+					"hand_front": [
+						-11,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-67
+					],
+					"hand_front": [
+						-15,
+						-64
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_idle.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-28,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-74
+					],
+					"hand_front": [
+						-27,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-25,
+						-66
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Nonato (substitui o idle do rig): guarda alta à moda antiga, o braço da frente esticado MEDINDO (vai e volta), o punho de trás no queixo; respira devagar (o peito sobe 1 px).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_jab.png",
+			"fps": 12.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-67
+					],
+					"hand_front": [
+						-13,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-67
+					],
+					"hand_front": [
+						-34,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-67
+					],
+					"hand_front": [
+						-28,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-67
+					],
+					"hand_front": [
+						-19,
+						-65
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-34,
+				-67
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'jab' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ko.png",
+			"fps": 9,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						-7,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						39,
+						-52
+					],
+					"hand_front": [
+						9,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'ko' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-70
+					],
+					"hand_front": [
+						-3,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-70
+					],
+					"hand_front": [
+						8,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						32,
+						-60
+					],
+					"hand_front": [
+						25,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						43,
+						-38
+					],
+					"hand_front": [
+						39,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-9
+					],
+					"hand_front": [
+						18,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						48,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-45
+					],
+					"hand_front": [
+						-7,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-35
+					],
+					"hand_front": [
+						-7,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-22
+					],
+					"hand_front": [
+						-7,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-21
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-34,
+						-21
+					],
+					"hand_front": [
+						-39,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-10
+					],
+					"hand_front": [
+						-15,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-44,
+						-9
+					],
+					"hand_front": [
+						-15,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_limp.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-61
+					],
+					"hand_front": [
+						-13,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-9,
+						-31
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_pass_through": {
+			"action": "pass_through",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_pass_through.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Nonato (assinatura, ATRAVESSOU): o soco passa por dentro dele; o corpo brilhante ondula na altura do peito e um anel frio atravessa (pico = quadro 1). Ele nem pisca: os pés não saem do lugar.",
+			"peak_frame": 1,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						7,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						12,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-53
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-53
+					],
+					"hand_front": [
+						-17,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Ação 'tired' do rig comum, virado para a esquerda. Fase 10a.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_transform.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-45
+					],
+					"hand_front": [
+						-15,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-45
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-45
+					],
+					"hand_front": [
+						-15,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-46
+					],
+					"hand_front": [
+						-15,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-45
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-73
+					],
+					"hand_front": [
+						-26,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. O MOMENTO (moment.lights_1961, só visual): baixa a guarda, põe uma luva na faixa de campeão e a outra nas costas e faz a MESURA à moda antiga para as cadeiras vazias que aplaudem (pico 5, segurar enquanto as luzes acendem); levanta e volta à guarda (7 = idle[0]). O ginásio é do Diretor de Arte. Fase 10a: make_sprites_fase10a.gd.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w2_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w2/night_w2_victory.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						4,
+						-46
+					],
+					"hand_front": [
+						-20,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-46
+					],
+					"hand_front": [
+						-21,
+						-83
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-46
+					],
+					"hand_front": [
+						-21,
+						-83
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-46
+					],
+					"hand_front": [
+						-21,
+						-83
+					]
+				}
+			],
+			"loop": true,
+			"note": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto. Nonato vence (substitui o victory do rig): 'luta pontual'. Não pula: baixa a guarda, põe a luva de trás nas costas, ergue a da frente até o rosto (o cumprimento antigo) e acena com a cabeça.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"portrait_night_w1": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w1.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave mundial. Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w1_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_night_w1_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10a (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno em cima e UMA pista: a FAIXA ROXA da cartola com a estrela ('o homem da cartola').",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w2": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w2.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave mundial. Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w2_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_night_w2_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10a (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno em cima e UMA pista: o CONTORNO AZUL que brilha ('o velho que brilha').",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_brilho": {
+			"file": "res://assets/sprites/ui/adv_brilho.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: passiva adv_brilho (BRILHO) 16x16: a luva de tira do Nonato translúcida, com o halo frio e o brilho. Sinal ATRAVESSOU [ROT world_atravessou].",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_brilho_9": {
+			"file": "res://assets/sprites/ui/adv_brilho_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: adv_brilho 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_brilho_open": {
+			"file": "res://assets/sprites/ui/adv_brilho_open.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: O BRILHO APAGOU [ROT world_brilho_apagou] 16x16: a mesma luva em couro sólido, sem halo (como adv_blindado_open).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_brilho_open_9": {
+			"file": "res://assets/sprites/ui/adv_brilho_open_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: adv_brilho_open 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_sumico": {
+			"file": "res://assets/sprites/ui/adv_sumico.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: passiva adv_sumico (SOME E VOLTA) 16x16: a cartola com a fumacinha. É também o ícone do sinal SUMIU! [ROT world_sumiu] na luta, como os outros adv_*.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_sumico_9": {
+			"file": "res://assets/sprites/ui/adv_sumico_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: adv_sumico 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"arena_ginasio_rua9_bg": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 10a: GINÁSIO DA RUA 9 com as 5 lâmpadas acesas (o fim do momento do Nonato e, se o Programador quiser, a arena da luta dele: prefixo arena_ginasio_rua9). Sem relógio. Mesmas camadas e posições das outras arenas (fight_layout): _bg em 0,0; _crowd_back em 0,180; _crowd_front em 0,312; _ropes_side em 0,196. Ringue na geometria de sempre (lona y 262..342, x 104..536), chão livre x 200..440, pés em y 318.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"arena_ginasio_rua9_crowd_back": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_crowd_back.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"note": "Fase 10a: as CADEIRAS VAZIAS QUE APLAUDEM (23 cadeiras de madeira no degrau; quadro 0 e 1 alternam o assento que bate, com o estalinho; algumas fora do compasso). Tocar [0,1] como o público. Acesas (luz das 5 lâmpadas já aplicada).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			]
+		},
+		"arena_ginasio_rua9_crowd_front": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_crowd_front.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"note": "Fase 10a: encostos da 1ª fila de cadeiras (de costas, perto da câmera), só nos cantos (x < 138 e x > 502). Quadro 1: duas pulam e a ponta do assento aparece.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			]
+		},
+		"arena_ginasio_rua9_dark_bg": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_dark_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 10a: o ginásio APAGADO (só a lua nas janelas altas): o começo do momento. Convenção _dark_ (igual à arena_mundial_dark): trocar as 4 camadas ao mesmo tempo, sem modulate.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"arena_ginasio_rua9_dark_crowd_back": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_dark_crowd_back.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"note": "Fase 10a: as cadeiras paradas no escuro (assento abaixado), enquanto as luzes não acabaram de acender. Trocar pela acesa quando a 5ª lâmpada acender: aí elas 'aparecem em fileira' e começam a aplaudir.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			]
+		},
+		"arena_ginasio_rua9_dark_crowd_front": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_dark_crowd_front.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"note": "Fase 10a: a 1ª fila no escuro (parada).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			]
+		},
+		"arena_ginasio_rua9_dark_ropes_side": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_dark_ropes_side.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"note": "Fase 10a: as cordas no escuro.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			]
+		},
+		"arena_ginasio_rua9_ropes_side": {
+			"file": "res://assets/sprites/chave_mundial/arena_ginasio_rua9_ropes_side.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"note": "Fase 10a: cordas laterais encapadas e postes de madeira da frente com a almofada de couro, por cima dos lutadores (z 330), como nas outras arenas.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			]
+		},
+		"arena_noite_mundial_bg": {
+			"coelho_seat": {
+				"chair_x0": 582,
+				"draw": "coelho (Artista de Personagens) com a base das coxas em y = seat_top_y, centro x = chair_x0 + 8; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
+				"floor_y": 336,
+				"seat_top_y": 325
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 10a: arena da CHAVE MUNDIAL, TERRAÇO DO SHOPPING FECHADO [ROT arena_noite_mundial_name]. Letreiro SHOPPING GOSTO DO MUNDO aceso só em STO DO / NDO, escada rolante parada com corrente e cone, carrinhos empilhados, poste de sódio (o da direita queimado), vaga amarela, poça com neon. Ringue de evento: lona vinho com o globo gasto, almofada de fita zebrada. Na beira do ringue (direita) a fileira de 3 cadeiras dobráveis da amostra aprovada; a do meio é o LUGAR DO COELHO (desenhado vazio). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"arena_noite_mundial_crowd_back": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_crowd_back.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"note": "Fase 10a: pouca gente atrás do ringue: gente de capuz da cidade e GENTE DE LONGE (boné, mala de rodinha, bandeirinha de país inventado). Quadro 1: braços sobem. Recortado onde o ringue fica na frente.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			]
+		},
+		"arena_noite_mundial_crowd_front": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_crowd_front.png",
+			"fps": 2,
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"note": "Fase 10a: na frente, à esquerda, carrinhos encaixados e o VIGIA DORMINDO na cadeira (quadro 1: a cabeça cai 1 px, o z vira Z). À direita só a ponta de um carrinho na borda: o canto da direita é da fileira do coelho, nada passa na frente dele.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			]
+		},
+		"arena_noite_mundial_neon": {
+			"anim": {
+				"falha": [
+					0,
+					1,
+					0,
+					0,
+					1,
+					0
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_neon.png",
+			"fps": 0,
+			"frame_size": [
+				38,
+				20
+			],
+			"frames": 2,
+			"note": "Fase 10a (opcional): o NEON QUE FALHA. Recorte do letreiro na posição exata (quadro 0 = aceso, igual ao _bg; quadro 1 = 'NDO' apagado). Piscar de vez em quando (ex.: a cada 3..6 s, a sequência falha a 8 qps). Sem ele o _bg já funciona.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				263,
+				65
+			]
+		},
+		"arena_noite_mundial_ropes_side": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_ropes_side.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"note": "Fase 10a: cordas brancas laterais e os postes da frente com a fita zebrada, por cima dos lutadores (z 330).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			]
+		},
+		"capivarao_bust": {
+			"anim": {
+				"bebendo": [
+					2
+				],
+				"costas": [
+					4
+				],
+				"normal": [
+					0
+				],
+				"pensando": [
+					3
+				],
+				"susto": [
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/capivarao_bust.png",
+			"fps": 0,
+			"frame_size": [
+				64,
+				64
+			],
+			"frames": 5,
+			"note": "Fase 10a: BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça do mockup aprovado (ronda2a_capivarao_v2) olhando para a esquerda; boné de entregador, camisa molhada de suor, panfleto no bolso do calção. Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"capivarao_bust_frame": {
+			"file": "res://assets/sprites/chave_mundial/capivarao_bust_frame.png",
+			"fps": 0,
+			"frame_size": [
+				72,
+				72
+			],
+			"frames": 1,
+			"note": "Fase 10a: retalho de cortiça com a tachinha atrás do busto (72x72; o busto vai em +4,+4). Opcional.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_page_missing": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_page_missing.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10a: PÁGINA QUE FALTA (vilão ainda não vencido e as vagas da 10b/10c): moldura tracejada vazia com ??? [ROT comic_locked], sem dica do conteúdo.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_w1": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w1.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10a: página do MAGNO, 'O COELHO NA PLATEIA' (vendedor de espetinho). 1) o mágico rodando a capa; 2) a cartola tremendo, TREME TREME; 3) o COELHO grande demais, as orelhas furam a borda do quadro (o erro), o vulto é só uma sombra no canto com 'VULTO?', e o desenhista se desenhou com a barraquinha de espetinho. Canto de cima dobrado, mancha de café. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_w1_rare": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w1_rare.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10a: VERSÃO RARA do Magno (desafio cumprido): canetinha fora da linha (capa roxa, coelho cinza, barraquinha vermelha), gravatinha no coelho, plateia de pontinhos, estrelas amarelas, SELO DOURADO DO GATO no canto. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_w2": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w2.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10a: página do NONATO, 'O GINÁSIO QUE NINGUÉM MOSTRA NO MAPA' (Dona Gilda). 1) as luzes do telhado acendendo, numeradas 1 2 3 4 (a 4ª ainda sem raio); 2) cadeiras vazias aplaudindo, PLÁ PLÁ; 3) ela desenhou o ginásio INTEIRO POR FORA (o erro), com RUA 9 e 1961 na fachada, a janelinha com os dois se cumprimentando e a seta AQUI!. Dobra no meio, canto de baixo dobrado. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_w2_rare": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w2_rare.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10a: VERSÃO RARA do Nonato: canetinha (fachada, faixa, janelas amarelas, a 4ª luz acesa também, brilho frio na janelinha), bandeirinhas no telhado, SELO DOURADO DO GATO. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_world_cover": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_world_cover.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"label_rect": [
+				27,
+				29,
+				130,
+				28
+			],
+			"note": "Fase 10a: CAPA DO ÁLBUM (comic.cover): pasta de papelão pardo, lombada com furos, elástico, cantoneiras, gato grande carimbado, globo carimbado torto, mancha de café. A etiqueta creme em label_rect fica EM BRANCO: a UI escreve comic_world_cover_title nela, texto escuro. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"fx_world_sheet": {
+			"anim": {
+				"cobre": [
+					0,
+					1
+				],
+				"levanta": [
+					2,
+					3
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/fx_world_sheet.png",
+			"fps": 0,
+			"frame_size": [
+				460,
+				176
+			],
+			"frames": 4,
+			"note": "Fase 10a: o LENÇOL do Magno (moment.sheet). Desenhar em pos (canto de cima à esquerda), acima dos lutadores e das cordas (z 340) e abaixo do HUD. Ritmo sugerido: 0 (0,15 s) -> 1 (1,0 s: aqui troca a arena, ver arena_noite_mundial_swap) -> 2 (0,15 s) -> 3 (0,2 s) -> some. O lençol que SAI DA CARTOLA na mão dele é da pose de momento do Artista; este é o pano grande. Mesma semente, mesmo resultado.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				90,
+				184
+			],
+			"z": 340
+		},
+		"ginasio_rua9_bulb": {
+			"anim": {
+				"apagada": [
+					0
+				],
+				"piscando": [
+					1,
+					0,
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/ginasio_rua9_bulb.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				6
+			],
+			"frames": 2,
+			"note": "Fase 10a: a lâmpada que vai acender PISCANDO (9x6, canto de cima à esquerda nos spots, um por lâmpada, na ordem). Desenhar por cima do quadro atual de ginasio_rua9_lights e tirar quando o quadro seguinte entra.",
+			"pivot": [
+				0,
+				0
+			],
+			"spots": [
+				[
+					68,
+					86
+				],
+				[
+					192,
+					86
+				],
+				[
+					316,
+					86
+				],
+				[
+					440,
+					86
+				],
+				[
+					564,
+					86
+				]
+			]
+		},
+		"ginasio_rua9_lights": {
+			"anim": {
+				"acendendo": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"apagado": [
+					0
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/ginasio_rua9_lights.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 6,
+			"note": "Fase 10a: as LUZES ACENDENDO UMA POR UMA, da esquerda para a direita. Quadro n = n lâmpadas acesas (0 = arena_ginasio_rua9_dark_bg, 5 = arena_ginasio_rua9_bg). Usar no lugar do _bg durante o momento (lights_1961: max_s 4,0 / short_s 2,0): ~0,5 s por lâmpada na 1ª vez, ~0,3 s depois; antes de cada uma, 0,15 s de ginasio_rua9_bulb quadro 1 (piscando) na posição dela. Só tela, a luta é a mesma.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"icon_style_world_1961": {
+			"file": "res://assets/sprites/ui/icon_style_world_1961.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: estilo CALÇÃO 1961 (world_1961, shorts_color): creme antigo com a listra azul-marinho e o cós, com o carimbo do gato. Cor sugerida: cream/g3/white + listra b1.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_style_world_cartola": {
+			"file": "res://assets/sprites/ui/icon_style_world_cartola.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: estilo FAIXA CARTOLA (world_cartola, headband_color): faixa roxa com a estrela, com o carimbo do gato (como os estilos do Ringue). Cor sugerida da opção: rampa p0/p1/p2 + estrela y1.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_album": {
+			"file": "res://assets/sprites/ui/icon_world_album.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: botão/objeto do ÁLBUM no Esconderijo (ao lado do Dossiê), 16x16: pasta parda com o gato preto e o elástico (a mesma capa do comic_world_cover).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_album_9": {
+			"file": "res://assets/sprites/ui/icon_world_album_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: álbum 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_clue": {
+			"file": "res://assets/sprites/ui/icon_world_clue.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: PISTA DO CAPIVARÃO 16x16: o panfleto dobrado (ele faz bico de entregador) com o carimbinho da cabeça de capivara. Na prévia 'PISTA DO CAPIVARÃO: n/2' desenhar 2 vagas: icon_world_clue para cada pista ganha e icon_world_clue_empty para a que falta.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_clue_9": {
+			"file": "res://assets/sprites/ui/icon_world_clue_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: pista 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_clue_empty": {
+			"file": "res://assets/sprites/ui/icon_world_clue_empty.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: vaga de pista ainda não ganha (tracejado cinza), 16x16.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_clue_empty_9": {
+			"file": "res://assets/sprites/ui/icon_world_clue_empty_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: vaga de pista 9x9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_key": {
+			"file": "res://assets/sprites/ui/icon_world_key.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10a: ícone da CHAVE MUNDIAL 16x16 (o globo com as orelhas do gato preto): cartão da noite no Esconderijo, prévia, Dossiê (bloco CHAVE MUNDIAL).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_world_key_9": {
+			"file": "res://assets/sprites/ui/icon_world_key_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10a: o mesmo em 9x9 (linhas de texto, dica 'SÓ NO COMPLEXO E NO TEMPLO').",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_world_atual_1": {
+			"file": "res://assets/sprites/chave_mundial/ui_world_atual_1.png",
+			"fps": 0,
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"note": "Fase 10a: destaque do DEGRAU ATUAL 1 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_world_atual_2": {
+			"file": "res://assets/sprites/chave_mundial/ui_world_atual_2.png",
+			"fps": 0,
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"note": "Fase 10a: destaque do DEGRAU ATUAL 2 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_world_atual_3": {
+			"file": "res://assets/sprites/chave_mundial/ui_world_atual_3.png",
+			"fps": 0,
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"note": "Fase 10a: destaque do DEGRAU ATUAL 3 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_world_bracket": {
+			"file": "res://assets/sprites/chave_mundial/ui_world_bracket.png",
+			"fps": 0,
+			"frame_size": [
+				300,
+				160
+			],
+			"frames": 1,
+			"name_plate": [
+				-17,
+				39,
+				70,
+				11
+			],
+			"note": "Fase 10a: a CHAVE MUNDIAL de 3 degraus (o mesmo desenho e as mesmas vagas da ui_ringue_bracket, em azul-noite com o globo de orelhas). Vaga 36x36 (retrato 32x32 em +2,+2), plaquinha do nome 70x11 embaixo (a UI escreve). Vencido = ui_ringue_slot_won por cima (em vaga - (6,0)); trancado = ui_ringue_slot_lock; o ??? do chefe (10b) = ui_world_slot_mystery.",
+			"pivot": [
+				0,
+				0
+			],
+			"portrait_offset": [
+				2,
+				2
+			],
+			"slot_size": [
+				36,
+				36
+			],
+			"slots": [
+				[
+					22,
+					98
+				],
+				[
+					132,
+					62
+				],
+				[
+					242,
+					26
+				]
+			]
+		},
+		"ui_world_slot_mystery": {
+			"file": "res://assets/sprites/chave_mundial/ui_world_slot_mystery.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10a: vaga do degrau 3 escondida (night_w3, o chefe da 10b): silhueta com ??? e, no céu, a luz que não é de poste (a pista capi_boss_clue). 32x32, em vaga + (2,2).",
+			"pivot": [
+				0,
+				0
+			]
 		}
 	},
 	"fight_layout": {
@@ -232881,6 +238737,62 @@
 					"z": 45,
 					"note": "Banquinho do Bento: pés em (150,334), canto do desafiante, fora do chão livre. 0 parado, 1 quique ao largar."
 				}
+			},
+			"arena_noite_mundial": {
+				"lugar": "Chave mundial, TERRACO DO SHOPPING FECHADO [ROT arena_noite_mundial_name] (terraco a noite, letreiro com neon que falha, escada rolante parada, ringue de evento, 3 cadeiras dobraveis na beira para o coelho)",
+				"lamp": false,
+				"ring_canvas": {
+					"top_y": 262,
+					"top_x": [
+						151,
+						489
+					],
+					"bottom_y": 342,
+					"bottom_x": [
+						104,
+						536
+					],
+					"skirt_bottom_y": 357
+				},
+				"ground_free_x": [
+					200,
+					440
+				],
+				"ropes_overlay": "arena_noite_mundial_ropes_side",
+				"neon": "arena_noite_mundial_neon",
+				"swap": "arena_ringue",
+				"note": "Fase 10a: mesmas camadas e posicoes das outras arenas (_bg, _crowd_back, _crowd_front, _ropes_side). Sem _lamp e sem telao.",
+				"coelho_seat": {
+					"chair_x0": 582,
+					"draw": "coelho (Artista de Personagens) com a base das coxas em y = seat_top_y, centro x = chair_x0 + 8; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
+					"floor_y": 336,
+					"seat_top_y": 325
+				}
+			},
+			"arena_ginasio_rua9": {
+				"lugar": "Chave mundial, GINASIO DA RUA 9 (o momento do Seu Nonato: 5 lampadas acendem uma a uma, cadeiras vazias aplaudem)",
+				"lamp": false,
+				"ring_canvas": {
+					"top_y": 262,
+					"top_x": [
+						151,
+						489
+					],
+					"bottom_y": 342,
+					"bottom_x": [
+						104,
+						536
+					],
+					"skirt_bottom_y": 357
+				},
+				"ground_free_x": [
+					200,
+					440
+				],
+				"ropes_overlay": "arena_ginasio_rua9_ropes_side",
+				"lights": "ginasio_rua9_lights",
+				"bulb": "ginasio_rua9_bulb",
+				"note": "Fase 10a: mesmas camadas e posicoes das outras arenas (_bg, _crowd_back, _crowd_front, _ropes_side). Sem _lamp e sem telao."
 			}
 		}
 	},

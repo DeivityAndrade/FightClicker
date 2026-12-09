@@ -1237,6 +1237,8 @@
 	"world_occ_w1_anon": "O HOMEM DA CARTOLA",
 	"world_occ_w2": "NONATO, NA ÚLTIMA FILEIRA",
 	"world_occ_w2_anon": "O VELHO DE LUVA DE TIRA",
+	"world_short_w1_anon": "O DA CARTOLA",
+	"world_short_w2_anon": "O VELHO DA LUVA",
 	"night_w1_name": "MAGNO SUMIÇO",
 	"night_w1_nick": "O MÁGICO DA PONTE",
 	"night_w1_anon": "O HOMEM DA CARTOLA",
@@ -1406,5 +1408,15 @@
 	"temple_obj_step_sign_hover": "DEGRAU 900: AGORA PODE APANHAR.",
 	"bento_tip_line": "CONTRA O POSTE, AJUDA MAIS: {ARTE}",
 	"bento_tip_line_weak": "NENHUM PLANO B MUDA MUITO. O QUE PESA É O TREINO",
-	"bento_tip_choice_tag": "CONTRA O POSTE"
+	"bento_tip_choice_tag": "CONTRA O POSTE",
+	"world_page_new": "PÁGINA NOVA NO ÁLBUM",
+	"world_page_rare": "PÁGINA RARA NO ÁLBUM",
+	"hideout_album": "ÁLBUM",
+	"hideout_tab_world": "MUNDIAL",
+	"hideout_tab_ringue": "RINGUE",
+	"album_close": "FECHAR",
+	"hideout_kind_world": "CHAVE",
+	"album_count": "PÁGINAS: {a} DE {b}",
+	"album_page_n": "{a}/{b}",
+	"world_city_card": "SÓ NA CIDADE"
 }

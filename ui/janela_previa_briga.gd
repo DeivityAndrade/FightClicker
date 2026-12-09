@@ -40,20 +40,30 @@ func _ringue() -> bool:
 	return str(_dados.get("night", "")) == "ringue"
 
 
-## 8b3: o id do lutador da noite (`fighter` no Ringue, `bandit` na briga).
+## 10a: a noite é a da chave mundial (Magno, Nonato): mesma prévia do Ringue, com as vagas de pista do Capivarão.
+func _mundo() -> bool:
+	return str(_dados.get("night", "")) == "world"
+
+
+## 8b3: o id do lutador da noite (`fighter` no Ringue e na chave mundial, `bandit` na briga).
 func _rid() -> String:
-	return str(_dados.get("fighter", "")) if _ringue() else str(_dados.get("bandit", ""))
+	return str(_dados.get("fighter", "")) if (_ringue() or _mundo()) else str(_dados.get("bandit", ""))
 
 
 ## 8b3: o nome que a prévia mostra antes da 1ª vitória no Ringue (O HOMEM DO CRACHÁ / O HOMEM DE CAPA), lido do cartão do quadro.
 func _anonimo_ringue(padrao: String) -> String:
 	for c in GameState.quadro_noite():
-		if str(c.get("night", "")) == "ringue" and str(c.get("fighter", "")) == _rid() and str(c.get("name", "")) != "":
+		if str(c.get("night", "")) == str(_dados.get("night", "")) and str(c.get("fighter", "")) == _rid() and str(c.get("name", "")) != "":
 			return str(c.name)
 	return padrao
 
 
 func _conhecido(id: String) -> bool:
+	if _mundo():
+		for f in GameState.dossie_mundo():
+			if str(f.get("fighter", "")) == id:
+				return bool(f.get("known", false))
+		return false
 	if _ringue():
 		for f in GameState.dossie_ringue():
 			if str(f.get("fighter", "")) == id:
@@ -77,6 +87,11 @@ func _montar() -> void:
 		var passo := str(_dados.get("steps_text", ""))
 		if passo != "":
 			titulo += "  -  " + passo
+	elif _mundo():
+		titulo = UiTema.txt("world_name", "CHAVE MUNDIAL")
+		var passo_w := str(_dados.get("steps_text", ""))
+		if passo_w != "":
+			titulo += "  -  " + passo_w
 	faixa_titulo("neutral", Rect2(154, topo + 2.0, 332, 16), titulo)
 	var y := topo + 24.0
 	# Como a aproximação terminou (PEGOU DE SURPRESA / ELE VIROU / ELE PERCEBEU), num chip escuro no meio.
@@ -93,7 +108,7 @@ func _montar() -> void:
 
 	# --- Retratos: ele (silhueta até vencer) à esquerda, o vulto à direita ---
 	var by: Dictionary = UiTema.manifest().get("by_data_id", {})
-	var info_opp: Dictionary = by.get(_rid() if _ringue() else "opp_alley_" + _rid(), {})
+	var info_opp: Dictionary = by.get(_rid() if (_ringue() or _mundo()) else "opp_alley_" + _rid(), {})
 	var chefe := bool(_dados.get("boss", false))
 	var quadro := UiTema.textura_rect(painel, "c_retrato_moldura_ouro" if chefe else "c_retrato_moldura", X0, y)
 	var ret := UiTema.textura_rect(quadro, str(info_opp.get("portrait", "")), 2, 2)
@@ -101,14 +116,18 @@ func _montar() -> void:
 		var sil := str(info_opp.get("portrait_silhouette", ""))
 		if _ringue():
 			sil = str(GameState.ringue_arte(_rid()).get("silhouette", sil))
-		if (chefe or _ringue()) and sil != "" and not UiTema.sprite(sil).is_empty():
+		elif _mundo() and sil == "":
+			sil = "portrait_%s_silhouette" % _rid()
+		if (chefe or _ringue() or _mundo()) and sil != "" and not UiTema.sprite(sil).is_empty():
 			ret.texture = UiTema.textura(sil)  # o chefe é a silhueta feita à mão até vencer
 		else:
 			ret.modulate = UiTema.INK  # silhueta: ele ainda não tem ficha
 	UiTema.rotulo(painel, UiTema.txt("preview_him", "ELE"), UiTema.G2, X0 + 42, y + 2)
 	var apelido := str(opp.get("nickname", ""))
-	if _ringue() and not _conhecido(_rid()):
+	if (_ringue() or _mundo()) and not _conhecido(_rid()):
 		apelido = _anonimo_ringue(apelido)
+		if _mundo() and UiTema.largura(apelido.to_upper()) > 94.0:  # bate no selo VS: cai para a versão curta
+			apelido = UiTema.txt("world_short_%s_anon" % ("w1" if _rid() == "night_w1" else "w2"), apelido)
 	elif not _conhecido(_rid()):
 		apelido = UiTema.txt("alley_%s_anon" % str(_dados.get("bandit", "")), apelido)  # 2a1 B2: sem nome até a 1ª vitória
 		if UiTema.largura(apelido.to_upper()) > 94.0:  # "O LADRÃO DO ESTEPE" (101 px) bate no selo VS: cai para a versão curta do HUD
@@ -136,10 +155,15 @@ func _montar() -> void:
 	_selo_area.position = Vector2(X0, y)
 	painel.add_child(_selo_area)
 	_percent = UiTema.rotulo(painel, "", UiTema.WHITE, X0, y + 4)
+	_montar_pistas(y)
 	y += 22.0
 
 	# --- Táticas ---
 	UiTema.rotulo(painel, UiTema.txt("tactic_label", "TÁTICA"), UiTema.G3, X0, y)
+	var efeito := str(_dados.get("clue_effect_line", "")).to_upper()
+	if efeito != "":  # 10a: o que a pista do Capivarão afrouxou nele (só com pista)
+		var l_ef := UiTema.rotulo(painel, efeito, UiTema.Y1, X0, y)
+		UiTema.fixar_direita(l_ef, X1, "linha do efeito da pista: encostada na borda direita, na altura do rótulo TÁTICA")
 	y += 12.0
 	var x := X0
 	for t in GameState.lutas.taticas:
@@ -169,6 +193,23 @@ func _montar() -> void:
 	sair.pressed.connect(func() -> void: sair_pedido.emit())
 	var lutar := botao_texto(Rect2(X0 + larg + 4.0, yb, larg, 26), UiTema.txt("fight_button", "LUTAR!"), UiTema.Y2, "", 2, "ui_button_fight")
 	lutar.pressed.connect(func() -> void: lutar_pedido.emit(_tatica))
+
+
+## 10a: "PISTA DO CAPIVARÃO: n/2" com as 2 vagas (panfleto cheio para cada pista ganha, tracejado para a que falta), na ponta direita da linha do risco.
+func _montar_pistas(y: float) -> void:
+	var texto := str(_dados.get("clue_line", "")).to_upper()
+	if texto == "":
+		return
+	var n := int(_dados.get("clues", 0))
+	var vagas := int(_dados.get("clues_max", 2))
+	var gx := X1
+	if not UiTema.sprite("icon_world_clue_9").is_empty() and not UiTema.sprite("icon_world_clue_empty_9").is_empty():
+		gx -= float(vagas) * 12.0 - 3.0
+		for i in vagas:
+			UiTema.textura_rect(painel, "icon_world_clue_9" if i < n else "icon_world_clue_empty_9", gx + float(i) * 12.0, y + 4.0)
+		gx -= 6.0
+	var l := UiTema.rotulo(painel, texto, UiTema.Y1, X0, y + 4.0)
+	UiTema.fixar_direita(l, gx, "pistas do Capivarão: o texto termina onde começam as vagas, na ponta direita da linha")
 
 
 func _montar_cartao_passiva(topo: float) -> void:
@@ -270,7 +311,7 @@ func _mostrar_desafio(id: String) -> void:
 		UiTema.pintar(_desafio, UiTema.R3)
 	else:
 		_desafio.text = str(ch.get("line_by_tactic", {}).get(id, "")).to_upper()
-		if _ringue() and ch.get("by_tactic", {}).has(id) and int(ch.by_tactic[id]) == 0:  # 8b4: 0% = VOLTE MAIS FORTE (só texto; a conta não muda)
+		if (_ringue() or _mundo()) and ch.get("by_tactic", {}).has(id) and int(ch.by_tactic[id]) == 0:  # 8b4: 0% = VOLTE MAIS FORTE (só texto; a conta não muda)
 			_desafio.text = UiTema.txt("ringue_ch_come_back", "VOLTE MAIS FORTE").to_upper()
 		UiTema.pintar(_desafio, UiTema.Y1)
 
