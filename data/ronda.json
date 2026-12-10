@@ -614,9 +614,9 @@
 					"nickname": "night_w1_nick",
 					"anon": "night_w1_anon",
 					"profile": "RAPIDO",
-					"strength": 34000000000,
-					"agility": 57000000000,
-					"endurance": 23000000000,
+					"strength": 36600000000,
+					"agility": 61000000000,
+					"endurance": 24400000000,
 					"passive": {
 						"id": "adv_sumico",
 						"_doc": "Magno Sumico: some na fumaca. Trava o EMBALO de todos os jeitos (a sequencia quebra quando ele some); a cartola treme antes (so visual, sinal SUMIU!).",
@@ -669,16 +669,25 @@
 						"field": "headband_color",
 						"option": "world_cartola"
 					},
-					"_doc_calibre": "114B: 50-80% (70-98%, med ~92%) na noite mediana do complexo (~110B); 0% no inicio do complexo; 100% no templo.",
+					"_doc_calibre": "122B (B3): mediana 79% (36-92%; Boxe Mao rapida 36%) na noite mediana do complexo (~110B); com 1 pista 77-98%, com 2 pistas 96-100%.",
 					"moment": {
 						"id": "sheet",
+						"when": "entrance",
 						"sheet_s": 1.0,
-						"_doc": "lencol cobre o ringue e a arena muda de lugar 1 s (so visual)"
+						"sheet_s_short": 0.6,
+						"_doc": "B3: o lencol e a ENTRADA (relogio parado), toda luta tem. Cobre o ringue, a arena muda de lugar sheet_s, o Magno aparece de baixo do lencol. Pulavel; sheet_s_short depois da 1a vitoria."
 					},
 					"signal": {
 						"block_text": "world_sumiu",
 						"tell_s": 1.0,
-						"_doc": "a cartola treme tell_s antes de cada acerto que a trava segurou (so tela)"
+						"opening_trick": true,
+						"trick_every": 3,
+						"dodge_is_vanish": true,
+						"_doc": "B3 (so tela; o resultado ja esta decidido): (1) o 1o ataque DELE na luta sempre e um sumico (fumaca, some, reaparece do outro lado e bate ou erra, como o evento diz); (2) depois, 1 a cada trick_every ataques dele tambem; (3) toda esquiva DELE (evento dodge do jogador) vira sumico no lugar; (4) acerto segurado pela trava = SUMIU! como antes. A cartola treme tell_s antes de cada um; se faltar tempo (antes de 1 s de luta), o tremor comeca no fim da entrada."
+					},
+					"clue": {
+						"agility_cut": 0.2,
+						"_doc": "B3: cada pista do Magno tira 20% da AGILIDADE dele (a cartola treme e voce sabe onde ele volta). Soma-se ao lock_add de clues. Previa honesta (alvo ja aplica)."
 					}
 				},
 				{

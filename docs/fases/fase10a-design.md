@@ -61,7 +61,7 @@ noite**. Cada vitória cola uma **página de quadrinho** no álbum do Esconderij
 ## 4. Os 2 vilões (escolha do dono; mecânica ajustada às propostas)
 | Degrau | id | Nome [ROT] | Perfil | Força | Agilidade | Resistência | Soma | Passiva | Desafio |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `night_w1` | MAGNO SUMIÇO / O MÁGICO DA PONTE / O HOMEM DA CARTOLA | RÁPIDO (frágil) | 34B | 57B | 23B | **114B** | `adv_sumico` | VENÇA EM ATÉ 2 ROUNDS |
+| 1 | `night_w1` | MAGNO SUMIÇO / O MÁGICO DA PONTE / O HOMEM DA CARTOLA | RÁPIDO (frágil) | 36,6B | 61B | 24,4B | **122B** (B3; era 114B) | `adv_sumico` | VENÇA EM ATÉ 2 ROUNDS |
 | 2 | `night_w2` | NONATO FERRAZ / O CAMPEÃO DE 1961 / O VELHO DE LUVA DE TIRA | RESISTENTE | 4,75T | 3,8T | 7,13T | **15,7T** | `adv_brilho` | VENÇA COM 60% DA VIDA |
 | 3 | `night_w3` | ??? (10b) | — | — | — | — | — | — | — |
 
@@ -75,6 +75,7 @@ noite**. Cada vitória cola uma **página de quadrinho** no álbum do Esconderij
 - **Sinal na luta (só visual):** a cada acerto que a trava segurou, o sinal **SUMIU!** (ícone da cartola), e **1 s antes** a cartola treme (é o
   "padrão legível" da proposta, puramente de tela: o resultado já está decidido, como todos os sinais da 8a1).
 - **Momento (só visual):** o lençol cobre o ringue e a arena "muda de lugar" por 1 s (`moment.sheet_s` 1,0). Mesma semente, mesmo resultado.
+  **B3: agora na entrada, e o sumiço é mostrado em todo 1º ataque dele (ver §13).**
 - **Desafio:** **VENÇA EM ATÉ 2 ROUNDS** (`early_finish`, `max_round` 2): "pegue antes do próximo truque". Combina com "frágil".
 
 ### 4.2 Seu Nonato: `adv_brilho` ("atravessa o soco quando brilha")
@@ -103,7 +104,8 @@ O aliado **não luta** e **não dá poder de dia**. Ele faz 3 coisas:
 - **Por que pista só na derrota:** é o "perder é pequeno" virando progresso: quem tenta a 35% e perde volta com a chance maior. É um **relógio
   de piedade** curto (2 derrotas), não um atalho: quem vence de primeira nunca precisa dele.
 - **Medido (§8.3):** no treino em que o Nonato está "no ponto" (noite mediana do templo) 2 pistas dão **+8 a +22 pontos** (52–72% → 64–91%);
-  no Magno, **+0 a +4** (a trava dele pesa pouco perto da agilidade). O robô que só luta com ≥ 50% quase nunca perde, então quase nunca usa
+  no Magno, **+0 a +4** (a trava dele pesa pouco perto da agilidade). **B3: a pista do Magno agora tira 20% da agilidade dele: +6 a +41
+  pontos com 1 pista (§13.4).** O robô que só luta com ≥ 50% quase nunca perde, então quase nunca usa
   (0 de 26 vitórias); o robô "teimoso" (luta a partir de 30%) usou em 1 de 26. **É uma rede para o jogador azarado, não o caminho normal.**
 - **Não vale de dia, nem no desafio depois de vencido:** depois da 1ª vitória o desafio usa o vilão **com as pistas que ele já tinha** (não
   ganha mais). Pistas ficam salvas na linhagem (`permanent.black_cat.world.<id>.clues`).
@@ -264,14 +266,87 @@ aplicadas** (a mesma conta do simulador, `com_pistas`): prévia, luta e motivo u
 - **Chave mundial** no complexo e no templo: o capuz volta lá **só para ela**; mesmas regras do Ringue (opcional, relógio parado, `_rng_ronda`,
   atributos crus, lenda 1–4, perder só gasta o capuz). Destrave: **cinturão mundial + Vampiro + lenda 150**, abre na **campanha 14** (p25 12,
   p75 16).
-- **Magno Sumiço** (114B, RÁPIDO frágil, trava do embalo ×0,6 em todos os jeitos; desafio 2 rounds) é o vilão do complexo: 70–98% na noite
+- **Magno Sumiço** (122B depois do B3, RÁPIDO frágil, trava do embalo ×0,6 em todos os jeitos; desafio 2 rounds) é o vilão do complexo: 70–98% na noite
   mediana de lá. **Seu Nonato** (15,7T, RESISTENTE, guarda "brilho" 2 rounds ×0,5; desafio 60% da vida) é o vilão do templo: **52–72%** na
   noite mediana de lá. A chave fecha 0–1 campanha depois de abrir.
 - **Capivarão:** abre cada degrau com a pista de onde e dá **1 pista por derrota** (até 2) que afrouxa a passiva só à noite: +8 a +22 pontos
-  no Nonato, +0 a +4 no Magno.
+  no Nonato; no Magno, depois do B3, −20% de agilidade por pista (+6 a +41 pontos).
+- **B3:** lençol na entrada (100% das lutas) e sumiço com aviso de 1 s no 1º ataque dele, a cada 3 ataques e em toda esquiva: sumiço
+  visível em 100% das lutas no ponto de calibre (o 1º aos 0,9 s). Magno 122B, mediana 79%.
 - **Prêmios só visuais:** ficha, **página de quadrinho** (rara com o desafio), estilo. **Teto = o da 9c2 (8,4–8,7%)**: a noite não dá economia.
 - **Achado:** com o começo adiantado da 9c2 o campeão do Ringue ficou longe (67% sem até a 20ª); por isso a trava pede o Vampiro (D2).
 
 
 ## Decisão do dono (2026-12-09)
 Aprovado D1 a D8 pela recomendação, inclusive D2 (a trava é o Vampiro vencido). A amostra ajustada também foi aprovada: coelho menor, sentado na beira do ringue; Nonato sem relógio.
+
+## 13. B3 do QA: o Magno tem que se mostrar em toda luta (revisão de 2026-12-09)
+**O problema (QA, motor real):** as lutas do Magno duram 3–6 s. O SUMIU! só saía quando a trava do embalo segurava um golpe (0–10% das
+lutas), o lençol só entrava se a luta passasse da virada do round 1 (6,83 s; ~10% das lutas) e a pista valia +0 a +4 pontos. O dono pediu
+visual impactante e "jogo gostoso que faça sentido": o jogador tem que **ver o que o Magno é** em quase toda luta.
+
+**Decisão:** o que é o Magno passa a ser mostrado em **eventos que toda luta tem** (só tela; resultado e semente iguais), a pista ganha peso
+de verdade e a força sobe um pouco para a prévia continuar na faixa.
+
+### 13.1 Lençol na entrada (`moment.when: "entrance"`)
+- O lençol vira **a entrada do Magno**: depois do letreiro, com o relógio parado (`_pre`), o lençol cobre o ringue, a arena "muda de lugar"
+  por `sheet_s` **1,0 s** e o Magno aparece de baixo do lençol, já de cartola tremendo. **100% das lutas** têm.
+- Pulável como toda entrada; depois da 1ª vitória sobre ele, `sheet_s_short` **0,6 s**.
+- Some o gatilho da virada do round 1 (e a regra "só se a luta passa de 6,83 s").
+
+### 13.2 Sumiço garantido cedo (`signal.opening_trick`, `trick_every`, `dodge_is_vanish`)
+Os sumiços passam a ser mostrados em 4 casos (todos são eventos que o motor já gera; nada muda na luta):
+| Caso | Evento do motor | Na tela |
+|---|---|---|
+| 1. Truque de abertura | **1º ataque dele** na luta (`who == 1`) | cartola treme `tell_s` 1,0 s antes; fumaça, ele some, reaparece do outro lado do jogador e o golpe cai (acerto, crítico ou erro, como o evento diz); sinal **SUMIU!** |
+| 2. Truque de ritmo | depois, **1 a cada `trick_every` = 3 ataques dele** (o 4º, o 7º...) | igual ao 1 (é o "padrão legível": quem conta, sabe quando vem) |
+| 3. Esquiva | **toda esquiva dele** (evento `dodge` com `who == 0`) | fumaça no lugar, o soco do jogador passa no vazio, ele reaparece no mesmo ponto; SUMIU! |
+| 4. Trava | acerto segurado pela trava do embalo (`opp_block`) | SUMIU! como já era |
+- **O aviso de 1 s antes vale para os 4.** Se o sumiço cai antes de 1 s de luta (o 1º ataque dele vem em ~0,9 s), o tremor começa no fim da
+  entrada (relógio ainda parado) e continua na luta. Entre dois avisos, no mínimo 1,2 s: um truque de ritmo que cairia em cima de outro
+  sumiço é pulado (não sobrepõe).
+- **Medido** (`fase10a_sim.py b3`, 200 sementes, melhor tática): na noite mediana do complexo **100% das lutas** têm sumiço visível, o 1º em
+  **0,9 s**, **2,4 a 4,1 sumiços por luta**. Com o jogador 2× mais forte (a luta acaba em 2,5–4,4 s): **92–100%** das lutas, o 1º em 0,9–1,8 s.
+  (Antes: só as esquivas reais, 6–77% das lutas e o 1º perto dos 4–5 s.)
+
+### 13.3 Força do Magno: 114B → **122B** (36,6B / 61B / 24,4B; mesma forma RÁPIDO frágil)
+| Combinação | Prévia 0 / 1 / 2 pistas (antes, 114B, sem o corte) | Prévia 0 / 1 / 2 pistas (agora, 122B) | Duração média (s) | Desafio 2 rounds |
+|---|---|---|---|---|
+| Boxe Mão rápida | 70 / 70 / 70% | **36 / 77 / 100%** | 7,0 | 36% |
+| Boxe Contragolpista | 93 / 94 / 94% | 79 / 96 / 100% | 12,8 | 12% |
+| JJ Finalização | 98 / 98 / 98% | 92 / 98 / 100% | 13,8 | 14% |
+| JJ Por cima | 98 / 98 / 98% | 92 / 98 / 100% | 14,8 | 6% |
+| MT Canela | 90 / 90 / 90% | 68 / 87 / 98% | 13,0 | 4% |
+| MT Clinch | 90 / 92 / 93% | 74 / 93 / 98% | 11,0 | 42% |
+| **Mediana** | 93% | **79%** (36–92%) | | |
+- Noite mediana do complexo (vetor do Pião × 1,6 ≈ 110B), melhor tática. A mediana volta para a faixa 50–80%. A luta ficou um pouco mais
+  longa (7–15 s com a melhor tática), como o dono aceitou.
+- **Boxe Mão rápida fica em 36%**: o Magno ágil é o pior adversário dela (a Mão rápida depende de agilidade). É o caso em que a pista mais
+  ajuda (1 pista: 77%). Aceito como "o mágico que dá trabalho ao boxeador rápido"; se o dono não quiser, a alavanca é voltar a 118B (Mão
+  ~50%, mediana ~86%).
+- O desafio (até 2 rounds) ficou mais difícil: 4–42% no ponto de calibre (era 54–92%). Fica como o estilo "médio" da chave.
+
+### 13.4 A pista do Magno ganha peso: **−20% de agilidade por pista** (`fighters[0].clue.agility_cut` 0,2)
+- "O Capivarão viu: a cartola treme antes. Você sabe onde ele volta." Cada pista tira 20% da **agilidade** dele (1 pista ×0,8; 2 pistas ×0,6),
+  além do afrouxar da trava que já existia (`clues.lock_add`). Só à noite, prévia honesta.
+- **Vale +6 a +41 pontos com 1 pista** (Mão rápida 36 → 77%) e deixa a luta "ganha" com 2 (96–100%). Antes valia +0 a +4.
+- Com menos agilidade ele também **esquiva menos** (menos sumiços do caso 3); os truques 1, 2 e 4 continuam: o jogador ainda vê o mágico.
+- O Nonato não muda (a pista dele já valia +8 a +22).
+
+### 13.5 O que o código precisa mudar (o Designer não editou código; o Produtor repassa)
+| Onde | Mudança |
+|---|---|
+| `scripts/estado/chave_mundial.gd` (onde monta o vilão com as pistas, o `alvo`/`com_pistas` do jogo) | depois do `lock_add`/`guard_add`: se o vilão tem `clue.agility_cut` > 0 e `n` pistas, **agilidade × (1 − agility_cut × n)** (mínimo 0). Vale para prévia, luta, motivo da derrota e risco. É a mesma conta de `magno_agil()` no simulador |
+| `ui/luta_mundo.gd` `agendar()` | com `moment.when == "entrance"`: tocar o lençol **na entrada** (fase `_pre`, relógio parado), depois do letreiro, por `sheet_s` (ou `sheet_s_short` se `won ≥ 1`); apagar o gatilho em `round_length` e o "a luta acaba antes" |
+| `ui/luta_mundo.gd` `avisar()` + quem chama | montar a lista de sumiços da luta a partir de `luta.result` / eventos: 1º ataque dele, depois 1 a cada `trick_every`, toda esquiva dele (`dodge` com `who == 0`) e todo `opp_block`; para cada um, cartola treme em `max(t − tell_s, 0)` (antes de 0 = começa no fim da entrada) e no `t` a fumaça + sumir/reaparecer + sinal SUMIU!; pular o truque de ritmo se ficar a < 1,2 s de outro |
+| `ui/tela_luta.gd` | o "reaparecer do outro lado": trocar a posição do Magno por 0,25 s no golpe do truque (só sprite; o evento de dano é o mesmo) |
+| `ui_texts.json` [ROT] | `night_w1_clue_effect`: "A CARTOLA TREME ANTES: ELE SOME MENOS" (a linha da prévia com pista) |
+| `tests/test_fase10a.gd` | os casos novos (`tests/data/fase10a_casos.json`, 378) trazem `opp` com a agilidade já cortada; o teste deve montar o Magno com o corte (vai falhar até a 1ª linha da tabela entrar) |
+| `tools/ui/audit` / QA | `qa_10a_luta_real.gd --blocos`: conferir lençol em 100% e SUMIU! em ≥ 90% das lutas |
+
+### 13.6 Dados mudados (só o Magno, `data/ronda.json → nights.world.fighters[0]`)
+`strength` 36,6B, `agility` 61B, `endurance` 24,4B; `clue {agility_cut 0,2}`; `moment {id sheet, when entrance, sheet_s 1,0, sheet_s_short 0,6}`;
+`signal {block_text, tell_s 1,0, opening_trick true, trick_every 3, dodge_is_vanish true}`. Casos exatos regenerados. Simulador: seção nova
+`b3` (`SIM_B3_FAT`, `SIM_B3_SOMAS`, `SIM_B3_FORMAS`, `SIM_B3_CORTE`).
+- **Teto:** nada muda (a noite continua sem economia; só a noite ficou diferente). A chave na carreira também não muda de forma: o Magno
+  continua caindo na campanha em que a chave abre (a 1,07× da força o "ponto do complexo" anda poucos segundos).

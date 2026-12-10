@@ -73,6 +73,16 @@ def com_pistas(f, n):
     return g
 
 
+def magno_agil(f, n):
+    """Pista do Magno (B3): cada pista tira clues.agility_cut da AGILIDADE dele (a cartola treme e voce sabe onde ele volta). A trava fica."""
+    corte = float(f.get("clue", {}).get("agility_cut", 0.0))
+    g = com_pistas(f, n)
+    if corte > 0 and n > 0:
+        g = dict(g, agility=f["agility"] * (1.0 - corte * n), strength=g["strength"] + 1e-4)
+        f8.PAS[(g["strength"], g["agility"], g["endurance"])] = g["passive"]
+    return g
+
+
 def _trilhas():
     spec = os.environ.get("SIM_TRILHAS10", "%d:1:1:%d" % (W["requires"]["legend_min"], CLUES["max"]))
     out = []
@@ -81,7 +91,7 @@ def _trilhas():
         lst = []
         for f, e in zip(FIGW, (float(e1), float(e2))):
             base = dict(f, strength=f["strength"] * e, agility=f["agility"] * e, endurance=f["endurance"] * e)
-            lst.append([com_pistas(base, n) for n in range(int(pm) + 1)])
+            lst.append([magno_agil(base, n) for n in range(int(pm) + 1)])
         out.append({"nome": item, "l7": int(l7), "pm": int(pm), "lst": lst})
     return out
 
@@ -471,7 +481,7 @@ def sec_exportar():
         R = f8.regras(a, k) if a else f8.regras(None, 0)
         for f0 in FIGW:
             for npis in range(CLUES["max"] + 1):
-                f = com_pistas(f0, npis)
+                f = magno_agil(f0, npis)
                 adv = r2.adv_de(f)
                 soma = f0["strength"] + f0["agility"] + f0["endurance"]
                 for m in (0.8, 1.0, 1.25):
@@ -479,19 +489,86 @@ def sec_exportar():
                     for t in R.tac_ids:
                         r = R.lutar(jog, adv, t, 77)
                         casos.append({"art": a or "", "passive": k, "fighter": f0["id"], "clues": npis, "player": list(jog), "tactic": t,
-                                      "seed": 77, "win": bool(r["win"]), "ko": bool(r["ko"]), "t_ko": r["t_ko"], "pct": list(r["pct"]),
+                                      "seed": 77, "opp": [f["strength"], f["agility"], f["endurance"]], "win": bool(r["win"]), "ko": bool(r["ko"]), "t_ko": r["t_ko"], "pct": list(r["pct"]),
                                       "challenge": bool(r2.desafio(f, r, False)), "chance_200": R.chance(jog, adv, t, 200),
                                       "passive_used": f["passive"]})
     p = os.path.join(RAIZ, "tests", "data", "fase10a_casos.json")
     with open(p, "w", encoding="utf-8") as fh:
         json.dump({"_doc": "Fase 10a (docs/fases/fase10a-design.md). Gerado por tools/sim/fase10a_sim.py exportar a partir de "
-                           "data/ronda.json -> nights.world. Jogador = (0,3; 0,3; 0,4) x soma do vilao x m.", "clues": CLUES,
+                           "data/ronda.json -> nights.world. Jogador = (0,3; 0,3; 0,4) x soma do vilao x m. opp = atributos do vilao COM as pistas (B3: agilidade do Magno x (1 - agility_cut x pistas); a forca tem +1e-3 por pista so para a chave do simulador, ignore).", "clues": CLUES,
                    "casos": casos}, fh, ensure_ascii=False, indent=1)
     print("gravado %s (%d casos)" % (p, len(casos)))
 
 
+# =================================================================== B3 do QA: o Magno precisa SE MOSTRAR em quase toda luta
+VIS = {}
+
+
+def _b3_um(R, jog, f, n=200, cedo=2.5):
+    """Melhor tatica: vitoria, duracao media, % de lutas com >= 1 esquiva DELE (sumico) ate `cedo` s e em qualquer hora, % com SUMIU! da
+    trava, 1a esquiva dele (mediana)."""
+    bt, p, pd, out = r2.melhor(R, jog, f, n)
+    adv = r2.adv_de(f)
+    dur, cedo_n, alg, blk, t1, vis_n, vis1 = [], 0, 0, 0, [], [], []
+    for s in range(1, n + 1):
+        r = R.lutar(jog, adv, bt, s, registro=True)
+        dur.append(r["t_ko"] if r["ko"] else r["t"])
+        es = [e["t"] for e in r["ev"] if e["who"] == 0 and e["type"] == "dodge"]
+        cedo_n += 1 if any(t <= cedo for t in es) else 0
+        alg += 1 if es else 0
+        if es:
+            t1.append(es[0])
+        blk += 1 if r.get("bloqueios", 0) > 0 else 0
+        # regra B3 (so tela): 1o ataque DELE = sumico; depois 1 a cada `trick_every`; toda esquiva dele = sumico
+        atq = [e["t"] for e in r["ev"] if e["who"] == 1]
+        cada = int(f.get("signal", {}).get("trick_every", 3))
+        vis = sorted(set([t for i, t in enumerate(atq) if i % cada == 0] + es))
+        vis_n.append(len(vis))
+        vis1.append(vis[0] if vis else None)
+    vv = [x for x in vis1 if x is not None]
+    VIS.update({"com": len(vv) / n, "media": sum(vis_n) / n, "t1": med(vv) if vv else None, "t1_max": max(vv) if vv else None})
+    return p, pd, sum(dur) / n, cedo_n / n, alg / n, blk / n, (med(t1) if t1 else None)
+
+
+def sec_b3():
+    b1._init_w("boxing", 1, True)
+    r2.RL = f5.DADOS[0].c["round_length"]
+    with open(os.path.join(AQUI, "fase9b_vetores.json"), encoding="utf-8") as fh:
+        V = json.load(fh)
+    fat = float(os.environ.get("SIM_B3_FAT", "1.6"))   # a noite mediana do complexo = vetor do Piao x 1,6 (~110B)
+    formas = [tuple(float(y) for y in x.split("/")) for x in os.environ.get("SIM_B3_FORMAS", "%g/%g/%g" % tuple(FIGW[0][c] / (FIGW[0]["strength"] + FIGW[0]["agility"] + FIGW[0]["endurance"]) for c in ("strength", "agility", "endurance"))).split(";")]
+    somas = [float(x) * 1e9 for x in os.environ.get("SIM_B3_SOMAS", "%g" % ((FIGW[0]["strength"] + FIGW[0]["agility"] + FIGW[0]["endurance"]) / 1e9)).split(",")]
+    cortes = [float(x) for x in os.environ.get("SIM_B3_CORTE", "-1").split(",")]   # -1 = o do dado
+    f0 = FIGW[0]
+    print("\n## B3: Magno na noite mediana do complexo (vetor opp_mun_2 x %.1f), melhor tatica, 200 sementes" % fat)
+    print("| forma F/A/R | soma | corte de agilidade por pista | combinacao | previa 0 / 1 / 2 pistas | duracao media (s) | luta com sumico ate 2,5 s | "
+          "com sumico | com SUMIU! da trava | 1a esquiva dele (med, s) | desafio (0 pistas) | regra B3: lutas com sumico visivel; por luta; 1o (med/max, s) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for fo in formas:
+        for S in somas:
+            for corte in cortes:
+                base = dict(f0, strength=S * fo[0], agility=S * fo[1], endurance=S * fo[2],
+                            clue={"agility_cut": corte if corte >= 0 else float(f0.get("clue", {}).get("agility_cut", 0.0))})
+                ps = []
+                for (a, k) in f8.COMBOS:
+                    R = f8.regras(a, k)
+                    jog = tuple(x * fat for x in V["%s|%d|opp_mun_2" % (a, k)][:3])
+                    linhas = [_b3_um(R, jog, magno_agil(base, n)) for n in range(CLUES["max"] + 1)]
+                    p0 = _b3_um(R, jog, magno_agil(base, 0))   # de novo, para o VIS ser o de 0 pistas
+                    ps.append(p0[0])
+                    print("| %s | %.0fB | %g | %s %s | %s | %.1f | %.0f%% | %.0f%% | %.0f%% | %s | %.0f%% | %.0f%%; %.1f; %s/%s |" % (
+                        "/".join("%g" % x for x in fo), S / 1e9, corte, f8.NOME[a], f8.NOME_P[(a, k)],
+                        " / ".join("%.0f%%" % (100 * l[0]) for l in linhas), p0[2], 100 * p0[3], 100 * p0[4], 100 * p0[5],
+                        "-" if p0[6] is None else "%.1f" % p0[6], 100 * p0[1],
+                        100 * VIS["com"], VIS["media"], "-" if VIS["t1"] is None else "%.1f" % VIS["t1"],
+                        "-" if VIS["t1_max"] is None else "%.1f" % VIS["t1_max"]), flush=True)
+                print("| | | | **mediana das 6** | **%.0f%%** (%.0f-%.0f%%) | | | | | | | |" % (100 * med(ps), 100 * min(ps), 100 * max(ps)))
+
+
 def main():
     secs = sys.argv[1:] or ["sonda"]
+    if "b3" in secs:
+        sec_b3()
     if "sonda" in secs:
         sec_sonda()
     if "aprox" in secs:
