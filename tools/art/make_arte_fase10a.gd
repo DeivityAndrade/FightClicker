@@ -1576,8 +1576,8 @@ func make_bracket() -> void:
 # ================================================================== 7. PONTO DO CAPUZ no complexo e no templo
 ## Sem sprite novo: o mesmo capuz no prego (hood_on_nail_gym, 16x22, pivô = cabeça do prego (8,1)). Pontos escolhidos
 ## ao lado do recorte do vulto de cada local, em parede lisa, fora de pôster e de aparelho; conferidos na prancha.
-const ELITE_HOOD := Vector2i(520, 68)
-const TEMPLE_HOOD := Vector2i(477, 66)
+const ELITE_HOOD := Vector2i(364, 68)  # QA B1: fora do painel da loja (x >= 508)
+const TEMPLE_HOOD := Vector2i(462, 104)
 var HOOD_SHOTS := {}
 
 func make_hood_spots() -> void:
@@ -1594,11 +1594,11 @@ func make_hood_spots() -> void:
 	META["_layout"] = {
 		"elite_hood_spot": {"point": [ELITE_HOOD.x, ELITE_HOOD.y], "location": "elite", "sprite": "hood_on_nail_gym",
 			"anchor": "pivô = cabeça do prego (8,1)", "size": [16, 22], "layer": "wall", "z": -44,
-			"click_rect": [ELITE_HOOD.x - 10, ELITE_HOOD.y - 1, 20, 24],
+			"click_rect": [ELITE_HOOD.x - 2, ELITE_HOOD.y - 2, 28, 36], "scale": 1.5,
 			"note": "Fase 10a: capuz no COMPLEXO, só para a chave mundial. Parede de concreto entre o recorte do vulto (482..504) e a vitrine de cinturões (x >= 534), abaixo do PICO AZUL. Juntar a hood.spot_by_location ao ligar."},
 		"temple_hood_spot": {"point": [TEMPLE_HOOD.x, TEMPLE_HOOD.y], "location": "temple", "sprite": "hood_on_nail_gym",
 			"anchor": "pivô = cabeça do prego (8,1)", "size": [16, 22], "layer": "wall", "z": -44,
-			"click_rect": [TEMPLE_HOOD.x - 10, TEMPLE_HOOD.y - 1, 20, 24],
+			"click_rect": [TEMPLE_HOOD.x - 2, TEMPLE_HOOD.y - 2, 28, 36], "scale": 1.5,
 			"note": "Fase 10a: capuz no TEMPLO, só para a chave mundial. Pilar de pedra da direita do portal, acima do recorte (459,112) e abaixo das bandeirolas. Como o templo é a céu aberto, o capuz no prego do pilar é o mesmo sinal da cidade."},
 	}
 

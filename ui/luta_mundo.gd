@@ -1,7 +1,7 @@
 class_name LutaMundo
 extends RefCounted
 ## Fase 10a: o que só a luta da CHAVE MUNDIAL da noite tem na tela (tudo visual; os eventos e o resultado são os de sempre):
-## - arena do terraço do shopping, com o COELHO sentado na cadeira do meio (Magno) e o neon que falha;
+## - arena do Circo Lua Torta (por dentro da lona), com o COELHO sentado na cadeira do meio (Magno) e as lampadinhas da placa correndo em laço;
 ## - Magno Sumiço: a cartola treme (`night_w1_warn`) 1 s antes de cada SUMIU!, e o LENÇOL cobre o ringue por 1 s (a arena muda de lugar);
 ## - Seu Nonato: o idle vira `night_w2_glow` enquanto a guarda vale, depois `glow_off` e O BRILHO APAGOU; na entrada, o GINÁSIO DA RUA 9 acende
 ##   uma lâmpada por vez e as cadeiras vazias aplaudem (mais curto depois da 1ª vitória);
@@ -18,9 +18,8 @@ var t  # a TelaLuta (sem tipo: os membros são dela)
 var lutador := ""
 var momento: Dictionary = {}
 var _coelho: AnimSprite
-var _neon: AnimSprite
-var _neon_s := 3.0
-var _camadas := ""  # prefixo das camadas da arena agora ("" = a do terraço)
+var _luzes_arena: AnimSprite
+var _camadas := ""  # prefixo das camadas da arena agora ("" = a do circo)
 # entrada
 var _ov: AnimSprite
 var _luzes: AnimSprite
@@ -49,7 +48,7 @@ static func e_da_chave(luta: Dictionary) -> bool:
 
 
 # ---------------------------------------------------------------- arena
-## Depois que a tela montou as camadas da arena: o coelho (só no Magno) e o neon que falha.
+## Depois que a tela montou as camadas da arena: o coelho (só no Magno) e as lampadinhas em laço.
 func montar() -> void:
 	var cfg: Dictionary = UiTema.manifest().get("fight_layout", {}).get("arenas", {}).get(ARENA, {})
 	var seat: Dictionary = cfg.get("coelho_seat", {})
@@ -61,29 +60,22 @@ func montar() -> void:
 		t._mundo.add_child(_coelho)
 		var s := UiTema.sprite("night_w1_rabbit")
 		_coelho.tocar(range(int(s.get("frames", 1))), float(s.get("fps", 2)), true)
-	if not UiTema.sprite(ARENA + "_neon").is_empty():
-		_neon = AnimSprite.new()
-		_neon.definir(ARENA + "_neon")
-		_neon.position = UiTema.pos(ARENA + "_neon")
-		_neon.z_index = -99
-		t._mundo.add_child(_neon)
-		_neon.parar(0)
-		_neon_s = 2.0 + float(t._rng.randi_range(0, 3))
+	if not UiTema.sprite(ARENA + "_luzes").is_empty():
+		_luzes_arena = AnimSprite.new()
+		_luzes_arena.definir(ARENA + "_luzes")
+		_luzes_arena.position = UiTema.pos(ARENA + "_luzes")
+		_luzes_arena.z_index = -99
+		t._mundo.add_child(_luzes_arena)
+		var sl := UiTema.sprite(ARENA + "_luzes")
+		_luzes_arena.tocar(range(int(sl.get("frames", 1))), float(sl.get("fps", 3.0)), true)
 
 
-## Todo quadro (vivo ou na entrada): o neon falha de vez em quando.
-func passo_arena(delta: float) -> void:
-	if _neon == null or not is_instance_valid(_neon) or _camadas != "":
-		return
-	_neon_s -= delta
-	if _neon_s <= 0.0:
-		_neon_s = 3.0 + float(t._rng.randi_range(0, 3))
-		var s := UiTema.sprite(ARENA + "_neon")
-		var seq: Array = (s.get("anim", {}) as Dictionary).get("falha", [0, 1, 0, 0, 1, 0])
-		_neon.tocar(seq, 8.0, false, func() -> void: _neon.parar(0))
+## Todo quadro: as lampadinhas correm sozinhas (laço do AnimSprite); nada a fazer aqui.
+func passo_arena(_delta: float) -> void:
+	pass
 
 
-## Troca as 4 camadas da arena de uma vez (convenção `_dark_` das outras arenas: sem modulate). "" = o terraço.
+## Troca as 4 camadas da arena de uma vez (convenção `_dark_` das outras arenas: sem modulate). "" = o circo.
 func camadas(prefixo: String, parado: bool = false) -> void:
 	var pre := prefixo if prefixo != "" else ARENA
 	_camadas = "" if prefixo == "" else prefixo
@@ -105,8 +97,8 @@ func camadas(prefixo: String, parado: bool = false) -> void:
 	var noite_arena := prefixo == ""
 	if _coelho != null:
 		_coelho.visible = noite_arena
-	if _neon != null:
-		_neon.visible = noite_arena
+	if _luzes_arena != null:
+		_luzes_arena.visible = noite_arena
 
 
 # ---------------------------------------------------------------- entrada
@@ -197,7 +189,7 @@ func passo(delta: float) -> void:
 		terminar()
 
 
-## Acabou (ou o clique/ESC pulou): a arena volta para o terraço e ele entra em cena no idle (Nonato: já brilhando).
+## Acabou (ou o clique/ESC pulou): a arena volta para o circo e ele entra em cena no idle (Nonato: já brilhando).
 func terminar() -> void:
 	if t._pre != "mundo":
 		return

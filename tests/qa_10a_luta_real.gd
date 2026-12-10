@@ -353,7 +353,7 @@ func _magno(rotulo: String, crit: Callable) -> void:
 	print(_log_str(tl, "camadas"))
 	print(_log_str(tl, "pre"))
 	ok(tela._mundo_noite and tela._mn != null, "a tela trata como luta mundial")
-	ok(str(seen.arena_pre) == "arena_noite_mundial", "arena do terraco (%s)" % str(seen.arena_pre))
+	ok(str(seen.arena_pre) == "arena_noite_mundial", "arena do circo (%s)" % str(seen.arena_pre))
 	ok(seen.coelho, "o coelho aparece na cadeira durante a luta real")
 	ok(seen.coelho_vis_pre, "o coelho ja esta na cadeira durante o letreiro de entrada")
 	print("coelho em %s" % str(seen.coelho_pos))
@@ -394,7 +394,7 @@ func _magno(rotulo: String, crit: Callable) -> void:
 		return
 	ok(viu_troca, "o lenço cobre o ringue e a arena troca para a do Ringue da Lua (t=%.2f; esperado ~5,5)" % t_troca)
 	ok(viu_troca and absf(t_troca - 5.33) < 1.0, "o lençol cai na virada do 1o round (t=%.2f)" % t_troca)
-	ok(voltou or _fim_real(tl.info) < t_troca + 1.5, "a arena volta ao terraco depois do lencol")
+	ok(voltou or _fim_real(tl.info) < t_troca + 1.5, "a arena volta ao circo depois do lencol")
 	var premio = _fluxo().janela
 	ok(premio != null, "janela do premio aberta depois da luta real")
 	print("final: win=%s ko=%s fim=%.2f" % [str(tl.info.result.win), str(tl.info.result.ko), _fim_real(tl.info)])

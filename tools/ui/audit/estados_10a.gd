@@ -1,7 +1,7 @@
 extends RefCounted
 ## Estados do ui_audit.gd: Fase 10a (chave mundial da noite: Magno Sumiço e Seu Nonato). O capuz no complexo e no templo, a aba CHAVE MUNDIAL do
 ## Esconderijo (degrau 1, pista, degrau 2 com DESAFIO, trancada por cada trava, "SÓ NO COMPLEXO E NO TEMPLO", fechada, as outras abas em modo
-## chave), o busto do Capivarão, o ÁLBUM (capa, normal, rara, "???"), a aproximação e a prévia com as vagas de pista, a luta no terraço (coelho,
+## chave), o busto do Capivarão, o ÁLBUM (capa, normal, rara, "???"), a aproximação e a prévia com as vagas de pista, a luta no circo (coelho,
 ## aviso e lençol do Magno; entrada no Ginásio da Rua 9, brilho e O BRILHO APAGOU do Nonato) e o prêmio. Usa o auditor `au`; a lógica anda por `tick()`.
 
 const NOMES := [
@@ -407,7 +407,7 @@ func _noites() -> void:
 			forcado[0] = 1.0)
 		await au._esperar(0.3)
 		au._exigir(tl._mundo_noite and tl._mn != null, "f10a_entrada_w1", "a luta é a da chave mundial")
-		au._exigir(tl._arena_pre == "arena_noite_mundial", "f10a_entrada_w1", "a arena é o terraço do shopping (%s)" % tl._arena_pre)
+		au._exigir(tl._arena_pre == "arena_noite_mundial", "f10a_entrada_w1", "a arena é o Circo Lua Torta (%s)" % tl._arena_pre)
 		au._exigir(tl._pre == "mundo", "f10a_entrada_w1", "a entrada do Magno começa (pre %s)" % tl._pre)
 		au._exigir(tl._mn._coelho != null and tl._mn._coelho.visible, "f10a_entrada_w1", "o coelho está sentado na cadeira do meio")
 		if tl._mn._coelho != null:
@@ -421,7 +421,7 @@ func _noites() -> void:
 			au._exigir(ok2 and tl._mn._camadas == "arena_ringue" and tl._pre == "mundo", "f10a_luta_w1_lencol", "a arena mudou de lugar com o relógio parado (%s, pre %s)" % [tl._mn._camadas, tl._pre])
 			await au._ver("f10a_luta_w1_lencol")
 			var ok3: bool = await _esperar_ate(func() -> bool: return tl._pre == "", 6.0)
-			au._exigir(ok3 and tl._mn._camadas == "", "f10a_luta_w1_lencol", "a entrada acaba, o lençol some e a arena volta para o terraço")
+			au._exigir(ok3 and tl._mn._camadas == "", "f10a_luta_w1_lencol", "a entrada acaba, o lençol some e a arena volta para o circo")
 		# o clique pula a entrada
 		if tl._pre == "mundo":
 			tl._clique_geral()
@@ -449,7 +449,7 @@ func _noites() -> void:
 		await au._esperar(0.5)
 		await au._ver("f10a_entrada_w2_aplauso")
 		await _esperar_ate(func() -> bool: return tl2._pre == "", 6.0)
-		au._exigir(tl2._pre == "" and tl2._mn._camadas == "", "f10a_entrada_w2_aplauso", "a entrada acaba e a arena volta para o terraço")
+		au._exigir(tl2._pre == "" and tl2._mn._camadas == "", "f10a_entrada_w2_aplauso", "a entrada acaba e a arena volta para o circo")
 		if au._quer("f10a_luta_w2_brilho") or au._quer("f10a_luta_w2_apagou"):
 			var ok6: bool = await _esperar_ate(func() -> bool: return str(tl2._l[1].spr.nome_sprite) == "night_w2_glow", 8.0)
 			au._exigir(ok6, "f10a_luta_w2_brilho", "o idle do Nonato é o brilho (night_w2_glow) enquanto a guarda vale (%s)" % str(tl2._l[1].spr.nome_sprite))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wnns4y83g2he"
-path="res://.godot/imported/arena_noite_mundial_neon.png-3fd5202f15ed3bf48edc6566fd63c041.ctex"
+uid="uid://d1pcpfras0a5v"
+path="res://.godot/imported/arena_noite_mundial_luzes.png-5104ae12971fa022bdacc2072a422dc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/chave_mundial/arena_noite_mundial_neon.png"
-dest_files=["res://.godot/imported/arena_noite_mundial_neon.png-3fd5202f15ed3bf48edc6566fd63c041.ctex"]
+source_file="res://assets/sprites/chave_mundial/arena_noite_mundial_luzes.png"
+dest_files=["res://.godot/imported/arena_noite_mundial_luzes.png-5104ae12971fa022bdacc2072a422dc9.ctex"]
 
 [params]
 

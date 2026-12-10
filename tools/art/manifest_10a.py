@@ -1,4 +1,4 @@
-# Fase 10a (UI/UX): registra no manifest a arte da CHAVE MUNDIAL DA NOITE (Magno Sumico e Seu Nonato, retratos, arena do terraco do shopping,
+# Fase 10a (UI/UX): registra no manifest a arte da CHAVE MUNDIAL DA NOITE (Magno Sumico e Seu Nonato, retratos, arena do Circo Lua Torta,
 # Ginasio da Rua 9, Capivarao, album, icones, lencol, chave de 3 degraus) e os pontos do capuz no complexo e no templo.
 #   python -I tools/art/manifest_10a.py
 # Le tools/art/fase10a_viloes.json (Artista de Personagens) e tools/art/fase10a_pecas.json (Diretor de Arte); so acrescenta/atualiza as chaves
@@ -13,8 +13,8 @@ META_VILOES = os.path.join(ROOT, "tools", "art", "fase10a_viloes.json")
 META_PECAS = os.path.join(ROOT, "tools", "art", "fase10a_pecas.json")
 RES = "res://assets/sprites/"
 ARENAS = {
-    "arena_noite_mundial": {"lugar": "Chave mundial, TERRACO DO SHOPPING FECHADO [ROT arena_noite_mundial_name] (terraco a noite, letreiro com neon que falha, escada rolante parada, ringue de evento, 3 cadeiras dobraveis na beira para o coelho)",
-                            "neon": "arena_noite_mundial_neon", "swap": "arena_ringue"},
+    "arena_noite_mundial": {"lugar": "Chave mundial, CIRCO LUA TORTA por dentro da lona [ROT arena_noite_mundial_name] (picadeiro virado ringue, placa e moldura da entrada com lampadinhas correndo, trapezio parado, 3 cadeiras dobraveis na beira para o coelho)",
+                            "lights": "arena_noite_mundial_luzes", "swap": "arena_ringue"},
     "arena_ginasio_rua9": {"lugar": "Chave mundial, GINASIO DA RUA 9 (o momento do Seu Nonato: 5 lampadas acendem uma a uma, cadeiras vazias aplaudem)",
                            "lights": "ginasio_rua9_lights", "bulb": "ginasio_rua9_bulb"},
 }
@@ -49,6 +49,7 @@ def main():
         e = {k: inteiro(x) for k, x in d.items() if k not in ("rel", "replaces")}
         e["file"] = RES + d["rel"]
         S[sid] = dict(sorted(e.items()))
+    S.pop("arena_noite_mundial_neon", None)  # o neon do terraco saiu: as luzes do circo (arena_noite_mundial_luzes) tomaram o lugar
     # 3) arenas (mesma geometria da arena do Ringue)
     base = FL["arenas"]["arena_ringue"]
     for aid, extra in ARENAS.items():

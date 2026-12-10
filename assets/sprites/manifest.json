@@ -237799,8 +237799,13 @@
 		"arena_noite_mundial_bg": {
 			"coelho_seat": {
 				"chair_x0": 582,
-				"draw": "coelho (Artista de Personagens) com a base das coxas em y = seat_top_y, centro x = chair_x0 + 8; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
+				"draw": "night_w1_rabbit (32x56, pivô 16,52, já com a cadeira) com o pivô em rabbit_pos, cobrindo a cadeira do meio; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
 				"floor_y": 336,
+				"rabbit_pos": [
+					590,
+					336
+				],
+				"rabbit_sprite": "night_w1_rabbit",
 				"seat_top_y": 325
 			},
 			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_bg.png",
@@ -237810,7 +237815,7 @@
 				360
 			],
 			"frames": 1,
-			"note": "Fase 10a: arena da CHAVE MUNDIAL, TERRAÇO DO SHOPPING FECHADO [ROT arena_noite_mundial_name]. Letreiro SHOPPING GOSTO DO MUNDO aceso só em STO DO / NDO, escada rolante parada com corrente e cone, carrinhos empilhados, poste de sódio (o da direita queimado), vaga amarela, poça com neon. Ringue de evento: lona vinho com o globo gasto, almofada de fita zebrada. Na beira do ringue (direita) a fileira de 3 cadeiras dobráveis da amostra aprovada; a do meio é o LUGAR DO COELHO (desenhado vazio). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318.",
+			"note": "Fase 10a: arena da CHAVE MUNDIAL, DENTRO DA LONA DO CIRCO LUA TORTA [ROT arena_noite_mundial_name], depois do espetáculo. Ringue montado no picadeiro de serragem (lona azul-noite com o globo dourado, saia de veludo com franja, postes listrados de circo, cordas creme). Teto de gomos vermelho/creme, sanefa, bandeirolas; 2 mastros com a treliça, trapézio parado, plataforma e escada de corda; holofotes quentes nos mastros; arquibancada de madeira em arco com pouca gente; janela de lona aberta com a lua (luar frio); entrada dos artistas com a cortina, a placa CIRCO LUA TORTA, o palquinho e a escadinha; baús, arcos, monociclo e o tambor de bicho. Na beira do ringue (direita, na serragem) as 3 cadeiras dobráveis; a do meio é o LUGAR DO COELHO. Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318.",
 			"pivot": [
 				0,
 				0
@@ -237828,7 +237833,7 @@
 				100
 			],
 			"frames": 2,
-			"note": "Fase 10a: pouca gente atrás do ringue: gente de capuz da cidade e GENTE DE LONGE (boné, mala de rodinha, bandeirinha de país inventado). Quadro 1: braços sobem. Recortado onde o ringue fica na frente.",
+			"note": "Fase 10a: pouca gente de pé atrás do ringue, na serragem: GENTE DO CIRCO que ficou para ver (2 palhaços sem o show, o homem forte de regata listrada, a trapezista de capa) e GENTE DE LONGE (capuz, boné e mala de rodinha, bandeirinha de país inventado). Quadro 1: o palhaço acena, o forte levanta os braços, a trapezista ergue a mão, uns balançam. Recortado onde o ringue fica na frente.",
 			"pivot": [
 				0,
 				0
@@ -237846,7 +237851,7 @@
 				48
 			],
 			"frames": 2,
-			"note": "Fase 10a: na frente, à esquerda, carrinhos encaixados e o VIGIA DORMINDO na cadeira (quadro 1: a cabeça cai 1 px, o z vira Z). À direita só a ponta de um carrinho na borda: o canto da direita é da fileira do coelho, nada passa na frente dele.",
+			"note": "Fase 10a: na frente, à esquerda, o baú grande do circo com um baú menor e o CACHORRO DO CIRCO dormindo enrolado (gola de babado; quadro 1 respira e o z muda) e a escadinha de 3 degraus; à direita o tambor de bicho listrado. O canto da direita depois de x 552 é da fileira do coelho: nada passa na frente dele.",
 			"pivot": [
 				0,
 				0
@@ -237854,34 +237859,6 @@
 			"pos": [
 				0,
 				312
-			]
-		},
-		"arena_noite_mundial_neon": {
-			"anim": {
-				"falha": [
-					0,
-					1,
-					0,
-					0,
-					1,
-					0
-				]
-			},
-			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_neon.png",
-			"fps": 0,
-			"frame_size": [
-				38,
-				20
-			],
-			"frames": 2,
-			"note": "Fase 10a (opcional): o NEON QUE FALHA. Recorte do letreiro na posição exata (quadro 0 = aceso, igual ao _bg; quadro 1 = 'NDO' apagado). Piscar de vez em quando (ex.: a cada 3..6 s, a sequência falha a 8 qps). Sem ele o _bg já funciona.",
-			"pivot": [
-				0,
-				0
-			],
-			"pos": [
-				263,
-				65
 			]
 		},
 		"arena_noite_mundial_ropes_side": {
@@ -237892,7 +237869,7 @@
 				161
 			],
 			"frames": 1,
-			"note": "Fase 10a: cordas brancas laterais e os postes da frente com a fita zebrada, por cima dos lutadores (z 330).",
+			"note": "Fase 10a: cordas creme laterais e os postes da frente listrados de circo com a bola dourada, por cima dos lutadores (z 330).",
 			"pivot": [
 				0,
 				0
@@ -237927,7 +237904,7 @@
 				64
 			],
 			"frames": 5,
-			"note": "Fase 10a: BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça do mockup aprovado (ronda2a_capivarao_v2) olhando para a esquerda; boné de entregador, camisa molhada de suor, panfleto no bolso do calção. Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta.",
+			"note": "Fase 10a (v3): BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça de espuma do mockup aprovado (ronda2a_capivarao_v2) em 3/4 olhando para a esquerda, com volume; boné de entregador amarelo, camisa listrada do Brejo F.C. molhada de suor, panfleto amarelo no bolso do peito. 0 normal (cabeça baixa, ombro caído), 1 susto (pula, o olho de verdade na fresta, boné voa), 2 bebendo (copo e canudo na fresta), 3 pensando (cabeça de lado, pata no queixo, balão), 4 de costas (zíper emperrado na nuca, número 10). Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta.",
 			"pivot": [
 				0,
 				0
@@ -237941,7 +237918,7 @@
 				72
 			],
 			"frames": 1,
-			"note": "Fase 10a: retalho de cortiça com a tachinha atrás do busto (72x72; o busto vai em +4,+4). Opcional.",
+			"note": "Fase 10a (v3): placa de cortiça de topo em arco com borda de madeira, halo de luz quente atrás da cabeça, a flâmula do Brejo F.C. presa na cortiça e a régua de madeira embaixo onde o busto apoia (72x72, cantos de cima transparentes; o busto vai em +4,+4). Opcional.",
 			"pivot": [
 				0,
 				0
@@ -238379,6 +238356,30 @@
 				0,
 				0
 			]
+		},
+		"arena_noite_mundial_luzes": {
+			"anim": {
+				"pisca": [
+					0,
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_luzes.png",
+			"fps": 3,
+			"frame_size": [
+				132,
+				122
+			],
+			"frames": 2,
+			"note": "Fase 10a (opcional): as LAMPADINHAS da placa e da moldura da entrada correndo (uma sim, uma não). Recorte na posição exata, logo acima do _bg e abaixo do _crowd_back; o quadro 0 é igual ao _bg, então sem ele nada quebra. Tocar em laço, 3 qps. Substitui o antigo _neon do terraço.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				254,
+				110
+			]
 		}
 	},
 	"fight_layout": {
@@ -238741,7 +238742,7 @@
 				}
 			},
 			"arena_noite_mundial": {
-				"lugar": "Chave mundial, TERRACO DO SHOPPING FECHADO [ROT arena_noite_mundial_name] (terraco a noite, letreiro com neon que falha, escada rolante parada, ringue de evento, 3 cadeiras dobraveis na beira para o coelho)",
+				"lugar": "Chave mundial, CIRCO LUA TORTA por dentro da lona [ROT arena_noite_mundial_name] (picadeiro virado ringue, placa e moldura da entrada com lampadinhas correndo, trapezio parado, 3 cadeiras dobraveis na beira para o coelho)",
 				"lamp": false,
 				"ring_canvas": {
 					"top_y": 262,
@@ -238761,13 +238762,18 @@
 					440
 				],
 				"ropes_overlay": "arena_noite_mundial_ropes_side",
-				"neon": "arena_noite_mundial_neon",
+				"lights": "arena_noite_mundial_luzes",
 				"swap": "arena_ringue",
 				"note": "Fase 10a: mesmas camadas e posicoes das outras arenas (_bg, _crowd_back, _crowd_front, _ropes_side). Sem _lamp e sem telao.",
 				"coelho_seat": {
 					"chair_x0": 582,
-					"draw": "coelho (Artista de Personagens) com a base das coxas em y = seat_top_y, centro x = chair_x0 + 8; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
+					"draw": "night_w1_rabbit (32x56, pivô 16,52, já com a cadeira) com o pivô em rabbit_pos, cobrindo a cadeira do meio; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
 					"floor_y": 336,
+					"rabbit_pos": [
+						590,
+						336
+					],
+					"rabbit_sprite": "night_w1_rabbit",
 					"seat_top_y": 325
 				}
 			},
