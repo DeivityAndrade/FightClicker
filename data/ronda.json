@@ -757,7 +757,144 @@
 					"id": "night_w3",
 					"step": 3,
 					"hidden": true,
-					"_doc": "O chefe mundial (10b). Aparece como '???' e nao luta na 10a."
+					"_doc_hidden": "10b: o chefe ja tem os dados, mas fica hidden ate o Programador ligar as 2 fases (docs/fases/fase10b-design.md secao 11). Com hidden true o jogo de hoje so le o id (cartao '???'): nada muda. Ao ligar: hidden false.",
+					"_doc": "Fase 10b (docs/fases/fase10b-design.md). CORNELIO, o coelho da Lua Torta: chefe de 2 FASES na mesma luta. Fase 1 = o Magno 'com tudo' (phase1; passiva do night_w1, sem pistas). Se o vulto vence a fase 1, o coelho guarda o Magno na cartola, a lona sobe e comeca a fase 2 (este lutador) com a vida que sobrou ao vulto (between.carry_life) e o MESMO RandomNumberGenerator (1 semente decide a luta inteira). Perder em qualquer fase = a mesma derrota (capuz, REVANCHE, 1 pista). Previa = a luta inteira nas mesmas sementes: 1 numero so.",
+					"approach": {
+						"id": "world_w3",
+						"name": "world_occ_w3",
+						"spot": "world_spot_w3",
+						"gap_min": 1.0,
+						"gap_max": 1.5,
+						"warn_s": 0.4,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "night_w3_name",
+					"nickname": "night_w3_nick",
+					"anon": "night_w3_anon",
+					"profile": "FORTE",
+					"strength": 17700000000000,
+					"agility": 13000000000000,
+					"endurance": 15800000000000,
+					"passive": {
+						"id": "adv_ja_vi",
+						"_doc": "JA VI ISSO: ele assistiu a chave inteira. LE o jeito PRINCIPAL do vulto: locks = {tipo da passiva do jogador: read[tipo]} (a leitura do Bento, SEM a guarda). O tipo do plano B fica sem entrada, entao o plano B escapa (regra 9a, usa_b). Sem arte: nada.",
+						"read": {
+							"fast_hands": {
+								"ko_per_streak": 0.25,
+								"ko_cap": 0.25,
+								"damage_mult": 0.58
+							},
+							"counter_punch": {
+								"ko_per_charge": 0.25,
+								"ko_cap": 0.25,
+								"damage_mult": 0.66
+							},
+							"submission": {
+								"sub_base": 0.5,
+								"sub_cap": 0.5
+							},
+							"top_control": {
+								"td_base": 0.25,
+								"td_cap": 0.25,
+								"damage_mult": 0.92
+							},
+							"shin": {
+								"spin_ko": 0.5
+							},
+							"thai_clinch": {
+								"clinch_base": 0.25,
+								"clinch_cap": 0.25,
+								"damage_mult": 0.76
+							}
+						}
+					},
+					"phase1": {
+						"id": "night_w3_p1",
+						"passive_from": "night_w1",
+						"name": "night_w3_p1_name",
+						"nickname": "night_w3_p1_nick",
+						"profile": "RAPIDO",
+						"strength": 10500000000000,
+						"agility": 17500000000000,
+						"endurance": 7000000000000,
+						"look": "magno_dourado",
+						"_doc": "O Magno 'com tudo' (casaca dourada; o coelho ajuda por tras). Passiva, sinal (SUMIU!, truque de abertura, a cada 3, esquiva) e lencol de entrada = os do night_w1 (passive_from), com os atributos daqui. As pistas do chefe NAO mexem nele."
+					},
+					"between": {
+						"carry_life": true,
+						"heal": 0.0,
+						"turn_s": 5.0,
+						"turn_s_short": 2.0,
+						"banner": "night_w3_turn",
+						"_doc": "A virada (so tela, relogio parado): o Magno cai, o coelho se levanta, guarda o Magno na cartola, puxa a corda, a LONA SOBE e a Lua Torta acende. carry_life: a fase 2 comeca com a vida do vulto ao fim da fase 1 + heal (fracao da vida maxima, teto 1). Plano B do motor (D2): carry_life false = vida cheia. turn_s na 1a vez, turn_s_short depois (pulavel). Nao muda a luta."
+					},
+					"challenge": {
+						"type": "clean_win",
+						"min_life": 0.4,
+						"text": "world_ch_w3",
+						"_doc": "VENCA AS 2 FASES COM 40% DA VIDA: o clean_win de sempre, lido no fim da fase 2 (pct_player da fase 2 >= min_life). Com carry_life a vida gasta no Magno ja conta. Sem carry_life (plano B do motor): vida perdida somada nas 2 fases <= 1 - min_life."
+					},
+					"clue": {
+						"agility_cut": 0.15,
+						"_doc": "Pistas do Capivarao (ate clues.max): cada pista afrouxa a leitura (lock_add, teto 1) E tira agility_cut da agilidade do Cornelio. So na fase 2 e so a noite. Previa honesta."
+					},
+					"clue_lines": [
+						"night_w3_clue",
+						"night_w3_clue_1",
+						"night_w3_clue_2"
+					],
+					"dossier": {
+						"portrait": "night_w3_portrait",
+						"rap_sheet": "night_w3_rap",
+						"headline": "night_w3_headline",
+						"witness": "night_w3_witness"
+					},
+					"clipping": "night_w3_clipping",
+					"entrance_banner": "night_w3_entrance",
+					"phase2_banner": "night_w3_phase2",
+					"moment": {
+						"id": "big_top",
+						"when": "turn",
+						"card_s": 1.2,
+						"card_s_short": 0.6,
+						"_doc": "Toda fase 2 (100%): depois da virada, ainda com o relogio parado, o coelho tira da cartola a CARTA com o desenho do golpe principal do vulto (icone da arte do jogador) e mostra a plateia (card_s). A lona voando e a Lua Torta acendendo sao a virada (between). Na derrota dele: a Lua Torta apaga, a lua de verdade volta da cartola, ele aplaude."
+					},
+					"signal": {
+						"block_text": "world_ja_vi",
+						"first_hit_card": true,
+						"card_every": 3,
+						"_doc": "So tela. (1) o 1o golpe do vulto na fase 2 (acerto, critico ou esquiva dele) SEMPRE mostra a carta e JA VI!; (2) depois, 1 a cada card_every golpes do vulto; (3) todo acerto que a leitura segurou (opp_block) = JA VI!. Com plano B: a carta vira e mostra o desenho do plano B riscado ('ESSA EU NAO VI')."
+					},
+					"lines": {
+						"enter_card": "night_w3_card_enter",
+						"win": "night_w3_card_win",
+						"lose": "night_w3_card_lose",
+						"phase1_loss": "night_w3_card_not_yet"
+					},
+					"style": {
+						"id": "world_lua_torta",
+						"field": "top_color",
+						"option": "world_lua_torta"
+					},
+					"trophy": {
+						"id": "cartola_lua",
+						"slot": 2,
+						"sprite": "trophy_world_cartola",
+						"sprite_rare": "trophy_world_cartola_rare",
+						"name": "trophy_world_name",
+						"name_rare": "trophy_world_rare_name"
+					},
+					"press_title": "press_title_world",
+					"menu_layer": "lua_torta",
+					"night_move": {
+						"id": "o_lencol",
+						"name": "night_move_lencol_name",
+						"text": "night_move_lencol_text",
+						"anim": "vulto_lencol",
+						"_doc": "Golpe da noite (D7): so visual. Em toda VITORIA da noite (SUSTO nao tem luta; briga, Ringue, chave mundial), o golpe que decide vira O LENCOL: a capa cobre o vulto, ele aparece do outro lado e acerta. Vitoria por pontos: no gongo ele faz o lencol e aparece no corner dele. Nao muda evento, dano, sorteio nem chance; nao existe de dia."
+					},
+					"_doc_calibre": "Fase 1 Magno 35T (RAPIDO 0,3/0,5/0,2), fase 2 Cornelio 46,5T (FORTE 0,38/0,28/0,34), vida continua, heal 0. No ponto de calibre (vetor do Bento x30 = ~50T, templo avancado): TOTAL 31-40% (mediana 38%), fase 1 100%, vida ao fim da fase 1 65-85%; 1 pista 41-80%, 2 pistas 52-96%; desafio 2-6%. Com plano B (base 0,6): 34-94%. x25 (~42T) 0-18%; x35 (~59T) 89-98%. Leitura por jeito igualada para o total ficar 31-40% nas 6."
 				}
 			],
 			"capivarao": {
