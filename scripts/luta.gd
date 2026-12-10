@@ -334,7 +334,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var prox := [0.0, 0.0]
 	prox[cen.primeiro] = c.first_attack
 	prox[1 - cen.primeiro] = c.first_attack + intervalo / 2.0
@@ -470,7 +470,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var iv_j: float = base * float(P.interval_mult)
 	if box and float(P.speed_agility_max) > 1.0:  # Mão rápida: mais AGILIDADE, socos mais rápidos (rounds 1-2)
 		iv_j = iv_j / _clamp_fator(est.agi_raw, P.speed_agility_min, P.speed_agility_max)
@@ -674,7 +674,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var iv_j: float = base * float(P.interval_mult)
 	var mmax := int(P.marks_max)
 	var ganho: float = est.mark_gain
@@ -931,7 +931,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var iv_j: float = base * float(P.interval_mult)
 	var cmax := int(est.charge_max)
 	var por_esq := int(est.charge_per_dodge)
@@ -1053,7 +1053,7 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var iv_pe: float = base * float(P.interval_mult)
 	var iv_chao: float = iv_pe * float(P.top_interval_mult)
 	var td: float = est.td_chance
@@ -1194,7 +1194,7 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var tac: Array = cen.tac
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
-	var vida := [vmax[0], vmax[1]]
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
 	var iv_j: float = base * float(P.interval_mult)
 	var iv_cl: float = iv_j * float(P.clinch_interval_mult)
 	var ent: float = est.clinch_chance

@@ -342,6 +342,7 @@ func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
 			d["moment"] = (item.moment as Dictionary).duplicate(true) if item.get("moment", null) is Dictionary else {}
 			d["clue"] = {"agility_cut": _quieto(item.clue, "agility_cut", 0.0, 0.0, 1.0)} if item.get("clue", null) is Dictionary else {}  # B3: pista tira agilidade
 			d["signal"] = (item.signal as Dictionary).duplicate(true) if item.get("signal", null) is Dictionary else {}
+			_extras_chefe_mundo(item, d, p + "fighters." + str(d.id) + ".")
 		d["step"] = passo if passo > 0 else lutadores.size() + 1
 		vistos.append(str(d.id))
 		lutadores.append(d)
@@ -349,9 +350,41 @@ func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
 	if not lutadores.any(func(x: Dictionary) -> bool: return not bool(x.hidden)):
 		_aviso("noite '%s' sem lutador válido: ignorada." % id)
 		return {}
+	for x in lutadores:  # 10b: o 1º lutador de uma fase 1 precisa de uma passiva para copiar (`passive_from`), senão vira luta de 1 fase
+		if x.has("phase1") and not (x.phase1 as Dictionary).is_empty():
+			var de := str(x.phase1.passive_from)
+			if de != "" and not lutadores.any(func(y: Dictionary) -> bool: return str(y.id) == de and not bool(y.hidden)):
+				_aviso("%sfighters.%s.phase1.passive_from '%s' não existe: luta de 1 fase só." % [p, x.id, de])
+				x["phase1"] = {}
 	r["fighters"] = lutadores
 	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
 	return r
+
+
+## 10b: campos opcionais do chefe de 2 fases (Cornélio): `phase1` (o Magno "com tudo"), `between` (a virada), `lines`, `night_move`,
+## troféu, título da imprensa, camada do menu, letreiro da fase 2. Ausente/ruim = vazio (o vilão luta como os outros).
+func _extras_chefe_mundo(item: Dictionary, d: Dictionary, q: String) -> void:
+	var f1 = item.get("phase1", null)
+	d["phase1"] = {}
+	if f1 is Dictionary:
+		var fo := _quieto(f1, "strength", 0.0, 0.0, 1.0e15)
+		var ag := _quieto(f1, "agility", 0.0, 0.0, 1.0e15)
+		var re := _quieto(f1, "endurance", 0.0, 0.0, 1.0e15)
+		if fo > 0.0 and ag > 0.0 and re > 0.0 and str(f1.get("passive_from", "")) != "":
+			d["phase1"] = {"id": str(f1.get("id", str(d.id) + "_p1")), "passive_from": str(f1.passive_from), "name": str(f1.get("name", "")),
+				"nickname": str(f1.get("nickname", "")), "profile": str(f1.get("profile", "")), "strength": fo, "agility": ag, "endurance": re,
+				"look": str(f1.get("look", ""))}
+		else:
+			_aviso("%sphase1 sem atributo positivo ou sem passive_from: luta de 1 fase só." % q)
+	var bt = item.get("between", null)
+	var bd: Dictionary = bt if bt is Dictionary else {}
+	d["between"] = {"carry_life": bool(bd.get("carry_life", true)), "heal": _quieto(bd, "heal", 0.0, 0.0, 1.0), "turn_s": _quieto(bd, "turn_s", 5.0, 0.0, 60.0),
+		"turn_s_short": _quieto(bd, "turn_s_short", 2.0, 0.0, 60.0), "banner": str(bd.get("banner", ""))}
+	for k in ["lines", "night_move", "trophy"]:
+		var v = item.get(k, null)
+		d[k] = (v as Dictionary).duplicate(true) if v is Dictionary else {}
+	for k in ["press_title", "menu_layer", "phase2_banner"]:
+		d[k] = str(item.get(k, ""))
 
 
 ## Todos os lutadores com luta (bandidos, chefe, Ringue e chave mundial): para a validação e a aproximação.

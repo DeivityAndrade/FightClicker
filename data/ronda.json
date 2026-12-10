@@ -593,6 +593,15 @@
 						"title": "comic_w2_title",
 						"artist": "comic_w2_artist",
 						"caption": "comic_w2_caption"
+					},
+					{
+						"id": "comic_w3",
+						"fighter": "night_w3",
+						"image": "comic_w3",
+						"image_rare": "comic_w3_rare",
+						"title": "comic_w3_title",
+						"artist": "comic_w3_artist",
+						"caption": "comic_w3_caption"
 					}
 				]
 			},
@@ -756,7 +765,7 @@
 				{
 					"id": "night_w3",
 					"step": 3,
-					"hidden": true,
+					"hidden": false,
 					"_doc_hidden": "10b: o chefe ja tem os dados, mas fica hidden ate o Programador ligar as 2 fases (docs/fases/fase10b-design.md secao 11). Com hidden true o jogo de hoje so le o id (cartao '???'): nada muda. Ao ligar: hidden false.",
 					"_doc": "Fase 10b (docs/fases/fase10b-design.md). CORNELIO, o coelho da Lua Torta: chefe de 2 FASES na mesma luta. Fase 1 = o Magno 'com tudo' (phase1; passiva do night_w1, sem pistas). Se o vulto vence a fase 1, o coelho guarda o Magno na cartola, a lona sobe e comeca a fase 2 (este lutador) com a vida que sobrou ao vulto (between.carry_life) e o MESMO RandomNumberGenerator (1 semente decide a luta inteira). Perder em qualquer fase = a mesma derrota (capuz, REVANCHE, 1 pista). Previa = a luta inteira nas mesmas sementes: 1 numero so.",
 					"approach": {
@@ -908,7 +917,10 @@
 					"win_2": "capi_win_2",
 					"loss": "capi_loss",
 					"boss_clue": "capi_boss_clue",
-					"album": "capi_album"
+					"album": "capi_album",
+					"w3_seen": "capi_w3_seen",
+					"win_3": "capi_win_3",
+					"loss_3": "capi_loss_3"
 				}
 			},
 			"hood_spot_by_location": {
