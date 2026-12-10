@@ -11,7 +11,7 @@ const NOMES := [
 	"f10b_virada_sugado", "f10b_virada_lona", "f10b_virada_lua", "f10b_virada_curta",
 	"f10b_fase2_carta", "f10b_fase2_luta", "f10b_fase2_ja_vi", "f10b_fase2_carta_plano_b",
 	"f10b_fim_vitoria_lua", "f10b_fim_vitoria_bravo", "f10b_fim_derrota_f2", "f10b_fim_derrota_f1",
-	"f10b_lencol_vulto",
+	"f10b_lencol_vulto", "f10b_lencol_pontos",
 	"f10b_premio_vitoria", "f10b_premio_vitoria_raro", "f10b_premio_derrota_f1", "f10b_premio_derrota_f2",
 	"f10b_esc_degrau3", "f10b_esc_trofeu", "f10b_esc_trofeu_raro", "f10b_album_w3", "f10b_album_w3_rara",
 	"f10b_menu_lua_torta",
@@ -303,20 +303,41 @@ func _fins() -> void:
 # ---------------------------------------------------------------------------------------------
 
 func _lencol() -> void:
-	if not au._quer("f10b_lencol_vulto"):
-		return
+	for nome in ["f10b_lencol_vulto", "f10b_lencol_pontos"]:
+		if au._quer(nome):
+			await _lencol_um(nome, nome == "f10b_lencol_pontos")
+
+
+func _lencol_um(nome: String, pontos: bool) -> void:
 	_f()._montar("temple", {W1: _ficha(0, 0, 0, false), W3: _ficha(1, 0, 16, false, 0, true)})
-	au._exigir(_f()._capuz(), "f10b_lencol_vulto", "o capuz fica clicável")
-	var tl = await _f()._lutar(W1, "f10b_lencol_vulto", {"strength": 1.0e15, "agility": 1.0e15, "endurance": 1.0e15})
-	au._exigir(tl._lc != null and tl._lc.liberado(), "f10b_lencol_vulto", "O LENÇOL está liberado (o Cornélio já foi vencido)")
+	au._exigir(_f()._capuz(), nome, "o capuz fica clicável")
+	var mutar := Callable()
+	if pontos:  # a luta vira vitória por pontos (o gongo): sem K.O. nos eventos
+		mutar = func(info: Dictionary) -> void:
+			info.result["ko"] = false
+			info.result["finish"] = "points"
+			for e in info.events:
+				e["ko"] = false
+	var tl = await _f()._lutar(W1, nome, {"strength": 1.0e15, "agility": 1.0e15, "endurance": 1.0e15}, mutar)
+	au._exigir(tl._lc != null and tl._lc.liberado(), nome, "O LENÇOL está liberado (o Cornélio já foi vencido)")
+	if pontos:
+		var ok2: bool = await _ate(func() -> bool: return tl._outro != 0 or tl._clock > 5.0, 25.0)
+		var oculto: bool = await _ate(func() -> bool: return not tl._l[0].spr.visible, 90.0)
+		au._exigir(oculto, nome, "no gongo a capa cobre o vulto (ele some por baixo)")
+		var volta: bool = await _ate(func() -> bool: return tl._l[0].spr.visible and str(tl._l[0].estado) == "victory", 10.0)
+		au._exigir(volta, nome, "ele reaparece no corner dele comemorando")
+		await au._ver(nome)
+		await _ate(func() -> bool: return tl.finalizada or _fluxo().janela != null, 40.0)
+		_fim()
+		return
 	var marcado := false
 	for e in tl.luta.events:
 		if bool(e.get("lencol", false)):
 			marcado = true
-	au._exigir(marcado, "f10b_lencol_vulto", "o golpe final do vulto é O LENÇOL")
+	au._exigir(marcado, nome, "o golpe final do vulto é O LENÇOL")
 	var ok: bool = await _ate(func() -> bool: return not tl._l[0].spr.visible or tl._clock > 6.0, 25.0)
-	au._exigir(ok and not tl._l[0].spr.visible, "f10b_lencol_vulto", "a capa cobre o vulto (ele some por baixo)")
-	await au._ver("f10b_lencol_vulto")
+	au._exigir(ok and not tl._l[0].spr.visible, nome, "a capa cobre o vulto (ele some por baixo)")
+	await au._ver(nome)
 	await _ate(func() -> bool: return tl.finalizada or _fluxo().janela != null, 40.0)
 	_fim()
 
@@ -365,6 +386,8 @@ func _telas() -> void:
 		if not au._quer(q[0]):
 			continue
 		_montar(q[1])
+		if not bool(q[2]):
+			au._exigir(_f()._capuz(), q[0], "o capuz fica clicável")
 		var j = null
 		if bool(q[2]):
 			j = await _f()._esconderijo_direto(q[0])

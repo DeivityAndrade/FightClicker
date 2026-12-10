@@ -654,6 +654,7 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var quadro_o := UiTema.textura_rect(hud, UiTema.moldura_retrato(str(info_o.get("portrait_frame", "ui_portrait_frame"))), float(of[0]), float(of[1]))
 	var ret := UiTema.textura_rect(quadro_o, str(info_o.get("portrait", "")), 2, 2)
 	ret.flip_h = true
+	_hud_ret_o = ret
 	if _alley and not _bandido_conhecido() and not (_mn != null and _mn.e_fase1_do_chefe()):  # 10b: o Magno "com tudo" você já conhece
 		var sil := str(info_o.get("portrait_silhouette", ""))
 		if _ringue or _mundo_noite:
@@ -669,12 +670,16 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var nome_o := str(opp.get("name", opp_id)).to_upper()
 	var l_nome := UiTema.rotulo(hud, nome_o, UiTema.CREAM, 0, float(on[1]))
 	l_nome.position.x = roundf(float(on[0]) - UiTema.largura(nome_o))
+	_hud_nome_o = l_nome
+	_hud_nome_x = float(on[0])
 	var bo: Array = lay.get("opponent_hp_bar", [358, 16, 236, 12])
 	_barras.append(Barra.new(self, hud, Rect2(float(bo[0]), float(bo[1]), float(bo[2]), float(bo[3])), 1))
 	var po: Array = lay.get("opponent_profile_right", [594, 32])
 	var perfil := str(opp.get("profile", "")).to_upper()
 	var l_perf := UiTema.rotulo(hud, perfil, _cor_tatica(str(info_o.get("color", "white"))), 0, float(po[1]))
 	l_perf.position.x = roundf(float(po[0]) - UiTema.largura(perfil))
+	_hud_perf_o = l_perf
+	_hud_perf_x = float(po[0])
 	# 8a1: ícone 9x9 da passiva DELE ao lado da vida dele (sempre); o Blindado troca para a chapa aberta aos 5,33 s.
 	if not _opp_pass.is_empty():
 		var info_p: Dictionary = by.get("opp_passives", {})
@@ -695,6 +700,40 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	_rotulo_round = UiTema.rotulo_centrado(hud, Rect2(col.position.x, y0, col.size.x, 7.0), "", UiTema.G0, 1, false, "center_h")
 	_rotulo_tempo = UiTema.rotulo_centrado(hud, Rect2(col.position.x, y0 + 10.0, col.size.x, 14.0), "0:16", UiTema.INK, 2, false,
 		"center_h")
+
+
+var _hud_ret_o: TextureRect
+var _hud_nome_o: Label
+var _hud_perf_o: Label
+var _hud_nome_x := 0.0
+var _hud_perf_x := 0.0
+
+
+## 10b: na virada o HUD do adversário passa do Magno para o Cornélio (retrato, nome, perfil e a barra cheia) quando a lona começa a subir.
+func hud_do_adversario_da_fase2() -> void:
+	if _dados_f2.is_empty() or _hud_nome_o == null:
+		return
+	var salva := luta
+	luta = _dados_f2
+	var fase_ant: int = _mn.fase
+	_mn.fase = 2  # o nome e o perfil saem do Cornélio, não do Magno
+	var opp := _dados_bandido()
+	var conhecido := _bandido_conhecido()
+	_mn.fase = fase_ant
+	luta = salva
+	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("night_w3", {})
+	var sil := str(info.get("portrait_silhouette", ""))
+	var tex := str(info.get("portrait", "")) if conhecido or sil == "" else sil
+	if tex != "" and not UiTema.sprite(tex).is_empty():
+		_hud_ret_o.texture = UiTema.textura(tex)
+	_hud_ret_o.modulate = Color.WHITE
+	var nome := str(opp.get("name", "")).to_upper()
+	_hud_nome_o.text = nome
+	_hud_nome_o.position.x = roundf(_hud_nome_x - UiTema.largura(nome))
+	var perfil := str(opp.get("profile", "")).to_upper()
+	_hud_perf_o.text = perfil
+	_hud_perf_o.position.x = roundf(_hud_perf_x - UiTema.largura(perfil))
+	_barras[1].definir(1.0, false)
 
 
 ## O bandido desta luta já foi vencido antes (tem nome no Dossiê)? A ficha nasce ao LUTAR: `dossier_new` = primeira vez.
@@ -1092,12 +1131,14 @@ func _agendar_tudo() -> void:
 	else:
 		# Fim por pontos: "TEMPO!", sino, o vencedor comemora e o outro cansa.
 		var vencedor := 0 if bool(res.win) else 1
+		var lencol_pontos := vencedor == 0 and _lc != null and _lc.pontos(t_end)  # 10b: O LENÇOL também no gongo (design §8.1)
 		_cue(t_end, func() -> void:
 			_sair_do_chao(-1)
 			sfx.sino_fim()
 			_texto_banner(UiTema.txt("fight_time", "TEMPO!"), UiTema.Y2, 2))
 		_cue(t_end + 0.35, func() -> void:
-			_comemorar(vencedor)
+			if not (lencol_pontos and vencedor == 0):
+				_comemorar(vencedor)
 			if _alley and vencedor == 0:
 				_fuga_tonta(1)  # o bandido perdeu por pontos: SAIU TONTO E FUGIU
 			else:
@@ -3436,6 +3477,12 @@ func _texto_sub(texto: String, cor: Color) -> void:
 	_banner_sub.visible = true
 	_banner_sub.text = texto
 	_banner_sub.add_theme_color_override("font_color", cor)
+	if _mundo_noite:  # 10b: faixa escura atrás da linha de baixo (sobre o ônibus claro ela se perdia), no padrão dos letreiros
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.078, 0.063, 0.102, 0.82)
+		sb.content_margin_top = 3.0
+		sb.content_margin_bottom = 3.0
+		_banner_sub.add_theme_stylebox_override("normal", sb)
 	_banner_sub.position = Vector2(0.0, 178.0)  # o rótulo ocupa a largura toda e centraliza o texto
 
 

@@ -726,6 +726,7 @@ func _passo_virada(tt: float) -> void:
 func _lona_comeca() -> void:
 	if UiTema.sprite(LONA).is_empty():
 		return
+	t.hud_do_adversario_da_fase2()
 	t._bg_spr.visible = false
 	if _luzes_arena != null:
 		_luzes_arena.visible = false

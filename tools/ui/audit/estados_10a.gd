@@ -210,9 +210,9 @@ func _esconderijos() -> void:
 			au._exigir(au.gs.capivarao_fala_pendente() != "unlock", c[0], "a fala 'unlock' foi marcada como dita (%s)" % au.gs.capivarao_fala_pendente())
 		_fim()
 	if au._quer("f10a_esc_fechada"):
-		_montar("center", {W1: _ficha(1, 0, 14, true), W2: _ficha(1, 0, 15, true)})
+		_montar("center", {W1: _ficha(1, 0, 14, true), W2: _ficha(1, 0, 15, true), "night_w3": _ficha(1, 0, 16, true)})  # 10b: a chave só fecha com o Cornélio vencido
 		var jf = await _esconderijo_direto("f10a_esc_fechada")
-		au._exigir(bool(au.gs.esconderijo().world.closed), "f10a_esc_fechada", "a chave fechou (os 2 vencidos e cumpridos)")
+		au._exigir(bool(au.gs.esconderijo().world.closed), "f10a_esc_fechada", "a chave fechou (os 3 vencidos)")
 		if jf != null:
 			jf._ir_pagina("mundo")
 			await au._esperar(0.4)
