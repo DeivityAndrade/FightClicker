@@ -734,6 +734,7 @@ func hud_do_adversario_da_fase2() -> void:
 	_hud_perf_o.text = perfil
 	_hud_perf_o.position.x = roundf(_hud_perf_x - UiTema.largura(perfil))
 	_barras[1].definir(1.0, false)
+	_barras[1].limpar_baixa()
 
 
 ## O bandido desta luta já foi vencido antes (tem nome no Dossiê)? A ficha nasce ao LUTAR: `dossier_new` = primeira vez.
@@ -3666,6 +3667,12 @@ class Barra extends RefCounted:
 		if baixa != _baixa:
 			_baixa = baixa
 			_fill.texture = UiTema.textura("c_vida_baixa" if baixa else "c_vida_cheia")
+
+	## 10b: barra nova (o Cornélio herdava o vermelho de "vida baixa" do Magno): volta à cor cheia na hora.
+	func limpar_baixa() -> void:
+		_baixa = false
+		_fill.texture = UiTema.textura("c_vida_cheia")
+		_fill.modulate.a = 1.0
 
 	# Vida baixa (<= 25%) pisca.
 	func passo(t: float) -> void:
