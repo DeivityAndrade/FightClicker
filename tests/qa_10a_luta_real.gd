@@ -51,10 +51,12 @@ func _initialize() -> void:
 			_estatistica_blocos()
 			quit(0)
 			return
+	for combo in [["boxing", 1], ["boxing", 2], ["bjj", 1], ["bjj", 2], ["muay_thai", 1], ["muay_thai", 2]]:
+		ARTE = combo[0]
+		PASSIVA = combo[1]
+		await _magno_b3("%s/%d" % [combo[0], combo[1]], 1.0, 3)
 	ARTE = "bjj"
 	PASSIVA = 2
-	await _magno("A (SUMIU natural)", func(info: Dictionary) -> bool: return _blocos(info).size() >= 1 and float(_blocos(info)[0]) >= 1.3)
-	await _magno("B (luta longa, lencol)", func(info: Dictionary) -> bool: return _fim_real(info) >= 7.2)
 	await _nonato()
 	await _derrota_com_pista()
 	Engine.time_scale = 1.0
@@ -322,6 +324,72 @@ func _log_str(tl: Dictionary, filtro: String = "") -> String:
 
 
 # ------------------------------------------------------------------ Magno
+## Reteste B3: luta real do Magno (122B) na cena; o lencol tem de cobrir na ENTRADA e os sumicos (1o ataque, a cada 3, esquivas, trava) ter o aviso.
+func _magno_b3(rotulo: String, f: float, semente: int) -> void:
+	print("=== MAGNO (B3) %s f=%s ===" % [rotulo, str(f)])
+	var base := [3.66e10, 6.1e10, 2.44e10]
+	var atr := {"strength": base[0] * f, "agility": base[1] * f, "endurance": base[2] * f}
+	await _montar("elite", {})
+	var seen := {"coelho": false, "arena": "", "lencol_na_entrada": false}
+	var amostra := func(tela, tl: Dictionary) -> void:
+		var mn = tela._mn
+		if mn == null:
+			return
+		if mn._coelho != null and mn._coelho.visible:
+			seen["coelho"] = true
+		if tela._pre == "mundo" and str(mn._camadas) == "arena_ringue":
+			seen["lencol_na_entrada"] = true
+		seen["arena"] = str(tela._arena_pre)
+		var sx: float = tela._l[1].spr.scale.x
+		if not seen.has("sx0"):
+			seen["sx0"] = sx
+		elif signf(sx) != signf(float(seen.sx0)) and tela._pre == "":
+			seen["flips"] = int(seen.get("flips", 0)) + 1
+	var tl := await _rodar_luta(W1, atr, semente, false, amostra)
+	var info: Dictionary = tl.info
+	ok(str(info.get("fighter", "")) == W1 and tl.tela._mundo_noite, "%s: luta mundial do Magno" % rotulo)
+	ok(seen.lencol_na_entrada, "%s: o LENCOL cobre o ringue na ENTRADA (arena troca durante o letreiro)" % rotulo)
+	var troca_no_meio := false
+	for e in tl.log:
+		if e.k == "camadas" and str(e.v) == "arena_ringue" and float(e.t) > -1.4:
+			troca_no_meio = true
+	ok(not troca_no_meio, "%s: nenhum lencol no meio da luta" % rotulo)
+	# sumicos esperados (a mesma regra do design 13.2, lida dos eventos)
+	var esperados: Array = []
+	var n := 0
+	for e in info.events:
+		var esq: bool = str(e.get("type", "")) == "dodge" or str(e.get("kind", "")) == "dodge"
+		if esq:
+			if int(e.target) == 1:
+				esperados.append(float(e.t))
+		elif int(e.who) == 1 and not bool(e.get("blocked", false)):
+			if n == 0 or n % 3 == 0:
+				esperados.append(float(e.t))
+			n += 1
+		elif int(e.target) == 1 and bool(e.get("opp_block", false)):
+			esperados.append(float(e.t))
+	esperados.sort()
+	var inicios: Array = []
+	for e in tl.log:
+		if e.k == "spr" and str(e.v) == "night_w1_warn":
+			inicios.append(float(e.t))
+	var casados := 0
+	for ts in esperados:
+		var alvo := maxf(float(ts) - 1.0, 0.0)
+		for w in inicios:
+			if absf(float(w) - alvo) <= 0.45 or (alvo <= 0.0 and float(w) <= 0.45):
+				casados += 1
+				break
+	print("  fim %.2f s, win=%s; sumicos esperados %s; avisos (cartola treme) em %s; casados %d/%d" % [_fim_real(info), str(info.result.win), str(esperados), str(inicios), casados, esperados.size()])
+	ok(not esperados.is_empty() and not inicios.is_empty(), "%s: o SUMIU! e a cartola tremendo aparecem nesta luta (%d sumicos, %d avisos)" % [rotulo, esperados.size(), inicios.size()])
+	ok(esperados.is_empty() or casados * 10 >= esperados.size() * 6, "%s: o aviso cai ~1 s antes dos sumicos (%d/%d)" % [rotulo, casados, esperados.size()])
+	# truque do outro lado: o sprite do Magno espelha por 0,25 s (ver log de posicao)
+	ok(int(seen.get("flips", 0)) > 0, "%s: o truque do outro lado aparece (Magno espelhado em %d quadros)" % [rotulo, int(seen.get("flips", 0))])
+	ok(seen.coelho, "%s: o coelho esta na cadeira" % rotulo)
+	ok(str(seen.arena) == "arena_noite_mundial", "%s: arena do circo (%s)" % [rotulo, str(seen.arena)])
+	ok(_fluxo().janela != null, "%s: premio abre" % rotulo)
+
+
 func _magno(rotulo: String, crit: Callable) -> void:
 	print("=== MAGNO SUMICO (luta real) %s ===" % rotulo)
 	var base := [3.4e10, 5.7e10, 2.3e10]
@@ -488,15 +556,15 @@ func _derrota_com_pista() -> void:
 
 ## Quantos SUMIU! (acertos que a trava segurou) uma luta REAL do Magno tem, por tamanho do jogador e por arte/passiva.
 func _estatistica_blocos() -> void:
-	var base := [3.4e10, 5.7e10, 2.3e10]
+	## Reteste B3: em quantas lutas reais (so a simulacao, sem tela) o Magno tem >=1 SUMIU! pela regra do design 13.2.
+	var base := [3.66e10, 6.1e10, 2.44e10]
 	for arte in [["boxing", 1], ["boxing", 2], ["bjj", 1], ["bjj", 2], ["muay_thai", 1], ["muay_thai", 2]]:
-		for f in ([1.0] if OS.get_environment("QA10A_F1") != "" else [0.9, 1.0, 1.3, 2.0]):
-			var lencol := 0
+		for f in [0.9, 1.0, 1.3, 2.0, 4.0]:
 			var n := 0
 			var com1 := 0
 			var com2 := 0
-			var soma_fim := 0.0
 			var vit := 0
+			var soma := 0.0
 			for sem in range(1, 41):
 				var g := _instancia("elite", {})
 				g.arte_id = arte[0]
@@ -515,20 +583,33 @@ func _estatistica_blocos() -> void:
 				g._rng_ronda.seed = sem
 				g.atributos = {"strength": base[0] * f, "agility": base[1] * f, "endurance": base[2] * f}
 				var info: Dictionary = g.briga_lutar(str(g.lutas.taticas[0].id))
-				if not info.is_empty():
-					n += 1
-					var b := _blocos(info)
-					com1 += 1 if b.size() >= 1 else 0
-					com2 += 1 if b.size() >= 2 else 0
-					soma_fim += _fim_real(info)
-					lencol += 1 if _fim_real(info) >= 6.83 else 0
-					vit += 1 if bool(info.result.win) else 0
-				g.aguardar_motivo()
+				if info.is_empty():
+					continue
+				n += 1
+				if bool(info.result.win):
+					vit += 1
+				soma += _fim_real(info)
+				var k := 0
+				var m := 0
+				for e in info.events:
+					var esq: bool = str(e.get("type", "")) == "dodge" or str(e.get("kind", "")) == "dodge"
+					if esq:
+						if int(e.target) == 1:
+							k += 1
+					elif int(e.who) == 1 and not bool(e.get("blocked", false)):
+						if m == 0 or m % 3 == 0:
+							k += 1
+						m += 1
+					elif int(e.target) == 1 and bool(e.get("opp_block", false)):
+						k += 1
+				if k >= 1:
+					com1 += 1
+				if k >= 2:
+					com2 += 1
 				g.free()
-			print("BLOCOS %s/%d f=%.1f: lutas=%d vitoria=%d%% fim_medio=%.1fs com>=1 SUMIU=%d%% com>=2=%d%% lencol(fim>=6,83s)=%d%%" % [arte[0], arte[1], f, n, 100 * vit / maxi(n, 1), soma_fim / maxf(n, 1.0), 100 * com1 / maxi(n, 1), 100 * com2 / maxi(n, 1), 100 * lencol / maxi(n, 1)])
+			print("SUMICOS %s/%d f=%s: lutas=%d vitoria=%d%% fim_medio=%.1fs com>=1 SUMIU=%d%% com>=2=%d%%" % [arte[0], arte[1], str(f), n, vit * 100 / maxi(n, 1), soma / maxf(n, 1), com1 * 100 / maxi(n, 1), com2 * 100 / maxi(n, 1)])
 
 
-## A fala do Osmar (cl_ginasio_rua9) na cena real: com a chave fechada por 1 de lenda, sobe a lenda e espera o balao.
 func _osmar() -> void:
 	LENDA = 149
 	SEM_GARAGEM = OS.get_environment("QA10A_SEMGAR") != ""

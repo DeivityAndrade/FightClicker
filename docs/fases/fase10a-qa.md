@@ -87,3 +87,41 @@ Contra o jogador forte (2x o tamanho) o Magno cai em 2 s e nada aparece.
 
 ## 8. Veredito
 **Não pronto para o Diretor revisar.** Precisa voltar para: UI/UX/Arte (B1 alta, B4), Programador (B2, B5) e Designer (B3). Depois de B1 e B2 corrigidos e do B3 decidido (aceitar ou ajustar), o QA refaz `f10a_capuz_complexo`, a prévia do Nonato e as 3 rodadas de lutas reais.
+
+---
+
+## 9. Reteste na ponta `b7d469a7` (branch `fase-10`)
+
+Correções testadas: B1 a B5 (commits `9aafe3d0` e `c7b9bf3f`), B3 refeito pelo design §13, arena "Circo Lua Torta", Capivarão v3, capuz do complexo e do templo.
+
+| Verificação | Resultado | Evidência |
+|---|---|---|
+| `tools/run_tests.ps1` completo | OK | "TODOS OS TESTES PASSARAM"; save real intacto durante o teste |
+| `ui_audit --estados todos --estrito` | OK | `ESTADOS 995 \| PROBLEMAS 0`; 13 ignores (limite 15) |
+| `foto.gd` igual à main | OK | hash `69B29583...EB6FB` igual ao da main |
+| `tests/qa_10a_extra.gd` | OK | 155/155 |
+| `tests/qa_10a_luta_real.gd` (cena real, 6 combinações de arte/passiva, Nonato, derrota com pista) | OK | 108 itens, 0 falhas |
+| B1 capuz visível e clicável (complexo e templo) | OK | capturas `f10a_capuz_complexo.png` (pendurado na parede, fora do painel) e `f10a_capuz_templo.png` (no pilar, à esquerda do painel); "capuz clicável" e "abre o Esconderijo" OK nas lutas reais |
+| B2 prévia do Nonato | OK | captura `f10a_previa_w2_pistas.png`: "OS 2 PRIMEIROS ROUNDS ... ATRAPALHA: TODOS NOS 2 PRIMEIROS ROUNDS"; `guard_until` = 10,67 s |
+| B3 lençol na entrada | OK | 6/6 lutas reais: a arena troca durante o letreiro, nenhum lençol no meio da luta (captura `f10a_luta_w1_lencol.png`) |
+| B3 SUMIU! com a cartola tremendo 1 s antes | OK | 6/6 lutas reais com 1 sumiço e 1 aviso, casando (aviso em 2,60 s, sumiço em 3,60 s) |
+| B3 "truque do outro lado" | OK | Magno espelhado em 7 a 36 quadros em todas as 6 lutas |
+| B3 pista = -20% de agilidade | OK | prévia do Nonato com 2 pistas mostra agilidade 3,80T (cortada); `qa_10a_extra` cobre |
+| B3 frequência (simulação, 40 sementes por caso) | OK com ressalva | de 0,9x a 1,0x o poder base: 95% a 100% das lutas têm >=1 SUMIU!; a 1,3x: 85% a 90%; a 2,0x: 70% a 75%; a 4,0x: 2% a 12% (o jogador mata antes do 1º ataque) |
+| B4 cartão da chave completa | OK | `f10a_esc_fechada.png`: "CHAVE COMPLETA. OS DOIS CAÍRAM", sem cadeado nem IR cinza |
+| B5 fala do Osmar com vaga ocupada | OK | `--osmar`: com outra fala na vaga (`cl_garagem_salva`), `cl_ginasio_rua9` chega 5,9 s depois e entra em `lines_seen` |
+| Coelho na cadeira, arena `arena_noite_mundial`, Nonato (brilho 2 rounds, `glow_off`, O BRILHO APAGOU) | OK | itens da luta real |
+| Save real do dono | OK | hash antes e depois iguais (`F63E8D61...`) |
+
+Visual e sensação: o Circo Lua Torta (lona listrada, plateia, placa com a lua, cortina, coelho na cadeira) ficou muito mais bonito e combina com o Magno. O lençol na entrada com o letreiro "A CARTOLA TREME NO ESCURO" dá o susto antes da luta e agora aparece sempre. A cartola tremendo e o SUMIU! deixam a luta legível. Nenhum corte ou desalinhamento visto nas capturas da fase.
+
+### Bugs
+Nenhum bug novo. B1 a B5 estão CORRIGIDOS.
+
+### Observações (não bloqueiam)
+- R5: com o jogador muito mais forte que o Magno (2x ou mais) a luta acaba antes do 1º ataque dele e o SUMIU! some em parte das lutas (a 4x, quase todas). É coerente (ele cai antes), só vale o Designer saber que o "quase toda luta" vale na faixa em que o jogador chega no limite da chave.
+- R6: na captura `f10a_esc_fechada.png` a fala do Capivarão aparece cortada ("TEM GENTE DE LONGE / CH"); é a máquina de escrever no meio da frase (a captura é tirada com a fala ainda digitando), não é texto cortado.
+- Teto (R1): sem mudança em relação à rodada 1 (herdado, fora desta fase).
+
+### Veredito do reteste
+APROVADO. Pronto para o Diretor revisar. Os testes novos desta rodada: `tests/qa_10a_luta_real.gd` (agora com `_magno_b3` e `--blocos` pela regra nova de sumiços).
