@@ -6,9 +6,9 @@ extends SceneTree
 ## Grava (ids e notas em tools/art/fase10a_pecas.json; o manifest NÃO é mexido aqui):
 ##   chave_mundial/arena_ginasio_rua9_*.png   GINÁSIO DA RUA 9 (momento do Nonato): camadas de arena acesas e apagadas,
 ##                                            a sequência das 5 luzes acendendo, a lâmpada piscando, cadeiras que aplaudem
-##   chave_mundial/arena_noite_mundial_*.png  TERRAÇO DO SHOPPING FECHADO (arena da chave), com a fileira de cadeiras da
-##                                            beira do ringue e o lugar do coelho; neon que falha; o lençol do Magno
-##   chave_mundial/capivarao_bust*.png        busto do Capivarão (5 expressões) e a moldura de cortiça
+##   chave_mundial/arena_noite_mundial_*.png  CIRCO LUA TORTA, dentro da lona (arena da chave), com a fileira de cadeiras
+##                                            da beira do ringue e o lugar do coelho; lampadinhas que correm; o lençol do Magno
+##   (capivarao_bust*.png: só registrado no json; o PNG é a v3 do Artista, gerada por tools/art/capivarao_v3.gd)
 ##   chave_mundial/comic/*.png                capa do álbum, páginas do Magno e do Nonato (normal e rara), página que falta
 ##   ui/*.png                                 ícones (chave, pista, passivas, estilos, álbum) e a chave de 3 degraus
 ##   docs/arte/mockups/fase10a_pecas.png      prancha de conferência
@@ -43,7 +43,7 @@ func _init() -> void:
 	MOCK = R + "docs/arte/mockups/"
 	L = load(R + "tools/art/pixel_lib.gd").new()
 	make_ginasio()
-	make_terraco()
+	make_circo()
 	make_lencol()
 	make_capivarao()
 	make_comics()
@@ -627,214 +627,10 @@ func make_ginasio() -> void:
 	save_sheet("arena_ginasio_rua9_dark_ropes_side", "chave_mundial/arena_ginasio_rua9_dark_ropes_side.png", [rd], 0.0,
 		{"pos": [0, ROPES_Y], "note": "Fase 10a: as cordas no escuro."})
 
-# ================================================================== 2. TERRAÇO DO SHOPPING FECHADO (arena da chave)
-## arena_noite_mundial [ROT: TERRAÇO DO SHOPPING FECHADO]: o estacionamento do teto de um shopping fechado à noite.
-## Céu com a cidade grande no fundo, o letreiro de neon que falha (SHOPPING GOSTO DO MUNDO, aceso só "STO DO" e
-## "NDO"), escada rolante parada com a corrente e o cone, carrinhos de compras empilhados, poste de luz de sódio (um
-## queimado), chão de concreto com faixa amarela de vaga e poça refletindo o neon. Ringue de evento: lona vinho com o
-## globo gasto, postes com fita zebrada de garagem. Na beira do ringue (direita), a fileira de 3 cadeiras dobráveis:
-## a do meio é o lugar do COELHO (vazia no fundo; o coelho do Artista senta por cima). Público pouco: gente de capuz e
-## gente de longe, de mala. Na frente: carrinhos (esquerda) e o vigia dormindo na cadeira.
-const T_SIGN_Y := 58
-const SIGN_TXT := "SHOPPING GOSTO DO MUNDO"
-const SIGN_LIT := "           STO DO   NDO"     # o que acende (mesma posição das letras: STO DO + NDO)
+# ================================================================== 2. ARENA DA CHAVE (comum): cadeiras da beira e público
+## A fileira de 3 cadeiras dobráveis na beira do ringue (direita): a do meio é o LUGAR DO COELHO.
 const COELHO_CHAIR_X := 582
 const COELHO_FLOOR := 336
-
-func t_sky(img: Image, rng: RandomNumberGenerator) -> void:
-	for y in range(46, 200):
-		for x in 640:
-			var t := float(y - 46) / 154.0
-			var c := "ink"
-			if bayer(x, y) < t * 1.2 - 0.1:
-				c = "d1"
-			if bayer(x, y) < t * 0.7 - 0.35:
-				c = "b0"
-			P(img, x, y, c)
-	for i in 60:
-		var sx := rng.randi_range(0, 639)
-		var sy := rng.randi_range(48, 120)
-		P(img, sx, sy, "g2" if i % 3 else "cream")
-
-func t_city(img: Image, rng: RandomNumberGenerator) -> void:
-	# prédios altos ao fundo (escala de cidade grande), janelas acesas aqui e ali
-	var x := 0
-	while x < 640:
-		var w := rng.randi_range(18, 44)
-		var h := rng.randi_range(40, 120)
-		var top := 200 - h
-		var far := rng.randf() < 0.5
-		L.R(img, x, top, w, h, "d1" if far else "d2")
-		L.R(img, x, top, 1, h, "ink")
-		if not far and rng.randf() < 0.4:
-			L.R(img, x + w / 2, top - 8, 1, 8, "g0")
-			P(img, x + w / 2, top - 9, "r2")
-		for wy in range(top + 4, 196, 5):
-			for wx in range(x + 3, x + w - 2, 4):
-				var r := rng.randf()
-				if r < 0.16:
-					L.R(img, wx, wy, 2, 2, "y0" if r < 0.1 else "b2")
-		x += w + rng.randi_range(-4, 2)
-
-func t_sign(img: Image) -> void:
-	# estrutura de ferro no telhado e o letreiro (letra escala 2); acesas = r2/r3 com halo r1; apagadas = tubo g0
-	var tw: int = L.text_w(SIGN_TXT, 2)
-	var x0 := 40
-	var y0 := T_SIGN_Y + 8
-	L.R(img, x0 - 6, y0 + 18, tw + 12, 3, "st0")
-	for k in range(0, tw + 12, 24):
-		L.line(img, x0 - 6 + k, y0 + 21, x0 + 6 + k, y0 + 60, "st0")
-		L.line(img, x0 + 6 + k, y0 + 21, x0 - 6 + k, y0 + 60, "st0")
-	L.R(img, x0 - 6, y0 + 58, tw + 12, 2, "st0")
-	var cx := x0
-	for i in SIGN_TXT.length():
-		var ch := SIGN_TXT[i]
-		var lit := i < SIGN_LIT.length() and SIGN_LIT[i] != " "
-		var tmp: Image = L.blank(14, 18)
-		L.text(tmp, ch, 0, 2, "r3" if lit else "g0", 2)
-		for yy in 18:
-			for xx in 14:
-				if tmp.get_pixel(xx, yy).a > 0.0:
-					if lit:
-						for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-							var q: Vector2i = Vector2i(cx + xx, y0 + yy) + d
-							if img.get_pixel(q.x, q.y) != L.C.r3 and img.get_pixel(q.x, q.y) != L.C.r2:
-								P(img, q.x, q.y, "r1")
-		for yy in 18:
-			for xx in 14:
-				if tmp.get_pixel(xx, yy).a > 0.0:
-					P(img, cx + xx, y0 + yy, ("r3" if (xx + yy) % 3 else "r2") if lit else ("g0" if (xx + yy) % 4 else "g1"))
-		cx += L.glyph_w(ch) * 2 + 2
-	CHECKS.append("letreiro: x %d..%d" % [x0, cx])
-
-func t_escalator(img: Image) -> void:
-	# escada rolante parada subindo do andar de baixo (fundo à direita), com a corrente e o cone
-	var a := Vector2i(456, 252)
-	var b := Vector2i(560, 176)
-	for i in 9:
-		var t := float(i) / 8.0
-		var p := Vector2(a).lerp(Vector2(b), t)
-		L.R(img, int(p.x) - 2, int(p.y), 14, 10, "ink")
-		L.R(img, int(p.x) - 1, int(p.y), 12, 2, "g1")
-		L.R(img, int(p.x) - 1, int(p.y) + 2, 12, 1, "g0")
-	for off in [0, 1, 2, 3, 4, 5, 6, 7]:
-		L.line(img, a.x - 6, a.y + 8 - off, b.x - 6, b.y + 8 - off, "st1" if off < 6 else "st2")
-	L.line(img, a.x - 8, a.y - 6, b.x - 8, b.y - 14, "ink")
-	L.line(img, a.x - 8, a.y - 5, b.x - 8, b.y - 13, "d2")
-	L.R(img, b.x - 8, b.y - 14, 34, 3, "ink")
-	L.R(img, b.x + 12, b.y - 2, 30, 14, "st0")
-	# corrente e cone
-	for x in range(b.x - 2, b.x + 24):
-		var sag := int(round(3.0 * sin(PI * float(x - b.x + 2) / 26.0)))
-		P(img, x, b.y - 4 + sag, "y0" if (x / 2) % 2 == 0 else "ink")
-	pmap(img, b.x + 26, b.y - 10, ["..#..", "..r..", ".rWr.", ".rrr.", "rWWWr", "rrrrr", "#####"], {"#": "ink", "r": "r2", "W": "white"})
-
-func t_parapet(img: Image) -> void:
-	# mureta do terraço
-	L.R(img, 0, 196, 640, 2, "g0")
-	L.R(img, 0, 198, 640, 10, "d2")
-	for x in range(0, 640, 32):
-		L.R(img, x, 198, 1, 10, "d1")
-	L.R(img, 0, 208, 640, 1, "ink")
-
-func t_floor(img: Image) -> void:
-	# concreto do estacionamento com faixas de vaga amarelas gastas e poças que refletem o neon
-	for y in range(209, 360):
-		for x in 640:
-			var c := "d2"
-			if hsh(x / 3, y / 2, 13) < 0.14:
-				c = "d1"
-			elif bayer(x, y) < 0.08:
-				c = "g0"
-			P(img, x, y, c)
-	for k in 6:
-		var xb := -40 + k * 150
-		for y in range(212, 360):
-			var xx := int(round(x_at(xb, y)))
-			if (y / 6) % 4 != 3:
-				P(img, xx, y, "y0" if bayer(xx, y) < 0.6 else "br2")
-				P(img, xx + 1, y, "br2")
-	for pd in [[70, 300, 34, 5], [590, 238, 22, 3], [40, 232, 18, 3]]:
-		for y in range(pd[1] - pd[3], pd[1] + pd[3] + 1):
-			for x in range(pd[0] - pd[2], pd[0] + pd[2] + 1):
-				var e := Vector2((x - pd[0]) / float(pd[2]), (y - pd[1]) / float(pd[3])).length()
-				if e <= 1.0:
-					P(img, x, y, "b0" if e > 0.8 else "d1")
-					if hsh(x, y, 2) < 0.08:
-						P(img, x, y, "r1")       # neon refletido
-
-func cart(img: Image, x: int, y: int, k := 1.0) -> void:
-	## carrinho de compras de lado (cesto em grade, alça, rodinhas); x,y = canto de baixo à esquerda (rodas no chão)
-	var w := int(26 * k)
-	var h := int(16 * k)
-	var top := y - int(8 * k) - h
-	for yy in range(top, top + h):
-		var ins := int((yy - top) * 0.3)
-		L.R(img, x + ins, yy, w - ins, 1, "ink")
-	for yy in range(top + 1, top + h - 1, 3):
-		var ins2 := int((yy - top) * 0.3)
-		L.R(img, x + ins2 + 1, yy, w - ins2 - 2, 1, "st2")
-	for xx in range(x + 2, x + w - 1, 3):
-		L.line(img, xx, top + 1, xx + 2, top + h - 2, "st1")
-	L.R(img, x, top, w, 1, "st3")
-	L.line(img, x + w - 1, top, x + w + int(5 * k), top - int(6 * k), "st2")
-	L.R(img, x + w + int(3 * k), top - int(7 * k), int(5 * k), 2, "r1")
-	L.line(img, x + int(5 * k), top + h, x + int(4 * k), y - 2, "st1")
-	L.line(img, x + w - int(4 * k), top + h, x + w - int(3 * k), y - 2, "st1")
-	L.R(img, x + int(4 * k) - 1, top + h, w - int(6 * k), 1, "st1")
-	for wx in [x + int(4 * k), x + w - int(3 * k)]:
-		L.R(img, wx - 1, y - 2, 3, 2, "ink")
-
-func t_lamp_post(img: Image, x: int, lit: bool) -> void:
-	L.R(img, x - 1, 120, 3, 92, "ink")
-	L.R(img, x, 120, 1, 92, "st1")
-	L.R(img, x - 1, 118, 16, 3, "ink")
-	L.R(img, x + 10, 121, 7, 3, "ink")
-	L.R(img, x + 11, 121, 5, 2, "y1" if lit else "g0")
-
-func t_skirt(img: Image) -> void:
-	L.R(img, XL_B - 2, CANVAS_BOT + 1, XR_B - XL_B + 5, SKIRT_BOT - CANVAS_BOT, "ink")
-	for y in range(CANVAS_BOT + 2, SKIRT_BOT):
-		for x in range(XL_B - 1, XR_B + 2):
-			var stripe := posmod(x + y, 12) < 6
-			var c := "d1"
-			if y > CANVAS_BOT + 4 and y < SKIRT_BOT - 3:
-				c = "y0" if stripe else "ink"
-				if hsh(x / 2, y, 31) < 0.12:
-					c = "d2"
-			P(img, x, y, c)
-
-func t_canvas(img: Image, x: int, y: int) -> void:
-	var c := "r1" if bayer(x, y) < 0.85 else "r0"
-	if posmod(x * 2 + y * 5, 67) == 0:
-		c = "r0"
-	# globo gasto pintado no meio (círculo, equador e meridiano)
-	var e := Vector2((x - 320.0) / 40.0, (y - 300.0) / 12.0)
-	var d := e.length()
-	if absf(d - 1.0) < 0.07 or (d < 1.0 and (absi(y - 300) == 0 or absf(e.x * 2.2) < 0.08 or absf(absf(e.x) - 0.55 * sqrt(maxf(0.0, 1.0 - e.y * e.y))) < 0.05)):
-		c = "cream" if hsh(x, y, 17) > 0.25 else "r2"
-	P(img, x, y, c)
-
-func t_post(img: Image, base: Vector2i, h: int, w: int, front: bool) -> void:
-	var x0 := base.x - w / 2
-	L.R(img, x0 - 1, base.y - h - 2, w + 2, h + 3, "ink")
-	L.R(img, x0, base.y - h - 1, w, h + 1, "st1")
-	L.R(img, x0, base.y - h - 1, 1, h + 1, "st2")
-	L.R(img, x0 + w - 1, base.y - h - 1, 1, h + 1, "st0")
-	if front:
-		# almofada enrolada em fita zebrada amarela e preta
-		var top := base.y - h + 2
-		var ph := int(h * 0.82)
-		L.R(img, base.x - 5, top - 1, 11, ph + 2, "ink")
-		for y in range(top, top + ph):
-			for x in range(base.x - 4, base.x + 5):
-				P(img, x, y, "y0" if posmod(y - x, 8) < 4 else "d1")
-		L.R(img, base.x - 4, top, 1, ph, "y1")
-	else:
-		for k in 3:
-			for x in range(x0, x0 + w):
-				P(img, x, base.y - h + 4 + k * int(h * 0.3), "y0")
-	L.R(img, x0 - 1, base.y - 1, w + 2, 2, "ink")
 
 ## Cadeira dobrável de beira de ringue (de frente, 16 px de largura), a mesma da amostra aprovada. x0 = canto esquerdo.
 func ringside_chair(im: Image, x0: int, fl: int) -> void:
@@ -904,144 +700,6 @@ func person(img: Image, x: int, feet: int, h: int, kind: String, rim: String, ar
 var T_RING_MASK: Image
 var T_FRONT: Image
 
-func t_crowd_back() -> Array:
-	var frames := []
-	for f in 2:
-		var im: Image = L.blank(640, 100)
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 1010
-		var x := 150
-		while x < 470:
-			var near := rng.randf() < 0.5
-			var h := rng.randi_range(38, 46) if near else rng.randi_range(30, 36)
-			var feet := (78 if near else 70) + rng.randi_range(0, 2)
-			var r := rng.randf()
-			var kind := "hood" if r < 0.5 else ("mala" if r < 0.8 else "flag")
-			var arm := 1 if (f == 1 and rng.randf() < 0.4) else 0
-			var bob := 1 if (f == 1 and arm == 0 and x % 3 == 0) else 0
-			person(im, x, feet - bob, h, kind, "b1" if near else "d2", arm)
-			x += rng.randi_range(16, 30)
-		# os que ficam entre os carrinhos à esquerda
-		for q in [[40, 66, 34, "mala"], [96, 72, 40, "hood"]]:
-			person(im, q[0], q[1] - (1 if f == 1 and q[0] == 40 else 0), q[2], q[3], "b1", 1 if (f == 1 and q[0] == 96) else 0)
-		for yy in 100:
-			for xx in 640:
-				if T_RING_MASK.get_pixel(xx, yy + CROWD_Y).a > 0.0:
-					im.set_pixel(xx, yy, Color(0, 0, 0, 0))
-		frames.append(im)
-	return frames
-
-func t_crowd_front() -> Array:
-	## esquerda: carrinhos encaixados e o VIGIA dormindo na cadeira (quadro 1: a cabeça cai 1 px e o "z" muda);
-	## direita: só a pontinha de um carrinho na borda (o canto da direita é da fileira do coelho)
-	var frames := []
-	for f in 2:
-		var im: Image = L.blank(640, 48)
-		cart(im, -6, 46, 1.4)
-		cart(im, 4, 48, 1.4)
-		cart(im, 14, 50, 1.4)
-		# vigia: cadeira de plástico, quepe, braços cruzados, cabeça caída
-		var vx := 92
-		var vy := 46
-		L.R(im, vx - 10, vy - 22, 22, 4, "ink")
-		L.R(im, vx - 9, vy - 21, 20, 2, "g2")
-		L.R(im, vx - 10, vy - 18, 2, 18, "ink")
-		L.R(im, vx + 10, vy - 18, 2, 18, "ink")
-		L.R(im, vx - 8, vy - 40, 18, 22, "ink")
-		L.R(im, vx - 7, vy - 39, 16, 20, "b1")
-		L.R(im, vx - 7, vy - 39, 2, 20, "b2")
-		L.R(im, vx - 5, vy - 30, 12, 4, "b0")          # braços cruzados
-		var hy := vy - 49 + (1 if f == 1 else 0)
-		L.ellipse(im, vx + 1.5, hy + 4.5, 5.5, 5.5, "ink")
-		L.ellipse(im, vx + 1.5, hy + 4.5, 4.5, 4.5, "sk1")
-		L.R(im, vx - 4, hy - 1, 12, 4, "ink")
-		L.R(im, vx - 3, hy, 10, 2, "b1")
-		L.R(im, vx + 5, hy + 2, 5, 1, "ink")             # aba
-		L.R(im, vx + 1, hy, 2, 1, "y1")                  # distintivo
-		var zx := vx + 12
-		var zy := hy - 6 - (2 if f == 1 else 0)
-		L.text(im, "z" if f == 0 else "Z", zx, zy, "g3", 1)
-		cart(im, 618, 46, 1.4)
-		for x in range(138, 503):
-			for y in 48:
-				im.set_pixel(x, y, Color(0, 0, 0, 0))
-		frames.append(im)
-	return frames
-
-func make_terraco() -> void:
-	var img: Image = L.blank(640, 360)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 10010
-	L.R(img, 0, 0, 640, 360, "ink")
-	t_sky(img, rng)
-	t_city(img, rng)
-	t_sign(img)
-	t_parapet(img)
-	t_floor(img)
-	t_lamp_post(img, 24, true)
-	t_lamp_post(img, 610, false)
-	t_escalator(img)
-	# carrinhos empilhados no fundo (atrás do ringue, à esquerda) e na direita
-	for i in 4:
-		cart(img, 14 + i * 7, 236, 1.0)
-	for i in 3:
-		cart(img, 34 + i * 7, 218 + 6, 0.8)
-	for i in 3:
-		cart(img, 560 + i * 7, 258, 1.0)
-	# luz de serviço: a poça do refletor no ringue e o resto mais escuro
-	L.light(img, Rect2i(0, 209, 640, 151), Vector2(320, 300), 300.0, 1.5, 1.6, -1, 1, 1.0)
-	var ringl: Image = L.blank(640, 360)
-	T_FRONT = L.blank(640, 360)
-	ring(ringl, T_FRONT, {"canvas": t_canvas, "skirt": t_skirt, "post": t_post, "rope": ["white", "g2"]})
-	L.light(ringl, Rect2i(0, CANVAS_TOP, 640, SKIRT_BOT - CANVAS_TOP + 1), Vector2(320, 296), 250.0, 1.6, 1.4, -1, 1, 1.1)
-	img.blend_rect(ringl, Rect2i(0, 0, 640, 360), Vector2i.ZERO)
-	T_RING_MASK = ringl
-	# a fileira da beira do ringue: vazia, a do COELHO, vazia
-	for x0 in [COELHO_CHAIR_X - 20, COELHO_CHAIR_X, COELHO_CHAIR_X + 20]:
-		ringside_chair(img, x0, COELHO_FLOOR)
-	check_hud(img, "arena_noite_mundial_bg")
-	var lay := "Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318."
-	save_sheet("arena_noite_mundial_bg", "chave_mundial/arena_noite_mundial_bg.png", [img], 0.0,
-		{"pos": [0, 0], "coelho_seat": {"chair_x0": COELHO_CHAIR_X, "floor_y": COELHO_FLOOR, "seat_top_y": COELHO_FLOOR - 11,
-			"draw": "coelho (Artista de Personagens) com a base das coxas em y = seat_top_y, centro x = chair_x0 + 8; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)"},
-		"note": "Fase 10a: arena da CHAVE MUNDIAL, TERRAÇO DO SHOPPING FECHADO [ROT arena_noite_mundial_name]. Letreiro SHOPPING GOSTO DO MUNDO aceso só em STO DO / NDO, escada rolante parada com corrente e cone, carrinhos empilhados, poste de sódio (o da direita queimado), vaga amarela, poça com neon. Ringue de evento: lona vinho com o globo gasto, almofada de fita zebrada. Na beira do ringue (direita) a fileira de 3 cadeiras dobráveis da amostra aprovada; a do meio é o LUGAR DO COELHO (desenhado vazio). " + lay})
-	var cb := t_crowd_back()
-	save_sheet("arena_noite_mundial_crowd_back", "chave_mundial/arena_noite_mundial_crowd_back.png", cb, 4.0,
-		{"pos": [0, CROWD_Y], "note": "Fase 10a: pouca gente atrás do ringue: gente de capuz da cidade e GENTE DE LONGE (boné, mala de rodinha, bandeirinha de país inventado). Quadro 1: braços sobem. Recortado onde o ringue fica na frente."})
-	var cf := t_crowd_front()
-	check_front(cf, "arena_noite_mundial_crowd_front")
-	save_sheet("arena_noite_mundial_crowd_front", "chave_mundial/arena_noite_mundial_crowd_front.png", cf, 2.0,
-		{"pos": [0, FRONT_Y], "note": "Fase 10a: na frente, à esquerda, carrinhos encaixados e o VIGIA DORMINDO na cadeira (quadro 1: a cabeça cai 1 px, o z vira Z). À direita só a ponta de um carrinho na borda: o canto da direita é da fileira do coelho, nada passa na frente dele."})
-	var rs: Image = T_FRONT.get_region(Rect2i(0, ROPES_Y, 640, SKIRT_BOT - ROPES_Y))
-	check_ropes(rs, "arena_noite_mundial_ropes_side")
-	save_sheet("arena_noite_mundial_ropes_side", "chave_mundial/arena_noite_mundial_ropes_side.png", [rs], 0.0,
-		{"pos": [0, ROPES_Y], "note": "Fase 10a: cordas brancas laterais e os postes da frente com a fita zebrada, por cima dos lutadores (z 330)."})
-	# neon que falha: só as letras "NDO" (e o halo) apagam e voltam
-	var nx := 40
-	for i in SIGN_TXT.length():
-		if i == 20:
-			break
-		nx += L.glyph_w(SIGN_TXT[i]) * 2 + 2
-	var nw := 0
-	for i in range(20, SIGN_TXT.length()):
-		nw += L.glyph_w(SIGN_TXT[i]) * 2 + 2
-	var reg := Rect2i(nx - 1, T_SIGN_Y + 7, nw + 2, 20)
-	var on: Image = img.get_region(reg)
-	var off: Image = on.duplicate()
-	for y in off.get_height():
-		for x in off.get_width():
-			var c := off.get_pixel(x, y)
-			if c == L.C.r3 or c == L.C.r2:
-				off.set_pixel(x, y, L.C.g0 if (x + y) % 4 else L.C.g1)
-			elif c == L.C.r1:
-				off.set_pixel(x, y, img.get_pixel(reg.position.x + x, reg.position.y + y - 1) if false else L.C.d1)
-	save_sheet("arena_noite_mundial_neon", "chave_mundial/arena_noite_mundial_neon.png", [on, off], 0.0,
-		{"pos": [reg.position.x, reg.position.y], "anim": {"falha": [0, 1, 0, 0, 1, 0]},
-		"note": "Fase 10a (opcional): o NEON QUE FALHA. Recorte do letreiro na posição exata (quadro 0 = aceso, igual ao _bg; quadro 1 = 'NDO' apagado). Piscar de vez em quando (ex.: a cada 3..6 s, a sequência falha a 8 qps). Sem ele o _bg já funciona."})
-	# a troca do lençol: a arena 'muda de lugar' por 1 s = as 4 camadas do Ringue da Lua (já existem)
-	reuse("arena_noite_mundial_swap", "ringue/arena_ringue_bg.png", [640, 360], 1,
-		{"note": "Fase 10a: momento do Magno (moment.sheet, sheet_s 1,0): com o lençol cobrindo tudo (fx_world_sheet quadro 1), trocar as 4 camadas da arena pelas do RINGUE DA LUA (arena_ringue_bg/_crowd_back/_crowd_front/_ropes_side, que já existem) e, no quadro 2, voltar para as arena_noite_mundial_*. Sem arte nova."})
-
 # ================================================================== 2b. o LENÇOL do Magno cobrindo o ringue
 ## fx_world_sheet: o lençol de mágico (branco/creme com as estrelas roxas do forro da casaca) que sai da cartola e cobre
 ## o ringue inteiro e os dois lutadores. 4 quadros, 460x176 em (90,184): 0 subindo em arco da esquerda (de onde o Magno
@@ -1108,217 +766,30 @@ func make_lencol() -> void:
 		"note": "Fase 10a: o LENÇOL do Magno (moment.sheet). Desenhar em pos (canto de cima à esquerda), acima dos lutadores e das cordas (z 340) e abaixo do HUD. Ritmo sugerido: 0 (0,15 s) -> 1 (1,0 s: aqui troca a arena, ver arena_noite_mundial_swap) -> 2 (0,15 s) -> 3 (0,2 s) -> some. O lençol que SAI DA CARTOLA na mão dele é da pose de momento do Artista; este é o pano grande. Mesma semente, mesmo resultado."})
 
 # ================================================================== 3. BUSTO DO CAPIVARÃO (Esconderijo)
-## Mesma cabeça do mockup aprovado (ronda2a_capivarao_v2: HEAD_C2, cabeça de tijolo, olho de botão, remendo, costura),
-## espelhada (olha para a esquerda, 3/4). Contexto novo: boné de entregador amarelo por cima da orelha, camisa listrada
-## do Brejo F.C. MOLHADA DE SUOR (manchas), panfleto dobrado no bolso do calção. 5 quadros 64x64:
-## 0 normal, 1 susto (o olho de verdade na fresta da boca), 2 bebendo (copo e canudo pela fresta da gola),
-## 3 pensando (cabeça de lado, mão no focinho), 4 de costas (o ZÍPER emperrado na nuca da fantasia).
-const HEAD_C2 := [
-	"....kkk........................",
-	"...kPPmk.......................",
-	"...kPmmkkkkkkkkkkkkkkkk........",
-	"...kmmmMMMMMMMgggggMMMMMMkk....",
-	"..kmmmmmMMMMMMgGgGgMMMMMMMMkk..",
-	".kmmmmmmmmMMMMgggggMMMMMMMMMMk.",
-	".kmmmmdddmmmmmmmmmmmMMMMMMMNNMk",
-	"kmmmmdDXDdmmmmmmmmmmmmmmmMMMMMk",
-	"kmmmmdXDXdmmmmmmmmmmmmmmmmmmMMk",
-	"kmmmmdDXDdmmmmmmmmmmmmmmmmmmmMk",
-	"kmmmmmdddmmmmmmmmmmmmmmmmmmmmMk",
-	"kmmXmmmmmmmmmmmmmmmmmmmmmmmmmmk",
-	"kmmmXmmmmmmmmmmmmmmmmmmmmmmmmmk",
-	"kmmmmXmmmmmmmmmmmmmmmmmmmmmmmmk",
-	"kkmmmmXmmmmmmmmmmmmmmmmmmmmmmkk",
-	".kmmmmmXmmmmmmmmmmmmkNNNNNNNYYk",
-	".kkmmmmmXmmmmmmmmmmkNnNWeNnNYk.",
-	"..kkmmmmmmmmmmmmmmmkNNnNnNNNNk.",
-	"...kkkmmmmmmmmmmmmmmkkkkkkkkk..",
-	".....kkkkmmmmmmmmmmmk..........",
-	"........kkkkkkkkkkkk...........",
-]
-const HEAD_C2_LEG := {"k": "br1", "m": "br2", "M": "br3", "P": "sk1", "d": "d2", "D": "d1", "X": "cream",
-	"g": "g1", "G": "cream", "N": "d1", "n": "g0", "W": "white", "e": "ink", "Y": "y0"}
-
-func capi_head(eye: bool) -> Image:
-	var rows: Array = HEAD_C2.duplicate()
-	if not eye:
-		rows[16] = (rows[16] as String).replace("We", "Nn")
-	var im: Image = L.blank(31, 21)
-	pmap(im, 0, 0, rows, HEAD_C2_LEG)
-	var o: Image = L.outlined(im, "ink")
-	o.flip_x()
-	return o
-
-func capi_cap(im: Image, x: int, y: int, back: bool) -> void:
-	## boné de entregador amarelo por cima da orelha (aba para trás)
-	var rows := [
-		"...#######....",
-		"..#yYYYYyy#...",
-		".#yYYYYYyyy#..",
-		".#yyYwwyyyy###",
-		"#yyyyyyyyyybbb#",
-		"###############",
-	]
-	if back:
-		rows = [
-			"..########..",
-			".#yYYYYYyy#.",
-			"#yYYYYYYyyy#",
-			"#yyyyyyyyyy#",
-			"#y#bbbbbb#y#",
-			"############",
-		]
-	pmap(im, x, y, rows, {"#": "ink", "y": "y0", "Y": "y1", "w": "white", "b": "br2"})
-
-func capi_torso(im: Image, back: bool) -> void:
-	## ombros e tronco da camisa listrada (luz da esquerda), manchas de suor, calção com o panfleto
-	var top := 25
-	for y in range(top, 63):
-		var t := float(y - top) / 38.0
-		var hw := 15.0 + minf(t * 40.0, 8.0)
-		if y < top + 4:
-			hw = 10.0 + (y - top) * 3.2
-		var xl := int(round(33 - hw))
-		var xr := int(round(33 + hw))
-		for x in range(xl, xr + 1):
-			var c := "white"
-			if (y - top) % 5 >= 3:
-				c = "r1"
-			var side := float(x - xl) / float(maxi(xr - xl, 1))
-			if side > 0.72:
-				c = "g3" if c == "white" else "r0"
-			elif side > 0.6 and bayer(x, y) < (side - 0.6) * 8.0:
-				c = "cream" if c == "white" else "r0"
-			var s1 := Vector2((x - 30) / 6.0, (y - 40) / 5.0).length()
-			var s2 := Vector2((x - 46) / 4.0, (y - 34) / 6.0).length()
-			if (s1 < 1.0 or s2 < 1.0) and not back:
-				c = "g3" if c in ["white", "cream"] else "r0"
-			if y >= 56:
-				c = "r1" if side < 0.7 else "r0"
-				if y == 56:
-					c = "cream"
-			P(im, x, y, c)
-		P(im, xl - 1, y, "ink")
-		P(im, xr + 1, y, "ink")
-	L.R(im, 9, 63, 48, 1, "ink")
-	for x in range(22, 45):
-		P(im, x, top - 1, "ink")
-	L.R(im, 22, top, 22, 2, "r1")
-	L.R(im, 22, top, 22, 1, "r2")
-	if back:
-		L.R(im, 25, 38, 17, 12, "white")
-		L.text(im, "10", 27, 40, "r1", 1)
-	else:
-		pmap(im, 40, 53, ["#####.", "#cccc#", "#cgcc#", "#cccc#"], {"#": "ink", "c": "cream", "g": "g2"})
-
-func capi_arm(im: Image, sx: int, sy: int, ex: int, ey: int, hx: int, hy: int) -> void:
-	for seg in [[sx, sy, ex, ey], [ex, ey, hx, hy]]:
-		for k in range(-3, 4):
-			var c := "ink" if absi(k) == 3 else ("br2" if k < 1 else "br1")
-			L.line(im, seg[0] + k, seg[1], seg[2] + k, seg[3], c)
-	for seg in [[sx, sy, ex, ey], [ex, ey, hx, hy]]:
-		for k in range(-2, 3):
-			L.line(im, seg[0] + k, seg[1], seg[2] + k, seg[3], "br2" if k < 1 else "br1")
-	L.ellipse(im, hx + 0.5, hy + 0.5, 3.5, 3.5, "ink")
-	L.ellipse(im, hx + 0.5, hy + 0.5, 2.5, 2.5, "br1")
-	L.ellipse(im, hx, hy, 1.5, 1.5, "br2")
-
-func shear(src: Image, k: int) -> Image:
-	## inclina a cabeça (de lado, pensando): cada 7 linhas desloca 1 px
-	var w := src.get_width() + 6
-	var o: Image = L.blank(w, src.get_height())
-	for y in src.get_height():
-		var dx := 3 + (y - src.get_height() / 2) * k / 7
-		for x in src.get_width():
-			var c := src.get_pixel(x, y)
-			if c.a > 0.0:
-				o.set_pixel(clampi(x + dx, 0, w - 1), y, c)
-	return o
-
-func capi_frame(kind: int) -> Image:
-	var im: Image = L.blank(64, 64)
-	var back := kind == 4
-	capi_torso(im, back)
-	if back:
-		var h: Image = L.blank(30, 24)
-		L.ellipse(h, 15, 12, 13.5, 11.5, "br2")
-		L.ellipse(h, 12, 9, 8, 7, "br3")
-		for e in [5, 24]:
-			L.ellipse(h, e + 0.5, 3.5, 2.5, 2.5, "br1")
-			P(h, e, 3, "sk1")
-		for y in range(8, 23):
-			P(h, 15, y, "g2" if y % 2 == 0 else "g3")
-			P(h, 14, y, "br1")
-			P(h, 16, y, "br1")
-		pmap(h, 13, 13, ["###", "#Y#", "#Y#", "#Y#", ".#."], {"#": "ink", "Y": "y1"})
-		var ho: Image = L.outlined(h, "ink")
-		blit(im, ho, 17, 2)
-		capi_cap(im, 21, 0, true)
-		capi_arm(im, 14, 30, 11, 46, 12, 55)
-		capi_arm(im, 52, 30, 55, 46, 54, 55)
-		return im
-	var head := capi_head(kind == 1)
-	var hx := 11
-	var hy := 4 if kind != 1 else 2
-	if kind == 3:
-		head = shear(head, 1)
-		hx -= 3
-	if kind == 2:
-		capi_arm(im, 16, 30, 11, 46, 14, 39)
-	elif kind == 3:
-		capi_arm(im, 16, 30, 8, 42, 10, 25)
-	else:
-		capi_arm(im, 16, 30, 12, 46, 13, 55)
-	capi_arm(im, 50, 30, 54, 46, 53, 55)
-	blit(im, head, hx, hy)
-	capi_cap(im, hx + 17, hy - 3, false)
-	if kind == 3:
-		L.ellipse(im, 10.5, 25.5, 3.5, 3.5, "ink")
-		L.ellipse(im, 10.5, 25.5, 2.5, 2.5, "br1")
-		L.ellipse(im, 10, 25, 1.5, 1.5, "br2")
-	if kind == 2:
-		L.R(im, 9, 34, 9, 11, "ink")
-		L.R(im, 10, 35, 7, 9, "g3")
-		L.R(im, 10, 37, 7, 6, "b3")
-		L.R(im, 10, 35, 1, 9, "white")
-		L.ellipse(im, 15.5, 40.5, 2.5, 2.5, "ink")
-		L.ellipse(im, 15.5, 40.5, 1.5, 1.5, "br2")
-		for i in 12:
-			var p := Vector2(14, 34).lerp(Vector2(19, 22), float(i) / 11.0)
-			P(im, int(p.x) + 1, int(p.y), "ink")
-			P(im, int(p.x), int(p.y), "r2" if i % 3 else "white")
-	if kind == 1:
-		for q in [[6, 4], [4, 8], [46, 0]]:
-			P(im, q[0], q[1], "white")
-			P(im, q[0], q[1] + 1, "b3")
-	return im
+## v3 (Artista de Personagens, 2026-12-09): o busto "bloco" da v1 foi refeito com volume em tools/art/capivarao_v3.gd
+## (cabeça de espuma do mockup aprovado ronda2a_capivarao_v2 em 3/4 olhando para a esquerda, ombros e mangas com
+## caimento, luz da frente-esquerda, 5 expressões) e a moldura virou uma placa de cortiça de topo em arco.
+## Mesmo tamanho, mesmos ids e mesma ordem de quadros da v1 (a UI não muda). Prancha: tools/art/make_capivarao_v3.gd.
+func keep_existing(id: String, rel: String, n: int, fps: float, extra: Dictionary) -> void:
+	## registra uma peça que JÁ EXISTE em assets/ sem regravar o PNG (para a prancha e o json)
+	var sh := load_png(OUT + rel)
+	var fw := sh.get_width() / n
+	var frames := []
+	for i in n:
+		frames.append(sh.get_region(Rect2i(i * fw, 0, fw, sh.get_height())))
+	F[id] = frames
+	var m := {"rel": rel, "frame_size": [fw, sh.get_height()], "frames": n, "fps": fps, "pivot": [0, 0]}
+	for k in extra:
+		m[k] = extra[k]
+	META[id] = m
 
 func make_capivarao() -> void:
-	var fr := []
-	for k in 5:
-		fr.append(capi_frame(k))
-	save_sheet("capivarao_bust", "chave_mundial/capivarao_bust.png", fr, 0.0,
+	## v3 do Artista de Personagens, aprovada pelo dono: o PNG não é regravado aqui (gerador: tools/art/capivarao_v3.gd)
+	keep_existing("capivarao_bust", "chave_mundial/capivarao_bust.png", 5, 0.0,
 		{"anim": {"normal": [0], "susto": [1], "bebendo": [2], "pensando": [3], "costas": [4]},
-		"note": "Fase 10a: BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça do mockup aprovado (ronda2a_capivarao_v2) olhando para a esquerda; boné de entregador, camisa molhada de suor, panfleto no bolso do calção. Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta."})
-	var fm: Image = L.blank(72, 72)
-	L.R(fm, 0, 0, 72, 72, "ink")
-	L.R(fm, 1, 1, 70, 70, "br1")
-	L.R(fm, 1, 1, 70, 1, "br2")
-	L.R(fm, 3, 3, 66, 66, "ink")
-	for y in range(4, 68):
-		for x in range(4, 68):
-			var c := "br2"
-			var h := hsh(x, y, 23)
-			if h < 0.18:
-				c = "br3"
-			elif h < 0.3:
-				c = "br1"
-			P(fm, x, y, c)
-	L.ellipse(fm, 36, 6, 2.5, 2.5, "ink")
-	L.ellipse(fm, 36, 6, 1.5, 1.5, "r2")
-	P(fm, 35, 5, "r3")
-	save_sheet("capivarao_bust_frame", "chave_mundial/capivarao_bust_frame.png", [fm], 0.0,
-		{"note": "Fase 10a: retalho de cortiça com a tachinha atrás do busto (72x72; o busto vai em +4,+4). Opcional."})
+		"note": "Fase 10a (v3): BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça de espuma do mockup aprovado (ronda2a_capivarao_v2) em 3/4 olhando para a esquerda, com volume; boné de entregador amarelo, camisa listrada do Brejo F.C. molhada de suor, panfleto amarelo no bolso do peito. 0 normal (cabeça baixa, ombro caído), 1 susto (pula, o olho de verdade na fresta, boné voa), 2 bebendo (copo e canudo na fresta), 3 pensando (cabeça de lado, pata no queixo, balão), 4 de costas (zíper emperrado na nuca, número 10). Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta."})
+	keep_existing("capivarao_bust_frame", "chave_mundial/capivarao_bust_frame.png", 1, 0.0,
+		{"note": "Fase 10a (v3): placa de cortiça de topo em arco com borda de madeira, halo de luz quente atrás da cabeça, a flâmula do Brejo F.C. presa na cortiça e a régua de madeira embaixo onde o busto apoia (72x72, cantos de cima transparentes; o busto vai em +4,+4). Opcional."})
 
 # ================================================================== 4. PÁGINAS DE QUADRINHO (álbum do Esconderijo)
 ## 176x232, papel de jornal amarelado, caneta esferográfica azul, traço desigual de gente comum (linhas com tremido),
@@ -2149,6 +1620,29 @@ func layered(pre: String, dark: bool, crowd_f: int, with_player: bool) -> Image:
 		blit(im, F[pre + d + "_crowd_front"][crowd_f], 0, FRONT_Y)
 	return im
 
+func arena_shot(f: int, sheet: bool) -> Image:
+	## a arena do circo montada na ordem do jogo: bg, luzes, crowd_back, coelho, sombras, lutadores, cordas, crowd_front
+	var im: Image = (F["arena_noite_mundial_bg"][0] as Image).duplicate()
+	var lpos: Array = META["arena_noite_mundial_luzes"]["pos"]
+	blit(im, F["arena_noite_mundial_luzes"][f], lpos[0], lpos[1])
+	blit(im, F["arena_noite_mundial_crowd_back"][f], 0, CROWD_Y)
+	var rb: Image = load_png(OUT + "opponents/night_w1/night_w1_rabbit.png").get_region(Rect2i(32 * f, 0, 32, 56))
+	blit(im, rb, COELHO_CHAIR_X + 8 - 16, COELHO_FLOOR - 52)
+	for c in [296, 346]:
+		for yy in range(316, 321):
+			for xx in range(c - 18, c + 19):
+				if Vector2((xx - c) / 18.0, (yy - 318) / 2.5).length() <= 1.0 and (xx + yy) % 2 == 0:
+					shd(im, xx, yy, -2)
+	var pl: Image = load_png(OUT + "fight/fight_player_idle_disc.png").get_region(Rect2i(0, 0, 112, 104))
+	var mg: Image = load_png(OUT + "opponents/night_w1/night_w1_idle.png").get_region(Rect2i(0, 0, 128, 136))
+	blit(im, pl, 296 - 56, 318 - 98)
+	blit(im, mg, 346 - 64, 318 - 130)
+	blit(im, F["arena_noite_mundial_ropes_side"][0], 0, ROPES_Y)
+	blit(im, F["arena_noite_mundial_crowd_front"][f], 0, FRONT_Y)
+	if sheet:
+		blit(im, F["fx_world_sheet"][1], SHEET_POS.x, SHEET_POS.y)
+	return im
+
 func half(src: Image) -> Image:
 	var s: Image = src.duplicate()
 	s.resize(src.get_width() / 2, src.get_height() / 2, Image.INTERPOLATE_NEAREST)
@@ -2162,9 +1656,9 @@ func nota(im: Image, s: String, x: int, y: int) -> void:
 
 func prancha() -> void:
 	var W := 1340
-	var im: Image = L.blank(W, 4200)
+	var im: Image = L.blank(W, 5000)
 	im.fill(L.C.d1)
-	L.text(im, "10A - PEÇAS DO DIRETOR DE ARTE: GINÁSIO DA RUA 9, TERRAÇO DO SHOPPING, CAPIVARÃO, ÁLBUM, ÍCONES", 14, 10, "y1", 2, "ink")
+	L.text(im, "10A - PEÇAS DO DIRETOR DE ARTE: GINÁSIO DA RUA 9, CIRCO LUA TORTA, CAPIVARÃO, ÁLBUM, ÍCONES", 14, 10, "y1", 2, "ink")
 	nota(im, "GERADO POR CÓDIGO (tools/art/make_arte_fase10a.gd), SÓ A PALETA DE 45, SEM ALFA PARCIAL NEM MODULATE. IDS E NOTAS EM tools/art/fase10a_pecas.json. LUTADOR PADRÃO NO LUGAR DOS VILÕES SÓ PARA A ESCALA.", 14, 34)
 	var y := 52
 	# 1. ginásio
@@ -2188,26 +1682,33 @@ func prancha() -> void:
 	blit(im, scaled(bl[1], 6), 1000, y)
 	nota(im, "CADEIRAS 2X: QUADRO 0 / QUADRO 1 (O ASSENTO BATE)   LÂMPADA 6X: APAGADA / PISCANDO", 14, y + 84)
 	y += 100
-	# 2. terraço
-	titulo(im, "2. TERRAÇO DO SHOPPING FECHADO (ARENA DA CHAVE): CADEIRAS DA BEIRA DO RINGUE COM O LUGAR DO COELHO", 14, y)
+	# 2. circo
+	titulo(im, "2. CIRCO LUA TORTA (ARENA DA CHAVE): DENTRO DA LONA, COM O DISCÍPULO, O MAGNO E O COELHO NA CADEIRA DO MEIO", 14, y)
 	y += 24
-	var tr := layered("arena_noite_mundial", false, 0, true)
-	# marca do lugar do coelho (só na prancha)
-	for yy in range(COELHO_FLOOR - 50, COELHO_FLOOR - 10):
-		for xx in [COELHO_CHAIR_X - 4, COELHO_CHAIR_X + 20]:
-			if yy % 3 == 0:
-				P(tr, xx, yy, "y1")
-	L.text(tr, "COELHO", COELHO_CHAIR_X - 10, COELHO_FLOOR - 58, "y1", 1, "ink")
-	blit(im, tr, 14, y)
-	var tr2 := layered("arena_noite_mundial", false, 1, false)
-	var neon: Array = F["arena_noite_mundial_neon"]
-	var npos: Array = META["arena_noite_mundial_neon"]["pos"]
-	blit(tr2, neon[1], npos[0], npos[1])
-	var sh: Array = F["fx_world_sheet"]
-	blit(tr2, sh[1], SHEET_POS.x, SHEET_POS.y)
+	blit(im, arena_shot(0, false), 14, y)
+	var tr2 := arena_shot(1, true)
 	blit(im, tr2, 664, y)
-	nota(im, "QUADRO 1 DO PÚBLICO, NEON 'NDO' APAGADO, LENÇOL COBRINDO (QUADRO 1)", 670, y + 4)
+	nota(im, "QUADRO 1: PÚBLICO, CACHORRO E LAMPADINHAS NO OUTRO QUADRO; LENÇOL COBRINDO (QUADRO 1)", 670, y + 4)
 	y += 366
+	var cut: Image = arena_shot(0, false).get_region(Rect2i(160, 60, 320, 180))
+	blit(im, scaled(cut, 2), 14, y)
+	var cut2: Image = arena_shot(0, false).get_region(Rect2i(0, 120, 160, 180))
+	blit(im, scaled(cut2, 2), 664, y)
+	var cut3: Image = arena_shot(0, false).get_region(Rect2i(480, 220, 160, 140))
+	blit(im, scaled(cut3, 2), 664 + 330, y)
+	nota(im, "2X: A ENTRADA DOS ARTISTAS E O TRAPÉZIO / A JANELA COM O LUAR, OS BAÚS E O CACHORRO / O COELHO NA BEIRA", 20, y + 4)
+	y += 366
+	var lz: Array = F["arena_noite_mundial_luzes"]
+	blit(im, scaled(lz[0], 2), 14, y)
+	blit(im, scaled(lz[1], 2), 14 + 280, y)
+	var cbk: Array = F["arena_noite_mundial_crowd_back"]
+	var cbb: Image = L.blank(320, 100)
+	cbb.fill(L.C.d2)
+	blit(cbb, cbk[1].get_region(Rect2i(150, 0, 320, 100)), 0, 0)
+	blit(im, scaled(cbb, 2), 580, y)
+	nota(im, "LAMPADINHAS 2X: QUADRO 0 / QUADRO 1 (CORREM)        PÚBLICO DO CIRCO 2X, QUADRO 1 (PALHAÇO ACENA, FORTE ERGUE OS BRAÇOS)", 14, y + 248)
+	y += 262
+	var sh: Array = F["fx_world_sheet"]
 	for i in 4:
 		var fr: Image = L.blank(SHEET_W, SHEET_H)
 		fr.fill(L.C.d2)
@@ -2277,8 +1778,8 @@ func prancha() -> void:
 	blit(im, scaled(HOOD_SHOTS["temple"], 2), 440, y)
 	y += 310
 	var notas := [
-		"AINDA PEDE PIXEL ARTIST HUMANO: O TRAÇO DE CANETA DAS PÁGINAS (HOJE É TREMIDO POR CONTA; UM ARTISTA FAZ A 'MÃO DE GENTE COMUM' DE VERDADE), O ROSTO DO CAPIVARÃO NAS EXPRESSÕES",
-		"(O SUSTO E O PENSANDO SÃO SÓ A CABEÇA INCLINADA/O OLHO NA FRESTA), AS FIGURAS DE PÚBLICO E O VIGIA, E A LUZ DAS LÂMPADAS DO GINÁSIO (FACHO EM 1 PASSO DE RAMPA).",
+		"AINDA PEDE PIXEL ARTIST HUMANO: O TRAÇO DE CANETA DAS PÁGINAS (HOJE É TREMIDO POR CONTA; UM ARTISTA FAZ A 'MÃO DE GENTE COMUM' DE VERDADE), AS FIGURAS DO PÚBLICO DO CIRCO,",
+		"O CACHORRO DO CIRCO E A LUZ DAS LÂMPADAS DO GINÁSIO E DOS HOLOFOTES (FACHO EM 1 PASSO DE RAMPA).",
 		"TUDO É UM PNG POR PEÇA, TAMANHOS FIXOS: TROCAR O ARQUIVO NÃO MUDA NADA NO CÓDIGO.",
 	]
 	for n in notas:
@@ -2287,3 +1788,719 @@ func prancha() -> void:
 	im = im.get_region(Rect2i(0, 0, W, y + 10))
 	DirAccess.make_dir_recursive_absolute(MOCK)
 	im.save_png(MOCK + "fase10a_pecas.png")
+
+# ================================================================== 2. ARENA DA CHAVE: peças do CIRCO LUA TORTA
+## Ferramentas de desenho do circo (lâmpada, facho, gente sentada, baú, picadeiro e arquibancada em arco).
+const CIRCO_NOME := "LUA TORTA"   # [ROT] nome do circo (placa e arena_noite_mundial_name)
+
+func rampc(names: Array, lv: float, x: int, y: int) -> String:
+	lv = clampf(lv, 0.0, names.size() - 1.001)
+	var i := int(lv)
+	return names[i + 1] if bayer(x, y) < lv - i else names[i]
+
+func bulb(img: Image, x: int, y: int, c: String) -> void:
+	for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+		shd(img, x + d.x, y + d.y, 1)
+	P(img, x, y, c)
+
+func beam(img: Image, a: Vector2, b: Vector2, w0: float, w1: float, k: float) -> void:
+	## facho de holofote: clareia um degrau da rampa, com pontilhado mais denso no eixo
+	var ax := b - a
+	var ln := ax.length()
+	var dir := ax / ln
+	var nrm := Vector2(-dir.y, dir.x)
+	for y in range(maxi(46, int(minf(a.y, b.y) - w1)), mini(360, int(maxf(a.y, b.y) + w1))):
+		for x in range(maxi(0, int(minf(a.x, b.x) - w1)), mini(640, int(maxf(a.x, b.x) + w1))):
+			var v := Vector2(x, y) - a
+			var t := v.dot(dir) / ln
+			if t < 0.0 or t > 1.0:
+				continue
+			var d := absf(v.dot(nrm)) / lerpf(w0, w1, t)
+			if d < 1.0 and bayer(x, y) < k * (1.0 - d * d) * (1.0 - t * 0.35):
+				shd(img, x, y, 1)
+
+func sitter(img: Image, x: int, seat_y: int, rim: String) -> void:
+	## gente sentada na arquibancada, de frente para o picadeiro (silhueta)
+	L.ellipse(img, x + 0.5, seat_y - 10.5, 2.5, 2.5, "ink")
+	L.R(img, x - 3, seat_y - 8, 7, 8, "ink")
+	L.R(img, x - 2, seat_y - 7, 5, 7, "d1")
+	L.ellipse(img, x + 0.5, seat_y - 10.5, 1.5, 1.5, "d1")
+	P(img, x + 2, seat_y - 11, rim)
+	L.R(img, x + 3, seat_y - 6, 1, 4, rim)
+
+func trunk(img: Image, x: int, y: int, w: int, h: int, body: String) -> void:
+	## baú de circo: tampa abaulada, cantoneiras de metal, fecho e uma estrela pintada; x,y = canto de cima à esquerda
+	L.R(img, x, y, w, h, "ink")
+	L.R(img, x + 1, y + 1, w - 2, h - 2, body)
+	L.R(img, x + 1, y + 1, w - 2, 1, "y0")
+	L.R(img, x + 1, y + h / 3, w - 2, 1, "ink")
+	L.R(img, x + 1, y + h / 3 + 1, w - 2, 1, "br0")
+	for cx in [x + 1, x + w - 4]:
+		L.R(img, cx, y + 1, 3, 3, "st2")
+		L.R(img, cx, y + h - 4, 3, 3, "st2")
+	L.R(img, x + w / 2 - 2, y + h / 3 - 1, 4, 4, "y1")
+	P(img, x + w / 2 - 1, y + h / 3 + 1, "ink")
+	var sx := x + w / 2
+	var sy := y + h / 3 + (h - h / 3) / 2
+	pmap(img, sx - 3, sy - 3, ["...#...", "..###..", "#######", ".#####.", "..#.#..", ".#...#."], {"#": "cream"})
+	L.R(img, x + 1, y + h - 1, w - 2, 1, "ink")
+
+# ---------------------------------------------------------------- 1: dentro da lona
+const PIC_C := Vector2(320, 300)
+const PIC_RX := 380.0
+const PIC_RY := 62.0
+
+func pic_back(x: float, rx := PIC_RX, ry := PIC_RY) -> float:
+	## y da borda de trás do círculo do picadeiro (elipse em perspectiva) na coluna x
+	var u := clampf((x - PIC_C.x) / rx, -1.0, 1.0)
+	return PIC_C.y - ry * sqrt(1.0 - u * u)
+
+func row_y(k: int, x: float) -> float:
+	## degrau k da arquibancada (0 = o de cima, 8 = o da frente): círculos concêntricos maiores, subindo para trás
+	var rx := 400.0 + (8 - k) * 24.0
+	var ry := rx * PIC_RY / PIC_RX
+	var u := clampf((x - 320.0) / rx, -1.0, 1.0)
+	return 218.0 - (8 - k) * 7.0 + ry * (1.0 - sqrt(1.0 - u * u))
+
+# ---------------------------------------------------------------- 2: na frente do circo
+# ================================================================== 2. ARENA DA CHAVE: CIRCO LUA TORTA (final, escolhida pelo dono)
+## Dentro da lona, depois do espetáculo. O ringue foi montado no PICADEIRO (círculo de serragem com a borda pintada).
+## Tudo tem motivo e está apoiado:
+##   teto      gomos de lona vermelho/creme indo para o mastro central (fora da tela), sanefa recortada com friso dourado,
+##             varal de bandeirolas preso nos dois mastros.
+##   mastros   os 2 mastros de ferro com a treliça entre eles; o TRAPÉZIO parado pendurado na treliça; a plataforma do
+##             trapezista no mastro da esquerda com a escada de corda até o chão; cabos dos mastros até a parede da lona;
+##             os HOLOFOTES presos nos mastros, com o facho quente (e a poeira) descendo no ringue.
+##   parede    a lona da parede, fria; à esquerda uma JANELA DE LONA amarrada aberta mostra a noite (lua e estrelas) e
+##             deixa entrar um facho frio de luar na arquibancada.
+##   arquib.   9 degraus de madeira em arco (círculos maiores que o picadeiro, subindo para trás), pouca gente sentada,
+##             saquinhos de pipoca esquecidos; o corredor do meio é a ENTRADA DOS ARTISTAS: cortina de veludo
+##             entreaberta, moldura com lampadinhas, a placa CIRCO LUA TORTA, o palquinho e a escadinha até o picadeiro.
+##   chão      serragem riscada pelo rastelo (arcos), borda pintada com estrelinhas; baús, arcos e monociclo encostados
+##             nos baús; o tambor de bicho atrás das cadeiras.
+##   ringue    montado no picadeiro: lona azul-noite com o globo dourado, saia de veludo com franja dourada, postes listrados
+##             de circo com bola dourada, cordas creme.
+## Luz: quente (holofotes, lampadinhas, a entrada) contra frio (lona alta, luar da janela, cantos).
+## [ROT] nome na placa e em arena_noite_mundial_name: CIRCO_NOME.
+
+const BULB_REGION := Rect2i(254, 110, 132, 122)
+
+func c_skirt(img: Image) -> void:
+	L.R(img, XL_B - 2, CANVAS_BOT + 1, XR_B - XL_B + 5, SKIRT_BOT - CANVAS_BOT, "ink")
+	for y in range(CANVAS_BOT + 2, SKIRT_BOT):
+		for x in range(XL_B - 1, XR_B + 2):
+			var f := sin((x - XL_B) * 0.45)
+			var c := rampc(["r0", "r1", "r2"], 0.9 + f * 0.7, x, y)
+			if y <= CANVAS_BOT + 3:
+				c = "y0" if y == CANVAS_BOT + 2 else "y1"
+			if y == CANVAS_BOT + 4:
+				c = "y0" if posmod(x, 3) != 0 else "r0"
+			if posmod(x - XL_B, 40) == 20 and y == CANVAS_BOT + 9:
+				c = "y1"
+			P(img, x, y, c)
+		# estrelinhas douradas na saia
+	for x in range(XL_B + 20, XR_B, 40):
+		pmap(img, x - 2, CANVAS_BOT + 7, ["..#..", "#####", ".###.", ".#.#."], {"#": "y1"})
+
+func c_canvas(img: Image, x: int, y: int) -> void:
+	var c := "b1" if bayer(x, y) < 0.8 else "b0"
+	if posmod(x * 3 + y * 7, 61) == 0:
+		c = "b0"
+	var e := Vector2((x - 320.0) / 40.0, (y - 300.0) / 12.0)
+	var d := e.length()
+	if absf(d - 1.0) < 0.07 or (d < 1.0 and (absi(y - 300) == 0 or absf(e.x * 2.2) < 0.08 or absf(absf(e.x) - 0.55 * sqrt(maxf(0.0, 1.0 - e.y * e.y))) < 0.05)):
+		c = "y0" if hsh(x, y, 17) > 0.2 else "b2"
+	# a borda da lona: costura creme
+	var t := float(y - CANVAS_TOP) / float(CANVAS_BOT - CANVAS_TOP)
+	var xl := lerpf(x_at(XL_B, CANVAS_TOP), XL_B, t)
+	var xr := lerpf(x_at(XR_B, CANVAS_TOP), XR_B, t)
+	if y == CANVAS_TOP + 3 or y == CANVAS_BOT - 3 or absf(x - xl - 4) < 0.6 or absf(x - xr + 4) < 0.6:
+		if (x + y) % 3 != 0:
+			c = "b2"
+	P(img, x, y, c)
+
+func c_post(img: Image, base: Vector2i, h: int, w: int, front: bool) -> void:
+	## poste listrado de circo (vermelho e creme em espiral) com a bola dourada em cima
+	var ww := w + (2 if front else 0)
+	var x0 := base.x - ww / 2
+	L.R(img, x0 - 1, base.y - h - 1, ww + 2, h + 2, "ink")
+	for y in range(base.y - h, base.y):
+		for x in range(x0, x0 + ww):
+			var red := posmod(y + (x - x0) * 2, 10) < 5
+			var lv := 1.0 + (0.8 if x == x0 else (-0.8 if x == x0 + ww - 1 else 0.0))
+			P(img, x, y, rampc(["r0", "r1", "r2"] if red else ["g1", "g2", "cream"], lv, x, y))
+	var br := 3 if front else 2
+	L.ellipse(img, base.x + 0.5, base.y - h - br + 0.5, br + 1.0, br + 1.0, "ink")
+	L.ellipse(img, base.x + 0.5, base.y - h - br + 0.5, br * 1.0, br * 1.0, "y0")
+	P(img, base.x - 1, base.y - h - br - 1, "y2")
+	L.R(img, x0 - 1, base.y - 1, ww + 2, 2, "ink")
+
+func c_beam_cold(img: Image, a: Vector2, b: Vector2, w0: float, w1: float, k: float) -> void:
+	## facho de luar: só os escuros viram azul
+	var ax := b - a
+	var ln := ax.length()
+	var dir := ax / ln
+	var nrm := Vector2(-dir.y, dir.x)
+	for y in range(maxi(46, int(minf(a.y, b.y) - w1)), mini(360, int(maxf(a.y, b.y) + w1))):
+		for x in range(maxi(0, int(minf(a.x, b.x) - w1)), mini(640, int(maxf(a.x, b.x) + w1))):
+			var v := Vector2(x, y) - a
+			var t := v.dot(dir) / ln
+			if t < 0.0 or t > 1.0:
+				continue
+			var d := absf(v.dot(nrm)) / lerpf(w0, w1, t)
+			if d < 1.0 and bayer(x, y) < k * (1.0 - d) * (1.0 - t * 0.5):
+				var c := img.get_pixel(x, y)
+				if c == L.C.ink or c == L.C.d1:
+					P(img, x, y, "b0")
+				elif c == L.C.d2 or c == L.C.br0:
+					P(img, x, y, "b1")
+				elif c == L.C.br1:
+					P(img, x, y, "g1")
+
+func c_bulbs(img: Image, f: int) -> void:
+	## lampadinhas (2x2) da placa e da moldura da entrada: correm em 2 quadros (uma sim, uma não)
+	var pts := []
+	for x in range(259, 382, 7):
+		pts.append(Vector2i(x, 112))
+	for y in range(152, 226, 7):
+		pts.append(Vector2i(275, y))
+	for y in range(152, 226, 7):
+		pts.append(Vector2i(363, y))
+	for i in pts.size():
+		var p: Vector2i = pts[i]
+		if (i + f) % 2 == 0:
+			for d in [Vector2i(-1, 0), Vector2i(2, 0), Vector2i(0, -1), Vector2i(1, -1), Vector2i(0, 2), Vector2i(1, 2)]:
+				shd(img, p.x + d.x, p.y + d.y, 1)
+			L.R(img, p.x, p.y, 2, 2, "y1")
+			P(img, p.x, p.y, "white")
+		else:
+			L.R(img, p.x, p.y, 2, 2, "br0")
+			P(img, p.x, p.y, "br1")
+
+func pennants(img: Image, a: Vector2, b: Vector2, sag: float) -> void:
+	## varal de bandeirolas: triângulos pendurados na corda
+	var n := int(a.distance_to(b))
+	var cols := ["r2", "y1", "b2", "cream", "gr2"]
+	for i in n + 1:
+		var t := float(i) / n
+		var p := a.lerp(b, t) + Vector2(0, sag * 4.0 * t * (1.0 - t))
+		P(img, int(p.x), int(p.y), "g0")
+		if i % 9 == 2:
+			var c: String = cols[(i / 9) % cols.size()]
+			for k in 6:
+				L.R(img, int(p.x) - 3 + k / 2, int(p.y) + 1 + k, 7 - k, 1, c if k < 5 else "ink")
+			P(img, int(p.x) - 3, int(p.y) + 1, "ink")
+
+func popcorn(img: Image, x: int, y: int) -> void:
+	## saquinho de pipoca esquecido no degrau (listrado)
+	L.R(img, x - 1, y - 6, 5, 6, "ink")
+	L.R(img, x, y - 5, 3, 5, "cream")
+	P(img, x + 1, y - 5, "r1")
+	P(img, x + 1, y - 3, "r1")
+	P(img, x + 1, y - 1, "r1")
+	P(img, x, y - 7, "cream")
+	P(img, x + 2, y - 7, "y1")
+
+func hoop(img: Image, cx: float, cy: float, rx: float, ry: float, c: String) -> void:
+	L.ring(img, cx, cy, rx + 1.0, ry + 1.0, 1.0, "ink")
+	L.ring(img, cx, cy, rx, ry, 1.0, c)
+
+func unicycle(img: Image, x: int, fl: int) -> void:
+	## monociclo encostado no baú (roda no chão, selim apoiado na tampa)
+	L.ring(img, x + 0.5, fl - 7.5, 7.5, 7.5, 1.0, "ink")
+	L.ring(img, x + 0.5, fl - 7.5, 6.5, 6.5, 1.0, "g0")
+	L.line(img, x, fl - 7, x + 9, fl - 26, "ink")
+	L.line(img, x + 1, fl - 7, x + 10, fl - 26, "st2")
+	L.R(img, x + 6, fl - 29, 9, 3, "ink")
+	L.R(img, x + 7, fl - 28, 7, 1, "r1")
+	P(img, x, fl - 7, "st2")
+
+func c_scene(f: int) -> Image:
+	## o fundo inteiro; f = quadro das lampadinhas (só muda dentro de BULB_REGION)
+	var img: Image = L.blank(640, 360)
+	L.R(img, 0, 0, 640, 360, "ink")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7101
+	# --- teto
+	var apex := Vector2(320, -70)
+	for y in range(46, 132):
+		for x in 640:
+			var v := Vector2(x, y) - apex
+			var ang := atan2(v.x, v.y) / 0.075 + 100.0
+			var s := int(floor(ang))
+			var t := float(y - 46) / 86.0
+			var warm := clampf(1.0 - absf(x - 320) / 380.0, 0.0, 1.0)
+			var lv := t * 2.4 * (0.5 + 0.5 * warm)
+			var c := rampc(["ink", "r0", "r1", "r2"], lv, x, y) if s % 2 == 0 else rampc(["ink", "d1", "g0", "g1"], lv, x, y)
+			# o vinco do gomo: um lado da costura pega a luz
+			var fr := ang - s
+			if fr * v.length() * 0.075 < 1.0:
+				c = "ink"
+			elif fr * v.length() * 0.075 < 2.0 and t > 0.4:
+				c = rampc(["ink", "r0", "r1", "r2", "r3"], lv + 0.6, x, y) if s % 2 == 0 else rampc(["ink", "d1", "g0", "g1", "g2"], lv + 0.6, x, y)
+			P(img, x, y, c)
+	# --- parede da lona (fria) com o cordão
+	for y in range(130, 240):
+		for x in 640:
+			var c := "d1" if (x / 22) % 2 == 0 else "ink"
+			if (x / 22) % 2 == 0 and bayer(x, y) < 0.25:
+				c = "b0"
+			P(img, x, y, c)
+	for x in range(0, 640, 22):
+		for y in range(134, 240, 6):
+			P(img, x, y, "g0")
+	# janela de lona amarrada aberta (esquerda): a noite lá fora
+	var wx0 := 26
+	var wx1 := 84
+	for y in range(134, 176):
+		for x in range(wx0, wx1):
+			var t := float(y - 134) / 42.0
+			P(img, x, y, rampc(["ink", "d1", "b0", "p0"], t * 2.6, x, y))
+	for i in 14:
+		var sx := rng.randi_range(wx0 + 2, wx1 - 3)
+		var sy := rng.randi_range(136, 162)
+		P(img, sx, sy, "cream" if i % 4 == 0 else "g1")
+	L.ellipse(img, 66.5, 146.5, 5.5, 5.5, "cream")
+	L.ellipse(img, 69.5, 144.5, 5.0, 5.0, "d1")
+	# morros e a cidade bem longe na janela
+	for x in range(wx0, wx1):
+		var hh := int(4.0 + 3.0 * sin(x * 0.13) + 2.0 * sin(x * 0.31))
+		L.R(img, x, 176 - hh, 1, hh, "ink")
+		if hsh(x, 3, 3) > 0.85:
+			P(img, x, 176 - hh + 2, "y0")
+	# as abas da lona enroladas e amarradas
+	L.R(img, wx0 - 4, 130, wx1 - wx0 + 8, 6, "ink")
+	for x in range(wx0 - 3, wx1 + 4):
+		L.R(img, x, 131, 1, 4, rampc(["d1", "g0", "g1"], 1.0 + sin(x * 0.9) * 0.8, x, 131))
+	for sd in [wx0, wx1]:
+		for y in range(136, 178):
+			var wv := 3 + int((y - 136) * 0.08)
+			for k in wv:
+				P(img, sd - k if sd == wx0 else sd + k - 1, y, "d1" if k < wv - 1 else "g0")
+		L.R(img, sd - 4 if sd == wx0 else sd, 150, 5, 2, "br1")
+	L.R(img, wx0 - 4, 177, wx1 - wx0 + 8, 2, "ink")
+	# --- sanefa recortada com o friso dourado
+	L.R(img, 0, 126, 640, 2, "y0")
+	for x in 640:
+		var u := float(x % 16) - 7.5
+		var dp := int(round(sqrt(maxf(0.0, 64.0 - u * u)) * 0.8))
+		var warm := clampf(1.0 - absf(x - 320) / 360.0, 0.0, 1.0)
+		for y in range(128, 129 + dp):
+			P(img, x, y, rampc(["r0", "r1", "r2"] if (x / 16) % 2 == 0 else ["g0", "g1", "g2"], 0.4 + warm * 1.4 + (0.5 if y == 128 else 0.0), x, y))
+		P(img, x, 129 + dp, "ink")
+		if x % 16 == 8:
+			P(img, x, 129 + dp + 1, "y0")
+			P(img, x, 129 + dp + 2, "y1")
+	# --- arquibancada em arco
+	for k in 9:
+		for x in 640:
+			if x > 268 and x < 372:
+				continue
+			var y0 := int(round(row_y(k, x)))
+			var lit := clampf(1.0 - absf(x - 320) / 340.0, 0.0, 1.0)
+			for y in range(y0, y0 + 2):
+				P(img, x, y, rampc(["d2", "br0", "br1", "br2"], 0.6 + lit * 2.2 - (0.6 if y == y0 + 1 else 0.0), x, y))
+			for y in range(y0 + 2, y0 + 7):
+				P(img, x, y, rampc(["ink", "d2", "br0"], lit * 1.7 - (y - y0 - 2) * 0.15, x, y))
+			if x % 40 == 0:
+				L.R(img, x, y0 + 2, 1, 5, "ink")
+		for i in 3:
+			var sx := rng.randi_range(14, 626)
+			if sx > 256 and sx < 384:
+				continue
+			var lit2 := 1.0 - absf(sx - 320) / 340.0
+			var r := rng.randf()
+			if r < 0.5:
+				sitter(img, sx, int(round(row_y(k, sx))), "br2" if lit2 > 0.5 else "br0")
+			elif r < 0.75:
+				popcorn(img, sx, int(round(row_y(k, sx))))
+	# grade de madeira no alto da arquibancada
+	for x in 640:
+		if x > 268 and x < 372:
+			continue
+		var yt := int(round(row_y(0, x))) - 6
+		P(img, x, yt, "br0")
+		if x % 12 == 0:
+			L.R(img, x, yt, 1, 6, "br0")
+	# luar entrando pela janela, frio, na arquibancada
+	c_beam_cold(img, Vector2(56, 158), Vector2(150, 226), 10.0, 34.0, 0.55)
+	# --- entrada dos artistas
+	L.R(img, 268, 140, 104, 100, "ink")
+	for y in range(150, 228):
+		for x in range(280, 360):
+			var fo := sin((x - 280) * 0.55)
+			var c := rampc(["r0", "r1", "r2", "r3"], 1.0 + fo * 0.9 + (0.4 if y < 160 else 0.0), x, y)
+			var gap := absf(x - 320) < 3.0 + (y - 150) * 0.12
+			if gap:
+				c = "br0" if bayer(x, y) < 0.35 + (y - 150) * 0.004 else "ink"
+			P(img, x, y, c)
+	# bandô da cortina com franja
+	L.R(img, 280, 150, 80, 5, "r1")
+	for x in range(280, 360):
+		P(img, x, 155, "y0" if x % 2 else "y1")
+		if x % 3 == 0:
+			P(img, x, 156, "y0")
+	L.R(img, 272, 146, 8, 82, "br1")
+	L.R(img, 360, 146, 8, 82, "br1")
+	L.R(img, 272, 146, 96, 4, "br1")
+	L.R(img, 272, 146, 1, 82, "br2")
+	L.R(img, 360, 146, 1, 82, "br2")
+	# a placa
+	L.R(img, 254, 112, 132, 32, "ink")
+	L.R(img, 255, 113, 130, 30, "r1")
+	L.R(img, 257, 115, 126, 26, "r0")
+	L.R(img, 255, 113, 130, 1, "r0")
+	L.R(img, 258, 139, 124, 1, "y0")
+	L.text_center(img, "CIRCO", 320, 117, "cream", 1)
+	L.text_center(img, CIRCO_NOME, 326, 127, "y1", 1, "ink")
+	L.ellipse(img, 271.5, 131.5, 5.5, 5.5, "y1")
+	L.ellipse(img, 274.5, 129.5, 5.0, 5.0, "r0")
+	for sx in [360, 376]:
+		pmap(img, sx, 120 + (sx % 3), [".#.", "###", ".#."], {"#": "y1"})
+	# a placa pendurada na treliça por 2 correntes
+	for cx in [262, 378]:
+		for y in range(67, 112):
+			if y % 2 == 0:
+				P(img, cx, y, "g0")
+	# palquinho e escadinha
+	L.R(img, 276, 226, 88, 2, "br2")
+	L.R(img, 276, 228, 88, 6, "br0")
+	for x in range(278, 362, 10):
+		L.R(img, x, 228, 1, 6, "ink")
+	for i in 3:
+		L.R(img, 302 - i * 4, 234 + i * 3, 36 + i * 8, 1, "br2")
+		L.R(img, 302 - i * 4, 235 + i * 3, 36 + i * 8, 2, "br0")
+	# luz quente vazando da fresta da cortina no palquinho
+	for y in range(226, 245):
+		for x in range(306, 335):
+			if bayer(x, y) < 0.4 - absf(x - 320) * 0.025 - (y - 226) * 0.01:
+				shd(img, x, y, 1)
+	# --- chão em volta e o picadeiro
+	for x in 640:
+		var yb := int(round(pic_back(x)))
+		var top_free := int(round(row_y(8, x))) + 7
+		for y in range(maxi(top_free, 236), 360):
+			if x > 268 and x < 372 and y < 242:
+				continue
+			var e := Vector2((x - PIC_C.x) / PIC_RX, (y - PIC_C.y) / PIC_RY).length()
+			var c := "d1"
+			if e < 1.0:
+				c = rampc(["br0", "br1", "br2"], 1.2 + hsh(x, y, 4) * 0.8, x, y)
+				# riscos do rastelo: arcos concêntricos
+				if posmod(int(e * 34.0), 5) == 0 and absf(fmod(e * 34.0, 1.0) - 0.5) < 0.18 and hsh(x / 4, y, 6) > 0.45:
+					c = "br0"
+				if hsh(x, y, 9) > 0.95:
+					c = "y0"
+			elif hsh(x / 2, y, 2) > 0.9:
+				c = "d2"
+			P(img, x, y, c)
+		for y in range(yb - 5, yb + 1):
+			if y < 242 and x > 268 and x < 372:
+				continue
+			var c := "r1"
+			if y == yb - 5:
+				c = "y1"
+			elif y == yb - 4:
+				c = "y0"
+			elif y == yb:
+				c = "ink"
+			elif posmod(x, 34) < 2 and y == yb - 2:
+				c = "cream"
+			P(img, x, y, c)
+		# sombra da borda na serragem
+		if bayer(x, yb + 1) < 0.6:
+			shd(img, x, yb + 1, -1)
+	for x in 640:
+		var u := (x - PIC_C.x) / PIC_RX
+		var yf := int(round(PIC_C.y + PIC_RY * sqrt(maxf(0.0, 1.0 - u * u))))
+		if yf < 360:
+			for y in range(yf, mini(360, yf + 6)):
+				P(img, x, y, "y1" if y == yf else ("y0" if y == yf + 1 else ("r0" if y < yf + 5 else "ink")))
+	# --- mastros, treliça, cabos, trapézio, plataforma e escada de corda
+	for mx in [206, 434]:
+		L.R(img, mx - 3, 46, 7, 196, "ink")
+		for y in range(46, 242):
+			for x in range(mx - 2, mx + 3):
+				var lit: int = (x - mx) * (1 if mx < 320 else -1)
+				var lv: float = 1.0 + lit * 0.5 + float(y - 46) / 300.0
+				P(img, x, y, rampc(["st0", "st1", "st2", "st3"], lv, x, y))
+		for y in range(54, 240, 18):
+			L.R(img, mx - 3, y, 7, 1, "ink")
+			P(img, mx + (1 if mx < 320 else -1), y + 1, "st3")
+		L.R(img, mx - 7, 236, 15, 6, "ink")
+		L.R(img, mx - 6, 237, 13, 4, "br0")
+		L.R(img, mx - 6, 237, 13, 1, "br1")
+	for y in [62, 66]:
+		L.R(img, 206, y, 228, 1, "st1")
+	for x in range(206, 434, 8):
+		L.line(img, x, 62, x + 4, 66, "st0")
+		L.line(img, x + 4, 66, x + 8, 62, "st0")
+	for gx in [0, 120]:
+		L.line(img, 206, 50, gx, 128, "g0")
+	for gx in [640, 520]:
+		L.line(img, 434, 50, gx, 128, "g0")
+	L.line(img, 206, 90, 0, 132, "ink")
+	L.line(img, 434, 90, 640, 132, "ink")
+	pennants(img, Vector2(206, 74), Vector2(434, 74), 14.0)
+	pennants(img, Vector2(203, 80), Vector2(0, 118), 8.0)
+	pennants(img, Vector2(437, 80), Vector2(640, 118), 8.0)
+	# trapézio parado
+	L.line(img, 296, 67, 300, 102, "g1")
+	L.line(img, 344, 67, 340, 102, "g1")
+	L.R(img, 298, 102, 44, 3, "ink")
+	L.R(img, 299, 103, 42, 1, "br2")
+	L.R(img, 318, 103, 4, 1, "cream")   # fita de pegada
+	# plataforma do trapezista e escada de corda
+	L.R(img, 176, 98, 32, 4, "ink")
+	L.R(img, 177, 99, 30, 1, "br2")
+	L.R(img, 177, 100, 30, 1, "br0")
+	L.R(img, 176, 88, 1, 10, "g0")
+	L.R(img, 176, 88, 30, 1, "g0")
+	for side in [184, 194]:
+		L.line(img, side, 102, side, 236, "g0")
+	for y in range(106, 236, 6):
+		L.R(img, 184, y, 11, 1, "br1")
+	L.R(img, 182, 236, 15, 2, "br0")
+	# --- holofotes nos mastros e os fachos com poeira
+	for hp in [[212, 150, 1], [428, 150, -1]]:
+		var hx: int = hp[0]
+		var hy: int = hp[1]
+		var fc: int = hp[2]
+		beam(img, Vector2(hx + fc * 6, hy + 4), Vector2(320 - fc * 10, 300), 3.0, 70.0, 0.34)
+		for i in 40:
+			var t := rng.randf()
+			var p := Vector2(hx + fc * 6, hy + 4).lerp(Vector2(320 - fc * 10, 300), t) + Vector2(rng.randf_range(-1, 1) * 60.0 * t, 0)
+			if p.y < 236 and img.get_pixel(int(p.x), int(p.y)) != L.C.ink:
+				P(img, int(p.x), int(p.y), "y1" if i % 3 == 0 else "cream")
+		L.R(img, hx - 3 + (0 if fc > 0 else -6), hy - 4, 12, 2, "ink")
+		L.R(img, hx - 1 + (0 if fc > 0 else -8), hy - 1, 10, 9, "ink")
+		L.R(img, hx + (0 if fc > 0 else -7), hy, 8, 7, "d2")
+		L.R(img, hx + (0 if fc > 0 else -7), hy, 8, 1, "g0")
+		L.R(img, hx + (6 if fc > 0 else -7), hy + 1, 2, 5, "white")
+		L.R(img, hx + (6 if fc > 0 else -7), hy + 1, 1, 5, "y2")
+	# --- os baús encostados na borda (esquerda), com arcos e o monociclo apoiados; tambor atrás das cadeiras
+	trunk(img, 26, 244, 44, 24, "b1")
+	trunk(img, 34, 232, 30, 14, "r1")
+	hoop(img, 82.5, 256.5, 6.0, 10.0, "y0")
+	hoop(img, 86.5, 257.5, 6.0, 10.0, "r2")
+	unicycle(img, 12, 268)
+	trunk(img, 586, 246, 40, 22, "gr1")
+	# sombras de contato no chão
+	for q in [[26, 70, 268], [586, 626, 268]]:
+		for x in range(q[0] - 2, q[1] + 3):
+			shd(img, x, q[2], -2)
+			if x % 2 == 0:
+				shd(img, x, q[2] + 1, -1)
+	# --- luz do chão
+	L.light(img, Rect2i(0, 236, 640, 124), Vector2(320, 300), 330.0, 1.5, 1.5, -2, 1, 1.0)
+	c_bulbs(img, f)
+	return img
+
+# ---- público atrás do ringue: gente do circo (já sem o espetáculo) e gente de longe
+func c_folk(img: Image, x: int, feet: int, kind: String, f: int, rim: String) -> void:
+	match kind:
+		"palhaco":
+			# palhaço depois do show: chapéu cone com pompom, gola de babado, calça larga, sapatão
+			for s in [-1, 1]:
+				L.R(img, x + (s - 1) * 5 + (1 if s > 0 else -3), feet - 3, 9, 3, "ink")
+				L.R(img, x + (s - 1) * 5 + (2 if s > 0 else -2), feet - 2, 7, 1, "r1")
+			L.R(img, x - 6, feet - 16, 13, 13, "ink")
+			L.R(img, x - 5, feet - 15, 11, 12, "b1")
+			L.R(img, x - 5, feet - 15, 11, 1, "b2")
+			L.R(img, x - 7, feet - 28, 15, 13, "ink")
+			L.R(img, x - 6, feet - 27, 13, 12, "y0")
+			for d in [[-3, -24], [2, -20], [-2, -18], [3, -25]]:
+				P(img, x + d[0], feet + d[1], "r1")
+			L.R(img, x - 9, feet - 31, 19, 4, "ink")
+			for xx in range(x - 8, x + 10):
+				P(img, xx, feet - 30, "cream" if xx % 2 else "g2")
+				P(img, xx, feet - 29, "g2" if xx % 2 else "cream")
+			L.ellipse(img, x + 0.5, feet - 35.5, 4.5, 4.5, "ink")
+			L.ellipse(img, x + 0.5, feet - 35.5, 3.5, 3.5, "white")
+			P(img, x + 1, feet - 35, "r2")
+			for i in 8:
+				L.R(img, x - 3 + i / 2, feet - 40 - i, 7 - i, 1, "ink" if i == 7 else ("p1" if i % 2 else "p2"))
+			L.ellipse(img, x + 0.5, feet - 49.5, 2.0, 2.0, "r2")
+			var ay := feet - 26 if f == 0 else feet - 40
+			L.line(img, x + 7, feet - 26, x + 11, ay, "ink")
+			L.line(img, x + 8, feet - 26, x + 12, ay, "y0")
+			L.R(img, x + 10, ay - 2, 4, 3, "white")
+		"forte":
+			# o homem forte: regata listrada, ombros largos, braço dobrado
+			L.R(img, x - 5, feet - 14, 11, 14, "ink")
+			L.R(img, x - 4, feet - 13, 4, 13, "d2")
+			L.R(img, x + 1, feet - 13, 4, 13, "d2")
+			L.R(img, x - 10, feet - 30, 21, 17, "ink")
+			for yy in range(feet - 29, feet - 14):
+				L.R(img, x - 9, yy, 19, 1, "r1" if (yy / 2) % 2 == 0 else "cream")
+			L.ellipse(img, x + 0.5, feet - 34.5, 4.5, 4.5, "ink")
+			L.ellipse(img, x + 0.5, feet - 34.5, 3.5, 3.5, "sk0")
+			L.R(img, x - 2, feet - 33, 5, 1, "ink")   # bigode
+			var up := f == 1
+			for s in [-1, 1]:
+				var sx: int = x + s * 11
+				if up:
+					L.R(img, sx - 2, feet - 40, 5, 12, "ink")
+					L.R(img, sx - 1, feet - 39, 3, 10, "sk1")
+					L.ellipse(img, sx + 0.5, feet - 40.5, 3.0, 3.0, "sk1")
+				else:
+					L.R(img, sx - 2, feet - 30, 5, 14, "ink")
+					L.R(img, sx - 1, feet - 29, 3, 12, "sk1")
+			P(img, x + 10, feet - 28, rim)
+		"acrobata":
+			# trapezista de capa por cima do collant, cabelo preso
+			L.R(img, x - 3, feet - 16, 7, 16, "ink")
+			L.R(img, x - 2, feet - 15, 2, 15, "sk1")
+			L.R(img, x + 1, feet - 15, 2, 15, "sk1")
+			for yy in range(feet - 30, feet - 12):
+				var w := 6 + (yy - (feet - 30)) / 3
+				L.R(img, x - w, yy, w * 2 + 1, 1, "ink")
+				L.R(img, x - w + 1, yy, w * 2 - 1, 1, "p1" if (yy % 3) else "p0")
+			L.R(img, x - 3, feet - 28, 7, 6, "cream")
+			P(img, x, feet - 26, "y1")
+			L.ellipse(img, x + 0.5, feet - 34.5, 3.5, 4.0, "ink")
+			L.ellipse(img, x + 0.5, feet - 34.5, 2.5, 3.0, "sk1")
+			L.ellipse(img, x + 0.5, feet - 37.5, 3.0, 2.0, "br0")
+			L.ellipse(img, x + 0.5, feet - 40.5, 2.0, 2.0, "br0")
+			if f == 1:
+				L.line(img, x + 4, feet - 28, x + 7, feet - 42, "ink")
+				L.line(img, x + 5, feet - 28, x + 8, feet - 42, "sk1")
+			P(img, x + 7, feet - 24, rim)
+	if kind != "acrobata":
+		P(img, x + (8 if kind == "palhaco" else 10), feet - 22, rim)
+
+func c_crowd_back() -> Array:
+	var frames := []
+	var plan := [
+		[166, 76, "p", 40, "hood"], [188, 70, "p", 32, "mala"], [214, 78, "palhaco", 0, ""], [238, 71, "p", 34, "hood"],
+		[262, 77, "p", 42, "flag"], [290, 72, "forte", 0, ""], [318, 77, "p", 40, "hood"], [344, 71, "p", 33, "mala"],
+		[370, 78, "acrobata", 0, ""], [394, 72, "p", 36, "hood"], [420, 77, "p", 44, "flag"], [446, 71, "p", 32, "hood"],
+		[470, 77, "palhaco", 0, ""],
+	]
+	for f in 2:
+		var im: Image = L.blank(640, 100)
+		for i in plan.size():
+			var q: Array = plan[i]
+			var near: bool = q[1] >= 76
+			var bob := 1 if (f == 1 and i % 3 == 1) else 0
+			if q[2] == "p":
+				var arm := 1 if (f == 1 and i % 4 == 0) else 0
+				person(im, q[0], q[1] - bob, q[3], q[4], "br2" if near else "d2", arm)
+			else:
+				c_folk(im, q[0], q[1] - bob, q[2], f, "y0")
+		for yy in 100:
+			for xx in 640:
+				if T_RING_MASK.get_pixel(xx, yy + CROWD_Y).a > 0.0:
+					im.set_pixel(xx, yy, Color(0, 0, 0, 0))
+		frames.append(im)
+	return frames
+
+func c_dog(img: Image, x: int, y: int, f: int) -> void:
+	## o cachorro do circo (branco com manchas marrons, orelha caída) dormindo deitado em cima do baú, com a gola de
+	## babado do número; x,y = meio da barriga no tampo. Quadro 1: respira (o lombo sobe 1 px) e o "z" muda.
+	var b := 1 if f == 1 else 0
+	# corpo
+	L.ellipse(img, x + 0.5, y - 5.5 - b * 0.5, 13.0, 6.0 + b * 0.5, "ink")
+	L.ellipse(img, x + 0.5, y - 5.5 - b * 0.5, 12.0, 5.0 + b * 0.5, "g3")
+	L.ellipse(img, x - 1.5, y - 7.5 - b, 8.0, 2.5, "white")
+	L.ellipse(img, x - 4.5, y - 5.5 - b * 0.5, 3.5, 2.5, "br1")
+	L.R(img, x - 11, y - 1, 24, 1, "g2")
+	# rabo enrolado
+	L.R(img, x - 15, y - 9, 3, 2, "ink")
+	L.R(img, x - 14, y - 8, 2, 1, "g3")
+	# patas da frente esticadas
+	L.R(img, x + 9, y - 2, 11, 3, "ink")
+	L.R(img, x + 10, y - 1, 9, 1, "g3")
+	# cabeça apoiada nas patas
+	L.ellipse(img, x + 15.5, y - 6.5, 5.5, 5.0, "ink")
+	L.ellipse(img, x + 15.5, y - 6.5, 4.5, 4.0, "g3")
+	L.ellipse(img, x + 15.5, y - 8.5, 3.0, 1.5, "white")
+	L.R(img, x + 18, y - 5, 5, 3, "ink")
+	L.R(img, x + 18, y - 4, 4, 1, "g3")
+	P(img, x + 22, y - 5, "ink")
+	L.R(img, x + 15, y - 7, 3, 1, "ink")
+	# orelha marrom caída
+	L.R(img, x + 11, y - 10, 4, 7, "ink")
+	L.R(img, x + 12, y - 9, 2, 5, "br1")
+	# gola de babado (vermelho e dourado)
+	for i in 7:
+		P(img, x + 9 + (i % 2), y - 11 + i, "r2" if i % 2 else "y1")
+		P(img, x + 10 + (i % 2), y - 11 + i, "ink" if i == 0 else ("r1" if i % 2 else "y0"))
+	var zy := y - 18 - b * 2
+	pmap(img, x + 22, zy, ["###", "..#", ".#.", "###"] if f == 0 else ["####", "...#", "..#.", ".#..", "####"], {"#": "g2"})
+
+func c_crowd_front() -> Array:
+	var frames := []
+	for f in 2:
+		var fl: Image = L.blank(640, 48)
+		trunk(fl, 4, 18, 84, 30, "r1")
+		trunk(fl, 8, 6, 34, 13, "b1")
+		c_dog(fl, 56, 18, f)
+		for i in 3:
+			L.R(fl, 92 + i * 7, 22 + i * 9, 34 - i * 7, 3, "ink")
+			L.R(fl, 93 + i * 7, 23 + i * 9, 32 - i * 7, 1, "br2")
+			L.R(fl, 93 + i * 7, 24 + i * 9, 32 - i * 7, 1, "br0")
+		L.line(fl, 92, 24, 104, 47, "ink")
+		L.line(fl, 126, 24, 126, 47, "ink")
+		L.line(fl, 93, 24, 105, 47, "br1")
+		L.ellipse(fl, 526.5, 22.5, 22.0, 5.5, "ink")
+		L.R(fl, 505, 22, 44, 26, "ink")
+		for x in range(506, 548):
+			for y in range(22, 48):
+				P(fl, x, y, rampc(["r0", "r1", "r2"], 1.4 - absf(x - 520) * 0.05, x, y))
+		L.ellipse(fl, 526.5, 22.5, 21.0, 4.5, "y0")
+		L.ellipse(fl, 526.5, 22.5, 18.0, 3.0, "y1")
+		for x in range(508, 548, 8):
+			L.line(fl, x, 28, x + 4, 46, "y0")
+		L.R(fl, 506, 28, 42, 1, "y0")
+		clear_rect(fl, Rect2i(138, 0, 365, 48))
+		clear_rect(fl, Rect2i(552, 0, 88, 48))
+		frames.append(fl)
+	return frames
+
+func make_circo() -> void:
+	var img := c_scene(0)
+	var img1 := c_scene(1)
+	var ringl: Image = L.blank(640, 360)
+	T_FRONT = L.blank(640, 360)
+	ring(ringl, T_FRONT, {"canvas": c_canvas, "skirt": c_skirt, "post": c_post, "rope": ["cream", "y0"]})
+	L.light(ringl, Rect2i(0, CANVAS_TOP, 640, SKIRT_BOT - CANVAS_TOP + 1), Vector2(320, 296), 250.0, 1.6, 1.4, -1, 1, 1.1)
+	# poças dos 2 holofotes na lona
+	for c in [Vector2(296, 300), Vector2(346, 300)]:
+		for y in range(CANVAS_TOP, CANVAS_BOT + 1):
+			for x in range(int(c.x) - 70, int(c.x) + 71):
+				var e := Vector2((x - c.x) / 70.0, (y - c.y) / 26.0).length()
+				if e < 1.0 and ringl.get_pixel(x, y).a > 0.0 and bayer(x, y) < 0.5 * (1.0 - e):
+					shd(ringl, x, y, 1)
+	T_RING_MASK = ringl
+	for im in [img, img1]:
+		im.blend_rect(ringl, Rect2i(0, 0, 640, 360), Vector2i.ZERO)
+		for x0 in [COELHO_CHAIR_X - 20, COELHO_CHAIR_X, COELHO_CHAIR_X + 20]:
+			ringside_chair(im, x0, COELHO_FLOOR)
+	check_hud(img, "arena_noite_mundial_bg")
+	var lay := "Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318."
+	save_sheet("arena_noite_mundial_bg", "chave_mundial/arena_noite_mundial_bg.png", [img], 0.0,
+		{"pos": [0, 0], "coelho_seat": {"chair_x0": COELHO_CHAIR_X, "floor_y": COELHO_FLOOR, "seat_top_y": COELHO_FLOOR - 11,
+			"rabbit_sprite": "night_w1_rabbit", "rabbit_pos": [COELHO_CHAIR_X + 8, COELHO_FLOOR],
+			"draw": "night_w1_rabbit (32x56, pivô 16,52, já com a cadeira) com o pivô em rabbit_pos, cobrindo a cadeira do meio; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)"},
+		"note": "Fase 10a: arena da CHAVE MUNDIAL, DENTRO DA LONA DO CIRCO LUA TORTA [ROT arena_noite_mundial_name], depois do espetáculo. Ringue montado no picadeiro de serragem (lona azul-noite com o globo dourado, saia de veludo com franja, postes listrados de circo, cordas creme). Teto de gomos vermelho/creme, sanefa, bandeirolas; 2 mastros com a treliça, trapézio parado, plataforma e escada de corda; holofotes quentes nos mastros; arquibancada de madeira em arco com pouca gente; janela de lona aberta com a lua (luar frio); entrada dos artistas com a cortina, a placa CIRCO LUA TORTA, o palquinho e a escadinha; baús, arcos, monociclo e o tambor de bicho. Na beira do ringue (direita, na serragem) as 3 cadeiras dobráveis; a do meio é o LUGAR DO COELHO. " + lay})
+	var cb := c_crowd_back()
+	save_sheet("arena_noite_mundial_crowd_back", "chave_mundial/arena_noite_mundial_crowd_back.png", cb, 4.0,
+		{"pos": [0, CROWD_Y], "note": "Fase 10a: pouca gente de pé atrás do ringue, na serragem: GENTE DO CIRCO que ficou para ver (2 palhaços sem o show, o homem forte de regata listrada, a trapezista de capa) e GENTE DE LONGE (capuz, boné e mala de rodinha, bandeirinha de país inventado). Quadro 1: o palhaço acena, o forte levanta os braços, a trapezista ergue a mão, uns balançam. Recortado onde o ringue fica na frente."})
+	var cf := c_crowd_front()
+	check_front(cf, "arena_noite_mundial_crowd_front")
+	save_sheet("arena_noite_mundial_crowd_front", "chave_mundial/arena_noite_mundial_crowd_front.png", cf, 2.0,
+		{"pos": [0, FRONT_Y], "note": "Fase 10a: na frente, à esquerda, o baú grande do circo com um baú menor e o CACHORRO DO CIRCO dormindo enrolado (gola de babado; quadro 1 respira e o z muda) e a escadinha de 3 degraus; à direita o tambor de bicho listrado. O canto da direita depois de x 552 é da fileira do coelho: nada passa na frente dele."})
+	var rs: Image = T_FRONT.get_region(Rect2i(0, ROPES_Y, 640, SKIRT_BOT - ROPES_Y))
+	check_ropes(rs, "arena_noite_mundial_ropes_side")
+	save_sheet("arena_noite_mundial_ropes_side", "chave_mundial/arena_noite_mundial_ropes_side.png", [rs], 0.0,
+		{"pos": [0, ROPES_Y], "note": "Fase 10a: cordas creme laterais e os postes da frente listrados de circo com a bola dourada, por cima dos lutadores (z 330)."})
+	# lampadinhas que correm (opcional): recorte exato da placa e da moldura da entrada
+	var l0: Image = img.get_region(BULB_REGION)
+	var l1: Image = img1.get_region(BULB_REGION)
+	save_sheet("arena_noite_mundial_luzes", "chave_mundial/arena_noite_mundial_luzes.png", [l0, l1], 3.0,
+		{"pos": [BULB_REGION.position.x, BULB_REGION.position.y], "anim": {"pisca": [0, 1]},
+		"note": "Fase 10a (opcional): as LAMPADINHAS da placa e da moldura da entrada correndo (uma sim, uma não). Recorte na posição exata, logo acima do _bg e abaixo do _crowd_back; o quadro 0 é igual ao _bg, então sem ele nada quebra. Tocar em laço, 3 qps. Substitui o antigo _neon do terraço."})
+	# a troca do lençol: o Magno 'leva' o ringue para outro lugar por 1 s = as camadas do Ringue da Lua (já existem)
+	reuse("arena_noite_mundial_swap", "ringue/arena_ringue_bg.png", [640, 360], 1,
+		{"note": "Fase 10a: momento do Magno (moment.sheet, sheet_s 1,0), o número de mágica dele no próprio picadeiro: com o lençol cobrindo o ringue (fx_world_sheet quadro 1), trocar as 4 camadas da arena pelas do RINGUE DA LUA (arena_ringue_bg/_crowd_back/_crowd_front/_ropes_side, já existem), como se o truque levasse o ringue para outro lugar, e no quadro 2 voltar para as arena_noite_mundial_* (de volta ao circo). Sem arte nova."})
