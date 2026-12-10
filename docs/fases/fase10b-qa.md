@@ -92,3 +92,29 @@ Pequenos: o selo "PLANO B!" encosta no alto da carta na fase 2 (captura `f10b_fa
 
 ## 11. Veredito
 **Não pronto para o Diretor revisar.** Devolver: B1 e B4 (UI/UX, verificador a 0), B2 (Programador), B3 (UI/UX). B5 é decisão do Designer. Depois disso o QA refaz run_tests, o ui_audit estrito e as lutas reais.
+
+---
+
+## 12. Reteste nas correções (pontas `e52cb88a`, `1bfe9b82`, `63e3526f`; branch `fase-10b`)
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| `run_tests.ps1` inteiro | OK | "TODOS OS TESTES PASSARAM"; save real intacto |
+| `ui_audit --estados todos --estrito` | **OK** | `ESTADOS 1024 \| PROBLEMAS 0`, ignores 13 (limite 15), TXT_CONTRASTE 0 |
+| `foto.gd` igual à main | OK | hash `69B29583...EB6FB` |
+| `qa_10b_extra.gd` | OK | 165/165 (inclui "virada longa na 1ª vez") |
+| Blocos de 100% (`--blocos`, 6 artes x 4 tamanhos x 120 lutas) | OK | 6 processos, 0 falhas: sumiço do Magno 120/120 (queda quando o jogador é forte), vulto golpeia na fase 2 120/120, vida passa 120/120 |
+| Lutas reais em lote (6 artes x tamanhos 0,5 / 1,2 / 3,0 / 6,0) | OK | lençol na entrada, sumiço, virada, carta e JÁ VI! no 1º golpe em todas (as únicas "falhas" do lote são o cronômetro do meu teste a 3x de velocidade com a máquina carregada; refeito a 1x abaixo) |
+| B2 virada longa na 1ª vitória | **CORRIGIDO** | cena real a 1x: virada **5,02 s**, carta 1,68 s (antes 2,0 s e 1,1 s); `qa_10b_extra` passa |
+| B3 HUD troca na virada | **CORRIGIDO** | cena real: HUD "O MÁGICO, COM TUDO" -> "O DA CARTOLA DE VERDADE" e barra 0,00 -> 1,00 até o fim da virada; captura `f10b_virada_curta` |
+| B1 chip "2 FASES" | **CORRIGIDO** | `f10b_previa_antes`: texto legível; ícone do JÁ VI ISSO aparece no cartão da prévia |
+| B4 estados do verificador | **CORRIGIDO** | `f10b_esc_degrau3` e `f10a_esc_fechada` sem achados |
+| B5 O LENÇOL em vitória por pontos | **CORRIGIDO** | cena real (`--lencol`): vitória por pontos (fim 16,0 s) com a capa no gongo (121 quadros); K.O. continua com a capa (142 quadros); sem vencer o chefe, nenhuma capa |
+| Faixa escura na linha de baixo | OK | "A LONA SOBE E A LUA TORTA ACENDE" legível sobre o ônibus |
+| Pular a virada/carta | OK | tudo segue certo (barra, JÁ VI!, prêmio) |
+
+### Bug novo (baixo, UI/UX)
+**B6:** durante a virada, a barra de vida do Cornélio aparece **cheia mas vermelha** (o estado de "vida baixa" do Magno que acabou de cair ficou na barra; `ui/tela_luta.gd`, `hud_do_adversario_da_fase2`, que só chama `_barras[1].definir(1.0, false)`). Na fase 2 de verdade ela volta a amarela. Dura 2 a 5 s e parece que o coelho já entra quase morto. Ver captura `f10b_virada_curta`. Não reprova a fase sozinho.
+
+### Veredito do reteste
+**APROVADO**, com o B6 como acabamento pendente (não bloqueia). Pronto para o Diretor revisar.

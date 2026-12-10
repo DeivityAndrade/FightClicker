@@ -233,6 +233,7 @@ func _initialize() -> void:
 			await _fechar_no_meio()
 		"--lencol":
 			await _lencol_briga()
+			await _lencol_pontos()
 		_:
 			var rec := await _real(M, SEMENTE, true)
 			_julgar(rec, false)
@@ -407,6 +408,9 @@ func _real(m: float, semente: int, falar: bool, parar_em: String = "") -> Dictio
 			ult_modo = modo
 		if modo == "virada":
 			hud_virada.append(str(tela._opp_id))
+			if tela._hud_nome_o != null:
+				rec["hud_nome_virada"] = (rec.get("hud_nome_virada", []) as Array) + [str(tela._hud_nome_o.text)]
+				rec["hud_barra_virada"] = (rec.get("hud_barra_virada", []) as Array) + [float(tela._barras[1].pct)]
 		if CAPTURAS != "" and (modo in ["virada", "carta"] or (fase == 2 and tela._pre == "" and tela._clock < 1.3 and tela._clock > 0.0)) and real - ult_cap >= 0.35:
 			ult_cap = real
 			var img: Image = root.get_viewport().get_texture().get_image()
@@ -471,6 +475,8 @@ func _julgar(rec: Dictionary, esperado_f2: bool) -> void:
 	ok(not bool(rec.lencol_meio), "%s: nenhum lencol no meio da fase 1" % r)
 	ok(int(rec.fase1_warn) + int(rec.fase1_vanish) >= 1, "%s: sumico do Magno na fase 1 (cartola treme %d, some na queda %d)" % [r, rec.fase1_warn, rec.fase1_vanish])
 	if bool(rec.viu_fase2):
+		if not PULAR and float(rec.virada_real) > 0.0 and M >= 1.0:
+			ok(absf(float(rec.virada_real) - 5.0) < 0.6 * escala and float(rec.carta_real) > 1.0, "%s: virada LONGA (%.2f s, esperado ~5) e carta %.2f s na 1a vez" % [r, rec.virada_real, rec.carta_real])
 		ok(rec.modos.has("virada"), "%s: houve a VIRADA (%s)" % [r, str(rec.modos)])
 		ok(rec.modos.has("carta"), "%s: houve a CARTA da fase 2" % r)
 		ok(int(rec.cartas_ent) >= 1, "%s: a carta aparece na entrada da fase 2 (%d)" % [r, rec.cartas_ent])
@@ -482,6 +488,10 @@ func _julgar(rec: Dictionary, esperado_f2: bool) -> void:
 		ok(str(rec.opp_f2) == "night_w3", "%s: na fase 2 o adversario e o Cornelio (%s)" % [r, str(rec.opp_f2)])
 	else:
 		ok(esperado_f2, "%s: a luta acabou na fase 1 (%s)" % [r, str(rec.modos)])
+	var hn: Array = rec.get("hud_nome_virada", [])
+	if not hn.is_empty():
+		print("  HUD na virada: nome %s -> %s, barra do adversario %.2f -> %.2f" % [hn[0], hn[-1], rec.hud_barra_virada[0], rec.hud_barra_virada[-1]])
+		ok(str(hn[-1]).find("CARTOLA DE VERDADE") >= 0 and float(rec.hud_barra_virada[-1]) >= 0.99, "%s: o HUD vira o Cornelio (nome e barra cheia) ate o fim da virada" % r)
 	print("  modos=%s virada=%.2fs carta=%.2fs hud_na_virada=%s" % [str(rec.modos), rec.virada_real, rec.carta_real, str(rec.hud_virada.slice(0, 1) + rec.hud_virada.slice(-1))])
 
 
@@ -560,3 +570,70 @@ func _lencol_briga() -> void:
 		else:
 			print("INFO T20: a briga nao foi K.O. de dano (finish %s): sem lencol" % str(info.result.get("finish", "")))
 		print("  T20 venceu_chefe=%s ko=%s win=%s fim=%.2f marcados=%d capa=%d" % [str(venceu_chefe), str(ko), str(info.result.win), _fim_real(info), marcados, camada])
+
+
+## Vitoria por pontos com o chefe vencido: acha (m, tatica, semente) por logica e roda na cena: a capa tem de aparecer no gongo.
+func _lencol_pontos() -> void:
+	var achou := {}
+	for m in [0.0016, 0.002, 0.0024, 0.0028, 0.0032, 0.004, 0.005]:
+		for ti in 3:
+			for sem in range(1, 25):
+				var mundo := _mundo_ate_w2()
+				mundo[W3] = {"won": 1, "lost": 0, "first_win_campaign": 13, "challenge": false, "clues": 0, "phase2_seen": true}
+				var g := _instancia("temple", mundo)
+				for _i in 420:
+					if g.capuz_info().get("clickable", false):
+						break
+					g.tick(1.0)
+				var info := {}
+				if not g.ronda_ir("world", W1).is_empty():
+					var jg: RondaLogica = g.ronda_jogo()
+					jg.sustos = 1
+					jg.vistos = 0
+					jg.fase = "fim"
+					g.tick(0.01)
+					g._rng_ronda.seed = sem
+					g.atributos = _vulto(m)
+					info = g.briga_lutar(str(g.lutas.taticas[ti].id))
+				g.aguardar_motivo()
+				g.free()
+				if not info.is_empty() and bool(info.result.win) and not bool(info.result.ko):
+					achou = {"m": m, "ti": ti, "sem": sem}
+					break
+			if not achou.is_empty():
+				break
+		if not achou.is_empty():
+			break
+	ok(not achou.is_empty(), "T20 pontos: achei uma vitoria por pontos (%s)" % str(achou))
+	if achou.is_empty():
+		return
+	var mundo2 := _mundo_ate_w2()
+	mundo2[W3] = {"won": 1, "lost": 0, "first_win_campaign": 13, "challenge": false, "clues": 0, "phase2_seen": true}
+	await _montar("temple", mundo2)
+	await _ate_a_previa(W1)
+	gs._rng_ronda.seed = int(achou.sem)
+	gs.atributos = _vulto(float(achou.m))
+	var tela = _fluxo().tela
+	tela.visible = false
+	_fluxo()._lutar_briga(str(gs.lutas.taticas[int(achou.ti)].id))
+	await process_frame
+	tela = _fluxo().tela
+	var info2: Dictionary = tela.luta
+	var camada := 0
+	var gongo_visto := false
+	Engine.time_scale = escala
+	var t0 := Time.get_ticks_msec()
+	var terminou := false
+	while (Time.get_ticks_msec() - t0) / 1000.0 * escala < 90.0:
+		await process_frame
+		for n in tela._mundo.get_children():
+			if n.has_method("parar") and str(n.get("nome_sprite")) == "vulto_lencol":
+				camada += 1
+		var jn = _fluxo().janela
+		if jn != null and str(jn.get_script().resource_path).ends_with("janela_premio_briga.gd"):
+			terminou = true
+			break
+	Engine.time_scale = 1.0
+	ok(terminou, "T20 pontos: a luta termina e abre o premio")
+	ok(bool(info2.result.win) and not bool(info2.result.ko), "T20 pontos: foi vitoria por pontos (fim %.2f)" % float(info2.result.t_end))
+	ok(camada > 0, "T20 pontos: O LENCOL aparece no gongo (%d quadros com a capa)" % camada)
