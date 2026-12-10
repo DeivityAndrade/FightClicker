@@ -348,6 +348,8 @@ func _teste_vitoria_e_desafio() -> void:
 		checar(int(p.trophy.slot) == 2 and str(p.trophy.id) == "cartola_lua" and str(p.trophy_new) != "", "T12: troféu no lugar 2")
 		checar(bool(p.press_title_new) and str(p.menu_layer) == "lua_torta" and bool(p.night_move_new) and str(p.night_move.id) == "o_lencol", "T12: título, camada do menu e golpe O LENÇOL")
 		checar(bool(p.phase2_seen_new) and int(p.phase_end) == 2, "T12: viu o coelho agora")
+		checar(absf(float(info.turn.turn_s) - 5.0) < 1e-9 and absf(float(info.turn.card_s) - 1.2) < 1e-9 and not bool(info.phase2_seen),
+			"B2: na 1ª vitória (coelho nunca visto) a virada é a longa: 5 s e carta 1,2 s")
 		# T13: desafio (vida final >= 40%)
 		checar(bool(f.challenge) and str(p.trophy_new) == "rare" and str(p.comic_rare_new) == "comic_w3", "T13: vitória limpa = desafio: troféu raro e página rara")
 		checar(gs._beco.estilo_liberado("world_lua_torta"), "T13: estilo world_lua_torta liberado para o próximo discípulo")
@@ -357,6 +359,15 @@ func _teste_vitoria_e_desafio() -> void:
 		checar(not gs._mundo.dossie()[2].hidden and gs._mundo.dossie()[2].known, "Dossiê: a ficha do chefe abre")
 		checar(gs._mundo.album()[2].rare == true and not bool(gs._mundo.album()[2].locked), "álbum: página 3 aberta e rara")
 	_liberar(gs)
+	# B2: com o coelho já visto antes da luta, a virada é a curta
+	var gv := _novo("r10b_virada_curta")
+	gv.permanente["black_cat"].world[W3] = {"won": 0, "lost": 1, "first_win_campaign": 0, "challenge": false, "clues": 1, "phase2_seen": true}
+	var iv := _ate_desfecho(gv, GRANDE, "win")
+	checar(not iv.is_empty() and absf(float(iv.turn.turn_s) - 2.0) < 1e-9 and absf(float(iv.turn.card_s) - 0.6) < 1e-9 and bool(iv.phase2_seen),
+		"B2: coelho já visto antes: virada curta (2 s, carta 0,6 s)")
+	var pe: Dictionary = gv._mundo.extras(gv._beco.alvo(W3))
+	checar(absf(float(pe.turn.turn_s) - 2.0) < 1e-9, "B2: extras() depois da vitória gravada também dá a curta (já visto)")
+	_liberar(gv)
 	# vitória sem desafio: tem_noite verdadeiro (desafio pendente)
 	var g2 := _novo("r10b_vitoria2")
 	for k in [W1, W2]:

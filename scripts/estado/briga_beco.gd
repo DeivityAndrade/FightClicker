@@ -907,6 +907,8 @@ func lutar(tatica_id: String) -> Dictionary:
 	info.merge(gs._ringue.extras(b))
 	info.merge(gs._mundo.extras(b))
 	if duas:
+		info["phase2_seen"] = ja_viu
+		info["turn"] = gs._mundo.turn_info(id, ja_viu)  # a virada longa vale na 1ª vez (o `ja_viu` é o de antes de gravar)
 		info["turn"]["plan_b_card"] = bool(chefe_r.plan_b_2)
 	if chefe:
 		# O apagão é só visual: na virada do round `after_round` para o seguinte, se a luta ainda não acabou. Nada do resultado muda.

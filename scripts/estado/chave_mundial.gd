@@ -135,6 +135,17 @@ func adv_fase(fase: int, pistas_n: int = -1, id: String = "") -> Dictionary:
 		"signal": base.get("signal", {}).duplicate(true), "moment": base.get("moment", {}).duplicate(true)}
 
 
+## A virada: longa (5 s, carta 1,2 s) enquanto o coelho não tinha sido visto ANTES desta luta; curta depois. `visto` = o `phase2_seen` de antes
+## (no `lutar`, o de antes de gravar: a vitória já gravada não pode encurtar a 1ª virada).
+func turn_info(id: String, visto: bool) -> Dictionary:
+	var f := lutador(id)
+	var entre: Dictionary = f.between
+	var carta: Dictionary = f.get("moment", {})
+	return {"turn_s": float(entre.turn_s_short) if visto else float(entre.turn_s), "banner": _t(str(entre.banner), ""),
+		"card_s": float(carta.get("card_s_short", 0.6)) if visto else float(carta.get("card_s", 1.2)),
+		"card_icon": gs.arte_id if not gs.motor.passiva.is_empty() else "", "card_type": str(gs.motor.passiva.get("type", "")), "plan_b_card": false}
+
+
 func _entre(id: String) -> Dictionary:
 	return lutador(id).get("between", {"carry_life": true, "heal": 0.0})
 
@@ -664,13 +675,9 @@ func _extras_fases(id: String) -> Dictionary:
 	for k in f.lines:
 		linhas[k] = _t(str(f.lines[k]), "")
 	var visto := fase2_vista(id)
-	var primeira: bool = int(_ficha(id).won) == 0
-	var carta: Dictionary = f.get("moment", {})
 	return {"phases": 2, "phase2_seen": visto, "opp_phase1": {"id": p1.id, "name": _t(str(p1.name), ""), "nickname": _t(str(p1.nickname), ""),
 			"look": p1.look, "profile": p1.profile, "passive": gs._beco._passiva_info(p1), "signal": sinal1, "moment": p1.moment},
-		"turn": {"turn_s": float(entre.turn_s) if primeira else float(entre.turn_s_short), "banner": _t(str(entre.banner), ""),
-			"card_s": float(carta.get("card_s", 1.2)) if primeira else float(carta.get("card_s_short", 0.6)),
-			"card_icon": gs.arte_id if gs.motor.passiva.is_empty() == false else "", "card_type": str(gs.motor.passiva.get("type", "")), "plan_b_card": false},
+		"turn": turn_info(id, visto),
 		"phase2_banner": _t(str(f.phase2_banner), ""), "card_lines": linhas, "carry_life": bool(entre.carry_life), "life_heal": float(entre.heal),
 		"night_move": (f.night_move as Dictionary).duplicate()}
 
