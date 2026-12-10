@@ -66,10 +66,15 @@ func _linhas(sobe: bool) -> Array:
 		if bool(p.get("boss", false)) or str(p.get("trophy_new", "")) != "" or bool(p.get("hood_new", false)):  # 8b4: o campeão do Ringue também dá troféu, título e capuz
 			r.append_array(_linhas_chefe())
 		if bool(p.get("challenge_done", false)):
-			r.append({"h": 19.0, "f": func(y: float) -> void: _faixa_desafio(y)})
+			r.append({"h": 17.0, "f": func(y: float) -> void: _faixa_desafio(y)})
 			var estilo := str(p.get("style_text", "")).to_upper()
+			_pagina_junta = false
+			var pg := _texto_pagina()
+			if estilo != "" and _mundo() and pg != "" and UiTema.largura_visivel(estilo + "  -  " + pg) <= 270.0:
+				estilo = estilo + "  -  " + pg  # 10b: o estilo e a página rara numa linha só (a janela cabe na tela)
+				_pagina_junta = true
 			if estilo != "":
-				r.append({"h": 14.0, "f": func(y: float) -> void: _linha_centrada(estilo, UiTema.Y1, y)})
+				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(estilo, UiTema.Y1, y)})
 	else:
 		var perdeu := str(p.get("line", "")).to_upper()
 		if perdeu != "":
@@ -99,14 +104,22 @@ func _linhas_mundo(venceu: bool) -> Array:
 		if pista != "":
 			var np := _linhas_de(pista)
 			r.append({"h": 9.0 * float(np) + 6.0, "f": func(y: float) -> void: _texto(pista, UiTema.G3, y, np)})
-	if venceu:
-		var pagina := ""
-		var cor: Color = UiTema.Y1
-		if str(p.get("comic_rare_new", "")) != "":
-			pagina = UiTema.txt("world_page_rare", "PÁGINA RARA NO ÁLBUM").to_upper()
-			cor = UiTema.Y2
-		elif str(p.get("comic_page_new", "")) != "":
-			pagina = UiTema.txt("world_page_new", "PÁGINA NOVA NO ÁLBUM").to_upper()
+	if not venceu and str(p.get("reason_line", "")) != "":  # 10b: onde o chefe de 2 fases te pegou e o que fazer
+		var motivo := str(p.get("reason_line", "")).to_upper()
+		var nm := _linhas_de(motivo)
+		r.append({"h": 9.0 * float(nm) + 6.0, "f": func(y: float) -> void: _texto(motivo, UiTema.R3, y, nm)})
+		var nota := str(p.get("reason_opp_line", "")).to_upper()
+		if nota != "":
+			var nn := _linhas_de(nota)
+			r.append({"h": 9.0 * float(nn) + 6.0, "f": func(y: float) -> void: _texto(nota, UiTema.G3, y, nn)})
+		var dicas: Variant = p.get("reason_tips", [])
+		if dicas is Array and not (dicas as Array).is_empty():
+			var dica := str((dicas as Array)[0]).to_upper()
+			var nd := _linhas_de(dica)
+			r.append({"h": 9.0 * float(nd) + 6.0, "f": func(y: float) -> void: _texto(dica, UiTema.Y1, y, nd)})
+	if venceu and not _pagina_junta:
+		var pagina := _texto_pagina()
+		var cor: Color = UiTema.Y2 if str(p.get("comic_rare_new", "")) != "" else UiTema.Y1
 		if pagina != "":
 			r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(pagina, cor, y)})
 	var fala := str(p.get("ally_line", "")).to_upper()
@@ -118,6 +131,17 @@ func _linhas_mundo(venceu: bool) -> Array:
 	return r
 
 
+var _pagina_junta := false
+
+
+func _texto_pagina() -> String:
+	if str(_premio.get("comic_rare_new", "")) != "":
+		return UiTema.txt("world_page_rare", "PÁGINA RARA NO ÁLBUM").to_upper()
+	if str(_premio.get("comic_page_new", "")) != "":
+		return UiTema.txt("world_page_new", "PÁGINA NOVA NO ÁLBUM").to_upper()
+	return ""
+
+
 ## O que o chefe dá: o capacete (a lâmpada acesa no raro), as linhas do troféu, do título da imprensa e do cartaz do menu.
 func _linhas_chefe() -> Array:
 	var p := _premio
@@ -127,19 +151,39 @@ func _linhas_chefe() -> Array:
 		var spr := ""
 		var meu := _id_do_trofeu()
 		var nome_t := ""
+		var tw: Variant = p.get("trophy", {})
+		if _mundo() and tw is Dictionary and not (tw as Dictionary).is_empty():  # 10b: o troféu do Cornélio vem no próprio prêmio (lugar 2)
+			var rare := trofeu == "rare"
+			spr = str(tw.get("sprite_rare" if rare else "sprite", ""))
+			nome_t = UiTema.txt(str(tw.get("name_rare" if rare else "name", "")), "").to_upper()
+			meu = str(tw.get("id", ""))
 		for t in GameState.esconderijo().get("trophies", []):
+			if spr != "" and _mundo():
+				break
 			if str(t.get("state", "empty")) != "empty" and (str(t.get("id", "")) == meu or spr == ""):  # 8b4: o do id novo (a prateleira tem 2 lugares ocupados)
 				spr = str(t.get("sprite", ""))
 				nome_t = str(t.get("name", "")).to_upper()
 				if meu != "" and str(t.get("id", "")) == meu:
 					break
 		if spr != "" and not UiTema.sprite(spr).is_empty():
-			r.append({"h": UiTema.tamanho_quadro(spr).y + 4.0, "f": func(y: float) -> void: _capacete(spr, y)})
-			if nome_t != "" and meu != "" and not str(p.get("trophy_rare_line", "")).to_upper().contains(nome_t):  # a linha do raro já diz o nome  # 8b4: o nome do troféu do Ringue embaixo dele
+			r.append({"h": UiTema.tamanho_quadro(spr).y + 1.0, "f": func(y: float) -> void: _capacete(spr, y)})
+			if nome_t != "" and meu != "" and not (_mundo() and trofeu == "rare") and not str(p.get("trophy_rare_line", "")).to_upper().contains(nome_t):  # a linha do raro já diz o nome  # 8b4: o nome do troféu do Ringue embaixo dele
 				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(nome_t, UiTema.Y2, y)})
 	var ordem := ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line", "menu_mark_text", "hood_line"]
-	var t1 := str(p.get("trophy_line", "")).to_upper()
-	var t2 := str(p.get("trophy_rare_line", "")).to_upper()
+	var p2: Dictionary = p.duplicate()
+	if _mundo():  # 10b: as linhas do chefe da chave (o prêmio traz os ids; os textos saem daqui): troféu, título, parede do menu e o golpe da noite
+		p2["trophy_line"] = UiTema.txt("alley_trophy_new", "") if trofeu == "normal" else ""
+		p2["trophy_rare_line"] = UiTema.txt("world_trophy_rare", "") if trofeu == "rare" else ""
+		p2["press_title_line"] = UiTema.txt("alley_press_title_new", "", {"titulo": str(p.get("press_title", ""))}) if bool(p.get("press_title_new", false)) else ""
+		var parede := UiTema.txt("world_menu_mark", "") if str(p.get("menu_layer", "")) != "" else ""
+		var golpe := UiTema.txt("night_move_new", "") if bool(p.get("night_move_new", false)) else ""
+		if parede != "" and golpe != "" and UiTema.largura_visivel(parede.to_upper() + "  -  " + golpe.to_upper()) <= 260.0:
+			parede = parede + "  -  " + golpe  # as duas numa linha, se couberem (a janela cabe na tela)
+			golpe = ""
+		p2["menu_mark_text"] = parede
+		p2["hood_line"] = golpe
+	var t1 := str(p2.get("trophy_line", "")).to_upper()
+	var t2 := str(p2.get("trophy_rare_line", "")).to_upper()
 	var troferus_juntos := t1 != "" and t2 != "" and UiTema.largura_visivel(t1 + "  -  " + t2) <= 260.0  # 8b4: troféu novo + raro numa linha só
 	if troferus_juntos:
 		var jt := t1 + "  -  " + t2
@@ -147,14 +191,14 @@ func _linhas_chefe() -> Array:
 		ordem.erase("trophy_line")
 		ordem.erase("trophy_rare_line")
 	for k in ordem:
-		var tx := str(p.get(k, "")).to_upper()
+		var tx := str(p2.get(k, "")).to_upper()
 		if tx == "":
 			continue
 		var n := _linhas_de(tx)
 		var cor: Color = UiTema.Y2 if k == "trophy_rare_line" else UiTema.Y1
 		r.append({"h": 9.0 * float(n) + 2.0, "f": func(y: float) -> void: _texto(tx, cor, y, n)})
 	if not r.is_empty():
-		r.append({"h": 4.0, "f": func(_y: float) -> void: pass})  # ar entre o bloco do chefe e as bolinhas da lenda
+		r.append({"h": 0.0, "f": func(_y: float) -> void: pass})  # ar entre o bloco do chefe e as bolinhas da lenda
 	return r
 
 

@@ -67,6 +67,8 @@ func alvo(id: String) -> Dictionary:
 
 func com_pistas(f: Dictionary, n: int) -> Dictionary:
 	var g := f.duplicate(true)
+	if g.get("passive", {}) is Dictionary and (g.passive as Dictionary).has("read"):
+		return _com_leitura(g, f, n)
 	if n <= 0 or not (g.get("passive", {}) is Dictionary):
 		return g
 	var c: Dictionary = noite().clues
@@ -83,6 +85,145 @@ func com_pistas(f: Dictionary, n: int) -> Dictionary:
 			if ks.ends_with("_base") or ks.ends_with("_cap") or ks in ["ko_per_streak", "ko_per_charge", "spin_ko"]:
 				campos[k] = minf(1.0, float(campos[k]) + n * float(c.lock_add))
 	return g
+
+
+## 10b: o JÁ VI ISSO do Cornélio. `locks = {tipo do SEU jeito principal: read[tipo]}` (a conta do Bento, sem guarda); cada pista soma `lock_add` a
+## TODOS os campos da leitura (teto 1, inclusive o `damage_mult`) e corta a agilidade dele. Sem arte (ou jeito que ele não lê): só `{id}`.
+func _com_leitura(g: Dictionary, f: Dictionary, n: int) -> Dictionary:
+	var c: Dictionary = noite().clues
+	var corte := float(g.get("clue", {}).get("agility_cut", 0.0))
+	if corte > 0.0 and n > 0:
+		g["agility"] = maxf(0.0, float(f.agility) * (1.0 - corte * n))
+	var lido: Dictionary = f.passive.read
+	var r := {"id": str(f.passive.id)}
+	var tipo := gs._nacional.tipo_do_jogador()
+	if tipo != "" and lido.has(tipo):
+		var campos: Dictionary = (lido[tipo] as Dictionary).duplicate()
+		for k in campos:
+			campos[k] = minf(1.0, float(campos[k]) + n * float(c.lock_add))
+		r["locks"] = {tipo: campos}
+	g["passive"] = r
+	return g
+
+
+# ---------------------------------------------------------------- 10b: o chefe de 2 fases
+## Id do vilão que luta em 2 fases ("" = nenhum, ou ainda escondido).
+func chefe_id() -> String:
+	for f in lutadores():
+		if not bool(f.get("hidden", false)) and not (f.get("phase1", {}) as Dictionary).is_empty():
+			return str(f.id)
+	return ""
+
+
+func duas_fases(id: String) -> bool:
+	return id != "" and id == chefe_id()
+
+
+## O lutador de uma fase (1 = Magno "com tudo", sem pistas; 2 = o próprio chefe com as pistas e a leitura). `pistas_n` -1 = as do save.
+func adv_fase(fase: int, pistas_n: int = -1, id: String = "") -> Dictionary:
+	var cid := id if id != "" else chefe_id()
+	var f := lutador(cid)
+	if f.is_empty():
+		return {}
+	var n := pistas(cid) if pistas_n < 0 else pistas_n
+	if fase == 2:
+		return com_pistas(f, n)
+	var p1: Dictionary = f.phase1
+	var base := lutador(str(p1.passive_from))
+	return {"id": str(p1.id), "name": str(p1.name), "nickname": str(p1.nickname), "profile": str(p1.profile), "strength": p1.strength,
+		"agility": p1.agility, "endurance": p1.endurance, "passive": (base.get("passive", {}) as Dictionary).duplicate(true), "look": str(p1.look),
+		"signal": base.get("signal", {}).duplicate(true), "moment": base.get("moment", {}).duplicate(true)}
+
+
+## A virada: longa (5 s, carta 1,2 s) enquanto o coelho não tinha sido visto ANTES desta luta; curta depois. `visto` = o `phase2_seen` de antes
+## (no `lutar`, o de antes de gravar: a vitória já gravada não pode encurtar a 1ª virada).
+func turn_info(id: String, visto: bool) -> Dictionary:
+	var f := lutador(id)
+	var entre: Dictionary = f.between
+	var carta: Dictionary = f.get("moment", {})
+	return {"turn_s": float(entre.turn_s_short) if visto else float(entre.turn_s), "banner": _t(str(entre.banner), ""),
+		"card_s": float(carta.get("card_s_short", 0.6)) if visto else float(carta.get("card_s", 1.2)),
+		"card_icon": gs.arte_id if not gs.motor.passiva.is_empty() else "", "card_type": str(gs.motor.passiva.get("type", "")), "plan_b_card": false}
+
+
+func _entre(id: String) -> Dictionary:
+	return lutador(id).get("between", {"carry_life": true, "heal": 0.0})
+
+
+## A luta inteira com os motores e a semente (o mesmo `rng` segue da fase 1 para a 2). Sem registro de eventos se `registro` falso.
+## Devolve {win, phase_end (1|2), life_start_2 (0 se não houve), pct_player (final; sem carry = 1 - vida perdida somada), phases [r1, r2?], final}.
+func luta_inteira(m1: Luta, m2: Luta, cen1: Dictionary, cen2: Dictionary, rng: RandomNumberGenerator, carry: bool, heal: float, registro: bool) -> Dictionary:
+	var sem := PackedFloat64Array()
+	var r1 := m1.rodar(cen1, rng, sem, registro)
+	if not bool(r1.win):
+		return {"win": false, "phase_end": 1, "life_start_2": 0.0, "pct_player": 0.0, "phases": [r1], "final": r1}
+	var v := clampf(float(r1.pct_player) + heal, 0.0, 1.0) if carry else 1.0
+	var c2 := cen2.duplicate()
+	c2["life0"] = v
+	var r2 := m2.rodar(c2, rng, sem, registro)
+	var pct := 0.0
+	if bool(r2.win):
+		pct = float(r2.pct_player) if carry else maxf(0.0, 1.0 - ((1.0 - float(r1.pct_player)) + (1.0 - float(r2.pct_player))))
+	return {"win": bool(r2.win), "phase_end": 2, "life_start_2": v, "pct_player": pct, "phases": [r1, r2], "final": r2}
+
+
+## Luta inteira do chefe com 1 semente. `opc`: id, pistas, carry (bool), heal. `jog` = atributos crus. Motores escolhidos com a vida cheia (9a).
+func chefe_fases(jog: Array, tatica: String, semente: int, registro: bool = false, opc: Dictionary = {}) -> Dictionary:
+	var id := str(opc.get("id", chefe_id()))
+	var n := int(opc.get("pistas", pistas(id)))
+	var a1: Array = gs._beco._array(adv_fase(1, n, id))
+	var a2: Array = gs._beco._array(adv_fase(2, n, id))
+	var m1: Luta = gs._linhagem.motor_para(a1, tatica, jog)
+	var m2: Luta = gs._linhagem.motor_para(a2, tatica, jog)
+	var entre := _entre(id)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semente
+	var r := luta_inteira(m1, m2, m1.preparar(jog, a1, tatica), m2.preparar(jog, a2, tatica), rng, bool(opc.get("carry", entre.carry_life)),
+		float(opc.get("heal", entre.heal)), registro)
+	var tem_b: bool = gs.motor_b != null
+	r["plan_b_1"] = tem_b and m1 == gs.motor_b
+	r["plan_b_2"] = tem_b and m2 == gs.motor_b
+	r["motors"] = [m1, m2]
+	r["adv"] = [a1, a2]
+	return r
+
+
+## A prévia: sementes 1..n da luta inteira. {chance, wins, n, phase1, phase2 (condicional), phase1_wins, cond_wins (desafio), life1_mean}.
+func chance_chefe(jog: Array, tatica: String, n: int = 200, opc: Dictionary = {}) -> Dictionary:
+	var id := str(opc.get("id", chefe_id()))
+	var np := int(opc.get("pistas", pistas(id)))
+	var a1: Array = gs._beco._array(adv_fase(1, np, id))
+	var a2: Array = gs._beco._array(adv_fase(2, np, id))
+	var m1: Luta = gs._linhagem.motor_para(a1, tatica, jog)
+	var m2: Luta = gs._linhagem.motor_para(a2, tatica, jog)
+	var c1 := m1.preparar(jog, a1, tatica)
+	var c2 := m2.preparar(jog, a2, tatica)
+	var entre := _entre(id)
+	var carry := bool(opc.get("carry", entre.carry_life))
+	var heal := float(opc.get("heal", entre.heal))
+	var ml := float(lutador(id).get("challenge", {}).get("min_life", 0.0))
+	var rng := RandomNumberGenerator.new()
+	var w := 0
+	var w1 := 0
+	var cw := 0
+	var vsoma := 0.0
+	for s in range(1, n + 1):
+		rng.seed = s
+		var r := luta_inteira(m1, m2, c1, c2, rng, carry, heal, false)
+		if int(r.phase_end) == 2:
+			w1 += 1
+			vsoma += float(r.life_start_2)
+		if bool(r.win):
+			w += 1
+			if float(r.pct_player) >= ml - 1.0e-9:
+				cw += 1
+	return {"chance": float(w) / float(n), "wins": w, "n": n, "phase1": float(w1) / float(n), "phase1_wins": w1,
+		"phase2": (float(w) / float(w1)) if w1 > 0 else 0.0, "cond_wins": cw, "life1_mean": (vsoma / float(w1)) if w1 > 0 else 0.0}
+
+
+func fase2_vista(id: String) -> bool:
+	var d = bloco_save().get(id, {})
+	return d is Dictionary and bool(d.get("phase2_seen", false)) or int(_ficha(id).won) > 0
 
 
 # ---------------------------------------------------------------- save: permanent.black_cat.world / world_seen
@@ -437,6 +578,8 @@ func fala_pendente() -> String:
 		if venceu:
 			if lines.has(chave_win) and not _visto(chave_win):
 				return chave_win
+		elif anterior_ok and duas_fases(id) and bool(bloco_save().get(id, {}).get("phase2_seen", false)) and lines.has("w3_seen") and not _visto("w3_seen"):
+			return "w3_seen"  # 10b: a 1ª vez que viu o coelho lutar
 		elif anterior_ok and not _visto("clue_" + id) and not (f.get("clue_lines", []) as Array).is_empty():
 			return "clue_" + id
 		anterior_ok = venceu
@@ -510,11 +653,33 @@ func extras(b: Dictionary) -> Dictionary:
 	var sinal := {}
 	for k in b.get("signal", {}):
 		sinal[k] = _t(str(b.signal[k]), str(b.signal[k])) if str(k).ends_with("_text") else b.signal[k]
-	return {"world": true, "fighter": id, "step": int(b.step), "steps_text": _passo_texto(int(b.step)),
+	var r := {"world": true, "fighter": id, "step": int(b.step), "steps_text": _passo_texto(int(b.step)),
 		"entrance_banner": _t(str(b.entrance_banner), ""), "entrance_s": float(n.entrance_s),
 		"opp_win_line": _t(id + "_win", ""), "opp_lose_line": _t(id + "_lose", ""),
 		"arena": str(n.arena), "arena_name": _t("arena_noite_mundial_name", ""), "arena_sub": _t("arena_noite_mundial_sub", ""),
 		"moment": b.get("moment", {}).duplicate(), "signal": sinal, "clues": pistas(id), "clues_max": pistas_max()}
+	if duas_fases(id):
+		r.merge(_extras_fases(id))
+	return r
+
+
+## 10b: o que a tela precisa do chefe de 2 fases (só texto e tempos; o resultado já está decidido).
+func _extras_fases(id: String) -> Dictionary:
+	var f := lutador(id)
+	var p1 := adv_fase(1, 0, id)
+	var entre: Dictionary = f.between
+	var sinal1 := {}
+	for k in p1.signal:
+		sinal1[k] = _t(str(p1.signal[k]), str(p1.signal[k])) if str(k).ends_with("_text") else p1.signal[k]
+	var linhas := {}
+	for k in f.lines:
+		linhas[k] = _t(str(f.lines[k]), "")
+	var visto := fase2_vista(id)
+	return {"phases": 2, "phase2_seen": visto, "opp_phase1": {"id": p1.id, "name": _t(str(p1.name), ""), "nickname": _t(str(p1.nickname), ""),
+			"look": p1.look, "profile": p1.profile, "passive": gs._beco._passiva_info(p1), "signal": sinal1, "moment": p1.moment},
+		"turn": turn_info(id, visto),
+		"phase2_banner": _t(str(f.phase2_banner), ""), "card_lines": linhas, "carry_life": bool(entre.carry_life), "life_heal": float(entre.heal),
+		"night_move": (f.night_move as Dictionary).duplicate()}
 
 
 ## Da prévia: pistas e a linha do efeito (só com pista; honesta, a conta já usa a passiva afrouxada).
@@ -527,7 +692,21 @@ func previa_extra(b: Dictionary) -> Dictionary:
 	if n > 0:
 		r["clue_line"] = gs.preencher(_t("world_clue_line", "PISTA DO CAPIVARÃO: {n}/2"), {"n": n, "max": pistas_max()})
 		r["clue_effect_line"] = _t(id + "_clue_effect", "")
+	if duas_fases(id):
+		r["phases"] = 2
+		r["phase2_seen"] = fase2_vista(id)
+		r["two_phases_line"] = _t("world_boss_two_phases", "2 FASES")
+		r["carry_line"] = _t("world_boss_carry_line", "") if bool(_entre(id).carry_life) else ""
 	return r
+
+
+## Prévia do chefe: chaves por fase da tática escolhida (`det` = o `chance_chefe` dela). Antes de ver o coelho: "FASE 2: ???".
+func previa_fases(id: String, det: Dictionary, por_tatica: Dictionary) -> Dictionary:
+	var a := int(round(100.0 * float(det.phase1)))
+	var b := int(round(100.0 * float(det.phase2)))
+	var visto := fase2_vista(id)
+	return {"phase1_chance": a, "phase2_chance": b, "phases_by_tactic": por_tatica,
+		"phase_line": gs.preencher(_t("world_boss_phase_line", "FASE 1: {a}% · FASE 2: {b}%"), {"a": a, "b": b}) if visto else _t("world_boss_phase2_hidden", "FASE 2: ???")}
 
 
 func _manifest() -> Dictionary:
@@ -548,7 +727,7 @@ func arte(id: String) -> Dictionary:
 
 
 ## Campos do prêmio só da chave mundial. `pista_nova` = a derrota deu 1 pista agora.
-func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, pista_nova: bool) -> Dictionary:
+func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, pista_nova: bool, fases: Dictionary = {}) -> Dictionary:
 	var id := str(b.id)
 	var passo := int(b.step)
 	var n := pistas(id)
@@ -565,8 +744,33 @@ func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: boo
 		r["line"] = _t("world_win_line_final" if passo >= _ultimo_visivel() else "world_win_line", "")
 	elif not venceu:
 		r["sub"] = _t("world_lose_sub", "")
+	if duas_fases(id) and not fases.is_empty():
+		r.merge(_premio_fases(b, venceu, primeira, novo_desafio, fases))
 	var pend := "loss" if not venceu else fala_pendente()
+	if not venceu and duas_fases(id) and noite().capivarao.lines.has("loss_3"):
+		pend = "loss_3"
 	if pend != "":
 		r["ally_id"] = pend
 		r["ally_line"] = fala_texto(pend)
+	return r
+
+
+## 10b: o prêmio do chefe de 2 fases: onde acabou, o motivo, troféu, título, camada do menu, golpe da noite, `phase2_seen` novo.
+## `fases` = {phase_end, life_start_2, phase2_seen_before, note {id, n}}.
+func _premio_fases(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, fases: Dictionary) -> Dictionary:
+	var fim := int(fases.phase_end)
+	var r := {"phases": 2, "phase_end": fim, "life_start_2": float(fases.life_start_2),
+		"phase2_seen_new": fim == 2 and not bool(fases.phase2_seen_before),
+		"trophy_new": "rare" if novo_desafio else ("normal" if primeira else ""), "trophy": (b.trophy as Dictionary).duplicate(),
+		"press_title_new": primeira, "press_title": _t(str(b.press_title), "") if primeira else "",
+		"menu_layer": str(b.menu_layer) if primeira else "", "night_move_new": primeira, "night_move": (b.night_move as Dictionary).duplicate(),
+		"card_line": _t(str(b.lines.get("win" if venceu else ("lose" if fim == 2 else "phase1_loss"), "")), "")}
+	if not venceu:
+		r["reason_id"] = "w3_fell_p%d" % fim
+		r["reason_line"] = gs.preencher(_t("reason_w3_fell_p%d" % fim, ""), {"n": int(round(100.0 * float(fases.life_start_2)))})
+		var nota: Dictionary = fases.get("note", {})
+		if not nota.is_empty():
+			r["reason_opp_id"] = str(nota.id)
+			r["reason_opp_line"] = _t("reason_opp_%s" % str(nota.id), "")
+			r["reason_tips"] = gs.lista_ui("tip_opp_%s" % str(nota.id))
 	return r

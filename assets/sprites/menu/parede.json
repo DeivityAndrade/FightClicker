@@ -248,11 +248,28 @@
 				57,
 				69
 			]
+		},
+		{
+			"file": "res://assets/sprites/menu/menu_item_lua_torta.png",
+			"id": "lua_torta",
+			"note": "a LUA TORTA de papel e arame acesa, pendurada no prego, com o ingresso do CIRCO (o Cornélio, chefe da chave mundial, vencido). À direita da coluna dos botões, embaixo da foto antiga; luz do menu e halo já pintados. Gerador: tools/art/make_arte_fase10b.gd (confere a folga).",
+			"pos": [
+				422,
+				178
+			],
+			"requires": {
+				"black_cat_world_won": true
+			},
+			"size": [
+				60,
+				92
+			]
 		}
 	],
 	"requires_legenda": {
 		"black_cat_rounds_min": "GameState.lenda().rounds >= n (permanent.black_cat.rounds)",
 		"milestone": "GameState.marco(id) (school.milestones no save)",
-		"black_cat_ringue_won": "permanent.black_cat.ringue.<id>.won >= 1 (8b4; o menu_opcoes._requisito_ok precisa do caso novo: até lá a camada não aparece)"
+		"black_cat_ringue_won": "permanent.black_cat.ringue.<id>.won >= 1 (8b4; o menu_opcoes._requisito_ok precisa do caso novo: até lá a camada não aparece)",
+		"black_cat_world_won": "permanent.black_cat.world.night_w3.won >= 1 (10b; o menu_opcoes._requisito_ok precisa do caso novo: até lá a camada não aparece)"
 	}
 }

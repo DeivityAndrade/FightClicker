@@ -55,6 +55,12 @@ func _novo(nome: String, cinturao: bool = true, vampiro: bool = true, lenda: int
 	gs.permanente["black_cat"] = {"legend": lenda, "rounds": 30, "scares": 9, "shown_level": gs.ronda_cfg.nivel_de(lenda), "open_campaign": 3,
 		"alley": alley, "boss": {"apagao": {"won": 1, "lost": 0, "first_win_campaign": 9, "challenge": false}}, "ringue": ringue}
 	gs.local_id = local
+	for f in gs._mundo.lutadores():  # 10b ligou o chefe; este teste é o da 10a, com o 3º degrau ainda escondido (o da 10b é o test_fase10b)
+		if str(f.id) == "night_w3":
+			f["hidden"] = true
+	for pg in gs._mundo.noite().comic.pages.duplicate():
+		if str(pg.id) == "comic_w3":
+			gs._mundo.noite().comic.pages.erase(pg)
 	return gs
 
 

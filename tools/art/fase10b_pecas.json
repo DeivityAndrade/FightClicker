@@ -1,0 +1,475 @@
+{
+	"adv_ja_vi": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10b: passiva adv_ja_vi (JÁ VI ISSO) do Cornélio 16x16: a carta do coelho (creme, moldura vermelha) com o OLHO aberto no meio e os risquinhos amarelos no canto. É também o ícone do sinal JÁ VI! [ROT world_ja_vi] na luta, como os outros adv_* (SUMIU!, ATRAVESSOU).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_ja_vi.png"
+	},
+	"adv_ja_vi_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10b: adv_ja_vi 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_ja_vi_9.png"
+	},
+	"arena_noite_mundial_f2_bg": {
+		"coelho_seat": {
+			"chair_x0": 582,
+			"draw": "o mesmo lugar da 10a (a cadeira do meio continua no _bg): na derrota do vulto na fase 2 o coelho volta a sentar ali",
+			"floor_y": 336,
+			"rabbit_pos": [
+				590,
+				336
+			],
+			"rabbit_sprite": "night_w1_rabbit",
+			"seat_top_y": 325
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho; o luar frio da janela saiu da arquibancada (não há mais janela) e a luz quente da Lua Torta cai do alto à direita na arquibancada da direita (some junto com ela: está no recorte f2_lua_torta). Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_bg.png"
+	},
+	"arena_noite_mundial_f2_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10b: o MESMO público da 10a (gente do circo e gente de longe, quadro 1 = acenam), agora sem a lona: a borda de cima e da direita de cada um pega a luz quente da Lua Torta (pontilhado). Tocar [0,1] como o público. Recortado onde o ringue fica na frente.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_crowd_back.png"
+	},
+	"arena_noite_mundial_f2_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10b: a mesma frente da 10a (baús, escadinha, tambor de bicho), mas o CACHORRO DO CIRCO ACORDOU com a lona subindo: sentado no baú olhando a Lua Torta (quadro 0) e uivando para ela (quadro 1). Borda pegando a luz da lua. Laço a 2 qps. Nada no meio (x 138..502); o canto depois de x 552 continua da fileira do coelho.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_crowd_front.png"
+	},
+	"arena_noite_mundial_f2_lua_real": {
+		"anim": {
+			"sem": [
+				0
+			],
+			"voltou": [
+				1
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			85,
+			81
+		],
+		"frames": 2,
+		"note": "Fase 10b: a LUA DE VERDADE de volta ao céu (fim da vitória do vulto): recorte na posição exata, acima do f2_bg e abaixo do _crowd_back. 0 = o céu sem ela (= o f2_bg), 1 = a lua fria no lugar com o halo pontilhado. Entra quando o world_lua_real chega em sky_pos (centro da lua). Não encosta no recorte da Lua Torta.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			28,
+			48
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_lua_real.png",
+		"sky_pos": [
+			70,
+			84
+		]
+	},
+	"arena_noite_mundial_f2_lua_torta": {
+		"anim": {
+			"acendendo": [
+				0,
+				1,
+				2,
+				3
+			],
+			"acesa": [
+				3
+			],
+			"apagada": [
+				0
+			],
+			"apagando": [
+				3,
+				2,
+				1,
+				0
+			],
+			"pisca": [
+				3,
+				3,
+				4,
+				3
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			193,
+			213
+		],
+		"frames": 5,
+		"note": "Fase 10b: a LUA TORTA (a lua falsa: lanterna de papel e arame no cacho de balões) ACENDENDO e APAGANDO, com o halo no céu, a borda quente no mastro da direita e a luz no caminhão. Recorte na posição exata, logo acima do arena_noite_mundial_f2_bg (e de qualquer quadro 6 da lona_sobe) e abaixo do _crowd_back. 0 apagada (papel pardo), 1 o arame pega, 2 meio, 3 ACESA (= o f2_bg), 4 um pouco mais fraca (para piscar devagar na luta: anim pisca a 2 qps, opcional). Virada: acendendo a ~0,3 s por quadro (0,15 s no turn_s_short). Vitória do vulto: apagando (0,25 s por quadro), depois a lua de verdade (world_lua_real) sai da cartola e sobe até arena_noite_mundial_f2_lua_real.sky_pos, e aí entra o quadro 1 do f2_lua_real. Sem modulate.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			420,
+			48
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_lua_torta.png"
+	},
+	"arena_noite_mundial_f2_luzes": {
+		"anim": {
+			"pisca": [
+				0,
+				1
+			]
+		},
+		"fps": 3.0,
+		"frame_size": [
+			121,
+			3
+		],
+		"frames": 2,
+		"note": "Fase 10b (opcional): as LAMPADINHAS da placa CIRCO LUA TORTA correndo, como na 10a (sem a moldura da entrada, que subiu com a lona). Recorte exato acima do f2_bg; quadro 0 = f2_bg. Laço a 3 qps.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			259,
+			112
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_luzes.png"
+	},
+	"arena_noite_mundial_f2_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10b: as mesmas cordas creme e postes listrados da 10a, por cima dos lutadores (z 330), com a borda de cima pegando a luz da Lua Torta.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/arena_noite_mundial_f2_ropes_side.png"
+	},
+	"arena_noite_mundial_lona_sobe": {
+		"anim": {
+			"antes": [
+				0
+			],
+			"depois": [
+				6
+			],
+			"sobe": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 7,
+		"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. O pano é tecido: as amarras puxam por pontos (as 4 cordas, os 2 mastros e o meio, onde a cortina está costurada), entre eles ele faz barriga (bainha em festão), o vento passa uma onda pelos gomos e perto de cada amarra o pano junta em dobras. O luar frio da janela na arquibancada some a partir do quadro 3 (a janela subiu com a lona). Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_noite_mundial_lona_sobe.png"
+	},
+	"comic_w3": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10b: página 3 do álbum, do CORNÉLIO, 'A NOITE EM QUE A LUA ERA DE PAPEL' (o vendedor de espetinho, o mesmo da página do Magno). 1) a lona do circo indo embora pelo céu, as cordas penduradas, os mastros ficando, FLAP!; 2) a lua de papel no cacho de balões, com o remendo, PAPEL?!; 3) a cartola enorme com o VULTO LÁ DENTRO num tracejado de raio-x (o erro: ele desenhou o vulto dentro da cartola), AQUI DENTRO!, o coelho fazendo a reverência, a lua de verdade de volta (VOLTOU!) e a barraquinha de espetinho dele no canto. Canto de cima dobrado, mancha de café. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT comic_w3_title/_artist/_caption] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w3.png"
+	},
+	"comic_w3_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10b: VERSÃO RARA do Cornélio (desafio cumprido): canetinha fora da linha (gomos vermelhos da lona, céu azul, lua amarela, balões coloridos, cartola com a fita roxa, o vulto com a faixa vermelha, coelho cinza, a lua de verdade amarela, barraquinha vermelha), estrelas amarelas e o SELO DOURADO DO GATO. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT comic_w3_title/_artist/_caption] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w3_rare.png"
+	},
+	"icon_style_world_lua_torta": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10b: estilo CAMISETA LUA TORTA (world_lua_torta, top_color): camiseta azul-noite com a lua torta amarela no peito, com o carimbo do gato (como os outros estilos da noite). A opção em disciples.json já troca a camiseta por b0/b1/y1 (o claro vira amarelo). A lua estampada NO LUTADOR seria uma camada nova do Artista de Personagens (não existe: hoje é só a troca de cor).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_world_lua_torta.png"
+	},
+	"menu_item_lua_torta": {
+		"fps": 0.0,
+		"frame_size": [
+			60,
+			92
+		],
+		"frames": 1,
+		"note": "Fase 10b: marco do menu (camada lua_torta da assets/sprites/menu/parede.json, já registrada): a LUA TORTA de papel e arame ACESA, pendurada num prego por um barbante em V, com o ingresso do CIRCO no canhoto e o carimbo do gato; o halo quente é a própria parede clareada (pontilhado). 60x92 em (422,178): à direita da coluna dos botões, embaixo da foto antiga, em cima do cartaz do Apagão, 2 px de folga de tudo.",
+		"parede_id": "lua_torta",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			422,
+			178
+		],
+		"rel": "menu/menu_item_lua_torta.png",
+		"requires": {
+			"black_cat_world_won": true
+		}
+	},
+	"trophy_world_cartola": {
+		"fps": 0.0,
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"note": "Fase 10b: troféu cartola_lua (lugar 2 da prateleira): a CARTOLA AMASSADA do Cornélio, caída de lado, com a MEIA-LUA DE LATÃO encostada (a Lua Torta já apagada), num pedestal de madeira com plaquinha. 44x30, pivô (22,29) = meio da base, como os outros troféus (no nicho 64x38 fica em (10,7)).",
+		"pivot": [
+			22,
+			29
+		],
+		"rel": "chave_mundial/trophy_world_cartola.png"
+	},
+	"trophy_world_cartola_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"note": "Fase 10b: troféu RARO (desafio cumprido): a mesma cartola, com a LUA ACESA (amarelo vivo, halo pontilhado e brilhinhos) e a plaquinha dourada. 44x30, pivô (22,29).",
+		"pivot": [
+			22,
+			29
+		],
+		"rel": "chave_mundial/trophy_world_cartola_rare.png"
+	},
+	"world_card_back": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: VERSO da carta do coelho (32x44): azul-noite com o losango, moldura dourada e a Lua Torta com a cartola num medalhão. Virar a carta = escalar x 1 -> 0 (verso) -> 0 -> 1 (frente) em posição inteira, ~0,2 s. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_back.png"
+	},
+	"world_card_counter_punch": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito counter_punch: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_counter_punch) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_counter_punch.png",
+		"type": "counter_punch"
+	},
+	"world_card_fast_hands": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito fast_hands: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_boxing) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_fast_hands.png",
+		"type": "fast_hands"
+	},
+	"world_card_riscado": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: o RISCO DO PLANO B (32x44, fundo transparente): desenhar POR CIMA da world_card_<jeito do plano B> quando o jogador escolheu plano B para a fase 2: o coelho vira a carta e ela mostra o golpe riscado, com ESSA EU NÃO VI [ROT world_ja_vi_plan_b].",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_riscado.png"
+	},
+	"world_card_shin": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito shin: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_muay_thai) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_shin.png",
+		"type": "shin"
+	},
+	"world_card_submission": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito submission: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_bjj) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_submission.png",
+		"type": "submission"
+	},
+	"world_card_thai_clinch": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito thai_clinch: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_thai_clinch) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_thai_clinch.png",
+		"type": "thai_clinch"
+	},
+	"world_card_top_control": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			44
+		],
+		"frames": 1,
+		"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito top_control: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_top_control) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/cards/world_card_top_control.png",
+		"type": "top_control"
+	},
+	"world_lua_real": {
+		"anim": {
+			"brilha": [
+				0,
+				1
+			]
+		},
+		"fps": 6.0,
+		"frame_size": [
+			26,
+			26
+		],
+		"frames": 2,
+		"note": "Fase 10b: a LUA DE VERDADE solta, 26x26, pivô no centro (13,13): o coelho tira da cartola e ela sobe até arena_noite_mundial_f2_lua_real.sky_pos (~0,8 s, em posição inteira); quadro 1 com 4 brilhinhos (piscar em laço enquanto sobe). Ao chegar, some e entra o quadro 1 do f2_lua_real. Por cima dos lutadores (z 340), abaixo do HUD.",
+		"pivot": [
+			13,
+			13
+		],
+		"rel": "chave_mundial/world_lua_real.png"
+	}
+}

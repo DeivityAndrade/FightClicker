@@ -1453,3 +1453,7 @@ func capivarao_fala_texto(id: String) -> String: return _mundo.fala_texto(id)
 func capivarao_fala_dita(id: String) -> void: _mundo.fala_dita(id)
 func capivarao_fala_album() -> Dictionary: return _mundo.fala_album()
 func capivarao_info() -> Dictionary: return _mundo.aliado()
+## 10b: o chefe de 2 fases: a luta inteira de uma semente, a chance da prévia (sementes 1..n) e o lutador de cada fase (1 = Magno, 2 = Cornélio).
+func chefe_fases(jog: Array, tatica: String, semente: int, registro: bool = false, opc: Dictionary = {}) -> Dictionary: return _mundo.chefe_fases(jog, tatica, semente, registro, opc)
+func chance_chefe(jog: Array, tatica: String, n: int = 200, opc: Dictionary = {}) -> Dictionary: return _mundo.chance_chefe(jog, tatica, n, opc)
+func adv_fase(fase: int, pistas_n: int = -1, id: String = "") -> Dictionary: return _mundo.adv_fase(fase, pistas_n, id)

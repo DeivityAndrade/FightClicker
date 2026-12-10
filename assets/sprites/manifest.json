@@ -6892,8 +6892,108 @@
 					"portrait": "portrait_night_w2",
 					"portrait_silhouette": "portrait_night_w2_silhouette"
 				},
-				{}
+				{
+					"portrait": "portrait_night_w3",
+					"portrait_silhouette": "portrait_night_w3_silhouette"
+				}
 			]
+		},
+		"night_w3": {
+			"_nota": "Fase 10b (Artista de Personagens). Quadro 128x136, pivô (64,130), como os vilões da 10a. Poses em tools/art/poses_10b.py e make_sprites_fase10b.gd; corpo em tools/art/viloes10b_lib.gd (Cornélio: amostra aprovada make_amostra_fase10b.gd; o Magno dourado = o corpo do viloes10a_lib.gd com o ouro por material).",
+			"actions": {
+				"applause": "night_w3_applause",
+				"block": "night_w3_block",
+				"card": "night_w3_card",
+				"dodge": "night_w3_dodge",
+				"entrance": "night_w3_entrance",
+				"fall": "night_w3_fall",
+				"fall_spin": "night_w3_fall_spin",
+				"ground_bottom_idle": "night_w3_ground_bottom_idle",
+				"ground_hit": "night_w3_ground_hit",
+				"ground_punch": "night_w3_ground_punch",
+				"heavy": "night_w3_heavy",
+				"held_clinch": "night_w3_held_clinch",
+				"hit": "night_w3_hit",
+				"hit_body": "night_w3_hit_body",
+				"hit_clinch": "night_w3_hit_clinch",
+				"hit_head": "night_w3_hit_head",
+				"hit_leg": "night_w3_hit_leg",
+				"hit_spin": "night_w3_hit_spin",
+				"hit_up": "night_w3_hit_up",
+				"idle": "night_w3_idle",
+				"ja_vi": "night_w3_ja_vi",
+				"jab": "night_w3_jab",
+				"ko": "night_w3_ko",
+				"ko_back": "night_w3_ko_back",
+				"ko_knees": "night_w3_ko_knees",
+				"limp": "night_w3_limp",
+				"limp_heavy": "night_w3_limp_heavy",
+				"signature": "night_w3_ja_vi",
+				"tap_out": "night_w3_tap_out",
+				"tired": "night_w3_tired",
+				"transform": "night_w3_transform",
+				"victory": "night_w3_victory"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "Cornélio",
+			"portrait": "portrait_night_w3",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"portrait_silhouette": "portrait_night_w3_silhouette",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.3
+		},
+		"night_w3_p1": {
+			"_nota": "Fase 10b (Artista de Personagens). Quadro 128x136, pivô (64,130), como os vilões da 10a. Poses em tools/art/poses_10b.py e make_sprites_fase10b.gd; corpo em tools/art/viloes10b_lib.gd (Cornélio: amostra aprovada make_amostra_fase10b.gd; o Magno dourado = o corpo do viloes10a_lib.gd com o ouro por material).",
+			"actions": {
+				"block": "night_w3_p1_block",
+				"dodge": "night_w3_p1_dodge",
+				"entrance": "night_w3_p1_entrance",
+				"fall": "night_w3_p1_fall",
+				"fall_spin": "night_w3_p1_fall_spin",
+				"ground_bottom_idle": "night_w3_p1_ground_bottom_idle",
+				"ground_hit": "night_w3_p1_ground_hit",
+				"ground_punch": "night_w3_p1_ground_punch",
+				"heavy": "night_w3_p1_heavy",
+				"held_clinch": "night_w3_p1_held_clinch",
+				"hit": "night_w3_p1_hit",
+				"hit_body": "night_w3_p1_hit_body",
+				"hit_clinch": "night_w3_p1_hit_clinch",
+				"hit_head": "night_w3_p1_hit_head",
+				"hit_leg": "night_w3_p1_hit_leg",
+				"hit_spin": "night_w3_p1_hit_spin",
+				"hit_up": "night_w3_p1_hit_up",
+				"idle": "night_w3_p1_idle",
+				"jab": "night_w3_p1_jab",
+				"ko": "night_w3_p1_ko",
+				"ko_back": "night_w3_p1_ko_back",
+				"ko_knees": "night_w3_p1_ko_knees",
+				"limp": "night_w3_p1_limp",
+				"limp_heavy": "night_w3_p1_limp_heavy",
+				"rabbit": "night_w1_rabbit",
+				"signature": "night_w3_p1_vanish",
+				"tap_out": "night_w3_p1_tap_out",
+				"tired": "night_w3_p1_tired",
+				"transform": "night_w3_p1_transform",
+				"vanish": "night_w3_p1_vanish",
+				"victory": "night_w3_p1_victory",
+				"warn": "night_w3_p1_warn"
+			},
+			"color": "y1",
+			"facing": "esquerda",
+			"name_hint": "Magno (com tudo)",
+			"portrait": "portrait_night_w3_p1",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RAPIDO",
+			"scale": 1.14
 		}
 	},
 	"palette_swap_glove": {
@@ -238379,6 +238479,5330 @@
 			"pos": [
 				254,
 				110
+			]
+		},
+		"night_w3_applause": {
+			"action": "applause",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_applause.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-16,
+						-66
+					],
+					"hand_front": [
+						-23,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-19,
+						-67
+					],
+					"hand_front": [
+						-20,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-67
+					],
+					"hand_front": [
+						-24,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-19,
+						-67
+					],
+					"hand_front": [
+						-20,
+						-66
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Aplaude DEVAGAR (vitória do vulto, carta 'bravo.'): as luvas brancas batem na frente do peito com o estalo, o rosto de tédio de sempre. Loop. Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_block.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-91
+					],
+					"hand_front": [
+						-14,
+						-87
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-90
+					],
+					"hand_front": [
+						-12,
+						-86
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-91
+					],
+					"hand_front": [
+						-13,
+						-87
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'block' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_card": {
+			"action": "card",
+			"card_face": [
+				[],
+				[],
+				[],
+				[],
+				[
+					-26,
+					-81,
+					12,
+					16
+				],
+				[
+					-24,
+					-118,
+					8,
+					10
+				],
+				[
+					-25,
+					-119,
+					8,
+					10
+				],
+				[]
+			],
+			"card_face_note": "Por quadro: [x, y, largura, altura] relativos ao pivô (já virado para a esquerda) da área da carta onde a tela desenha o golpe do vulto (ou a carta da tela cobre); [] = sem carta no quadro. No quadro de pico a carta está DE FRENTE (8x10 de face lisa).",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_card.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-65
+					],
+					"hand_front": [
+						-15,
+						-97
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-66
+					],
+					"hand_front": [
+						-16,
+						-101
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-68
+					],
+					"hand_front": [
+						-21,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-68
+					],
+					"hand_front": [
+						-20,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-68
+					],
+					"hand_front": [
+						-20,
+						-100
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-68
+					],
+					"hand_front": [
+						-21,
+						-101
+					]
+				},
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). A CARTA (toda entrada da fase 2, moment.card_s 1,2 / 0,6, relógio parado): leva a luva à aba, tira a cartola, vira de boca para cima no peito, enfia a luva da frente e ergue a carta DE FRENTE para a plateia (pico 5, segurar; 6 = a mesma com a capa assentando); volta à guarda (7 = idle[0]). card_face = onde entra o desenho do golpe do vulto (ou o plano B riscado). Fase 10b: make_sprites_fase10b.gd.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_dodge.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-77
+					],
+					"hand_front": [
+						-16,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-73
+					],
+					"hand_front": [
+						-10,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-74
+					],
+					"hand_front": [
+						-12,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-78
+					],
+					"hand_front": [
+						-17,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'dodge' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-13,
+						-100
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-13,
+						-101
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Entrada da fase 2 (letreiro night_w3_phase2): de pé, reto, a capa fechada, a mão de trás nas costas; toca a aba da cartola e ergue 2 px. Loop de 2 quadros. Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_fall.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-21,
+						-60
+					],
+					"hand_front": [
+						-26,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-70
+					],
+					"hand_front": [
+						-23,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-78
+					],
+					"hand_front": [
+						9,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						31,
+						-47
+					],
+					"hand_front": [
+						23,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-5
+					],
+					"hand_front": [
+						31,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						26,
+						-13
+					],
+					"hand_front": [
+						24,
+						-16
+					]
+				},
+				{
+					"hand_back": [
+						22,
+						-16
+					],
+					"hand_front": [
+						22,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-23
+					],
+					"hand_front": [
+						20,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						18,
+						-23
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						8,
+						-81
+					],
+					"hand_front": [
+						-5,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-73
+					],
+					"hand_front": [
+						3,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-57
+					],
+					"hand_front": [
+						0,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						23,
+						-39
+					],
+					"hand_front": [
+						8,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						42,
+						-16
+					],
+					"hand_front": [
+						18,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-8
+					],
+					"hand_front": [
+						15,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-10
+					],
+					"hand_front": [
+						15,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-8
+					],
+					"hand_front": [
+						15,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-8
+					],
+					"hand_front": [
+						15,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-8
+					],
+					"hand_front": [
+						16,
+						-14
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						18,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-27
+					],
+					"hand_front": [
+						18,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-27
+					],
+					"hand_front": [
+						17,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-26
+					],
+					"hand_front": [
+						17,
+						-23
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						8,
+						-31
+					],
+					"hand_front": [
+						13,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-30
+					],
+					"hand_front": [
+						14,
+						-27
+					]
+				},
+				{
+					"hand_back": [
+						10,
+						-29
+					],
+					"hand_front": [
+						15,
+						-27
+					]
+				},
+				{
+					"hand_back": [
+						11,
+						-28
+					],
+					"hand_front": [
+						16,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-27
+					],
+					"hand_front": [
+						17,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						18,
+						-23
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						18,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						3,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						1,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-23
+					],
+					"hand_front": [
+						1,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-23
+					],
+					"hand_front": [
+						1,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-25
+					],
+					"hand_front": [
+						5,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-26
+					],
+					"hand_front": [
+						18,
+						-23
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-16,
+				-44
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_heavy.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-81
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-20,
+						-81
+					],
+					"hand_front": [
+						-16,
+						-82
+					]
+				},
+				{
+					"hand_back": [
+						-47,
+						-81
+					],
+					"hand_front": [
+						-22,
+						-83
+					]
+				},
+				{
+					"hand_back": [
+						-43,
+						-81
+					],
+					"hand_front": [
+						-21,
+						-83
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-83
+					],
+					"hand_front": [
+						-23,
+						-77
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-47,
+				-81
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'heavy' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-75
+					],
+					"hand_front": [
+						-18,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-68
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-64
+					],
+					"hand_front": [
+						-20,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-61
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-61
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-64
+					],
+					"hand_front": [
+						-20,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-72
+					],
+					"hand_front": [
+						-14,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-75
+					],
+					"hand_front": [
+						-16,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-79
+					],
+					"hand_front": [
+						-9,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-78
+					],
+					"hand_front": [
+						-12,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-79
+					],
+					"hand_front": [
+						-20,
+						-77
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'hit' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-10,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-50
+					],
+					"hand_front": [
+						-7,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-50
+					],
+					"hand_front": [
+						-7,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-58
+					],
+					"hand_front": [
+						-11,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-69
+					],
+					"hand_front": [
+						-17,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-74
+					],
+					"hand_front": [
+						-9,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-73
+					],
+					"hand_front": [
+						-5,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-75
+					],
+					"hand_front": [
+						-9,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-78
+					],
+					"hand_front": [
+						-13,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-79
+					],
+					"hand_front": [
+						-16,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-78
+					],
+					"hand_front": [
+						-8,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-78
+					],
+					"hand_front": [
+						-5,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-78
+					],
+					"hand_front": [
+						-8,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-79
+					],
+					"hand_front": [
+						-13,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-79
+					],
+					"hand_front": [
+						-15,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-68
+					],
+					"hand_front": [
+						-14,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-13,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-72
+					],
+					"hand_front": [
+						-16,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						8,
+						-81
+					],
+					"hand_front": [
+						-5,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-73
+					],
+					"hand_front": [
+						3,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-73
+					],
+					"hand_front": [
+						3,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						18,
+						-73
+					],
+					"hand_front": [
+						3,
+						-81
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-72
+					],
+					"hand_front": [
+						-7,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-72
+					],
+					"hand_front": [
+						-16,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-75
+					],
+					"hand_front": [
+						-17,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-78
+					],
+					"hand_front": [
+						-11,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-76
+					],
+					"hand_front": [
+						-7,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-74
+					],
+					"hand_front": [
+						-5,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-76
+					],
+					"hand_front": [
+						-8,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-78
+					],
+					"hand_front": [
+						-13,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-79
+					],
+					"hand_front": [
+						-18,
+						-75
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_idle.png",
+			"fps": 3.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-24,
+						-88
+					],
+					"hand_front": [
+						-29,
+						-78
+					]
+				},
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Cornélio (substitui o idle do rig): a guarda da amostra, alto e sem pressa, luvas brancas altas; o peito sobe 1 px, a barra da capa ondula e a orelha caída balança com a cabeça.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ja_vi": {
+			"action": "ja_vi",
+			"card_face": [
+				[],
+				[
+					-15,
+					-119,
+					5,
+					16
+				],
+				[
+					-24,
+					-113,
+					8,
+					10
+				],
+				[
+					-24,
+					-112,
+					8,
+					10
+				],
+				[]
+			],
+			"card_face_note": "Por quadro: [x, y, largura, altura] relativos ao pivô (já virado para a esquerda) da área da carta onde a tela desenha o golpe do vulto (ou a carta da tela cobre); [] = sem carta no quadro. No quadro de pico a carta está DE FRENTE (8x10 de face lisa).",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ja_vi.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-101
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-95
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-21,
+						-94
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						-24,
+						-87
+					],
+					"hand_front": [
+						-29,
+						-77
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). JÁ VI! (assinatura, opp_block da trava adv_ja_vi e o 1º golpe do vulto na fase 2): a luva de trás tira a carta da faixa da cartola e ergue ao lado da cabeça, de frente (pico 2); a da frente não sai da guarda. Ele nem muda a cara. Fase 10b: make_sprites_fase10b.gd.",
+			"peak_frame": 2,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_jab.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-14,
+						-79
+					],
+					"hand_front": [
+						-16,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-20,
+						-79
+					],
+					"hand_front": [
+						-40,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-79
+					],
+					"hand_front": [
+						-33,
+						-79
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-79
+					],
+					"hand_front": [
+						-22,
+						-77
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-40,
+				-79
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'jab' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ko.png",
+			"fps": 9.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-52
+					],
+					"hand_front": [
+						-8,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-43
+					],
+					"hand_front": [
+						-8,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						46,
+						-61
+					],
+					"hand_front": [
+						10,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						54,
+						-21
+					],
+					"hand_front": [
+						10,
+						-4
+					]
+				},
+				{
+					"hand_back": [
+						55,
+						-20
+					],
+					"hand_front": [
+						11,
+						-3
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'ko' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-82
+					],
+					"hand_front": [
+						-4,
+						-82
+					]
+				},
+				{
+					"hand_back": [
+						20,
+						-83
+					],
+					"hand_front": [
+						10,
+						-85
+					]
+				},
+				{
+					"hand_back": [
+						35,
+						-71
+					],
+					"hand_front": [
+						27,
+						-77
+					]
+				},
+				{
+					"hand_back": [
+						37,
+						-45
+					],
+					"hand_front": [
+						33,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-8
+					],
+					"hand_front": [
+						15,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						51,
+						-11
+					],
+					"hand_front": [
+						15,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						52,
+						-6
+					],
+					"hand_front": [
+						16,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-53
+					],
+					"hand_front": [
+						-8,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-42
+					],
+					"hand_front": [
+						-8,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-26
+					],
+					"hand_front": [
+						-8,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-25
+					],
+					"hand_front": [
+						-9,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-40,
+						-25
+					],
+					"hand_front": [
+						-46,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-52,
+						-12
+					],
+					"hand_front": [
+						-18,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						-52,
+						-11
+					],
+					"hand_front": [
+						-18,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_limp.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-72
+					],
+					"hand_front": [
+						-16,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-72
+					],
+					"hand_front": [
+						-16,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-70
+					],
+					"hand_front": [
+						-16,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-70
+					],
+					"hand_front": [
+						-16,
+						-60
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-10,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-10,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-65
+					],
+					"hand_front": [
+						-10,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-65
+					],
+					"hand_front": [
+						-10,
+						-36
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_block.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-80
+					],
+					"hand_front": [
+						-13,
+						-76
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-79
+					],
+					"hand_front": [
+						-10,
+						-75
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-80
+					],
+					"hand_front": [
+						-11,
+						-76
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'block' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_dodge.png",
+			"fps": 15.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-67
+					],
+					"hand_front": [
+						-14,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-64
+					],
+					"hand_front": [
+						-9,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-65
+					],
+					"hand_front": [
+						-10,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-15,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'dodge' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_entrance.png",
+			"fps": 3,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-14,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-14,
+						-91
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Entrada da fase 1 (letreiro night_w3_entrance): de pé, a mão de trás nas costas, toca a aba da cartola dourada. Loop de 2 quadros. Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_fall.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-18,
+						-52
+					],
+					"hand_front": [
+						-23,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-62
+					],
+					"hand_front": [
+						-21,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-68
+					],
+					"hand_front": [
+						7,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						26,
+						-41
+					],
+					"hand_front": [
+						19,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-5
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						8,
+						-11
+					],
+					"hand_front": [
+						6,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-14
+					],
+					"hand_front": [
+						4,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-20
+					],
+					"hand_front": [
+						1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'fall' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_fall_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-71
+					],
+					"hand_front": [
+						-5,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-50
+					],
+					"hand_front": [
+						0,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						21,
+						-34
+					],
+					"hand_front": [
+						7,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						36,
+						-14
+					],
+					"hand_front": [
+						16,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-9
+					],
+					"hand_front": [
+						18,
+						-15
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'fall_spin' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-24
+					],
+					"hand_front": [
+						0,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'ground_bottom_idle' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-27
+					],
+					"hand_front": [
+						-5,
+						-25
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-26
+					],
+					"hand_front": [
+						-3,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-26
+					],
+					"hand_front": [
+						-3,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-25
+					],
+					"hand_front": [
+						-2,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-1,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'ground_hit' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-13,
+						-14
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						-15,
+						-13
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-21
+					],
+					"hand_front": [
+						-15,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-22
+					],
+					"hand_front": [
+						-12,
+						-36
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-23
+					],
+					"hand_front": [
+						0,
+						-21
+					]
+				}
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-15,
+				-39
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'ground_punch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_heavy.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-71
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-71
+					],
+					"hand_front": [
+						-14,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						-41,
+						-71
+					],
+					"hand_front": [
+						-19,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-38,
+						-71
+					],
+					"hand_front": [
+						-18,
+						-73
+					]
+				},
+				{
+					"hand_back": [
+						-18,
+						-73
+					],
+					"hand_front": [
+						-21,
+						-67
+					]
+				}
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				-41,
+				-71
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'heavy' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-66
+					],
+					"hand_front": [
+						-16,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-59
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-54
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-54
+					],
+					"hand_front": [
+						-13,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-56
+					],
+					"hand_front": [
+						-17,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-63
+					],
+					"hand_front": [
+						-13,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-14,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'held_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit.png",
+			"fps": 13,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-70
+					],
+					"hand_front": [
+						-8,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-10,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-70
+					],
+					"hand_front": [
+						-17,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'hit' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_body": {
+			"action": "hit_body",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_body.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-48
+					],
+					"hand_front": [
+						-9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-44
+					],
+					"hand_front": [
+						-6,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-44
+					],
+					"hand_front": [
+						-6,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-50
+					],
+					"hand_front": [
+						-10,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-61
+					],
+					"hand_front": [
+						-15,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_body' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-65
+					],
+					"hand_front": [
+						-8,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-64
+					],
+					"hand_front": [
+						-5,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-66
+					],
+					"hand_front": [
+						-8,
+						-63
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-68
+					],
+					"hand_front": [
+						-11,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-69
+					],
+					"hand_front": [
+						-14,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-70
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_clinch' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_head.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-69
+					],
+					"hand_front": [
+						-7,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-68
+					],
+					"hand_front": [
+						-4,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-69
+					],
+					"hand_front": [
+						-7,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-69
+					],
+					"hand_front": [
+						-12,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-69
+					],
+					"hand_front": [
+						-13,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_head' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_leg.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-59
+					],
+					"hand_front": [
+						-13,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-58
+					],
+					"hand_front": [
+						-12,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_leg' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_spin.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						7,
+						-71
+					],
+					"hand_front": [
+						-5,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						16,
+						-64
+					],
+					"hand_front": [
+						2,
+						-71
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-63
+					],
+					"hand_front": [
+						-6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-66
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_spin' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_hit_up.png",
+			"fps": 14,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-69
+					],
+					"hand_front": [
+						-10,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-66
+					],
+					"hand_front": [
+						-6,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-65
+					],
+					"hand_front": [
+						-4,
+						-64
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-66
+					],
+					"hand_front": [
+						-7,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-68
+					],
+					"hand_front": [
+						-11,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-6,
+						-69
+					],
+					"hand_front": [
+						-16,
+						-66
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'hit_up' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_idle.png",
+			"fps": 5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Magno 'com tudo' (fase 1 do chefe; substitui o idle do rig): o idle do Magno da 10a, reto, na ponta dos pés, a cauda da casaca dourada vai atrás.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_jab.png",
+			"fps": 15.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-70
+					],
+					"hand_front": [
+						-14,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-17,
+						-70
+					],
+					"hand_front": [
+						-35,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-16,
+						-70
+					],
+					"hand_front": [
+						-29,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-70
+					],
+					"hand_front": [
+						-19,
+						-67
+					]
+				}
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-35,
+				-70
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'jab' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ko.png",
+			"fps": 11,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-46
+					],
+					"hand_front": [
+						-7,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						1,
+						-38
+					],
+					"hand_front": [
+						-7,
+						-38
+					]
+				},
+				{
+					"hand_back": [
+						40,
+						-54
+					],
+					"hand_front": [
+						9,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-18
+					],
+					"hand_front": [
+						6,
+						-3
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-17
+					],
+					"hand_front": [
+						6,
+						-2
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'ko' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ko_back.png",
+			"fps": 12,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6,
+						-72
+					],
+					"hand_front": [
+						-3,
+						-72
+					]
+				},
+				{
+					"hand_back": [
+						17,
+						-73
+					],
+					"hand_front": [
+						9,
+						-74
+					]
+				},
+				{
+					"hand_back": [
+						33,
+						-62
+					],
+					"hand_front": [
+						26,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						44,
+						-40
+					],
+					"hand_front": [
+						40,
+						-46
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-7
+					],
+					"hand_front": [
+						18,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-10
+					],
+					"hand_front": [
+						18,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						50,
+						-5
+					],
+					"hand_front": [
+						18,
+						-10
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'ko_back' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_ko_knees.png",
+			"fps": 9,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-46
+					],
+					"hand_front": [
+						-7,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-36
+					],
+					"hand_front": [
+						-7,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-2,
+						-23
+					],
+					"hand_front": [
+						-7,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-22
+					],
+					"hand_front": [
+						-8,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-35,
+						-22
+					],
+					"hand_front": [
+						-40,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						-46,
+						-11
+					],
+					"hand_front": [
+						-16,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-46,
+						-10
+					],
+					"hand_front": [
+						-16,
+						-5
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'ko_knees' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_limp.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-63
+					],
+					"hand_front": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-52
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'limp' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_limp_heavy.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-58
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-58
+					],
+					"hand_front": [
+						-9,
+						-33
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-32
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'limp_heavy' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						8,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						10,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-17
+					],
+					"hand_front": [
+						13,
+						-6
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_tired.png",
+			"fps": 6.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-55
+					],
+					"hand_front": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Ação 'tired' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_transform.png",
+			"fps": 6,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-68
+					],
+					"hand_front": [
+						-10,
+						-90
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						24,
+						-58
+					],
+					"hand_front": [
+						4,
+						-89
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. O LENÇOL DE ENTRADA (fase 1, a entrada B3 da 10a: sheet_s 1,0 / 0,6): tira a cartola dourada, vira de boca para cima e o lençol estrelado sai em arco para cobrir o ringue (pico 5); a fumaça sobe e ele volta à guarda (7 = idle[0]). Fase 10b: make_sprites_fase10b.gd.",
+			"peak_frame": 5,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_vanish": {
+			"action": "vanish",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_vanish.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-74
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-74
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				}
+			],
+			"loop": false,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. SUMIU! (assinatura da fase 1, a mesma do night_w1; também o 'sumiço na queda' do R5): some de baixo para cima na fumaça com estrelinhas, só a cartola dourada fica no ar (pico 3), volta inteiro (6 = idle). Fase 10b: make_sprites_fase10b.gd.",
+			"peak_frame": 3,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_victory.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-50
+					],
+					"hand_front": [
+						-19,
+						-90
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-49
+					],
+					"hand_front": [
+						-24,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-48
+					],
+					"hand_front": [
+						-26,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-49
+					],
+					"hand_front": [
+						-24,
+						-59
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. Magno dourado vence (o da 10a): tira a cartola (estrelinhas) e faz a reverência de palco. Loop. Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_p1_warn": {
+			"action": "warn",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_p1_warn.png",
+			"fps": 8,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-76
+					],
+					"hand_front": [
+						-20,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-77
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				}
+			],
+			"loop": true,
+			"note": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1. O AVISO (o mesmo da 10a, adv_sumico, tell_s 1 s): a cartola dourada sobe da cabeça e treme, com os risquinhos amarelos. Loop. Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						27,
+						-26
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						32,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						30,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						32,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						30,
+						-23
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						32,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						32,
+						-7
+					]
+				},
+				{
+					"hand_back": [
+						9,
+						-20
+					],
+					"hand_front": [
+						32,
+						-7
+					]
+				}
+			],
+			"loop": false,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Reação 'tap_out' do rig comum (mesmas poses dos outros adversários). Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-13,
+						-65
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-62
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-62
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-65
+					],
+					"hand_front": [
+						-20,
+						-68
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Ação 'tired' do rig comum, virado para a esquerda. Fase 10b.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w3_transform": {
+			"action": "transform",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_transform.png",
+			"fps": 6,
+			"frame_size": [
+				192,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						3,
+						-90
+					],
+					"hand_front": [
+						-30,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-96
+					],
+					"hand_front": [
+						-30,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-96
+					],
+					"hand_front": [
+						-30,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						2,
+						-97
+					],
+					"hand_front": [
+						-30,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-96
+					],
+					"hand_front": [
+						-27,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-13,
+						-100
+					]
+				}
+			],
+			"loop": false,
+			"magno_at": [
+				-112,
+				0
+			],
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). O MOMENTO (virada, moment.big_top: o Magno cai e o coelho se levanta). Quadro LARGO 192x136, pivô (148,130) = os pés do Cornélio; magno_at = onde o Magno dourado caiu (o pivô dele, 112 px à esquerda: pôr o Cornélio de modo que o magno_at caia no lugar do K.O. do night_w3_p1, ou trocar o K.O. por esta folha). Quadros desenhados: 0 o Magno caído (o último quadro do night_w3_p1_ko) e a cartola de boca para a frente ainda apagada na luva do Cornélio agachado; 1 a boca acende, o Magno desmaiado sobe do chão girando, os braços e os sapatos soltos para trás, os primeiros riscos do redemoinho; 2 puxado em espiral, esticado para a boca, as cartas e as estrelinhas entrando junto; 3 (pico) só o meio do corpo e as pernas para fora da boca, girando; 4 os sapatos de verniz entrando e a cartola dá o tranco; 5 o Cornélio de pé com a cartola de volta na cabeça, uma última estrelinha. O que passa da boca da cartola é cortado (está dentro). Depois vem a lona subindo (Diretor de Arte) e a carta (night_w3_card). Fase 10b: make_sprites_fase10b.gd.",
+			"peak_frame": 3,
+			"pivot": [
+				148,
+				130
+			]
+		},
+		"night_w3_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w3/night_w3_victory.png",
+			"fps": 4,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-16,
+						-101
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-23,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						7,
+						-55
+					],
+					"hand_front": [
+						-25,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-55
+					],
+					"hand_front": [
+						-23,
+						-68
+					]
+				}
+			],
+			"loop": true,
+			"note": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd). Cornélio vence (substitui o victory do rig): guarda a carta, tira a cartola e faz a REVERÊNCIA CURTA de picadeiro, a capa varrendo para trás; a mão de trás nas costas. Loop (a tela volta a sentá-lo na cadeira depois). Fase 10b: make_sprites_fase10b.gd.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"portrait_night_w3": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w3.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave mundial. Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w3_p1": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w3_p1.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave mundial. Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w3_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_night_w3_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10b (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno em cima e UMA pista: a MEIA-LUA de latão e a carta de copas na faixa da cartola ('o da cartola de verdade').",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"vulto_lencol": {
+			"action": "lencol",
+			"body_action": "jab",
+			"facing": "direita",
+			"file": "res://assets/sprites/ronda2a/vulto/vulto_lencol.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 10,
+			"hide_body": [
+				2,
+				6
+			],
+			"jump_frame": 5,
+			"loop": false,
+			"mirror_ok": false,
+			"note": "Fase 10b (Artista de Personagens): O LENÇOL (night_move.anim vulto_lencol, golpe da noite só visual). CAMADA POR CIMA do vulto, mesmo quadro e pivô das folhas de luta dele (112x104, 56,98); serve para qualquer look (cobre a união de corpo, capuzes e camiseta, sem troca de cor: é a LONA CINZA da capa do traje, g0/g1/g2, com o remendo azul, os ilhós e a barra torta). Quadros: 0 a capa sobe por trás e passa por cima da cabeça (o corpo ainda aparece); 1 cobre tudo; 2-4 ESCONDER O VULTO (hide_body 2..6): o pano desce achatando, estrelinhas, no chão; 5 (jump_frame) mover a camada E o vulto para o OUTRO LADO (na frente do adversário; vitória por pontos: o corner dele) com o pano no chão; 6 o pano sobe na forma do vulto; 7 (show_body_frame) o pano é arrancado para trás e o vulto APARECE já no quadro de contato do body_action (jab, hit_frame 1: o acerto/fx_fight_hit no hit_point de sempre); 8 o pano voando some no pontilhado; 9 só as estrelinhas. Nunca espelhar (o vulto luta virado para a direita). Gerador: make_sprites_fase10b.gd.",
+			"pivot": [
+				56,
+				98
+			],
+			"show_body_frame": 7,
+			"who": "vulto"
+		},
+		"arena_noite_mundial_f2_bg": {
+			"coelho_seat": {
+				"chair_x0": 582,
+				"draw": "o mesmo lugar da 10a (a cadeira do meio continua no _bg): na derrota do vulto na fase 2 o coelho volta a sentar ali",
+				"floor_y": 336,
+				"rabbit_pos": [
+					590,
+					336
+				],
+				"rabbit_sprite": "night_w1_rabbit",
+				"seat_top_y": 325
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho; o luar frio da janela saiu da arquibancada (não há mais janela) e a luz quente da Lua Torta cai do alto à direita na arquibancada da direita (some junto com ela: está no recorte f2_lua_torta). Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"arena_noite_mundial_f2_crowd_back": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_crowd_back.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"note": "Fase 10b: o MESMO público da 10a (gente do circo e gente de longe, quadro 1 = acenam), agora sem a lona: a borda de cima e da direita de cada um pega a luz quente da Lua Torta (pontilhado). Tocar [0,1] como o público. Recortado onde o ringue fica na frente.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			]
+		},
+		"arena_noite_mundial_f2_crowd_front": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_crowd_front.png",
+			"fps": 2,
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"note": "Fase 10b: a mesma frente da 10a (baús, escadinha, tambor de bicho), mas o CACHORRO DO CIRCO ACORDOU com a lona subindo: sentado no baú olhando a Lua Torta (quadro 0) e uivando para ela (quadro 1). Borda pegando a luz da lua. Laço a 2 qps. Nada no meio (x 138..502); o canto depois de x 552 continua da fileira do coelho.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			]
+		},
+		"arena_noite_mundial_f2_lua_real": {
+			"anim": {
+				"sem": [
+					0
+				],
+				"voltou": [
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_lua_real.png",
+			"fps": 0,
+			"frame_size": [
+				85,
+				81
+			],
+			"frames": 2,
+			"note": "Fase 10b: a LUA DE VERDADE de volta ao céu (fim da vitória do vulto): recorte na posição exata, acima do f2_bg e abaixo do _crowd_back. 0 = o céu sem ela (= o f2_bg), 1 = a lua fria no lugar com o halo pontilhado. Entra quando o world_lua_real chega em sky_pos (centro da lua). Não encosta no recorte da Lua Torta.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				28,
+				48
+			],
+			"sky_pos": [
+				70,
+				84
+			]
+		},
+		"arena_noite_mundial_f2_lua_torta": {
+			"anim": {
+				"acendendo": [
+					0,
+					1,
+					2,
+					3
+				],
+				"acesa": [
+					3
+				],
+				"apagada": [
+					0
+				],
+				"apagando": [
+					3,
+					2,
+					1,
+					0
+				],
+				"pisca": [
+					3,
+					3,
+					4,
+					3
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_lua_torta.png",
+			"fps": 0,
+			"frame_size": [
+				193,
+				213
+			],
+			"frames": 5,
+			"note": "Fase 10b: a LUA TORTA (a lua falsa: lanterna de papel e arame no cacho de balões) ACENDENDO e APAGANDO, com o halo no céu, a borda quente no mastro da direita e a luz no caminhão. Recorte na posição exata, logo acima do arena_noite_mundial_f2_bg (e de qualquer quadro 6 da lona_sobe) e abaixo do _crowd_back. 0 apagada (papel pardo), 1 o arame pega, 2 meio, 3 ACESA (= o f2_bg), 4 um pouco mais fraca (para piscar devagar na luta: anim pisca a 2 qps, opcional). Virada: acendendo a ~0,3 s por quadro (0,15 s no turn_s_short). Vitória do vulto: apagando (0,25 s por quadro), depois a lua de verdade (world_lua_real) sai da cartola e sobe até arena_noite_mundial_f2_lua_real.sky_pos, e aí entra o quadro 1 do f2_lua_real. Sem modulate.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				420,
+				48
+			]
+		},
+		"arena_noite_mundial_f2_luzes": {
+			"anim": {
+				"pisca": [
+					0,
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_luzes.png",
+			"fps": 3,
+			"frame_size": [
+				121,
+				3
+			],
+			"frames": 2,
+			"note": "Fase 10b (opcional): as LAMPADINHAS da placa CIRCO LUA TORTA correndo, como na 10a (sem a moldura da entrada, que subiu com a lona). Recorte exato acima do f2_bg; quadro 0 = f2_bg. Laço a 3 qps.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				259,
+				112
+			]
+		},
+		"arena_noite_mundial_f2_ropes_side": {
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_f2_ropes_side.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"note": "Fase 10b: as mesmas cordas creme e postes listrados da 10a, por cima dos lutadores (z 330), com a borda de cima pegando a luz da Lua Torta.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			]
+		},
+		"arena_noite_mundial_lona_sobe": {
+			"anim": {
+				"antes": [
+					0
+				],
+				"depois": [
+					6
+				],
+				"sobe": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/arena_noite_mundial_lona_sobe.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 7,
+			"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. O pano é tecido: as amarras puxam por pontos (as 4 cordas, os 2 mastros e o meio, onde a cortina está costurada), entre eles ele faz barriga (bainha em festão), o vento passa uma onda pelos gomos e perto de cada amarra o pano junta em dobras. O luar frio da janela na arquibancada some a partir do quadro 3 (a janela subiu com a lona). Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"comic_w3": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w3.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10b: página 3 do álbum, do CORNÉLIO, 'A NOITE EM QUE A LUA ERA DE PAPEL' (o vendedor de espetinho, o mesmo da página do Magno). 1) a lona do circo indo embora pelo céu, as cordas penduradas, os mastros ficando, FLAP!; 2) a lua de papel no cacho de balões, com o remendo, PAPEL?!; 3) a cartola enorme com o VULTO LÁ DENTRO num tracejado de raio-x (o erro: ele desenhou o vulto dentro da cartola), AQUI DENTRO!, o coelho fazendo a reverência, a lua de verdade de volta (VOLTOU!) e a barraquinha de espetinho dele no canto. Canto de cima dobrado, mancha de café. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT comic_w3_title/_artist/_caption] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"comic_w3_rare": {
+			"file": "res://assets/sprites/chave_mundial/comic/comic_w3_rare.png",
+			"fps": 0,
+			"frame_size": [
+				176,
+				232
+			],
+			"frames": 1,
+			"note": "Fase 10b: VERSÃO RARA do Cornélio (desafio cumprido): canetinha fora da linha (gomos vermelhos da lona, céu azul, lua amarela, balões coloridos, cartola com a fita roxa, o vulto com a faixa vermelha, coelho cinza, a lua de verdade amarela, barraquinha vermelha), estrelas amarelas e o SELO DOURADO DO GATO. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT comic_w3_title/_artist/_caption] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_style_world_lua_torta": {
+			"file": "res://assets/sprites/ui/icon_style_world_lua_torta.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10b: estilo CAMISETA LUA TORTA (world_lua_torta, top_color): camiseta azul-noite com a lua torta amarela no peito, com o carimbo do gato (como os outros estilos da noite). A opção em disciples.json já troca a camiseta por b0/b1/y1 (o claro vira amarelo). A lua estampada NO LUTADOR seria uma camada nova do Artista de Personagens (não existe: hoje é só a troca de cor).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"menu_item_lua_torta": {
+			"file": "res://assets/sprites/menu/menu_item_lua_torta.png",
+			"fps": 0,
+			"frame_size": [
+				60,
+				92
+			],
+			"frames": 1,
+			"note": "Fase 10b: marco do menu (camada lua_torta da assets/sprites/menu/parede.json, já registrada): a LUA TORTA de papel e arame ACESA, pendurada num prego por um barbante em V, com o ingresso do CIRCO no canhoto e o carimbo do gato; o halo quente é a própria parede clareada (pontilhado). 60x92 em (422,178): à direita da coluna dos botões, embaixo da foto antiga, em cima do cartaz do Apagão, 2 px de folga de tudo.",
+			"parede_id": "lua_torta",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				422,
+				178
+			],
+			"requires": {
+				"black_cat_world_won": true
+			}
+		},
+		"trophy_world_cartola": {
+			"file": "res://assets/sprites/chave_mundial/trophy_world_cartola.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10b: troféu cartola_lua (lugar 2 da prateleira): a CARTOLA AMASSADA do Cornélio, caída de lado, com a MEIA-LUA DE LATÃO encostada (a Lua Torta já apagada), num pedestal de madeira com plaquinha. 44x30, pivô (22,29) = meio da base, como os outros troféus (no nicho 64x38 fica em (10,7)).",
+			"pivot": [
+				22,
+				29
+			]
+		},
+		"trophy_world_cartola_rare": {
+			"file": "res://assets/sprites/chave_mundial/trophy_world_cartola_rare.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10b: troféu RARO (desafio cumprido): a mesma cartola, com a LUA ACESA (amarelo vivo, halo pontilhado e brilhinhos) e a plaquinha dourada. 44x30, pivô (22,29).",
+			"pivot": [
+				22,
+				29
+			]
+		},
+		"world_card_back": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_back.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: VERSO da carta do coelho (32x44): azul-noite com o losango, moldura dourada e a Lua Torta com a cartola num medalhão. Virar a carta = escalar x 1 -> 0 (verso) -> 0 -> 1 (frente) em posição inteira, ~0,2 s. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"world_card_counter_punch": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_counter_punch.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito counter_punch: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_counter_punch) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "counter_punch"
+		},
+		"world_card_fast_hands": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_fast_hands.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito fast_hands: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_boxing) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "fast_hands"
+		},
+		"world_card_riscado": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_riscado.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: o RISCO DO PLANO B (32x44, fundo transparente): desenhar POR CIMA da world_card_<jeito do plano B> quando o jogador escolheu plano B para a fase 2: o coelho vira a carta e ela mostra o golpe riscado, com ESSA EU NÃO VI [ROT world_ja_vi_plan_b].",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"world_card_shin": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_shin.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito shin: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_muay_thai) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "shin"
+		},
+		"world_card_submission": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_submission.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito submission: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/art_bjj) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "submission"
+		},
+		"world_card_thai_clinch": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_thai_clinch.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito thai_clinch: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_thai_clinch) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "thai_clinch"
+		},
+		"world_card_top_control": {
+			"file": "res://assets/sprites/chave_mundial/cards/world_card_top_control.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				44
+			],
+			"frames": 1,
+			"note": "Fase 10b: CARTA DO GOLPE (32x44) do jeito top_control: a carta que o coelho tira da cartola na entrada da fase 2 (moment.card_s) e ergue com o JÁ VI! (signal.first_hit_card / card_every). Papel creme com moldura vermelha, meia-lua nos cantos e, no meio, o ícone da arte que o jogador usa (ui/passive_top_control) com o efeito do jeito. Mostrar a 2x ou 3x (inteiro).",
+			"pivot": [
+				0,
+				0
+			],
+			"type": "top_control"
+		},
+		"world_lua_real": {
+			"anim": {
+				"brilha": [
+					0,
+					1
+				]
+			},
+			"file": "res://assets/sprites/chave_mundial/world_lua_real.png",
+			"fps": 6,
+			"frame_size": [
+				26,
+				26
+			],
+			"frames": 2,
+			"note": "Fase 10b: a LUA DE VERDADE solta, 26x26, pivô no centro (13,13): o coelho tira da cartola e ela sobe até arena_noite_mundial_f2_lua_real.sky_pos (~0,8 s, em posição inteira); quadro 1 com 4 brilhinhos (piscar em laço enquanto sobe). Ao chegar, some e entra o quadro 1 do f2_lua_real. Por cima dos lutadores (z 340), abaixo do HUD.",
+			"pivot": [
+				13,
+				13
+			]
+		},
+		"adv_ja_vi": {
+			"file": "res://assets/sprites/ui/adv_ja_vi.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10b: passiva adv_ja_vi (JÁ VI ISSO) do Cornélio 16x16: a carta do coelho (creme, moldura vermelha) com o OLHO aberto no meio e os risquinhos amarelos no canto. É também o ícone do sinal JÁ VI! [ROT world_ja_vi] na luta, como os outros adv_* (SUMIU!, ATRAVESSOU).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"adv_ja_vi_9": {
+			"file": "res://assets/sprites/ui/adv_ja_vi_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10b: adv_ja_vi 9x9.",
+			"pivot": [
+				0,
+				0
 			]
 		}
 	},

@@ -42,7 +42,7 @@ const PORTRAIT_BG := {"opp_warmup": ["gr0", "gr1"], "opp_strong": ["r0", "r1"], 
 	"opp_nac_1": ["br1", "y0"], "opp_nac_2": ["gr0", "gr1"], "opp_nac_champ": ["p0", "y0"],
 	"opp_ringue_lobo": ["b0", "b1"], "opp_ringue_vampiro": ["p0", "p1"], "opp_ringue_campeao": ["st0", "st1"],
 	"opp_mun_1": ["st0", "y0"], "opp_mun_2": ["r0", "y0"], "opp_mun_3": ["b0", "b2"], "opp_mun_champ": ["br1", "y0"],
-	"night_w1": ["p0", "p1"], "night_w2": ["b0", "b1"]}
+	"night_w1": ["p0", "p1"], "night_w2": ["b0", "b1"], "night_w3": ["r0", "r1"], "night_w3_p1": ["br1", "y0"]}
 
 var L
 var P
@@ -247,6 +247,8 @@ const REG_NOTE := {
 	"opp_mun_champ": "Bento Arrimo 'O Poste do Cais' (campeão mundial, 9b; visual v3 aprovado pelo dono): estivador de 66 anos curvado para a frente como um muro inclinado, pescoço de touro, antebraço de estivador, cabelo branco rente, sobrancelha de cicatriz, nariz quebrado, orelha de couve-flor, barba branca curta; tatuagem velha de âncora, plaqueta de estiva na corrente; calção de lona de saco de café com o carimbo vermelho, cinta de carga amarela com catraca, meião grosso, botina de cais; mãos enfaixadas com fita de lona encardida. Homenagem só pelo contexto.",
 	"night_w1": "Magno Sumiço 'O Mágico da Ponte' (rápido e frágil, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono): mágico de cassino, magro e alto, na ponta dos pés, queixo erguido; cabelo de brilhantina com a têmpora grisalha, bigodinho de lápis; cartola com a faixa roxa e a estrela; casaca preta de cauda com o forro roxo de estrelas bordadas, peitilho branco, gravata-borboleta e faixa de cintura roxas; calça de smoking com a listra de cetim, sapato de verniz; luvas brancas com os três anéis de ouro. Homenagem só pelo tipo.",
 	"night_w2": "Seu Nonato 'O Campeão de 1961' (resistente, chave mundial do Gato Preto, 10a; visual da amostra aprovada pelo dono, sem relógio): fantasma de um velho forte e magro, ombro largo, cintura fina, reto como quem lutava em 1961; cabelo ralo penteado, testa alta com rugas, sobrancelha e bigode finos brancos, queixo quadrado; pele fria aço-azul, contorno translúcido em 2 azuis e o halo frio; calção de cetim azul-marinho comprido com a listra branca, faixa de campeão vermelha desbotada e rasgada com friso e medalhão dourados; luva de couro marrom de tira com o cadarço no punho; bota alta com a meia branca dobrada. Fantasma no estilo do jogo: sem sangue, sem rosto de susto.",
+	"night_w3": "Cornélio 'O Coelho da Lua Torta' (forte, chefe da chave mundial do Gato Preto, fase 2 da luta, 10b; visual da amostra aprovada pelo dono): o coelho cinza de orelha caída da 10a, agora de pé e maior que o Magno; peito de barril claro, coxa grossa de salto, pé comprido de coelho com o tufo no calcanhar, rabinho de algodão; pálpebra pesada de tédio, focinho claro e dentinhos; luvas brancas de mágico; colete vermelho de picadeiro com botões de latão e gravata-borboleta; capa de veludo vermelho com o forro amarelo-lua e a gola alta, a meia-lua de latão no broche; cartola amassada e torta com a faixa vermelha, a meia-lua e a carta de copas presa. Não fala. A orelha da frente balança com a cabeça e a barra da capa ondula (viloes10b_lib.gd).",
+	"night_w3_p1": "Magno 'com tudo' (rápido, fase 1 do chefe da chave mundial, 10b): o Magno Sumiço da 10a com a CASACA e a CARTOLA DOURADAS (ouro por material, brilho de recorte claro e lantejoulas que piscam), o forro roxo de estrelas, o peitilho, a calça de smoking e as luvas brancas com os anéis de sempre. Mesmo corpo, mesmas poses e mesmas mãos do night_w1.",
 	"opp_james_nac": "James preparado (liga nacional, 'O Blindado de Caderno'): o mesmo James Blindado, que agora chega com a fita de vídeo das lutas da escola.",
 }
 
@@ -324,14 +326,20 @@ const OPPS_CAMPEAO := ["opp_ringue_campeao"]   # 8b4 (modo "campeao")
 const OPPS_MUNDIAL := ["opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"]   # 9b (modo "mundial"; corpo em mundial_lib.gd)
 ## "RINGUE_ALL" = todo adversário desenhado por uma biblioteca própria (8b3, 8b4 e, desde a 9b, a liga mundial).
 const RINGUE_ALL := ["opp_ringue_lobo", "opp_ringue_vampiro", "opp_ringue_campeao", "opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ",
-	"night_w1", "night_w2"]
+	"night_w1", "night_w2", "night_w3", "night_w3_p1"]
 const OPPS_10A := ["night_w1", "night_w2"]   # 10a (modo "viloes10a"; corpo em viloes10a_lib.gd)
 var VL = null   # viloes10a_lib.gd (só no modo viloes10a)
+const OPPS_10B := ["night_w3", "night_w3_p1"]   # 10b (modo "viloes10b"; corpo em viloes10b_lib.gd): Cornélio e o Magno dourado
+var VB = null   # viloes10b_lib.gd (só no modo viloes10b)
+## Pasta das folhas quando não é a do próprio id (10b: o Magno da fase 1 mora na pasta do chefe).
+const OPP_DIR := {"night_w3_p1": "night_w3"}
 var AL = null   # acougueiro_lib.gd (só no modo campeao)
 var ML = null   # mundial_lib.gd (só no modo mundial, 9b)
 
 ## Biblioteca do corpo de quem é do Ringue da Lua (8b3: ringue_lua_lib; 8b4: acougueiro_lib). Mesma interface.
 func lib_of(oid: String):
+	if oid in OPPS_10B:
+		return VB
 	if oid in OPPS_10A:
 		return VL
 	if oid in OPPS_MUNDIAL:
@@ -737,6 +745,13 @@ func opp_def(oid: String) -> Dictionary:
 		"night_w2":   # Nonato: reto à moda antiga, ombro largo; sem pressa
 			return {"s": 1.1, "am": 1.0, "lean": 0.0, "head_d": V(1, -1), "neck_k": 1.02, "shk": 1.18, "stance": [1, -2],
 				"toes": false, "fps_k": 0.9, "build": {}}
+		# ---------------- Fase 10b (chefe da chave mundial). Corpo em viloes10b_lib.gd.
+		"night_w3":   # Cornélio: grande, peito de barril, base de coelho (calcanhar de trás no ar); sem pressa, mas pesado
+			return {"s": 1.3, "am": 1.0, "lean": 0.5, "crouch": 1.5, "head_d": V(2, 1), "neck_k": 1.0, "shk": 1.2, "stance": [2, -4],
+				"toes": true, "fps_k": 0.95, "build": {}}
+		"night_w3_p1":   # o Magno dourado: o mesmo Magno da 10a
+			return {"s": 1.14, "am": 1.0, "lean": -1.0, "head_d": V(0, -1), "neck_k": 1.08, "shk": 0.95, "stance": [2, -2],
+				"toes": true, "fps_k": 1.1, "build": {}}
 	return {}
 
 func make_opp_build(oid: String) -> Dictionary:
@@ -1039,6 +1054,10 @@ func make_portrait(oid: String, b: Dictionary) -> Image:
 			p["hf"] = V(33, -54)
 			p["hb"] = V(31, -65)
 		ML.prep(oid, p, "idle", 0, Vector2i(112, 104), V(55, 98))
+	elif oid in OPPS_10B:   # 10b: a guarda de cada um (Cornélio: a da amostra aprovada; o Magno dourado: a do Magno)
+		p["hf"] = V(26, -58) if oid == "night_w3" else V(20, -67)   # Cornélio: luvas abaixo do queixo (o focinho aparece)
+		p["hb"] = V(20, -62) if oid == "night_w3" else V(13, -76)
+		VB.prep(oid, p, "idle", 0, Vector2i(128, 136), V(55, 130))
 	elif oid in OPPS_10A:   # 10a: a guarda de cada um (a da amostra aprovada)
 		p["hf"] = V(20, -67) if oid == "night_w1" else V(26, -66)
 		p["hb"] = V(13, -76) if oid == "night_w1" else V(14, -73)
@@ -1047,14 +1066,25 @@ func make_portrait(oid: String, b: Dictionary) -> Image:
 		p["hf"] = V(24, -34) * s if oid == "opp_ringue_lobo" else p.hf
 		p["hb"] = V(18, -38) * s if oid == "opp_ringue_lobo" else p.hb
 		RL.prep(oid, p, "idle", 0, Vector2i(112, 104), V(56, 98))
-	var fr: Image = P.fight_frame(b, p, "retrato " + oid)
-	if oid in RINGUE_ALL:
+	var fr: Image
+	var hc: Vector2
+	if oid in OPPS_10B:   # 10b: o Cornélio (com a cartola) não cabe no 112x104: desenha no quadro dos vilões
+		fr = P.fight_frame(b, p, "retrato " + oid, Vector2i(128, 136), V(55, 130))
 		fr = lib_of(oid).post(oid, fr)
-	var hc := V(56, 98) + (p.head as Vector2)
+		hc = V(56, 130) + (p.head as Vector2)
+	else:
+		fr = P.fight_frame(b, p, "retrato " + oid)
+		if oid in RINGUE_ALL:
+			fr = lib_of(oid).post(oid, fr)
+		hc = V(56, 98) + (p.head as Vector2)
 	if oid == "opp_ringue_campeao":   # 8b4: a cabeça é mais alta (touca) e o rosto (viseira) fica à frente da âncora
 		hc += V(2, -1)
 	if oid == "opp_mun_champ":   # 9b: cabeça maior (16x18) e o rosto à frente da âncora
 		hc += V(1, 1)
+	if oid == "night_w3_p1":   # 10b: o mesmo recorte do Magno
+		hc += V(1, -4)
+	if oid == "night_w3":   # 10b: a cabeça grande: o focinho inteiro embaixo e a faixa da cartola (meia-lua e carta) em cima
+		hc += V(1, -4)
 	if oid == "night_w1":   # 10a: sobe o recorte para a cartola entrar (a faixa roxa e a estrela são a marca dele)
 		hc += V(1, -4)
 	if oid == "night_w2":   # 10a: o rosto do Nonato fica à frente da âncora
@@ -1088,6 +1118,8 @@ func make_silhouette(oid: String) -> Image:
 		keep = ["p0", "p1", "p2", "y1"]
 	if oid == "night_w2":   # 10a: a pista é o CONTORNO que brilha ('o velho que brilha')
 		keep = ["b2", "b3"]
+	if oid == "night_w3":   # 10b: a pista é a MEIA-LUA de latão e a carta na faixa da cartola ('o da cartola de verdade')
+		keep = ["y0", "y1", "y2", "white", "r2"]
 	if oid == "opp_ringue_campeao":   # 8b4: a pista é a VISEIRA embaçada com o brilho do olho ('o homem da viseira')
 		keep = ["st2", "st3", "white"]
 	var sil: Image = L.blank(32, 32)
@@ -1097,7 +1129,7 @@ func make_silhouette(oid: String) -> Image:
 			if c.a < 0.5:
 				continue
 			var nm: String = lib_of(oid).cn(c)
-			if nm in keep and (oid != "opp_ringue_campeao" or x >= 12) and (oid != "night_w1" or y < 13):   # 10a: só a faixa da cartola   # 8b4: a fivela da alça (atrás) não conta
+			if nm in keep and (oid != "opp_ringue_campeao" or x >= 12) and (oid != "night_w1" or y < 13) and (oid != "night_w3" or y < 14):   # 10a: só a faixa da cartola   # 8b4: a fivela da alça (atrás) não conta
 				sil.set_pixel(x, y, c)
 			else:
 				var top_edge := y == 0 or last_crop.get_pixel(x, y - 1).a < 0.5
@@ -1820,7 +1852,7 @@ func reg_entry(oid: String, action: String) -> Dictionary:
 	var s: float = d.s
 	var t: Dictionary = (M.sprites[REG_TEMPLATE + "_" + action] as Dictionary).duplicate(true)
 	var pl: Dictionary = M.sprites["fight_player_" + action]
-	t["file"] = "res://assets/sprites/opponents/%s/%s_%s.png" % [oid, oid, action]
+	t["file"] = "res://assets/sprites/opponents/%s/%s_%s.png" % [OPP_DIR.get(oid, oid), oid, action]
 	t["fps"] = roundf(float(pl.fps) * float(d.get("fps_k", 1.0)) * 2.0) / 2.0
 	var adj: Array = d.get("hands_adj", {}).get(action, [0, 0, 0, 0])
 	var maos := []
@@ -1888,7 +1920,7 @@ func reg_reacoes(oid: String, b: Dictionary, rea: Dictionary, src: Dictionary, e
 				im.flip_x()
 			k += 1
 		var acao: String = str(src[nome].get("rename", nome)) if src.has(nome) else nome   # 8b1: champ_idle -> idle
-		var arquivo := "res://assets/sprites/opponents/%s/%s_%s.png" % [px, px, acao]
+		var arquivo := "res://assets/sprites/opponents/%s/%s_%s.png" % [OPP_DIR.get(px, px), px, acao]
 		var strip: Image = P.strip(fr)
 		DirAccess.make_dir_recursive_absolute((out_dir + res_to_rel(arquivo)).get_base_dir())
 		strip.save_png(out_dir + res_to_rel(arquivo))
@@ -2435,6 +2467,89 @@ func run_viloes10a(args: Array) -> void:
 	f.close()
 	print("ok viloes10a: %d entradas" % entradas.size())
 
+# ================================================================ Fase 10b: o CHEFE da chave mundial (modo "viloes10b")
+## Uso: ... make_sprites_elenco.gd -- <saida> <antigos> viloes10b <exp_golpes> <exp_7a1> <exp_7b1> <exp_8a1> <exp_10b>
+##          <golpes_8a1_adv.json> <golpes_10b_adv.json> [night_w3 | night_w3_p1]
+## Igual ao modo viloes10a, para o Cornélio (night_w3, fase 2) e o Magno dourado (night_w3_p1, fase 1; as folhas moram em
+## opponents/night_w3/): as 9 ações do rig, as 16 reações de sempre e as poses do golpes_10b_adv.json (o idle de cada um).
+## Corpo: viloes10b_lib.gd. Grava <saida>/opponents/..., retratos, a silhueta do Cornélio e <saida>/fase10b_viloes.json.
+## As folhas grandes (entrada, carta, JÁ VI!, aplauso, reverência, o Magno sugado, as do Magno dourado com a cartola, O
+## LENÇOL do vulto) são do make_sprites_fase10b.gd, que roda depois e acrescenta no mesmo JSON.
+const VILOES10B_INFO := {
+	"night_w3": {"name_hint": "Cornélio", "profile": "FORTE", "color": "r2", "frame": "ui_portrait_frame_gold"},
+	"night_w3_p1": {"name_hint": "Magno (com tudo)", "profile": "RAPIDO", "color": "y1", "frame": "ui_portrait_frame"}}
+const VILOES10B_NOTA := "Fase 10b (Artista de Personagens). Quadro 128x136, pivô (64,130), como os vilões da 10a. Poses em tools/art/poses_10b.py e make_sprites_fase10b.gd; corpo em tools/art/viloes10b_lib.gd (Cornélio: amostra aprovada make_amostra_fase10b.gd; o Magno dourado = o corpo do viloes10a_lib.gd com o ouro por material)."
+
+func run_viloes10b(args: Array) -> void:
+	var base: String = get_script().resource_path.get_base_dir()
+	VB = load(base + "/viloes10b_lib.gd").new(L, P, ROOT)
+	var listas := []
+	for i in range(3, 8):
+		listas.append(JSON.parse_string(FileAccess.get_file_as_string(args[i])))
+	var src8: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[8])) as Dictionary).reactions
+	var srcN: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string(args[9])) as Dictionary).reactions
+	var so := OPPS_10B
+	if args.size() > 10:
+		so = [args[10]]
+	var entradas := {}
+	var by := {}
+	for oid in so:
+		var b := make_opp_build(oid)
+		var acoes := {}
+		var newf := {}
+		for a in ACTIONS:
+			var id: String = oid + "_" + a
+			REG[id] = reg_entry(oid, a)
+			REG[id]["note"] = str(REG[id].note).replace("Fase 8a1.", "Fase 10b.")
+			REG[id]["frame_size"] = [128, 136]
+			REG[id]["pivot"] = [64, 130]
+			var fr := gen_fight(oid, b, a)
+			save_sheet(out_dir + res_to_rel(spr(id).file), id, fr)
+			entradas[id] = REG[id]
+			acoes[a] = id
+		for li in 5:
+			var sx: Dictionary = {}
+			if li == 3:
+				sx = src8
+			elif li == 4:
+				sx = srcN
+			reg_reacoes(oid, b, listas[li], sx, entradas, acoes, newf)
+		for id in entradas:
+			if str(id).begins_with(oid + "_"):
+				entradas[id]["note"] = str(entradas[id].get("note", "")).replace("Fase 8a1.", "Fase 10b.")
+				# 10b: quadros deitados do Cornélio escorregam alguns px para dentro do quadro (viloes10b_lib dx_log):
+				# as mãos registradas andam junto (espelhadas: o quadro é virado para a esquerda)
+				if oid == "night_w3" and entradas[id].has("hands"):
+					var acao: String = str(entradas[id].action)
+					var hs: Array = entradas[id].hands
+					for hi in hs.size():
+						var ddx := float(VB.dx_log.get(acao + ":" + str(hi), 0.0))
+						if ddx != 0.0:
+							hs[hi]["hand_front"] = [float(hs[hi].hand_front[0]) - ddx, hs[hi].hand_front[1]]
+							hs[hi]["hand_back"] = [float(hs[hi].hand_back[0]) - ddx, hs[hi].hand_back[1]]
+		var por := make_portrait(oid, b)
+		por.save_png(out_dir + "opponents/portrait_%s.png" % oid)
+		var pe: Dictionary = (M.sprites["portrait_" + REG_TEMPLATE] as Dictionary).duplicate(true)
+		pe["file"] = "res://assets/sprites/opponents/portrait_%s.png" % oid
+		pe["facing"] = "direita"
+		pe["note"] = "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e da chave mundial. " + REG_NOTE[oid]
+		entradas["portrait_" + oid] = pe
+		var inf: Dictionary = VILOES10B_INFO[oid]
+		by[oid] = {"actions": acoes, "portrait": "portrait_" + oid, "portrait_frame": inf.frame, "pos": [346, 318],
+			"facing": "esquerda", "name_hint": inf.name_hint, "profile": inf.profile, "color": inf.color,
+			"scale": float(opp_def(oid).s), "_nota": VILOES10B_NOTA}
+		if oid == "night_w3":
+			make_silhouette(oid).save_png(out_dir + "opponents/portrait_%s_silhouette.png" % oid)
+			var ps: Dictionary = (M.sprites["portrait_opp_ringue_lobo_silhouette"] as Dictionary).duplicate(true)
+			ps["file"] = "res://assets/sprites/opponents/portrait_%s_silhouette.png" % oid
+			ps["note"] = "Fase 10b (Artista de Personagens): silhueta do Dossiê/chave antes de vencer = o recorte do retrato pintado de escuro com contorno em cima e UMA pista: a MEIA-LUA de latão e a carta de copas na faixa da cartola ('o da cartola de verdade')."
+			entradas["portrait_%s_silhouette" % oid] = ps
+			by[oid]["portrait_silhouette"] = "portrait_%s_silhouette" % oid
+	var f := FileAccess.open(out_dir + "fase10b_viloes.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"sprites": entradas, "by_data_id": by}, "	"))
+	f.close()
+	print("ok viloes10b: %d entradas" % entradas.size())
+
 # ================================================================ main
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -2456,6 +2571,11 @@ func _init() -> void:
 		return
 	if args.size() > 9 and args[2] == "alley":
 		run_alley(args)
+		_write_report()
+		quit()
+		return
+	if args.size() > 9 and args[2] == "viloes10b":
+		run_viloes10b(args)
 		_write_report()
 		quit()
 		return

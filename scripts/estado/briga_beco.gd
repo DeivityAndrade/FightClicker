@@ -154,6 +154,8 @@ func _ficha(id: String) -> Dictionary:
 		"challenge": bool(f.get("challenge", false))}
 	if e_mundo(id):  # 10a: as pistas do Capivarão ficam na ficha do vilão
 		r["clues"] = clampi(int(f.get("clues", 0)), 0, int(gs._mundo.pistas_max()))
+		if gs._mundo.duas_fases(id):  # 10b: já viu o coelho lutar (vencer = viu)
+			r["phase2_seen"] = (typeof(f.get("phase2_seen", false)) == TYPE_BOOL and bool(f.get("phase2_seen", false))) or int(r.won) > 0
 	return r
 
 
@@ -187,6 +189,8 @@ func validar(v: Variant, r: Dictionary, do_chefe: bool = false, do_ringue: bool 
 			saida[id] = {"won": won, "lost": lost, "first_win_campaign": fw, "challenge": desafio}
 			if do_mundo:  # 10a: pistas do Capivarão, 0..max (fora = corta)
 				saida[id]["clues"] = clampi(gs._inteiro_valido(f.get("clues", 0), 99.0), 0, int(gs._mundo.pistas_max()))
+				if gs._mundo.duas_fases(id) and ((typeof(f.get("phase2_seen", false)) == TYPE_BOOL and bool(f.get("phase2_seen", false))) or won > 0):
+					saida[id]["phase2_seen"] = true  # 10b: opcional, só gravado verdadeiro (texto ou lixo = falso; vencido = verdadeiro)
 	if do_ringue or do_mundo:  # degrau nunca volta: vencer o seguinte sem o anterior conserta o anterior para "vencido"
 		var lutadores: Array = (gs._mundo.lutadores() if do_mundo else _ringue_noite().get("fighters", [])).filter(func(x: Dictionary) -> bool: return not bool(x.get("hidden", false)))
 		for i in range(lutadores.size() - 1, 0, -1):
@@ -669,9 +673,21 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 	var por_tatica := {}
 	var linhas := {}
 	var plano_b := {}
+	var duas: bool = e_mundo(str(b.id)) and gs._mundo.duas_fases(str(b.id))  # 10b: a luta inteira (2 fases, 1 semente) numa conta só
+	var fases_t := {}
 	for t in gs.lutas.taticas:
 		var mt: Luta = gs._linhagem.motor_para(adv, str(t.id), jog)  # 9a2: plano B só contra quem trava (e onde melhora)
-		var det: Dictionary = mt.chance_detalhada(jog, adv, str(t.id), 0, cond)
+		var det: Dictionary
+		if duas:
+			var cc: Dictionary = gs._mundo.chance_chefe(jog, str(t.id), int(gs.motor.dados.risco.samples))
+			det = mt.chance_detalhada(jog, adv, str(t.id), cc.n)  # números da passiva: os da fase 2
+			det["chance"] = cc.chance
+			det["wins"] = cc.wins
+			det["n"] = cc.n
+			det["cond_wins"] = cc.cond_wins
+			fases_t[str(t.id)] = cc
+		else:
+			det = mt.chance_detalhada(jog, adv, str(t.id), 0, cond)
 		riscos[t.id] = {"label": mt.rotulo(det.chance), "chance": det.chance, "percent": gs._textos._porcentagem(det.chance)}
 		if com_passiva:
 			passivas[t.id] = gs._textos.passiva_da_previa(mt.estado_passiva(jog, adv, t.id), det, t.id, mt)
@@ -715,6 +731,11 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 	r.merge(gs._ringue.extras(b))
 	r.merge(gs._mundo.extras(b))
 	r.merge(gs._mundo.previa_extra(b))
+	if duas:
+		var por_fases := {}
+		for k in fases_t:
+			por_fases[k] = {"phase1": int(round(100.0 * float(fases_t[k].phase1))), "phase2": int(round(100.0 * float(fases_t[k].phase2)))}
+		r.merge(gs._mundo.previa_fases(str(b.id), fases_t[tatica], por_fases))
 	r.erase("blackout")  # a prévia não sabe do "momento" do campeão
 	return r
 
@@ -747,13 +768,25 @@ func lutar(tatica_id: String) -> Dictionary:
 	var noite := _noite_de(tipo_noite(id))
 	var jog: Array = gs._luta._atributos_cru()
 	var semente := int(gs._rng_ronda.randi())
-	var mu: Luta = gs._linhagem.motor_para(_array(b), tatica_id, jog)  # 9a2: o mesmo motor da prévia
-	var res: Dictionary = mu.lutar(jog, _array(b), tatica_id, semente, true)
+	var duas: bool = mundo and gs._mundo.duas_fases(id)  # 10b: 2 fases, 1 semente
+	var chefe_r := {}
+	var mu: Luta
+	var res: Dictionary
+	if duas:
+		chefe_r = gs._mundo.chefe_fases(jog, tatica_id, semente, true)
+		res = (chefe_r.final as Dictionary).duplicate()
+		res["win"] = chefe_r.win
+		res["pct_player"] = chefe_r.pct_player
+		mu = chefe_r.motors[int(chefe_r.phase_end) - 1]
+	else:
+		mu = gs._linhagem.motor_para(_array(b), tatica_id, jog)  # 9a2: o mesmo motor da prévia
+		res = mu.lutar(jog, _array(b), tatica_id, semente, true)
 	var venceu := bool(res.win)
 	var sustou := str(_b.approach) == "scare"
 	var feito := _cumpriu(b, res, str(_b.approach))
 	# ---- a gravação única
 	var f := _ficha(id)
+	var ja_viu: bool = bool(f.get("phase2_seen", false))
 	var tinha: bool = bool(f.challenge)
 	var primeira: bool = venceu and int(f.won) == 0
 	if venceu:
@@ -767,6 +800,11 @@ func lutar(tatica_id: String) -> Dictionary:
 		f["clues"] = int(f.clues) + 1
 		pista_nova = true
 	f["challenge"] = tinha or (venceu and feito)
+	if duas:
+		if ja_viu or int(chefe_r.phase_end) == 2:
+			f["phase2_seen"] = true
+		else:
+			f.erase("phase2_seen")
 	var al := _bloco_save(id).duplicate(true)  # 2a2: o chefe vive em `boss`; 8b3: o Ringue em `ringue`; os bandidos em `alley`
 	al[id] = f
 	var L: Dictionary = noite.legend
@@ -823,7 +861,12 @@ func lutar(tatica_id: String) -> Dictionary:
 			premio["sub"] = _t("ringue_lose_sub", "")
 	premio.merge(gs._ringue.premio_extra(b, primeira, novo_desafio) if ringue else {})  # 8b4: troféu, título, marco e capuz do campeão
 	if mundo:
-		premio.merge(gs._mundo.premio_extra(b, venceu, primeira, novo_desafio, pista_nova))  # 10a: degrau, pista, página do álbum, fala do aliado
+		var fases_p := {}
+		if duas:
+			var fim_f := int(chefe_r.phase_end)
+			fases_p = {"phase_end": fim_f, "life_start_2": chefe_r.life_start_2, "phase2_seen_before": ja_viu,
+				"note": mu.nota_adversario(res, chefe_r.adv[fim_f - 1]) if not venceu else {}}
+		premio.merge(gs._mundo.premio_extra(b, venceu, primeira, novo_desafio, pista_nova, fases_p))  # 10a: degrau, pista, página do álbum, fala do aliado
 	if chefe:
 		premio["boss"] = true
 		premio["title"] = _t("alley_boss_prize_title", "O BECO ACENDEU") if venceu else _t("alley_lose_title", "NOITE PERDIDA")
@@ -841,7 +884,20 @@ func lutar(tatica_id: String) -> Dictionary:
 	# ---- a luta para a tela (formato do luta_atual(), sem passar por GameState.luta)
 	var salvo: Dictionary = gs._luta._resultado_salvo(res)
 	var luta := {"opponent": id, "tactic": tatica_id, "seed": semente, "player": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]}}
-	var info: Dictionary = gs._luta._montar_info_luta(_opp(b), res, salvo, luta, mu)
+	var opp_fim := _opp(b)
+	if duas and int(chefe_r.phase_end) == 1:
+		opp_fim = _opp(gs._mundo.adv_fase(1))
+	var info: Dictionary = gs._luta._montar_info_luta(opp_fim, res, salvo, luta, mu)
+	if duas:  # 10b: o topo da info é a última fase lutada; `phase_infos` traz as duas (a 1ª com o oponente Magno)
+		var infos: Array = []
+		for i in (chefe_r.phases as Array).size():
+			var ri: Dictionary = chefe_r.phases[i]
+			var oi := _opp(gs._mundo.adv_fase(i + 1))
+			infos.append(gs._luta._montar_info_luta(oi, ri, gs._luta._resultado_salvo(ri), luta, chefe_r.motors[i]))
+		info["phase_infos"] = infos
+		info["phase_end"] = chefe_r.phase_end
+		info["life_start_2"] = chefe_r.life_start_2
+		info["plan_b_2"] = chefe_r.plan_b_2
 	info["arena"] = str(noite.get("arena", "arena_ringue")) if (ringue or mundo) else (str(b.arena) if chefe else "arena_alley")
 	info["art"] = arte_da_noite(id)
 	info["night"] = tipo_noite(id)
@@ -850,6 +906,10 @@ func lutar(tatica_id: String) -> Dictionary:
 	info.merge(_extras_chefe(b))
 	info.merge(gs._ringue.extras(b))
 	info.merge(gs._mundo.extras(b))
+	if duas:
+		info["phase2_seen"] = ja_viu
+		info["turn"] = gs._mundo.turn_info(id, ja_viu)  # a virada longa vale na 1ª vez (o `ja_viu` é o de antes de gravar)
+		info["turn"]["plan_b_card"] = bool(chefe_r.plan_b_2)
 	if chefe:
 		# O apagão é só visual: na virada do round `after_round` para o seguinte, se a luta ainda não acabou. Nada do resultado muda.
 		var t_apagao := float(b.blackout.after_round) * float(gs.motor.c.round_length)

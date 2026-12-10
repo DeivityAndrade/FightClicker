@@ -43,6 +43,7 @@ const _F9B := preload("res://tools/ui/audit/estados_9b.gd")
 const _F9C1 := preload("res://tools/ui/audit/estados_9c1.gd")
 const _F9C2 := preload("res://tools/ui/audit/estados_9c2.gd")
 const _F10A := preload("res://tools/ui/audit/estados_10a.gd")
+const _F10B := preload("res://tools/ui/audit/estados_10b.gd")
 const ESTADOS_TODOS := [
 	"garagem_treino", "garagem_dica", "garagem_loja", "garagem_maximo", "garagem_numeros_grandes", "hud_legado_grande",
 	"f12",
@@ -205,7 +206,7 @@ const ESTADOS_TODOS := [
 	"r2b_esc_vencido", "r2b_esc_raro", "r2b_ficha_chefe", "r2b_previa_susto", "r2b_previa_perdido", "r2b_entrada", "r2b_luta_arena",
 	"r2b_apagao", "r2b_premio_normal", "r2b_premio_raro", "r2b_menu_cartaz", "r2b_personalizacao", "r2b_capuz_convite",
 	# Fase 8b1: liga nacional (telão ao vivo da arena nacional, HUD, prévias, sinais, vitória e fim com o cinturão nacional, cartaz)
-] + _F8B1.NOMES + _F8B2.NOMES + _F8B3.NOMES + _F8B4.NOMES + _P2D.NOMES + _P2E.NOMES + _P2F.NOMES + _F9A2.NOMES + _F9B.NOMES + _F9C1.NOMES + _F9C2.NOMES + _F10A.NOMES
+] + _F8B1.NOMES + _F8B2.NOMES + _F8B3.NOMES + _F8B4.NOMES + _P2D.NOMES + _P2E.NOMES + _P2F.NOMES + _F9A2.NOMES + _F9B.NOMES + _F9C1.NOMES + _F9C2.NOMES + _F10A.NOMES + _F10B.NOMES
 
 const NOS_MISTA := ["body_jab", "career_purse", "career_scouting"]
 const NOS_TODOS := ["body_jab", "body_muscle_memory", "body_heavy_hands", "body_crew", "body_crew_2", "career_purse",
@@ -263,6 +264,7 @@ var _f9b = preload("res://tools/ui/audit/estados_9b.gd").new(self)
 var _f9c1 = preload("res://tools/ui/audit/estados_9c1.gd").new(self)
 var _f9c2 = preload("res://tools/ui/audit/estados_9c2.gd").new(self)
 var _f10a = preload("res://tools/ui/audit/estados_10a.gd").new(self)
+var _f10b = preload("res://tools/ui/audit/estados_10b.gd").new(self)
 var _estr = preload("res://tools/ui/audit/regras_estritas.gd").new(self)  # regras da fase Identidade (--estrito)
 var achados_arquivo := ""  # --achados <arquivo>: grava os achados das regras estritas (TSV)
 var simular_trava := ""  # --simular-trava <estado>: prende esse estado de propósito (prova o vigia de tempo)
@@ -723,6 +725,7 @@ func _rodar() -> void:
 	await _f9c1._rodar_fase9c1()
 	await _f9c2._rodar_fase9c2()
 	await _f10a._rodar_fase10a()
+	await _f10b._rodar_fase10b()
 	await _menu._rodar_menu()
 	_fechar_cena()
 
