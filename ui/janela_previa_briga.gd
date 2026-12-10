@@ -12,6 +12,7 @@ const X0 := 164.0
 const X1 := 476.0
 const ATRIBUTOS := ["strength", "agility", "endurance"]
 const ALTURA := 290.0
+const ALTURA_EXTRA_FASES := 32.0  # 10b: o chefe de 2 fases tem a linha "2 FASES / FASE 1 · FASE 2" e a da vida que continua
 
 var _dados: Dictionary = {}
 var _tatica := ""
@@ -23,6 +24,8 @@ var _rotulo_tatica: Dictionary = {}
 var _dica: Label
 var _desafio: Label
 var _y_desafio := 0.0
+var _alt := ALTURA
+var _linha_fases: Label  # 10b: "FASE 2: ???" ou "FASE 1: x% · FASE 2: y%" (segue a tática)
 var _cartao: CartaoPassiva
 var _cartao_adv: CartaoAdversario
 var _t := 0.0
@@ -30,6 +33,7 @@ var _t := 0.0
 
 func abrir_com(dados: Dictionary) -> void:
 	_dados = dados
+	_alt = ALTURA + (ALTURA_EXTRA_FASES if _dois_fases() else 0.0)
 	_tatica = str(dados.get("tactic", ""))
 	_montar()
 	_escolher(_tatica, false)
@@ -43,6 +47,11 @@ func _ringue() -> bool:
 ## 10a: a noite é a da chave mundial (Magno, Nonato): mesma prévia do Ringue, com as vagas de pista do Capivarão.
 func _mundo() -> bool:
 	return str(_dados.get("night", "")) == "world"
+
+
+## 10b: o chefe de 2 fases (o Cornélio): a prévia mostra 1 número (a luta inteira) e as linhas das fases.
+func _dois_fases() -> bool:
+	return _mundo() and int(_dados.get("phases", 1)) == 2
 
 
 ## 8b3: o id do lutador da noite (`fighter` no Ringue e na chave mundial, `bandit` na briga).
@@ -79,8 +88,8 @@ func _conhecido(id: String) -> bool:
 
 func _montar() -> void:
 	var opp: Dictionary = _dados.opponent
-	var topo := floorf((360.0 - (ALTURA + SOMBRA)) / 2.0)
-	moldura("ui_window", Rect2(152, topo, 336, ALTURA))
+	var topo := floorf((360.0 - (_alt + SOMBRA)) / 2.0)
+	moldura("ui_window", Rect2(152, topo, 336, _alt))
 	var titulo := UiTema.txt("night_alley_name", "BRIGA NO BECO")
 	if _ringue():
 		titulo = UiTema.txt("ringue_name", "RINGUE DA LUA")
@@ -127,7 +136,7 @@ func _montar() -> void:
 	if (_ringue() or _mundo()) and not _conhecido(_rid()):
 		apelido = _anonimo_ringue(apelido)
 		if _mundo() and UiTema.largura(apelido.to_upper()) > 94.0:  # bate no selo VS: cai para a versão curta
-			apelido = UiTema.txt("world_short_%s_anon" % ("w1" if _rid() == "night_w1" else "w2"), apelido)
+			apelido = UiTema.txt("world_short_%s_anon" % ("w1" if _rid() == "night_w1" else ("w3" if _rid() == "night_w3" else "w2")), apelido)
 	elif not _conhecido(_rid()):
 		apelido = UiTema.txt("alley_%s_anon" % str(_dados.get("bandit", "")), apelido)  # 2a1 B2: sem nome até a 1ª vitória
 		if UiTema.largura(apelido.to_upper()) > 94.0:  # "O LADRÃO DO ESTEPE" (101 px) bate no selo VS: cai para a versão curta do HUD
@@ -157,6 +166,9 @@ func _montar() -> void:
 	_percent = UiTema.rotulo(painel, "", UiTema.WHITE, X0, y + 4)
 	_montar_pistas(y)
 	y += 22.0
+	if _dois_fases():  # 10b: "2 FASES", as chances de cada fase (ou "FASE 2: ???") e a vida que continua
+		_montar_fases(y)
+		y += ALTURA_EXTRA_FASES
 
 	# --- Táticas ---
 	UiTema.rotulo(painel, UiTema.txt("tactic_label", "TÁTICA"), UiTema.G3, X0, y)
@@ -187,12 +199,40 @@ func _montar() -> void:
 	_montar_cartao_adversario(topo)
 
 	# --- Botões: SAIR (papel) e LUTAR! (vermelho), 4 px entre eles ---
-	var yb := topo + ALTURA - 12.0 - 26.0
+	var yb := topo + _alt - 12.0 - 26.0
 	var larg := (X1 - X0 - 4.0) / 2.0
 	var sair := botao_texto(Rect2(X0, yb, larg, 26), UiTema.txt("mini_exit", "SAIR"))
 	sair.pressed.connect(func() -> void: sair_pedido.emit())
 	var lutar := botao_texto(Rect2(X0 + larg + 4.0, yb, larg, 26), UiTema.txt("fight_button", "LUTAR!"), UiTema.Y2, "", 2, "ui_button_fight")
 	lutar.pressed.connect(func() -> void: lutar_pedido.emit(_tatica))
+
+
+## 10b: uma linha com o chip "2 FASES" (esquerda) e a chance de cada fase (direita; "FASE 2: ???" até ver o coelho), e embaixo, no meio, o aviso de
+## que a vida que sobrar do Magno vai para a fase 2. O número grande de cima continua sendo o total da luta inteira.
+func _montar_fases(y: float) -> void:
+	var texto := str(_dados.get("two_phases_line", UiTema.txt("world_boss_two_phases", "2 FASES"))).to_upper()
+	var w := roundf(UiTema.largura_visivel(texto)) + 14.0
+	if int(w) % 2 != 0:
+		w += 1.0
+	var chip := UiTema.nine_patch(painel, "c_chip", Rect2(X0, y, w, 13))
+	UiTema.rotulo_centrado(chip, UiTema.area_nove("c_chip", Vector2(w, 13)), texto, UiTema.CREAM)
+	_linha_fases = UiTema.rotulo(painel, "", UiTema.G3, X0, y + 3.0, X1 - X0, HORIZONTAL_ALIGNMENT_RIGHT)
+	UiTema.alinhar(_linha_fases, "right")
+	var carry := str(_dados.get("carry_line", "")).to_upper()
+	if carry != "":
+		var l := UiTema.rotulo(painel, carry, UiTema.G3, X0, y + 17.0, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
+		UiTema.alinhar(l, "center_h")
+
+
+## A linha das fases da tática escolhida: antes de ver o coelho, "FASE 2: ???"; depois, "FASE 1: x% · FASE 2: y%" (y = a fase 2 dado que venceu a 1).
+func _mostrar_fases(id: String) -> void:
+	if _linha_fases == null:
+		return
+	if not bool(_dados.get("phase2_seen", false)):
+		_linha_fases.text = str(_dados.get("phase_line", UiTema.txt("world_boss_phase2_hidden", "FASE 2: ???"))).to_upper()
+		return
+	var f: Dictionary = (_dados.get("phases_by_tactic", {}) as Dictionary).get(id, {})
+	_linha_fases.text = UiTema.txt("world_boss_phase_line", "FASE 1: {a}% · FASE 2: {b}%", {"a": int(f.get("phase1", 0)), "b": int(f.get("phase2", 0))}).to_upper().replace("·", "-")  # a fonte pixel não tem o ponto médio
 
 
 ## 10a: "PISTA DO CAPIVARÃO: n/2" com as 2 vagas (panfleto cheio para cada pista ganha, tracejado para a que falta), na ponta direita da linha do risco.
@@ -290,6 +330,7 @@ func _escolher(id: String, tocou: bool) -> void:
 	_dica.text = str(GameState.lutas.tatica(id).get("hint", "")).to_upper()
 	_mostrar_risco(str(_dados.risks.get(id, {}).get("label", "")), tocou)
 	_mostrar_desafio(id)
+	_mostrar_fases(id)
 	if _cartao_adv != null:
 		_cartao_adv.atualizar_plano_b(id)  # 9a2: a linha "PLANO B: ..." segue a tática (como na prévia da liga)
 	if _cartao != null:

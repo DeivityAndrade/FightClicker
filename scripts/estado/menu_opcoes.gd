@@ -123,6 +123,11 @@ func _requisito_ok(req: Dictionary) -> bool:
 				var rs = gs.permanente.get("black_cat", {}).get("ringue", {})
 				if not (rs is Dictionary) or int(rs.get(str(req[chave]), {}).get("won", 0)) < 1:
 					return false
+			"black_cat_world_won":  # 10b: o Cornélio (3º degrau da chave mundial) vencido (permanent.black_cat.world.night_w3.won >= 1)
+				var ws = gs.permanente.get("black_cat", {}).get("world", {})
+				var ficha = ws.get("night_w3", {}) if ws is Dictionary else {}
+				if bool(req[chave]) and (not (ficha is Dictionary) or int(ficha.get("won", 0)) < 1):
+					return false
 			_:
 				return false
 	return true

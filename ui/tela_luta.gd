@@ -70,6 +70,9 @@ var _opp_id := ""
 var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena do beco; nada vai para a carreira)
 var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
 var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
+var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
+var _dados_f2: Dictionary = {}  # 10b: a fase 2 do chefe (os dados completos da luta); vazio = a luta acaba na fase 1
+var _fase2 := false  # 10b: a tela está na fase 2 do chefe (sem "1º ROUND": a luta continua)
 var _ult_atravessou := -10.0
 var _ringue := false  # 8b3: a noite é o Ringue da Lua (`night == "ringue"`; também conta como `_alley`): arena do telhado, entrada com transformação
 var _mm_ativo := false  # 8b4: o "momento" do campeão (a luz apaga, as correntes descem, ele volta mais perto); só visual
@@ -651,7 +654,7 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var quadro_o := UiTema.textura_rect(hud, UiTema.moldura_retrato(str(info_o.get("portrait_frame", "ui_portrait_frame"))), float(of[0]), float(of[1]))
 	var ret := UiTema.textura_rect(quadro_o, str(info_o.get("portrait", "")), 2, 2)
 	ret.flip_h = true
-	if _alley and not _bandido_conhecido():
+	if _alley and not _bandido_conhecido() and not (_mn != null and _mn.e_fase1_do_chefe()):  # 10b: o Magno "com tudo" você já conhece
 		var sil := str(info_o.get("portrait_silhouette", ""))
 		if _ringue or _mundo_noite:
 			sil = str(_arte_noite.get("silhouette", sil))
@@ -722,6 +725,9 @@ func _bandido_conhecido() -> bool:
 
 ## Noite de briga: o que o HUD mostra do bandido (o apelido e o perfil; o nome verdadeiro só vem com a vitória, no Dossiê).
 func _dados_bandido() -> Dictionary:
+	if _mundo_noite and _mn != null and _mn.e_fase1_do_chefe():  # 10b: fase 1 = o Magno "com tudo" (nome e perfil da fase dele)
+		var p1: Dictionary = luta.get("opp_phase1", {})
+		return {"name": str(p1.get("nickname", p1.get("name", "???"))), "profile": str(p1.get("profile", ""))}
 	if _mundo_noite:  # 10a: apelido depois de vencer; antes, o anônimo (O HOMEM DA CARTOLA / O VELHO DE LUVA DE TIRA)
 		for b in (GameState.ronda_cfg.noites.get("world", {}).get("fighters", []) as Array):
 			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
@@ -876,7 +882,17 @@ func iniciar(dados: Dictionary) -> void:
 	_alley = str(dados.get("night", "")) in ["alley", "ringue", "world"]
 	_ringue = str(dados.get("night", "")) == "ringue"
 	_mundo_noite = str(dados.get("night", "")) == "world"  # 10a
+	_dados_f2 = {}
+	_fase2 = false
+	if _mundo_noite and LutaMundo.e_chefe(dados):  # 10b: o chefe de 2 fases: a tela toca a fase 1 e, vencida, a virada e a fase 2
+		var original := dados
+		_dados_f2 = original if int(original.get("phase_end", 2)) == 2 else {}
+		dados = LutaMundo.dados_da_fase1(original)
+	luta = dados
 	_mn = LutaMundo.new(self) if _mundo_noite else null
+	if _mn != null and LutaMundo.e_chefe(dados):
+		_mn.configurar_chefe(dados)
+	_lc = LutaLencol.new(self) if _alley else null
 	_rg_ov = null
 	_rg_fase = ""
 	_arte_noite = dados.get("art", {}) if _alley and dados.get("art", {}) is Dictionary else {}
@@ -902,6 +918,39 @@ func iniciar(dados: Dictionary) -> void:
 	if _pre == "":
 		_soltar_gesto()
 	_letreiro_plano_b(dados)
+
+
+## 10b: depois da virada, a fase 2 do chefe: refaz a cena com o Cornélio e a arena sem a lona, a barra do vulto começa na vida que sobrou
+## e a luta continua com a mesma semente (os eventos da fase 2 já estão decididos em `_dados_f2`). A carta de entrada vem de `_mn`.
+func _iniciar_fase2() -> void:
+	if _dados_f2.is_empty():
+		_finalizar()
+		return
+	_fase2 = true
+	luta = _dados_f2
+	_arte_noite = luta.get("art", {}) if luta.get("art", {}) is Dictionary else {}
+	_mn.entrar_fase2(luta)
+	_montar(str(_arte_noite.get("opponent", "night_w3")))
+	_clock = -0.75
+	_idx = 0
+	_cues.clear()
+	_t_parada = -1.0
+	_shake_t = 0.0
+	_eventos_vistos = 0
+	var res: Dictionary = luta.result
+	_fim_total = float(res.t_end) + float(luta.outro_seconds)
+	var v0 := clampf(float(luta.get("life_start_2", 1.0)), 0.0, 1.0)
+	_barras[0].definir(v0, false)  # a vida que sobrou da fase 1
+	_barras[1].definir(1.0, false)
+	_l[0].vida = v0
+	visible = true
+	ativa = true
+	modulate = Color.WHITE
+	_agendar_tudo()
+	_atualizar_relogio(0.0)
+	_mundo.position = Vector2.ZERO
+	_mn.entrada_da_fase2()
+	_letreiro_plano_b(luta)
 
 
 ## 9a2: o letreiro PLANO B! na entrada (só quando a luta usa a 2ª arte). Dura 0,95 s (pop, fica, some), por cima de tudo e fora do mundo (a
@@ -949,9 +998,10 @@ func _agendar_tudo() -> void:
 	if _mn != null:
 		_mn.agendar()  # 10a: o lençol do Magno
 	# Abertura: "1º ROUND", depois "LUTEM!" com o sino.
-	_cue(-intro + 0.05, func() -> void:
-		_texto_banner(UiTema.txt("fight_round", "{n}º ROUND", {"n": 1}), UiTema.WHITE, 2)
-		sfx.publico(-16.0))
+	if not _fase2:  # 10b: a fase 2 do chefe continua a luta: nada de "1º ROUND", só o LUTEM!
+		_cue(-intro + 0.05, func() -> void:
+			_texto_banner(UiTema.txt("fight_round", "{n}º ROUND", {"n": 1}), UiTema.WHITE, 2)
+			sfx.publico(-16.0))
 	_cue(-0.7, func() -> void:
 		sfx.sino_inicio()
 		_texto_banner(UiTema.txt("fight_start", "LUTEM!"), UiTema.Y2, 3)
@@ -998,6 +1048,8 @@ func _agendar_tudo() -> void:
 		else:
 			cont /= 2
 		e["barra_apos"] = cont
+	if _lc != null:
+		_lc.marcar(eventos)  # 10b: O LENÇOL no golpe final das vitórias da noite (depois de o chefe vencido)
 	for e in eventos:
 		_agendar_evento(e)
 	_ko_nome = "ko"
@@ -1329,7 +1381,10 @@ func _agendar_evento(e: Dictionary) -> void:
 	if d > 0.0:
 		_bloqueio_ate = t - antes + 0.45
 	# O golpe sai `hit_frame / fps` antes: o contato cai exatamente em `t`.
-	_cue(t - antes, func() -> void: _tocar(quem, anim))
+	if quem == 0 and _lc != null and bool(e.get("lencol", false)) and _lc.golpe(t, anim, antes):
+		pass  # 10b: O LENÇOL toma o lugar do golpe final (a camada esconde o vulto e ele aparece já no contato)
+	else:
+		_cue(t - antes, func() -> void: _tocar(quem, anim))
 	if str(e.kind) == "takedown":
 		var fall_len := 0.0
 		var sf := UiTema.sprite(_nome(alvo, reacao))
@@ -3457,6 +3512,8 @@ func _process(delta: float) -> void:
 		if _outro == 1:
 			_passo_falas(delta)
 		if _outro == 2 and _t >= _zero_ate:  # 9b: a placa zerada fica no telão até o fim dela
+			if _mn != null and _mn.fim_da_luta():  # 10b: o chefe de 2 fases: a virada, a carta e a fase 2 (ou o fim dele)
+				return
 			_finalizar()
 
 

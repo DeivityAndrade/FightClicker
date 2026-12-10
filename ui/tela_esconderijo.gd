@@ -924,7 +924,7 @@ func _montar_capivarao(w: Dictionary) -> void:
 func _montar_prateleira() -> void:
 	var card := _cartao(12, Y_PRATELEIRA, 616, 56)
 	var chip := _chip(card, UiTema.txt("hideout_shelf_title", "TROFÉUS"), 6, 6)
-	var tem: Array = _d.get("trophies", [])
+	var tem: Array = _trofeus()
 	var nomes: Array = []
 	for t in tem:
 		if str(t.get("state", "empty")) != "empty" and str(t.get("name", "")) != "":
@@ -965,6 +965,26 @@ func _montar_prateleira() -> void:
 			if str(t.state) == "rare":
 				_piscar_raro(img, spr)
 	chip.visible = true
+
+
+## 10b: a prateleira do estado + o troféu do chefe da chave mundial (a cartola do Cornélio, lugar 2) quando o estado ainda não o lista: ele sai da ficha
+## da chave (venceu / desafio) e da configuração do lutador. Só preenche um lugar vazio.
+func _trofeus() -> Array:
+	var tem: Array = (_d.get("trophies", []) as Array).duplicate(true)
+	var fichas: Array = _d.get("world", {}).get("dossier", []) if _d.get("world", {}) is Dictionary else []
+	for b in (GameState.ronda_cfg.noites.get("world", {}).get("fighters", []) as Array):
+		var tr: Variant = b.get("trophy", {})
+		if not (tr is Dictionary) or (tr as Dictionary).is_empty() or bool(b.get("hidden", false)):
+			continue
+		var slot := int(tr.get("slot", -1))
+		if slot < 0 or slot >= tem.size() or str((tem[slot] as Dictionary).get("state", "empty")) != "empty":
+			continue
+		for f in fichas:
+			if str(f.get("fighter", "")) == str(b.id) and int(f.get("won", 0)) > 0:
+				var raro := bool(f.get("challenge", false))
+				tem[slot] = {"slot": slot, "id": str(tr.get("id", "")), "state": "rare" if raro else "normal",
+					"sprite": str(tr.get("sprite_rare" if raro else "sprite", "")), "name": UiTema.txt(str(tr.get("name_rare" if raro else "name", "")), "")}
+	return tem
 
 
 ## O capacete raro pisca: a lâmpada fraca por um instante a cada ~2 s (só se a arte do quadro fraco existir).
