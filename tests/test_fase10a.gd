@@ -124,7 +124,7 @@ func _teste_dados() -> void:
 	checar_igual(n.locations, ["elite", "temple"], "locais da chave")
 	var fs: Array = n.fighters
 	checar(fs.size() == 3 and fs[0].id == W1 and fs[1].id == W2 and bool(fs[2].hidden), "2 vilões e o '???' do 3º degrau")
-	checar(fs[0].strength == 3.4e10 and fs[0].agility == 5.7e10 and fs[0].endurance == 2.3e10, "Magno 34/57/23B")
+	checar(fs[0].agility > fs[0].strength and fs[0].strength > fs[0].endurance and fs[0].endurance > 1.0e10, "Magno: rápido e frágil (a soma exata vem do ronda.json / dos casos)")
 	checar(absf(fs[1].strength - 4.75e12) < 1.0 and absf(fs[1].agility - 3.8e12) < 1.0 and absf(fs[1].endurance - 7.13e12) < 1.0, "Nonato 4,75/3,8/7,13T")
 	checar_igual((fs[0].passive.locks as Dictionary).size(), 6, "Magno trava os 6 jeitos (passiva validada)")
 	checar(fs[1].passive.has("guard") and int(fs[1].passive.guard.rounds) == 2 and absf(float(fs[1].passive.guard.taken_mult) - 0.5) < 1e-9, "Nonato: guarda de 2 rounds x0,5")
@@ -347,7 +347,24 @@ func _teste_marco() -> void:
 	gs.tick(0.5)
 	gs.tick(0.5)
 	checar_igual(cont[0], 0, "uma vez só (nenhum marco novo nos quadros seguintes)")
+	# B5: a fala se perdeu (vaga ocupada descartou o gatilho): o gatilho é reenviado até a fala tocar
+	gs.escola.lines_seen.erase("cl_ginasio_rua9")
+	gs._gatilhos_quadro = []
+	var refeito := false
+	for _i in 130:
+		gs.tick(0.02)
+		refeito = refeito or gs.escola.lines_seen.has("cl_ginasio_rua9") or gs._gatilhos_quadro.size() > 0 or not gs._balao.is_empty()
+	checar(refeito, "B5: gatilho reenviado enquanto a fala não tocou")
 	_liberar(gs)
+	# B2: a prévia do Nonato diz os 2 rounds (e não "1º round")
+	var g2 := _novo("r10a_b2")
+	g2.permanente["black_cat"]["world"] = {W1: {"won": 1, "lost": 0, "first_win_campaign": 12, "challenge": true, "clues": 0}}
+	_capuz(g2)
+	g2.ronda_ir("world", W2)
+	_aproximar(g2)
+	var pv: Dictionary = g2.briga_previa()
+	checar(str(pv.opp_passive_hits_text) == "ATRAPALHA: " + g2.texto_ui("opp_passive_adv_brilho_jeito", "?") and not str(pv.opp_passive_hits_text).contains("1º"), "B2: prévia do Nonato = TODOS NOS 2 PRIMEIROS ROUNDS (%s)" % pv.opp_passive_hits_text)
+	_liberar(g2)
 	var f := _novo("r10a_marco_fechada", false)
 	f.tick(0.5)
 	checar(not f.marco("world_key_opened"), "chave fechada: sem marco")
@@ -377,6 +394,7 @@ func _teste_python_exato() -> void:
 	var casos: Array = cj.casos
 	var iguais := 0
 	var passivas := 0
+	var atributos := 0
 	var desafios := 0
 	var primeira := ""
 	var soma := 0.0
@@ -388,7 +406,9 @@ func _teste_python_exato() -> void:
 		var b: Dictionary = gs._mundo.com_pistas(gs._mundo.lutador(str(c.fighter)), n)
 		if _iguais(c.passive_used, b.passive):
 			passivas += 1
-		var adv: Array = [b.strength + n * 1.0e-3, b.agility, b.endurance, b.passive]
+		if absf(float(b.agility) - float(c.opp[1])) < 1.0 and absf(float(b.endurance) - float(c.opp[2])) < 1.0 and absf(float(b.strength) - float(c.opp[0])) < 1.0:
+			atributos += 1
+		var adv: Array = [c.opp[0], c.opp[1], c.opp[2], b.passive]
 		# as sementes do Python (random) não são as do Godot: a luta exata não se repete; vale a chance de 200 sementes (estatística)
 		var dif := absf(m.chance(c.player, adv, str(c.tactic), 200) - float(c.chance_200))
 		soma += dif
@@ -398,6 +418,7 @@ func _teste_python_exato() -> void:
 			primeira = "%s, %s, %d pistas, %s: %.2f" % [c.fighter, c.art, n, c.tactic, dif]
 	checar_igual(passivas, casos.size(), "T11: a passiva com pistas (GDScript) = a do simulador nos %d casos" % casos.size())
 	checar_igual(iguais, casos.size(), "T11: chance de cada caso a no máximo 15 pontos do simulador%s" % ["" if primeira == "" else " (1a falha: " + primeira + ")"])
+	checar_igual(atributos, casos.size(), "T11/B3: o vilão com as pistas (força, agilidade cortada, resistência) = o do simulador nos %d casos" % casos.size())
 	checar(casos.size() >= 300, "T11: pelo menos 300 casos (%d)" % casos.size())
 	checar(soma / casos.size() <= 0.04, "T11: chance de 200 sementes bate (média %.4f)" % [soma / casos.size()])
 	_liberar(gs)

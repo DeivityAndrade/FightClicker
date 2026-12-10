@@ -7,6 +7,8 @@ extends RefCounted
 
 var gs: EstadoJogo  # o GameState (autoload)
 var _mapa_manifest: Dictionary = {}
+var _quadros := 0  # contador do reenvio do gatilho da fala do Osmar (B5)
+const FALA_OSMAR := "cl_ginasio_rua9"
 
 
 func _init(g: EstadoJogo) -> void:
@@ -68,6 +70,9 @@ func com_pistas(f: Dictionary, n: int) -> Dictionary:
 	if n <= 0 or not (g.get("passive", {}) is Dictionary):
 		return g
 	var c: Dictionary = noite().clues
+	var corte := float(g.get("clue", {}).get("agility_cut", 0.0))  # B3: cada pista tira esta fração da AGILIDADE (a conta de `magno_agil` do simulador)
+	if corte > 0.0:
+		g["agility"] = maxf(0.0, float(f.agility) * (1.0 - corte * n))
 	var pv: Dictionary = g.passive
 	if pv.has("guard"):
 		pv.guard["taken_mult"] = minf(1.0, float(pv.guard.taken_mult) + n * float(c.guard_add))
@@ -477,7 +482,17 @@ func fala_album() -> Dictionary:
 # ---------------------------------------------------------------- marco e gatilho da fala do Osmar (cl_ginasio_rua9)
 ## Chamado todo quadro (barato): quando a chave abre pela 1ª vez grava o marco `world_key_opened` e dispara o gatilho dele.
 func checar_abertura() -> void:
-	if gs.ronda_ativa != "" or not gs.fim.is_empty() or not existe() or gs.marco("world_key_opened"):
+	if gs.ronda_ativa != "" or not gs.fim.is_empty() or not existe():
+		return
+	if gs.marco("world_key_opened"):
+		# B5: a vaga de fala pode estar ocupada quando a chave abre e descartar o gatilho. O marco já existe, então o gatilho é
+		# reenviado (a cada ~1 s) até a fala tocar (entrar em `lines_seen`). Nunca há mais de um na fila.
+		if gs.escola.lines_seen.has(FALA_OSMAR):
+			return
+		_quadros += 1
+		if _quadros >= 60 and aberta() and not gs._gatilhos_quadro.any(func(g: Dictionary) -> bool: return str(g.id) == "world_key_opened"):
+			_quadros = 0
+			gs.disparar_gatilho("world_key_opened")
 		return
 	if not aberta():
 		return

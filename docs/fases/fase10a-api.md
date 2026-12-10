@@ -74,3 +74,9 @@ O teste confere (a) a passiva com pistas, campo a campo, nos 378 casos; (b) a ch
 - **Magno:** tocar `night_w1_warn` 1 s antes de cada SUMIU!: `info.signal.tell_s` (1,0) e o evento `opp_block` (o instante do acerto que a trava segurou; o aviso é `t - tell_s`).
 - **Pontos do capuz** (`fase10a_pecas.json -> _layout`): `elite_hood_spot` (520,68) e `temple_hood_spot` (477,66) precisam entrar no manifest para `capuz_info().spot` deixar de ser `[]`.
 - **Registros de arte** (`tools/art/fase10a_viloes.json`, `fase10a_pecas.json`) ainda não estão no manifest: `arte(id)` devolve `entrance` vazio e ids por convenção (`portrait_<id>`) até lá.
+
+## Correções do QA e do B3 (lógica)
+- **B2:** a prévia de passiva só de guarda (sem travas) usa `opp_passive_<id>_jeito` quando existe: Nonato mostra "ATRAPALHA: TODOS NOS 2 PRIMEIROS ROUNDS". Passivas com travas e a Blindado não mudam.
+- **B5:** com o marco `world_key_opened` gravado e a fala `cl_ginasio_rua9` ainda fora de `lines_seen`, o gatilho é reenviado a cada ~60 quadros (nunca 2 na fila) até a fala tocar. A fala não se perde mais se a vaga estava ocupada.
+- **B3 (lógica):** `fighters[i].clue.agility_cut` (Magno 0,2): `chave_mundial_alvo(id)` / `com_pistas` devolve agilidade x (1 - corte x pistas), mínimo 0. Vale para prévia, luta, motivo e risco (todos usam `alvo`).
+- **Para o UI/UX (lençol e lista de sumiços):** não há getter novo: os momentos saem da luta já devolvida por `briga_lutar` (`info.events`: ataques dele, `dodge` do jogador, `opp_block`) e de `info.signal` (`tell_s`, `opening_trick`, `trick_every`, `dodge_is_vanish`) e `info.moment` (`when`, `sheet_s`, `sheet_s_short`). Se faltar algo, peça um getter.

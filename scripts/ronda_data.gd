@@ -340,6 +340,7 @@ func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
 				cl.append(str(x))
 			d["clue_lines"] = cl
 			d["moment"] = (item.moment as Dictionary).duplicate(true) if item.get("moment", null) is Dictionary else {}
+			d["clue"] = {"agility_cut": _quieto(item.clue, "agility_cut", 0.0, 0.0, 1.0)} if item.get("clue", null) is Dictionary else {}  # B3: pista tira agilidade
 			d["signal"] = (item.signal as Dictionary).duplicate(true) if item.get("signal", null) is Dictionary else {}
 		d["step"] = passo if passo > 0 else lutadores.size() + 1
 		vistos.append(str(d.id))
