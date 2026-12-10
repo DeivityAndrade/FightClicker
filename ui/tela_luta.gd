@@ -1330,8 +1330,6 @@ func _agendar_evento(e: Dictionary) -> void:
 		_bloqueio_ate = t - antes + 0.45
 	# O golpe sai `hit_frame / fps` antes: o contato cai exatamente em `t`.
 	_cue(t - antes, func() -> void: _tocar(quem, anim))
-	if _mn != null and alvo == 1 and bool(e.get("opp_block", false)):
-		_mn.avisar(t)  # 10a: a cartola do Magno treme 1 s antes do SUMIU!
 	if str(e.kind) == "takedown":
 		var fall_len := 0.0
 		var sf := UiTema.sprite(_nome(alvo, reacao))
@@ -1349,6 +1347,8 @@ func _agendar_evento(e: Dictionary) -> void:
 		_cue(t, func() -> void: _esquivou(e))
 	else:
 		_cue(t, func() -> void: _acertou(e))
+		if _mn != null and bool(e.get("truque_visual", false)):
+			_cue(t, func() -> void: _mn.truque())  # 10a B3: reaparece do outro lado (só a imagem)
 
 
 ## 8a1: a reação dele quando a passiva dele agiu: guarda fechada do James = block; golpe que a trava segurou (AGUENTOU!/NÃO CAIU/ESCAPOU!)

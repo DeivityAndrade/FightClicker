@@ -3,16 +3,16 @@
 		"elite_hood_spot": {
 			"anchor": "pivô = cabeça do prego (8,1)",
 			"click_rect": [
-				510,
-				67,
-				20,
-				24
+				362,
+				66,
+				28,
+				36
 			],
 			"layer": "wall",
 			"location": "elite",
-			"note": "Fase 10a: capuz no COMPLEXO, só para a chave mundial. Parede de concreto entre o recorte do vulto (482..504) e a vitrine de cinturões (x >= 534), abaixo do PICO AZUL. Juntar a hood.spot_by_location ao ligar.",
+			"note": "Fase 10a (QA B1): capuz no COMPLEXO, so para a chave mundial. Parede de concreto abaixo do letreiro PICO AZUL, entre o espelho e a vitrine de cinturoes (livre do painel da direita, que comeca em x=508). Escala 1,5 para ler bem.",
 			"point": [
-				520,
+				364,
 				68
 			],
 			"size": [
@@ -20,29 +20,31 @@
 				22
 			],
 			"sprite": "hood_on_nail_gym",
-			"z": -44
+			"z": -44,
+			"scale": 1.5
 		},
 		"temple_hood_spot": {
 			"anchor": "pivô = cabeça do prego (8,1)",
 			"click_rect": [
-				467,
-				65,
-				20,
-				24
+				460,
+				102,
+				28,
+				36
 			],
 			"layer": "wall",
 			"location": "temple",
-			"note": "Fase 10a: capuz no TEMPLO, só para a chave mundial. Pilar de pedra da direita do portal, acima do recorte (459,112) e abaixo das bandeirolas. Como o templo é a céu aberto, o capuz no prego do pilar é o mesmo sinal da cidade.",
+			"note": "Fase 10a (QA): capuz no TEMPLO, so para a chave mundial. Pilar de pedra da direita do portal, abaixo do recorte azul. Escala 1,5 para ler bem.",
 			"point": [
-				477,
-				66
+				462,
+				104
 			],
 			"size": [
 				16,
 				22
 			],
 			"sprite": "hood_on_nail_gym",
-			"z": -44
+			"z": -44,
+			"scale": 1.5
 		}
 	},
 	"adv_brilho": {

@@ -33,6 +33,9 @@ var _ginasio := false
 # lençol
 var _lencol: AnimSprite
 var _lencol_id := 0
+var _sheet_ini := 0.0  # o lençol começa quando o letreiro acaba (relógio da entrada)
+var _sheet_dur := 0.0
+var _sheet_ok := false
 
 
 func _init(tela) -> void:
@@ -148,6 +151,13 @@ func entrada(dados: Dictionary) -> bool:
 		_bulbo.z_index = -98
 		_bulbo.visible = false
 		t._mundo.add_child(_bulbo)
+	_sheet_dur = 0.0
+	_sheet_ok = false
+	if lutador == "night_w1" and str(momento.get("when", "")) == "entrance" and not UiTema.sprite("fx_world_sheet").is_empty():
+		# B3: o lençol é a entrada do Magno (relógio parado): depois do letreiro, 1 s (0,6 s se já foi vencido); o clique pula
+		_sheet_dur = float(momento.get("sheet_s_short" if bool(t._bandido_conhecido()) else "sheet_s", 1.0))
+		_sheet_ini = _dur
+		_dur = _sheet_ini + _sheet_dur + 0.65
 	t._mostrar_pular(true)
 	return true
 
@@ -180,6 +190,9 @@ func passo(delta: float) -> void:
 			_bulbo.parar(1)
 		elif _bulbo != null:
 			_bulbo.visible = false
+	if _sheet_dur > 0.0 and not _sheet_ok and tt >= _sheet_ini:
+		_sheet_ok = true
+		_lencol_comeca(_sheet_dur, true)
 	if tt >= _dur:
 		terminar()
 
@@ -192,6 +205,11 @@ func terminar() -> void:
 	t._esconder_banner()
 	t._banner_sub.visible = false
 	t._mostrar_pular(false)
+	_lencol_id += 1  # pulou no meio do lençol: apaga ele e devolve a arena
+	if _lencol != null and is_instance_valid(_lencol):
+		_lencol.visible = false
+	if _camadas != "" and not _ginasio:
+		camadas("")
 	if _ginasio:
 		camadas("")
 		t._flash_tela(0.3)
@@ -209,34 +227,85 @@ func terminar() -> void:
 
 
 # ---------------------------------------------------------------- Magno: aviso e lençol
-## A cartola treme `tell_s` antes de um SUMIU! (o golpe que a trava segurou cai em `t_golpe`).
-func avisar(t_golpe: float) -> void:
-	if lutador != "night_w1" or not t._existe_anim(1, "warn"):
-		return
-	var tell := float(t.luta.get("signal", {}).get("tell_s", 1.0))
-	t._cue(t_golpe - tell, func() -> void:
-		if str(t._l[1].estado) in ["ko", "preso"] or t._mm_ativo:
-			return
-		var spr: AnimSprite = t._l[1].spr
-		spr.definir(t._nome(1, "warn"))
-		spr.tocar(range(spr.hframes), float(UiTema.sprite(spr.nome_sprite).get("fps", 8.0)), true))
-
-
-## O momento do Magno: na virada do 1º round o lençol cobre o ringue por `sheet_s` e a arena muda de lugar (só visual).
+## B3: a lista de SUMIÇOS do Magno, montada dos eventos da luta (só visual: o resultado é o de sempre). Entram: o 1º ataque dele, 1 a cada
+## `trick_every` ataques (truque de ritmo), toda esquiva dele e toda vez que a trava segura um golpe. A cartola treme `tell_s` antes de cada um
+## (se cai antes de 1 s, o tremor começa já no começo da luta). Truque de ritmo a menos de 1,2 s de outro sumiço é pulado.
 func agendar() -> void:
-	if lutador != "night_w1" or str(momento.get("id", "")) != "sheet" or UiTema.sprite("fx_world_sheet").is_empty():
+	if lutador != "night_w1":
 		return
-	var res: Dictionary = t.luta.result
-	var fim_real := float(res.t_ko) if bool(res.ko) else float(res.t_end)
-	var quando := float(GameState.lutas.combate.round_length)
-	if quando >= fim_real - 1.5:
-		return  # a luta acaba antes: ninguém perde nada
-	var dur := float(momento.get("sheet_s", 1.0))
-	t._cue(quando, func() -> void: _lencol_comeca(dur))
+	var sg: Dictionary = t.luta.get("signal", {}) if t.luta.get("signal", {}) is Dictionary else {}
+	var cada := maxi(int(sg.get("trick_every", 3)), 1)
+	var abre := bool(sg.get("opening_trick", true))
+	var esquiva := bool(sg.get("dodge_is_vanish", true))
+	var fixos: Array = []  # [t, tipo]
+	var ritmo: Array = []  # [t, evento]
+	var n := 0
+	for e in t.luta.events:
+		var eh_esq: bool = str(e.get("type", "")) == "dodge" or str(e.get("kind", "")) == "dodge"
+		if eh_esq:
+			if int(e.target) == 1 and esquiva:
+				fixos.append([float(e.t), "dodge"])
+		elif int(e.who) == 1 and not bool(e.get("blocked", false)):
+			if (n == 0 and abre) or (n > 0 and n % cada == 0):
+				ritmo.append([float(e.t), e])
+			n += 1
+		elif int(e.target) == 1 and bool(e.get("opp_block", false)):
+			fixos.append([float(e.t), "block"])
+	var aceitos: Array = []
+	for f in fixos:
+		aceitos.append(float(f[0]))
+	for r in ritmo:
+		var perto := false
+		for x in aceitos:
+			if absf(float(r[0]) - float(x)) < 1.2:
+				perto = true
+		if perto:
+			continue
+		aceitos.append(float(r[0]))
+		(r[1] as Dictionary)["truque_visual"] = true
+		_sumico(float(r[0]), "ritmo")
+	for f in fixos:
+		_sumico(float(f[0]), str(f[1]))
 
 
-func _lencol_comeca(dur: float) -> void:
-	if t._outro != 0 or t._pre != "":
+func _sumico(t_s: float, tipo: String) -> void:
+	var tell := float(t.luta.get("signal", {}).get("tell_s", 1.0))
+	if t._existe_anim(1, "warn"):
+		t._cue(maxf(t_s - tell, 0.0), func() -> void:
+			if str(t._l[1].estado) in ["ko", "preso"] or t._mm_ativo or t._outro != 0:
+				return
+			var spr: AnimSprite = t._l[1].spr
+			spr.definir(t._nome(1, "warn"))
+			spr.tocar(range(spr.hframes), float(UiTema.sprite(spr.nome_sprite).get("fps", 8.0)), true))
+		t._cue(t_s + 0.08, func() -> void:  # o tremor acaba com o sumiço (o golpe seguinte já trocou a pose; aqui só tira o que sobrou)
+			var spr2: AnimSprite = t._l[1].spr
+			if str(spr2.nome_sprite).ends_with("_warn") and str(t._l[1].estado) == "idle":
+				t._repouso(1))
+	if tipo != "block":  # a trava já mostra o SUMIU! pelo golpe; esquiva e truque de ritmo mostram aqui
+		t._cue(t_s, func() -> void:
+			if t._outro == 0 and str(t._l[1].estado) != "ko":
+				sinal("block")
+				t._flash_tela(0.12))
+
+
+## O golpe do truque (só imagem): ele reaparece do outro lado do jogador por 0,25 s.
+func truque() -> void:
+	var spr: AnimSprite = t._l[1].spr
+	if spr == null or not is_instance_valid(spr) or t._outro != 0 or str(t._l[1].estado) == "ko":
+		return
+	var px: float = (t._l[0].base as Vector2).x
+	var x0 := spr.position.x
+	var s0 := spr.scale.x
+	spr.position.x = 2.0 * px - x0
+	spr.scale.x = -s0
+	t._apos(0.25, func() -> void:
+		if is_instance_valid(spr):
+			spr.position.x = x0
+			spr.scale.x = s0)
+
+
+func _lencol_comeca(dur: float, na_entrada: bool = false) -> void:
+	if t._outro != 0 or (t._pre != "" and not na_entrada):
 		return
 	_lencol_id += 1
 	var id := _lencol_id

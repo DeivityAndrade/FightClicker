@@ -1251,9 +1251,9 @@
 	"night_w1_witness": "\"O COELHO NÃO PISCOU. O MÁGICO, SIM. O VULTO ESPEROU.\" - VENDEDOR DE ESPETINHO",
 	"night_w1_clipping": "MÁGICO DA PONTE FICA SEM TRUQUE",
 	"night_w1_clue": "tem um coelho sentado\nna beira. sem convite.",
-	"night_w1_clue_1": "a cartola treme\nantes de sumir.",
-	"night_w1_clue_2": "o coelho cruza os braços\nquando ele vai sumir.",
-	"night_w1_clue_effect": "A CARTOLA TREME ANTES",
+	"night_w1_clue_1": "ele sumiu mais devagar.\no coelho reparou.",
+	"night_w1_clue_2": "ele tá cansado de sumir.\ndá pra pegar.",
+	"night_w1_clue_effect": "ELE FICA MAIS LENTO",
 	"night_w2_name": "NONATO FERRAZ",
 	"night_w2_nick": "O CAMPEÃO DE 1961",
 	"night_w2_anon": "O VELHO DE LUVA DE TIRA",
@@ -1418,5 +1418,6 @@
 	"hideout_kind_world": "CHAVE",
 	"album_count": "PÁGINAS: {a} DE {b}",
 	"album_page_n": "{a}/{b}",
+	"world_closed_card": "CHAVE COMPLETA. OS DOIS CAÍRAM",
 	"world_city_card": "SÓ NA CIDADE"
 }

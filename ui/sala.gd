@@ -2152,6 +2152,7 @@ func _atualizar_capuz() -> void:
 		return
 	_capuz.definir(nome)
 	_capuz.position = Vector2(float(spot[0]), float(spot[1]))
+	_capuz.scale = Vector2.ONE * float(info_c.get("scale", 1.0)) if info_c is Dictionary else Vector2.ONE  # 10a: o capuz do complexo e do templo é maior para ler
 	var info = UiTema.manifest().get("layout", {}).get(str(c.get("spot_name", "")) + "_info", {})
 	var cr: Array = info.get("click_rect", [spot[0] - 10, spot[1] - 1, 20, 24]) if info is Dictionary else [spot[0] - 10, spot[1] - 1, 20, 24]
 	_capuz_rect = Rect2(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3]))

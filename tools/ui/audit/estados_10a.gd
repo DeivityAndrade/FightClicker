@@ -142,6 +142,11 @@ func _capuzes() -> void:
 		var cap = _sala()._capuz
 		au._exigir(cap != null and cap.visible, q[0], "o capuz está desenhado no prego")
 		if cap != null:
+			var painel_x := 508.0  # PainelLoja.X_ABERTO: o prego (e a área de clique) não pode ficar atrás da loja
+			var area: Rect2 = _sala()._capuz_rect
+			au._exigir(area.end.x < painel_x and Rect2(0, 0, 640, 360).encloses(area), q[0], "a área de clique do capuz fica livre do painel da loja (%s)" % str(area))
+			au._exigir(Rect2(cap.position, Vector2(16, 22) * cap.scale).end.x < painel_x, q[0], "o capuz desenhado não cruza o painel (%s, escala %s)" % [str(cap.position), str(cap.scale)])
+			au._exigir(cap.scale.x >= 1.5, q[0], "o capuz é grande o bastante para ler")
 			au._exigir(str(cap.nome_sprite) == "hood_on_nail_gym", q[0], "o sprite do capuz é o da parede (%s)" % str(cap.nome_sprite))
 		await au._ver(q[0])
 		_fim()
@@ -211,6 +216,7 @@ func _esconderijos() -> void:
 		if jf != null:
 			jf._ir_pagina("mundo")
 			await au._esperar(0.4)
+		au._exigir(jf != null and jf._pagina.find_children("*", "Button", true, false).filter(func(b): return b.text == "IR").is_empty(), "f10a_esc_fechada", "chave completa: nada de botão IR cinza")
 		_conferir_janela(jf, "f10a_esc_fechada")
 		await au._ver("f10a_esc_fechada")
 		_fim()
@@ -398,7 +404,7 @@ func _noites() -> void:
 		au._exigir(_capuz(), "f10a_entrada_w1", "o capuz fica clicável")
 		var forcado := [-1.0]
 		var tl = await _lutar(W1, "f10a_entrada_w1", {"strength": 7.0e10, "agility": 7.0e10, "endurance": 7.0e10}, func(info: Dictionary) -> void:
-			forcado[0] = _forcar_sumiu(info, 2.6))
+			forcado[0] = 1.0)
 		await au._esperar(0.3)
 		au._exigir(tl._mundo_noite and tl._mn != null, "f10a_entrada_w1", "a luta é a da chave mundial")
 		au._exigir(tl._arena_pre == "arena_noite_mundial", "f10a_entrada_w1", "a arena é o terraço do shopping (%s)" % tl._arena_pre)
@@ -408,9 +414,18 @@ func _noites() -> void:
 			au._exigir(tl._mn._coelho.position.is_equal_approx(Vector2(590, 336)), "f10a_entrada_w1", "o coelho está no lugar de coelho_seat (%s)" % str(tl._mn._coelho.position))
 		au._exigir(tl._banner.visible, "f10a_entrada_w1", "o letreiro de entrada está na tela")
 		await au._ver("f10a_entrada_w1")
+		if au._quer("f10a_luta_w1_lencol"):
+			# B3: o lençol é a entrada do Magno (relógio parado): depois do letreiro cobre o ringue e a arena muda de lugar
+			var ok2: bool = await _esperar_ate(func() -> bool: return tl._mn._lencol != null and tl._mn._lencol.visible and tl._mn._lencol.frame == 1, 6.0)
+			au._exigir(ok2, "f10a_luta_w1_lencol", "o lençol cobre o ringue (quadro 1) durante a entrada")
+			au._exigir(ok2 and tl._mn._camadas == "arena_ringue" and tl._pre == "mundo", "f10a_luta_w1_lencol", "a arena mudou de lugar com o relógio parado (%s, pre %s)" % [tl._mn._camadas, tl._pre])
+			await au._ver("f10a_luta_w1_lencol")
+			var ok3: bool = await _esperar_ate(func() -> bool: return tl._pre == "", 6.0)
+			au._exigir(ok3 and tl._mn._camadas == "", "f10a_luta_w1_lencol", "a entrada acaba, o lençol some e a arena volta para o terraço")
 		# o clique pula a entrada
-		tl._clique_geral()
-		au._exigir(tl._pre == "" and tl._mn._ov == null, "f10a_entrada_w1", "o clique pula a entrada")
+		if tl._pre == "mundo":
+			tl._clique_geral()
+		au._exigir(tl._pre == "" and tl._mn._camadas == "", "f10a_entrada_w1", "o clique pula a entrada (e o lençol)")
 		await au._esperar(0.3)
 		if au._quer("f10a_luta_w1_coelho"):
 			await au._esperar(1.5)
@@ -419,16 +434,6 @@ func _noites() -> void:
 			var ok: bool = await _esperar_ate(func() -> bool: return str(tl._l[1].spr.nome_sprite) == "night_w1_warn", 15.0)
 			au._exigir(ok, "f10a_luta_w1_aviso", "a cartola treme (night_w1_warn) antes do SUMIU!")
 			await au._ver("f10a_luta_w1_aviso")
-		if au._quer("f10a_luta_w1_lencol"):
-			au.gs.set_process(false)
-			tl._mn._lencol_comeca(1.2)  # a virada do 1º round é longe: o momento é chamado direto
-			var ok2: bool = await _esperar_ate(func() -> bool: return tl._mn._lencol != null and tl._mn._lencol.visible and tl._mn._lencol.frame == 1, 3.0)
-			au._exigir(ok2, "f10a_luta_w1_lencol", "o lençol cobre o ringue (quadro 1)")
-			if ok2:
-				au._exigir(tl._mn._camadas == "arena_ringue", "f10a_luta_w1_lencol", "a arena mudou de lugar enquanto o lençol cobre (%s)" % tl._mn._camadas)
-			await au._ver("f10a_luta_w1_lencol")
-			var ok3: bool = await _esperar_ate(func() -> bool: return tl._mn._lencol == null or not tl._mn._lencol.visible, 5.0)
-			au._exigir(ok3 and tl._mn._camadas == "", "f10a_luta_w1_lencol", "o lençol some e a arena volta para o terraço")
 		_fim()
 	if _quer(["f10a_entrada_w2_luzes", "f10a_entrada_w2_aplauso", "f10a_luta_w2_brilho", "f10a_luta_w2_apagou"]):
 		_montar("temple", {W1: _ficha(1, 0, 14, true)})

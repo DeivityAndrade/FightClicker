@@ -83,7 +83,7 @@ def main():
         LY[nome] = list(d["point"])
         LY[nome + "_info"] = {"location": d["location"], "sprite": d["sprite"], "anchor": d["anchor"], "size": inteiro(d["size"]),
                               "layer": d["layer"], "z": d["z"], "frames": {"idle": 0, "hover": 1}, "object_text": "hood_hover",
-                              "click_rect": inteiro(d["click_rect"]),
+                              "click_rect": inteiro(d["click_rect"]), "scale": d.get("scale", 1.0),
                               "when": "GameState.capuz_visivel() != '' (so com a chave mundial aberta e algo a fazer)", "_nota": d["note"]}
     out = json.dumps(m, indent="\t", ensure_ascii=False).replace("\n", "\r\n") + "\r\n"
     if out == raw:

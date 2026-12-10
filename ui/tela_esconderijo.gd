@@ -800,6 +800,9 @@ func _cartao_mundo_trancado(c: Dictionary, y: float) -> float:
 		UiTema.textura_rect(card, ic, x, 6.0)
 		x += 12.0
 	_txt(card, UiTema.txt("world_name", "CHAVE MUNDIAL").to_upper(), UiTema.G0, x, 8.0)
+	if bool(_d.get("world", {}).get("closed", false)):  # QA B4: chave feita, nada a fazer: sem aviso de lugar e sem IR cinza
+		_txt_quebra(card, UiTema.txt("world_closed_card", "CHAVE COMPLETA").to_upper(), UiTema.G0, 6.0, 23.0, 240.0)
+		return ALT_MUNDO_TRANC + 2.0
 	_cadeado(card, 6.0, 23.0)
 	_txt_quebra(card, str(c.get("missing_text", "")).to_upper(), UiTema.R1, 18.0, 23.0, 224.0)
 	_botao_ir(card, LARG_E - 6.0 - 40.0, 6.0, false, func() -> void: pass)
