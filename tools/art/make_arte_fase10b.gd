@@ -631,10 +631,17 @@ func sky_layer(moon_k: float, far_l: bool, real: bool) -> Image:
 
 ## O fundo da 10a continua do corrimão da arquibancada para baixo, pixel a pixel; no corredor da entrada dos artistas
 ## (onde era a cortina) o picadeiro, a serragem, o palquinho e a escadinha; as cabeceiras de madeira da arquibancada.
-func below_cut(img: Image) -> void:
+## cold = o luar frio da janela de lona ainda pintado na arquibancada (só enquanto a janela está no lugar);
+## warm_k = a luz quente da Lua Torta (do alto, à direita) caindo na arquibancada da direita e na serragem
+func below_cut(img: Image, cold := true, warm_k := 0.0) -> void:
+	var src: Image = ORIG if cold else orig_sem_luar()
 	for x in 640:
 		for y in range(cut_a(x), 360):
-			img.set_pixel(x, y, ORIG.get_pixel(x, y))
+			img.set_pixel(x, y, src.get_pixel(x, y))
+	if warm_k > 0.0:
+		var below := func(x: int, y: int) -> bool: return y >= cut_a(x) and y < CANVAS_TOP
+		beam(img, V(505, 120), V(456, 262), 10.0, 42.0, 0.42 * warm_k, below)
+		beam(img, V(505, 120), V(494, 250), 5.0, 24.0, 0.30 * warm_k, below)
 	for x in range(269, 372):
 		var yb := int(round(pic_back(x)))
 		for y in range(yb + 1, 243):
@@ -663,6 +670,50 @@ func below_cut(img: Image) -> void:
 		L.R(img, ex + 1, yt + 1, 2, 238 - yt, "br1")
 		P(img, ex + 1, yt + 1, "br2")
 
+## o _bg da 10a SEM o facho de luar da janela (c_beam_cold do gerador da 10a): dentro do facho, cada pixel que o luar
+## esfriou (b0/b1/g1) volta para a cor da madeira/sombra que a vizinhança fora do facho mostra
+var _ORIG_SL: Image
+func in_cold(x: int, y: int) -> bool:
+	var a := V(56, 158)
+	var b := V(150, 226)
+	var ax := b - a
+	var ln := ax.length()
+	var dir := ax / ln
+	var v := Vector2(x, y) - a
+	var t := v.dot(dir) / ln
+	if t < 0.0 or t > 1.0:
+		return false
+	return absf(v.dot(Vector2(-dir.y, dir.x))) / lerpf(10.0, 34.0, t) < 1.0
+
+func orig_sem_luar() -> Image:
+	if _ORIG_SL:
+		return _ORIG_SL
+	_ORIG_SL = ORIG.duplicate()
+	var back := {"b0": ["ink", "d1"], "b1": ["d2", "br0"], "g1": ["br1"]}
+	for y in range(150, 262):
+		for x in range(0, 200):
+			if not in_cold(x, y):
+				continue
+			var c: Color = ORIG.get_pixel(x, y)
+			for k in back:
+				if c == L.C[k]:
+					var opts: Array = back[k]
+					var best: String = opts[0]
+					var bn := -1
+					for o in opts:
+						var n := 0
+						for dy in range(-3, 4):
+							for dx in range(-6, 7):
+								var q: Color = ORIG.get_pixel(clampi(x + dx, 0, 639), clampi(y + dy, 0, 359))
+								if q == L.C[o]:
+									n += 1
+						if n > bn:
+							bn = n
+							best = o
+					_ORIG_SL.set_pixel(x, y, L.C[best])
+					break
+	return _ORIG_SL
+
 ## o que tem pé (mastros e o que está preso neles), desenhado só acima do corte. att = deslocamento da lona por coluna
 ## (Callable x -> d) enquanto ela ainda segura as amarras; inválido = a fase 2 (amarras arrebentadas).
 func rig_over(img: Image, moon_k: float, att := Callable(), placa := 0) -> void:
@@ -682,7 +733,7 @@ func rig_over(img: Image, moon_k: float, att := Callable(), placa := 0) -> void:
 
 func a_fase2_bg(moon_k: float, far_l: bool, real: bool, placa := 0) -> Image:
 	var img := sky_layer(moon_k, far_l, real)
-	below_cut(img)
+	below_cut(img, false, moon_k)
 	rig_over(img, moon_k, Callable(), placa)
 	return img
 
@@ -986,58 +1037,121 @@ func make_tent() -> void:
 			if c.a > 0.0:
 				TENT.set_pixel(x, y, c)
 
-## a lona deslocada d (por coluna) para cima: desenha só o que sobra acima do corrimão da arquibancada, com a bainha
-## pegando a luz dos holofotes de baixo; quanto mais alto, mais escuro (longe dos holofotes)
-func tent_draw(img: Image, dfun: Callable, dark: float) -> void:
-	for x in 640:
-		var d: int = int(dfun.call(x))
-		var tb := tent_bot(x)
-		var ye := mini(cut_a(x), tb - d)
-		for y in range(46, ye):
-			var sy := y + d
-			if sy >= tb:
+## A lona como TECIDO: ela é puxada para cima pelos pontos de amarra (as 4 cordas das roldanas, os 2 mastros e o meio,
+## onde a cortina está costurada). Entre dois pontos o pano fica para trás e faz BARRIGA (a bainha em festão); o vento
+## passa uma onda pelo pano (os gomos ondulam); perto de cada ponto o pano se junta em DOBRAS que sobem até ele; o lado
+## da barriga virado para os holofotes clareia e o outro escurece; quanto mais alto, mais longe da luz, mais escuro.
+const LIFT_PTS := [-60, 70, 150, 206, 320, 434, 490, 580, 700]
+
+func lift_col(D: float) -> Callable:
+	## quanto a coluna x subiu (sem a onda): a direita sobe primeiro (o lado da corda do coelho) + a barriga entre as amarras
+	return func(x: float) -> float:
+		if D <= 0.0:
+			return 0.0
+		var base := D * (0.78 + 0.44 * x / 640.0)
+		var S := minf(0.24 * D, 17.0)
+		var fe := 0.0
+		for i in LIFT_PTS.size() - 1:
+			var a: float = LIFT_PTS[i]
+			var b: float = LIFT_PTS[i + 1]
+			if x >= a and x < b:
+				fe = sin(PI * (x - a) / (b - a))
+				fe = fe * fe * (1.15 if (b - a) > 100 else 0.8)
 				break
+		return maxf(0.0, base - S * fe)
+
+func wave(D: float, x: float, y: float) -> float:
+	## a onda do vento correndo pelo pano (cresce enquanto ele sobe)
+	var A := minf(2.6, D / 14.0)
+	return A * sin(x * 0.045 + y * 0.10 - D * 0.23) + A * 0.5 * sin(x * 0.11 - y * 0.05 + D * 0.4)
+
+## desenha o pano; devolve a bainha (y da borda de baixo, por coluna; -1 = já sumiu)
+func tent_draw(img: Image, D: float) -> Array:
+	var dc := lift_col(D)
+	var dark := clampf((D - 30.0) / 220.0, 0.0, 0.45)
+	var hem := []
+	for x in 640:
+		var tb := tent_bot(x)
+		var cut := cut_a(x)
+		var d0: float = dc.call(float(x))
+		var sl: float = (dc.call(float(x + 2)) - dc.call(float(x - 2))) * 0.25
+		var yb := -1
+		for y in range(46, cut):
+			var dd := d0 + wave(D, x, y)
+			var sy := int(round(y + dd))
+			if sy >= tb:
+				yb = y
+				break
+			if sy < 46:
+				continue
 			var c := TENT.get_pixel(x, sy)
 			if c.a == 0.0:
 				continue
-			if dark > 0.0 and bayer(x, y) < dark:
+			# a barriga do pano: lado virado para a luz clareia, o outro escurece; a onda também faz luz e sombra
+			var s := sl + (wave(D, x + 1, y) - wave(D, x - 1, y)) * 0.35
+			if s > 0.45 and bayer(x, y) < minf(0.7, s - 0.2):
+				c = L.shade(c, 1)
+			elif s < -0.45 and bayer(x, y) < minf(0.7, -s - 0.2):
+				c = L.shade(c, -1)
+			if dark > 0.0 and bayer(x + 1, y) < dark:
 				c = L.shade(c, -1)
 			img.set_pixel(x, y, c)
-		# bainha: a borda de baixo do pano, com o cordão e a luz quente de baixo
-		var yb := tb - d
-		if yb - 1 >= 46 and yb - 1 < cut_a(x):
+		var hidden := yb == -1      # a bainha ainda está atrás da arquibancada
+		if hidden:
+			yb = cut
+		hem.append(yb)
+		# bainha: o cordão escuro e a luz quente que vem de baixo
+		if not hidden and yb > 47:
 			P(img, x, yb - 1, "ink")
-			if yb < cut_a(x):
-				P(img, x, yb, "ink" if x % 4 else "g0")
-		if yb - 2 >= 46 and yb - 2 < cut_a(x):
 			P(img, x, yb - 2, "y0" if (x % 6) < 3 else "br2")
-
-func lift_fun(D: float) -> Callable:
-	## a direita sobe primeiro (é o lado da corda do coelho) e o pano ondula
-	return func(x: int) -> float:
-		if D <= 0.0:
-			return 0.0
-		return maxf(0.0, D * (0.78 + 0.44 * x / 640.0) + 3.0 * sin(x * 0.03 + D * 0.07) * minf(1.0, D / 12.0))
+			if yb < cut:
+				P(img, x, yb, "ink" if x % 4 else "g0")
+	# dobras: o pano se junta em cada ponto de amarra (vincos escuros com o fio de luz ao lado, subindo até o ponto)
+	if D > 0.0:
+		for lp in LIFT_PTS:
+			if lp < 0 or lp > 639:
+				continue
+			var L_ := 8.0 + minf(0.24 * D, 17.0) * 1.6
+			for o in [-14, -8, -3, 3, 8, 14]:
+				var x0: int = clampi(lp + o, 0, 639)
+				if hem[x0] < 50:
+					continue
+				var p0 := V(x0, hem[x0] - 2)
+				var p1 := V(lp + o * 0.25, hem[x0] - 2 - L_ * (1.0 - absf(o) / 22.0))
+				var n := int(p0.distance_to(p1))
+				for i in n:
+					var q := p0.lerp(p1, float(i) / maxf(n, 1))
+					var qx := int(round(q.x))
+					var qy := int(round(q.y))
+					if qx < 0 or qx > 638 or qy < 46 or hem[qx] < 0 or qy >= hem[qx] - 2:
+						continue
+					if i % 5 == 4 and absi(o) > 10:
+						continue
+					shd(img, qx, qy, -1)
+					shd(img, qx + (1 if o < 0 else -1), qy, 1)
+	return hem
 
 ## a VIRADA: quadro 0 = o _bg da 10a pixel a pixel; 1..5 a lona sobe; 6 = o _bg da fase 2 com a Lua Torta APAGADA
 func lona_frame(D: float, k: int) -> Image:
 	var img := sky_layer(0.0, false, false)
-	below_cut(img)
-	var df := lift_fun(D)
-	tent_draw(img, df, clampf((D - 30.0) / 220.0, 0.0, 0.45))
+	# o luar da janela só cai na arquibancada enquanto a janela (que sobe com a lona) ainda está perto do lugar
+	below_cut(img, k <= 2, 0.0)
+	var dc := lift_col(D)
+	var hem := tent_draw(img, D)
+	var att := func(x: int) -> float: return dc.call(float(x))
 	# cordas da lona: das roldanas até a bainha (são elas que puxam o pano)
 	for q in [[206, 70], [206, 150], [434, 490], [434, 580]]:
 		var hx: int = q[1]
-		var hy := tent_bot(hx) - int(df.call(hx)) - 2
+		var hy: int = hem[hx] - 2
 		if hy > 56:
 			curve(img, [V(q[0], 52), V(hx, hy)], "cream", func(x, y): return y < cut_a(x))
-	rig_over(img, 0.0, df if k <= 3 else Callable())
+	rig_over(img, 0.0, att if k <= 3 else Callable())
 	# vento: riscos subindo no vão que abriu, e pedacinhos de serragem e bandeirola voando
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 55 + k
 	for i in 30 + k * 8:
 		var x := rng.randi_range(0, 639)
-		var top := maxi(48, tent_bot(x) - int(df.call(x)) + 3)
+		var top := maxi(48, int(hem[x]) + 3)
 		var bot := cut_a(x) - 4
 		if top >= bot:
 			continue
@@ -1060,7 +1174,7 @@ func make_lona_sobe() -> void:
 		check_hud(frames[i], "lona_sobe q%d" % i)
 	save_sheet("arena_noite_mundial_lona_sobe", "chave_mundial/arena_noite_mundial_lona_sobe.png", frames, 0.0,
 		{"pos": [0, 0], "anim": {"antes": [0], "sobe": [1, 2, 3, 4, 5, 6], "depois": [6]},
-		"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma."})
+		"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. O pano é tecido: as amarras puxam por pontos (as 4 cordas, os 2 mastros e o meio, onde a cortina está costurada), entre eles ele faz barriga (bainha em festão), o vento passa uma onda pelos gomos e perto de cada amarra o pano junta em dobras. O luar frio da janela na arquibancada some a partir do quadro 3 (a janela subiu com a lona). Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma."})
 
 # ================================================================== 2. A ARENA DA FASE 2 (o picadeiro sem a lona)
 var F2BG0: Image
@@ -1124,7 +1238,7 @@ func make_f2() -> void:
 		{"pos": [0, 0], "coelho_seat": {"chair_x0": COELHO_CHAIR_X, "floor_y": COELHO_FLOOR, "seat_top_y": COELHO_FLOOR - 11,
 			"rabbit_sprite": "night_w1_rabbit", "rabbit_pos": [COELHO_CHAIR_X + 8, COELHO_FLOOR],
 			"draw": "o mesmo lugar da 10a (a cadeira do meio continua no _bg): na derrota do vulto na fase 2 o coelho volta a sentar ali"},
-		"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho. Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe)."})
+		"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho; o luar frio da janela saiu da arquibancada (não há mais janela) e a luz quente da Lua Torta cai do alto à direita na arquibancada da direita (some junto com ela: está no recorte f2_lua_torta). Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe)."})
 	# a Lua Torta acendendo e apagando: recorte na posição exata (tudo que a luz dela muda: o céu, o halo, o mastro da
 	# direita, o caminhão)
 	var ks := [0.0, 0.3, 0.62, 1.0, 0.82]

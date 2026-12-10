@@ -17,7 +17,7 @@
 			360
 		],
 		"frames": 1,
-		"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho. Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe).",
+		"note": "Fase 10b: ARENA DA FASE 2 do Cornélio: o MESMO picadeiro do Circo Lua Torta, SEM A LONA. Do corrimão da arquibancada para baixo é o arena_noite_mundial_bg pixel a pixel (ringue, serragem, arquibancada, baús, as 3 cadeiras); no corredor da entrada, sem a cortina, o picadeiro e o palquinho; o luar frio da janela saiu da arquibancada (não há mais janela) e a luz quente da Lua Torta cai do alto à direita na arquibancada da direita (some junto com ela: está no recorte f2_lua_torta). Ficou o que tem pé: mastros com os estais até as estacas, treliça, bandeirolas do meio, trapézio, plataforma e escada, holofotes, a placa nas correntes; as cordas da lona arrebentadas nas roldanas e as bandeirolas das laterais caídas. Atrás: o terreno baldio com os trailers (o dos artistas no fim do corredor, porta aberta), o caminhão LUA TORTA, o viaduto, a cidade e a caixa-d'água; no céu a lona pequena indo embora e a LUA TORTA (papel e arame) no cacho de balões de lona, amarrada no gancho do caminhão, ACESA (é assim na luta). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); lona y 262..342, chão livre x 200..440, pés em y 318. Trocar as 4 camadas da 10a por estas no fim da virada (ver arena_noite_mundial_lona_sobe).",
 		"pivot": [
 			0,
 			0
@@ -123,8 +123,8 @@
 		},
 		"fps": 0.0,
 		"frame_size": [
-			177,
-			111
+			193,
+			213
 		],
 		"frames": 5,
 		"note": "Fase 10b: a LUA TORTA (a lua falsa: lanterna de papel e arame no cacho de balões) ACENDENDO e APAGANDO, com o halo no céu, a borda quente no mastro da direita e a luz no caminhão. Recorte na posição exata, logo acima do arena_noite_mundial_f2_bg (e de qualquer quadro 6 da lona_sobe) e abaixo do _crowd_back. 0 apagada (papel pardo), 1 o arame pega, 2 meio, 3 ACESA (= o f2_bg), 4 um pouco mais fraca (para piscar devagar na luta: anim pisca a 2 qps, opcional). Virada: acendendo a ~0,3 s por quadro (0,15 s no turn_s_short). Vitória do vulto: apagando (0,25 s por quadro), depois a lua de verdade (world_lua_real) sai da cartola e sobe até arena_noite_mundial_f2_lua_real.sky_pos, e aí entra o quadro 1 do f2_lua_real. Sem modulate.",
@@ -133,7 +133,7 @@
 			0
 		],
 		"pos": [
-			436,
+			420,
 			48
 		],
 		"rel": "chave_mundial/arena_noite_mundial_f2_lua_torta.png"
@@ -203,7 +203,7 @@
 			360
 		],
 		"frames": 7,
-		"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma.",
+		"note": "Fase 10b: a VIRADA do Cornélio (between.turn_s): A LONA INTEIRA SOBE. Usar NO LUGAR do _bg (como ginasio_rua9_lights), com o _crowd_back, o _crowd_front e o _ropes_side da 10a por cima. Quadro 0 = arena_noite_mundial_bg pixel a pixel; 1..5 = o pano (teto de gomos, sanefa, parede, janela, cortina da entrada) subindo inteiro, a direita primeiro, ondulando; a bainha pega a luz quente dos holofotes; as amarras e as bandeirolas das laterais sobem junto (1..3) e arrebentam (4..5); as cordas creme das roldanas puxam o pano; vento e pedacinhos voando no vão que abre. O pano é tecido: as amarras puxam por pontos (as 4 cordas, os 2 mastros e o meio, onde a cortina está costurada), entre eles ele faz barriga (bainha em festão), o vento passa uma onda pelos gomos e perto de cada amarra o pano junta em dobras. O luar frio da janela na arquibancada some a partir do quadro 3 (a janela subiu com a lona). Fica de pé o que tem pé: mastros, treliça, trapézio, plataforma, escada, holofotes, a placa nas correntes. Quadro 6 = arena_noite_mundial_f2_bg com a Lua Torta APAGADA (a lona pequena já indo embora no céu). Ritmo: turn_s 5,0 (1ª vez): o Magno sugado pela cartola (pose do Artista) ~1,5 s no quadro 0, depois 1..6 a 0,25 s cada, aí a Lua Torta acende (arena_noite_mundial_f2_lua_torta, anim acendendo) e no fim TROCAR as 4 camadas pelas arena_noite_mundial_f2_* (o quadro 6 é igual ao f2_bg com a lua apagada, então a troca não pula). turn_s_short 2,0: 0,1 s por quadro. A corda que o coelho puxa (da pata até a roldana da esquerda, 209,54) é da pose dele (Artista) ou uma linha creme da UI. Só tela: a luta é a mesma.",
 		"pivot": [
 			0,
 			0
