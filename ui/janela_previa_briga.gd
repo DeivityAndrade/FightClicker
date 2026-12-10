@@ -215,6 +215,7 @@ func _montar_fases(y: float) -> void:
 	if int(w) % 2 != 0:
 		w += 1.0
 	var chip := UiTema.nine_patch(painel, "c_chip", Rect2(X0, y, w, 13))
+	chip.set_meta("ui_fundo_escuro", true)
 	UiTema.rotulo_centrado(chip, UiTema.area_nove("c_chip", Vector2(w, 13)), texto, UiTema.CREAM)
 	_linha_fases = UiTema.rotulo(painel, "", UiTema.G3, X0, y + 3.0, X1 - X0, HORIZONTAL_ALIGNMENT_RIGHT)
 	UiTema.alinhar(_linha_fases, "right")
