@@ -1,4 +1,32 @@
 {
+	"adv_ja_vi": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10b: passiva adv_ja_vi (JÁ VI ISSO) do Cornélio 16x16: a carta do coelho (creme, moldura vermelha) com o OLHO aberto no meio e os risquinhos amarelos no canto. É também o ícone do sinal JÁ VI! [ROT world_ja_vi] na luta, como os outros adv_* (SUMIU!, ATRAVESSOU).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_ja_vi.png"
+	},
+	"adv_ja_vi_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10b: adv_ja_vi 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_ja_vi_9.png"
+	},
 	"arena_noite_mundial_f2_bg": {
 		"coelho_seat": {
 			"chair_x0": 582,

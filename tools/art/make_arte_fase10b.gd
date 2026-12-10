@@ -86,6 +86,7 @@ func _init() -> void:
 	make_comics()
 	make_menu()
 	make_style_icon()
+	make_passive_icon()
 	paleta_check()
 	if not NO_ASSETS:
 		var f := FileAccess.open(R + "tools/art/fase10b_pecas.json", FileAccess.WRITE)
@@ -1902,6 +1903,53 @@ func make_style_icon() -> void:
 	save_sheet("icon_style_world_lua_torta", "ui/icon_style_world_lua_torta.png", [o], 0.0,
 		{"note": "Fase 10b: estilo CAMISETA LUA TORTA (world_lua_torta, top_color): camiseta azul-noite com a lua torta amarela no peito, com o carimbo do gato (como os outros estilos da noite). A opção em disciples.json já troca a camiseta por b0/b1/y1 (o claro vira amarelo). A lua estampada NO LUTADOR seria uma camada nova do Artista de Personagens (não existe: hoje é só a troca de cor)."})
 
+# ================================================================== 8. PASSIVA adv_ja_vi (JÁ VI ISSO)
+func icon_ja_vi(sz: int) -> Image:
+	## a carta do coelho (creme, moldura vermelha) com o OLHO aberto no meio: ele já viu o seu golpe
+	var im: Image = L.blank(sz, sz)
+	if sz >= 16:
+		pmap(im, 0, 0, [
+			"...##########...",
+			"...#cccccccc#...",
+			"...#crrrrrrc#...",
+			"...#cr....rc#...",
+			"...#cr.kk.rc#...",
+			"...#ckwwwwkc#...",
+			"...#kwwbbwwk#...",
+			"...#kwbiibwk#...",
+			"...#kwbiibwk#...",
+			"...#kwwbbwwk#...",
+			"...#ckwwwwkc#...",
+			"...#cr.kk.rc#...",
+			"...#cr....rc#...",
+			"...#crrrrrrc#...",
+			"...#ggggggggg#..",
+			"...###########..",
+		], {"#": "ink", "c": "cream", "r": "r1", "k": "ink", "w": "white", "b": "b2", "i": "ink", ".": "cream", "g": "g3"})
+		# os 3 risquinhos de "já vi" no canto (o mesmo gesto da carta erguida)
+		for q in [[14, 1], [15, 3], [14, 5]]:
+			P(im, q[0], q[1], "y1")
+		P(im, 7, 7, "white")
+	else:
+		pmap(im, 0, 0, [
+			".#######.",
+			".#ccccc#.",
+			".#ckkkc#.",
+			".#kwbwk#.",
+			".#kbibk#.",
+			".#kwbwk#.",
+			".#ckkkc#.",
+			".#ggggg#.",
+			".#######.",
+		], {"#": "ink", "c": "cream", "k": "ink", "w": "white", "b": "b2", "i": "ink", "g": "g3"})
+		P(im, 8, 0, "y1")
+	return im
+
+func make_passive_icon() -> void:
+	save_sheet("adv_ja_vi", "ui/adv_ja_vi.png", [icon_ja_vi(16)], 0.0,
+		{"note": "Fase 10b: passiva adv_ja_vi (JÁ VI ISSO) do Cornélio 16x16: a carta do coelho (creme, moldura vermelha) com o OLHO aberto no meio e os risquinhos amarelos no canto. É também o ícone do sinal JÁ VI! [ROT world_ja_vi] na luta, como os outros adv_* (SUMIU!, ATRAVESSOU)."})
+	save_sheet("adv_ja_vi_9", "ui/adv_ja_vi_9.png", [icon_ja_vi(9)], 0.0, {"note": "Fase 10b: adv_ja_vi 9x9."})
+
 # ================================================================== PRANCHA
 func titulo(im: Image, s: String, x: int, y: int) -> void:
 	L.text(im, s, x, y, "y1", 2, "ink")
@@ -2012,6 +2060,9 @@ func prancha() -> void:
 	blit(im, F["comic_w3"][0], 420, y)
 	blit(im, F["comic_w3_rare"][0], 420 + 186, y)
 	blit(im, scaled(F["icon_style_world_lua_torta"][0], 4), 830, y)
+	sub(im, "PASSIVA adv_ja_vi (4X): 16 E 9", 830, y + 76)
+	blit(im, scaled(F["adv_ja_vi"][0], 4), 830, y + 88)
+	blit(im, scaled(F["adv_ja_vi_9"][0], 4), 910, y + 88)
 	y += 240
 	sub(im, "MARCO DO MENU: A PAREDE COM TODAS AS CAMADAS E A LUA TORTA (lua_torta)", 14, y)
 	sub(im, "EM 3X", X2, y)
