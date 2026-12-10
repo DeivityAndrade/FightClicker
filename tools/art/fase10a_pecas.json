@@ -1,0 +1,878 @@
+{
+	"_layout": {
+		"elite_hood_spot": {
+			"anchor": "pivô = cabeça do prego (8,1)",
+			"click_rect": [
+				362,
+				66,
+				28,
+				36
+			],
+			"layer": "wall",
+			"location": "elite",
+			"note": "Fase 10a (QA B1): capuz no COMPLEXO, so para a chave mundial. Parede de concreto abaixo do letreiro PICO AZUL, entre o espelho e a vitrine de cinturoes (livre do painel da direita, que comeca em x=508). Escala 1,5 para ler bem.",
+			"point": [
+				364,
+				68
+			],
+			"size": [
+				16,
+				22
+			],
+			"sprite": "hood_on_nail_gym",
+			"z": -44,
+			"scale": 1.5
+		},
+		"temple_hood_spot": {
+			"anchor": "pivô = cabeça do prego (8,1)",
+			"click_rect": [
+				460,
+				102,
+				28,
+				36
+			],
+			"layer": "wall",
+			"location": "temple",
+			"note": "Fase 10a (QA): capuz no TEMPLO, so para a chave mundial. Pilar de pedra da direita do portal, abaixo do recorte azul. Escala 1,5 para ler bem.",
+			"point": [
+				462,
+				104
+			],
+			"size": [
+				16,
+				22
+			],
+			"sprite": "hood_on_nail_gym",
+			"z": -44,
+			"scale": 1.5
+		}
+	},
+	"adv_brilho": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: passiva adv_brilho (BRILHO) 16x16: a luva de tira do Nonato translúcida, com o halo frio e o brilho. Sinal ATRAVESSOU [ROT world_atravessou].",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_brilho.png"
+	},
+	"adv_brilho_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: adv_brilho 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_brilho_9.png"
+	},
+	"adv_brilho_open": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: O BRILHO APAGOU [ROT world_brilho_apagou] 16x16: a mesma luva em couro sólido, sem halo (como adv_blindado_open).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_brilho_open.png"
+	},
+	"adv_brilho_open_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: adv_brilho_open 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_brilho_open_9.png"
+	},
+	"adv_sumico": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: passiva adv_sumico (SOME E VOLTA) 16x16: a cartola com a fumacinha. É também o ícone do sinal SUMIU! [ROT world_sumiu] na luta, como os outros adv_*.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_sumico.png"
+	},
+	"adv_sumico_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: adv_sumico 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_sumico_9.png"
+	},
+	"arena_ginasio_rua9_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10a: GINÁSIO DA RUA 9 com as 5 lâmpadas acesas (o fim do momento do Nonato e, se o Programador quiser, a arena da luta dele: prefixo arena_ginasio_rua9). Sem relógio. Mesmas camadas e posições das outras arenas (fight_layout): _bg em 0,0; _crowd_back em 0,180; _crowd_front em 0,312; _ropes_side em 0,196. Ringue na geometria de sempre (lona y 262..342, x 104..536), chão livre x 200..440, pés em y 318.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_bg.png"
+	},
+	"arena_ginasio_rua9_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10a: as CADEIRAS VAZIAS QUE APLAUDEM (23 cadeiras de madeira no degrau; quadro 0 e 1 alternam o assento que bate, com o estalinho; algumas fora do compasso). Tocar [0,1] como o público. Acesas (luz das 5 lâmpadas já aplicada).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_crowd_back.png"
+	},
+	"arena_ginasio_rua9_crowd_front": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10a: encostos da 1ª fila de cadeiras (de costas, perto da câmera), só nos cantos (x < 138 e x > 502). Quadro 1: duas pulam e a ponta do assento aparece.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_crowd_front.png"
+	},
+	"arena_ginasio_rua9_dark_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10a: o ginásio APAGADO (só a lua nas janelas altas): o começo do momento. Convenção _dark_ (igual à arena_mundial_dark): trocar as 4 camadas ao mesmo tempo, sem modulate.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_dark_bg.png"
+	},
+	"arena_ginasio_rua9_dark_crowd_back": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10a: as cadeiras paradas no escuro (assento abaixado), enquanto as luzes não acabaram de acender. Trocar pela acesa quando a 5ª lâmpada acender: aí elas 'aparecem em fileira' e começam a aplaudir.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_dark_crowd_back.png"
+	},
+	"arena_ginasio_rua9_dark_crowd_front": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10a: a 1ª fila no escuro (parada).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_dark_crowd_front.png"
+	},
+	"arena_ginasio_rua9_dark_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10a: as cordas no escuro.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_dark_ropes_side.png"
+	},
+	"arena_ginasio_rua9_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10a: cordas laterais encapadas e postes de madeira da frente com a almofada de couro, por cima dos lutadores (z 330), como nas outras arenas.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/arena_ginasio_rua9_ropes_side.png"
+	},
+	"arena_noite_mundial_bg": {
+		"coelho_seat": {
+			"chair_x0": 582,
+			"draw": "night_w1_rabbit (32x56, pivô 16,52, já com a cadeira) com o pivô em rabbit_pos, cobrindo a cadeira do meio; z entre o _bg e o _crowd_front (nada da arena passa na frente dele)",
+			"floor_y": 336,
+			"rabbit_pos": [
+				590,
+				336
+			],
+			"rabbit_sprite": "night_w1_rabbit",
+			"seat_top_y": 325
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10a: arena da CHAVE MUNDIAL, DENTRO DA LONA DO CIRCO LUA TORTA [ROT arena_noite_mundial_name], depois do espetáculo. Ringue montado no picadeiro de serragem (lona azul-noite com o globo dourado, saia de veludo com franja, postes listrados de circo, cordas creme). Teto de gomos vermelho/creme, sanefa, bandeirolas; 2 mastros com a treliça, trapézio parado, plataforma e escada de corda; holofotes quentes nos mastros; arquibancada de madeira em arco com pouca gente; janela de lona aberta com a lua (luar frio); entrada dos artistas com a cortina, a placa CIRCO LUA TORTA, o palquinho e a escadinha; baús, arcos, monociclo e o tambor de bicho. Na beira do ringue (direita, na serragem) as 3 cadeiras dobráveis; a do meio é o LUGAR DO COELHO. Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196). Lona y 262..342, chão livre x 200..440, pés em y 318.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_noite_mundial_bg.png"
+	},
+	"arena_noite_mundial_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10a: pouca gente de pé atrás do ringue, na serragem: GENTE DO CIRCO que ficou para ver (2 palhaços sem o show, o homem forte de regata listrada, a trapezista de capa) e GENTE DE LONGE (capuz, boné e mala de rodinha, bandeirinha de país inventado). Quadro 1: o palhaço acena, o forte levanta os braços, a trapezista ergue a mão, uns balançam. Recortado onde o ringue fica na frente.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_noite_mundial_crowd_back.png"
+	},
+	"arena_noite_mundial_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10a: na frente, à esquerda, o baú grande do circo com um baú menor e o CACHORRO DO CIRCO dormindo enrolado (gola de babado; quadro 1 respira e o z muda) e a escadinha de 3 degraus; à direita o tambor de bicho listrado. O canto da direita depois de x 552 é da fileira do coelho: nada passa na frente dele.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_noite_mundial_crowd_front.png"
+	},
+	"arena_noite_mundial_luzes": {
+		"anim": {
+			"pisca": [
+				0,
+				1
+			]
+		},
+		"fps": 3.0,
+		"frame_size": [
+			132,
+			122
+		],
+		"frames": 2,
+		"note": "Fase 10a (opcional): as LAMPADINHAS da placa e da moldura da entrada correndo (uma sim, uma não). Recorte na posição exata, logo acima do _bg e abaixo do _crowd_back; o quadro 0 é igual ao _bg, então sem ele nada quebra. Tocar em laço, 3 qps. Substitui o antigo _neon do terraço.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			254,
+			110
+		],
+		"rel": "chave_mundial/arena_noite_mundial_luzes.png"
+	},
+	"arena_noite_mundial_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10a: cordas creme laterais e os postes da frente listrados de circo com a bola dourada, por cima dos lutadores (z 330).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/arena_noite_mundial_ropes_side.png"
+	},
+	"arena_noite_mundial_swap": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10a: momento do Magno (moment.sheet, sheet_s 1,0), o número de mágica dele no próprio picadeiro: com o lençol cobrindo o ringue (fx_world_sheet quadro 1), trocar as 4 camadas da arena pelas do RINGUE DA LUA (arena_ringue_bg/_crowd_back/_crowd_front/_ropes_side, já existem), como se o truque levasse o ringue para outro lugar, e no quadro 2 voltar para as arena_noite_mundial_* (de volta ao circo). Sem arte nova.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ringue/arena_ringue_bg.png",
+		"reuse": true
+	},
+	"capivarao_bust": {
+		"anim": {
+			"bebendo": [
+				2
+			],
+			"costas": [
+				4
+			],
+			"normal": [
+				0
+			],
+			"pensando": [
+				3
+			],
+			"susto": [
+				1
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			64,
+			64
+		],
+		"frames": 5,
+		"note": "Fase 10a (v3): BUSTO DO CAPIVARÃO no canto do Esconderijo (64x64, fundo transparente; por cima de capivarao_bust_frame em +4,+4). Cabeça de espuma do mockup aprovado (ronda2a_capivarao_v2) em 3/4 olhando para a esquerda, com volume; boné de entregador amarelo, camisa listrada do Brejo F.C. molhada de suor, panfleto amarelo no bolso do peito. 0 normal (cabeça baixa, ombro caído), 1 susto (pula, o olho de verdade na fresta, boné voa), 2 bebendo (copo e canudo na fresta), 3 pensando (cabeça de lado, pata no queixo, balão), 4 de costas (zíper emperrado na nuca, número 10). Sugestão: normal parado; susto na 1ª fala (capi_first) e na derrota (capi_loss); bebendo no quadro vazio (capi_empty) e na vitória 2 (capi_win_2); pensando ao dar pista; costas quando sai (1 toque pula). Sem animação de luta.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/capivarao_bust.png"
+	},
+	"capivarao_bust_frame": {
+		"fps": 0.0,
+		"frame_size": [
+			72,
+			72
+		],
+		"frames": 1,
+		"note": "Fase 10a (v3): placa de cortiça de topo em arco com borda de madeira, halo de luz quente atrás da cabeça, a flâmula do Brejo F.C. presa na cortiça e a régua de madeira embaixo onde o busto apoia (72x72, cantos de cima transparentes; o busto vai em +4,+4). Opcional.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/capivarao_bust_frame.png"
+	},
+	"comic_page_missing": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10a: PÁGINA QUE FALTA (vilão ainda não vencido e as vagas da 10b/10c): moldura tracejada vazia com ??? [ROT comic_locked], sem dica do conteúdo.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_page_missing.png"
+	},
+	"comic_w1": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10a: página do MAGNO, 'O COELHO NA PLATEIA' (vendedor de espetinho). 1) o mágico rodando a capa; 2) a cartola tremendo, TREME TREME; 3) o COELHO grande demais, as orelhas furam a borda do quadro (o erro), o vulto é só uma sombra no canto com 'VULTO?', e o desenhista se desenhou com a barraquinha de espetinho. Canto de cima dobrado, mancha de café. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w1.png"
+	},
+	"comic_w1_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10a: VERSÃO RARA do Magno (desafio cumprido): canetinha fora da linha (capa roxa, coelho cinza, barraquinha vermelha), gravatinha no coelho, plateia de pontinhos, estrelas amarelas, SELO DOURADO DO GATO no canto. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w1_rare.png"
+	},
+	"comic_w2": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10a: página do NONATO, 'O GINÁSIO QUE NINGUÉM MOSTRA NO MAPA' (Dona Gilda). 1) as luzes do telhado acendendo, numeradas 1 2 3 4 (a 4ª ainda sem raio); 2) cadeiras vazias aplaudindo, PLÁ PLÁ; 3) ela desenhou o ginásio INTEIRO POR FORA (o erro), com RUA 9 e 1961 na fachada, a janelinha com os dois se cumprimentando e a seta AQUI!. Dobra no meio, canto de baixo dobrado. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w2.png"
+	},
+	"comic_w2_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10a: VERSÃO RARA do Nonato: canetinha (fachada, faixa, janelas amarelas, a 4ª luz acesa também, brilho frio na janelinha), bandeirinhas no telhado, SELO DOURADO DO GATO. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w2_rare.png"
+	},
+	"comic_world_cover": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"label_rect": [
+			27,
+			29,
+			130,
+			28
+		],
+		"note": "Fase 10a: CAPA DO ÁLBUM (comic.cover): pasta de papelão pardo, lombada com furos, elástico, cantoneiras, gato grande carimbado, globo carimbado torto, mancha de café. A etiqueta creme em label_rect fica EM BRANCO: a UI escreve comic_world_cover_title nela, texto escuro. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, o rabisco de assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_world_cover.png"
+	},
+	"fx_world_sheet": {
+		"anim": {
+			"cobre": [
+				0,
+				1
+			],
+			"levanta": [
+				2,
+				3
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			460,
+			176
+		],
+		"frames": 4,
+		"note": "Fase 10a: o LENÇOL do Magno (moment.sheet). Desenhar em pos (canto de cima à esquerda), acima dos lutadores e das cordas (z 340) e abaixo do HUD. Ritmo sugerido: 0 (0,15 s) -> 1 (1,0 s: aqui troca a arena, ver arena_noite_mundial_swap) -> 2 (0,15 s) -> 3 (0,2 s) -> some. O lençol que SAI DA CARTOLA na mão dele é da pose de momento do Artista; este é o pano grande. Mesma semente, mesmo resultado.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			90,
+			184
+		],
+		"rel": "chave_mundial/fx_world_sheet.png",
+		"z": 340
+	},
+	"ginasio_rua9_bulb": {
+		"anim": {
+			"apagada": [
+				0
+			],
+			"piscando": [
+				1,
+				0,
+				1
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			6
+		],
+		"frames": 2,
+		"note": "Fase 10a: a lâmpada que vai acender PISCANDO (9x6, canto de cima à esquerda nos spots, um por lâmpada, na ordem). Desenhar por cima do quadro atual de ginasio_rua9_lights e tirar quando o quadro seguinte entra.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ginasio_rua9_bulb.png",
+		"spots": [
+			[
+				68,
+				86
+			],
+			[
+				192,
+				86
+			],
+			[
+				316,
+				86
+			],
+			[
+				440,
+				86
+			],
+			[
+				564,
+				86
+			]
+		]
+	},
+	"ginasio_rua9_lights": {
+		"anim": {
+			"acendendo": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"apagado": [
+				0
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 6,
+		"note": "Fase 10a: as LUZES ACENDENDO UMA POR UMA, da esquerda para a direita. Quadro n = n lâmpadas acesas (0 = arena_ginasio_rua9_dark_bg, 5 = arena_ginasio_rua9_bg). Usar no lugar do _bg durante o momento (lights_1961: max_s 4,0 / short_s 2,0): ~0,5 s por lâmpada na 1ª vez, ~0,3 s depois; antes de cada uma, 0,15 s de ginasio_rua9_bulb quadro 1 (piscando) na posição dela. Só tela, a luta é a mesma.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ginasio_rua9_lights.png"
+	},
+	"icon_style_world_1961": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: estilo CALÇÃO 1961 (world_1961, shorts_color): creme antigo com a listra azul-marinho e o cós, com o carimbo do gato. Cor sugerida: cream/g3/white + listra b1.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_world_1961.png"
+	},
+	"icon_style_world_cartola": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: estilo FAIXA CARTOLA (world_cartola, headband_color): faixa roxa com a estrela, com o carimbo do gato (como os estilos do Ringue). Cor sugerida da opção: rampa p0/p1/p2 + estrela y1.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_world_cartola.png"
+	},
+	"icon_world_album": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: botão/objeto do ÁLBUM no Esconderijo (ao lado do Dossiê), 16x16: pasta parda com o gato preto e o elástico (a mesma capa do comic_world_cover).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_album.png"
+	},
+	"icon_world_album_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: álbum 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_album_9.png"
+	},
+	"icon_world_clue": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: PISTA DO CAPIVARÃO 16x16: o panfleto dobrado (ele faz bico de entregador) com o carimbinho da cabeça de capivara. Na prévia 'PISTA DO CAPIVARÃO: n/2' desenhar 2 vagas: icon_world_clue para cada pista ganha e icon_world_clue_empty para a que falta.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_clue.png"
+	},
+	"icon_world_clue_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: pista 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_clue_9.png"
+	},
+	"icon_world_clue_empty": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: vaga de pista ainda não ganha (tracejado cinza), 16x16.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_clue_empty.png"
+	},
+	"icon_world_clue_empty_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: vaga de pista 9x9.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_clue_empty_9.png"
+	},
+	"icon_world_key": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10a: ícone da CHAVE MUNDIAL 16x16 (o globo com as orelhas do gato preto): cartão da noite no Esconderijo, prévia, Dossiê (bloco CHAVE MUNDIAL).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_key.png"
+	},
+	"icon_world_key_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10a: o mesmo em 9x9 (linhas de texto, dica 'SÓ NO COMPLEXO E NO TEMPLO').",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_world_key_9.png"
+	},
+	"ui_world_atual_1": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"note": "Fase 10a: destaque do DEGRAU ATUAL 1 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ui_world_atual_1.png"
+	},
+	"ui_world_atual_2": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"note": "Fase 10a: destaque do DEGRAU ATUAL 2 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ui_world_atual_2.png"
+	},
+	"ui_world_atual_3": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"note": "Fase 10a: destaque do DEGRAU ATUAL 3 (moldura dourada, nome amarelo e o brilhinho), por cima da ui_world_bracket em 0,0 (como ui_ringue_atual_n).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ui_world_atual_3.png"
+	},
+	"ui_world_bracket": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"name_plate": [
+			-17,
+			39,
+			70,
+			11
+		],
+		"note": "Fase 10a: a CHAVE MUNDIAL de 3 degraus (o mesmo desenho e as mesmas vagas da ui_ringue_bracket, em azul-noite com o globo de orelhas). Vaga 36x36 (retrato 32x32 em +2,+2), plaquinha do nome 70x11 embaixo (a UI escreve). Vencido = ui_ringue_slot_won por cima (em vaga - (6,0)); trancado = ui_ringue_slot_lock; o ??? do chefe (10b) = ui_world_slot_mystery.",
+		"pivot": [
+			0,
+			0
+		],
+		"portrait_offset": [
+			2,
+			2
+		],
+		"rel": "chave_mundial/ui_world_bracket.png",
+		"slot_size": [
+			36,
+			36
+		],
+		"slots": [
+			[
+				22,
+				98
+			],
+			[
+				132,
+				62
+			],
+			[
+				242,
+				26
+			]
+		]
+	},
+	"ui_world_slot_mystery": {
+		"fps": 0.0,
+		"frame_size": [
+			32,
+			32
+		],
+		"frames": 1,
+		"note": "Fase 10a: vaga do degrau 3 escondida (night_w3, o chefe da 10b): silhueta com ??? e, no céu, a luz que não é de poste (a pista capi_boss_clue). 32x32, em vaga + (2,2).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/ui_world_slot_mystery.png"
+	}
+}

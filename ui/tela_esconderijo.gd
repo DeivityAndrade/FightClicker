@@ -12,6 +12,7 @@ extends JanelaBase
 signal ir_pedido(noite: String, bandido: String)
 signal voltar_pedido
 signal ficha_pedida(bandido: String)
+signal album_pedido
 
 const COL_E := 12.0
 const LARG_E := 296.0
@@ -39,7 +40,9 @@ var _d: Dictionary = {}
 var _compacto := false  # o chefe está no quadro: cartões mais baixos e respiro de 2 px
 var _pagina: Control  # 8b3: o conteúdo da página ativa (BECO ou RINGUE DA LUA); a troca de aba refaz tudo aqui
 var _aba := "beco"
-var _abas: Dictionary = {}  # "beco" | "ringue" -> botão da aba
+var _abas: Dictionary = {}  # "beco" | "ringue" | "mundo" -> botão da aba
+var _fala_label: Label  # 10a: a fala do Capivarão (escreve letra a letra; o clique termina)
+var _fala_tween: Tween
 
 
 func abrir_com(dados: Dictionary = {}) -> void:
@@ -58,6 +61,8 @@ func abrir_com(dados: Dictionary = {}) -> void:
 	_montar_abas()
 	var rg: Dictionary = _d.get("ringue", {})
 	_aba = "ringue" if bool(rg.get("open", false)) else "beco"
+	if bool(_d.get("world", {}).get("mode", false)) and _abas.has("mundo"):
+		_aba = "mundo"  # 10a: o capuz do complexo/templo abre direto na chave mundial
 	_montar_pagina()
 	var b := botao_texto(Rect2(260, 318, 120, 22), UiTema.txt("hideout_back", "VOLTAR"))
 	b.pressed.connect(func() -> void: voltar_pedido.emit())
@@ -65,17 +70,30 @@ func abrir_com(dados: Dictionary = {}) -> void:
 
 
 ## 8b3: com o Ringue à vista (o Apagão já abriu) o Esconderijo ganha 2 abas no alto: BECO (a tela de sempre) e RINGUE DA LUA.
+func _texto_aba(k: String) -> String:
+	match k:
+		"ringue":
+			return UiTema.txt("hideout_tab_ringue", "RINGUE")
+		"mundo":
+			return UiTema.txt("hideout_tab_world", "MUNDIAL")
+	return UiTema.txt("hideout_tab_alley", "BECO")
+
+
 func _montar_abas() -> void:
-	if not bool(_d.get("ringue", {}).get("visible", false)):
+	var mundo_visivel := bool(_d.get("world", {}).get("visible", false))
+	if not bool(_d.get("ringue", {}).get("visible", false)) and not mundo_visivel:
 		return
 	var x := 12.0
-	var w := 0.0  # as 2 abas têm a mesma largura (a do texto mais comprido)
-	for t in [UiTema.txt("hideout_tab_alley", "BECO"), UiTema.txt("ringue_name", "RINGUE DA LUA")]:
-		w = maxf(w, roundf(UiTema.largura_visivel(t)) + 20.0)
+	var w := 0.0  # as abas têm a mesma largura (a do texto mais comprido)
+	var ids: Array = ["beco", "ringue"]
+	if mundo_visivel:
+		ids.append("mundo")  # 10a: a 3ª aba, a chave mundial
+	for k in ids:
+		w = maxf(w, roundf(UiTema.largura_visivel(_texto_aba(k))) + 20.0)
 	if int(w) % 2 != 0:
 		w += 1.0
-	for k in ["beco", "ringue"]:
-		var texto := UiTema.txt("hideout_tab_alley", "BECO") if k == "beco" else UiTema.txt("ringue_name", "RINGUE DA LUA")
+	for k in ids:
+		var texto := _texto_aba(k)
 		var b := UiTema.botao(painel, Rect2(x, 4, w, 20), "c_btn_normal")
 		UiTema.botao_conteudo(b, texto, UiTema.CREAM)
 		var chave: String = k
@@ -105,6 +123,8 @@ func _montar_pagina() -> void:
 		UiTema.aplicar_estilo_botao(_abas[k], "c_btn_foco" if k == _aba else "c_btn_normal")
 	if _aba == "ringue":
 		_montar_ringue()
+	elif _aba == "mundo":
+		_montar_mundo()
 	else:
 		_montar_quadro()
 		_montar_dossie()
@@ -178,8 +198,36 @@ func _botao_ir(card: Control, x: float, y: float, habilitado: bool, ao_clicar: C
 
 
 # ---------------------------------------------------------------- quadro ESTA NOITE
+## 10a: no modo chave mundial (capuz do complexo/templo) os cartões da cidade vêm marcados `city_only`; a página mostra UM cartão cinza no lugar deles.
+func _sem_cidade(board: Array, pagina: String) -> Array:
+	var r: Array = []
+	var cidade := {}
+	for c in board:
+		if bool(c.get("city_only", false)):
+			if cidade.is_empty():
+				cidade = {"night": "city", "page": pagina, "city_text": str(c.get("city_text", UiTema.txt("world_city_card", "SÓ NA CIDADE")))}
+			continue
+		if str(c.get("night", "")) == "world":
+			continue  # os cartões da chave ficam na aba CHAVE MUNDIAL
+		r.append(c)
+	if not cidade.is_empty():
+		r.append(cidade)
+	return r
+
+
+func _cartao_cidade(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_SUSTO)
+	var chip := _chip(card, _texto_aba(str(c.get("page", "beco"))), 6, 6)
+	var l := UiTema.rotulo(card, str(c.get("city_text", "")).to_upper(), UiTema.R1, 6.0 + chip.size.x + 6.0, 7.0)
+	l.set_meta("ui_texto_dinamico", true)
+	UiTema.alinhar(l, "left")
+	return ALT_SUSTO + 2.0
+
+
 func _altura_do(c: Dictionary, aberta: bool) -> float:
 	match str(c.get("night", "")):
+		"city":
+			return ALT_SUSTO + 2.0
 		"scare", "quiet":
 			return ALT_SUSTO + 2.0
 		"alley":
@@ -198,7 +246,7 @@ func _altura_do(c: Dictionary, aberta: bool) -> float:
 func _montar_quadro() -> void:
 	_cabecalho(UiTema.txt("hideout_board_title", "ESTA NOITE"), COL_E)
 	var aberta := bool(_d.get("open", false))
-	var board: Array = _d.get("board", [])
+	var board: Array = _sem_cidade(_d.get("board", []), "beco")
 	_compacto = false
 	for c in board:
 		if str(c.get("night", "")) == "boss":
@@ -246,6 +294,8 @@ func _montar_quadro() -> void:
 			"quiet":
 				if not sem_quieto:
 					y += _cartao_quieto(c, y) + gap
+			"city":
+				y += _cartao_cidade(c, y) + gap
 
 
 func _cartao_susto(c: Dictionary, y: float) -> float:
@@ -320,7 +370,9 @@ func _cartao_desafio(c: Dictionary, y: float, chefe: bool = false) -> float:
 	_txt(card, str(c.get("nickname", "")).to_upper(), UiTema.INK, 6.0 + chip.size.x + 6.0, 8.0 if _compacto else 9.0)
 	_txt(card, _desafio_txt(c, chefe), UiTema.R1, 6.0, 21.0 if _compacto else 26.0)
 	var bandido := str(c.get("fighter", c.get("bandit", "")))
-	var noite := "ringue" if str(c.get("night", "")) == "ringue" else "alley"
+	var noite := "alley"
+	if str(c.get("night", "")) in ["ringue", "world"]:
+		noite = str(c.get("night", ""))  # 10a: a chave mundial também tem cartão DESAFIO
 	_botao_ir(card, LARG_E - 6.0 - 40.0, 7.0 if _compacto else 9.0, true, func() -> void: ir_pedido.emit(noite, bandido))
 	return alt + 2.0
 
@@ -470,8 +522,10 @@ func _montar_ringue() -> void:
 	_cabecalho(UiTema.txt("hideout_board_title", "ESTA NOITE"), COL_E)
 	_cabecalho(UiTema.txt("ringue_name", "RINGUE DA LUA"), COL_D)
 	var y := Y0
-	for c in _d.get("board", []):
+	for c in _sem_cidade(_d.get("board", []), "ringue"):
 		match str(c.get("night", "")):
+			"city":
+				y += _cartao_cidade(c, y) + GAP
 			"scare":
 				y += _cartao_susto(c, y) + GAP
 			"ringue":
@@ -648,6 +702,222 @@ func _ficha_ringue(f: Dictionary, x: float, y: float, w: float, h: float) -> voi
 		b.pressed.connect(func() -> void:
 			sfx.foco()
 			ficha_pedida.emit(id))
+
+
+# ---------------------------------------------------------------- 10a: página CHAVE MUNDIAL
+const ALT_MUNDO := 68.0
+const ALT_MUNDO_TRANC := 52.0
+const Y_CAPI := 240.0
+const POSES_CAPI := {"normal": 0, "susto": 1, "bebendo": 2, "pensando": 3, "costas": 4}
+## Que pose do busto combina com cada fala (as sugestões do Diretor de Arte).
+const POSE_DA_FALA := {"first": "susto", "loss": "susto", "empty": "bebendo", "win_2": "bebendo", "boss_clue": "pensando", "album": "pensando"}
+
+
+func _arte_mundo() -> Dictionary:
+	var r = UiTema.manifest().get("by_data_id", {}).get("chave_mundial", {})
+	return r if r is Dictionary else {}
+
+
+func _montar_mundo() -> void:
+	_compacto = false
+	var w: Dictionary = _d.get("world", {})
+	_cabecalho(UiTema.txt("hideout_board_title", "ESTA NOITE"), COL_E)
+	var titulo := UiTema.txt("world_name", "CHAVE MUNDIAL")
+	var chip := _chip(_pagina, titulo, COL_D, 28.0)
+	var icone := str(_arte_mundo().get("key_icon_9", ""))
+	if icone != "" and not UiTema.sprite(icone).is_empty():
+		UiTema.textura_rect(_pagina, icone, COL_D + chip.size.x + 4.0, 30.0)
+	var y := Y0
+	var n := 0
+	for c in _d.get("board", []):
+		if str(c.get("night", "")) != "world":
+			continue
+		n += 1
+		if bool(c.get("challenge_only", false)):
+			y += _cartao_desafio(c, y) + GAP
+		elif bool(c.get("locked", false)):
+			y += _cartao_mundo_trancado(c, y) + GAP
+		else:
+			y += _cartao_mundo(c, y) + GAP
+	if n == 0:  # a chave está aberta, mas nada a fazer agora
+		var card := _cartao(COL_E, y, LARG_E, ALT_SUSTO + 8.0)
+		var l := UiTema.rotulo_centrado(card, UiTema.area_nove("c_cartao", Vector2(LARG_E, ALT_SUSTO + 10.0)), UiTema.txt("world_open", "A CHAVE ESPERA").to_upper(), UiTema.G0, 1, false, "center_h")
+		l.set_meta("ui_texto_dinamico", true)
+	_montar_chave_mundo(w)
+	_montar_capivarao(w)
+
+
+## Panfletos das vagas de pista (cheio = pista ganha, tracejado = a que falta), com o rótulo à esquerda, colados na direita do cartão.
+func _pistas_do_cartao(card: Control, c: Dictionary, gy: float) -> void:
+	var cheio := UiTema.sprite("icon_world_clue_9")
+	var vazio := UiTema.sprite("icon_world_clue_empty_9")
+	var vagas := int(c.get("clues_max", 2))
+	var n := int(c.get("clues", 0))
+	var gx := LARG_E - 6.0
+	if not cheio.is_empty() and not vazio.is_empty():
+		gx -= float(vagas) * 12.0 - 3.0
+		for i in vagas:
+			UiTema.textura_rect(card, "icon_world_clue_9" if i < n else "icon_world_clue_empty_9", gx + float(i) * 12.0, gy - 1.0)
+		gx -= 6.0
+	var l := _txt(card, UiTema.txt("world_dossier_clue", "PISTA DO CAPIVARÃO:").to_upper(), UiTema.G0, 0.0, gy)
+	UiTema.fixar_direita(l, gx, "rótulo das vagas de pista: termina onde começam os panfletos, na direita do cartão")
+
+
+func _cartao_mundo(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_MUNDO)
+	var revenge := bool(c.get("revenge", false))
+	var sabe := bool(c.get("known", false))
+	var lutador := str(c.get("fighter", ""))
+	_retrato_ringue(card, lutador, 6, 16, sabe, true)
+	var x := 48.0
+	var rotulo := UiTema.txt("hideout_kind_revenge", "REVANCHE") if revenge else UiTema.txt("hideout_kind_world", "CHAVE")
+	if revenge:
+		_carimbo(card, rotulo, x, 6.0)
+	else:
+		_chip(card, rotulo, x, 6)
+	var larg_marca := UiTema.largura_visivel(rotulo) + 14.0
+	var nome := str(c.get("nickname", "")) if sabe else str(c.get("name", ""))
+	_txt(card, nome.to_upper(), UiTema.INK, x + roundf(larg_marca) + 6.0, 10.0 if not revenge else 12.0)
+	var perfil := str(c.get("profile", "")).to_upper()
+	_txt(card, perfil, UiTema.G0, x, 29.0)
+	_passiva_linha(card, c.get("passive", {}), x + UiTema.largura(perfil) + 8.0, 29.0)
+	_txt(card, str(c.get("challenge_text", "")).to_upper(), UiTema.R1, x, 41.0)
+	var ic := str(_arte_mundo().get("key_icon_9", ""))
+	if ic != "" and not UiTema.sprite(ic).is_empty():
+		UiTema.textura_rect(card, ic, x, 52.0)
+	UiTema.alinhar(_txt(card, str(c.get("steps_text", "")).to_upper(), UiTema.G0, x + 12.0, 53.0), "left")
+	_pistas_do_cartao(card, c, 53.0)
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 24.0, true, func() -> void: ir_pedido.emit("world", lutador))
+	return ALT_MUNDO + 2.0
+
+
+func _cartao_mundo_trancado(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, ALT_MUNDO_TRANC)
+	var chip := _chip(card, UiTema.txt("hideout_kind_world", "CHAVE"), 6, 5)
+	var ic := str(_arte_mundo().get("key_icon_9", ""))
+	var x := 6.0 + chip.size.x + 6.0
+	if ic != "" and not UiTema.sprite(ic).is_empty():
+		UiTema.textura_rect(card, ic, x, 6.0)
+		x += 12.0
+	_txt(card, UiTema.txt("world_name", "CHAVE MUNDIAL").to_upper(), UiTema.G0, x, 8.0)
+	if bool(_d.get("world", {}).get("closed", false)):  # QA B4: chave feita, nada a fazer: sem aviso de lugar e sem IR cinza
+		_txt_quebra(card, UiTema.txt("world_closed_card", "CHAVE COMPLETA").to_upper(), UiTema.G0, 6.0, 23.0, 240.0)
+		return ALT_MUNDO_TRANC + 2.0
+	_cadeado(card, 6.0, 23.0)
+	_txt_quebra(card, str(c.get("missing_text", "")).to_upper(), UiTema.R1, 18.0, 23.0, 224.0)
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 6.0, false, func() -> void: pass)
+	return ALT_MUNDO_TRANC + 2.0
+
+
+## A chave de 3 degraus (arte `ui_world_bracket` 300x160, o 3º é o "???" da 10b): retrato, VENCIDO, cadeado, degrau atual dourado e a plaquinha.
+func _montar_chave_mundo(w: Dictionary) -> void:
+	var arte := _arte_mundo()
+	var br: Dictionary = arte.get("bracket", {})
+	if br.is_empty() or UiTema.sprite(str(br.get("sprite", ""))).is_empty():
+		return
+	var x0 := COL_D + roundf((LARG_D - 300.0) / 2.0)
+	var y0 := Y0
+	var base := UiTema.textura_rect(_pagina, str(br.sprite), x0, y0)
+	UiTema.ignorar(base, "quadro de arte pronta (300x160) com vagas em posições fixas do manifest")
+	var key: Array = w.get("key", [])
+	var dossie: Array = w.get("dossier", [])
+	var slots: Array = br.get("slots", [])
+	var po: Array = br.get("portrait_offset", [2, 2])
+	var wo: Array = br.get("won_offset", [-6, 0])
+	var no: Array = br.get("name_plate_offset", [-17, 39])
+	var ns: Array = br.get("name_plate_size", [70, 11])
+	var trancada := bool(w.get("locked", false))
+	for i in mini(3, slots.size()):
+		var sl := Vector2(float(slots[i][0]) + x0, float(slots[i][1]) + y0)
+		var k: Dictionary = key[i] if i < key.size() else {}
+		var estado := str(k.get("state", "hidden" if i == 2 else "next"))
+		if bool(k.get("hidden", false)):
+			estado = "hidden"
+		var spr := ""
+		match estado:
+			"won":
+				spr = str(k.get("portrait", ""))
+			"hidden":
+				spr = str(br.get("mystery", ""))
+			_:
+				spr = str(k.get("silhouette", ""))
+		if spr != "" and not UiTema.sprite(spr).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, spr, sl.x + float(po[0]), sl.y + float(po[1])), "retrato dentro da vaga fixa da chave")
+		var sobre := str(br.get("won_overlay", ""))
+		if estado == "won" and not UiTema.sprite(sobre).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, sobre, sl.x + float(wo[0]), sl.y + float(wo[1])), "carimbo VENCIDO sobre a vaga")
+		var tranc := estado == "next" or (trancada and estado != "hidden")
+		if tranc and not UiTema.sprite(str(br.get("lock_overlay", ""))).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(br.lock_overlay), sl.x, sl.y), "cadeado sobre a vaga")
+		var ovs: Array = br.get("current_overlays", [])
+		if estado == "current" and not trancada and i < ovs.size() and not UiTema.sprite(str(ovs[i])).is_empty():
+			UiTema.ignorar(UiTema.textura_rect(_pagina, str(ovs[i]), x0, y0), "moldura e rótulo dourados do degrau atual (arte pronta 300x160)")
+		var nome := "???"
+		if estado == "won" and i < dossie.size():
+			nome = str(dossie[i].get("name", "???")).get_slice(" ", 0)
+		var pr := Rect2(sl.x + float(no[0]), sl.y + float(no[1]), float(ns[0]), float(ns[1]))
+		var plaq := UiTema.nine_patch(_pagina, "c_chip", pr)
+		plaq.set_meta("ui_fundo_escuro", true)
+		UiTema.rotulo_centrado(plaq, UiTema.area_nove("c_chip", pr.size), nome.to_upper(), UiTema.CREAM)
+	var texto := ""
+	if trancada:
+		texto = str(w.get("missing_text", ""))
+	elif bool(w.get("closed", false)):
+		texto = UiTema.txt("world_champ_hidden", "")
+	if texto != "":
+		var card := _cartao(COL_D, Y0 + 166.0, LARG_D, 24.0)
+		var l := UiTema.rotulo_centrado(card, UiTema.area_nove("c_cartao", Vector2(LARG_D, 26.0)), texto.to_upper(), UiTema.G0, 1, false, "center_h")
+		l.set_meta("ui_texto_dinamico", true)
+
+
+## Busto do Capivarão com a fala devida (escreve letra a letra; o clique termina) e o botão do ÁLBUM.
+func _montar_capivarao(w: Dictionary) -> void:
+	var arte := _arte_mundo()
+	var ally: Dictionary = w.get("ally", {})
+	var id := str(ally.get("line_id", ""))
+	var texto := str(ally.get("line", ""))
+	if id == "":
+		var fa: Dictionary = GameState.capivarao_fala_album()
+		if not fa.is_empty():
+			id = "album"
+			texto = str(fa.get("text", ""))
+	if id == "":
+		id = "empty"
+		texto = GameState.capivarao_fala_texto("empty")
+	elif id != "album":
+		GameState.capivarao_fala_dita(id)  # a UI mostrou: grava como dita
+	var qf := str(arte.get("bust_frame", ""))
+	if qf != "" and not UiTema.sprite(qf).is_empty():
+		UiTema.ignorar(UiTema.textura_rect(_pagina, qf, 12.0, Y_CAPI), "retalho de cortiça atrás do busto (arte pronta 72x72)")
+	var bust := str(arte.get("bust", ""))
+	if bust != "" and not UiTema.sprite(bust).is_empty():
+		var a := AnimSprite.new()
+		a.definir(bust)
+		a.position = Vector2(16.0, Y_CAPI + 4.0)
+		_pagina.add_child(a)
+		a.parar(int(POSES_CAPI.get(str(POSE_DA_FALA.get(id, "normal")), 0)))
+		UiTema.ignorar(a, "busto do Capivarão (arte pronta 64x64) dentro da moldura de cortiça")
+	var card := _cartao(92.0, Y_CAPI + 4.0, 396.0, 60.0)
+	var chip := _chip(card, UiTema.txt("capi_name", "CAPIVARÃO"), 6, 6)
+	chip.set_meta("ui_pos", "left")
+	var l := _txt_quebra(card, texto.to_upper(), UiTema.INK, 6.0, 26.0, 380.0)
+	_fala_label = l
+	var total := l.text.length()
+	l.visible_characters = 0
+	_fala_tween = create_tween()
+	_fala_tween.tween_property(l, "visible_characters", total, 0.03 * float(total))
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	card.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and _fala_label != null:
+			if _fala_tween != null and _fala_tween.is_valid():
+				_fala_tween.kill()
+			_fala_label.visible_characters = -1)
+	if not (w.get("cover", {}) as Dictionary).is_empty():
+		var b := UiTema.botao(_pagina, Rect2(500.0, Y_CAPI + 20.0, 128.0, 28.0), "c_btn_foco")
+		UiTema.botao_conteudo(b, UiTema.txt("hideout_album", "ÁLBUM"), UiTema.CREAM, 1, str(arte.get("album_icon", "")), 4.0)
+		b.pressed.connect(func() -> void:
+			sfx.foco()
+			album_pedido.emit())
 
 
 # ---------------------------------------------------------------- prateleira de troféus

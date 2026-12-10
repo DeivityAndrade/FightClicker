@@ -448,7 +448,7 @@ func _teste_sem_capuz_no_complexo() -> void:
 	gs.permanente["career_number"] = 5
 	gs.escola.milestones["black_cat_rumor_heard"] = {"campaign": 3, "version": 1}
 	checar(gs.ronda_aberta(), "a Ronda esta aberta na linhagem")
-	checar(gs.ronda_cfg.capuz.spot_by_location.has("elite") == false, "ronda.json nao tem ponto de capuz no complexo")
+	checar(str(gs.ronda_cfg.capuz.spot_by_location.get("elite", "")) == "elite_hood_spot", "10a: o ponto do capuz do complexo é o da chave mundial (elite_hood_spot)")
 	var h0: float = gs.capuz.hood_s
 	for _i in 600:
 		gs.tick(1.0)

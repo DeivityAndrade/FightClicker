@@ -139,7 +139,7 @@ func _esconderijos() -> void:
 	if au._quer("r3_esc_aba_beco"):
 		_montar(int(au.gs.ronda_cfg.niveis[5]))
 		var jb = await _esconderijo_ringue("r3_esc_aba_beco", "beco")
-		au._exigir(jb != null and jb._aba == "beco" and jb._abas.size() == 2, "r3_esc_aba_beco", "a aba BECO mostra a tela de sempre com as 2 abas")
+		au._exigir(jb != null and jb._aba == "beco" and jb._abas.size() >= 2, "r3_esc_aba_beco", "a aba BECO mostra a tela de sempre com as abas (BECO, RINGUE e, desde a 10a, MUNDIAL)")
 		await au._ver("r3_esc_aba_beco")
 		_fim()
 

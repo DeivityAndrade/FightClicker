@@ -218,7 +218,7 @@ func _ao_ronda(id: String) -> void:
 	if id == "":
 		_fechar_ronda()
 		# 2a1: a noite de briga acabou por baixo (a trava de 120 s no prêmio devolveu a sala): a arena e a janela saem junto.
-		if janela is JanelaPremioBriga or (tela.visible and str(tela.luta.get("night", "")) in ["alley", "ringue"]):
+		if janela is JanelaPremioBriga or (tela.visible and str(tela.luta.get("night", "")) in ["alley", "ringue", "world"]):
 			_fechar_tudo()
 	elif ronda == null and not _esperando_info_ronda:
 		_abrir_ronda({})  # a Ronda abriu por outro caminho (teste, atalho): a tela abre igual, com a rua do nível
@@ -236,6 +236,23 @@ func abrir_esconderijo(dados: Dictionary = {}) -> void:
 	j.voltar_pedido.connect(_fechar)  # VOLTAR: fecha a tela, nada gravado, o capuz continua no prego
 	j.ir_pedido.connect(_ir_do_esconderijo)
 	j.ficha_pedida.connect(_abrir_ficha)
+	j.album_pedido.connect(_abrir_album)
+
+
+## 10a: o ÁLBUM da chave mundial (abre por cima do Esconderijo; FECHAR volta a ele).
+func _abrir_album() -> void:
+	if not (janela is TelaEsconderijo):
+		return
+	janela.queue_free()
+	janela = null
+	var j := JanelaAlbum.new()
+	_abrir(j)
+	j.abrir_com()
+	j.fechar_pedido.connect(func() -> void:
+		if janela == j:
+			janela.queue_free()
+			janela = null
+			abrir_esconderijo())
 
 
 func _ir_do_esconderijo(noite: String, bandido: String) -> void:
@@ -430,7 +447,7 @@ func _ao_luta_iniciada(info: Dictionary) -> void:
 
 
 func _ao_terminar_luta(resumo: Dictionary) -> void:
-	if str(resumo.get("night", "")) in ["alley", "ringue"]:
+	if str(resumo.get("night", "")) in ["alley", "ringue", "world"]:
 		_abrir_premio_briga(resumo.get("prize", {}))  # noite de briga: vitória ou derrota, a janela do prêmio da noite
 		return
 	if bool(resumo.get("win", false)):

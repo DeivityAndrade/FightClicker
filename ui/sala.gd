@@ -2142,6 +2142,9 @@ func _atualizar_capuz() -> void:
 	var c: Dictionary = GameState.capuz_info() if not ("wall_objects" in _cena_oculta) else {}
 	var spot: Array = c.get("spot", [])
 	var nome := UiTema.com_local("hood_on_nail")
+	var info_c = UiTema.manifest().get("layout", {}).get(str(c.get("spot_name", "")) + "_info", {})
+	if str(c.get("spot_name", "")) in ["elite_hood_spot", "temple_hood_spot"] and info_c is Dictionary and not UiTema.sprite(str((info_c as Dictionary).get("sprite", ""))).is_empty():
+		nome = str((info_c as Dictionary).get("sprite", ""))  # 10a: o prego do complexo e do templo (chave mundial) usa o capuz da parede da academia
 	if c.is_empty() or spot.size() != 2 or UiTema.sprite(nome).is_empty():
 		_capuz.visible = false
 		_capuz_rect = Rect2()
@@ -2149,6 +2152,7 @@ func _atualizar_capuz() -> void:
 		return
 	_capuz.definir(nome)
 	_capuz.position = Vector2(float(spot[0]), float(spot[1]))
+	_capuz.scale = Vector2.ONE * float(info_c.get("scale", 1.0)) if info_c is Dictionary else Vector2.ONE  # 10a: o capuz do complexo e do templo é maior para ler
 	var info = UiTema.manifest().get("layout", {}).get(str(c.get("spot_name", "")) + "_info", {})
 	var cr: Array = info.get("click_rect", [spot[0] - 10, spot[1] - 1, 20, 24]) if info is Dictionary else [spot[0] - 10, spot[1] - 1, 20, 24]
 	_capuz_rect = Rect2(float(cr[0]), float(cr[1]), float(cr[2]), float(cr[3]))

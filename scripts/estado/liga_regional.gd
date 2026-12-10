@@ -47,6 +47,9 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 	if pv.has("guard"):
 		atrapalha = true
 		texto = gs.texto_ui("opp_passive_guard_hits", "ATRAPALHA: TODOS NO 1º ROUND")
+		var jeito_guarda := gs.texto_ui("opp_passive_%s_jeito" % id, "")  # só guarda (sem travas): o texto próprio diz os rounds certos (Nonato: 2)
+		if jeito_guarda != "" and pv.get("locks", {}).is_empty() and not pv.has("read") and id != "adv_legend_read" and int(pv.guard.get("rounds", 1)) > 1:  # só guarda pura de mais de 1 round (o Bento, `adv_legend_read`, mantém o texto padrão; a de 1 round usa o texto padrão)
+			texto = gs.preencher(gs.texto_ui("opp_passive_hits", "ATRAPALHA: {jeito}"), {"jeito": jeito_guarda})
 	elif tipo != "" and gs.trava_ativa(pv, tipo):
 		atrapalha = true
 		texto = gs.preencher(gs.texto_ui("opp_passive_hits", "ATRAPALHA: {jeito}"), {"jeito": gs.texto_ui("opp_passive_%s_jeito" % id, "")})

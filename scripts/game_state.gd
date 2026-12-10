@@ -331,6 +331,7 @@ const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
 const _Ringue := preload("res://scripts/estado/ringue.gd")
+const _ChaveMundial := preload("res://scripts/estado/chave_mundial.gd")
 const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
 const _Linhagem := preload("res://scripts/estado/linhagem.gd")
 var _ronda := _Ronda.new(self)
@@ -338,6 +339,7 @@ var _linhagem := _Linhagem.new(self)  # 9a2: segunda arte (plano B), mentor que 
 var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafone, Metrônomo 6-8, dinheiro do começo e da noite
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _ringue := _Ringue.new(self)  # 8b3: Ringue da Lua (destrave, quadro, Dossiê, arte da transformação)
+var _mundo := _ChaveMundial.new(self)  # 10a: chave mundial da noite (complexo e templo): destrave, pistas do Capivarão, álbum
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
@@ -1361,7 +1363,7 @@ func briga_previa() -> Dictionary: return _beco.previa()
 ## 2a1: LUTAR na noite: grava tudo numa vez só e devolve a luta para a tela (+ night_prize).
 func briga_lutar(tatica_id: String) -> Dictionary: return _beco.lutar(tatica_id)
 ## 2a1: o prêmio da noite (o `night_prize` do briga_lutar); {} antes de lutar.
-func briga_resultado() -> Dictionary: return _ronda_premio if ronda_ativa in ["alley", "ringue"] else {}
+func briga_resultado() -> Dictionary: return _ronda_premio if ronda_ativa in ["alley", "ringue", "world"] else {}
 ## 2a2: o chefe da Ronda (Apagão) está aberto (lenda 5, os 3 bandidos e o Cinturão do Vale)?
 func chefe_aberto() -> bool: return _beco.chefe_aberto()
 ## 2a2: o que falta para o chefe: "legend" | "bandits" | "belt" | "legend_min" | "" e o texto pronto ("" se nada falta).
@@ -1424,3 +1426,30 @@ func opcoes_salvar() -> bool: return _menu.opcoes_salvar()
 func opcoes_aplicar() -> void: _menu.opcoes_aplicar()
 ## Estado real da janela (F11 muda por fora).
 func tela_cheia_atual() -> bool: return _menu.tela_cheia_atual()
+
+
+# ===== Fase 10a: chave mundial da noite, repasses para scripts/estado/chave_mundial.gd (API: docs/fases/fase10a-api.md) =====
+## Destravada (cinturão mundial + Vampiro + lenda 150), em qualquer lugar. Só luta no complexo e no templo.
+func chave_mundial_aberta() -> bool: return _mundo.aberta()
+## "" | "world_belts_min" | "ringue_won" | "legend_min" | "city" (aberta, mas fora do complexo/templo) | "unavailable", e o texto.
+func chave_mundial_falta() -> String: return _mundo.falta()
+func chave_mundial_falta_texto() -> String: return _mundo.falta_texto()
+## Aberta, no complexo/templo e com algo a fazer: liga o relógio do capuz lá.
+func chave_mundial_tem_noite() -> bool: return _mundo.tem_noite()
+## Degrau atual da chave (1..3).
+func chave_mundial_degrau() -> int: return _mundo.degrau()
+func chave_mundial_visivel() -> bool: return _mundo.visivel()
+## O vilão com as pistas aplicadas e quantas pistas ele tem (0..2).
+func chave_mundial_alvo(id: String) -> Dictionary: return _mundo.alvo(id)
+func pistas(id: String) -> int: return _mundo.pistas(id)
+## Fichas do Dossiê da chave (2 vilões + a ficha "???").
+func dossie_mundo() -> Array: return _mundo.dossie()
+## Álbum: páginas na ordem da chave ({locked} ou {image, rare, title, artist, caption}) e a capa.
+func album() -> Array: return _mundo.album()
+func album_capa() -> Dictionary: return _mundo.album_capa()
+## Capivarão: fala devida (id; "" = nenhuma), texto de um id, marcar como dita, e a fala do álbum ({id, text} ou {}).
+func capivarao_fala_pendente() -> String: return _mundo.fala_pendente()
+func capivarao_fala_texto(id: String) -> String: return _mundo.fala_texto(id)
+func capivarao_fala_dita(id: String) -> void: _mundo.fala_dita(id)
+func capivarao_fala_album() -> Dictionary: return _mundo.fala_album()
+func capivarao_info() -> Dictionary: return _mundo.aliado()

@@ -27,7 +27,8 @@
 	"night_order": [
 		"scare",
 		"alley",
-		"ringue"
+		"ringue",
+		"world"
 	],
 	"nights": {
 		"_doc": "Gancho do futuro: cada tipo de noite tem id, kind (qual logica/tela roda), requires (quando fica disponivel), duracao e a regra de lenda. Tipo novo = bloco novo aqui + logica nova; o capuz, o relogio, a lenda, o save e a tela de premio ja servem. Hoje so 'scare' (Estatua no telhado).",
@@ -542,6 +543,241 @@
 					}
 				}
 			]
+		},
+		"world": {
+			"_doc": "Fase 10a (docs/fases/fase10a-design.md). CHAVE MUNDIAL do Gato Preto: 2 viloes aqui (night_w1, night_w2) e o chefe na 10b (night_w3, hidden). Mesma noite da briga/Ringue (aproximacao de 1 ocorrencia + luta no motor, previa honesta, relogio parado, _rng_ronda, atributos crus, passivas que ja existem, gravacao unica no LUTAR). So existe no complexo e no templo (locations): la o capuz aparece SO para esta chave, e so quando ela esta aberta e tem algo a fazer. Perder so gasta o capuz, marca REVANCHE e da 1 pista do aliado. Premio: ficha no Dossie + 1 pagina de quadrinho por vilao vencido (so visual) + 1 estilo por desafio.",
+			"id": "world",
+			"kind": "world_fight",
+			"name": "world_name",
+			"arena": "arena_noite_mundial",
+			"locations": [
+				"elite",
+				"temple"
+			],
+			"requires": {
+				"world_belts_min": 1,
+				"ringue_won": "opp_ringue_vampiro",
+				"legend_min": 150
+			},
+			"_doc_requires": "As tres juntas: cinturao mundial na linhagem (permanent.world_belts >= 1 ou cinturao_mundial()), Vampiro do Ringue vencido (permanent.black_cat.ringue.opp_ringue_vampiro.won >= 1; D2: o escopo pedia o campeao, que deixa 2/3 das linhagens sem a chave ate a 20a) e lenda >= legend_min (contador cru, como o legend_min do Apagao; nao cria nivel 7, D3). O que falta aparece UMA coisa por vez, nesta ordem: world_belts_min (world_lock_belt), ringue_won (world_lock_ringue), legend_min (world_lock_legend). Chave desconhecida = chave indisponivel (com aviso). O cartao trancado so entra no Esconderijo depois que o Ringue abriu.",
+			"entrance_s": 1.5,
+			"clues": {
+				"ally": "capivarao",
+				"max": 2,
+				"guard_add": 0.1,
+				"lock_add": 0.2,
+				"_doc": "PISTAS do aliado (Capivarao). Cada DERROTA para um vilao da chave (ainda nao vencido) da 1 pista dele, ate max. Cada pista afrouxa a passiva dele SO NA NOITE: guarda taken_mult + guard_add por pista; cada campo de trava + lock_add por pista (teto 1). A previa ja conta as pistas (honesta). Vencido o vilao, as pistas dele param de contar (o desafio usa as que ele tinha). Guardadas em permanent.black_cat.world.<id>.clues."
+			},
+			"comic": {
+				"_doc": "PAGINAS DE QUADRINHO (so visual, P7): 1 por vilao vencido (1a vitoria), no album do Esconderijo. Cada pagina = 1 imagem unica (papel de jornal, 3 quadros desenhados por alguem da cidade) + titulo + desenhista + legenda [ROT/ART]. Desafio cumprido troca a imagem pela versao rara (mais detalhe, selo). A capa aparece quando a chave abre. O chefe (10b) e o fim (10c) acrescentam paginas neste album.",
+				"cover": {
+					"id": "comic_world_cover",
+					"image": "comic_world_cover",
+					"title": "comic_world_cover_title"
+				},
+				"pages": [
+					{
+						"id": "comic_w1",
+						"fighter": "night_w1",
+						"image": "comic_w1",
+						"image_rare": "comic_w1_rare",
+						"title": "comic_w1_title",
+						"artist": "comic_w1_artist",
+						"caption": "comic_w1_caption"
+					},
+					{
+						"id": "comic_w2",
+						"fighter": "night_w2",
+						"image": "comic_w2",
+						"image_rare": "comic_w2_rare",
+						"title": "comic_w2_title",
+						"artist": "comic_w2_artist",
+						"caption": "comic_w2_caption"
+					}
+				]
+			},
+			"fighters": [
+				{
+					"id": "night_w1",
+					"step": 1,
+					"approach": {
+						"id": "world_w1",
+						"name": "world_occ_w1",
+						"spot": "world_spot_w1",
+						"gap_min": 1.3,
+						"gap_max": 2.2,
+						"warn_s": 0.45,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "night_w1_name",
+					"nickname": "night_w1_nick",
+					"anon": "night_w1_anon",
+					"profile": "RAPIDO",
+					"strength": 36600000000,
+					"agility": 61000000000,
+					"endurance": 24400000000,
+					"passive": {
+						"id": "adv_sumico",
+						"_doc": "Magno Sumico: some na fumaca. Trava o EMBALO de todos os jeitos (a sequencia quebra quando ele some); a cartola treme antes (so visual, sinal SUMIU!).",
+						"locks": {
+							"fast_hands": {
+								"ko_per_streak": 0.6,
+								"ko_cap": 0.6
+							},
+							"counter_punch": {
+								"ko_per_charge": 0.6,
+								"ko_cap": 0.6
+							},
+							"submission": {
+								"sub_base": 0.6,
+								"sub_cap": 0.6
+							},
+							"top_control": {
+								"td_base": 0.6,
+								"td_cap": 0.6
+							},
+							"shin": {
+								"spin_ko": 0.6
+							},
+							"thai_clinch": {
+								"clinch_base": 0.7,
+								"clinch_cap": 0.7
+							}
+						}
+					},
+					"challenge": {
+						"type": "early_finish",
+						"max_round": 2,
+						"text": "world_ch_w1"
+					},
+					"dossier": {
+						"portrait": "night_w1_portrait",
+						"rap_sheet": "night_w1_rap",
+						"headline": "night_w1_headline",
+						"witness": "night_w1_witness"
+					},
+					"clipping": "night_w1_clipping",
+					"entrance_banner": "night_w1_entrance",
+					"clue_lines": [
+						"night_w1_clue",
+						"night_w1_clue_1",
+						"night_w1_clue_2"
+					],
+					"style": {
+						"id": "world_cartola",
+						"field": "headband_color",
+						"option": "world_cartola"
+					},
+					"_doc_calibre": "122B (B3): mediana 79% (36-92%; Boxe Mao rapida 36%) na noite mediana do complexo (~110B); com 1 pista 77-98%, com 2 pistas 96-100%.",
+					"moment": {
+						"id": "sheet",
+						"when": "entrance",
+						"sheet_s": 1.0,
+						"sheet_s_short": 0.6,
+						"_doc": "B3: o lencol e a ENTRADA (relogio parado), toda luta tem. Cobre o ringue, a arena muda de lugar sheet_s, o Magno aparece de baixo do lencol. Pulavel; sheet_s_short depois da 1a vitoria."
+					},
+					"signal": {
+						"block_text": "world_sumiu",
+						"tell_s": 1.0,
+						"opening_trick": true,
+						"trick_every": 3,
+						"dodge_is_vanish": true,
+						"_doc": "B3 (so tela; o resultado ja esta decidido): (1) o 1o ataque DELE na luta sempre e um sumico (fumaca, some, reaparece do outro lado e bate ou erra, como o evento diz); (2) depois, 1 a cada trick_every ataques dele tambem; (3) toda esquiva DELE (evento dodge do jogador) vira sumico no lugar; (4) acerto segurado pela trava = SUMIU! como antes. A cartola treme tell_s antes de cada um; se faltar tempo (antes de 1 s de luta), o tremor comeca no fim da entrada."
+					},
+					"clue": {
+						"agility_cut": 0.2,
+						"_doc": "B3: cada pista do Magno tira 20% da AGILIDADE dele (a cartola treme e voce sabe onde ele volta). Soma-se ao lock_add de clues. Previa honesta (alvo ja aplica)."
+					}
+				},
+				{
+					"id": "night_w2",
+					"step": 2,
+					"approach": {
+						"id": "world_w2",
+						"name": "world_occ_w2",
+						"spot": "world_spot_w2",
+						"gap_min": 1.0,
+						"gap_max": 1.6,
+						"warn_s": 0.4,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "night_w2_name",
+					"nickname": "night_w2_nick",
+					"anon": "night_w2_anon",
+					"profile": "RESISTENTE",
+					"strength": 4750000000000,
+					"agility": 3800000000000,
+					"endurance": 7130000000000,
+					"passive": {
+						"id": "adv_brilho",
+						"_doc": "Seu Nonato: brilhante (translucido) nos 2 primeiros rounds, o soco atravessa: leva so taken_mult do dano. Depois o brilho apaga. Guarda do Bento sem a leitura.",
+						"guard": {
+							"rounds": 2,
+							"taken_mult": 0.5
+						}
+					},
+					"challenge": {
+						"type": "clean_win",
+						"min_life": 0.6,
+						"text": "world_ch_w2"
+					},
+					"dossier": {
+						"portrait": "night_w2_portrait",
+						"rap_sheet": "night_w2_rap",
+						"headline": "night_w2_headline",
+						"witness": "night_w2_witness"
+					},
+					"clipping": "night_w2_clipping",
+					"entrance_banner": "night_w2_entrance",
+					"clue_lines": [
+						"night_w2_clue",
+						"night_w2_clue_1",
+						"night_w2_clue_2"
+					],
+					"style": {
+						"id": "world_1961",
+						"field": "shorts_color",
+						"option": "world_1961"
+					},
+					"_doc_calibre": "15,7T: 52-72% na noite mediana do templo (~16,5T); 64-91% com 2 pistas; 0% no complexo; 100% no fim do templo.",
+					"moment": {
+						"id": "lights_1961",
+						"max_s": 4.0,
+						"short_s": 2.0,
+						"_doc": "luzes do ginasio acendem, cadeiras vazias aplaudem (so visual)"
+					},
+					"signal": {
+						"guard_text": "world_atravessou",
+						"guard_open_text": "world_brilho_apagou"
+					}
+				},
+				{
+					"id": "night_w3",
+					"step": 3,
+					"hidden": true,
+					"_doc": "O chefe mundial (10b). Aparece como '???' e nao luta na 10a."
+				}
+			],
+			"capivarao": {
+				"_doc": "Aliado (P3): busto no Esconderijo, falas fixas [ROT] (fase10a-propostas.md Parte 3). Nao luta, nao da poder.",
+				"bust": "capivarao_bust",
+				"lines": {
+					"first": "capi_first",
+					"empty": "capi_empty",
+					"unlock": "capi_unlock",
+					"win_1": "capi_win_1",
+					"win_2": "capi_win_2",
+					"loss": "capi_loss",
+					"boss_clue": "capi_boss_clue",
+					"album": "capi_album"
+				}
+			},
+			"hood_spot_by_location": {
+				"elite": "elite_hood_spot",
+				"temple": "temple_hood_spot"
+			}
 		}
 	},
 	"legend": {

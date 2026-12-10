@@ -50,13 +50,19 @@ func alvo(id: String) -> Dictionary:
 	if b.is_empty() and id != "" and id == chefe_id():
 		return _chefe()
 	if b.is_empty():
-		return lutador_ringue(id)  # 8b3: o Ringue da Lua usa a mesma noite
+		var rg := lutador_ringue(id)  # 8b3: o Ringue da Lua usa a mesma noite
+		return rg if not rg.is_empty() else gs._mundo.alvo(id)  # 10a: a chave mundial também (com as pistas aplicadas)
 	return b
 
 
 # ---------------------------------------------------------------- o Ringue da Lua (8b3): lutadores da chave
 func _ringue_noite() -> Dictionary:
 	return _cfg().noites.get("ringue", {})
+
+
+## O bloco de dados da noite pelo tipo ("ringue" | "world" | "alley").
+func _noite_de(tipo: String) -> Dictionary:
+	return _ringue_noite() if tipo == "ringue" else (gs._mundo.noite() if tipo == "world" else _noite())
 
 
 ## O lutador do Ringue ({} se não existe; o 3º degrau escondido não luta, então também é {}).
@@ -73,9 +79,18 @@ func e_ringue(id: String) -> bool:
 	return not lutador_ringue(id).is_empty()
 
 
-## Em que bloco do save mora a ficha: "ringue" | "boss" | "alley".
+func e_mundo(id: String) -> bool:
+	return gs._mundo.e_mundo(id)
+
+
+## O tipo da noite de um lutador: "ringue" | "world" | "alley" (o chefe também é "alley").
+func tipo_noite(id: String) -> String:
+	return "ringue" if e_ringue(id) else ("world" if e_mundo(id) else "alley")
+
+
+## Em que bloco do save mora a ficha: "ringue" | "world" | "boss" | "alley".
 func _chave_save(id: String) -> String:
-	return "ringue" if e_ringue(id) else ("boss" if e_chefe(id) else "alley")
+	return "ringue" if e_ringue(id) else ("world" if e_mundo(id) else ("boss" if e_chefe(id) else "alley"))
 
 
 ## permanent.black_cat.ringue (8b3): {lutador: {won, lost, first_win_campaign, challenge}}, opcional.
@@ -89,6 +104,8 @@ func _bloco_save(id: String) -> Dictionary:
 	match _chave_save(id):
 		"ringue":
 			return _ringue_save()
+		"world":
+			return gs._mundo.bloco_save()
 		"boss":
 			return _boss_save()
 	return _alley()
@@ -133,21 +150,24 @@ func _ficha(id: String) -> Dictionary:
 	var f = _bloco_save(id).get(id, {})
 	if not (f is Dictionary):
 		f = {}
-	return {"won": int(f.get("won", 0)), "lost": int(f.get("lost", 0)), "first_win_campaign": int(f.get("first_win_campaign", 0)),
+	var r := {"won": int(f.get("won", 0)), "lost": int(f.get("lost", 0)), "first_win_campaign": int(f.get("first_win_campaign", 0)),
 		"challenge": bool(f.get("challenge", false))}
+	if e_mundo(id):  # 10a: as pistas do Capivarão ficam na ficha do vilão
+		r["clues"] = clampi(int(f.get("clues", 0)), 0, int(gs._mundo.pistas_max()))
+	return r
 
 
 ## permanent.black_cat.alley do save: devolve o bloco validado (só bandidos com won + lost > 0). `r` = o permanent já validado.
-func validar(v: Variant, r: Dictionary, do_chefe: bool = false, do_ringue: bool = false) -> Dictionary:
+func validar(v: Variant, r: Dictionary, do_chefe: bool = false, do_ringue: bool = false, do_mundo: bool = false) -> Dictionary:
 	var saida := {}
 	if not (v is Dictionary):
 		return saida
 	var campanha: int = maxi(1, int(r.get("career_number", 1)))
 	for k in v:
 		var id := str(k)
-		var conhecido: bool = e_ringue(id) if do_ringue else (e_chefe(id) if do_chefe else not bandido(id).is_empty())
+		var conhecido: bool = e_mundo(id) if do_mundo else (e_ringue(id) if do_ringue else (e_chefe(id) if do_chefe else not bandido(id).is_empty()))
 		if not conhecido:
-			gs._avisar("Briga de beco salva com %s desconhecido (%s): ignorado." % ["lutador do Ringue" if do_ringue else ("chefe" if do_chefe else "bandido"), id])
+			gs._avisar("Briga de beco salva com %s desconhecido (%s): ignorado." % ["lutador da chave mundial" if do_mundo else ("lutador do Ringue" if do_ringue else ("chefe" if do_chefe else "bandido")), id])
 			continue
 		var f = v[k]
 		if not (f is Dictionary):
@@ -165,14 +185,18 @@ func validar(v: Variant, r: Dictionary, do_chefe: bool = false, do_ringue: bool 
 			fw = 0
 		if won + lost > 0:
 			saida[id] = {"won": won, "lost": lost, "first_win_campaign": fw, "challenge": desafio}
-	if do_ringue:  # degrau nunca volta: vencer o seguinte sem o anterior conserta o anterior para "vencido"
-		var lutadores: Array = _ringue_noite().get("fighters", []).filter(func(x: Dictionary) -> bool: return not bool(x.get("hidden", false)))
+			if do_mundo:  # 10a: pistas do Capivarão, 0..max (fora = corta)
+				saida[id]["clues"] = clampi(gs._inteiro_valido(f.get("clues", 0), 99.0), 0, int(gs._mundo.pistas_max()))
+	if do_ringue or do_mundo:  # degrau nunca volta: vencer o seguinte sem o anterior conserta o anterior para "vencido"
+		var lutadores: Array = (gs._mundo.lutadores() if do_mundo else _ringue_noite().get("fighters", [])).filter(func(x: Dictionary) -> bool: return not bool(x.get("hidden", false)))
 		for i in range(lutadores.size() - 1, 0, -1):
 			var ant := str(lutadores[i - 1].id)
 			if int(saida.get(str(lutadores[i].id), {}).get("won", 0)) > 0 and int(saida.get(ant, {}).get("won", 0)) == 0:
 				gs._avisar("Degrau %s vencido sem vencer o anterior: o anterior passa a vencido." % lutadores[i].id)
-				var velho: Dictionary = saida.get(ant, {"lost": 0, "challenge": false})
+				var velho: Dictionary = saida.get(ant, {"lost": 0, "challenge": false, "clues": 0})
 				saida[ant] = {"won": 1, "lost": int(velho.lost), "first_win_campaign": int(saida[str(lutadores[i].id)].first_win_campaign), "challenge": false}
+				if do_mundo:
+					saida[ant]["clues"] = int(velho.get("clues", 0))
 		return saida
 	var anterior_venceu := true
 	for b in ([] if do_chefe else _bandidos()):
@@ -210,6 +234,20 @@ func validar_ringue(v: Variant, r: Dictionary, boss: Dictionary, nivel: int) -> 
 	return saida
 
 
+## permanent.black_cat.world do save (10a). Vencido sem as 3 travas (save sujo) = mantido, com aviso. `ringue` = o bloco do Ringue já validado.
+func validar_mundo(v: Variant, r: Dictionary, ringue: Dictionary, lenda_cru: int) -> Dictionary:
+	var saida := validar(v, r, false, false, true)
+	var rq: Dictionary = gs._mundo.noite().get("requires", {})
+	for id in saida:
+		if int(saida[id].won) > 0:
+			var rw := str(rq.get("ringue_won", ""))
+			if int(r.get("world_belts", 0)) < int(rq.get("world_belts_min", 0)) or (rw != "" and int(ringue.get(rw, {}).get("won", 0)) == 0) \
+					or lenda_cru < int(rq.get("legend_min", 0)):
+				gs._avisar("Chave mundial %s vencida sem as travas: mantida (já foi ganha)." % id)
+				break
+	return saida
+
+
 # ---------------------------------------------------------------- destrave e ordem
 ## A briga de beco está disponível (lenda no nível pedido, marco da liga, Ronda aberta)?
 func aberta() -> bool:
@@ -225,7 +263,7 @@ func aberta() -> bool:
 
 ## O capuz abre o Esconderijo (e não o SUSTO direto)?
 func esconderijo_ativo() -> bool:
-	return str(_cfg().capuz.get("hideout_from", "")) == "alley" and aberta()
+	return (str(_cfg().capuz.get("hideout_from", "")) == "alley" and aberta()) or gs._mundo.modo_chave()  # 10a: no complexo/templo, só a chave
 
 
 ## Id do 1º bandido ainda não vencido ("" = os 3 já foram vencidos).
@@ -244,6 +282,8 @@ func so_desafio(id: String) -> bool:
 
 
 func pode_ir(id: String) -> bool:
+	if e_mundo(id):
+		return gs._mundo.pode_ir(id)
 	if e_ringue(id):
 		return gs._ringue.pode_ir(id)
 	if e_chefe(id):
@@ -301,6 +341,9 @@ func estilo_liberado(estilo_id: String) -> bool:
 	for f in _ringue_noite().get("fighters", []):
 		if not bool(f.get("hidden", false)):
 			todos.append(f)
+	for f in gs._mundo.lutadores():
+		if not bool(f.get("hidden", false)):
+			todos.append(f)
 	for b in todos:
 		if str(b.style.get("id", "")) == estilo_id and bool(_ficha(str(b.id)).challenge):
 			return true
@@ -349,7 +392,7 @@ func quadro_noite() -> Array:
 	if not c.is_empty() and so_desafio(chefe_id()):
 		q.append(_cartao_chefe(true))
 	q.append_array(gs._ringue.cartoes())  # 8b3: o cartão do Ringue (trancado, degrau atual ou "???") e os DESAFIO dele
-	return q
+	return gs._mundo.quadro(q)  # 10a: chave mundial (no complexo/templo o quadro só tem ela; o resto fica cinza)
 
 
 ## Cartão do chefe no quadro: trancado (silhueta, "???" e o que falta) ou aberto; ou o DESAFIO depois de vencer.
@@ -405,7 +448,7 @@ func dossie() -> Array:
 func esconderijo() -> Dictionary:
 	var rq: Dictionary = _noite().get("requires", {})
 	return {"open": aberta(), "legend": gs._ronda.lenda(), "board": quadro_noite(), "dossier": dossie(),
-		"boss": _ficha_chefe(), "trophies": _prateleira(), "requires": rq.duplicate(), "ringue": gs._ringue.resumo()}
+		"boss": _ficha_chefe(), "trophies": _prateleira(), "requires": rq.duplicate(), "ringue": gs._ringue.resumo(), "world": gs._mundo.resumo()}
 
 
 ## A ficha do chefe do Esconderijo. "???" e textos vazios até vencer. Sem chefe nos dados = a silhueta "LENDA 5" da 2a1.
@@ -458,21 +501,22 @@ func ir(bandido_id: String) -> Dictionary:
 		return {}
 	var b := alvo(bandido_id)
 	var ringue := e_ringue(bandido_id)
-	var noite := _ringue_noite() if ringue else _noite()
-	gs.ronda_ativa = "ringue" if ringue else "alley"
+	var tipo := tipo_noite(bandido_id)  # 10a: "ringue" | "world" | "alley"
+	var noite := _noite_de(tipo)
+	gs.ronda_ativa = tipo
 	gs._ronda_premio = {}
 	gs._ronda_fim_t = 0.0
 	gs._rng_ronda.randomize()
 	gs._ronda_jogo = RondaLogica.new(_cfg().cfg_aproximacao(bandido_id), gs._rng_ronda)
 	var solo := so_desafio(bandido_id)
 	_b = {"bandit": bandido_id, "fase": "aproximacao", "approach": "", "challenge_only": solo, "revenge": _revanche(bandido_id), "previa": {}, "boss": e_chefe(bandido_id),
-		"night": "ringue" if ringue else "alley"}
+		"night": tipo}
 	var nivel: int = gs._ronda.nivel_lenda()
 	var nome_oc := _t(str(b.approach.get("name", "")), "")
-	if (e_chefe(bandido_id) or ringue) and int(_ficha(bandido_id).won) == 0:  # antes de vencer é "o da caixa de luz" / "o homem do crachá"
+	if (e_chefe(bandido_id) or ringue or tipo == "world") and int(_ficha(bandido_id).won) == 0:  # antes de vencer é "o da caixa de luz" / "o homem do crachá"
 		nome_oc = _t(str(b.approach.get("name", "")) + "_anon", nome_oc)
-	var info := {"night": "ringue" if ringue else "alley", "kind": "ringue_fight" if ringue else "alley_fight", "bandit": bandido_id,
-		"name": _t(str(noite.name), "RINGUE DA LUA" if ringue else "BRIGA NO BECO"),
+	var info := {"night": tipo, "kind": "%s_fight" % tipo, "bandit": bandido_id,
+		"name": _t(str(noite.name), "RINGUE DA LUA" if ringue else ("NOITE MUNDIAL" if tipo == "world" else "BRIGA NO BECO")),
 		"tip": _t(str(noite.tip), ""), "countdown_s": noite.countdown_s, "approach_s": noite.approach_s, "night_s": noite.approach_s,
 		"level": nivel, "legend": int(gs._ronda.lenda().legend), "layers": gs._ronda._ruas(), "occurrences": [str(b.approach.id)],
 		"occurrence_names": [nome_oc if nome_oc != "" else str(b.approach.id).to_upper()],
@@ -481,6 +525,7 @@ func ir(bandido_id: String) -> Dictionary:
 		"hold_hint_s": noite.hold_hint_s, "spot": str(b.approach.get("spot", ""))}
 	info.merge(_extras_chefe(b))
 	info.merge(gs._ringue.extras(b))
+	info.merge(gs._mundo.extras(b))
 	gs.capuz_mudou.emit("")
 	gs._capuz_vis = ""
 	gs.ronda_mudou.emit(str(_b.night))
@@ -636,15 +681,15 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 			var pct: int = gs._textos._porcentagem(float(det.cond_wins) / float(det.n))
 			por_tatica[t.id] = pct
 			linhas[t.id] = gs.preencher(_t("challenge_chance_line", "CHANCE DO DESAFIO: {n}%"), {"n": pct})
-			if pct == 0 and e_ringue(str(b.id)) and int(det.cond_wins) == 0:  # 8b4: 0 de 200 no Ringue = só texto
-				linhas[t.id] = _t("ringue_ch_come_back", "VOLTE MAIS FORTE")
+			if pct == 0 and (e_ringue(str(b.id)) or e_mundo(str(b.id))) and int(det.cond_wins) == 0:  # 8b4: 0 de 200 no Ringue = só texto
+				linhas[t.id] = _t("world_ch_come_back" if e_mundo(str(b.id)) else "ringue_ch_come_back", "VOLTE MAIS FORTE")
 	var tatica := str(gs.tatica) if riscos.has(gs.tatica) else str(gs.lutas.tatica_padrao)
 	var id := str(b.id)
 	var f := _ficha(id)
-	var oculto := _t("alley_apagao_anon", "???") if e_chefe(id) else (_t(str(b.get("anon", "")), "???") if e_ringue(id) else _t("fighter_name_hidden", "???"))
+	var oculto := _t("alley_apagao_anon", "???") if e_chefe(id) else (_t(str(b.get("anon", "")), "???") if (e_ringue(id) or e_mundo(id)) else _t("fighter_name_hidden", "???"))
 	var r := {
 		"night": str(_b.get("night", "alley")), "bandit": id, "boss": e_chefe(id),
-		"opponent": {"id": id, "name": _t(str(b.name), oculto) if (e_chefe(id) or e_ringue(id)) and int(f.won) > 0 else oculto, "nickname": _t(str(b.nickname), ""), "profile": str(b.profile),
+		"opponent": {"id": id, "name": _t(str(b.name), oculto) if (e_chefe(id) or e_ringue(id) or e_mundo(id)) and int(f.won) > 0 else oculto, "nickname": _t(str(b.nickname), ""), "profile": str(b.profile),
 			"strength": b.strength, "agility": b.agility, "endurance": b.endurance},
 		"you": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]},
 		"tactic": tatica, "risks": riscos, "risk": str(riscos[tatica].label), "lead": gs.motor.destaque(jog, adv),
@@ -668,6 +713,8 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 	r.merge(gs._linhagem.chaves_previa(adv, plano_b, tatica))  # 9a2: PLANO B (só com 2ª arte)
 	r.merge(_extras_chefe(b))
 	r.merge(gs._ringue.extras(b))
+	r.merge(gs._mundo.extras(b))
+	r.merge(gs._mundo.previa_extra(b))
 	r.erase("blackout")  # a prévia não sabe do "momento" do campeão
 	return r
 
@@ -675,6 +722,8 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 ## Mapa da arte da noite (manifest by_data_id.alley_fight): {opponent (by_data_id do bandido), vulto (by_data_id), arena (prefixo), portrait}.
 ## Lido do manifest uma vez; sem o mapa, devolve os ids por convenção (opp_alley_<id>, vulto_fight, arena_alley).
 func arte_da_noite(bandido_id: String) -> Dictionary:
+	if e_mundo(bandido_id):
+		return gs._mundo.arte(bandido_id)
 	if e_ringue(bandido_id):
 		return gs._ringue.arte(bandido_id)
 	if _mapa_arte.is_empty():
@@ -694,7 +743,8 @@ func lutar(tatica_id: String) -> Dictionary:
 	var id := str(b.id)
 	var chefe := e_chefe(id)
 	var ringue := e_ringue(id)
-	var noite := _ringue_noite() if ringue else _noite()
+	var mundo := e_mundo(id)
+	var noite := _noite_de(tipo_noite(id))
 	var jog: Array = gs._luta._atributos_cru()
 	var semente := int(gs._rng_ronda.randi())
 	var mu: Luta = gs._linhagem.motor_para(_array(b), tatica_id, jog)  # 9a2: o mesmo motor da prévia
@@ -712,6 +762,10 @@ func lutar(tatica_id: String) -> Dictionary:
 			f["first_win_campaign"] = gs.numero_carreira()
 	else:
 		f["lost"] = mini(int(f.lost) + 1, _TETO)
+	var pista_nova := false  # 10a: derrota para vilão ainda não vencido = 1 pista do Capivarão (até o máximo)
+	if mundo and not venceu and int(f.won) == 0 and int(f.clues) < int(gs._mundo.pistas_max()):
+		f["clues"] = int(f.clues) + 1
+		pista_nova = true
 	f["challenge"] = tinha or (venceu and feito)
 	var al := _bloco_save(id).duplicate(true)  # 2a2: o chefe vive em `boss`; 8b3: o Ringue em `ringue`; os bandidos em `alley`
 	al[id] = f
@@ -739,7 +793,7 @@ func lutar(tatica_id: String) -> Dictionary:
 	elif chefe and primeira:
 		trofeu = "normal"
 	var linhas_nivel := gs.lista_ui("ronda_level_up_line")
-	var premio := {"night": "ringue" if ringue else "alley", "bandit": id, "win": venceu, "ko": bool(res.ko), "finish": str(res.get("finish", "damage" if bool(res.ko) else "points")),
+	var premio := {"night": tipo_noite(id), "bandit": id, "win": venceu, "ko": bool(res.ko), "finish": str(res.get("finish", "damage" if bool(res.ko) else "points")),
 		"night_money": dinheiro_noite, "round": int(res.round), "approach": str(_b.approach), "scare": sustou, "legend_gain": ganho, "legend": nova,
 		"level_before": int(antes.level), "level": nivel, "level_up": subiu,
 		"level_up_line": str(linhas_nivel[nivel - 1]) if subiu and nivel >= 1 and nivel - 1 < linhas_nivel.size() else "",
@@ -768,6 +822,8 @@ func lutar(tatica_id: String) -> Dictionary:
 		elif not venceu:
 			premio["sub"] = _t("ringue_lose_sub", "")
 	premio.merge(gs._ringue.premio_extra(b, primeira, novo_desafio) if ringue else {})  # 8b4: troféu, título, marco e capuz do campeão
+	if mundo:
+		premio.merge(gs._mundo.premio_extra(b, venceu, primeira, novo_desafio, pista_nova))  # 10a: degrau, pista, página do álbum, fala do aliado
 	if chefe:
 		premio["boss"] = true
 		premio["title"] = _t("alley_boss_prize_title", "O BECO ACENDEU") if venceu else _t("alley_lose_title", "NOITE PERDIDA")
@@ -786,13 +842,14 @@ func lutar(tatica_id: String) -> Dictionary:
 	var salvo: Dictionary = gs._luta._resultado_salvo(res)
 	var luta := {"opponent": id, "tactic": tatica_id, "seed": semente, "player": {"strength": jog[0], "agility": jog[1], "endurance": jog[2]}}
 	var info: Dictionary = gs._luta._montar_info_luta(_opp(b), res, salvo, luta, mu)
-	info["arena"] = str(noite.get("arena", "arena_ringue")) if ringue else (str(b.arena) if chefe else "arena_alley")
+	info["arena"] = str(noite.get("arena", "arena_ringue")) if (ringue or mundo) else (str(b.arena) if chefe else "arena_alley")
 	info["art"] = arte_da_noite(id)
-	info["night"] = "ringue" if ringue else "alley"
+	info["night"] = tipo_noite(id)
 	info["bandit"] = id
-	info["fighter_name"] = (_t(str(b.name), "???") if int(_ficha(id).won) > 0 else _t(str(b.anon), "???")) if ringue else _t("fighter_name_hidden", "???")
+	info["fighter_name"] = (_t(str(b.name), "???") if int(_ficha(id).won) > 0 else _t(str(b.anon), "???")) if (ringue or mundo) else _t("fighter_name_hidden", "???")
 	info.merge(_extras_chefe(b))
 	info.merge(gs._ringue.extras(b))
+	info.merge(gs._mundo.extras(b))
 	if chefe:
 		# O apagão é só visual: na virada do round `after_round` para o seguinte, se a luta ainda não acabou. Nada do resultado muda.
 		var t_apagao := float(b.blackout.after_round) * float(gs.motor.c.round_length)
