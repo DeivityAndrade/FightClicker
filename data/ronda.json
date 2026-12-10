@@ -746,7 +746,7 @@
 						"id": "lights_1961",
 						"max_s": 4.0,
 						"short_s": 2.0,
-						"_doc": "luzes do ginasio acendem, cadeiras vazias aplaudem, relogio marca 21h (so visual)"
+						"_doc": "luzes do ginasio acendem, cadeiras vazias aplaudem (so visual)"
 					},
 					"signal": {
 						"guard_text": "world_atravessou",

@@ -83,9 +83,9 @@ noite**. Cada vitória cola uma **página de quadrinho** no álbum do Esconderij
   depois o brilho apaga e ele apanha normal. É a guarda do Bento **sem a leitura**: ele luta "à moda antiga, guarda alta, sem pressa".
   Plano B não muda nada (não há trava de jeito).
 - **Sinal (só visual):** acerto na guarda = número cinza e o sinal **ATRAVESSOU** (o mesmo caminho do GUARDA FECHADA da 8a1); fim da guarda =
-  **O BRILHO APAGOU** (o mesmo caminho do A GUARDA ABRIU). Relógio no peito marcando 21h [ART].
-- **Momento (só visual):** luzes do ginásio que não existe acendendo uma por uma, cadeiras vazias aplaudindo (palmas sem gente), relógio
-  marcando 21h. Entrada ≤ 4 s, pulável, mais curta depois da 1ª vez.
+  **O BRILHO APAGOU** (o mesmo caminho do A GUARDA ABRIU). (Sem relógio: o dono pediu para tirar.)
+- **Momento (só visual):** luzes do ginásio que não existe acendendo uma por uma, cadeiras vazias aplaudindo (palmas sem gente).
+  Entrada ≤ 4 s, pulável, mais curta depois da 1ª vez.
 - **Desafio:** **VENÇA COM 60% DA VIDA** (`clean_win`, `min_life` 0,6): "luta limpa, à moda antiga".
 
 ## 5. O Capivarão e as pistas (o papel mecânico do aliado) (D4)
