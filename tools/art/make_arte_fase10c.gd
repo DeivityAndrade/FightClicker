@@ -469,19 +469,20 @@ func render_bg(st: Dictionary) -> Dictionary:
 		blit(img, circle_frame(3), CIRC_RECT.position.x, CIRC_RECT.position.y)
 	bleacher(img)
 	placar(img)
-	# o que fica NA FRENTE do público: os 2 gols portáteis e as cordas de trás (máscara do recorte do crowd_back)
-	var fm: Image = L.blank(640, 360)
-	goal(fm, 151, 95)
-	goal(fm, 489, 545)
-	ring_back(fm)
-	blit(img, fm, 0, 0)
-	for xx in range(int(x_at(XL_B, CANVAS_TOP)) - 30, int(x_at(XR_B, CANVAS_TOP)) + 31):
-		if bayer(xx, CANVAS_TOP + 1) < 0.5:
-			shd(img, xx, CANVAS_TOP + 1, -1)
-	bench_and_balls(img)
 	var refl: int = st.get("refl", 2 if dark else 0)
 	floodlight(img, 14, 1, refl)
 	floodlight(img, 626, -1, refl)
+	# o alambrado do fundo nos 2 cantos de trás do ringue (no lugar dos gols): na linha de trás da lona, na escala dela
+	back_fence(img, 0, 166)
+	back_fence(img, 474, 640)
+	# o que fica NA FRENTE do público: as estacas e as cordas de trás (máscara do recorte do crowd_back)
+	var fm: Image = L.blank(640, 360)
+	ring_back(fm)
+	blit(img, fm, 0, 0)
+	for xx in range(int(x_at(XL_B, CANVAS_TOP)) - 8, int(x_at(XR_B, CANVAS_TOP)) + 9):
+		if bayer(xx, CANVAS_TOP + 1) < 0.5:
+			shd(img, xx, CANVAS_TOP + 1, -1)
+	bench_and_balls(img)
 	var side: Image = L.blank(640, 360)
 	ring_side(side, dark)
 	blit(img, side, 0, 0)
@@ -578,31 +579,6 @@ func placar(img: Image) -> void:
 	L.R(img, 40, 236, 6, 1, "ink")
 	L.R(img, 114, 236, 6, 1, "ink")
 
-func goal(img: Image, xin: int, xout: int) -> void:
-	var h := 48
-	var gy := 262
-	var xl := mini(xin, xout)
-	var xr := maxi(xin, xout)
-	var back := 8
-	for y in range(gy - h - back + 2, gy - back + 1):
-		for x in range(xl + 2, xr - 1):
-			if posmod(x + y, 5) == 0 or posmod(x - y, 5) == 0:
-				P(img, x, y, "g1" if bayer(x, y) < 0.5 else "g0")
-	for x in range(xl + 2, xr - 1):
-		if (x + gy) % 5 == 0:
-			L.line(img, x, gy - back, x, gy, "g0")
-	L.line(img, xl, gy - h, xl + 3, gy - h - back, "st2")
-	L.line(img, xr, gy - h, xr - 3, gy - h - back, "st2")
-	L.R(img, xl + 3, gy - h - back, xr - xl - 5, 1, "st2")
-	L.R(img, xl + 2, gy - back, xr - xl - 3, 1, "g0")
-	var xo := xout
-	L.R(img, xo - 2, gy - h - 1, 5, h + 1, "ink")
-	L.R(img, xo - 1, gy - h, 3, h, "st3")
-	P(img, xo - 1 + (0 if xo < 320 else 2), gy - h + 4, "white")
-	L.R(img, xl - 1, gy - h - 2, xr - xl + 3, 4, "ink")
-	L.R(img, xl, gy - h - 1, xr - xl + 1, 2, "st3")
-	L.R(img, xl, gy - h - 1, xr - xl + 1, 1, "white")
-
 func bench_and_balls(img: Image) -> void:
 	L.R(img, 12, 290, 88, 4, "ink")
 	L.R(img, 13, 290, 86, 1, "br2")
@@ -623,16 +599,42 @@ func bench_and_balls(img: Image) -> void:
 	for xx in range(10, 104):
 		if bayer(xx, 304) < 0.7:
 			shd(img, xx, 304, -1)
-	L.ellipse(img, 572.5, 292.5, 14.0, 11.0, "ink")
-	L.ellipse(img, 572.5, 292.5, 13.0, 10.0, "br1")
-	for bp in [V(566, 286), V(576, 284), V(580, 292), V(568, 294)]:
-		L.ellipse(img, bp.x, bp.y, 3.0, 3.0, "cream")
-		P(img, int(bp.x), int(bp.y), "ink")
-		P(img, int(bp.x) - 1, int(bp.y) - 1, "white")
-	L.R(img, 568, 280, 9, 2, "br0")
-	for xx in range(556, 590):
-		if bayer(xx, 303) < 0.7:
-			shd(img, xx, 303, -1)
+	# o SACO DE BOLAS de rede no chão (a boca amarrada em cima), com as bolas brancas aparecendo pela malha,
+	# a bola velha de couro solta ao lado (a do troféu) e um cone de treino laranja
+	for xx in range(548, 604):
+		if bayer(xx, 303) < 0.75:
+			shd(img, xx, 303, -2)
+	var balls := [V(565, 297), V(576, 297), V(570, 289), V(581, 290)]
+	var bag: Image = L.blank(640, 360)
+	for bp in balls:
+		L.ellipse(bag, bp.x, bp.y, 5.0, 5.0, "white")
+		L.ellipse(bag, bp.x + 1.0, bp.y + 1.5, 3.5, 3.0, "cream")
+		L.ellipse(bag, bp.x - 1.0, bp.y - 1.0, 1.0, 1.0, "white")
+		L.R(bag, int(bp.x), int(bp.y), 2, 2, "d2")
+	var bo := ol(bag.get_region(Rect2i(552, 280, 40, 26)))
+	# a rede por cima das bolas
+	for y in bo.get_height():
+		for x in bo.get_width():
+			if bo.get_pixel(x, y).a > 0.0 and bo.get_pixel(x, y) != L.C.ink and (posmod(x + y, 4) == 0 or posmod(x - y, 4) == 0):
+				bo.set_pixel(x, y, L.C.g1)
+	blit(img, bo, 552, 280)
+	L.line(img, 571, 284, 573, 278, "ink")
+	L.line(img, 576, 284, 574, 278, "ink")
+	L.R(img, 572, 276, 3, 3, "ink")
+	P(img, 573, 277, "y0")
+	# a bola velha de couro, solta
+	L.ellipse(img, 596.5, 299.5, 4.5, 4.5, "ink")
+	L.ellipse(img, 596.5, 299.5, 3.5, 3.5, "br2")
+	L.R(img, 595, 296, 2, 1, "br3")
+	L.R(img, 596, 297, 1, 4, "br1")
+	# o cone de treino
+	for k in 10:
+		var hw := 1 + k / 2
+		L.R(img, 610 - hw - 1, 292 + k, hw * 2 + 3, 1, "ink")
+		L.R(img, 610 - hw, 292 + k, hw * 2 + 1, 1, "white" if k == 4 or k == 5 else ("y0" if k < 3 else "r2"))
+		P(img, 610 + hw, 292 + k, "r1" if k >= 3 and k != 4 and k != 5 else ("g3" if k == 4 or k == 5 else "br3"))
+	L.R(img, 602, 302, 17, 2, "ink")
+	L.R(img, 603, 302, 15, 1, "r1")
 
 func floodlight(img: Image, x: int, dir: int, st: int) -> void:
 	for y in range(66, 240):
@@ -661,10 +663,46 @@ func floodlight(img: Image, x: int, dir: int, st: int) -> void:
 	if st == 2:
 		glow(img, V(x + 2 * dir, 60), 8.0, 30.0, 0.6)
 
+const BF_BASE := 262   # a linha de trás da lona: o pé do alambrado do fundo
+const BF_H := 36       # 48 px do alambrado da frente x a escala da linha de trás (kf 262 = 0,78) ~ 37
+
+func back_fence(img: Image, x0: int, x1: int) -> void:
+	## alambrado de tela em losango, o mesmo da frente na escala da linha de trás (malha 5 em vez de 6, canos mais finos)
+	var top := BF_BASE - BF_H
+	for y in range(top + 3, BF_BASE):
+		for x in range(x0, x1):
+			if posmod(x + y, 5) == 0 or posmod(x - y, 5) == 0:
+				P(img, x, y, "st1" if bayer(x, y) < 0.35 else "g0")
+	L.R(img, x0, top + 1, x1 - x0, 2, "ink")
+	L.R(img, x0, top + 1, x1 - x0, 1, "st2")
+	L.R(img, x0, BF_BASE - 1, x1 - x0, 1, "g0")
+	var poles := []
+	var n := maxi(1, int(round((x1 - x0) / 40.0)))
+	for i in n + 1:
+		poles.append(int(round(lerpf(x0 + 2, x1 - 3, float(i) / n))))
+	for px in poles:
+		L.R(img, px - 1, top, 3, BF_H, "ink")
+		L.R(img, px, top, 1, BF_H, "st2")
+	# a sombra do pé na grama
+	for x in range(x0, x1):
+		if bayer(x, BF_BASE) < 0.6:
+			shd(img, x, BF_BASE, -1)
+
 func back_post(img: Image, base: Vector2i) -> void:
-	L.R(img, base.x - 2, base.y - 48 - 1, 5, 48 + 1, "ink")
-	L.R(img, base.x - 1, base.y - 48, 3, 48, "st3")
-	P(img, base.x - 1, base.y - 44, "white")
+	## estaca de trás: a mesma de madeira da frente na escala da linha de trás (as cordas de trás são amarradas nela)
+	var h := int(round(POST_H * kf(CANVAS_TOP)))
+	var ww := 5
+	var x0 := base.x - ww / 2
+	L.R(img, x0 - 1, base.y - h - 1, ww + 2, h + 2, "ink")
+	for y in range(base.y - h, base.y):
+		for x in range(x0, x0 + ww):
+			var lv := 1.3 + (0.9 if x == x0 else (-0.8 if x == x0 + ww - 1 else 0.0)) + hsh(x, y / 3, 5) * 0.4
+			P(img, x, y, rampc(["br0", "br1", "br2", "br3"], lv, x, y))
+	L.R(img, x0, base.y - h, ww, 1, "br3")
+	for i in 3:
+		var ry := base.y - int(round(h * ROPE_F[i]))
+		L.R(img, x0, ry - 1, ww, 2, "g2")
+		L.R(img, x0, ry - 1, ww, 1, "cream")
 
 func stake(img: Image, base: Vector2i, dark: bool) -> void:
 	## estaca de madeira fincada na grama, com a corda enrolada (na luta: a borda verde do refletor)
@@ -765,7 +803,7 @@ func crowd(dark: bool, f: int, fm: Image, tint := true) -> Image:
 			"talk":
 				L.R(img, x + 3, top + 2, 1, 4, "ink")
 				P(img, x + 3, top + 1, pp.skin)
-	# recorte: o que está na frente do público (gols e cordas de trás) fica no _bg
+	# recorte: o que está na frente do público (estacas e cordas de trás) fica no _bg
 	for y in range(CROWD_Y, CROWD_Y + 100):
 		for x in 640:
 			if fm.get_pixel(x, y).a > 0.0:
@@ -846,13 +884,13 @@ func make_arena() -> void:
 	COMPOS["luta"] = luta.bg
 	var base_note := "Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); faixa do HUD y 0..45 em ink; lona (o gramado do ringue) y 262..342, chão livre x 200..440, pés em y 318."
 	save_sheet("arena_brejo_bg", CM + "arena_brejo_bg.png", [luta.bg], 0.0, {"pos": [0, 0],
-		"note": "Fase 10c1: ARENA DA LUTA do Visitante (estado ESCURA com o círculo): o campinho de várzea do Brejo F.C. de noite, PARADO. Frente: alambrado remendado (crowd_front), banco de reserva com garrafão e toalha, saco de bolas. Meio: o CÍRCULO QUEIMADO na grama (o ringue) e as cordas de varal amarradas nas traves de 2 gols portáteis (atrás) e em 2 estacas (na frente). Fundo: arquibancada de madeira de 3 degraus (o povo de pijama está no crowd_back), o placar pintado BREJO 0 x 0 ???, os 2 refletores velhos ACESOS EM VERDE com os fachos. Longe: o morro com as casas APAGADAS, os 6 postes apagados, a caixa-d'água, o sobrado da Dona Neide (janela apagada) e o portão. O DISCO NÃO ESTÁ NO _bg: é a peça ufo_disco por cima (parado no alto, sky_pos). " + base_note})
+		"note": "Fase 10c1: ARENA DA LUTA do Visitante (estado ESCURA com o círculo): o campinho de várzea do Brejo F.C. de noite, PARADO. Frente: alambrado remendado (crowd_front), banco de reserva com garrafão e toalha, o saco de bolas de rede com a bola velha de couro solta e um cone. Meio: o CÍRCULO QUEIMADO na grama (o ringue) e as cordas de varal amarradas em 4 estacas de madeira; nos 2 cantos de trás, o alambrado do fundo na escala da linha de trás (sem os gols: o dono pediu). Fundo: arquibancada de madeira de 3 degraus (o povo de pijama está no crowd_back), o placar pintado BREJO 0 x 0 ???, os 2 refletores velhos ACESOS EM VERDE com os fachos. Longe: o morro com as casas APAGADAS, os 6 postes apagados, a caixa-d'água, o sobrado da Dona Neide (janela apagada) e o portão. O DISCO NÃO ESTÁ NO _bg: é a peça ufo_disco por cima (parado no alto, sky_pos). " + base_note})
 	save_sheet("arena_brejo_crowd_back", CM + "arena_brejo_crowd_back.png", [crowd(true, 0, luta.fm), crowd(true, 1, luta.fm)], 4.0, {"pos": [0, CROWD_Y],
-		"note": "Fase 10c1: o bairro de PIJAMA na arquibancada, na luz verde dos refletores: um terço de pé, metade dos de pé apontando para o disco; quadro 1 = metade ergue os braços e os sentados pulam 1 px. Laço [0,1] a 4 qps (a única coisa que mexe na luta, como em toda arena). Recortado onde os gols e as cordas de trás ficam na frente."})
+		"note": "Fase 10c1: o bairro de PIJAMA na arquibancada, na luz verde dos refletores: um terço de pé, metade dos de pé apontando para o disco; quadro 1 = metade ergue os braços e os sentados pulam 1 px. Laço [0,1] a 4 qps (a única coisa que mexe na luta, como em toda arena). Recortado onde as estacas e as cordas de trás ficam na frente."})
 	save_sheet("arena_brejo_crowd_front", CM + "arena_brejo_crowd_front.png", [fence(true, 0), fence(true, 1)], 2.0, {"pos": [0, FRONT_Y],
 		"note": "Fase 10c1: a frente da luta: o alambrado nos 2 cantos (tela em losango, canos, o buraco remendado com arame) e o GAROTO DO PÃO espiando pelo buraco, desenhando o disco num papel (quadro 1 = o lápis sobe). Laço a 2 qps. Nada no meio (x 138..502)."})
 	save_sheet("arena_brejo_ropes_side", CM + "arena_brejo_ropes_side.png", [luta.side.get_region(Rect2i(0, ROPES_Y, 640, SKIRT_BOT - ROPES_Y))], 0.0, {"pos": [0, ROPES_Y],
-		"note": "Fase 10c1: as cordas de varal dos lados (da estaca da frente até a trave do gol) e as 2 estacas de madeira, com a borda verde do refletor. Por cima dos lutadores, como em toda arena. Chão livre x 200..440 vazio."})
+		"note": "Fase 10c1: as cordas de varal dos lados (da estaca da frente até a estaca de trás) e as 2 estacas de madeira, com a borda verde do refletor. Por cima dos lutadores, como em toda arena. Chão livre x 200..440 vazio."})
 	save_sheet("arena_brejo_escura_bg", CM + "arena_brejo_escura_bg.png", [escura.bg], 0.0, {"pos": [0, 0],
 		"note": "Fase 10c1: o MESMO _bg da luta SEM o círculo queimado (o disco ainda não pintou o chão): entrada E3..E5 (refletores verdes, disco descendo, cone ligando). As outras 3 camadas são as da luta (arena_brejo_crowd_back/front/ropes_side). Quando o círculo termina de pintar (brejo_circulo quadro 3), trocar por arena_brejo_bg."})
 	save_sheet("arena_brejo_acesa_bg", CM + "arena_brejo_acesa_bg.png", [acesa.bg], 0.0, {"pos": [0, 0],
@@ -2033,10 +2071,11 @@ func prancha() -> void:
 	sub(im, "ACESA (arena_brejo_acesa_*): O COMEÇO DA ENTRADA (E1)", X2, y)
 	y += 12
 	var luta := compose({"bg": COMPOS["luta"], "disc": DISC_SKY, "chars": true, "vis_pos": Vector2i(346, 318)})
+	luta.save_png(MOCK + "fase10c_brejo_arena.png")   # a captura em tamanho do jogo (640x360) para mostrar ao dono
 	blit(im, luta, 14, y)
 	blit(im, compose({"bg": COMPOS["acesa"], "crowd": AC, "front": AF, "ropes": AR, "chars": true}), X2, y)
 	y += 366
-	sub(im, "A LUTA EM 2X: O DISCO, OS REFLETORES VERDES, A ARQUIBANCADA DE PIJAMA, O CÍRCULO", 14, y)
+	sub(im, "A LUTA EM 2X: O DISCO, OS REFLETORES VERDES, A ARQUIBANCADA DE PIJAMA, O ALAMBRADO DO FUNDO", 14, y)
 	sub(im, "ACESA EM 2X: O MORRO COM LUZ, OS 6 POSTES, A CAIXA-D'ÁGUA, A JANELA DA DONA NEIDE", X2, y)
 	y += 12
 	blit(im, scaled(luta.get_region(Rect2i(160, 46, 320, 180)), 2), 14, y)

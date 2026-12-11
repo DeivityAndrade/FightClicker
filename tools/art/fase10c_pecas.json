@@ -106,7 +106,7 @@
 			360
 		],
 		"frames": 1,
-		"note": "Fase 10c1: ARENA DA LUTA do Visitante (estado ESCURA com o círculo): o campinho de várzea do Brejo F.C. de noite, PARADO. Frente: alambrado remendado (crowd_front), banco de reserva com garrafão e toalha, saco de bolas. Meio: o CÍRCULO QUEIMADO na grama (o ringue) e as cordas de varal amarradas nas traves de 2 gols portáteis (atrás) e em 2 estacas (na frente). Fundo: arquibancada de madeira de 3 degraus (o povo de pijama está no crowd_back), o placar pintado BREJO 0 x 0 ???, os 2 refletores velhos ACESOS EM VERDE com os fachos. Longe: o morro com as casas APAGADAS, os 6 postes apagados, a caixa-d'água, o sobrado da Dona Neide (janela apagada) e o portão. O DISCO NÃO ESTÁ NO _bg: é a peça ufo_disco por cima (parado no alto, sky_pos). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); faixa do HUD y 0..45 em ink; lona (o gramado do ringue) y 262..342, chão livre x 200..440, pés em y 318.",
+		"note": "Fase 10c1: ARENA DA LUTA do Visitante (estado ESCURA com o círculo): o campinho de várzea do Brejo F.C. de noite, PARADO. Frente: alambrado remendado (crowd_front), banco de reserva com garrafão e toalha, o saco de bolas de rede com a bola velha de couro solta e um cone. Meio: o CÍRCULO QUEIMADO na grama (o ringue) e as cordas de varal amarradas em 4 estacas de madeira; nos 2 cantos de trás, o alambrado do fundo na escala da linha de trás (sem os gols: o dono pediu). Fundo: arquibancada de madeira de 3 degraus (o povo de pijama está no crowd_back), o placar pintado BREJO 0 x 0 ???, os 2 refletores velhos ACESOS EM VERDE com os fachos. Longe: o morro com as casas APAGADAS, os 6 postes apagados, a caixa-d'água, o sobrado da Dona Neide (janela apagada) e o portão. O DISCO NÃO ESTÁ NO _bg: é a peça ufo_disco por cima (parado no alto, sky_pos). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); faixa do HUD y 0..45 em ink; lona (o gramado do ringue) y 262..342, chão livre x 200..440, pés em y 318.",
 		"pivot": [
 			0,
 			0
@@ -124,7 +124,7 @@
 			100
 		],
 		"frames": 2,
-		"note": "Fase 10c1: o bairro de PIJAMA na arquibancada, na luz verde dos refletores: um terço de pé, metade dos de pé apontando para o disco; quadro 1 = metade ergue os braços e os sentados pulam 1 px. Laço [0,1] a 4 qps (a única coisa que mexe na luta, como em toda arena). Recortado onde os gols e as cordas de trás ficam na frente.",
+		"note": "Fase 10c1: o bairro de PIJAMA na arquibancada, na luz verde dos refletores: um terço de pé, metade dos de pé apontando para o disco; quadro 1 = metade ergue os braços e os sentados pulam 1 px. Laço [0,1] a 4 qps (a única coisa que mexe na luta, como em toda arena). Recortado onde as estacas e as cordas de trás ficam na frente.",
 		"pivot": [
 			0,
 			0
@@ -178,7 +178,7 @@
 			161
 		],
 		"frames": 1,
-		"note": "Fase 10c1: as cordas de varal dos lados (da estaca da frente até a trave do gol) e as 2 estacas de madeira, com a borda verde do refletor. Por cima dos lutadores, como em toda arena. Chão livre x 200..440 vazio.",
+		"note": "Fase 10c1: as cordas de varal dos lados (da estaca da frente até a estaca de trás) e as 2 estacas de madeira, com a borda verde do refletor. Por cima dos lutadores, como em toda arena. Chão livre x 200..440 vazio.",
 		"pivot": [
 			0,
 			0
