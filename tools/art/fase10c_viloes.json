@@ -1,0 +1,5440 @@
+{
+	"by_data_id": {
+		"night_final": {
+			"_nota": "Fase 10c (Artista de Personagens). QUADRO DO DESIGNER (DN4): corpo 128x136, pivô (64,130); a âncora em camada por ação (anchor_layer, 224x200, pivô (139,192), mesmo índice de quadro, por cima do corpo; anchor_at = o olhal por quadro, anchor_z = atrás/na frente) e o pombo em camada (pombo_layer night_w4_pombo, 3 quadros, pombo_at e pombo_frame por quadro). As folhas da passiva A MARÉ: tide_call (aviso: chama a maré), wave_rise (ONDA SOBE, segura no pico), wave_break (ONDA QUEBRA, hit na coroa da âncora), low_tide (maré baixa: aberto; quadros 2-5 em loop). sail = a vela vira lençol (vitória do vulto). profile FORTE (decisão do Designer na 10c1: PESADO não existe). Poses em tools/art/poses_10c.py; corpo em tools/art/viloes10c_lib.gd; folhas em tools/art/make_sprites_fase10c.gd.",
+			"actions": {
+				"block": "night_w4_block",
+				"dodge": "night_w4_dodge",
+				"entrance": "night_w4_entrance",
+				"fall": "night_w4_fall",
+				"fall_spin": "night_w4_fall_spin",
+				"ground_bottom_idle": "night_w4_ground_bottom_idle",
+				"ground_hit": "night_w4_ground_hit",
+				"ground_punch": "night_w4_ground_punch",
+				"heavy": "night_w4_heavy",
+				"held_clinch": "night_w4_held_clinch",
+				"hit": "night_w4_hit",
+				"hit_body": "night_w4_hit_body",
+				"hit_clinch": "night_w4_hit_clinch",
+				"hit_head": "night_w4_hit_head",
+				"hit_leg": "night_w4_hit_leg",
+				"hit_spin": "night_w4_hit_spin",
+				"hit_up": "night_w4_hit_up",
+				"idle": "night_w4_idle",
+				"jab": "night_w4_jab",
+				"ko": "night_w4_ko",
+				"ko_back": "night_w4_ko_back",
+				"ko_knees": "night_w4_ko_knees",
+				"limp": "night_w4_limp",
+				"limp_heavy": "night_w4_limp_heavy",
+				"low_tide": "night_w4_low_tide",
+				"sail": "night_w4_sail",
+				"signature": "night_w4_wave_break",
+				"tap_out": "night_w4_tap_out",
+				"tide_call": "night_w4_tide_call",
+				"tired": "night_w4_tired",
+				"victory": "night_w4_victory",
+				"wave_break": "night_w4_wave_break",
+				"wave_rise": "night_w4_wave_rise"
+			},
+			"color": "b1",
+			"facing": "esquerda",
+			"frame_mode": "split",
+			"name_hint": "Capitão Naufrágio",
+			"portrait": "portrait_night_w4",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"portrait_silhouette": "portrait_night_w4_silhouette",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.3
+		}
+	},
+	"sprites": {
+		"night_w4_block": {
+			"action": "block",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_block_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_block.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-20.0,
+						-87.0
+					],
+					"hand_front": [
+						-40.0,
+						-95.0
+					]
+				},
+				{
+					"hand_back": [
+						-29.0,
+						-98.0
+					],
+					"hand_front": [
+						-37.0,
+						-100.0
+					]
+				},
+				{
+					"hand_back": [
+						-28.0,
+						-97.0
+					],
+					"hand_front": [
+						-38.0,
+						-99.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Bloqueio: os dois punhos de corda na frente do rosto, o queixo enterrado na barba; a corrente estica.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-6.0,
+					-91.0
+				],
+				[
+					-6.0,
+					-91.0
+				],
+				[
+					-6.0,
+					-91.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_block_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_block_anchor.png",
+			"fps": 11.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 3,
+			"layer_of": "night_w4_block",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_block (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_dodge": {
+			"action": "dodge",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_dodge_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_dodge.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-60.0
+					],
+					"hand_front": [
+						-31.0,
+						-91.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-60.0
+					],
+					"hand_front": [
+						-31.0,
+						-91.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Esquiva de velho: joga o tronco para trás e para baixo sem tirar os pés, a guarda sobe para o rosto.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					0.0,
+					-89.0
+				],
+				[
+					7.0,
+					-86.0
+				],
+				[
+					5.0,
+					-87.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_dodge_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_dodge_anchor.png",
+			"fps": 13.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_dodge",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_dodge (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_entrance": {
+			"action": "entrance",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_entrance_anchor",
+			"anchor_z": [
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_entrance.png",
+			"fps": 3.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-50.0,
+						-87.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-50.0,
+						-86.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Entrada (letreiro do momento): de pé no convés, aponta o rumo com o braço esticado (abaixo da barba, o rosto aparece), a cabeça para trás, e grita 'rio à vista!'; o pombo bate as asas.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-5.0,
+					-93.0
+				],
+				[
+					-5.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_entrance_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_entrance_anchor.png",
+			"fps": 3.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 2,
+			"layer_of": "night_w4_entrance",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_entrance (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_fall": {
+			"action": "fall",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"none",
+				"none",
+				"none",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_fall_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						13.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-44.0
+					],
+					"hand_front": [
+						-29.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-44.0
+					],
+					"hand_front": [
+						-29.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						26.0,
+						-13.0
+					],
+					"hand_front": [
+						-17.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-29.0
+					],
+					"hand_front": [
+						-33.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-49.0
+					],
+					"hand_front": [
+						-40.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Knockdown: cai sentado encostado na âncora (4 = no chão), sacode a cabeça, apoia a mão no joelho e se levanta, puxando a corrente de volta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					2.0,
+					-91.0
+				],
+				[
+					12.0,
+					-101.0
+				],
+				[
+					20.0,
+					-100.0
+				],
+				[
+					27.0,
+					-92.0
+				],
+				[
+					31.0,
+					-90.0
+				],
+				[
+					33.0,
+					-89.0
+				],
+				[
+					17.0,
+					-94.0
+				],
+				[
+					-2.0,
+					-86.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_fall_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 9,
+			"layer_of": "night_w4_fall",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_fall (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_fall_spin": {
+			"action": "fall_spin",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"none",
+				"none",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_fall_spin_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-78.0
+					],
+					"hand_front": [
+						-38.0,
+						-99.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-78.0
+					],
+					"hand_front": [
+						-38.0,
+						-99.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-58.0
+					],
+					"hand_front": [
+						-29.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-44.0
+					],
+					"hand_front": [
+						-29.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						26.0,
+						-13.0
+					],
+					"hand_front": [
+						-17.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						-11.0,
+						-29.0
+					],
+					"hand_front": [
+						-33.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-49.0
+					],
+					"hand_front": [
+						-40.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Gira e cai: a cabeça roda, ele cambaleia, cai sentado (5 = no chão) e levanta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					3.0,
+					-89.0
+				],
+				[
+					11.0,
+					-106.0
+				],
+				[
+					15.0,
+					-113.0
+				],
+				[
+					18.0,
+					-112.0
+				],
+				[
+					26.0,
+					-98.0
+				],
+				[
+					31.0,
+					-93.0
+				],
+				[
+					16.0,
+					-96.0
+				],
+				[
+					-2.0,
+					-87.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_fall_spin_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall_spin_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 10,
+			"layer_of": "night_w4_fall_spin",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_fall_spin (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"anchor_at": [
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"none",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ground_bottom_idle_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-39.0
+					],
+					"hand_front": [
+						-7.0,
+						-43.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-43.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Por baixo no chão: de costas, os joelhos para cima e os punhos de corda guardando o rosto; respira.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[],
+				[],
+				[],
+				[]
+			],
+			"pombo_frame": [
+				-1,
+				-1,
+				-1,
+				-1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ground_bottom_idle_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_bottom_idle_anchor.png",
+			"fps": 5.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_ground_bottom_idle",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ground_bottom_idle (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ground_hit": {
+			"action": "ground_hit",
+			"anchor_at": [
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ground_hit_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-31.0
+					],
+					"hand_front": [
+						-2.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-31.0
+					],
+					"hand_front": [
+						-2.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-31.0
+					],
+					"hand_front": [
+						-2.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-34.0
+					],
+					"hand_front": [
+						-4.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Leva golpe no chão: a cabeça bate para trás, a guarda abre, volta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[],
+				[],
+				[],
+				[],
+				[],
+				[]
+			],
+			"pombo_frame": [
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ground_hit_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_hit_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_ground_hit",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ground_hit (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ground_punch": {
+			"action": "ground_punch",
+			"anchor_at": [
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ground_punch_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						0.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-36.0
+					],
+					"hand_front": [
+						-11.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-36.0
+					],
+					"hand_front": [
+						-18.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-36.0
+					],
+					"hand_front": [
+						-13.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						3.0,
+						-37.0
+					],
+					"hand_front": [
+						-10.0,
+						-46.0
+					]
+				},
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				}
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-18.0,
+				-51.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Soca por baixo: do chão, estica o punho de corda para cima e para a frente (3 = contato).",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[],
+				[],
+				[],
+				[],
+				[],
+				[],
+				[]
+			],
+			"pombo_frame": [
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ground_punch_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_punch_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_ground_punch",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ground_punch (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_heavy": {
+			"action": "heavy",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					29.0,
+					-47.0
+				],
+				[
+					23.0,
+					-47.0
+				],
+				[
+					23.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_heavy_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_heavy.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						18.0,
+						-78.0
+					],
+					"hand_front": [
+						-40.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-95.0
+					],
+					"hand_front": [
+						-38.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-50.0,
+						-90.0
+					],
+					"hand_front": [
+						-33.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						-49.0,
+						-89.0
+					],
+					"hand_front": [
+						-33.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-50.0,
+				-90.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Cruzado pesado com o punho de trás, o da corrente: arma o ombro para trás, gira o quadril, o pé de trás empurra e o punho cruza; a corrente arrasta a âncora uns palmos. O pombo foge no golpe e volta no fim.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					0.0,
+					-92.0
+				],
+				[
+					-8.0,
+					-92.0
+				],
+				[
+					-5.0,
+					-108.0
+				],
+				[
+					-2.0,
+					-116.0
+				],
+				[
+					-6.0,
+					-101.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_heavy_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_heavy_anchor.png",
+			"fps": 11.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 5,
+			"layer_of": "night_w4_heavy",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_heavy (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_held_clinch": {
+			"action": "held_clinch",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_held_clinch_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-40.0,
+						-82.0
+					],
+					"hand_front": [
+						-44.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Preso no clinch: curvado sobre o vulto, os punhos de corda agarrando, se debate (o tronco vai e volta) e é empurrado para baixo.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-12.0,
+					-89.0
+				],
+				[
+					-15.0,
+					-88.0
+				],
+				[
+					-9.0,
+					-104.0
+				],
+				[
+					-3.0,
+					-113.0
+				],
+				[
+					-2.0,
+					-115.0
+				],
+				[
+					-2.0,
+					-116.0
+				],
+				[
+					0.0,
+					-117.0
+				],
+				[
+					-11.0,
+					-98.0
+				],
+				[
+					-12.0,
+					-89.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_held_clinch_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_held_clinch_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 9,
+			"layer_of": "night_w4_held_clinch",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_held_clinch (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit": {
+			"action": "hit",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-62.0
+					],
+					"hand_front": [
+						-40.0,
+						-93.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-62.0
+					],
+					"hand_front": [
+						-40.0,
+						-93.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Leva o golpe: a cabeça vai para trás, o chapéu sacode, o punho abre.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-4.0,
+					-92.0
+				],
+				[
+					-1.0,
+					-92.0
+				],
+				[
+					-4.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_anchor.png",
+			"fps": 11.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 3,
+			"layer_of": "night_w4_hit",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_body": {
+			"action": "hit_body",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_body_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						-19.0,
+						-61.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-19.0,
+						-61.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-19.0,
+						-61.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-59.0
+					],
+					"hand_front": [
+						-38.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Soco no corpo: dobra sobre a barriga de barril, as mãos descem para a pança, a barba encosta no peito; levanta devagar.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-14.0,
+					-87.0
+				],
+				[
+					-16.0,
+					-85.0
+				],
+				[
+					-15.0,
+					-86.0
+				],
+				[
+					-12.0,
+					-88.0
+				],
+				[
+					-10.0,
+					-91.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				1,
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_body_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_body_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_hit_body",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_body (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_clinch": {
+			"action": "hit_clinch",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_clinch_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-80.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Leva o golpe no clinch: agarrado, a cabeça dá o tranco para trás e volta para o ombro do vulto.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-12.0,
+					-89.0
+				],
+				[
+					-8.0,
+					-91.0
+				],
+				[
+					-7.0,
+					-91.0
+				],
+				[
+					-9.0,
+					-90.0
+				],
+				[
+					-11.0,
+					-90.0
+				],
+				[
+					-12.0,
+					-89.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				1,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_clinch_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_clinch_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_hit_clinch",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_clinch (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_head": {
+			"action": "hit_head",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_head_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						11.0,
+						-64.0
+					],
+					"hand_front": [
+						-40.0,
+						-95.0
+					]
+				},
+				{
+					"hand_back": [
+						11.0,
+						-64.0
+					],
+					"hand_front": [
+						-40.0,
+						-95.0
+					]
+				},
+				{
+					"hand_back": [
+						11.0,
+						-64.0
+					],
+					"hand_front": [
+						-40.0,
+						-95.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Soco na cabeça: o queixo sobe e a cabeça vai para trás com o chapéu, depois volta à guarda.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					0.0,
+					-92.0
+				],
+				[
+					8.0,
+					-109.0
+				],
+				[
+					12.0,
+					-117.0
+				],
+				[
+					12.0,
+					-118.0
+				],
+				[
+					0.0,
+					-101.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_head_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_head_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_hit_head",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_head (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_leg": {
+			"action": "hit_leg",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_leg_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-53.0
+					],
+					"hand_front": [
+						-42.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-53.0
+					],
+					"hand_front": [
+						-42.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-53.0
+					],
+					"hand_front": [
+						-42.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-56.0
+					],
+					"hand_front": [
+						-44.0,
+						-83.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Chute na perna: o joelho da frente cede, ele afunda e manca um passo, volta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-7.0,
+					-85.0
+				],
+				[
+					-8.0,
+					-83.0
+				],
+				[
+					-7.0,
+					-85.0
+				],
+				[
+					-7.0,
+					-88.0
+				],
+				[
+					-7.0,
+					-90.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				1,
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_leg_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_leg_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_hit_leg",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_leg (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_spin": {
+			"action": "hit_spin",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_spin_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-78.0
+					],
+					"hand_front": [
+						-38.0,
+						-99.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-78.0
+					],
+					"hand_front": [
+						-38.0,
+						-99.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-58.0
+					],
+					"hand_front": [
+						-29.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-58.0
+					],
+					"hand_front": [
+						-29.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-58.0
+					],
+					"hand_front": [
+						-29.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-58.0
+					],
+					"hand_front": [
+						-37.0,
+						-79.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Golpe giratório: a cabeça roda, os braços abrem, ele cambaleia de lado com o chapéu torto e se acha de novo.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					3.0,
+					-89.0
+				],
+				[
+					11.0,
+					-106.0
+				],
+				[
+					15.0,
+					-113.0
+				],
+				[
+					15.0,
+					-118.0
+				],
+				[
+					14.0,
+					-118.0
+				],
+				[
+					1.0,
+					-100.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_spin_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_spin_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 8,
+			"layer_of": "night_w4_hit_spin",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_spin (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_hit_up": {
+			"action": "hit_up",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_hit_up_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Gancho por baixo: o queixo sobe, ele sobe na ponta das galochas, o chapéu salta da cabeça e cai de volta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-4.0,
+					-91.0
+				],
+				[
+					4.0,
+					-108.0
+				],
+				[
+					8.0,
+					-116.0
+				],
+				[
+					10.0,
+					-118.0
+				],
+				[
+					-1.0,
+					-102.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				2,
+				1,
+				2,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_hit_up_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_up_anchor.png",
+			"fps": 14.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_hit_up",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_hit_up (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_idle": {
+			"action": "idle",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_idle_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_idle.png",
+			"fps": 3.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-57.0
+					],
+					"hand_front": [
+						-46.0,
+						-87.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-87.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-45.0,
+						-88.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Guarda (substitui o idle do rig): curvado, o peso na perna de trás (a cintura de trás carregada), punho de corda da frente alto, a âncora de pé atrás presa pela corrente no antebraço; respira devagar, a aba e as tranças vão atrás, o pombo no ombro.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-7.0,
+					-91.0
+				],
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_idle_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_idle_anchor.png",
+			"fps": 3.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_idle",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_idle (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_jab": {
+			"action": "jab",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_jab_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_jab.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-40.0,
+						-87.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-60.0
+					],
+					"hand_front": [
+						-52.0,
+						-89.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-60.0
+					],
+					"hand_front": [
+						-48.0,
+						-89.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				}
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-52.0,
+				-89.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Jab de corda: recolhe o punho, estica o braço da frente inteiro (o ombro vai junto), volta. O pombo se assusta no contato.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-5.0,
+					-92.0
+				],
+				[
+					-13.0,
+					-92.0
+				],
+				[
+					-11.0,
+					-92.0
+				],
+				[
+					-7.0,
+					-92.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				1,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_jab_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_jab_anchor.png",
+			"fps": 13.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_jab",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_jab (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ko": {
+			"action": "ko",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				],
+				[
+					37.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ko_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko.png",
+			"fps": 9.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						13.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-44.0
+					],
+					"hand_front": [
+						-29.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						26.0,
+						-13.0
+					],
+					"hand_front": [
+						-17.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. K.O. SENTADO: a cabeça vai para trás, os joelhos cedem, ele cai sentado encostado na âncora (o chapéu pula e volta torto) e fica ali, zonzo. O pombo foge e pousa no joelho dele.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					2.0,
+					-91.0
+				],
+				[
+					12.0,
+					-101.0
+				],
+				[
+					23.0,
+					-93.0
+				],
+				[
+					16.0,
+					-93.0
+				],
+				[
+					-16.0,
+					-36.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				2,
+				1,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ko_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_anchor.png",
+			"fps": 9.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 5,
+			"layer_of": "night_w4_ko",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ko (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ko_back": {
+			"action": "ko_back",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ko_back_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						18.0,
+						-73.0
+					],
+					"hand_front": [
+						-31.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-73.0
+					],
+					"hand_front": [
+						-24.0,
+						-75.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-64.0
+					],
+					"hand_front": [
+						-13.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-33.0
+					],
+					"hand_front": [
+						-7.0,
+						-51.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-3.0
+					],
+					"hand_front": [
+						2.0,
+						-7.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-3.0
+					],
+					"hand_front": [
+						2.0,
+						-7.0
+					]
+				},
+				{
+					"hand_back": [
+						33.0,
+						-3.0
+					],
+					"hand_front": [
+						2.0,
+						-7.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. K.O. para trás: tomba de costas como um mastro, o chapéu voa, a barba e as tranças caem sobre o peito; a âncora fica de pé.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					12.0,
+					-87.0
+				],
+				[
+					23.0,
+					-102.0
+				],
+				[
+					32.0,
+					-99.0
+				],
+				[
+					33.0,
+					-79.0
+				],
+				[
+					34.0,
+					-67.0
+				],
+				[
+					34.0,
+					-59.0
+				],
+				[
+					34.0,
+					-56.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ko_back_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_back_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_ko_back",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ko_back (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_ko_knees": {
+			"action": "ko_knees",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_ko_knees_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						13.0,
+						-67.0
+					],
+					"hand_front": [
+						-38.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						-7.0,
+						-42.0
+					],
+					"hand_front": [
+						-33.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-31.0
+					],
+					"hand_front": [
+						-31.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-4.0,
+						-31.0
+					],
+					"hand_front": [
+						-31.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						-29.0,
+						-13.0
+					],
+					"hand_front": [
+						-44.0,
+						-16.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-2.0
+					],
+					"hand_front": [
+						-49.0,
+						-4.0
+					]
+				},
+				{
+					"hand_back": [
+						-33.0,
+						-2.0
+					],
+					"hand_front": [
+						-49.0,
+						-4.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. K.O. de joelhos: as pernas cedem, cai de joelhos (galochas de lado), balança e tomba de cara no chão (5 = no chão); o chapéu rola.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					2.0,
+					-91.0
+				],
+				[
+					5.0,
+					-100.0
+				],
+				[
+					6.0,
+					-100.0
+				],
+				[
+					6.0,
+					-99.0
+				],
+				[
+					-1.0,
+					-93.0
+				],
+				[
+					-6.0,
+					-79.0
+				],
+				[
+					-9.0,
+					-71.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				2,
+				1,
+				2,
+				1,
+				2
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_ko_knees_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_knees_anchor.png",
+			"fps": 9.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 7,
+			"layer_of": "night_w4_ko_knees",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_ko_knees (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_limp": {
+			"action": "limp",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_limp_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						9.0,
+						-56.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-56.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-56.0
+					],
+					"hand_front": [
+						-40.0,
+						-77.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-56.0
+					],
+					"hand_front": [
+						-40.0,
+						-78.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Mancando: o peso todo na perna de trás, a da frente só encosta, a guarda caída.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-4.0,
+					-89.0
+				],
+				[
+					-3.0,
+					-88.0
+				],
+				[
+					-4.0,
+					-88.0
+				],
+				[
+					-4.0,
+					-89.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_limp_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp_anchor.png",
+			"fps": 4.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_limp",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_limp (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_limp_heavy": {
+			"action": "limp_heavy",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_limp_heavy_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						9.0,
+						-51.0
+					],
+					"hand_front": [
+						-31.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-51.0
+					],
+					"hand_front": [
+						-31.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-51.0
+					],
+					"hand_front": [
+						-31.0,
+						-49.0
+					]
+				},
+				{
+					"hand_back": [
+						9.0,
+						-51.0
+					],
+					"hand_front": [
+						-31.0,
+						-49.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Mancando muito: curvado até a âncora, a mão da frente pendurada, a barba quase no peito.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-4.0,
+					-85.0
+				],
+				[
+					-3.0,
+					-83.0
+				],
+				[
+					-4.0,
+					-84.0
+				],
+				[
+					-4.0,
+					-85.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_limp_heavy_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp_heavy_anchor.png",
+			"fps": 4.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_limp_heavy",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_limp_heavy (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_low_tide": {
+			"action": "low_tide",
+			"anchor_at": [
+				[
+					-55.0,
+					-47.0
+				],
+				[
+					-47.0,
+					-49.0
+				],
+				[
+					-47.0,
+					-49.0
+				],
+				[
+					-47.0,
+					-49.0
+				],
+				[
+					-47.0,
+					-49.0
+				],
+				[
+					-47.0,
+					-49.0
+				]
+			],
+			"anchor_hand": [
+				"hand_front",
+				"hand_front",
+				"hand_front",
+				"hand_front",
+				"hand_front",
+				"hand_front"
+			],
+			"anchor_layer": "night_w4_low_tide_anchor",
+			"anchor_z": [
+				"front",
+				"front",
+				"front",
+				"front",
+				"front",
+				"front"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_low_tide.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-44.0,
+						-58.0
+					],
+					"hand_front": [
+						-51.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-58.0
+					],
+					"hand_front": [
+						-43.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-58.0
+					],
+					"hand_front": [
+						-43.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-58.0
+					],
+					"hand_front": [
+						-43.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-58.0
+					],
+					"hand_front": [
+						-43.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-58.0
+					],
+					"hand_front": [
+						-43.0,
+						-54.0
+					]
+				}
+			],
+			"loop": false,
+			"loop_from": 2.0,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. MARÉ BAIXA (a janela, ~1,5 s): endireita a âncora de pé à frente e se curva sobre ela, as duas mãos no cepo, ofegante; a sobrancelha cobre o olho pintado = aberto. O pombo volta para o ombro (0-1); 2-5 emendam em loop.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-12.0,
+					-91.0
+				],
+				[
+					-11.0,
+					-89.0
+				],
+				[
+					-9.0,
+					-86.0
+				],
+				[
+					-9.0,
+					-85.0
+				],
+				[
+					-9.0,
+					-85.0
+				],
+				[
+					-9.0,
+					-86.0
+				]
+			],
+			"pombo_frame": [
+				2,
+				1,
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_low_tide_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_low_tide_anchor.png",
+			"fps": 4.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_low_tide",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_low_tide (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_pombo": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_pombo.png",
+			"fps": 0.0,
+			"frame_size": [
+				16,
+				14
+			],
+			"frames": 3,
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): o POMBO-PAPAGAIO do Naufrágio em camada (pedido do Designer, §10): 0 pousado, 1 assustado (asas meio abertas), 2 voando. Pivô nos pés. Cada folha do capitão diz por quadro onde ele está (pombo_at, relativo ao pivô do capitão, já virado) e qual quadro usar (pombo_frame; -1 = fora de cena). No voo as posições já trazem o atraso (ele persegue o alvo) e o bater de asas alterna 2 e 1. Desenhar por cima do corpo.",
+			"pivot": [
+				8,
+				11
+			]
+		},
+		"night_w4_sail": {
+			"action": "sail",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_sail.png",
+			"fps": 6.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-16.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-16.0
+					],
+					"hand_front": [
+						-29.0,
+						-58.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): A VELA VIRA LENÇOL (vitória do vulto, relógio parado). Quadro inteiro 224x200 nos dois modos (é uma folha de momento, com o capitão e o pano juntos). 0 o capitão sentado (o fim do K.O.); 1 a vela solta cai do alto; 2 cobre a cabeça e os ombros; 3 (pico) cobre tudo, um lençol com as pontas do chapéu marcando; 4 assenta (é aqui que o vulto some, na tela); 5 o pano sobe puxado pelo mastro; 6 o capitão sentado olha em volta, o chapéu torto; 7 ele levanta a mão: 'isso aqui é terra firme?' (fica no último). Pano por código (lona creme com as costuras, as dobras pela luz única, o remendo e a corda da barra), assentado sobre a silhueta do próprio capitão.",
+			"peak_frame": 3,
+			"pivot": [
+				139,
+				192
+			]
+		},
+		"night_w4_tap_out": {
+			"action": "tap_out",
+			"anchor_at": [
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				],
+				[
+					51.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none",
+				"none"
+			],
+			"anchor_layer": "night_w4_tap_out_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						2.0,
+						-38.0
+					],
+					"hand_front": [
+						-7.0,
+						-42.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-13.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-16.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-13.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-16.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-13.0,
+						-20.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-16.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-33.0
+					],
+					"hand_front": [
+						-13.0,
+						-20.0
+					]
+				}
+			],
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Desiste: de costas, bate a mão de corda no convés três vezes.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[],
+				[],
+				[],
+				[],
+				[],
+				[],
+				[],
+				[]
+			],
+			"pombo_frame": [
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1,
+				-1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_tap_out_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tap_out_anchor.png",
+			"fps": 10.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 8,
+			"layer_of": "night_w4_tap_out",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_tap_out (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_tide_call": {
+			"action": "tide_call",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					37.0,
+					-45.0
+				],
+				[
+					42.0,
+					-44.0
+				],
+				[
+					42.0,
+					-44.0
+				],
+				[
+					42.0,
+					-44.0
+				],
+				[
+					42.0,
+					-44.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_tide_call_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tide_call.png",
+			"fps": 6.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-58.0
+					],
+					"hand_front": [
+						-46.0,
+						-88.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-69.0
+					],
+					"hand_front": [
+						-40.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						22.0,
+						-89.0
+					],
+					"hand_front": [
+						-42.0,
+						-95.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-102.0
+					],
+					"hand_front": [
+						-36.0,
+						-107.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-103.0
+					],
+					"hand_front": [
+						-36.0,
+						-107.0
+					]
+				},
+				{
+					"hand_back": [
+						24.0,
+						-102.0
+					],
+					"hand_front": [
+						-36.0,
+						-107.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. AVISO DA ONDA (chama a maré): solta a guarda, abre os dois braços e sobe devagar como quem puxa a água; ereto, a cabeça para trás, grita. A âncora fica de pé, a corrente frouxa. ~1 s, segura no último.",
+			"peak_frame": 3.0,
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-7.0,
+					-92.0
+				],
+				[
+					-1.0,
+					-92.0
+				],
+				[
+					6.0,
+					-90.0
+				],
+				[
+					6.0,
+					-90.0
+				],
+				[
+					6.0,
+					-90.0
+				],
+				[
+					6.0,
+					-90.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				1,
+				1,
+				1,
+				1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_tide_call_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tide_call_anchor.png",
+			"fps": 6.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_tide_call",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_tide_call (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_tired": {
+			"action": "tired",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				],
+				[
+					33.0,
+					-47.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_tired_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						4.0,
+						-54.0
+					],
+					"hand_front": [
+						-38.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-54.0
+					],
+					"hand_front": [
+						-38.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-54.0
+					],
+					"hand_front": [
+						-38.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-54.0
+					],
+					"hand_front": [
+						-38.0,
+						-69.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Cansado: curvado, os punhos caem, a sobrancelha cobre o olho pintado, bufa (o suor salta).",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-6.0,
+					-88.0
+				],
+				[
+					-6.0,
+					-87.0
+				],
+				[
+					-6.0,
+					-86.0
+				],
+				[
+					-6.0,
+					-87.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_tired_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tired_anchor.png",
+			"fps": 5.5,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_tired",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_tired (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_victory": {
+			"action": "victory",
+			"anchor_at": [
+				[
+					29.0,
+					-72.0
+				],
+				[
+					29.0,
+					-73.0
+				],
+				[
+					29.0,
+					-72.0
+				],
+				[
+					29.0,
+					-72.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_victory_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_victory.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						13.0,
+						-108.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-109.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-108.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						13.0,
+						-108.0
+					],
+					"hand_front": [
+						-31.0,
+						-64.0
+					]
+				}
+			],
+			"loop": true,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. Vence: endireita a corcunda, a mão da frente na barriga e ERGUE A ÂNCORA pela corrente com o braço de trás (ela balança pendurada), gritando; o pombo pousa no chapéu (o que o conceito pede na derrota do vulto).",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-20.0,
+					-126.0
+				],
+				[
+					-20.0,
+					-127.0
+				],
+				[
+					-20.0,
+					-126.0
+				],
+				[
+					-20.0,
+					-125.0
+				]
+			],
+			"pombo_frame": [
+				0,
+				0,
+				0,
+				0
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_victory_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_victory_anchor.png",
+			"fps": 4.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 4,
+			"layer_of": "night_w4_victory",
+			"loop": true,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_victory (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_wave_break": {
+			"action": "wave_break",
+			"anchor_at": [
+				[
+					15.0,
+					-122.0
+				],
+				[
+					-46.0,
+					-114.0
+				],
+				[
+					-67.0,
+					-35.0
+				],
+				[
+					-67.0,
+					-35.0
+				],
+				[
+					-67.0,
+					-35.0
+				],
+				[
+					-54.0,
+					-45.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_front",
+				"hand_front",
+				"hand_front",
+				"hand_front",
+				"hand_front"
+			],
+			"anchor_layer": "night_w4_wave_break_anchor",
+			"anchor_z": [
+				"back",
+				"front",
+				"front",
+				"front",
+				"front",
+				"front"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_wave_break.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						7.0,
+						-110.0
+					],
+					"hand_front": [
+						-2.0,
+						-112.0
+					]
+				},
+				{
+					"hand_back": [
+						-38.0,
+						-109.0
+					],
+					"hand_front": [
+						-44.0,
+						-107.0
+					]
+				},
+				{
+					"hand_back": [
+						-46.0,
+						-58.0
+					],
+					"hand_front": [
+						-52.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-46.0,
+						-58.0
+					],
+					"hand_front": [
+						-52.0,
+						-53.0
+					]
+				},
+				{
+					"hand_back": [
+						-44.0,
+						-59.0
+					],
+					"hand_front": [
+						-51.0,
+						-54.0
+					]
+				},
+				{
+					"hand_back": [
+						-41.0,
+						-59.0
+					],
+					"hand_front": [
+						-48.0,
+						-56.0
+					]
+				}
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-101.0,
+				-12.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo): a coroa da âncora no asfalto. fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. ONDA QUEBRA: o corpo inteiro cai para a frente, a âncora faz o arco por cima da cabeça e crava no asfalto à frente (2 = contato, o hit é na coroa da âncora), o leque de água e as lascas sobem (2 e 3); ele fica curvado sobre a corrente e começa a puxar a âncora de volta.",
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					34.0,
+					-107.0
+				],
+				[
+					28.0,
+					-118.0
+				],
+				[
+					21.0,
+					-118.0
+				],
+				[
+					17.0,
+					-118.0
+				],
+				[
+					17.0,
+					-118.0
+				],
+				[
+					19.0,
+					-118.0
+				]
+			],
+			"pombo_frame": [
+				2,
+				1,
+				2,
+				1,
+				2,
+				1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_wave_break_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_wave_break_anchor.png",
+			"fps": 12.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_wave_break",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_wave_break (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"night_w4_wave_rise": {
+			"action": "wave_rise",
+			"anchor_at": [
+				[
+					33.0,
+					-47.0
+				],
+				[
+					39.0,
+					-67.0
+				],
+				[
+					30.0,
+					-109.0
+				],
+				[
+					33.0,
+					-120.0
+				],
+				[
+					34.0,
+					-121.0
+				],
+				[
+					33.0,
+					-120.0
+				]
+			],
+			"anchor_hand": [
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back",
+				"hand_back"
+			],
+			"anchor_layer": "night_w4_wave_rise_anchor",
+			"anchor_z": [
+				"back",
+				"back",
+				"back",
+				"back",
+				"back",
+				"back"
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_wave_rise.png",
+			"fps": 8.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9.0,
+						-58.0
+					],
+					"hand_front": [
+						-22.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						11.0,
+						-69.0
+					],
+					"hand_front": [
+						2.0,
+						-71.0
+					]
+				},
+				{
+					"hand_back": [
+						18.0,
+						-107.0
+					],
+					"hand_front": [
+						9.0,
+						-104.0
+					]
+				},
+				{
+					"hand_back": [
+						27.0,
+						-109.0
+					],
+					"hand_front": [
+						19.0,
+						-111.0
+					]
+				},
+				{
+					"hand_back": [
+						27.0,
+						-110.0
+					],
+					"hand_front": [
+						19.0,
+						-112.0
+					]
+				},
+				{
+					"hand_back": [
+						27.0,
+						-109.0
+					],
+					"hand_front": [
+						19.0,
+						-111.0
+					]
+				}
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py. ONDA SOBE: agarra a corrente com as duas mãos, gira o tronco e arranca a âncora do chão; ela passa por trás e sobe até em cima da cabeça, de boca para baixo, e ele segura lá (o pé da frente na ponta). O pombo foge. Segura no último.",
+			"peak_frame": 3.0,
+			"pivot": [
+				64,
+				130
+			],
+			"pombo_at": [
+				[
+					-9.0,
+					-84.0
+				],
+				[
+					14.0,
+					-108.0
+				],
+				[
+					29.0,
+					-118.0
+				],
+				[
+					39.0,
+					-118.0
+				],
+				[
+					39.0,
+					-118.0
+				],
+				[
+					39.0,
+					-118.0
+				]
+			],
+			"pombo_frame": [
+				1,
+				1,
+				2,
+				1,
+				2,
+				1
+			],
+			"pombo_layer": "night_w4_pombo"
+		},
+		"night_w4_wave_rise_anchor": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_wave_rise_anchor.png",
+			"fps": 8.0,
+			"frame_size": [
+				224,
+				200
+			],
+			"frames": 6,
+			"layer_of": "night_w4_wave_rise",
+			"loop": false,
+			"note": "Fase 10c (Artista de Personagens): CAMADA DA ÂNCORA de night_w4_wave_rise (âncora, corrente da mão até o olhal e o impacto no asfalto). Mesmo índice de quadro e mesmo chão (pivô) do corpo; desenhar POR CIMA do corpo. Só tem os pixels que aparecem: quando a âncora está atrás (anchor_z back, a guarda), a parte coberta pela perna já vem recortada.",
+			"pivot": [
+				139,
+				192
+			],
+			"z": "front"
+		},
+		"portrait_night_w4": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w4.png",
+			"fps": 0.0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e do cartão CAPÍTULO FINAL. Capitão Naufrágio (night_w4, chefe final da lenda do Gato Preto, 10c; amostra aprovada pelo dono, com os retoques): velho capitão enorme e curvado, casaco azul-marinho com galão, tapa-olho com o olho pintado, tranças de barba com boias, chapéu de três pontas com a estrela-do-mar, mãos de corda, galochas, o pombo-papagaio no ombro e a âncora de 40 kg na corrente. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w4_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_night_w4_silhouette.png",
+			"fps": 0.0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10c (Artista de Personagens): silhueta do Dossiê/cartão antes de vencer = o recorte do retrato pintado de escuro com contorno em cima e UMA pista: o GALÃO do chapéu de três pontas e a ESTRELA-DO-MAR na copa ('o do chapéu com a estrela').",
+			"pivot": [
+				0,
+				0
+			]
+		}
+	}
+}
