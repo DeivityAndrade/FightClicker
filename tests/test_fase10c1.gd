@@ -187,6 +187,10 @@ func _teste_dados() -> void:
 	checar(str(f.style.id) == "world_disco" and str(f.trophy.id) == "bola_brejo" and int(f.trophy.slot) == 3 and str(f.arena) == "arena_brejo", "estilo world_disco, troféu no lugar 3, arena do Brejo")
 	checar(float(f.moment.ufo_s) == 4.0 and float(f.moment.ufo_s_short) == 1.5 and bool(f.moment.banner_at_end) and int(f.signal.bounce_text_every) == 3, "momento e sinais do storyboard")
 	checar(gs._mundo.pistas_max() == 2, "pistas até 2")
+	# B3 do QA: o HUD procura o lutador por `chave_mundial_alvo` (acha o final, fora de `fighters`) e lê apelido, anônimo e perfil
+	var alvo: Dictionary = gs.chave_mundial_alvo(FIM)
+	checar(str(alvo.get("id", "")) == FIM and str(alvo.nickname) == "night_final_nick" and str(alvo.anon) == "night_final_anon" and str(alvo.profile) == "RESISTENTE",
+		"B3: chave_mundial_alvo(night_final) devolve apelido, anônimo e perfil (o HUD não precisa de `fighters`)")
 	var rq: Dictionary = gs._final.bloco().requires
 	checar(str(rq.won) == W3 and int(rq.after_campaigns) == 1, "destrave: Cornélio vencido + 1 campanha")
 	checar(gs._final.paginas(true).size() == 2 and str(gs._final.paginas(true)[1].id) == "comic_final", "2 páginas finais, a última é comic_final")
