@@ -50,6 +50,7 @@ var _banner_dado := false
 var _mask_id := 0
 var _mask_voou := false
 var _ja := 0.0
+var _ko_real := 0  # ms do relógio real no golpe do K.O. (a câmera lenta não conta)
 var _venceu := false
 var _ko := false
 var _balao_ate := -1.0
@@ -450,6 +451,20 @@ func reacao(e: Dictionary, _reac: String) -> String:
 	return ""
 
 
+## O golpe do K.O. bateu (relógio real: os tempos do storyboard valem em tempo real, não no relógio da luta em câmera lenta).
+func marcar_ko() -> void:
+	_ko_real = Time.get_ticks_msec()
+
+
+## Vitória por pontos (B2): ele cansa, a máscara escorrega e ele não arruma; o letreiro é o dele (ELE DESISTIU / E VOLTOU PRO DISCO), não o do beco.
+func pontos() -> void:
+	t._estado(1, "tired")
+	_corpo().definir(t._nome(1, "mascara"))
+	_corpo().parar(0)
+	t._texto_banner(UiTema.txt("world_final_points_banner", "ELE DESISTIU").to_upper(), UiTema.Y2, 2)
+	t._texto_sub(UiTema.txt("world_final_points_sub", "E VOLTOU PRO DISCO").to_upper(), UiTema.CREAM)
+
+
 ## Um acerto seu nele (chamado por `_acertou`). O motor já decidiu tudo: `bounce` (número cinza), `mask_slip` (1ª vez), `sign` (o ÚNICO aviso de texto) e `boing_ko`.
 func quica(e: Dictionary) -> void:
 	if int(e.get("target", 1)) != 1:
@@ -462,7 +477,7 @@ func quica(e: Dictionary) -> void:
 		t.sfx.por_id("tap_glove", 0.45)  # o quique
 	var sinal := str(e.get("sign", ""))
 	var texto := str(e.get("sign_text", ""))
-	if sinal != "" and texto != "":
+	if sinal != "" and texto != "" and not bool(e.get("ko", false)):  # B4: no golpe do K.O. nenhum aviso cobre a queda
 		_aviso(texto, UiTema.G3 if sinal == "bounce" else UiTema.WHITE)
 
 
@@ -571,6 +586,8 @@ func fim_da_luta() -> bool:
 	t._shake_t = 0.0
 	var t_fim := float(res.get("t_ko", res.get("t_end", 0.0))) if _ko else float(res.get("t_end", 0.0))
 	_ja = maxf(float(t._clock) - t_fim, 0.0)
+	if _ko and _ko_real > 0:
+		_ja = float(Time.get_ticks_msec() - _ko_real) / 1000.0
 	_pular_vis = false
 	_ult.clear()
 	if _venceu:
@@ -580,8 +597,9 @@ func fim_da_luta() -> bool:
 		_saida_pronta = false
 		t.sfx.publico(-14.0)
 		if not _ko:
-			# vitória por pontos: ele fica cansado, a máscara escorrega e ele não arruma mais; o sub VITÓRIA entra agora
-			t._texto_sub(UiTema.txt("world_victory_sub", "VITÓRIA").to_upper(), UiTema.CREAM)
+			# vitória por pontos: ele já cansou, a máscara escorregou e o letreiro saiu em `pontos()`; aqui só segura a pose
+			_hold = maxf(1.6 - _ja, 0.5)
+			_pular_ok = 0.6
 			_corpo().definir(t._nome(1, "mascara"))
 			_corpo().parar(0)
 		elif not _mask_voou:
@@ -667,6 +685,7 @@ func _saida_longa(s: float) -> void:
 			_corpo().position = _base
 			if _mascara != null:
 				_mascara.visible = false  # a máscara está na mão dele
+			t._apagar_letreiros_do_fim()  # B1: nada cobre a fala (APAGOU!/VITÓRIA saem quando o balão entra)
 			_balao_fala("win", _base + Vector2(-16.0, -60.0))
 		if s >= 0.4 and _muda("senta_q", 1):
 			_corpo().parar(1)

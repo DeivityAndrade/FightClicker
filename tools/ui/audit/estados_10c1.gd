@@ -9,7 +9,7 @@ const NOMES := [
 	"f10c1_previa", "f10c1_previa_pistas",
 	"f10c1_entrada_postes", "f10c1_entrada_disco", "f10c1_entrada_escada", "f10c1_entrada_gesto", "f10c1_entrada_nome", "f10c1_entrada_curta",
 	"f10c1_luta_parada", "f10c1_boing", "f10c1_mascara", "f10c1_escorregou",
-	"f10c1_ko_mascara", "f10c1_ko_vitoria",
+	"f10c1_ko_mascara", "f10c1_ko_vitoria", "f10c1_pontos_desistiu", "f10c1_pontos_balao", "f10c1_pontos_saida",
 	"f10c1_saida_balao", "f10c1_saida_escada", "f10c1_saida_postes", "f10c1_saida_neide", "f10c1_saida_curta",
 	"f10c1_derrota_aceno", "f10c1_derrota_fala",
 	"f10c1_cartao_trancado", "f10c1_cartao_aberto", "f10c1_cartao_desafio",
@@ -77,10 +77,10 @@ func _vulto(m: float) -> Dictionary:
 
 ## Acha uma semente que dê o desfecho pedido e a deixa pronta: `briga_lutar` vai sortear exatamente ela.
 ## quer: "win_ko" (vence por K.O. com pelo menos 1 quique antes), "win_pontos" (vence no gongo), "win_raro" (vence com 50% da vida), "lose" (perde), "win" (qualquer).
-func _semente_para(atributos: Dictionary, quer: String) -> bool:
+func _semente_para(atributos: Dictionary, quer: String, ti: int = 0) -> bool:
 	au.gs.atributos = atributos.duplicate()
 	var jog: Array = au.gs._luta._atributos_cru()
-	var tat := str(au.gs.lutas.taticas[0].id)
+	var tat := str(au.gs.lutas.taticas[ti].id)
 	var adv: Array = au.gs._final.adv_final()
 	var mt: Luta = au.gs._linhagem.motor_para(adv, tat, jog)
 	for k in range(1, 900):
@@ -121,14 +121,22 @@ func _ate_a_previa(nome: String) -> Node:
 ## Da prévia à arena com o desfecho pedido. `mutar` mexe nos eventos antes (só para forçar um sinal na captura). Devolve a tela (a luta já começou).
 func _lutar(nome: String, atributos: Dictionary, quer: String, mutar: Callable = Callable()) -> Node:
 	var jp = await _ate_a_previa(nome)
-	var achou := _semente_para(atributos, quer)
-	if not achou and quer == "win_pontos":  # a vitória no gongo é rara: varre o tamanho do vulto até achar uma semente
-		for m in [0.3, 0.5, 0.6, 0.7, 0.8, 0.85, 1.1, 1.2, 1.4, 1.7, 2.0, 2.5, 3.0, 4.0, 6.0, 10.0, 20.0, 50.0]:
-			if _semente_para(_vulto(m), quer):
-				achou = true
-				break
+	var achou := false
+	var ti := 0
+	if quer == "win_pontos":  # a vitória no gongo é rara (~3%): só no calibre dele, com Defensivo ou Contra-ataque
+		au.gs.arte_id = "boxing"  # Boxe, Mão rápida: o caso em que o QA achou a vitória por pontos
+		au.gs.passiva_carreira = 1
+		au.gs._atualizar_passiva()
+		for t_i in [1, 2]:
+			for m in [1.0, 0.95, 1.05, 0.9]:
+				var soma: float = 84.0e12 * m
+				if not achou and _semente_para({"strength": 0.36 * soma, "agility": 0.30 * soma, "endurance": 0.34 * soma}, quer, t_i):
+					achou = true
+					ti = t_i
+	else:
+		achou = _semente_para(atributos, quer)
 	au._exigir(achou, nome, "há semente para o desfecho '%s'" % quer)
-	var info: Dictionary = au.gs.briga_lutar(str(au.gs.lutas.taticas[0].id))
+	var info: Dictionary = au.gs.briga_lutar(str(au.gs.lutas.taticas[ti].id))
 	au._exigir(not info.is_empty() and bool(info.get("final", false)), nome, "LUTAR devolve a luta do capítulo final")
 	au._exigir(bool(info.result.win) == (quer != "lose"), nome, "o desfecho é o pedido (%s)" % quer)
 	if mutar.is_valid():
@@ -306,6 +314,12 @@ func _fins() -> void:
 		au._exigir(voa, "f10c1_ko_mascara", "a máscara se solta e voa no K.O.")
 		await au._esperar(0.1)
 		await au._ver("f10c1_ko_mascara")
+		var ap: bool = await _ate(func() -> bool: return tl._banner.visible and tl._banner.text == "APAGOU!", 20.0)
+		var t_ap := float(Time.get_ticks_msec() - v._ko_real) / 1000.0
+		au._exigir(ap and t_ap > 0.8 and t_ap < 1.6, "f10c1_ko_vitoria", "B5: APAGOU! ~1,2 s depois do impacto em tempo real (%.2f s)" % t_ap)
+		var pv: bool = await _ate(func() -> bool: return v._pular_vis, 20.0)
+		var t_pv := float(Time.get_ticks_msec() - v._ko_real) / 1000.0
+		au._exigir(pv and t_pv > 1.6 and t_pv < 2.3, "f10c1_ko_vitoria", "B5: o PULAR só aos ~1,8 s do impacto, em tempo real (%.2f s)" % t_pv)
 		var k: bool = await _ate(func() -> bool: return tl._pre == "mundo" and v._modo == "saida" and tl._pre_t >= 0.15, 40.0)
 		au._exigir(k, "f10c1_ko_vitoria", "o K.O. fica sozinho na tela antes da cena dele")
 		au._exigir(tl._banner.visible and tl._banner.text == "APAGOU!" and tl._banner_sub.visible and tl._banner_sub.text == "VITÓRIA", "f10c1_ko_vitoria", "APAGOU! e VITÓRIA ('%s' / '%s')" % [tl._banner.text, tl._banner_sub.text])
@@ -316,7 +330,7 @@ func _fins() -> void:
 		var b: bool = await _ate(func() -> bool: return v._modo == "saida" and tl._pre_t >= v._hold + 0.5, 20.0)
 		au._exigir(b and str(tl._l[1].spr.nome_sprite).ends_with("_senta_mascara"), "f10c1_saida_balao", "ele senta e põe a máscara torta")
 		au._exigir(tl._balao.ativo(), "f10c1_saida_balao", "o balão: vou contar lá em cima.")
-		au._exigir(tl._banner.visible and tl._banner_sub.visible, "f10c1_saida_balao", "APAGOU! e VITÓRIA continuam na tela")
+		au._exigir(not tl._banner.visible and not tl._banner_sub.visible, "f10c1_saida_balao", "B1: APAGOU! e VITÓRIA saíram: nada cobre a fala")
 		await au._ver("f10c1_saida_balao")
 		var e: bool = await _ate(func() -> bool: return tl._pre_t >= v._hold + 1.55, 20.0)
 		au._exigir(e and v._escada.visible and v._disco.position.y > 100.0, "f10c1_saida_escada", "o disco desceu e a escadinha caiu ao lado dele")
@@ -341,6 +355,28 @@ func _fins() -> void:
 		au._exigir(c and v2._cone.visible, "f10c1_saida_curta", "o disco liga o cone e puxa ele para cima")
 		await au._ver("f10c1_saida_curta")
 		await _ate(func() -> bool: return t2.finalizada or _fluxo().janela != null, 30.0)
+		_fim()
+	if _quer(["f10c1_pontos_desistiu", "f10c1_pontos_balao", "f10c1_pontos_saida"]):
+		_montar()  # sem ficha: sem pista, o calibre que o QA usou
+		au._exigir(_f()._capuz(), "f10c1_pontos_desistiu", "o capuz fica clicável")
+		var tp = await _lutar("f10c1_pontos_desistiu", _vulto(1.0), "win_pontos")
+		var vp = _vis(tp)
+		Engine.time_scale = 6.0  # a luta inteira (3 rounds) passa rápido; volta ao normal no gongo
+		var d: bool = await _ate(func() -> bool: return tp._banner.visible and tp._banner.text in ["ELE DESISTIU", "APAGOU!"], 120.0)
+		Engine.time_scale = 1.0
+		au._exigir(d, "f10c1_pontos_desistiu", "B2: o letreiro da vitória por pontos é o dele (ELE DESISTIU), não o do beco ('%s')" % tp._banner.text)
+		await au._esperar(0.2)
+		au._exigir(tp._banner_sub.visible and tp._banner_sub.text == "E VOLTOU PRO DISCO", "f10c1_pontos_desistiu", "linha de baixo: E VOLTOU PRO DISCO ('%s')" % tp._banner_sub.text)
+		au._exigir(str(tp._l[1].spr.nome_sprite).ends_with("_mascara"), "f10c1_pontos_desistiu", "ele não fica em guarda: cansado, a máscara escorregou (%s)" % str(tp._l[1].spr.nome_sprite))
+		await au._ver("f10c1_pontos_desistiu")
+		var pb: bool = await _ate(func() -> bool: return vp._modo == "saida" and tp._pre_t >= vp._hold + 0.5, 30.0)
+		au._exigir(pb and tp._balao.ativo(), "f10c1_pontos_balao", "o balão: vou contar lá em cima.")
+		au._exigir(not tp._banner.visible and not tp._banner_sub.visible, "f10c1_pontos_balao", "B1: os letreiros saíram antes da fala")
+		await au._ver("f10c1_pontos_balao")
+		var ps: bool = await _ate(func() -> bool: return tp._pre_t >= vp._hold + 3.0, 30.0)
+		au._exigir(ps and vp._postes.visible and vp._postes.frame < 6, "f10c1_pontos_saida", "a luz volta também depois da vitória por pontos")
+		await au._ver("f10c1_pontos_saida")
+		await _ate(func() -> bool: return tp.finalizada or _fluxo().janela != null, 30.0)
 		_fim()
 	if _quer(["f10c1_derrota_aceno", "f10c1_derrota_fala"]):
 		_montar(_ficha(0, 1, 0, false, 1))

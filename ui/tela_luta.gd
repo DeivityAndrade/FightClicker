@@ -774,6 +774,11 @@ func _dados_bandido() -> Dictionary:
 		var p1: Dictionary = luta.get("opp_phase1", {})
 		return {"name": str(p1.get("nickname", p1.get("name", "???"))), "profile": str(p1.get("profile", ""))}
 	if _mundo_noite:  # 10a: apelido depois de vencer; antes, o anônimo (O HOMEM DA CARTOLA / O VELHO DE LUVA DE TIRA)
+		if bool(luta.get("final", false)):  # 10c1 (B3 do QA): o Visitante está fora de `fighters`; vem de chave_mundial_alvo
+			var alvo: Dictionary = GameState.chave_mundial_alvo(str(luta.get("fighter", "")))
+			if not alvo.is_empty():
+				var nome_f := UiTema.txt(str(alvo.get("nickname", "")), "???") if _bandido_conhecido() else UiTema.txt(str(alvo.get("anon", "")), UiTema.txt(str(alvo.get("nickname", "")), "???"))
+				return {"name": nome_f, "profile": str(alvo.get("profile", ""))}
 		for b in (GameState.ronda_cfg.noites.get("world", {}).get("fighters", []) as Array):
 			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
 				var nome_w := UiTema.txt(str(b.nickname), "???") if _bandido_conhecido() else UiTema.txt(str(b.anon), UiTema.txt(str(b.nickname), "???"))
@@ -1145,11 +1150,16 @@ func _agendar_tudo() -> void:
 		_cue(t_end + 0.35, func() -> void:
 			if not (lencol_pontos and vencedor == 0):
 				_comemorar(vencedor)
-			if _alley and vencedor == 0:
+			var vis_pontos := _borracha() and vencedor == 0
+			if vis_pontos:
+				_mn.visitante().pontos()  # 10c1 (B2): ele não foge nem fica em guarda: cansa, a máscara escorrega e o letreiro é o dele
+			elif _alley and vencedor == 0:
 				_fuga_tonta(1)  # o bandido perdeu por pontos: SAIU TONTO E FUGIU
 			else:
 				_estado(1 - vencedor, "tired")
-			if _alley:
+			if vis_pontos:
+				pass
+			elif _alley:
 				_texto_banner(str(luta.get("points_banner", "")) if bool(res.win) else str(luta.get("lose_line", "")), UiTema.Y2, 2)
 			else:
 				_texto_sub(UiTema.txt("fight_points", "POR PONTOS"), UiTema.CREAM)
@@ -1747,7 +1757,11 @@ func _acertou(e: Dictionary) -> void:
 	elif ko and not finalizou:
 		_tremer(2, 0.2)
 	if ko and not finalizou:
-		_congelar(1.1, 0.3)  # K.O. em câmera lenta
+		if alvo == 1 and _borracha():
+			_mn.visitante().marcar_ko()  # 10c1 (B5): o relógio real do impacto; a câmera lenta é mais curta para os tempos do storyboard valerem
+			_congelar(0.45, 0.3)
+		else:
+			_congelar(1.1, 0.3)  # K.O. em câmera lenta
 
 
 ## 2a2: arco elétrico do golpe forte do Apagão (já virado para a esquerda, pivô no ponto do contato), ~0,15 s.
