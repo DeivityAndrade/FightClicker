@@ -1,0 +1,7013 @@
+{
+ "_doc": "Fase 10c1 (docs/fases/fase10c1-design.md). Gerado por tools/sim/fase10c1_sim.py exportar a partir de data/ronda.json -> nights.world.final.fighter (night_final). Luta de 1 fase contra o Naufragio com A MARE (tide ja com as pistas: clue.steps somados). chance_200 = vitoria nas sementes 1..200; challenge_200 = vitoria sem nenhuma ONDA acertar. As sementes do Python nao sao as do Godot: o teste compara a chance (estatistica, <= 15 pontos por caso, media <= 0,04). Jogador = (0,36; 0,30; 0,34) x soma do Naufragio x m (m = 0,85; 1; 1,15). Sem arte: art ''.",
+ "clues": {
+  "ally": "capivarao",
+  "max": 2,
+  "guard_add": 0.1,
+  "lock_add": 0.2,
+  "_doc": "PISTAS do aliado (Capivarao). Cada DERROTA para um vilao da chave (ainda nao vencido) da 1 pista dele, ate max. Cada pista afrouxa a passiva dele SO NA NOITE: guarda taken_mult + guard_add por pista; cada campo de trava + lock_add por pista (teto 1). A previa ja conta as pistas (honesta). Vencido o vilao, as pistas dele param de contar (o desafio usa as que ele tinha). Guardadas em permanent.black_cat.world.<id>.clues."
+ },
+ "steps": [
+  {
+   "wave_mult": -1.0
+  },
+  {
+   "low_s": 1.5
+  }
+ ],
+ "casos": [
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.135,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.0,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.07,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.515,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.305,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.445,
+   "challenge_200": 0.155
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.905,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.805,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.385,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.005,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.11,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.865,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.68,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.605,
+   "challenge_200": 0.155
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.94,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.455,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.005,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.22,
+   "challenge_200": 0.08
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.875,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.68,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.735,
+   "challenge_200": 0.155
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.96,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.325,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.03,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.135,
+   "challenge_200": 0.08
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.785,
+   "challenge_200": 0.175
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.705,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.52,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.915,
+   "challenge_200": 0.26
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.765,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.085,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.215,
+   "challenge_200": 0.08
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.915,
+   "challenge_200": 0.175
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.785,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.26
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.77,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.085,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.375,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.175
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.885,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.26
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.155,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.08,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.135,
+   "challenge_200": 0.06
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.5,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.53,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.43,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.86,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.735,
+   "challenge_200": 0.22
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.32,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.17,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.255,
+   "challenge_200": 0.06
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.8,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.72,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.655,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.94,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.95,
+   "challenge_200": 0.22
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.615,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.21,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.33,
+   "challenge_200": 0.105
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.87,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.785,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.765,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.96,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.75,
+    "wave_dodge_mult": 0.27999999999999997,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.22
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.145,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.06,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.1,
+   "challenge_200": 0.07
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.79,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.53,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.43,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.885,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.8,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.365,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.33,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.145,
+   "challenge_200": 0.07
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.89,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.82,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.6,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.955,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.915,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.365,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.33,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.165,
+   "challenge_200": 0.07
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.89,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.82,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.615,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.955,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.915,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.49,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.48,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.42,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.83,
+   "challenge_200": 0.195
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.82,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.69,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.96,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.905,
+   "challenge_200": 0.31
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.655,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.61,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.51,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.195
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.79,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.31
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.655,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.61,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.525,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.195
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.8,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.875,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.31
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.385,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.32,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.23,
+   "challenge_200": 0.085
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.835,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.93,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.835,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.94,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.5,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.55,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.44,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.41,
+   "challenge_200": 0.085
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.905,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.775,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.485,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.505,
+   "challenge_200": 0.1
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 1.0,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.4,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.03,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.165,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.09,
+   "challenge_200": 0.05
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.235,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.705,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.39,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.65,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 3.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.75,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.105,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.27,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.155,
+   "challenge_200": 0.05
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.53,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.855,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.555,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.885,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 1.8,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.86,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.16,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.27,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.215,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.585,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.855,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    32400000000000.0,
+    27000000000000.0,
+    30600000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.665,
+   "challenge_200": 0.16
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.91,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "defensive",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    37260000000000.0,
+    31049999999999.996,
+    35190000000000.0
+   ],
+   "tactic": "counter",
+   "opp": [
+    40000000000000,
+    18000000000000,
+    32000000000000
+   ],
+   "tide": {
+    "start": 1,
+    "every": 3,
+    "wave_mult": 2.25,
+    "wave_dodge_mult": 0.35,
+    "low_s": 3.3,
+    "low_mult": 2.0,
+    "tactics": {
+     "defensive": {
+      "wave_mult": 0.5,
+      "low_mult": 0.5
+     },
+     "counter": {
+      "wave_dodge_mult": 2.0
+     },
+     "aggressive": {}
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.22
+  }
+ ]
+}

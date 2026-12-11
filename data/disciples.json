@@ -94,7 +94,8 @@
 				{ "id": "blue",   "enabled": true, "colors": ["#1f2a44", "#2f4a78", "#4d7bb3"], "tokens": ["b0", "b1", "b2"] },
 				{ "id": "green",  "enabled": true, "colors": ["#1f3d33", "#2f6b4a", "#5aa25a"], "tokens": ["gr0", "gr1", "gr2"] },
 				{ "id": "yellow", "enabled": true, "colors": ["#9a5f36", "#e0a040", "#f5d26b"], "tokens": ["br2", "y0", "y1"] },
-				{ "id": "world_lua_torta", "enabled": false, "requires": "black_cat_style:world_lua_torta", "mark": "cat", "colors": ["#1f2a44", "#2f4a78", "#f5d26b"], "tokens": ["b0", "b1", "y1"] }
+				{ "id": "world_lua_torta", "enabled": false, "requires": "black_cat_style:world_lua_torta", "mark": "cat", "colors": ["#1f2a44", "#2f4a78", "#f5d26b"], "tokens": ["b0", "b1", "y1"] },
+				{ "id": "world_vela", "enabled": false, "requires": "black_cat_style:world_vela", "mark": "cat", "colors": ["#1f2a44", "#d9cdb4", "#f2ece0"], "tokens": ["b0", "cream", "white"] }
 			]
 		},
 		"headband": {

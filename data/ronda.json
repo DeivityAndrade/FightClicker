@@ -906,6 +906,198 @@
 					"_doc_calibre": "Fase 1 Magno 35T (RAPIDO 0,3/0,5/0,2), fase 2 Cornelio 46,5T (FORTE 0,38/0,28/0,34), vida continua, heal 0. No ponto de calibre (vetor do Bento x30 = ~50T, templo avancado): TOTAL 31-40% (mediana 38%), fase 1 100%, vida ao fim da fase 1 65-85%; 1 pista 41-80%, 2 pistas 52-96%; desafio 2-6%. Com plano B (base 0,6): 34-94%. x25 (~42T) 0-18%; x35 (~59T) 89-98%. Leitura por jeito igualada para o total ficar 31-40% nas 6."
 				}
 			],
+			"final": {
+				"_doc": "Fase 10c1 (docs/fases/fase10c1-design.md). CAPITULO FINAL da lenda: o CAPITAO NAUFRAGIO, 1 luta de 1 fase, no cartao proprio do Esconderijo (nao e um 4o degrau da chave). Mesma noite da chave mundial (aproximacao de 1 ocorrencia + luta no motor, previa honesta de 500 sementes, relogio parado, _rng_ronda, atributos crus, gravacao unica no LUTAR). So no complexo e no templo (as locations da chave). Perder so gasta o capuz, marca REVANCHE e da 1 pista do Capivarao (clues.max). Premios so visuais (ficha, 2 paginas do album, carimbo na capa, trofeu lugar 3, titulo, marco do menu, estilo do desafio). A arte do Gato Preto (10c2) sai DERIVADA de won >= 1.",
+				"id": "final",
+				"hidden": true,
+				"_doc_hidden": "Com hidden true o jogo de hoje IGNORA o bloco inteiro (nem cartao '???': este bloco e novo e fica fora de fighters). Ao ligar (Programador): hidden false.",
+				"card": {
+					"title": "world_final_card",
+					"subtitle": "world_final_card_sub",
+					"art": "final_card_ship"
+				},
+				"requires": {
+					"won": "night_w3",
+					"after_campaigns": 1
+				},
+				"_doc_requires": "As duas juntas, alem do que a chave ja pede (world_belts_min, ringue_won, legend_min 150): o Cornelio vencido (permanent.black_cat.world.night_w3.won >= 1) E after_campaigns campanhas depois da 1a vitoria dele (campanha atual >= night_w3.first_win_campaign + after_campaigns: 'o navio leva uma campanha para subir o rio'). Sem lenda nova: medido, a lenda cresce +0 a +8 por campanha depois do Cornelio (o capuz some do complexo/templo), entao um legend_min acima do de hoje seria espera ou nada. Falta mostrada UMA por vez: won (cartao nao aparece), after_campaigns (cartao 'O NAVIO AINDA ESTA SUBINDO O RIO').",
+				"comic_pages": [
+					{
+						"id": "comic_w4",
+						"fighter": "night_final",
+						"image": "comic_w4",
+						"image_rare": "comic_w4_rare",
+						"title": "comic_w4_title",
+						"artist": "comic_w4_artist",
+						"caption": "comic_w4_caption"
+					},
+					{
+						"id": "comic_final",
+						"fighter": "night_final",
+						"image": "comic_final",
+						"title": "comic_final_title",
+						"artist": "comic_final_artist",
+						"caption": "comic_final_caption",
+						"panels": 7
+					}
+				],
+				"_doc_comic": "As 2 ultimas paginas do album (o mesmo comic.pages da chave, lidas daqui depois dos 3 de la). comic_w4 tem versao rara (desafio). comic_final ('A CIDADE DESENHOU') aparece junto na 1a vitoria, nao tem rara, e a ultima pagina do album: 7 quadros por 7 maos (6 testemunhas + o Capivarao). Com o Naufragio vencido a capa ganha o carimbo cover_stamp (FIM DA LENDA).",
+				"cover_stamp": {
+					"id": "fim_da_lenda",
+					"image": "comic_cover_stamp_fim",
+					"text": "comic_cover_stamp_text"
+				},
+				"capivarao_lines": {
+					"unlock": "capi_final_unlock",
+					"seen": "capi_final_seen",
+					"win": "capi_final_win",
+					"loss": "capi_final_loss",
+					"album_end": "capi_album_end",
+					"where": "capi_final_where"
+				},
+				"osmar_line": {
+					"id": "osmar_rio",
+					"trigger": "night_final_fought",
+					"repeat": "once"
+				},
+				"_doc_osmar": "Fala nova do Osmar na escola (repeat once), no dia seguinte a 1a luta contra o Naufragio (vitoria ou derrota). Nenhuma fala antiga muda.",
+				"art_prize": {
+					"id": "gato_preto",
+					"from": "10c2",
+					"notice": "night_final_art_notice"
+				},
+				"_doc_art_prize": "So documentacao nesta fase: a arte do Gato Preto (10c2) e DERIVADA de night_final.won >= 1 (nada gravado a parte). Quando a 10c2 entrar, quem ja venceu ganha na hora e ve 1 vez o aviso notice. Na 10c1 nada disso aparece.",
+				"fighter": {
+					"id": "night_final",
+					"approach": {
+						"id": "world_final",
+						"name": "world_occ_final",
+						"spot": "world_spot_final",
+						"gap_min": 1.1,
+						"gap_max": 1.7,
+						"warn_s": 0.45,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "night_final_name",
+					"nickname": "night_final_nick",
+					"anon": "night_final_anon",
+					"profile": "FORTE",
+					"preview_samples": 500,
+					"strength": 40000000000000,
+					"agility": 18000000000000,
+					"endurance": 32000000000000,
+					"passive": {
+						"id": "adv_mare_cheia",
+						"_doc": "A MARE (adv_mare_cheia). Os ataques dele vem em ONDAS: cada ataque NORMAL dele (nao o contragolpe) conta 1, a partir de tide.start (1: a enchente da entrada ja e o 1o degrau). O ataque em que a conta chega a multiplo de every e a ONDA: a sua esquiva contra ela sai x wave_dodge_mult (teto dodge_cap) e, se acerta, o dano sai x wave_mult. Da ONDA (acertando ou nao) ate t + low_s e a MARE BAIXA: todo golpe SEU que acerta nele sai x low_mult. tactics (da SUA tatica) e types (do SEU jeito principal; sem arte = nada) MULTIPLICAM os 3 campos. Ele nao le nem trava: plano B nunca entra. Nenhum sorteio novo.",
+						"tide": {
+							"_doc": "Resolvido no preparar(): wave_mult, low_mult e wave_dodge_mult x types[seu jeito]; depois + clue.steps das pistas (pisos: wave_mult >= 1, low_s >= 0); na luta x tactics[sua tatica]. DEFENSIVO: a ONDA bate pela metade, mas fechado nao aproveita a mare baixa. CONTRA-ATAQUE: esquiva a ONDA como um golpe comum (0,35 x 2) e o contragolpe cai na mare baixa. AGRESSIVO: aguenta a ONDA inteira e bate x2 na mare baixa.",
+							"start": 1,
+							"every": 3,
+							"wave_mult": 2.5,
+							"wave_dodge_mult": 0.35,
+							"low_s": 1.8,
+							"low_mult": 2.0,
+							"tactics": {
+								"defensive": {
+									"wave_mult": 0.5,
+									"low_mult": 0.5
+								},
+								"counter": {
+									"wave_dodge_mult": 2.0
+								},
+								"aggressive": {}
+							},
+							"types": {
+								"fast_hands": {},
+								"counter_punch": {
+									"wave_mult": 1.1,
+									"low_mult": 1.2,
+									"wave_dodge_mult": 0.8
+								},
+								"submission": {},
+								"top_control": {
+									"wave_mult": 1.15
+								},
+								"shin": {
+									"wave_mult": 0.6,
+									"low_mult": 1.2
+								},
+								"thai_clinch": {
+									"wave_mult": 1.3
+								}
+							}
+						}
+					},
+					"challenge": {
+						"type": "no_wave",
+						"text": "world_ch_final",
+						"_doc": "VENCA SEM SER PEGO POR NENHUMA ONDA: vitoria com wave_hits == 0 (toda ONDA esquivada ou ele caiu antes da 1a). O motor devolve wave_hits e waves no resultado."
+					},
+					"clue": {
+						"_doc": "Pistas do Capivarao (ate clues.max 2), so a noite: a pista i soma steps[i-1] no tide resolvido. Pista 1 ('ele conta as ondas nos dedos'): a ONDA bate menos (wave_mult -1). Pista 2 ('depois da terceira ele fica olhando o mapa'): a mare baixa dura mais (low_s +1,5). clues.lock_add e guard_add nao valem (ele nao tem trava nem guarda). Previa honesta.",
+						"steps": [
+							{
+								"wave_mult": -1.0
+							},
+							{
+								"low_s": 1.5
+							}
+						]
+					},
+					"clue_lines": [
+						"night_final_clue",
+						"night_final_clue_1",
+						"night_final_clue_2"
+					],
+					"dossier": {
+						"portrait": "night_final_portrait",
+						"rap_sheet": "night_final_rap",
+						"headline": "night_final_headline",
+						"witness": "night_final_witness"
+					},
+					"clipping": "night_final_clipping",
+					"entrance_banner": "night_final_entrance",
+					"moment": {
+						"id": "river",
+						"when": "entrance",
+						"river_s": 6.0,
+						"river_s_short": 2.0,
+						"_doc": "A AVENIDA VIRA RIO (so tela, relogio parado, pulavel): semaforo verde, bueiros cospem agua em fileira, a agua sobe, as amarras estouram, o navio range, desencalha e sai navegando com o ringue no conves. river_s na 1a vez, river_s_short depois. Durante a luta o fundo corre em loop (camadas). Nao muda evento, sorteio, dano nem chance."
+					},
+					"signal": {
+						"rise_text": "world_mare_sobe",
+						"wave_text": "world_onda",
+						"low_text": "world_mare_baixa",
+						"tell_s": 1.0,
+						"levels": 3,
+						"fall_wave": true,
+						"_doc": "So tela (o resultado ja esta decidido): cada ataque dele sobe a agua do conves 1 degrau (levels degraus; a enchente da entrada ja deixa no 1); o 1o ataque dele mostra MARE SOBE! (rise_text). tell_s antes da ONDA ele levanta a ancora (se faltar tempo, o aviso comeca no fim da entrada); a ONDA passa pela avenida e mostra ONDA! (wave_text); depois MARE BAIXA (low_text) enquanto ele puxa a ancora (low_s do tide resolvido). fall_wave: se ele cai antes de atacar, a queda levanta uma onda que lava o conves e mostra MARE SOBE! do mesmo jeito (R5)."
+					},
+					"lines": {
+						"enter": "night_final_line_enter",
+						"win": "night_final_line_win",
+						"lose": "night_final_line_lose",
+						"bridge": "night_final_line_bridge"
+					},
+					"style": {
+						"id": "world_vela",
+						"field": "top_color",
+						"option": "world_vela"
+					},
+					"trophy": {
+						"id": "ancora_interrogacao",
+						"slot": 3,
+						"sprite": "trophy_final_ancora",
+						"sprite_rare": "trophy_final_ancora_rare",
+						"name": "trophy_final_name",
+						"name_rare": "trophy_final_rare_name"
+					},
+					"press_title": "press_title_final",
+					"menu_layer": "mastro_vela",
+					"_doc_calibre": "Naufragio 40T/18T/32T (soma 90T = 1,94x o Cornelio; FORTE 'pesado': 0,44/0,20/0,36). Ponto de calibre: vetor do Bento x50 (~84T de soma; ~p86 das noites do templo). Melhor tatica, 500 sementes, 0 pistas: 36-47% (mediana 45%); melhor - pior tatica 16-35 pontos; desafio (a maior entre as taticas) 0-20%. 1 pista 46-64%; 2 pistas 46-80%. x46 (~77T) 18-28%; x54 (~91T) 54-73%. Plano B nunca entra (ele nao trava)."
+				}
+			},
 			"capivarao": {
 				"_doc": "Aliado (P3): busto no Esconderijo, falas fixas [ROT] (fase10a-propostas.md Parte 3). Nao luta, nao da poder.",
 				"bust": "capivarao_bust",
