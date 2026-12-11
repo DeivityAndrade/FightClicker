@@ -71,7 +71,8 @@
 				{ "id": "night", "enabled": false, "requires": "black_cat_style:night_shorts", "mark": "cat", "colors": ["#14101a", "#2a2233", "#3d3346", "#e0a040"], "tokens": ["ink", "d1", "d2", "y0"] },
 				{ "id": "live_wire", "enabled": false, "requires": "black_cat_style:live_wire", "mark": "cat", "rare": true, "colors": ["#2a2233", "#e0a040", "#f5d26b", "#2a2233"], "tokens": ["d1", "y0", "y1", "d1"] },
 				{ "id": "ringue_rasgado", "enabled": false, "requires": "black_cat_style:ringue_rasgado", "mark": "cat", "colors": ["#4a4552", "#6b6570", "#8f8890", "#d9cdb4"], "tokens": ["g0", "g1", "g2", "cream"] },
-				{ "id": "world_1961", "enabled": false, "requires": "black_cat_style:world_1961", "mark": "cat", "colors": ["#8f8890", "#d9cdb4", "#b8b0aa", "#9a5f36"], "tokens": ["g2", "cream", "g3", "br2"] }
+				{ "id": "world_1961", "enabled": false, "requires": "black_cat_style:world_1961", "mark": "cat", "colors": ["#8f8890", "#d9cdb4", "#b8b0aa", "#9a5f36"], "tokens": ["g2", "cream", "g3", "br2"] },
+				{ "id": "world_disco", "enabled": false, "requires": "black_cat_style:world_disco", "mark": "cat", "colors": ["#1f3d33", "#2f6b4a", "#5aa25a", "#f5d26b"], "tokens": ["gr0", "gr1", "gr2", "y1"] }
 			]
 		},
 		"top": {
