@@ -932,7 +932,7 @@ func iniciar(dados: Dictionary) -> void:
 	_mn = LutaMundo.new(self) if _mundo_noite else null
 	if _mn != null and LutaMundo.e_chefe(dados):
 		_mn.configurar_chefe(dados)
-	_lc = LutaLencol.new(self) if _alley else null
+	_lc = LutaLencol.new(self) if _alley and not bool(dados.get("final", false)) else null  # 10c1: no final o lençol é a vela (luta_naufragio.gd)
 	_rg_ov = null
 	_rg_fase = ""
 	_arte_noite = dados.get("art", {}) if _alley and dados.get("art", {}) is Dictionary else {}
@@ -1394,6 +1394,8 @@ func _agendar_evento(e: Dictionary) -> void:
 		return
 	# Golpe da luta (data/moves.json): usa o sprite do golpe se ele existir; senão, o jab/heavy de sempre.
 	var anim := _anim_do_golpe(quem, e)
+	if _mn != null:
+		anim = _mn.anim_do_golpe(quem, e, anim)  # 10c1: a ONDA do Naufrágio bate com a âncora
 	var especial := bool(e.get("especial", false))
 	if especial:
 		var esp := _golpe_especial(e)

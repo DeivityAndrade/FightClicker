@@ -13,6 +13,7 @@ const X1 := 476.0
 const ATRIBUTOS := ["strength", "agility", "endurance"]
 const ALTURA := 290.0
 const ALTURA_EXTRA_FASES := 32.0  # 10b: o chefe de 2 fases tem a linha "2 FASES / FASE 1 · FASE 2" e a da vida que continua
+const ALTURA_EXTRA_FINAL := 34.0  # 10c1: o Naufrágio tem a linha da maré em cada tática e a nota das 500 lutas simuladas
 
 var _dados: Dictionary = {}
 var _tatica := ""
@@ -25,6 +26,7 @@ var _dica: Label
 var _desafio: Label
 var _y_desafio := 0.0
 var _alt := ALTURA
+var _linhas_mare: Dictionary = {}  # 10c1: tática -> a linha da maré (AGUENTA A ONDA / ESQUIVA E PUNE / APOSTA NA MARÉ BAIXA)
 var _linha_fases: Label  # 10b: "FASE 2: ???" ou "FASE 1: x% · FASE 2: y%" (segue a tática)
 var _cartao: CartaoPassiva
 var _cartao_adv: CartaoAdversario
@@ -33,7 +35,7 @@ var _t := 0.0
 
 func abrir_com(dados: Dictionary) -> void:
 	_dados = dados
-	_alt = ALTURA + (ALTURA_EXTRA_FASES if _dois_fases() else 0.0)
+	_alt = ALTURA + (ALTURA_EXTRA_FASES if _dois_fases() else 0.0) + (ALTURA_EXTRA_FINAL if _final() else 0.0)
 	_tatica = str(dados.get("tactic", ""))
 	_montar()
 	_escolher(_tatica, false)
@@ -52,6 +54,11 @@ func _mundo() -> bool:
 ## 10b: o chefe de 2 fases (o Cornélio): a prévia mostra 1 número (a luta inteira) e as linhas das fases.
 func _dois_fases() -> bool:
 	return _mundo() and int(_dados.get("phases", 1)) == 2
+
+
+## 10c1: o capítulo final (o Capitão Naufrágio): a prévia de 500 sementes e a linha da maré por tática.
+func _final() -> bool:
+	return _mundo() and _dados.has("tide_line")
 
 
 ## 8b3: o id do lutador da noite (`fighter` no Ringue e na chave mundial, `bandit` na briga).
@@ -182,6 +189,9 @@ func _montar() -> void:
 		_montar_tatica(t, x, y)
 		x += 107.0
 	y += 22.0 + 2.0 + 13.0 + 2.0
+	if _final():
+		_montar_mare(y)
+		y += ALTURA_EXTRA_FINAL
 	_dica = UiTema.rotulo(painel, "", UiTema.G3, X0, y, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
 	y += 16.0
 
@@ -205,6 +215,19 @@ func _montar() -> void:
 	sair.pressed.connect(func() -> void: sair_pedido.emit())
 	var lutar := botao_texto(Rect2(X0 + larg + 4.0, yb, larg, 26), UiTema.txt("fight_button", "LUTAR!"), UiTema.Y2, "", 2, "ui_button_fight")
 	lutar.pressed.connect(func() -> void: lutar_pedido.emit(_tatica))
+
+
+## 10c1: embaixo de cada tática, o que ela faz contra a maré (a lição: qual tática respeita a ONDA) e, no meio, quantas lutas a prévia simulou.
+func _montar_mare(y: float) -> void:
+	var textos: Dictionary = _dados.get("tide_by_tactic_text", {})
+	var x := X0
+	for t in GameState.lutas.taticas:
+		var l := UiTema.rotulo(painel, str(textos.get(str(t.id), "")).to_upper(), UiTema.G2, x, y, 98.0, HORIZONTAL_ALIGNMENT_CENTER)
+		_linhas_mare[str(t.id)] = l
+		x += 107.0
+	var n := UiTema.txt("night_final_preview_n", "PRÉVIA DE {n} LUTAS SIMULADAS", {"n": int(_dados.get("preview_n", 500))}).to_upper()
+	var l2 := UiTema.rotulo(painel, n, UiTema.G1, X0, y + 22.0, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
+	UiTema.alinhar(l2, "center_h")
 
 
 ## 10b: uma linha com o chip "2 FASES" (esquerda) e a chance de cada fase (direita; "FASE 2: ???" até ver o coelho), e embaixo, no meio, o aviso de
@@ -332,6 +355,8 @@ func _escolher(id: String, tocou: bool) -> void:
 	_mostrar_risco(str(_dados.risks.get(id, {}).get("label", "")), tocou)
 	_mostrar_desafio(id)
 	_mostrar_fases(id)
+	for tid in _linhas_mare:
+		UiTema.pintar(_linhas_mare[tid], UiTema.WHITE if tid == id else UiTema.G2)
 	if _cartao_adv != null:
 		_cartao_adv.atualizar_plano_b(id)  # 9a2: a linha "PLANO B: ..." segue a tática (como na prévia da liga)
 	if _cartao != null:

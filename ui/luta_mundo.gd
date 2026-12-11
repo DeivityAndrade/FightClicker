@@ -62,12 +62,15 @@ var _lua_ceu: AnimSprite  # a lua de verdade no céu
 var _carta_no: Node2D
 var _carta_ate := -10.0
 var _t_pos := Vector2.ZERO
+# 10c1: o capítulo final (o Capitão Naufrágio): arena do rio, água em 3 degraus, âncora e pombo em camadas (ui/luta_naufragio.gd)
+var _nf: LutaNaufragio
 
 
 func _init(tela) -> void:
 	t = tela
 	lutador = str(tela.luta.get("fighter", ""))
 	momento = tela.luta.get("moment", {}) if tela.luta.get("moment", {}) is Dictionary else {}
+	_nf = LutaNaufragio.new(tela, self) if bool(tela.luta.get("final", false)) else null
 
 
 static func e_da_chave(luta: Dictionary) -> bool:
@@ -113,6 +116,9 @@ static func dados_da_fase1(o: Dictionary) -> Dictionary:
 # ---------------------------------------------------------------- arena
 ## Depois que a tela montou as camadas da arena: o coelho (só no Magno) e as lampadinhas em laço.
 func montar() -> void:
+	if _nf != null:
+		_nf.montar()  # 10c1
+		return
 	var lay: Dictionary = UiTema.manifest().get("fight_layout", {}).get("arenas", {}).get(ARENA, {})
 	var seat: Dictionary = lay.get("coelho_seat", {})
 	_coelho = null  # a tela refez a cena: os nós antigos já se foram
@@ -149,8 +155,9 @@ func montar() -> void:
 
 
 ## Todo quadro: as lampadinhas correm sozinhas (laço do AnimSprite); nada a fazer aqui.
-func passo_arena(_delta: float) -> void:
-	pass
+func passo_arena(delta: float) -> void:
+	if _nf != null:
+		_nf.passo_arena(delta)  # 10c1: o fundo que anda, a água e as camadas do capitão
 
 
 ## Troca as 4 camadas da arena de uma vez (convenção `_dark_` das outras arenas: sem modulate). "" = o circo.
@@ -182,6 +189,8 @@ func camadas(prefixo: String, parado: bool = false) -> void:
 # ---------------------------------------------------------------- entrada
 ## O letreiro de entrada com a folha `entrance` no lugar dele. Nonato: o ginásio acende uma lâmpada por vez. `true` = a tela fica em "mundo".
 func entrada(dados: Dictionary) -> bool:
+	if _nf != null:
+		return _nf.entrada(dados)  # 10c1: A AVENIDA VIRA RIO
 	if TelaLuta.pular_entrada or str(dados.get("entrance_banner", "")) == "" or float(dados.get("entrance_s", 0.0)) <= 0.0:
 		return false
 	t._pre = "mundo"
@@ -233,6 +242,9 @@ func entrada(dados: Dictionary) -> bool:
 
 
 func passo(delta: float) -> void:
+	if _nf != null:
+		_nf.passo(delta)
+		return
 	t._pre_t += delta
 	var tt: float = t._pre_t
 	match _modo:
@@ -281,6 +293,9 @@ func passo(delta: float) -> void:
 func terminar() -> void:
 	if t._pre != "mundo":
 		return
+	if _nf != null:
+		_nf.terminar()
+		return
 	match _modo:
 		"virada":
 			_virada_fim()
@@ -321,6 +336,9 @@ func terminar() -> void:
 ## `trick_every` ataques (truque de ritmo), toda esquiva dele e toda vez que a trava segura um golpe. A cartola treme `tell_s` antes de cada um
 ## (se cai antes de 1 s, o tremor começa já no começo da luta). Truque de ritmo a menos de 1,2 s de outro sumiço é pulado.
 func agendar() -> void:
+	if _nf != null:
+		_nf.agendar()  # 10c1: MARÉ SOBE! / ONDA! / MARÉ BAIXA
+		return
 	if chefe and fase == 2:
 		_agendar_ja_vi()
 		return
@@ -495,6 +513,11 @@ func entrar_fase2(dados: Dictionary) -> void:
 	momento = dados.get("moment", {}) if dados.get("moment", {}) is Dictionary else {}
 
 
+## 10c1: o golpe dele na ONDA usa a folha `wave_break` (o contato é o hit_frame dela).
+func anim_do_golpe(quem: int, e: Dictionary, anim: String) -> String:
+	return _nf.anim_do_golpe(quem, e, anim) if _nf != null else anim
+
+
 func e_fase1_do_chefe() -> bool:
 	return chefe and fase == 1
 
@@ -632,6 +655,8 @@ func _carta_pop(tipo: String, riscado: bool, centro: Vector2, dur: float, de_cos
 # ---------------------------------------------------------------- o fim de cada fase
 ## A tela chama quando a luta (e a fala de depois) acabou. `true` = o chefe tomou a vez (virada, carta ou o fim dele) e chama `_finalizar` depois.
 func fim_da_luta() -> bool:
+	if _nf != null:
+		return _nf.fim_da_luta()  # 10c1: a vela vira lençol (ou o navio reencalha)
 	if not chefe or _fim_feito:
 		return false
 	_fim_feito = true

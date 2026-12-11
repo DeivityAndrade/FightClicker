@@ -1383,6 +1383,8 @@
 	"world_mare_sobe": "MARÉ SOBE!",
 	"world_onda": "ONDA!",
 	"world_mare_baixa": "MARÉ BAIXA",
+	"world_mare_regua": "MARÉ",
+	"night_final_preview_n": "PRÉVIA DE {n} LUTAS SIMULADAS",
 	"opp_passive_adv_mare_cheia_name": "MARÉ CHEIA",
 	"opp_passive_adv_mare_cheia_line": "ATACA EM ONDAS DE 3. A ONDA BATE FORTE, A MARÉ BAIXA DEIXA ELE ABERTO",
 	"opp_passive_adv_mare_cheia_jeito": "A TÁTICA, NÃO O JEITO",
