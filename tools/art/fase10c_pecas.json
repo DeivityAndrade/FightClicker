@@ -1,0 +1,344 @@
+{
+	"arena_naufragio_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c: ARENA PARADA do Capitão Naufrágio (antes do rio): o ringue no CONVÉS do navio encalhado atravessado na Avenida do Rio. Ringue com a mesma geometria das arenas (lona y 262..342, chão livre x 200..440, pés em y 318); a lona é pano de vela velho com a rosa dos ventos; os postes são cabeços amarrados; as cordas de trás dão volta no cabrestante; cabos de reforço dos postes da frente aos mastros; 3 lampiões no cabo entre os 2 mastros (a luz do ringue); o timão, a corrente da âncora até o escovém, barris, rolo e o caixote com a marca do capitão. Por cima da amurada (corrimão y 206, balaustrada aberta até 218): a avenida até o horizonte com o sulco reto que o casco abriu, a faixa de pedestre entrando por baixo do casco, bueiros em fileira nas sarjetas, o semáforo piscando amarelo (recorte arena_naufragio_semaforo), o ônibus parado com o motorista olhando, cones tombados, o pórtico ZONA PORTUÁRIA 38 KM [ROT], as amarras do navio presas nos postes, prédios variados (sobrado, residencial com sacadas, comercial, torre de vidro, art déco), caixas-d'água, antenas, o outdoor do café e a cruz da farmácia; longe a cidade, a caixa-d'água do bairro e a lua. Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_naufragio_bg.png"
+	},
+	"arena_naufragio_crowd_back": {
+		"fps": 3.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10c: o público de trás do A1: a vizinhança que desceu de pijama para as calçadas de perto (listras de pijama, chinelo, 2 filmando com o celular aceso) e 3 pombos de praça no corrimão da amurada, à direita. Quadro 1 = acenam e os pombos bicam. Tocar [0,1] a 3 qps. Recortado onde o navio (balaustrada, mastros, cordame, ringue) e as amarras ficam na frente. Só no A1: no rio_sobe, no A3 e na vitória use arena_naufragio_nav_crowd_back (só os pombos), porque a vizinhança já está desenhada nos quadros do momento (com a água pela canela).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_naufragio_crowd_back.png"
+	},
+	"arena_naufragio_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10c: a frente do convés (seco): os cantos da amurada de cá, o lampião do canto num pé de ferro (a chama mexe), rolo de cabo, barril, a corrente, e o MENINO que subiu escondido, de costas, espiando por cima do barril (quadro 1 = a cabeça sobe e as mãos aparecem). Laço a 2 qps. Nada no meio (x 138..502). Vale também para a vitória (o navio parado).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_naufragio_crowd_front.png"
+	},
+	"arena_naufragio_nav_agua": {
+		"fps": 6.0,
+		"frame_size": [
+			1280,
+			32
+		],
+		"frames": 4,
+		"loop_w": 1280,
+		"note": "Fase 10c: A3, camada 4: a ÁGUA da avenida (o rio de volta), 4 quadros em laço a 6 qps, laço de 1280 px que anda JUNTO com as fachadas (mesmo x), porque reflete elas: as vitrines acesas viram riscos quentes na água, a marola brilha e a esteira de espuma passa perto do casco. Opaca (a amurada cobre de y 218 para baixo; aparece entre os balaústres).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			198
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_agua.png",
+		"speed": 1.0
+	},
+	"arena_naufragio_nav_ceu": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c: A3 NAVEGANDO, camada 1 (a de trás, PARADA): o céu de madrugada com as estrelas e a lua, opaco, com a faixa do HUD em ink (y 0..45). Por cima vêm, nesta ordem: nav_cidade, nav_fachadas, nav_agua, nav_viaduto, nav_navio, nav_crowd_back, os lutadores, ropes_side, nav_crowd_front.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_ceu.png",
+		"speed": 0.0
+	},
+	"arena_naufragio_nav_cidade": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			134
+		],
+		"frames": 1,
+		"loop_w": 640,
+		"note": "Fase 10c: A3, camada 2: a CIDADE LONGE (silhuetas, caixa-d'água do bairro, torre de TV com a luz de aviso, torre da igreja), laço de 640 px que anda a 0,3 da velocidade das fachadas, da direita para a esquerda (x = -fmod(t*v*0,3, 640), desenhar 2 cópias lado a lado). Transparente no céu.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			64
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_cidade.png",
+		"speed": 0.3
+	},
+	"arena_naufragio_nav_crowd_back": {
+		"fps": 3.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10c: o público de trás quando a vizinhança não cabe na camada: só os 3 pombos de praça no corrimão da amurada, à direita (quadro 1 = bicam). Usar no rio_sobe, no A3 navegando e na vitória.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_crowd_back.png"
+	},
+	"arena_naufragio_nav_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10c: a frente do convés navegando: igual ao arena_naufragio_crowd_front (lampião, rolo, barril, corrente, o menino espiando) com respingo de água por cima da amurada de cá e a madeira molhada brilhando; o respingo muda entre os 2 quadros. Laço a 2 qps. Nada no meio (x 138..502). Usar no rio_sobe (a partir do quadro 4) e no A3.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_crowd_front.png"
+	},
+	"arena_naufragio_nav_fachadas": {
+		"fps": 0.0,
+		"frame_size": [
+			1280,
+			149
+		],
+		"frames": 1,
+		"loop_w": 1280,
+		"note": "Fase 10c: A3, camada 3: as FACHADAS da calçada de lá, de frente, alagadas até a soleira, em laço de 1280 px (anda a 1x; sugestão v = 24 px/s, um laço a cada ~53 s; desenhar 2 cópias lado a lado). Da esquerda para a direita: residencial com sacadas e caixa-d'água; a PADARIA (pães na prateleira, o padeiro no balcão); prédio art déco escalonado; o sobrado verde do BOTECO do Seu Amadeu (os fregueses não arredam pé); a torre de vidro; residencial com o varal na laje; a GARAGEM da escola, com o saco pendurado lá dentro e o OSMAR na janela de cima, de caneca, sem se mexer; o sobrado ocre com venezianas e floreiras; a farmácia de plantão com a cruz verde acesa; o prédio de tijolo com o outdoor do café. Gente de pijama nas janelas e sacadas, postes e árvores no meio-fio. Letreiros PADARIA, BOTECO, GARAGEM [ROT]. Nada aceso a menos de 60 px da emenda (fecha sem degrau).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			50
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_fachadas.png",
+		"shops": {
+			"BOTECO": [
+				386,
+				514
+			],
+			"GARAGEM": [
+				740,
+				860
+			],
+			"PADARIA": [
+				118,
+				256
+			],
+			"farmacia": [
+				1006,
+				1130
+			]
+		},
+		"speed": 1.0
+	},
+	"arena_naufragio_nav_navio": {
+		"anim": {
+			"abaixado": [
+				1
+			],
+			"em_pe": [
+				0
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 2,
+		"note": "Fase 10c: A3, camada 6 (PARADA): o NAVIO navegando com o ringue no convés, transparente em cima da amurada (lá aparecem as camadas que andam). O mesmo ringue, a mesma luz dos lampiões e as mesmas cordas do A1 (o ropes_side e o crowd_front servem); o convés molhado. Quadro 0 = mastreus em pé (com a bandeira do capitão, âncora com ?, e a flâmula); quadro 1 = mastreus abaixados na dobradiça do cesto e vergas de cima arriadas, para passar debaixo do viaduto (a bandeira pende sem vento). Ver arena_naufragio_nav_viaduto para quando trocar.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_navio.png",
+		"speed": 0.0
+	},
+	"arena_naufragio_nav_viaduto": {
+		"fps": 0.0,
+		"frame_size": [
+			280,
+			186
+		],
+		"frames": 1,
+		"note": "Fase 10c: A3, camada 5: o VIADUTO que passa por cima (aparece de vez em quando, ex.: a cada 2 laços das fachadas). Entra pela direita (x = 640) e sai pela esquerda (x = -280) a 1,2x a velocidade das fachadas (o pilar está no meio-fio, um pouco mais perto que as fachadas). O tabuleiro visto de baixo ocupa o alto da tela (y 46..92) com as luminárias de sódio; o pilar desce até a água (y ~206) com a marca da enchente antiga e limo; a sombra em pontilhado. Os MASTREUS PRECISAM ESTAR ABAIXADOS enquanto ele passa: troque o nav_navio para o quadro 1 quando o viaduto estiver a ~200 px de entrar (x < 840) e volte ao quadro 0 quando ele sair (x < -280). A fala 'abaixa o mastro!' entra na troca para o quadro 1 [ROT].",
+		"pilar_x": [
+			127,
+			153
+		],
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			640,
+			46
+		],
+		"rel": "chave_mundial/arena_naufragio_nav_viaduto.png",
+		"speed": 1.2
+	},
+	"arena_naufragio_rio_sobe": {
+		"anim": {
+			"boia": [
+				5,
+				6
+			],
+			"curta": [
+				0,
+				3,
+				5,
+				7
+			],
+			"sobe": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"vira": [
+				7
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 8,
+		"note": "Fase 10c: O MOMENTO, A AVENIDA VIRA RIO (relógio parado), 8 quadros 640x360 NO LUGAR do arena_naufragio_bg (mesmo ringue, mesmas cordas: o _ropes_side e o _crowd_front continuam por cima). 0 o semáforo fica VERDE; 1 as tampas dos bueiros pulam e sai o 1º jato; 2 todos os bueiros cospem em fileira até o horizonte e a água sobe pelas sarjetas; 3 a pista inteira vira espelho (a cidade e a lua refletidas); 4 a água cobre a calçada (a vizinhança fica com água pela canela), o navio desencalha (o mundo inclina 1 grau) e a AMARRA DA ESQUERDA ESTOURA (o estalo); 5 o navio boia (3 graus), respingo por cima da amurada, a da DIREITA estoura; 6 boiando (2 graus), as 2 amarras arrebentadas; 7 a VIRADA: a onda do desencalhe passa por cima da amurada e cobre a avenida, e nesse quadro corta para o A3 (navegando). Tempos: 1ª vez 'sobe' a 0,6 s por quadro + 'vira' 0,3 s (~4,5 s); depois 'curta' a 0,4 s (~1,6 s); pulável. Durante o momento troque o _crowd_back pelo arena_naufragio_nav_crowd_back (a vizinhança já está nos quadros). A fala 'rio à vista!' entra no quadro 5 [ROT]. Sem modulate.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_naufragio_rio_sobe.png"
+	},
+	"arena_naufragio_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10c: as cordas laterais (cabo de navio creme) e os 2 cabeços da frente do ringue, por cima dos lutadores (z 330). São os mesmos pixels do _bg (parado não muda nada). Vale para o A1, o A2 (rio_sobe), o A3 (nav_navio) e a vitória: o ringue é o mesmo em todos. 0 px no chão livre (x 200..440).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/arena_naufragio_ropes_side.png"
+	},
+	"arena_naufragio_semaforo": {
+		"anim": {
+			"pisca": [
+				0,
+				1
+			],
+			"verde": [
+				2
+			]
+		},
+		"fps": 1.5,
+		"frame_size": [
+			33,
+			39
+		],
+		"frames": 3,
+		"note": "Fase 10c: o SEMÁFORO da avenida (recorte exato, por cima do arena_naufragio_bg e abaixo do _crowd_back). 0 amarelo aceso (= o _bg), 1 apagado, 2 VERDE. Parado: pisca [0,1] a 1,5 qps (madrugada). No começo do momento ele fica verde (quadro 2) e daí entra o arena_naufragio_rio_sobe, que já tem o verde desenhado.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			154,
+			134
+		],
+		"rel": "chave_mundial/arena_naufragio_semaforo.png"
+	},
+	"arena_naufragio_vitoria_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c: o QUADRO FINAL da vitória do vulto (no lugar do _bg, depois do momento da vela): a vela grande soltou da verga do mastro de ré, caiu por cima do navio e ficou pendurada no cabo dos lampiões como um LENÇOL NO VARAL (remendos, a marca do capitão desbotada, o lampião aceso por trás esquentando o pano, a bainha pingando); o vulto sumiu. A água desceu pelos bueiros e o navio assentou no asfalto ENCOSTADO NA CALÇADA DA PADARIA: atrás da amurada, a PADARIA acesa com o padeiro na porta segurando a bandeja, a vizinhança de pijama na calçada molhada (as poças espelham as vitrines), o boteco à direita, a farmácia à esquerda; madrugada, o roxo do dia nascendo atrás dos prédios. Mesmo ringue e cordas (ropes_side); por cima: nav_crowd_back (pombos) e crowd_front (o seco do A1). O capitão sentado ('isso aqui é terra firme?' [ROT]) é do Artista de Personagens.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/arena_naufragio_vitoria_bg.png"
+	}
+}
