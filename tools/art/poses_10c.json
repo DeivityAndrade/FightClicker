@@ -1,0 +1,13484 @@
+{
+ "_sobre": "Fase 10c1: poses do Visitante (night_final, folhas night_w4_*). Gerado por tools/art/poses_10c.py; desenhado por tools/art/make_sprites_fase10c.gd com o corpo de tools/art/viloes10c_lib.gd.",
+ "anims": {
+  "idle": {
+   "_ideia": "Guarda da amostra aprovada: comprido e reto demais (quem imita gente não relaxa), luvas de borracha de 3 dedos altas; respira devagar (o peito sobe menos de 1 px), a antena balança junto.",
+   "n": 4,
+   "fps": 3.5,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -70.5
+     ],
+     "head": [
+      5.01,
+      -88.5
+     ],
+     "hrot": 0.04,
+     "sf": [
+      3.0,
+      -67.5
+     ],
+     "sb": [
+      -2.0,
+      -68.5
+     ],
+     "hf": [
+      24,
+      -69.5
+     ],
+     "hb": [
+      16,
+      -77.5
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43.6
+     ],
+     "top": [
+      1,
+      -70.2
+     ],
+     "head": [
+      5.01,
+      -88.2
+     ],
+     "hrot": 0.03,
+     "sf": [
+      3.0,
+      -67.2
+     ],
+     "sb": [
+      -2.0,
+      -68.2
+     ],
+     "hf": [
+      24.4,
+      -69.4
+     ],
+     "hb": [
+      16.2,
+      -77.2
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -70.6
+     ],
+     "head": [
+      5.01,
+      -88.6
+     ],
+     "hrot": 0.03,
+     "sf": [
+      3.0,
+      -67.6
+     ],
+     "sb": [
+      -2.0,
+      -68.6
+     ],
+     "hf": [
+      24.2,
+      -69.8
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "jab": {
+   "_ideia": "Jab certinho de manual: recolhe a luva, estica o braço da frente inteiro com o ombro junto (o tronco avança 5 px, o calcanhar de trás sobe), volta.",
+   "n": 4,
+   "fps": 13.5,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      0,
+      -71
+     ],
+     "head": [
+      3.33,
+      -89.14
+     ],
+     "hrot": -2.12,
+     "sf": [
+      2.11,
+      -68.08
+     ],
+     "sb": [
+      -2.92,
+      -68.89
+     ],
+     "hf": [
+      19,
+      -72
+     ],
+     "hb": [
+      15,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      2,
+      -44
+     ],
+     "top": [
+      6,
+      -71
+     ],
+     "head": [
+      11.95,
+      -88.45
+     ],
+     "hrot": 6.31,
+     "sf": [
+      7.66,
+      -67.8
+     ],
+     "sb": [
+      2.8,
+      -69.34
+     ],
+     "hf": [
+      38,
+      -72
+     ],
+     "hb": [
+      16,
+      -77
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.3,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      2,
+      -44
+     ],
+     "top": [
+      4,
+      -71
+     ],
+     "head": [
+      8.66,
+      -88.84
+     ],
+     "hrot": 2.12,
+     "sf": [
+      5.89,
+      -67.93
+     ],
+     "sb": [
+      0.93,
+      -69.11
+     ],
+     "hf": [
+      33,
+      -72
+     ],
+     "hb": [
+      16,
+      -77
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.3,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "hit_frame": 1
+  },
+  "heavy": {
+   "_ideia": "Direto de trás (o golpe forte): arma o ombro de trás para trás, gira o quadril, o pé de trás empurra na ponta e o corpo inteiro avança atrás da luva; passa um pouco do alvo e volta.",
+   "n": 5,
+   "fps": 11.5,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -3,
+      -71
+     ],
+     "head": [
+      -0.34,
+      -89.25
+     ],
+     "hrot": -4.24,
+     "sf": [
+      -0.78,
+      -68.16
+     ],
+     "sb": [
+      -5.84,
+      -68.78
+     ],
+     "hf": [
+      21,
+      -73
+     ],
+     "hb": [
+      -8,
+      -76
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      3,
+      -71
+     ],
+     "head": [
+      8.31,
+      -88.66
+     ],
+     "hrot": 4.22,
+     "sf": [
+      4.77,
+      -67.86
+     ],
+     "sb": [
+      -0.14,
+      -69.23
+     ],
+     "hf": [
+      22,
+      -68
+     ],
+     "hb": [
+      14,
+      -81
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      4,
+      -43
+     ],
+     "top": [
+      11,
+      -70
+     ],
+     "head": [
+      18.78,
+      -86.72
+     ],
+     "hrot": 16.41,
+     "sf": [
+      12.31,
+      -66.64
+     ],
+     "sb": [
+      7.64,
+      -68.69
+     ],
+     "hf": [
+      20,
+      -62
+     ],
+     "hb": [
+      37,
+      -75
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 4.0,
+     "at": 2,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      4,
+      -43
+     ],
+     "top": [
+      9,
+      -70.5
+     ],
+     "head": [
+      15.52,
+      -87.75
+     ],
+     "hrot": 12.18,
+     "sf": [
+      10.55,
+      -67.25
+     ],
+     "sb": [
+      5.75,
+      -68.95
+     ],
+     "hf": [
+      20,
+      -62
+     ],
+     "hb": [
+      34,
+      -75
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -3,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 4.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    }
+   ],
+   "hit_frame": 2,
+   "hit_on": "hand_back"
+  },
+  "hit": {
+   "_ideia": "Leva o golpe: a cabeça vai para trás no pescoço de borracha, o chapéu dá um pulinho, as luvas abrem.",
+   "n": 3,
+   "fps": 11.5,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      -1,
+      -71
+     ],
+     "head": [
+      1.66,
+      -89.25
+     ],
+     "hrot": -7.24,
+     "sf": [
+      1.22,
+      -68.16
+     ],
+     "sb": [
+      -3.84,
+      -68.78
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -3.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -4,
+      -70
+     ],
+     "head": [
+      -2.07,
+      -88.34
+     ],
+     "hrot": -14.52,
+     "sf": [
+      -1.67,
+      -67.25
+     ],
+     "sb": [
+      -6.75,
+      -67.67
+     ],
+     "hf": [
+      20,
+      -78
+     ],
+     "hb": [
+      12,
+      -82
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -2
+     ],
+     "hat_rot": -6.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -8.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -2,
+      -70.5
+     ],
+     "head": [
+      1.33,
+      -88.64
+     ],
+     "hrot": -6.12,
+     "sf": [
+      0.11,
+      -67.58
+     ],
+     "sb": [
+      -4.92,
+      -68.39
+     ],
+     "hf": [
+      20,
+      -78
+     ],
+     "hb": [
+      12,
+      -82
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": -2.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 2,
+     "ease": "inout"
+    }
+   ]
+  },
+  "dodge": {
+   "_ideia": "Esquiva: joga o tronco comprido para trás sem tirar os pés (o pescoço vai junto, como uma vara), a guarda sobe para o rosto.",
+   "n": 4,
+   "fps": 13.5,
+   "keys": [
+    {
+     "hip": [
+      -1,
+      -44
+     ],
+     "top": [
+      -3,
+      -70.5
+     ],
+     "head": [
+      -1.04,
+      -88.83
+     ],
+     "hrot": -6.44,
+     "sf": [
+      -0.68,
+      -67.74
+     ],
+     "sb": [
+      -5.76,
+      -68.18
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      -8,
+      -69
+     ],
+     "head": [
+      -8.15,
+      -87.44
+     ],
+     "hrot": -17.01,
+     "sf": [
+      -5.38,
+      -66.53
+     ],
+     "sb": [
+      -10.47,
+      -66.38
+     ],
+     "hf": [
+      16,
+      -76
+     ],
+     "hb": [
+      8,
+      -80
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -7,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      -7,
+      -69.5
+     ],
+     "head": [
+      -6.41,
+      -87.93
+     ],
+     "hrot": -14.7,
+     "sf": [
+      -4.48,
+      -66.92
+     ],
+     "sb": [
+      -9.58,
+      -66.98
+     ],
+     "hf": [
+      16,
+      -76
+     ],
+     "hb": [
+      8,
+      -80
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -7,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ]
+  },
+  "block": {
+   "_ideia": "Bloqueio: as duas luvas de 3 dedos na frente da máscara, o queixo de borracha enterrado.",
+   "n": 3,
+   "fps": 11.5,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -70
+     ],
+     "head": [
+      5.03,
+      -87.99
+     ],
+     "hrot": 10.08,
+     "sf": [
+      3.0,
+      -67.0
+     ],
+     "sb": [
+      -2.0,
+      -68.0
+     ],
+     "hf": [
+      22,
+      -80
+     ],
+     "hb": [
+      17,
+      -80
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": true,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -70
+     ],
+     "head": [
+      5.03,
+      -87.99
+     ],
+     "hrot": 10.08,
+     "sf": [
+      3.0,
+      -67.0
+     ],
+     "sb": [
+      -2.0,
+      -68.0
+     ],
+     "hf": [
+      20,
+      -84
+     ],
+     "hb": [
+      17,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": true,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -70
+     ],
+     "head": [
+      5.03,
+      -87.99
+     ],
+     "hrot": 10.08,
+     "sf": [
+      3.0,
+      -67.0
+     ],
+     "sb": [
+      -2.0,
+      -68.0
+     ],
+     "hf": [
+      20,
+      -83
+     ],
+     "hb": [
+      17,
+      -85
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": true,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 2,
+     "ease": "inout"
+    }
+   ]
+  },
+  "tired": {
+   "_ideia": "Cansado: a fantasia murcha um pouco (o tronco desce, os ombros caem), as luvas pesam, a cabeça pende no pescoço comprido. O sorriso da máscara continua o mesmo (é a graça).",
+   "n": 4,
+   "fps": 5.5,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      3,
+      -67
+     ],
+     "head": [
+      8.55,
+      -84.58
+     ],
+     "hrot": 15.0,
+     "sf": [
+      4.73,
+      -63.84
+     ],
+     "sb": [
+      -0.16,
+      -65.27
+     ],
+     "hf": [
+      22,
+      -56
+     ],
+     "hb": [
+      12,
+      -58
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      3,
+      -66.4
+     ],
+     "head": [
+      8.61,
+      -83.96
+     ],
+     "hrot": 15.18,
+     "sf": [
+      4.72,
+      -63.23
+     ],
+     "sb": [
+      -0.17,
+      -64.68
+     ],
+     "hf": [
+      22,
+      -55.4
+     ],
+     "hb": [
+      12,
+      -58
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      3,
+      -66
+     ],
+     "head": [
+      8.65,
+      -83.55
+     ],
+     "hrot": 15.31,
+     "sf": [
+      4.71,
+      -62.83
+     ],
+     "sb": [
+      -0.17,
+      -64.29
+     ],
+     "hf": [
+      22,
+      -55
+     ],
+     "hb": [
+      12,
+      -58
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      3,
+      -66.6
+     ],
+     "head": [
+      8.59,
+      -84.17
+     ],
+     "hrot": 15.12,
+     "sf": [
+      4.72,
+      -63.43
+     ],
+     "sb": [
+      -0.17,
+      -64.88
+     ],
+     "hf": [
+      22,
+      -56
+     ],
+     "hb": [
+      12,
+      -58
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "victory": {
+   "_ideia": "Vence: as duas luvas para cima e balança de um lado para o outro como um boneco de posto; o chapéu pula na antena.",
+   "n": 4,
+   "fps": 4.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -6.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      10,
+      -97
+     ],
+     "hb": [
+      -6,
+      -96
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.6,
+      0.6
+     ],
+     "pb": [
+      -0.4,
+      0.8
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      -1,
+      -72
+     ],
+     "head": [
+      1.68,
+      -90.24
+     ],
+     "hrot": -14.17,
+     "sf": [
+      1.21,
+      -69.15
+     ],
+     "sb": [
+      -3.85,
+      -69.79
+     ],
+     "hf": [
+      8,
+      -98
+     ],
+     "hb": [
+      -8,
+      -95
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.6,
+      0.6
+     ],
+     "pb": [
+      -0.4,
+      0.8
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -3
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -10.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -6.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      10,
+      -97
+     ],
+     "hb": [
+      -6,
+      -96
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.6,
+      0.6
+     ],
+     "pb": [
+      -0.4,
+      0.8
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      3,
+      -72
+     ],
+     "head": [
+      8.24,
+      -89.68
+     ],
+     "hrot": 1.99,
+     "sf": [
+      4.79,
+      -68.87
+     ],
+     "sb": [
+      -0.13,
+      -70.21
+     ],
+     "hf": [
+      12,
+      -97
+     ],
+     "hb": [
+      -4,
+      -97
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.6,
+      0.6
+     ],
+     "pb": [
+      -0.4,
+      0.8
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -2.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "ko": {
+   "_ideia": "K.O. de costas: o impacto solta a máscara (0), os joelhos cedem e ele tomba para trás com o chapéu no ar (1: a máscara já saiu, a camada mascara_solta voa), bate no chão (2) e fica deitado com o ROSTO VERDE para cima, o olho amarelo zonzo; o chapéu cai ao lado da cabeça.",
+   "n": 5,
+   "fps": 9.5,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -5,
+      -71
+     ],
+     "head": [
+      -3.69,
+      -89.39
+     ],
+     "hrot": -20.46,
+     "sf": [
+      -2.58,
+      -68.33
+     ],
+     "sb": [
+      -7.67,
+      -68.58
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      6,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "slip",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -6
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -12.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -6,
+      -31
+     ],
+     "top": [
+      -14,
+      -56
+     ],
+     "head": [
+      -16.35,
+      -74.29
+     ],
+     "hrot": -33.87,
+     "sf": [
+      -11.1,
+      -53.86
+     ],
+     "sb": [
+      -16.14,
+      -53.1
+     ],
+     "hf": [
+      6,
+      -64
+     ],
+     "hb": [
+      -22,
+      -58
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -4,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.3
+     ],
+     "kb": [
+      1.0,
+      -0.3
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -60.0,
+     "hat_pos": [
+      -16,
+      -104
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -14.0,
+     "at": 1,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      12,
+      -14
+     ],
+     "top": [
+      -13,
+      -19
+     ],
+     "head": [
+      -33,
+      -18
+     ],
+     "hrot": -80.0,
+     "sf": [
+      -12,
+      -22
+     ],
+     "sb": [
+      -14,
+      -15
+     ],
+     "hf": [
+      -2,
+      -12
+     ],
+     "hb": [
+      -28,
+      -8
+     ],
+     "toef": [
+      42,
+      -8
+     ],
+     "toeb": [
+      36,
+      -4
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -90.0,
+     "hat_pos": [
+      -46,
+      -22
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      14,
+      -12
+     ],
+     "top": [
+      -13,
+      -16
+     ],
+     "head": [
+      -33,
+      -14
+     ],
+     "hrot": -86.0,
+     "sf": [
+      -12,
+      -19
+     ],
+     "sb": [
+      -14,
+      -12
+     ],
+     "hf": [
+      -4,
+      -6
+     ],
+     "hb": [
+      -28,
+      -3
+     ],
+     "toef": [
+      44,
+      -2
+     ],
+     "toeb": [
+      38,
+      -1
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "zonzo",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      -51,
+      -3
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      14,
+      -12
+     ],
+     "top": [
+      -13,
+      -16
+     ],
+     "head": [
+      -33,
+      -14
+     ],
+     "hrot": -86.0,
+     "sf": [
+      -12,
+      -19
+     ],
+     "sb": [
+      -14,
+      -12
+     ],
+     "hf": [
+      -4,
+      -6
+     ],
+     "hb": [
+      -28,
+      -3
+     ],
+     "toef": [
+      44,
+      -2
+     ],
+     "toeb": [
+      38,
+      -1
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "zonzo",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -52,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    }
+   ],
+   "hold_last": true,
+   "mask_off_frame": 1
+  },
+  "hit_head": {
+   "_ideia": "Soco na cabeça: o queixo sobe, a cabeça vai para trás no pescoço comprido e o chapéu pula na antena; volta à guarda.",
+   "n": 7,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -4,
+      -70.5
+     ],
+     "head": [
+      -2.04,
+      -88.83
+     ],
+     "hrot": -20.44,
+     "sf": [
+      -1.68,
+      -67.74
+     ],
+     "sb": [
+      -6.76,
+      -68.18
+     ],
+     "hf": [
+      20,
+      -80
+     ],
+     "hb": [
+      10,
+      -84
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -4
+     ],
+     "hat_rot": -14.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -14.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -5,
+      -70.5
+     ],
+     "head": [
+      -3.73,
+      -88.9
+     ],
+     "hrot": -26.58,
+     "sf": [
+      -2.57,
+      -67.83
+     ],
+     "sb": [
+      -7.67,
+      -68.07
+     ],
+     "hf": [
+      20,
+      -80
+     ],
+     "hb": [
+      10,
+      -84
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -5
+     ],
+     "hat_rot": -18.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -18.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -3,
+      -70.8
+     ],
+     "head": [
+      -0.35,
+      -89.05
+     ],
+     "hrot": -12.26,
+     "sf": [
+      -0.78,
+      -67.96
+     ],
+     "sb": [
+      -5.84,
+      -68.58
+     ],
+     "hf": [
+      20,
+      -80
+     ],
+     "hb": [
+      10,
+      -84
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -2
+     ],
+     "hat_rot": -6.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -8.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      0,
+      -71
+     ],
+     "head": [
+      3.33,
+      -89.14
+     ],
+     "hrot": -4.12,
+     "sf": [
+      2.11,
+      -68.08
+     ],
+     "sb": [
+      -2.92,
+      -68.89
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -2.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ]
+  },
+  "hit_body": {
+   "_ideia": "Soco no corpo: dobra sobre a barriga de borracha (que faz a onda), as luvas descem para a barriga; levanta devagar.",
+   "n": 7,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      4,
+      -67
+     ],
+     "head": [
+      12.28,
+      -83.48
+     ],
+     "hrot": 26.14,
+     "sf": [
+      5.21,
+      -63.6
+     ],
+     "sb": [
+      0.6,
+      -65.79
+     ],
+     "hf": [
+      16,
+      -56
+     ],
+     "hb": [
+      10,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -3
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 1,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 12.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      5,
+      -66
+     ],
+     "head": [
+      14.1,
+      -82.03
+     ],
+     "hrot": 31.06,
+     "sf": [
+      6.03,
+      -62.55
+     ],
+     "sb": [
+      1.55,
+      -64.97
+     ],
+     "hf": [
+      16,
+      -56
+     ],
+     "hb": [
+      10,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 2,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      5,
+      -66.5
+     ],
+     "head": [
+      14.0,
+      -82.59
+     ],
+     "hrot": 28.68,
+     "sf": [
+      6.05,
+      -63.05
+     ],
+     "sb": [
+      1.55,
+      -65.45
+     ],
+     "hf": [
+      16,
+      -56
+     ],
+     "hb": [
+      10,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 12.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      2,
+      -70
+     ],
+     "head": [
+      6.71,
+      -87.83
+     ],
+     "hrot": 6.28,
+     "sf": [
+      3.88,
+      -66.92
+     ],
+     "sb": [
+      -1.08,
+      -68.12
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 4.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ]
+  },
+  "hit_leg": {
+   "_ideia": "Chute na perna: o joelho da frente cede, ele afunda (a perna comprida dobra como borracha) e volta.",
+   "n": 7,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -38
+     ],
+     "top": [
+      3,
+      -65
+     ],
+     "head": [
+      7.66,
+      -82.84
+     ],
+     "hrot": 8.12,
+     "sf": [
+      4.89,
+      -61.93
+     ],
+     "sb": [
+      -0.07,
+      -63.11
+     ],
+     "hf": [
+      26,
+      -64
+     ],
+     "hb": [
+      16,
+      -70
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.2
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      1,
+      -37
+     ],
+     "top": [
+      3,
+      -64
+     ],
+     "head": [
+      7.66,
+      -81.84
+     ],
+     "hrot": 8.12,
+     "sf": [
+      4.89,
+      -60.93
+     ],
+     "sb": [
+      -0.07,
+      -62.11
+     ],
+     "hf": [
+      26,
+      -64
+     ],
+     "hb": [
+      16,
+      -70
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.2
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -38
+     ],
+     "top": [
+      3,
+      -65
+     ],
+     "head": [
+      7.66,
+      -82.84
+     ],
+     "hrot": 8.12,
+     "sf": [
+      4.89,
+      -61.93
+     ],
+     "sb": [
+      -0.07,
+      -63.11
+     ],
+     "hf": [
+      26,
+      -64
+     ],
+     "hb": [
+      16,
+      -70
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.2
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -42
+     ],
+     "top": [
+      1,
+      -69
+     ],
+     "head": [
+      5.0,
+      -87.0
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3.0,
+      -66.0
+     ],
+     "sb": [
+      -2.0,
+      -67.0
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ]
+  },
+  "hit_up": {
+   "_ideia": "Gancho por baixo: o queixo sobe, ele sobe na ponta do sapato e o chapéu salta pela antena e cai de volta.",
+   "n": 7,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -1,
+      -45
+     ],
+     "top": [
+      -2,
+      -72
+     ],
+     "head": [
+      0.66,
+      -90.25
+     ],
+     "hrot": -28.24,
+     "sf": [
+      0.22,
+      -69.16
+     ],
+     "sb": [
+      -4.84,
+      -69.78
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      8,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "ball",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -6
+     ],
+     "hat_rot": -16.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -24.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -1,
+      -45
+     ],
+     "top": [
+      -2,
+      -72
+     ],
+     "head": [
+      0.66,
+      -90.25
+     ],
+     "hrot": -32.24,
+     "sf": [
+      0.22,
+      -69.16
+     ],
+     "sb": [
+      -4.84,
+      -69.78
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      8,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "ball",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -9
+     ],
+     "hat_rot": -24.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -28.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -1,
+      -45
+     ],
+     "top": [
+      -2,
+      -72
+     ],
+     "head": [
+      0.66,
+      -90.25
+     ],
+     "hrot": -28.24,
+     "sf": [
+      0.22,
+      -69.16
+     ],
+     "sb": [
+      -4.84,
+      -69.78
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      8,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "ball",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -4
+     ],
+     "hat_rot": -10.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -24.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      0,
+      -72
+     ],
+     "head": [
+      3.33,
+      -90.14
+     ],
+     "hrot": -10.12,
+     "sf": [
+      2.11,
+      -69.08
+     ],
+     "sb": [
+      -2.92,
+      -69.89
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -8.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ]
+  },
+  "hit_spin": {
+   "_ideia": "Golpe giratório: a cabeça roda no pescoço, os braços abrem, ele cambaleia de lado com o chapéu torto e se acha de novo.",
+   "n": 8,
+   "fps": 12.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -6,
+      -70
+     ],
+     "head": [
+      -4.77,
+      -88.4
+     ],
+     "hrot": -34.7,
+     "sf": [
+      -3.57,
+      -67.34
+     ],
+     "sb": [
+      -8.66,
+      -67.57
+     ],
+     "hf": [
+      20,
+      -82
+     ],
+     "hb": [
+      -14,
+      -72
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.4,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -3
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -26.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -6,
+      -70
+     ],
+     "head": [
+      -4.77,
+      -88.4
+     ],
+     "hrot": -40.7,
+     "sf": [
+      -3.57,
+      -67.34
+     ],
+     "sb": [
+      -8.66,
+      -67.57
+     ],
+     "hf": [
+      20,
+      -82
+     ],
+     "hb": [
+      -14,
+      -72
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.4,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -3
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -32.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -5,
+      -42
+     ],
+     "top": [
+      -4,
+      -68
+     ],
+     "head": [
+      0.03,
+      -85.99
+     ],
+     "hrot": 18.08,
+     "sf": [
+      -2.0,
+      -65.0
+     ],
+     "sb": [
+      -7.0,
+      -66.0
+     ],
+     "hf": [
+      16,
+      -60
+     ],
+     "hb": [
+      -12,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -1
+     ],
+     "hat_rot": -12.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 18.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -5,
+      -42
+     ],
+     "top": [
+      -2,
+      -69
+     ],
+     "head": [
+      3.31,
+      -86.66
+     ],
+     "hrot": 14.22,
+     "sf": [
+      -0.23,
+      -65.86
+     ],
+     "sb": [
+      -5.14,
+      -67.23
+     ],
+     "hf": [
+      16,
+      -60
+     ],
+     "hb": [
+      -12,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -1
+     ],
+     "hat_rot": -12.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 10.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -43
+     ],
+     "top": [
+      0,
+      -70
+     ],
+     "head": [
+      5.31,
+      -87.66
+     ],
+     "hrot": 10.22,
+     "sf": [
+      1.77,
+      -66.86
+     ],
+     "sb": [
+      -3.14,
+      -68.23
+     ],
+     "hf": [
+      16,
+      -60
+     ],
+     "hb": [
+      -12,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -1
+     ],
+     "hat_rot": -12.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 7,
+     "ease": "inout"
+    }
+   ]
+  },
+  "hit_clinch": {
+   "_ideia": "Leva o golpe no clinch: agarrado, a cabeça dá o tranco para trás e volta.",
+   "n": 6,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      6,
+      -69
+     ],
+     "head": [
+      13.32,
+      -85.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -65.68
+     ],
+     "sb": [
+      2.68,
+      -67.6
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      3,
+      -70
+     ],
+     "head": [
+      8.31,
+      -87.66
+     ],
+     "hrot": 0.22,
+     "sf": [
+      4.77,
+      -66.86
+     ],
+     "sb": [
+      -0.14,
+      -68.23
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      2,
+      -70
+     ],
+     "head": [
+      6.66,
+      -87.84
+     ],
+     "hrot": -5.88,
+     "sf": [
+      3.89,
+      -66.93
+     ],
+     "sb": [
+      -1.07,
+      -68.11
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -8.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      4,
+      -69.5
+     ],
+     "head": [
+      10.0,
+      -86.94
+     ],
+     "hrot": 8.46,
+     "sf": [
+      5.65,
+      -66.29
+     ],
+     "sb": [
+      0.79,
+      -67.85
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 2.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      6,
+      -69
+     ],
+     "head": [
+      13.32,
+      -85.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -65.68
+     ],
+     "sb": [
+      2.68,
+      -67.6
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 5,
+     "ease": "inout"
+    }
+   ]
+  },
+  "held_clinch": {
+   "_ideia": "Preso no clinch: curvado sobre o vulto, as luvas agarrando, se debate (o tronco vai e volta) e é empurrado para baixo.",
+   "n": 9,
+   "fps": 12.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      6,
+      -69
+     ],
+     "head": [
+      13.32,
+      -85.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -65.68
+     ],
+     "sb": [
+      2.68,
+      -67.6
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -42
+     ],
+     "top": [
+      9,
+      -67
+     ],
+     "head": [
+      17.7,
+      -83.26
+     ],
+     "hrot": 29.62,
+     "sf": [
+      10.12,
+      -63.57
+     ],
+     "sb": [
+      5.57,
+      -65.88
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -42
+     ],
+     "top": [
+      11,
+      -66
+     ],
+     "head": [
+      21.05,
+      -81.46
+     ],
+     "hrot": 34.5,
+     "sf": [
+      11.82,
+      -62.49
+     ],
+     "sb": [
+      7.49,
+      -65.18
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -42
+     ],
+     "top": [
+      7,
+      -67.5
+     ],
+     "head": [
+      14.4,
+      -84.39
+     ],
+     "hrot": 25.12,
+     "sf": [
+      8.38,
+      -64.17
+     ],
+     "sb": [
+      3.67,
+      -66.12
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -39
+     ],
+     "top": [
+      10,
+      -63
+     ],
+     "head": [
+      19.49,
+      -78.81
+     ],
+     "hrot": 38.43,
+     "sf": [
+      10.95,
+      -59.52
+     ],
+     "sb": [
+      6.52,
+      -62.05
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 20.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -38
+     ],
+     "top": [
+      11,
+      -62
+     ],
+     "head": [
+      21.05,
+      -77.46
+     ],
+     "hrot": 34.5,
+     "sf": [
+      11.82,
+      -58.49
+     ],
+     "sb": [
+      7.49,
+      -61.18
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -39
+     ],
+     "top": [
+      8,
+      -64
+     ],
+     "head": [
+      16.1,
+      -80.57
+     ],
+     "hrot": 27.52,
+     "sf": [
+      9.24,
+      -60.62
+     ],
+     "sb": [
+      4.62,
+      -62.76
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 6,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      1,
+      -42
+     ],
+     "top": [
+      9,
+      -67
+     ],
+     "head": [
+      17.7,
+      -83.26
+     ],
+     "hrot": 29.62,
+     "sf": [
+      10.12,
+      -63.57
+     ],
+     "sb": [
+      5.57,
+      -65.88
+     ],
+     "hf": [
+      28,
+      -64
+     ],
+     "hb": [
+      25,
+      -66
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 7,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -43
+     ],
+     "top": [
+      6,
+      -69
+     ],
+     "head": [
+      13.32,
+      -85.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -65.68
+     ],
+     "sb": [
+      2.68,
+      -67.6
+     ],
+     "hf": [
+      26,
+      -66
+     ],
+     "hb": [
+      22,
+      -68
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 8,
+     "ease": "inout"
+    }
+   ]
+  },
+  "fall": {
+   "_ideia": "Knockdown: tomba sentado (4 = no chão, o chapéu pula e volta torto), sacode a cabeça, apoia a luva no joelho e se levanta reto demais.",
+   "n": 9,
+   "fps": 12.0,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -5,
+      -71
+     ],
+     "head": [
+      -3.69,
+      -89.39
+     ],
+     "hrot": -20.46,
+     "sf": [
+      -2.58,
+      -68.33
+     ],
+     "sb": [
+      -7.67,
+      -68.58
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      6,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -3
+     ],
+     "hat_rot": -10.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -12.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -32
+     ],
+     "top": [
+      -10,
+      -58
+     ],
+     "head": [
+      -10.83,
+      -76.42
+     ],
+     "hrot": -21.12,
+     "sf": [
+      -7.29,
+      -55.63
+     ],
+     "sb": [
+      -12.37,
+      -55.29
+     ],
+     "hf": [
+      10,
+      -62
+     ],
+     "hb": [
+      -16,
+      -54
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -4,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.4
+     ],
+     "kb": [
+      1.0,
+      -0.4
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 1,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      -4,
+      -22
+     ],
+     "top": [
+      -8,
+      -48
+     ],
+     "head": [
+      -7.47,
+      -66.43
+     ],
+     "hrot": -16.87,
+     "sf": [
+      -5.47,
+      -45.43
+     ],
+     "sb": [
+      -10.57,
+      -45.47
+     ],
+     "hf": [
+      10,
+      -62
+     ],
+     "hb": [
+      -16,
+      -54
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -4,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.4
+     ],
+     "kb": [
+      1.0,
+      -0.4
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -10
+     ],
+     "top": [
+      -7,
+      -37
+     ],
+     "head": [
+      -5.69,
+      -55.39
+     ],
+     "hrot": -8.46,
+     "sf": [
+      -4.58,
+      -34.33
+     ],
+     "sb": [
+      -9.67,
+      -34.58
+     ],
+     "hf": [
+      14,
+      -22
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -5
+     ],
+     "hat_rot": -16.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      -4,
+      -12
+     ],
+     "top": [
+      -6,
+      -39
+     ],
+     "head": [
+      -1,
+      -57
+     ],
+     "hrot": 6.0,
+     "sf": [
+      -4,
+      -36
+     ],
+     "sb": [
+      -9,
+      -37
+     ],
+     "hf": [
+      14,
+      -22
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -2
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -12
+     ],
+     "top": [
+      -6,
+      -39
+     ],
+     "head": [
+      -1,
+      -57
+     ],
+     "hrot": -4.0,
+     "sf": [
+      -4,
+      -36
+     ],
+     "sb": [
+      -9,
+      -37
+     ],
+     "hf": [
+      14,
+      -22
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      2,
+      -24
+     ],
+     "top": [
+      12,
+      -48
+     ],
+     "head": [
+      22.05,
+      -63.46
+     ],
+     "hrot": 36.5,
+     "sf": [
+      12.82,
+      -44.49
+     ],
+     "sb": [
+      8.49,
+      -47.18
+     ],
+     "hf": [
+      26,
+      -26
+     ],
+     "hb": [
+      10,
+      -24
+     ],
+     "toef": [
+      22,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.5
+     ],
+     "kb": [
+      1.0,
+      -0.2
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 16.0,
+     "at": 6,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -38
+     ],
+     "top": [
+      6,
+      -64
+     ],
+     "head": [
+      13.32,
+      -80.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -60.68
+     ],
+     "sb": [
+      2.68,
+      -62.6
+     ],
+     "hf": [
+      24,
+      -56
+     ],
+     "hb": [
+      12,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 7,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 8,
+     "ease": "inout"
+    }
+   ],
+   "ground_frame": 4
+  },
+  "fall_spin": {
+   "_ideia": "Gira e cai: a cabeça roda, ele cambaleia, cai sentado (5 = no chão) e levanta.",
+   "n": 10,
+   "fps": 12.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -6,
+      -70
+     ],
+     "head": [
+      -4.77,
+      -88.4
+     ],
+     "hrot": -34.7,
+     "sf": [
+      -3.57,
+      -67.34
+     ],
+     "sb": [
+      -8.66,
+      -67.57
+     ],
+     "hf": [
+      20,
+      -82
+     ],
+     "hb": [
+      -14,
+      -72
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.4,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -3
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -26.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -6,
+      -70
+     ],
+     "head": [
+      -4.77,
+      -88.4
+     ],
+     "hrot": -40.7,
+     "sf": [
+      -3.57,
+      -67.34
+     ],
+     "sb": [
+      -8.66,
+      -67.57
+     ],
+     "hf": [
+      20,
+      -82
+     ],
+     "hb": [
+      -14,
+      -72
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.4,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -3
+     ],
+     "hat_rot": -20.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -32.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -5,
+      -42
+     ],
+     "top": [
+      -4,
+      -68
+     ],
+     "head": [
+      0.03,
+      -85.99
+     ],
+     "hrot": 18.08,
+     "sf": [
+      -2.0,
+      -65.0
+     ],
+     "sb": [
+      -7.0,
+      -66.0
+     ],
+     "hf": [
+      16,
+      -60
+     ],
+     "hb": [
+      -12,
+      -54
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -1
+     ],
+     "hat_rot": -12.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 18.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -32
+     ],
+     "top": [
+      -10,
+      -58
+     ],
+     "head": [
+      -10.83,
+      -76.42
+     ],
+     "hrot": -21.12,
+     "sf": [
+      -7.29,
+      -55.63
+     ],
+     "sb": [
+      -12.37,
+      -55.29
+     ],
+     "hf": [
+      10,
+      -62
+     ],
+     "hb": [
+      -16,
+      -54
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -4,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.4
+     ],
+     "kb": [
+      1.0,
+      -0.4
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -10
+     ],
+     "top": [
+      -7,
+      -37
+     ],
+     "head": [
+      -5.69,
+      -55.39
+     ],
+     "hrot": -8.46,
+     "sf": [
+      -4.58,
+      -34.33
+     ],
+     "sb": [
+      -9.67,
+      -34.58
+     ],
+     "hf": [
+      14,
+      -22
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -5
+     ],
+     "hat_rot": -16.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      -4,
+      -12
+     ],
+     "top": [
+      -6,
+      -39
+     ],
+     "head": [
+      -1,
+      -57
+     ],
+     "hrot": 6.0,
+     "sf": [
+      -4,
+      -36
+     ],
+     "sb": [
+      -9,
+      -37
+     ],
+     "hf": [
+      14,
+      -22
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -2
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      2,
+      -24
+     ],
+     "top": [
+      12,
+      -48
+     ],
+     "head": [
+      22.05,
+      -63.46
+     ],
+     "hrot": 36.5,
+     "sf": [
+      12.82,
+      -44.49
+     ],
+     "sb": [
+      8.49,
+      -47.18
+     ],
+     "hf": [
+      26,
+      -26
+     ],
+     "hb": [
+      10,
+      -24
+     ],
+     "toef": [
+      22,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.5
+     ],
+     "kb": [
+      1.0,
+      -0.2
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 16.0,
+     "at": 7,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -38
+     ],
+     "top": [
+      6,
+      -64
+     ],
+     "head": [
+      13.32,
+      -80.92
+     ],
+     "hrot": 18.87,
+     "sf": [
+      7.4,
+      -60.68
+     ],
+     "sb": [
+      2.68,
+      -62.6
+     ],
+     "hf": [
+      24,
+      -56
+     ],
+     "hb": [
+      12,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 8,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -71
+     ],
+     "head": [
+      5,
+      -89
+     ],
+     "hrot": 0.0,
+     "sf": [
+      3,
+      -68
+     ],
+     "sb": [
+      -2,
+      -69
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 9,
+     "ease": "inout"
+    }
+   ],
+   "ground_frame": 5
+  },
+  "ko_back": {
+   "_ideia": "K.O. para trás: tomba de costas como uma vara (a máscara solta no 1, voa no 2), bate no chão (4) e fica de rosto verde para cima, zonzo; o chapéu cai ao lado.",
+   "n": 7,
+   "fps": 12.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      -2,
+      -71
+     ],
+     "head": [
+      -0.02,
+      -89.33
+     ],
+     "hrot": -12.36,
+     "sf": [
+      0.32,
+      -68.24
+     ],
+     "sb": [
+      -4.76,
+      -68.68
+     ],
+     "hf": [
+      24,
+      -70
+     ],
+     "hb": [
+      16,
+      -78
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -2
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -6.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -7,
+      -70
+     ],
+     "head": [
+      -6.47,
+      -88.43
+     ],
+     "hrot": -26.87,
+     "sf": [
+      -4.47,
+      -67.43
+     ],
+     "sb": [
+      -9.57,
+      -67.47
+     ],
+     "hf": [
+      16,
+      -78
+     ],
+     "hb": [
+      2,
+      -80
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "slip",
+     "hat": "head",
+     "hat_off": [
+      -2,
+      -4
+     ],
+     "hat_rot": -14.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -16.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -30
+     ],
+     "top": [
+      -18,
+      -50
+     ],
+     "head": [
+      -27.66,
+      -65.71
+     ],
+     "hrot": -74.11,
+     "sf": [
+      -14.48,
+      -49.24
+     ],
+     "sb": [
+      -18.76,
+      -46.48
+     ],
+     "hf": [
+      0,
+      -60
+     ],
+     "hb": [
+      -34,
+      -52
+     ],
+     "toef": [
+      24,
+      -1
+     ],
+     "toeb": [
+      6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      -0.6
+     ],
+     "kb": [
+      1.0,
+      -0.6
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -40.0,
+     "hat_pos": [
+      -22,
+      -100
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -30.0,
+     "at": 2,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      12,
+      -14
+     ],
+     "top": [
+      -13,
+      -19
+     ],
+     "head": [
+      -33,
+      -18
+     ],
+     "hrot": -80.0,
+     "sf": [
+      -12,
+      -22
+     ],
+     "sb": [
+      -14,
+      -15
+     ],
+     "hf": [
+      -2,
+      -12
+     ],
+     "hb": [
+      -28,
+      -8
+     ],
+     "toef": [
+      42,
+      -8
+     ],
+     "toeb": [
+      36,
+      -4
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -70.0,
+     "hat_pos": [
+      -40,
+      -60
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      14,
+      -12
+     ],
+     "top": [
+      -13,
+      -16
+     ],
+     "head": [
+      -33,
+      -14
+     ],
+     "hrot": -86.0,
+     "sf": [
+      -12,
+      -19
+     ],
+     "sb": [
+      -14,
+      -12
+     ],
+     "hf": [
+      -4,
+      -6
+     ],
+     "hb": [
+      -28,
+      -3
+     ],
+     "toef": [
+      44,
+      -2
+     ],
+     "toeb": [
+      38,
+      -1
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -100.0,
+     "hat_pos": [
+      -48,
+      -24
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      14,
+      -12
+     ],
+     "top": [
+      -13,
+      -16
+     ],
+     "head": [
+      -33,
+      -14
+     ],
+     "hrot": -86.0,
+     "sf": [
+      -12,
+      -19
+     ],
+     "sb": [
+      -14,
+      -12
+     ],
+     "hf": [
+      -4,
+      -6
+     ],
+     "hb": [
+      -28,
+      -3
+     ],
+     "toef": [
+      44,
+      -2
+     ],
+     "toeb": [
+      38,
+      -1
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "zonzo",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -30.0,
+     "hat_pos": [
+      -51,
+      -4
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      14,
+      -12
+     ],
+     "top": [
+      -13,
+      -16
+     ],
+     "head": [
+      -33,
+      -14
+     ],
+     "hrot": -86.0,
+     "sf": [
+      -12,
+      -19
+     ],
+     "sb": [
+      -14,
+      -12
+     ],
+     "hf": [
+      -4,
+      -6
+     ],
+     "hb": [
+      -28,
+      -3
+     ],
+     "toef": [
+      44,
+      -2
+     ],
+     "toeb": [
+      38,
+      -1
+     ],
+     "kf": [
+      0.2,
+      -1.0
+     ],
+     "kb": [
+      0.2,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "up",
+     "shoeb": "up",
+     "face": "zonzo",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -52,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ],
+   "ground_frame": 4,
+   "mask_off_frame": 2
+  },
+  "ko_knees": {
+   "_ideia": "K.O. de joelhos: as pernas compridas cedem, cai de joelhos, balança e tomba de cara (5 = no chão); a máscara sai no tombo (4) e o chapéu rola para a frente.",
+   "n": 7,
+   "fps": 9.0,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -5,
+      -71
+     ],
+     "head": [
+      -3.69,
+      -89.39
+     ],
+     "hrot": -20.46,
+     "sf": [
+      -2.58,
+      -68.33
+     ],
+     "sb": [
+      -7.67,
+      -68.58
+     ],
+     "hf": [
+      18,
+      -82
+     ],
+     "hb": [
+      6,
+      -86
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -3
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -12.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      2,
+      -30
+     ],
+     "top": [
+      8,
+      -57
+     ],
+     "head": [
+      15.19,
+      -73.98
+     ],
+     "hrot": 16.41,
+     "sf": [
+      9.43,
+      -53.69
+     ],
+     "sb": [
+      4.69,
+      -55.57
+     ],
+     "hf": [
+      22,
+      -40
+     ],
+     "hb": [
+      10,
+      -36
+     ],
+     "toef": [
+      16,
+      -1
+     ],
+     "toeb": [
+      -10,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.6
+     ],
+     "kb": [
+      1.0,
+      0.6
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 1,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      0,
+      -22
+     ],
+     "top": [
+      8,
+      -49
+     ],
+     "head": [
+      16.35,
+      -65.44
+     ],
+     "hrot": 22.38,
+     "sf": [
+      9.19,
+      -45.6
+     ],
+     "sb": [
+      4.6,
+      -47.81
+     ],
+     "hf": [
+      20,
+      -28
+     ],
+     "hb": [
+      8,
+      -26
+     ],
+     "toef": [
+      -4,
+      -2
+     ],
+     "toeb": [
+      -14,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.0
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "kneel",
+     "shoeb": "kneel",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 8.0,
+     "at": 2,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      0,
+      -22
+     ],
+     "top": [
+      10,
+      -48
+     ],
+     "head": [
+      19.62,
+      -63.73
+     ],
+     "hrot": 32.92,
+     "sf": [
+      10.92,
+      -44.51
+     ],
+     "sb": [
+      6.51,
+      -47.08
+     ],
+     "hf": [
+      20,
+      -28
+     ],
+     "hb": [
+      8,
+      -26
+     ],
+     "toef": [
+      -4,
+      -2
+     ],
+     "toeb": [
+      -14,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.0
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "kneel",
+     "shoeb": "kneel",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      1,
+      -2
+     ],
+     "hat_rot": 10.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -18
+     ],
+     "top": [
+      16,
+      -34
+     ],
+     "head": [
+      31.77,
+      -43.56
+     ],
+     "hrot": 96.25,
+     "sf": [
+      15.22,
+      -30.48
+     ],
+     "sb": [
+      12.48,
+      -34.78
+     ],
+     "hf": [
+      30,
+      -12
+     ],
+     "hb": [
+      18,
+      -10
+     ],
+     "toef": [
+      -4,
+      -2
+     ],
+     "toeb": [
+      -14,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.0
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "kneel",
+     "shoeb": "kneel",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 30.0,
+     "hat_pos": [
+      30,
+      -66
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 50.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -12,
+      -12
+     ],
+     "top": [
+      14,
+      -16
+     ],
+     "head": [
+      34,
+      -13
+     ],
+     "hrot": 86.0,
+     "sf": [
+      12,
+      -19
+     ],
+     "sb": [
+      14,
+      -12
+     ],
+     "hf": [
+      36,
+      -3
+     ],
+     "hb": [
+      24,
+      -2
+     ],
+     "toef": [
+      -40,
+      -5
+     ],
+     "toeb": [
+      -44,
+      -4
+     ],
+     "kf": [
+      0.0,
+      -1.0
+     ],
+     "kb": [
+      0.0,
+      -1.0
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "kneel",
+     "shoeb": "kneel",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 4.0,
+     "hat_pos": [
+      50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "in"
+    },
+    {
+     "hip": [
+      -12,
+      -12
+     ],
+     "top": [
+      14,
+      -15.5
+     ],
+     "head": [
+      34,
+      -12.5
+     ],
+     "hrot": 80.21,
+     "sf": [
+      11.38,
+      -13.02
+     ],
+     "sb": [
+      11.52,
+      -18.12
+     ],
+     "hf": [
+      36,
+      -3
+     ],
+     "hb": [
+      24,
+      -2
+     ],
+     "toef": [
+      -40,
+      -5
+     ],
+     "toeb": [
+      -44,
+      -4
+     ],
+     "kf": [
+      0.0,
+      -1.0
+     ],
+     "kb": [
+      0.0,
+      -1.0
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "kneel",
+     "shoeb": "kneel",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 4.0,
+     "hat_pos": [
+      50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ],
+   "ground_frame": 5,
+   "mask_off_frame": 4
+  },
+  "ground_bottom_idle": {
+   "_ideia": "Por baixo no chão: de costas, os joelhos para cima e as luvas guardando a máscara; respira.",
+   "n": 4,
+   "fps": 5.0,
+   "keys": [
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -33
+     ],
+     "hb": [
+      -8,
+      -31
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16.5
+     ],
+     "head": [
+      -27.3,
+      -22.88
+     ],
+     "hrot": -82.3,
+     "sf": [
+      -6.76,
+      -18.08
+     ],
+     "sb": [
+      -8.42,
+      -13.26
+     ],
+     "hf": [
+      2,
+      -32.5
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2.5,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "ground_hit": {
+   "_ideia": "Leva golpe no chão: a cabeça bate para trás, a guarda abre, volta.",
+   "n": 6,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -32,
+      -13
+     ],
+     "hrot": -90.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      -2,
+      -24
+     ],
+     "hb": [
+      -12,
+      -22
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -33,
+      -12
+     ],
+     "hrot": -90.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      -2,
+      -24
+     ],
+     "hb": [
+      -12,
+      -22
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -32,
+      -13
+     ],
+     "hrot": -90.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      -2,
+      -24
+     ],
+     "hb": [
+      -12,
+      -22
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "inout"
+    }
+   ]
+  },
+  "ground_punch": {
+   "_ideia": "Soca por baixo: do chão, estica a luva para cima e para a frente (3 = contato).",
+   "n": 7,
+   "fps": 14.0,
+   "keys": [
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      -2,
+      -28
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -7,
+      -18
+     ],
+     "head": [
+      -27,
+      -19
+     ],
+     "hrot": -74.0,
+     "sf": [
+      -3.64,
+      -19.3
+     ],
+     "sb": [
+      -5.7,
+      -14.64
+     ],
+     "hf": [
+      10,
+      -38
+     ],
+     "hb": [
+      -6,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -7,
+      -18
+     ],
+     "head": [
+      -27,
+      -19
+     ],
+     "hrot": -74.0,
+     "sf": [
+      -3.64,
+      -19.3
+     ],
+     "sb": [
+      -5.7,
+      -14.64
+     ],
+     "hf": [
+      16,
+      -40
+     ],
+     "hb": [
+      -6,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "out"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -7,
+      -18
+     ],
+     "head": [
+      -27,
+      -19
+     ],
+     "hrot": -74.0,
+     "sf": [
+      -3.64,
+      -19.3
+     ],
+     "sb": [
+      -5.7,
+      -14.64
+     ],
+     "hf": [
+      12,
+      -38
+     ],
+     "hb": [
+      -6,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    }
+   ],
+   "hit_frame": 3
+  },
+  "tap_out": {
+   "_ideia": "Desiste: de costas, bate a luva de 3 dedos no chão três vezes, educadíssimo.",
+   "n": 8,
+   "fps": 10.0,
+   "keys": [
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      2,
+      -32
+     ],
+     "hb": [
+      -8,
+      -30
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      10,
+      -14
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      12,
+      -3
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      10,
+      -14
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 3,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      12,
+      -3
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 4,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      10,
+      -14
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 5,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      12,
+      -3
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 6,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      16,
+      -12
+     ],
+     "top": [
+      -10,
+      -16
+     ],
+     "head": [
+      -30,
+      -15
+     ],
+     "hrot": -82.0,
+     "sf": [
+      -6.79,
+      -17.64
+     ],
+     "sb": [
+      -8.36,
+      -12.79
+     ],
+     "hf": [
+      10,
+      -14
+     ],
+     "hb": [
+      -8,
+      -28
+     ],
+     "toef": [
+      36,
+      -18
+     ],
+     "toeb": [
+      30,
+      -12
+     ],
+     "kf": [
+      0.6,
+      -1.0
+     ],
+     "kb": [
+      0.6,
+      -1.0
+     ],
+     "pf": [
+      0.0,
+      -1.0
+     ],
+     "pb": [
+      0.0,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      -50,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 7,
+     "ease": "inout"
+    }
+   ]
+  },
+  "limp": {
+   "_ideia": "Mancando: o peso na perna de trás, a da frente só encosta, a guarda caída.",
+   "n": 4,
+   "fps": 4.0,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -42
+     ],
+     "top": [
+      1,
+      -68
+     ],
+     "head": [
+      6.39,
+      -85.63
+     ],
+     "hrot": 10.46,
+     "sf": [
+      2.76,
+      -64.85
+     ],
+     "sb": [
+      -2.15,
+      -66.24
+     ],
+     "hf": [
+      22,
+      -62
+     ],
+     "hb": [
+      12,
+      -64
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -41
+     ],
+     "top": [
+      0,
+      -67
+     ],
+     "head": [
+      5.39,
+      -84.63
+     ],
+     "hrot": 10.46,
+     "sf": [
+      1.76,
+      -63.85
+     ],
+     "sb": [
+      -3.15,
+      -65.24
+     ],
+     "hf": [
+      22,
+      -62
+     ],
+     "hb": [
+      12,
+      -64
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -41.5
+     ],
+     "top": [
+      1,
+      -67.5
+     ],
+     "head": [
+      6.39,
+      -85.13
+     ],
+     "hrot": 10.46,
+     "sf": [
+      2.76,
+      -64.35
+     ],
+     "sb": [
+      -2.15,
+      -65.74
+     ],
+     "hf": [
+      22,
+      -61
+     ],
+     "hb": [
+      12,
+      -64
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -2,
+      -42
+     ],
+     "top": [
+      1,
+      -68
+     ],
+     "head": [
+      6.39,
+      -85.63
+     ],
+     "hrot": 10.46,
+     "sf": [
+      2.76,
+      -64.85
+     ],
+     "sb": [
+      -2.15,
+      -66.24
+     ],
+     "hf": [
+      22,
+      -62
+     ],
+     "hb": [
+      12,
+      -64
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 6.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "limp_heavy": {
+   "_ideia": "Mancando muito: curvado, as luvas penduradas, a cabeça pende no pescoço comprido.",
+   "n": 4,
+   "fps": 4.0,
+   "keys": [
+    {
+     "hip": [
+      -3,
+      -40
+     ],
+     "top": [
+      2,
+      -64
+     ],
+     "head": [
+      8.96,
+      -81.08
+     ],
+     "hrot": 23.65,
+     "sf": [
+      3.47,
+      -60.71
+     ],
+     "sb": [
+      -1.29,
+      -62.53
+     ],
+     "hf": [
+      18,
+      -44
+     ],
+     "hb": [
+      6,
+      -46
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -39
+     ],
+     "top": [
+      1,
+      -63
+     ],
+     "head": [
+      7.96,
+      -80.08
+     ],
+     "hrot": 23.65,
+     "sf": [
+      2.47,
+      -59.71
+     ],
+     "sb": [
+      -2.29,
+      -61.53
+     ],
+     "hf": [
+      18,
+      -44
+     ],
+     "hb": [
+      6,
+      -46
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 1,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -39.5
+     ],
+     "top": [
+      2,
+      -63.5
+     ],
+     "head": [
+      8.96,
+      -80.58
+     ],
+     "hrot": 23.65,
+     "sf": [
+      3.47,
+      -60.21
+     ],
+     "sb": [
+      -1.29,
+      -62.03
+     ],
+     "hf": [
+      18,
+      -44
+     ],
+     "hb": [
+      6,
+      -46
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 2,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -3,
+      -40
+     ],
+     "top": [
+      2,
+      -64
+     ],
+     "head": [
+      8.96,
+      -81.08
+     ],
+     "hrot": 23.65,
+     "sf": [
+      3.47,
+      -60.71
+     ],
+     "sb": [
+      -1.29,
+      -62.53
+     ],
+     "hf": [
+      18,
+      -44
+     ],
+     "hb": [
+      6,
+      -46
+     ],
+     "toef": [
+      14,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.0
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 14.0,
+     "at": 3,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "entrance": {
+   "_ideia": "Letreiro: de pé e reto, levanta o chapéu pela aba como um cavalheiro de filme antigo (a antena sobe junto com a copa... e fica).",
+   "n": 2,
+   "fps": 3.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -0.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      13,
+      -99
+     ],
+     "hb": [
+      10,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.8,
+      0.2
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      1,
+      -4
+     ],
+     "hat_rot": -4.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -0.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      13,
+      -100
+     ],
+     "hb": [
+      10,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.8,
+      0.2
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      1,
+      -5
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "inout"
+    }
+   ],
+   "loop": true
+  },
+  "boing": {
+   "_ideia": "BOING! (o soco quica): o quadro da amostra aprovada. 0 = o impacto: a barriga de borracha faz ONDA em anéis no ponto do soco, o tronco cede para trás, os braços abrem e o chapéu pula 7 px na antena; 1 = volta (anéis menores, o chapéu descendo). Também é o quadro do ESCORREGOU! (sem o chapéu pular: a tela pode usar só o 1).",
+   "n": 2,
+   "fps": 6.5,
+   "keys": [
+    {
+     "hip": [
+      -3,
+      -44
+     ],
+     "top": [
+      -7,
+      -70
+     ],
+     "head": [
+      -6.47,
+      -88.43
+     ],
+     "hrot": -14.87,
+     "sf": [
+      -4.47,
+      -67.43
+     ],
+     "sb": [
+      -9.57,
+      -67.47
+     ],
+     "hf": [
+      10,
+      -96
+     ],
+     "hb": [
+      -10,
+      -92
+     ],
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -8,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      -1.0,
+      0.0
+     ],
+     "pb": [
+      -1.0,
+      0.2
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "up",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      1,
+      -7
+     ],
+     "hat_rot": 16.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 1,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -1,
+      -44
+     ],
+     "top": [
+      -2,
+      -71
+     ],
+     "head": [
+      0.66,
+      -89.25
+     ],
+     "hrot": -6.24,
+     "sf": [
+      0.22,
+      -68.16
+     ],
+     "sb": [
+      -4.84,
+      -68.78
+     ],
+     "hf": [
+      20,
+      -76
+     ],
+     "hb": [
+      10,
+      -82
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -3
+     ],
+     "hat_rot": 6.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 2,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -2.0,
+     "at": 1,
+     "ease": "step"
+    }
+   ],
+   "peak_frame": 0
+  },
+  "mascara": {
+   "_ideia": "A MÁSCARA ESCORREGOU (o da amostra B3): o rosto pintado vai parar na nuca, aparece a PELE VERDE com o olho amarelo, e a luva da frente agarra a máscara pela nuca. Segurado 0,45 s.",
+   "n": 1,
+   "fps": 1.0,
+   "keys": [
+    {
+     "hip": [
+      -2,
+      -44
+     ],
+     "top": [
+      -5,
+      -70
+     ],
+     "head": [
+      -3,
+      -88
+     ],
+     "hrot": -14.0,
+     "sf": [
+      -2.57,
+      -67.34
+     ],
+     "sb": [
+      -7.66,
+      -67.57
+     ],
+     "hf": [
+      -8,
+      -79
+     ],
+     "hb": [
+      16,
+      -58
+     ],
+     "toef": [
+      13,
+      -1
+     ],
+     "toeb": [
+      -9,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      1.0,
+      0.3
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "ball",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "slip",
+     "hat": "head",
+     "hat_off": [
+      -3,
+      -2
+     ],
+     "hat_rot": -18.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    }
+   ],
+   "hold_last": true
+  },
+  "arruma": {
+   "_ideia": "ARRUMA: puxa a máscara de volta pela nuca (a luva de trás atrás da cabeça, a da frente fica na guarda); ela ainda está torta, o queixo verde aparece embaixo. O próximo quadro é a guarda (a máscara no lugar).",
+   "n": 1,
+   "fps": 1.0,
+   "keys": [
+    {
+     "hip": [
+      -1,
+      -44
+     ],
+     "top": [
+      -2,
+      -71
+     ],
+     "head": [
+      2,
+      -89
+     ],
+     "hrot": -6.0,
+     "sf": [
+      0.22,
+      -68.16
+     ],
+     "sb": [
+      -4.84,
+      -68.78
+     ],
+     "hf": [
+      22,
+      -70
+     ],
+     "hb": [
+      -4,
+      -90
+     ],
+     "toef": [
+      15,
+      -1
+     ],
+     "toeb": [
+      -7,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      1.0,
+      0.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "torta",
+     "hat": "head",
+     "hat_off": [
+      -1,
+      -1
+     ],
+     "hat_rot": -8.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    }
+   ],
+   "hold_last": true
+  },
+  "murcha": {
+   "_ideia": "MURCHA (opcional, no gongo do 1º round, 'fsss'): a fantasia perde o ar, os ombros caem, as luvas penduram e a cabeça pende no pescoço comprido.",
+   "n": 1,
+   "fps": 1.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -42
+     ],
+     "top": [
+      3,
+      -64
+     ],
+     "head": [
+      8.75,
+      -81.52
+     ],
+     "hrot": 17.64,
+     "sf": [
+      4.7,
+      -60.82
+     ],
+     "sb": [
+      -0.18,
+      -62.3
+     ],
+     "hf": [
+      16,
+      -50
+     ],
+     "hb": [
+      8,
+      -52
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.2,
+      1.0
+     ],
+     "pb": [
+      0.2,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 12.0,
+     "at": 0,
+     "ease": "inout"
+    }
+   ],
+   "hold_last": true
+  },
+  "desce": {
+   "_ideia": "DESCE a escadinha: 0 = um pé no chão e o de trás ainda no degrau (a luva de trás no corrimão); 1 = o pulinho (os dois pés no ar, 6-8 px acima do chão) com a luva da frente segurando o chapéu. Serve também no ar, escorregando pelo cone de luz.",
+   "n": 2,
+   "fps": 4.0,
+   "keys": [
+    {
+     "hip": [
+      -1,
+      -47
+     ],
+     "top": [
+      1,
+      -74
+     ],
+     "head": [
+      5.66,
+      -91.84
+     ],
+     "hrot": 2.12,
+     "sf": [
+      2.89,
+      -70.93
+     ],
+     "sb": [
+      -2.07,
+      -72.11
+     ],
+     "hf": [
+      16,
+      -72
+     ],
+     "hb": [
+      -16,
+      -66
+     ],
+     "toef": [
+      12,
+      -1
+     ],
+     "toeb": [
+      -12,
+      -16
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      -0.3
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      -0.5,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -54
+     ],
+     "top": [
+      2,
+      -81
+     ],
+     "head": [
+      6.66,
+      -98.84
+     ],
+     "hrot": 2.12,
+     "sf": [
+      3.89,
+      -77.93
+     ],
+     "sb": [
+      -1.07,
+      -79.11
+     ],
+     "hf": [
+      12,
+      -104
+     ],
+     "hb": [
+      -14,
+      -74
+     ],
+     "toef": [
+      14,
+      -8
+     ],
+     "toeb": [
+      -6,
+      -12
+     ],
+     "kf": [
+      1.0,
+      -0.6
+     ],
+     "kb": [
+      1.0,
+      -0.6
+     ],
+     "pf": [
+      0.8,
+      0.0
+     ],
+     "pb": [
+      0.3,
+      1.0
+     ],
+     "shoef": "ball",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      -1
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "step"
+    }
+   ]
+  },
+  "gravata_aceno": {
+   "_ideia": "GRAVATA E ACENO: 0 = ajeita o nó da gravata (a luva da frente no nó, a de trás puxando a ponta); 1-2 = acena com a MÃO ERRADA: o cotovelo para a frente e a luva de 3 dedos virada PARA TRÁS, para ele mesmo (é a mania da ficha). Reusada na derrota do jogador e na subida da vitória.",
+   "n": 3,
+   "fps": 5.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -0.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      8,
+      -73
+     ],
+     "hb": [
+      4,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.6,
+      1.0
+     ],
+     "pb": [
+      0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "side",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -4.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      -6,
+      -98
+     ],
+     "hb": [
+      10,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "ef": [
+      12,
+      -84
+     ],
+     "at": 1,
+     "ease": "step"
+    },
+    {
+     "hip": [
+      0,
+      -44
+     ],
+     "top": [
+      1,
+      -72
+     ],
+     "head": [
+      4.98,
+      -90.01
+     ],
+     "hrot": -2.08,
+     "sf": [
+      3.0,
+      -69.0
+     ],
+     "sb": [
+      -2.0,
+      -70.0
+     ],
+     "hf": [
+      -10,
+      -96
+     ],
+     "hb": [
+      10,
+      -60
+     ],
+     "toef": [
+      17,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -1
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      0.4,
+      1.0
+     ],
+     "pb": [
+      0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "",
+     "far_glove_front": false,
+     "head_mode": "mask",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -2.0,
+     "ef": [
+      11,
+      -84
+     ],
+     "at": 2,
+     "ease": "step"
+    }
+   ]
+  },
+  "senta_mascara": {
+   "_ideia": "SENTA E PÕE A MÁSCARA: 0 = sentado no chão, rosto verde, estica a luva e pega a máscara caída (a máscara vai na mão: some a camada mascara_solta); 1 = enfia a máscara TORTA (o queixo verde aparece, o olho amarelo no buraco) e ajeita com a luva. O chapéu fica no chão ao lado.",
+   "n": 2,
+   "fps": 2.5,
+   "keys": [
+    {
+     "hip": [
+      -4,
+      -12
+     ],
+     "top": [
+      6,
+      -38
+     ],
+     "head": [
+      15.62,
+      -53.73
+     ],
+     "hrot": 18.92,
+     "sf": [
+      6.92,
+      -34.51
+     ],
+     "sb": [
+      2.51,
+      -37.08
+     ],
+     "hf": [
+      25,
+      -10
+     ],
+     "hb": [
+      -12,
+      -8
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.4,
+      -1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "diagdown",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "et",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -6.0,
+     "hat_pos": [
+      -26,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "hf",
+     "mask_off": [
+      5,
+      3
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -4,
+      -12
+     ],
+     "top": [
+      -6,
+      -39
+     ],
+     "head": [
+      -1,
+      -57
+     ],
+     "hrot": -4.0,
+     "sf": [
+      -3.68,
+      -36.24
+     ],
+     "sb": [
+      -8.76,
+      -36.68
+     ],
+     "hf": [
+      12,
+      -62
+     ],
+     "hb": [
+      -20,
+      -10
+     ],
+     "toef": [
+      30,
+      -2
+     ],
+     "toeb": [
+      22,
+      -1
+     ],
+     "kf": [
+      0.3,
+      -1.0
+     ],
+     "kb": [
+      0.3,
+      -1.0
+     ],
+     "pf": [
+      0.6,
+      1.0
+     ],
+     "pb": [
+      -0.6,
+      1.0
+     ],
+     "shoef": "flat",
+     "shoeb": "flat",
+     "face": "normal",
+     "gkf": "up",
+     "gkb": "diagdown",
+     "far_glove_front": false,
+     "head_mode": "torta",
+     "hat": "fly",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": -6.0,
+     "hat_pos": [
+      -26,
+      -1
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": 0.0,
+     "at": 1,
+     "ease": "step"
+    }
+   ],
+   "hold_last": true
+  },
+  "sobe": {
+   "_ideia": "SOBE a escadinha DE COSTAS (de frente para a plateia), a máscara torta: as duas luvas atrás no corrimão e um pé de cada vez para trás e para cima (0 = o pé de trás no degrau, 1 = troca de pé, o corpo 8 px mais alto). O topo é a pose gravata_aceno.",
+   "n": 2,
+   "fps": 4.0,
+   "keys": [
+    {
+     "hip": [
+      0,
+      -47
+     ],
+     "top": [
+      -1,
+      -74
+     ],
+     "head": [
+      1.66,
+      -92.25
+     ],
+     "hrot": -8.24,
+     "sf": [
+      1.22,
+      -71.16
+     ],
+     "sb": [
+      -3.84,
+      -71.78
+     ],
+     "hf": [
+      -10,
+      -62
+     ],
+     "hb": [
+      -14,
+      -60
+     ],
+     "toef": [
+      8,
+      -1
+     ],
+     "toeb": [
+      -6,
+      -14
+     ],
+     "kf": [
+      1.0,
+      0.1
+     ],
+     "kb": [
+      1.0,
+      -0.4
+     ],
+     "pf": [
+      -1.0,
+      0.6
+     ],
+     "pb": [
+      -1.0,
+      0.6
+     ],
+     "shoef": "flat",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "side",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "torta",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 0,
+     "ease": "inout"
+    },
+    {
+     "hip": [
+      -1,
+      -55
+     ],
+     "top": [
+      -2,
+      -82
+     ],
+     "head": [
+      0.66,
+      -100.25
+     ],
+     "hrot": -8.24,
+     "sf": [
+      0.22,
+      -79.16
+     ],
+     "sb": [
+      -4.84,
+      -79.78
+     ],
+     "hf": [
+      -12,
+      -70
+     ],
+     "hb": [
+      -16,
+      -68
+     ],
+     "toef": [
+      -6,
+      -15
+     ],
+     "toeb": [
+      8,
+      -8
+     ],
+     "kf": [
+      1.0,
+      -0.5
+     ],
+     "kb": [
+      1.0,
+      0.1
+     ],
+     "pf": [
+      -1.0,
+      0.6
+     ],
+     "pb": [
+      -1.0,
+      0.6
+     ],
+     "shoef": "ball",
+     "shoeb": "ball",
+     "face": "normal",
+     "gkf": "side",
+     "gkb": "side",
+     "far_glove_front": false,
+     "head_mode": "torta",
+     "hat": "head",
+     "hat_off": [
+      0,
+      0
+     ],
+     "hat_rot": 0.0,
+     "hat_pos": [
+      0,
+      0
+     ],
+     "rings": 0,
+     "mask_hand": "",
+     "mask_off": [
+      0,
+      6
+     ],
+     "mask_rot": 0.0,
+     "_hr": -4.0,
+     "at": 1,
+     "ease": "step"
+    }
+   ]
+  }
+ }
+}
