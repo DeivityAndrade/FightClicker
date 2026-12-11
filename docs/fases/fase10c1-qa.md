@@ -81,3 +81,41 @@ Quadros a cada 0,25 s (e 0,07–0,1 s nos trechos curtos) de 12 execuções reai
 ## 7. Como reproduzir
 - Luta com quadros: `Godot --path <worktree> --position 1950,40 --max-fps 30 --script <scratchpad>\qa_vis.gd -- --m=3 --arte=boxing:1 --semente=3 --seen=0 --won=0 --full --dir=<pasta>` (`--seen=1 --won=1` = 2ª vez; `--tat=1 --m=1.0 --semente=5` = vitória por pontos; `--m=0.9 --tat=1 --semente=29` = derrota por pontos; `--spam`, `--fechar=entrada|luta|saida|previa`).
 - Varredura do motor: `qa_sweep.gd` (headless). Busca de sementes: `qa_find.gd -- --arte=boxing:1 --quer=win|lose`.
+
+---
+
+# Reteste (commit `b7d66662`)
+
+QA, 2026-12-11. APPDATA temporário, janelas em `--position 1950,40 --max-fps 30`, nenhum processo meu ficou aberto, nada em segundo plano.
+
+## Comandos
+| Comando | Resultado |
+|---|---|
+| `tools\run_tests.ps1` | **TODOS OS TESTES PASSARAM** (8.885 linhas PASS, 0 FALHOU; guarda do save real PASS) |
+| cena principal `--quit-after 300` | 0 linhas de ERROR |
+| `foto.gd` main (`d2089896`) e branch, em sequência | **idênticas** (md5 `a32227f4eee11a400dde65577364ed0c`, 1.032 linhas) |
+| `ui_audit --estados todos --estrito` | **1.061 estados, 0 problemas**, placar de ignore 15 (meta ≤ 15), 15 com motivo |
+| `qa_logic.gd` (saves sujos e antigos) | 35 itens, 0 falhas |
+| chave `world_short_final_anon` em `data/ui_texts.json` | 1 ocorrência (B6 resolvido) |
+
+## Correções vistas em movimento (quadros a cada 0,25 s, luta real na cena)
+| Bug | Resultado | Evidência |
+|---|---|---|
+| B1 fala escondida | **OK.** Na 1ª vitória por K.O. o `APAGOU!/VITÓRIA` some antes do balão; "vou contar lá em cima." aparece inteiro, legível, enquanto ele senta, o disco desce e ele sobe a escada. Idem na vitória por pontos | `caps\r_ko\b.png`, `caps\r_pontos\b.png`, `aud10c1b\f10c1_pontos_balao.png` |
+| B2 vitória por pontos | **OK.** Mesma semente da falha (Boxe ×1,0, Defensivo, semente 5): `TEMPO!`, a máscara escorrega, ele cansa (agachado) e o letreiro é `ELE DESISTIU / E VOLTOU PRO DISCO`; depois o balão, o disco e a subida. Sem `SAIU TONTO E FUGIU`. A luz volta | `caps\r_pontos\a.png`, `b.png` |
+| B3 HUD | **OK.** Barra mostra `O HOMEM DA FANTASIA` e `RESISTENTE` desde o começo da luta | `caps\r_ko\a.png` |
+| B4 aviso no golpe do K.O. | **OK.** Semente 3 (o motor ainda marca BOING! em `t_ko` = 4,36 s) não mostra texto nenhum no golpe final: só o agachar, o flash e `APAGOU!` | `caps\r_ko\a.png` (quadros 8 a 10) |
+| B5 tempos | **OK.** `APAGOU!` aparece ~1 s depois do golpe e o PULAR do K.O. ~0,8 s depois, ou seja ~1,8 s do impacto, como no storyboard (antes ~3,3 s). Clique rápido antes do PULAR continua sem pular (0 cliques que pularam) | logs `PULAR do K.O. apareceu`, `cliques_no_KO_sem_PULAR=0` |
+| B6 chave duplicada | **OK** | ver acima |
+
+Câmera lenta das outras lutas: `tela_luta.gd` só usa 0,45 s se `alvo == 1 and _borracha()` (Visitante); o `else` mantém `_congelar(1.1, 0.3)` (diff de `96f921ab` a `b7d66662`). Não medi uma luta do beco/ringue em movimento: a conferência foi pelo código e pelos testes, que passaram (Cornélio e as 10b incluídas).
+Regressões em outras telas: nenhuma (foto idêntica, ui_audit 0).
+Continua valendo: 0 quadros com 2 avisos, o PULAR da entrada aos 0,4 s, entrada longa só na 1ª luta, derrota sem mudança.
+
+## Sobras (baixa gravidade, não impedem)
+- **B8 (baixa, Programador):** o nome do Visitante só foi corrigido no HUD. O balão da fala ainda mostra o título `???` e o placar do Brejo mostra `0 x 0 ???` (`aud10c1b\f10c1_pontos_balao.png`).
+- Por 1 quadro o balão e o fim do fade do `ELE DESISTIU` aparecem juntos (`caps\r_pontos\b.png`, 4º quadro). Cosmético.
+- B7 (decisão do Diretor) e sons próprios continuam pendentes.
+
+## Veredito do reteste
+**Pronto para o Diretor revisar.** B1 a B6 corrigidos; sobram só B8 e itens já conhecidos, todos de gravidade baixa.
