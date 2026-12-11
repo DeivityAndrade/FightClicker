@@ -40,6 +40,10 @@ O rascunho do storyboard tinha 27 e 36 colunas (estouravam); encurtei. O `ronda.
 
 `world_final_win_line` e `world_final_lose_line` são extras (o design não listou): uso opcional no cartão de resultado. Na derrota, o letreiro da noite (`SAIU MANCANDO`) segue como está.
 
+## Correções do QA
+- **B2, vitória por pontos (~3% das lutas):** `world_final_points_banner` = ELE DESISTIU (12) e `world_final_points_sub` = E VOLTOU PRO DISCO (18). Substituem o "SAIU TONTO E FUGIU" do beco. Combina com a ida embora (sobe a escadinha, o disco sai e as luzes voltam).
+- **B6:** `world_short_final_anon` ("O DA FANTASIA") estava duplicada em `ui_texts.json`; ficou uma só.
+
 ## Conferência do "ESCORREGOU!"
 Conflito **leve, não bloqueia**. A lutadora Rony Sabão ("O Escorrega", liga regional) tem a passiva ENSABOADO, que já mostra **ESCAPOU!** na tela (`fight_opp_block_adv_slippery`) e usa "ELE ESCORREGOU" só no texto do motivo da derrota (`reason_opp_adv_slippery`). Pontos:
 - na tela da luta as duas palavras não colidem (ESCAPOU! x ESCORREGOU!);
