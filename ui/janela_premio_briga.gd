@@ -96,6 +96,11 @@ func _linhas(sobe: bool) -> Array:
 func _linhas_mundo(venceu: bool) -> Array:
 	var p := _premio
 	var r: Array = []
+	if bool(p.get("final", false)):  # 10c1: a luz conta o resultado (AS LUZES VOLTARAM / O BAIRRO CONTINUA APAGADO)
+		var luz := UiTema.txt("world_final_win_line" if venceu else "world_final_lose_line", "").to_upper()
+		if luz != "":
+			var nl := _linhas_de(luz)
+			r.append({"h": 9.0 * float(nl) + 6.0, "f": func(y: float) -> void: _texto(luz, UiTema.Y2 if venceu else UiTema.R3, y, nl)})
 	if int(p.get("clue_new", 0)) > 0:
 		var novo := str(p.get("clue_new_line", "")).to_upper()
 		if novo != "":
@@ -135,6 +140,10 @@ var _pagina_junta := false
 
 
 func _texto_pagina() -> String:
+	var novas: Variant = _premio.get("comic_new", [])
+	if novas is Array and (novas as Array).size() > 1:  # 10c1: o capítulo final dá 2 páginas de uma vez
+		var rara := str(_premio.get("comic_rare_new", "")) != ""
+		return UiTema.txt("world_pages_new", "{n} PÁGINAS NOVAS NO ÁLBUM", {"n": (novas as Array).size()}).to_upper() + ("  +  " + UiTema.txt("world_page_rare", "PÁGINA RARA NO ÁLBUM").to_upper() if rara else "")
 	if str(_premio.get("comic_rare_new", "")) != "":
 		return UiTema.txt("world_page_rare", "PÁGINA RARA NO ÁLBUM").to_upper()
 	if str(_premio.get("comic_page_new", "")) != "":
@@ -169,13 +178,14 @@ func _linhas_chefe() -> Array:
 			r.append({"h": UiTema.tamanho_quadro(spr).y + 1.0, "f": func(y: float) -> void: _capacete(spr, y)})
 			if nome_t != "" and meu != "" and not (_mundo() and trofeu == "rare") and not str(p.get("trophy_rare_line", "")).to_upper().contains(nome_t):  # a linha do raro já diz o nome  # 8b4: o nome do troféu do Ringue embaixo dele
 				r.append({"h": 11.0, "f": func(y: float) -> void: _linha_centrada(nome_t, UiTema.Y2, y)})
-	var ordem := ["trophy_line", "trophy_rare_line", "press_title_line", "poster_line", "menu_mark_text", "hood_line"]
+	var ordem := ["trophy_line", "trophy_rare_line", "press_title_line", "cover_stamp_line", "poster_line", "menu_mark_text", "hood_line"]
 	var p2: Dictionary = p.duplicate()
 	if _mundo():  # 10b: as linhas do chefe da chave (o prêmio traz os ids; os textos saem daqui): troféu, título, parede do menu e o golpe da noite
 		p2["trophy_line"] = UiTema.txt("alley_trophy_new", "") if trofeu == "normal" else ""
 		p2["trophy_rare_line"] = UiTema.txt("world_trophy_rare", "") if trofeu == "rare" else ""
 		p2["press_title_line"] = UiTema.txt("alley_press_title_new", "", {"titulo": str(p.get("press_title", ""))}) if bool(p.get("press_title_new", false)) else ""
-		var parede := UiTema.txt("world_menu_mark", "") if str(p.get("menu_layer", "")) != "" else ""
+		var parede := UiTema.txt("world_final_menu_mark" if bool(p.get("final", false)) else "world_menu_mark", "") if str(p.get("menu_layer", "")) != "" else ""
+		p2["cover_stamp_line"] = UiTema.txt("world_cover_stamp_new", "CARIMBO FIM DA LENDA NA CAPA DO ÁLBUM") if bool(p.get("cover_stamp_new", false)) else ""
 		var golpe := UiTema.txt("night_move_new", "") if bool(p.get("night_move_new", false)) else ""
 		if parede != "" and golpe != "" and UiTema.largura_visivel(parede.to_upper() + "  -  " + golpe.to_upper()) <= 260.0:
 			parede = parede + "  -  " + golpe  # as duas numa linha, se couberem (a janela cabe na tela)

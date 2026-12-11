@@ -736,7 +736,7 @@ func _montar_mundo() -> void:
 		if bool(c.get("challenge_only", false)):
 			y += _cartao_desafio(c, y) + GAP
 		elif bool(c.get("locked", false)):
-			y += _cartao_mundo_trancado(c, y) + GAP
+			y += (_cartao_final_trancado(c, y) if bool(c.get("final", false)) else _cartao_mundo_trancado(c, y)) + GAP
 		else:
 			y += _cartao_mundo(c, y) + GAP
 	if n == 0:  # a chave está aberta, mas nada a fazer agora
@@ -770,7 +770,7 @@ func _cartao_mundo(c: Dictionary, y: float) -> float:
 	var lutador := str(c.get("fighter", ""))
 	_retrato_ringue(card, lutador, 6, 16, sabe, true)
 	var x := 48.0
-	var rotulo := UiTema.txt("hideout_kind_revenge", "REVANCHE") if revenge else UiTema.txt("hideout_kind_world", "CHAVE")
+	var rotulo := UiTema.txt("hideout_kind_revenge", "REVANCHE") if revenge else (str(c.get("card_title", "")) if bool(c.get("final", false)) else UiTema.txt("hideout_kind_world", "CHAVE"))  # 10c1: CAPÍTULO FINAL
 	if revenge:
 		_carimbo(card, rotulo, x, 6.0)
 	else:
@@ -783,9 +783,10 @@ func _cartao_mundo(c: Dictionary, y: float) -> float:
 	_passiva_linha(card, c.get("passive", {}), x + UiTema.largura(perfil) + 8.0, 29.0)
 	_txt(card, str(c.get("challenge_text", "")).to_upper(), UiTema.R1, x, 41.0)
 	var ic := str(_arte_mundo().get("key_icon_9", ""))
-	if ic != "" and not UiTema.sprite(ic).is_empty():
-		UiTema.textura_rect(card, ic, x, 52.0)
-	UiTema.alinhar(_txt(card, str(c.get("steps_text", "")).to_upper(), UiTema.G0, x + 12.0, 53.0), "left")
+	if not bool(c.get("final", false)):  # o capítulo final não é degrau da chave: sem "DEGRAU n DE 3"
+		if ic != "" and not UiTema.sprite(ic).is_empty():
+			UiTema.textura_rect(card, ic, x, 52.0)
+		UiTema.alinhar(_txt(card, str(c.get("steps_text", "")).to_upper(), UiTema.G0, x + 12.0, 53.0), "left")
 	_pistas_do_cartao(card, c, 53.0)
 	_botao_ir(card, LARG_E - 6.0 - 40.0, 24.0, true, func() -> void: ir_pedido.emit("world", lutador))
 	return ALT_MUNDO + 2.0
@@ -809,8 +810,45 @@ func _cartao_mundo_trancado(c: Dictionary, y: float) -> float:
 	return ALT_MUNDO_TRANC + 2.0
 
 
+## 10c1: o cartão CAPÍTULO FINAL trancado: chip, o nome escondido e "TEM UMA LUZ NO CÉU" com o cadeado; IR apagado.
+func _cartao_final_trancado(c: Dictionary, y: float) -> float:
+	var card := _cartao(COL_E, y, LARG_E, 36.0)
+	var chip := _chip(card, str(c.get("card_title", "")), 6, 5)
+	_txt(card, UiTema.txt("fighter_name_hidden", "???"), UiTema.G0, 6.0 + chip.size.x + 6.0, 8.0)
+	_cadeado(card, 6.0, 23.0)
+	_txt_quebra(card, str(c.get("missing_text", "")).to_upper(), UiTema.R1, 18.0, 23.0, 224.0)
+	_botao_ir(card, LARG_E - 6.0 - 40.0, 6.0, false, func() -> void: pass)
+	return 36.0 + 2.0
+
+
+## 10c1: o quadro de cortiça do CAPÍTULO FINAL (arte pronta 300x160, o disco e o desenho do cone) no lugar da chave de 3 degraus: o título e a linha de baixo vão
+## escritos na etiqueta em branco (`label_rect`). Trancado, a cortiça fica apagada.
+func _montar_quadro_final(c: Dictionary) -> void:
+	var arte := str(c.get("card_art", ""))
+	if arte == "" or UiTema.sprite(arte).is_empty():
+		return
+	var x0 := COL_D + roundf((LARG_D - 300.0) / 2.0)
+	var base := UiTema.textura_rect(_pagina, arte, x0, Y0)
+	UiTema.ignorar(base, "quadro de arte pronta (300x160) com a etiqueta em posição fixa do manifest")
+	var trancado := bool(c.get("locked", false))
+	if trancado:
+		base.modulate = Color(0.55, 0.55, 0.6)
+	var lr: Array = UiTema.sprite(arte).get("label_rect", [10, 10, 136, 30])
+	var area := Rect2(float(lr[0]), float(lr[1]), float(lr[2]), float(lr[3]))
+	var titulo := UiTema.rotulo(base, str(c.get("card_title", "")).to_upper(), UiTema.INK, area.position.x + 4.0, area.position.y + 4.0, area.size.x - 8.0, HORIZONTAL_ALIGNMENT_CENTER, false)
+	titulo.set_meta("ui_texto_dinamico", true)
+	UiTema.ignorar(titulo, "título escrito na etiqueta do quadro (a arte define o retângulo)", true)
+	var sub := UiTema.rotulo(base, str(c.get("card_subtitle", "")).to_upper(), UiTema.R1, area.position.x + 4.0, area.position.y + 16.0, area.size.x - 8.0, HORIZONTAL_ALIGNMENT_CENTER, false)
+	sub.set_meta("ui_texto_dinamico", true)
+	UiTema.ignorar(sub, "linha de baixo escrita na etiqueta do quadro (a arte define o retângulo)", true)
+
+
 ## A chave de 3 degraus (arte `ui_world_bracket` 300x160, o 3º é o "???" da 10b): retrato, VENCIDO, cadeado, degrau atual dourado e a plaquinha.
 func _montar_chave_mundo(w: Dictionary) -> void:
+	for c in _d.get("board", []):  # 10c1: com o CAPÍTULO FINAL no quadro, a cortiça dele ocupa o lugar da chave (já vencida)
+		if bool(c.get("final", false)):
+			_montar_quadro_final(c)
+			return
 	var arte := _arte_mundo()
 	var br: Dictionary = arte.get("bracket", {})
 	if br.is_empty() or UiTema.sprite(str(br.get("sprite", ""))).is_empty():
@@ -933,10 +971,7 @@ func _montar_prateleira() -> void:
 		var l := _txt(card, UiTema.txt("hideout_shelf_empty", "AINDA VAZIA"), UiTema.G0, 6, 32.0)
 		UiTema.alinhar(l, "left")  # embaixo do chip TROFÉUS, colada na esquerda
 	else:
-		var l2 := UiTema.rotulo(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 24.0, 176.0)  # 8b4: um nome por linha, nichos mais à direita  # quebra em 2 linhas: não passa do 1º nicho
-		l2.size.y = 18.0
-		l2.set_meta("ui_texto_dinamico", true)
-		UiTema.alinhar(l2, "left")
+		_txt_quebra(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 26.0, 228.0)  # 8b4: um nome por linha, nichos mais à direita (10c1: com 4 lugares a linha larga ganha folga)
 	# 4 lugares (nicho ink com o filete de cima em d2), no meio da prateleira; o troféu fica em (10,7) do nicho.
 	var n := 4
 	var w := 64.0

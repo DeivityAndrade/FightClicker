@@ -23,7 +23,7 @@ var _prox: Button
 func abrir_com(_dados: Dictionary = {}) -> void:
 	var capa: Dictionary = GameState.album_capa()
 	if not capa.is_empty():
-		_paginas.append({"cover": true, "image": str(capa.get("image", "")), "title": str(capa.get("title", ""))})
+		_paginas.append({"cover": true, "image": str(capa.get("image", "")), "title": str(capa.get("title", "")), "stamp": capa.get("stamp", {})})
 	for p in GameState.album():
 		_paginas.append(p)
 	GameState.capivarao_fala_dita("album")  # as páginas de agora já foram vistas
@@ -62,6 +62,7 @@ func _ir(idx: int) -> void:
 	UiTema.ignorar(UiTema.textura_rect(_conteudo, nome, X_PAGINA, y0), "página de quadrinho: arte pronta 176x232")
 	if bool(p.get("cover", false)):
 		_etiqueta_da_capa(str(p.get("title", "")), y0)
+		_carimbo_da_capa(p.get("stamp", {}), y0)
 	var y := y0 + 8.0
 	if bool(p.get("cover", false)):
 		y = _bloco(UiTema.txt("comic_album_title", "ÁLBUM DO ESCONDERIJO").to_upper(), UiTema.INK, y)
@@ -103,6 +104,17 @@ func _bloco(texto: String, cor: Color, y: float) -> float:
 	l.set_meta("ui_texto_dinamico", true)
 	UiTema.alinhar(l, "left")
 	return y + 9.0 * float(linhas)
+
+
+## 10c1: o carimbo FIM DA LENDA na capa (depois de vencer o Visitante): a arte pronta no `cover_pos` da própria arte.
+func _carimbo_da_capa(carimbo: Variant, y0: float) -> void:
+	if not (carimbo is Dictionary) or (carimbo as Dictionary).is_empty():
+		return
+	var nome := str((carimbo as Dictionary).get("image", ""))
+	if UiTema.sprite(nome).is_empty():
+		return
+	var cp: Array = UiTema.sprite(nome).get("cover_pos", [30, 156])
+	UiTema.ignorar(UiTema.textura_rect(_conteudo, nome, X_PAGINA + float(cp[0]), y0 + float(cp[1])), "carimbo FIM DA LENDA: arte pronta posicionada pelo cover_pos")
 
 
 ## A capa tem a etiqueta creme em branco (`label_rect`): o título vai escrito nela, escuro.
