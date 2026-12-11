@@ -193,6 +193,13 @@ func validar(v: Variant, r: Dictionary, do_chefe: bool = false, do_ringue: bool 
 					saida[id]["phase2_seen"] = true  # 10b: opcional, só gravado verdadeiro (texto ou lixo = falso; vencido = verdadeiro)
 	if do_ringue or do_mundo:  # degrau nunca volta: vencer o seguinte sem o anterior conserta o anterior para "vencido"
 		var lutadores: Array = (gs._mundo.lutadores() if do_mundo else _ringue_noite().get("fighters", [])).filter(func(x: Dictionary) -> bool: return not bool(x.get("hidden", false)))
+		if do_mundo and gs._final.ligado() and not lutadores.is_empty():  # 10c1: o Visitante vencido sem o Cornélio conserta o Cornélio (e o resto, em cascata)
+			var fid := gs._final.id()
+			var ult := str(lutadores[-1].id)
+			if int(saida.get(fid, {}).get("won", 0)) > 0 and int(saida.get(ult, {}).get("won", 0)) == 0:
+				gs._avisar("Capítulo final vencido sem vencer %s: ele passa a vencido." % ult)
+				var v0: Dictionary = saida.get(ult, {"lost": 0, "challenge": false, "clues": 0})
+				saida[ult] = {"won": 1, "lost": int(v0.lost), "first_win_campaign": int(saida[fid].first_win_campaign), "challenge": false, "clues": int(v0.get("clues", 0))}
 		for i in range(lutadores.size() - 1, 0, -1):
 			var ant := str(lutadores[i - 1].id)
 			if int(saida.get(str(lutadores[i].id), {}).get("won", 0)) > 0 and int(saida.get(ant, {}).get("won", 0)) == 0:
@@ -348,6 +355,8 @@ func estilo_liberado(estilo_id: String) -> bool:
 	for f in gs._mundo.lutadores():
 		if not bool(f.get("hidden", false)):
 			todos.append(f)
+	if gs._final.ligado():
+		todos.append(gs._final.lutador())  # 10c1: world_disco
 	for b in todos:
 		if str(b.style.get("id", "")) == estilo_id and bool(_ficha(str(b.id)).challenge):
 			return true
@@ -488,6 +497,8 @@ func _prateleira() -> Array:
 		donos.append(_chefe())
 	if not gs._ringue.campeao().is_empty():
 		donos.append(gs._ringue.campeao())  # 8b4: o gancho do campeão do Ringue (lugar 1)
+	if gs._final.ligado() and not (gs._final.lutador().get("trophy", {}) as Dictionary).is_empty():
+		donos.append(gs._final.lutador())  # 10c1: a bola chamuscada do Brejo (lugar 3)
 	for c in donos:
 		var t: Dictionary = c.trophy
 		var f := _ficha(str(c.id))
@@ -513,8 +524,9 @@ func ir(bandido_id: String) -> Dictionary:
 	gs._rng_ronda.randomize()
 	gs._ronda_jogo = RondaLogica.new(_cfg().cfg_aproximacao(bandido_id), gs._rng_ronda)
 	var solo := so_desafio(bandido_id)
+	var f0 := _ficha(bandido_id)
 	_b = {"bandit": bandido_id, "fase": "aproximacao", "approach": "", "challenge_only": solo, "revenge": _revanche(bandido_id), "previa": {}, "boss": e_chefe(bandido_id),
-		"night": tipo}
+		"night": tipo, "seen_before": int(f0.won) + int(f0.lost) > 0, "won_before": int(f0.won) > 0}  # 10c1: a entrada/saída do Visitante são longas só na 1ª vez
 	var nivel: int = gs._ronda.nivel_lenda()
 	var nome_oc := _t(str(b.approach.get("name", "")), "")
 	if (e_chefe(bandido_id) or ringue or tipo == "world") and int(_ficha(bandido_id).won) == 0:  # antes de vencer é "o da caixa de luz" / "o homem do crachá"
@@ -687,7 +699,7 @@ func _calcular_previa(b: Dictionary) -> Dictionary:
 			det["cond_wins"] = cc.cond_wins
 			fases_t[str(t.id)] = cc
 		else:
-			det = mt.chance_detalhada(jog, adv, str(t.id), 0, cond)
+			det = mt.chance_detalhada(jog, adv, str(t.id), gs._final.preview_n(str(b.id)), cond)  # 10c1: o Visitante usa 500 sementes (os outros, 0 = as de sempre)
 		riscos[t.id] = {"label": mt.rotulo(det.chance), "chance": det.chance, "percent": gs._textos._porcentagem(det.chance)}
 		if com_passiva:
 			passivas[t.id] = gs._textos.passiva_da_previa(mt.estado_passiva(jog, adv, t.id), det, t.id, mt)
@@ -769,6 +781,7 @@ func lutar(tatica_id: String) -> Dictionary:
 	var jog: Array = gs._luta._atributos_cru()
 	var semente := int(gs._rng_ronda.randi())
 	var duas: bool = mundo and gs._mundo.duas_fases(id)  # 10b: 2 fases, 1 semente
+	var final_: bool = gs._final.e_final(id)  # 10c1
 	var chefe_r := {}
 	var mu: Luta
 	var res: Dictionary
@@ -866,7 +879,16 @@ func lutar(tatica_id: String) -> Dictionary:
 			var fim_f := int(chefe_r.phase_end)
 			fases_p = {"phase_end": fim_f, "life_start_2": chefe_r.life_start_2, "phase2_seen_before": ja_viu,
 				"note": mu.nota_adversario(res, chefe_r.adv[fim_f - 1]) if not venceu else {}}
-		premio.merge(gs._mundo.premio_extra(b, venceu, primeira, novo_desafio, pista_nova, fases_p))  # 10a: degrau, pista, página do álbum, fala do aliado
+		var melhor := ""
+		if final_:  # 10c1: a tática de maior chance na prévia (a dica da derrota)
+			var rk: Dictionary = (_b.get("previa", {}) as Dictionary).get("risks", {})
+			var mc := -1.0
+			for k in rk:
+				if float(rk[k].chance) > mc:
+					mc = float(rk[k].chance)
+					melhor = str(k)
+		var nota_f: Dictionary = mu.nota_adversario(res, _array(b)) if final_ and not venceu else {}
+		premio.merge(gs._mundo.premio_extra(b, venceu, primeira, novo_desafio, pista_nova, fases_p, nota_f, melhor))  # 10a: degrau, pista, página do álbum, fala do aliado
 	if chefe:
 		premio["boss"] = true
 		premio["title"] = _t("alley_boss_prize_title", "O BECO ACENDEU") if venceu else _t("alley_lose_title", "NOITE PERDIDA")
@@ -899,6 +921,9 @@ func lutar(tatica_id: String) -> Dictionary:
 		info["life_start_2"] = chefe_r.life_start_2
 		info["plan_b_2"] = chefe_r.plan_b_2
 	info["arena"] = str(noite.get("arena", "arena_ringue")) if (ringue or mundo) else (str(b.arena) if chefe else "arena_alley")
+	if final_:
+		info["arena"] = gs._final.arena()
+		info["signal_summary"] = gs._final.anotar_eventos(info.events, venceu, bool(res.ko))  # 10c1: bounce/slip/sign por evento, 1 aviso por vez
 	info["art"] = arte_da_noite(id)
 	info["night"] = tipo_noite(id)
 	info["bandit"] = id

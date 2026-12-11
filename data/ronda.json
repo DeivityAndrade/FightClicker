@@ -909,7 +909,7 @@
 			"final": {
 				"_doc": "Fase 10c1 (docs/fases/fase10c1-design.md). CAPITULO FINAL da lenda: O VISITANTE, o ET que desce do disco numa fantasia de borracha de gente. 1 luta de 1 fase, no cartao proprio do Esconderijo (nao e um 4o degrau da chave). Mesma noite da chave mundial (aproximacao de 1 ocorrencia + luta no motor, previa honesta de 500 sementes, relogio parado, _rng_ronda, atributos crus, gravacao unica no LUTAR). So no complexo e no templo (as locations da chave). Perder so gasta o capuz, marca REVANCHE e da 1 pista do Capivarao (clues.max). Premios so visuais (ficha, 2 paginas do album, carimbo na capa, trofeu lugar 3, titulo, marco do menu, estilo do desafio). A arte do Gato Preto (10c2) sai DERIVADA de won >= 1.",
 				"id": "final",
-				"hidden": true,
+				"hidden": false,
 				"_doc_hidden": "Com hidden true o jogo de hoje IGNORA o bloco inteiro (nem cartao '???': este bloco e novo e fica fora de fighters). Ao ligar (Programador): hidden false.",
 				"card": {
 					"title": "world_final_card",
