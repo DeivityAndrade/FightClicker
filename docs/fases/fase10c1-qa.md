@@ -119,3 +119,20 @@ Continua valendo: 0 quadros com 2 avisos, o PULAR da entrada aos 0,4 s, entrada 
 
 ## Veredito do reteste
 **Pronto para o Diretor revisar.** B1 a B6 corrigidos; sobram só B8 e itens já conhecidos, todos de gravidade baixa.
+
+---
+
+# Segundo reteste (commit `cce09fa8`)
+
+QA, 2026-12-11. APPDATA temporário, janelas em `--position 1950,40 --max-fps 30`, nenhum processo meu ficou aberto.
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| B8 balão do Visitante | **OK.** O balão mostra o título `o homem da fantasia` (em minúsculas, como os outros balões), não mais `???`. (O placar do Brejo no cenário ainda diz `0 x 0 ???`: é arte/placar do campinho, aceitável) | `caps\r3_fim\full\f055_*.png` |
+| P4 prêmio abre com FIM DA LENDA | **OK.** A janela abre com o título `FIM DA LENDA`, +4 LENDA, a bola, os prêmios, "AS LUZES VOLTARAM. O DISCO FOI EMBORA." e a fala do Capivarão | `caps\r4_fim\full\f034_t16.50_PREMIO.png` |
+| P6 PULAR e a placa BREJO | **OK.** O botão PULAR fica acima da placa: o `BREJO` do canto direito inferior aparece inteiro logo abaixo dele | `caps\r3_fim\full\f055_*.png` |
+| P2 câmera lenta das outras lutas continua 1,1 s | **OK, medido.** Luta real do Mundial contra `O HOMEM DA CARTOLA` (`night_w1`, Boxe ×3, K.O.), com o relógio real: `Engine.time_scale` foi a 0,30 em t=5,439 s e voltou a 1,00 em t=6,539 s = **1,10 s**. Na luta do Visitante, na mesma medição: 0,30 em 9,744 s até 1,00 em 10,177 s = 0,43 s (o previsto 0,45 s) | logs `TS t=...` do `qa_vis2.gd`; quadros de 0,25 s em `caps\r2_w1\ko.png`, `ko2.png`, `ko3.png` |
+
+Observações: o `qa_vis2.gd` usa a cena principal real. No K.O. do Cartola o adversário só cai ~6 s depois do impacto (grogue, comportamento antigo do motor, igual ao visto na derrota do jogador na primeira rodada); não é da 10c1.
+
+**Veredito: pronto. B8, P4, P6 e P2 conferidos; nenhum bug novo.**
