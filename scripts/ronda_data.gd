@@ -6,7 +6,7 @@ extends RefCounted
 
 const CAMINHO := "res://data/ronda.json"
 const KINDS := ["stealth_scare", "alley_fight", "ringue_fight", "world_fight"]  # lógicas de noite que existem (SUSTO, briga de beco 2a1, Ringue da Lua 8b3)
-const DESAFIOS := ["surprise", "early_finish", "clean_win", "surprise_early"]  # tipos de desafio dos bandidos
+const DESAFIOS := ["surprise", "early_finish", "clean_win", "surprise_early", "no_wave"]  # tipos de desafio dos bandidos
 const REQUISITOS := ["legend_level", "milestone"]  # chaves aceitas em `requires` da briga
 const REQUISITOS_RINGUE := ["legend_level", "boss_won", "national_belts_min"]  # chaves aceitas em `requires` do Ringue (8b3)
 const REQUISITOS_MUNDO := ["world_belts_min", "ringue_won", "legend_min"]  # chaves aceitas em `requires` da chave mundial (10a)
@@ -358,7 +358,60 @@ func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
 				x["phase1"] = {}
 	r["fighters"] = lutadores
 	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
+	r["final"] = _final_mundo(b.get("final", null), p + "final.")
 	return r
+
+
+## 10c1: o capítulo final (Capitão Naufrágio). `hidden` verdadeiro (ou ausente) = {} (o jogo não lê nada do bloco). Fica FORA de `fighters`.
+## Ruim (sem lutador válido) = {} com aviso.
+func _final_mundo(fb: Variant, p: String) -> Dictionary:
+	if not (fb is Dictionary) or fb.get("hidden", true) != false:
+		return {}
+	var item = fb.get("fighter", null)
+	var d := _bandido(item, p + "fighter.", [])
+	if d.is_empty():
+		_aviso("%s sem lutador válido: capítulo final desligado." % p)
+		return {}
+	d["hidden"] = false
+	d["step"] = 4
+	d["anon"] = str(item.get("anon", ""))
+	d["entrance_banner"] = str(item.get("entrance_banner", ""))
+	var cl: Array = []
+	for x in (item.get("clue_lines", []) if item.get("clue_lines", []) is Array else []):
+		cl.append(str(x))
+	d["clue_lines"] = cl
+	d["moment"] = (item.moment as Dictionary).duplicate(true) if item.get("moment", null) is Dictionary else {}
+	var passos: Array = []
+	var cd = item.get("clue", {})
+	for x in (cd.get("steps", []) if cd is Dictionary and cd.get("steps", []) is Array else []):
+		if x is Dictionary:
+			passos.append({"wave_mult": _quieto(x, "wave_mult", 0.0, -99.0, 99.0), "low_s": _quieto(x, "low_s", 0.0, -99.0, 99.0)})
+	d["clue"] = {"agility_cut": 0.0, "steps": passos}
+	d["signal"] = (item.signal as Dictionary).duplicate(true) if item.get("signal", null) is Dictionary else {}
+	d["preview_samples"] = int(_quieto(item, "preview_samples", 500.0, 10.0, 5000.0))
+	_extras_chefe_mundo(item, d, p + "fighter.")
+	var rq = fb.get("requires", {})
+	var rqd: Dictionary = rq if rq is Dictionary else {}
+	var paginas: Array = []
+	for pg in (fb.get("comic_pages", []) if fb.get("comic_pages", []) is Array else []):
+		if pg is Dictionary and str(pg.get("id", "")) != "":
+			paginas.append({"id": str(pg.id), "fighter": str(pg.get("fighter", "")), "image": str(pg.get("image", "")),
+				"image_rare": str(pg.get("image_rare", "")), "title": str(pg.get("title", "")), "artist": str(pg.get("artist", "")),
+				"caption": str(pg.get("caption", "")), "panels": int(_quieto(pg, "panels", 0.0, 0.0, 99.0))})
+	var carimbo = fb.get("cover_stamp", {})
+	var lin: Dictionary = {}
+	var cap = fb.get("capivarao_lines", {})
+	for k in (cap if cap is Dictionary else {}):
+		lin[str(k)] = str(cap[k])
+	var osm = fb.get("osmar_line", {})
+	var cartao = fb.get("card", {})
+	return {"requires": {"won": str(rqd.get("won", "")), "after_campaigns": int(_quieto(rqd, "after_campaigns", 0.0, 0.0, 99.0))},
+		"card": {"title": str(cartao.get("title", "")), "subtitle": str(cartao.get("subtitle", "")), "art": str(cartao.get("art", ""))} if cartao is Dictionary else {},
+		"comic_pages": paginas,
+		"cover_stamp": {"id": str(carimbo.get("id", "")), "image": str(carimbo.get("image", "")), "text": str(carimbo.get("text", ""))} if carimbo is Dictionary else {},
+		"capivarao_lines": lin,
+		"osmar_line": {"id": str(osm.get("id", "")), "trigger": str(osm.get("trigger", "")), "repeat": str(osm.get("repeat", "once"))} if osm is Dictionary else {},
+		"fighter": d}
 
 
 ## 10b: campos opcionais do chefe de 2 fases (Cornélio): `phase1` (o Magno "com tudo"), `between` (a virada), `lines`, `night_move`,
@@ -399,6 +452,9 @@ func _todos_lutadores() -> Array:
 	for wf in noites.get("world", {}).get("fighters", []):
 		if not bool(wf.hidden):
 			todos.append(wf)
+	var fin: Dictionary = noites.get("world", {}).get("final", {})
+	if not fin.is_empty():
+		todos.append(fin.fighter)  # 10c1: o Capitão Naufrágio (fora de `fighters`)
 	return todos
 
 

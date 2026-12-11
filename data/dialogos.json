@@ -69,6 +69,7 @@
 		"world_belt_first": { "priority": 9, "defer": true },
 		"james_world": { "priority": 10, "defer": false },
 		"world_key_opened": { "priority": 9, "defer": true },
+		"night_final_fought": { "priority": 9, "defer": true },
 		"hermes_corner": { "priority": 10, "defer": false }
 	},
 	"opening": {
@@ -100,6 +101,7 @@
 		{ "id": "lg_osmar_vitoria", "speaker": "coach", "text": "trinta anos esperando\nalguém derrubar ele.", "trigger": "world_belt_first", "repeat": "once", "conditions": { "milestone_present": ["world_belt_first"] } },
 		{ "id": "lg_james_previa", "speaker": "rival", "text": "o poste? olha os pés\ndele, não as mãos.", "trigger": "james_world", "repeat": "once" },
 		{ "id": "cl_ginasio_rua9", "speaker": "coach", "text": "tinha um velho que lutava\nno ginásio da rua 9.", "trigger": "world_key_opened", "repeat": "once", "conditions": { "milestone_present": ["world_key_opened"] } },
+		{ "id": "osmar_rio", "speaker": "coach", "text": "essa avenida já foi rio.\nmeu pai pescava aí.", "trigger": "night_final_fought", "repeat": "once", "conditions": { "milestone_present": ["night_final_fought"] } },
 		{ "id": "lg_hermes", "speaker": "hermes", "text": "levanta, menino.\nsegunda tem turno.", "trigger": "hermes_corner", "repeat": "rest" },
 		{ "id": "cl_passar_posto", "speaker": "coach", "text": "a escola não para.\nquem sai ensina.", "trigger": "retire", "repeat": "once", "enabled": false, "conditions": { "location": "garage" } },
 

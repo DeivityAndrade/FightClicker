@@ -489,9 +489,47 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 			r["guard"] = {"rounds": int(rounds), "taken_mult": float(tm)}
 		else:
 			push_warning("FightData: guarda de '%s' inválida; ignorada." % id)
-	if not r.has("locks") and not r.has("guard") and not r.has("study") and not r.has("read"):
+	var mare := _validar_mare(v.get("tide", null), id)  # 10c1: A MARÉ (só o Capitão Naufrágio)
+	if not mare.is_empty():
+		r["tide"] = mare
+	if not r.has("locks") and not r.has("guard") and not r.has("study") and not r.has("read") and not r.has("tide"):
 		push_warning("FightData: passiva '%s' de '%s' sem trava nem guarda; sem passiva." % [r.id, id])
 		return {}
+	return r
+
+
+## 10c1: bloco `tide` da passiva A MARÉ. Número ruim = bloco inválido ({}), com aviso. `tactics` e `types` só multiplicam (0 a 5).
+func _validar_mare(v: Variant, id: String) -> Dictionary:
+	if not (v is Dictionary):
+		return {}
+	var r := {}
+	for k in ["start", "every", "wave_mult", "wave_dodge_mult", "low_s", "low_mult"]:
+		var x = v.get(k, null)
+		if not (x is float or x is int) or not is_finite(float(x)):
+			push_warning("FightData: tide.%s de '%s' ausente ou inválido; sem a maré." % [k, id])
+			return {}
+		r[k] = float(x)
+	var ev := int(r.every)
+	var st := int(r.start)
+	if ev < 2 or st < 0 or st >= ev or float(r.wave_mult) <= 0.0 or float(r.low_mult) <= 0.0 or float(r.wave_dodge_mult) < 0.0 or float(r.low_s) < 0.0:
+		push_warning("FightData: tide de '%s' fora da faixa (every >= 2, start 0..every-1, mult > 0); sem a maré." % id)
+		return {}
+	r["every"] = ev
+	r["start"] = st
+	for grupo in ["tactics", "types"]:
+		var g := {}
+		var bruto = v.get(grupo, {})
+		for k in (bruto if bruto is Dictionary else {}):
+			var campos := {}
+			var b2 = bruto[k]
+			for cn in (b2 if b2 is Dictionary else {}):
+				var m = b2[cn]
+				if str(cn) in ["wave_mult", "low_mult", "wave_dodge_mult"] and (m is float or m is int) and float(m) >= 0.0 and float(m) <= 5.0:
+					campos[str(cn)] = float(m)
+				else:
+					push_warning("FightData: tide.%s.%s.%s de '%s' ignorado." % [grupo, str(k), str(cn), id])
+			g[str(k)] = campos
+		r[grupo] = g
 	return r
 
 

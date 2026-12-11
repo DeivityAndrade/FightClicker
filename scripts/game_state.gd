@@ -332,6 +332,7 @@ const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
 const _Ringue := preload("res://scripts/estado/ringue.gd")
 const _ChaveMundial := preload("res://scripts/estado/chave_mundial.gd")
+const _Naufragio := preload("res://scripts/estado/naufragio.gd")
 const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
 const _Linhagem := preload("res://scripts/estado/linhagem.gd")
 var _ronda := _Ronda.new(self)
@@ -339,6 +340,7 @@ var _linhagem := _Linhagem.new(self)  # 9a2: segunda arte (plano B), mentor que 
 var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafone, Metrônomo 6-8, dinheiro do começo e da noite
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _ringue := _Ringue.new(self)  # 8b3: Ringue da Lua (destrave, quadro, Dossiê, arte da transformação)
+var _final := _Naufragio.new(self)  # 10c1: o capítulo final (Capitão Naufrágio, A MARÉ CHEIA)
 var _mundo := _ChaveMundial.new(self)  # 10a: chave mundial da noite (complexo e templo): destrave, pistas do Capivarão, álbum
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
@@ -1457,3 +1459,13 @@ func capivarao_info() -> Dictionary: return _mundo.aliado()
 func chefe_fases(jog: Array, tatica: String, semente: int, registro: bool = false, opc: Dictionary = {}) -> Dictionary: return _mundo.chefe_fases(jog, tatica, semente, registro, opc)
 func chance_chefe(jog: Array, tatica: String, n: int = 200, opc: Dictionary = {}) -> Dictionary: return _mundo.chance_chefe(jog, tatica, n, opc)
 func adv_fase(fase: int, pistas_n: int = -1, id: String = "") -> Dictionary: return _mundo.adv_fase(fase, pistas_n, id)
+
+# ===== Fase 10c1: o capítulo final (Capitão Naufrágio), repasses para scripts/estado/naufragio.gd =====
+## O capítulo final está aberto (Cornélio vencido + campanhas depois)?
+func final_aberto() -> bool: return _final.aberto()
+## O que falta: "" | "won" | "after_campaigns" | "unavailable".
+func final_falta() -> String: return _final.falta()
+## [F, A, R, passiva A MARÉ CHEIA] do Naufrágio com as pistas (-1 = as do save).
+func adv_final(pistas_n: int = -1) -> Array: return _final.adv_final(pistas_n)
+## Prévia honesta (500 sementes): {chance, wins, n, cond_wins, waves_mean}.
+func chance_final(jog: Array, tatica: String, n: int = 500, pistas_n: int = -1) -> Dictionary: return _final.chance_final(jog, tatica, n, pistas_n)

@@ -256,7 +256,29 @@ func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
 		if g is Dictionary:
 			cen["guard_t"] = float(g.rounds) * float(c.round_length)
 			cen["guard_m"] = float(g.taken_mult)
+		if pv.get("tide", null) is Dictionary:
+			cen["tide"] = _resolver_mare(pv.tide, tatica_id)
 	return cen
+
+
+## 10c1, A MARÉ: o bloco `tide` já resolvido para o SEU jeito principal, as pistas e a SUA tática (design 10c1 §3.2).
+## {start, every, wave_mult, wave_dodge, low_s, low_mult}. Sem arte o jeito é "" (nada de `types`).
+func _resolver_mare(t: Dictionary, tatica_id: String) -> Dictionary:
+	var tipo := str(passiva.get("type", "")) if not passiva.is_empty() else ""
+	var ty: Dictionary = t.get("types", {}).get(tipo, {})
+	var w := float(t.wave_mult) * float(ty.get("wave_mult", 1.0))
+	var l := float(t.low_mult) * float(ty.get("low_mult", 1.0))
+	var d := float(t.wave_dodge_mult) * float(ty.get("wave_dodge_mult", 1.0))
+	var s := float(t.low_s)
+	var passos: Array = t.get("steps", [])
+	for i in mini(int(t.get("clues", 0)), passos.size()):
+		w += float(passos[i].get("wave_mult", 0.0))
+		s += float(passos[i].get("low_s", 0.0))
+	w = maxf(1.0, w)
+	s = maxf(0.0, s)
+	var ta: Dictionary = t.get("tactics", {}).get(tatica_id, {})
+	return {"start": int(t.start), "every": int(t.every), "wave_mult": w * float(ta.get("wave_mult", 1.0)),
+		"wave_dodge": d * float(ta.get("wave_dodge_mult", 1.0)), "low_s": s, "low_mult": l * float(ta.get("low_mult", 1.0))}
 
 
 # --- A luta ---
@@ -283,9 +305,16 @@ func rodar(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64A
 	var st := {"blk": 0, "guard_abs": 0.0, "ev_blk": [], "ev_guard": []}
 	var c2 := cen.duplicate()
 	c2["st"] = st
+	var ts := {}
+	if cen.has("tide"):  # 10c1: estado da maré desta luta (a conta, o fim da maré baixa e o que a tela vai mostrar)
+		ts = {"mn": int(cen.tide.start), "mb": -1.0, "waves": 0, "wave_hits": 0, "reg": registro, "ev_wave": [], "ev_low": [], "ev_hit": [], "ev_lv": {}}
+		c2["ts"] = ts
 	var res := _rodar_base(c2, rng, sorteios, registro)
 	res["opp_blocks"] = int(st.blk)
 	res["guard_absorbed"] = minf(1.0, float(st.guard_abs) / float(cen.vmax[1]))
+	if not ts.is_empty():
+		res["waves"] = int(ts.waves)
+		res["wave_hits"] = int(ts.wave_hits)
 	if registro:
 		for e in res.events:
 			e["opp_block"] = false
@@ -294,7 +323,57 @@ func rodar(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64A
 			res.events[i]["opp_block"] = true
 		for i in st.ev_guard:
 			res.events[i]["guard"] = true
+		if not ts.is_empty():
+			for e in res.events:
+				e["wave"] = false
+				e["wave_hit"] = false
+				e["tide_level"] = -1
+				e["low_tide"] = false
+			for i in ts.ev_wave:
+				if i < res.events.size():
+					res.events[i]["wave"] = true
+			for i in ts.ev_hit:
+				if i < res.events.size():
+					res.events[i]["wave_hit"] = true
+			for i in ts.ev_low:
+				if i < res.events.size():
+					res.events[i]["low_tide"] = true
+			for i in ts.ev_lv:
+				if i < res.events.size():
+					res.events[i]["tide_level"] = int(ts.ev_lv[i])
 	return res
+
+
+## 10c1, A MARÉ: um ataque conta. Só o ataque NORMAL dele soma na conta; o que fecha múltiplo de `every` é a ONDA (abre a maré baixa).
+## `indice` = índice do evento deste ataque (só vale com registro). Nenhum sorteio.
+func _mare_ataque(tide: Dictionary, ts: Dictionary, t: float, quem: int, eh_contra: bool, indice: int) -> bool:
+	if quem != 1 or eh_contra:
+		return false
+	ts["mn"] = int(ts.mn) + 1
+	var ev := int(tide.every)
+	if bool(ts.reg):
+		ts.ev_lv[indice] = posmod(int(ts.mn) - 1, ev)
+	if int(ts.mn) % ev != 0:
+		return false
+	ts["waves"] = int(ts.waves) + 1
+	ts["mb"] = t + float(tide.low_s)
+	if bool(ts.reg):
+		ts.ev_wave.append(indice)
+	return true
+
+
+## 10c1: o dano deste acerto na ONDA (x wave_mult, só nele em você) ou na maré baixa (x low_mult, golpe seu). Antes da guarda.
+func _mare_dano(tide: Dictionary, ts: Dictionary, d: float, onda: bool, alvo: int, t: float, indice: int) -> float:
+	if onda and alvo == 0:
+		ts["wave_hits"] = int(ts.wave_hits) + 1
+		if bool(ts.reg):
+			ts.ev_hit.append(indice)
+		return d * float(tide.wave_mult)
+	if alvo == 1 and t <= float(ts.mb):
+		if bool(ts.reg):
+			ts.ev_low.append(indice)
+		return d * float(tide.low_mult)
+	return d
 
 
 ## Guarda fechada dele (8a1): o dano nele sai x taken_mult. Soma o que a guarda segurou e marca o evento (índice do que vem).
@@ -335,6 +414,8 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var prox := [0.0, 0.0]
 	prox[cen.primeiro] = c.first_attack
 	prox[1 - cen.primeiro] = c.first_attack + intervalo / 2.0
@@ -390,9 +471,15 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			r_var = sorteios[usados + 2]
 			usados += 3
 		cont.attacks[quem] += 1
+		var onda := false
+		var esq_d: float = n[2]
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq_d = minf(c.dodge_cap, esq_d * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
-		if not eh_contra and r_esq < n[2]:
+		if not eh_contra and r_esq < esq_d:
 			cont.dodges[alvo] += 1
 			if tac[alvo].counter_mult > 0.0 and t + atraso <= limite + 1e-9:
 				contra_t.append(t + atraso)
@@ -408,6 +495,8 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if eh_contra:
 			d *= tac[quem].counter_mult
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d
@@ -471,6 +560,8 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var iv_j: float = base * float(P.interval_mult)
 	if box and float(P.speed_agility_max) > 1.0:  # Mão rápida: mais AGILIDADE, socos mais rápidos (rounds 1-2)
 		iv_j = iv_j / _clamp_fator(est.agi_raw, P.speed_agility_min, P.speed_agility_max)
@@ -567,9 +658,15 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			r_arte = sorteios[usados + 3]
 			usados += 4
 		cont.attacks[quem] += 1
+		var onda := false
+		var esq_d: float = n[2]
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq_d = minf(c.dodge_cap, esq_d * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
-		if not eh_contra and r_esq < n[2]:
+		if not eh_contra and r_esq < esq_d:
 			cont.dodges[alvo] += 1
 			if box and quem == 0:
 				embalo = 0
@@ -589,6 +686,8 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			if quem == 1:
 				dano_contra_dele += d * (1.0 + spread * (2.0 * r_var - 1.0))
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d
@@ -675,6 +774,8 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var iv_j: float = base * float(P.interval_mult)
 	var mmax := int(P.marks_max)
 	var ganho: float = est.mark_gain
@@ -750,9 +851,15 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			r_arte = sorteios[usados + 3]
 			usados += 4
 		cont.attacks[quem] += 1
+		var onda := false
+		var esq_d: float = n[2]
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq_d = minf(c.dodge_cap, esq_d * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
-		if not eh_contra and r_esq < n[2]:
+		if not eh_contra and r_esq < esq_d:
 			cont.dodges[alvo] += 1
 			if tac[alvo].counter_mult > 0.0 and t + atraso <= limite + 1e-9:
 				contra_t.append(t + atraso)
@@ -774,6 +881,8 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			if quem == 1:
 				dano_contra_dele += d * (1.0 + spread * (2.0 * r_var - 1.0))
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d
@@ -932,6 +1041,8 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var iv_j: float = base * float(P.interval_mult)
 	var cmax := int(est.charge_max)
 	var por_esq := int(est.charge_per_dodge)
@@ -987,9 +1098,15 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		var r_var: float = sor[2]
 		var r_arte: float = sor[3]
 		cont.attacks[quem] += 1
+		var onda := false
+		var esq_d: float = n[2]
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq_d = minf(c.dodge_cap, esq_d * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
-		if not eh_contra and r_esq < n[2]:
+		if not eh_contra and r_esq < esq_d:
 			cont.dodges[alvo] += 1
 			if alvo == 0:
 				carga = mini(cmax, carga + por_esq)
@@ -1007,6 +1124,8 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		if eh_contra:
 			d *= tac[quem].counter_mult * (pot if quem == 0 else 1.0)
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d
@@ -1054,6 +1173,8 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var iv_pe: float = base * float(P.interval_mult)
 	var iv_chao: float = iv_pe * float(P.top_interval_mult)
 	var td: float = est.td_chance
@@ -1118,6 +1239,11 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			else:
 				dano *= bot_d
 		cont.attacks[quem] += 1
+		var onda := false
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq = minf(c.dodge_cap, esq * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
 		if not eh_contra and r_esq < esq:
@@ -1137,6 +1263,8 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			if quem == 1:
 				dano_contra_dele += d * (1.0 + spread * (2.0 * r_var - 1.0))
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d
@@ -1195,6 +1323,8 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var vmax: Array = cen.vmax
 	var num: Array = cen.num
 	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var tide: Dictionary = cen.get("tide", {})  # 10c1: A MARÉ do Naufrágio (vazio = nenhuma; o laço é o de sempre)
+	var ts: Dictionary = cen.get("ts", {})
 	var iv_j: float = base * float(P.interval_mult)
 	var iv_cl: float = iv_j * float(P.clinch_interval_mult)
 	var ent: float = est.clinch_chance
@@ -1265,6 +1395,11 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			else:
 				dano *= ctk
 		cont.attacks[quem] += 1
+		var onda := false
+		if not tide.is_empty():
+			onda = _mare_ataque(tide, ts, t, quem, eh_contra, eventos.size())
+			if onda:
+				esq = minf(c.dodge_cap, esq * float(tide.wave_dodge))
 		if eh_contra:
 			cont.counters[quem] += 1
 		if not eh_contra and r_esq < esq:
@@ -1284,6 +1419,8 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			if quem == 1:
 				dano_contra_dele += d * (1.0 + spread * (2.0 * r_var - 1.0))
 		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if not tide.is_empty():
+			d = _mare_dano(tide, ts, d, onda, alvo, t, eventos.size())
 		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
 			d = _guarda(st, d, guard_m, eventos.size())
 		vida[alvo] -= d

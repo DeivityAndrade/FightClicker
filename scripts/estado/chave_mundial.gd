@@ -42,6 +42,8 @@ func lutador(id: String) -> Dictionary:
 	for f in lutadores():
 		if str(f.id) == id and not bool(f.get("hidden", false)):
 			return f
+	if gs._final.e_final(id):  # 10c1: o Capitão Naufrágio vive fora da lista `fighters`, mas luta e salva como os outros
+		return gs._final.lutador()
 	return {}
 
 
@@ -69,6 +71,10 @@ func com_pistas(f: Dictionary, n: int) -> Dictionary:
 	var g := f.duplicate(true)
 	if g.get("passive", {}) is Dictionary and (g.passive as Dictionary).has("read"):
 		return _com_leitura(g, f, n)
+	if (g.get("passive", {}) is Dictionary) and (g.passive as Dictionary).has("tide"):  # 10c1: A MARÉ CHEIA: a pista vira passo da maré (o `preparar` resolve)
+		g.passive.tide["clues"] = clampi(n, 0, pistas_max())
+		g.passive.tide["steps"] = (f.get("clue", {}) as Dictionary).get("steps", []).duplicate(true)
+		return g
 	if n <= 0 or not (g.get("passive", {}) is Dictionary):
 		return g
 	var c: Dictionary = noite().clues
@@ -244,9 +250,15 @@ func _ids_fala_validos() -> Array:
 	for f in lutadores():
 		if not bool(f.get("hidden", false)):
 			ids.append("clue_" + str(f.id))
-	for pg in noite().get("comic", {}).get("pages", []):
+	for pg in (noite().get("comic", {}).get("pages", []) as Array) + gs._final.paginas(true):
 		ids.append("album:" + str(pg.id))
+	ids.append_array(gs._final.ids_fala())
 	return ids
+
+
+## As páginas do álbum, na ordem: as da chave e (10c1) as 2 últimas, do capítulo final.
+func paginas() -> Array:
+	return (noite().get("comic", {}).get("pages", []) as Array) + gs._final.paginas()
 
 
 ## `world_seen` do save: só ids de fala conhecidos, sem repetir. Lixo removido.
@@ -337,7 +349,7 @@ func alguma_vitoria() -> bool:
 
 ## Aberta, no complexo/templo e com algo a fazer (próximo degrau lutável ou desafio pendente). É o que liga o relógio do capuz lá.
 func tem_noite() -> bool:
-	return falta() == "" and (proximo() != "" or _desafio_pendente())
+	return falta() == "" and (proximo() != "" or _desafio_pendente() or gs._final.tem_noite())
 
 
 ## O Esconderijo abre em "modo chave mundial" (o quadro só tem os cartões da chave)?
@@ -346,6 +358,8 @@ func modo_chave() -> bool:
 
 
 func pode_ir(id: String) -> bool:
+	if gs._final.e_final(id):
+		return falta() == "" and gs._final.pode_ir(id)
 	return falta() == "" and e_mundo(id) and (id == proximo() or gs._beco.so_desafio(id))
 
 
@@ -391,7 +405,7 @@ func visivel() -> bool:
 	if not existe():
 		return false
 	if no_local():
-		return tem_noite()
+		return tem_noite() or (aberta() and gs._final.cartao_visivel())
 	return gs._ringue.aberto() or aberta() or alguma_vitoria()
 
 
@@ -440,6 +454,7 @@ func cartoes() -> Array:
 			var d := _cartao_base()
 			d.merge(_cartao(b, true))
 			q.append(d)
+	q.append_array(gs._final.cartoes())  # 10c1: o cartão CAPÍTULO FINAL (depois do Cornélio, não é degrau)
 	return q
 
 
@@ -463,7 +478,7 @@ func quadro(q: Array) -> Array:
 func resumo() -> Dictionary:
 	return {"visible": visivel(), "open": aberta(), "mode": modo_chave(), "locked": not aberta(), "missing": falta(), "missing_text": falta_texto(),
 		"step": degrau(), "key": chave(), "dossier": dossie(), "album": album(), "cover": album_capa(), "ally": aliado(),
-		"closed": proximo() == "" and not alguma_pendencia_de_luta()}
+		"closed": proximo() == "" and not alguma_pendencia_de_luta(), "final": gs._final.resumo()}
 
 
 func alguma_pendencia_de_luta() -> bool:
@@ -489,36 +504,46 @@ func dossie() -> Array:
 				"ally_clue": _t(str(noite().capivarao.lines.get("boss_clue", "")), "") if tudo else "",
 				"missing_text": _t("world_champ_hidden", "") if tudo else gs.preencher(_t("dossier_missing_prev", "VENÇA {nome} PRIMEIRO"), {"nome": oculto, "n": oculto})})
 			continue
-		var f := _ficha(id)
-		var sabe: bool = int(f.won) > 0
-		var d: Dictionary = b.dossier
 		var falta_t := ""
-		if not sabe:
+		if int(_ficha(id).won) == 0:
 			if i == 0:
 				falta_t = falta_texto() if falta() != "" else ""
 			elif int(_ficha(str(ls[i - 1].id)).won) == 0:
 				falta_t = gs.preencher(_t("dossier_missing_prev", "VENÇA {nome} PRIMEIRO"), {"nome": oculto, "n": oculto})
 			elif falta() != "":
 				falta_t = falta_texto()
-		var cl: Array = b.get("clue_lines", [])
-		r.append({"fighter": id, "step": int(b.step), "hidden": false, "known": sabe, "won": int(f.won), "lost": int(f.lost),
-			"first_win_campaign": int(f.first_win_campaign), "challenge": bool(f.challenge), "style": b.style.duplicate(),
-			"style_unlocked": gs._beco.estilo_liberado(str(b.style.get("id", ""))), "portrait": str(d.get("portrait", "")),
-			"name": _t(str(b.name), oculto) if sabe else oculto, "nickname": _t(str(b.nickname), oculto) if sabe else oculto,
-			"anon": _t(str(b.anon), oculto), "rap_sheet": _t(str(d.get("rap_sheet", "")), "") if sabe else "",
-			"headline": _t(str(d.get("headline", "")), "") if sabe else "", "witness": _t(str(d.get("witness", "")), "") if sabe else "",
-			"clipping": _t(str(b.clipping), "") if sabe else "", "profile": str(b.profile), "passive": gs._beco._passiva_info(b),
-			"challenge_text": _t(str(b.challenge.get("text", "")), ""),
-			"stamp": gs.preencher(_t("dossier_won_stamp", "VENCIDO NA {n}ª CAMPANHA"), {"n": int(f.first_win_campaign)}) if sabe else "",
-			"revenge": gs._beco._revanche(id), "missing_text": falta_t, "clues": pistas(id), "clues_max": pistas_max(),
-			"clue_label": _t("world_dossier_clue", "PISTA DO CAPIVARÃO:"), "clue_line": _t(str(cl[0]), "") if sabe and not cl.is_empty() else "",
-			"comic_page": _pagina_de(id)})
+		r.append(entrada_dossie(b, falta_t))
+	var fim: Dictionary = gs._final.dossie_entrada()  # 10c1: a ficha do Capitão Naufrágio, depois dos 3 degraus
+	if not fim.is_empty():
+		r.append(fim)
 	return r
+
+
+## Uma ficha do Dossiê de um lutador visível (`falta_t` = o que falta, se não foi vencido).
+func entrada_dossie(b: Dictionary, falta_t: String) -> Dictionary:
+	var id := str(b.id)
+	var oculto := _t("fighter_name_hidden", "???")
+	var f := _ficha(id)
+	var sabe: bool = int(f.won) > 0
+	var d: Dictionary = b.dossier
+	var cl: Array = b.get("clue_lines", [])
+	return {"fighter": id, "step": int(b.step), "hidden": false, "known": sabe, "won": int(f.won), "lost": int(f.lost),
+		"first_win_campaign": int(f.first_win_campaign), "challenge": bool(f.challenge), "style": b.style.duplicate(),
+		"style_unlocked": gs._beco.estilo_liberado(str(b.style.get("id", ""))), "portrait": str(d.get("portrait", "")),
+		"name": _t(str(b.name), oculto) if sabe else oculto, "nickname": _t(str(b.nickname), oculto) if sabe else oculto,
+		"anon": _t(str(b.anon), oculto), "rap_sheet": _t(str(d.get("rap_sheet", "")), "") if sabe else "",
+		"headline": _t(str(d.get("headline", "")), "") if sabe else "", "witness": _t(str(d.get("witness", "")), "") if sabe else "",
+		"clipping": _t(str(b.clipping), "") if sabe else "", "profile": str(b.profile), "passive": gs._beco._passiva_info(b),
+		"challenge_text": _t(str(b.challenge.get("text", "")), ""),
+		"stamp": gs.preencher(_t("dossier_won_stamp", "VENCIDO NA {n}ª CAMPANHA"), {"n": int(f.first_win_campaign)}) if sabe else "",
+		"revenge": gs._beco._revanche(id), "missing_text": falta_t, "clues": pistas(id), "clues_max": pistas_max(),
+		"clue_label": _t("world_dossier_clue", "PISTA DO CAPIVARÃO:"), "clue_line": _t(str(cl[0]), "") if sabe and not cl.is_empty() else "",
+		"comic_page": _pagina_de(id)}
 
 
 # ---------------------------------------------------------------- álbum
 func _pagina_de(lutador_id: String) -> String:
-	for pg in noite().get("comic", {}).get("pages", []):
+	for pg in paginas():
 		if str(pg.fighter) == lutador_id:
 			return str(pg.id)
 	return ""
@@ -529,19 +554,23 @@ func album_capa() -> Dictionary:
 	var c: Dictionary = noite().get("comic", {}).get("cover", {})
 	if c.is_empty() or not (aberta() or alguma_vitoria()):
 		return {}
-	return {"id": str(c.id), "image": str(c.image), "title": _t(str(c.title), "")}
+	var r := {"id": str(c.id), "image": str(c.image), "title": _t(str(c.title), "")}
+	var carimbo: Dictionary = gs._final.cover_stamp()  # 10c1: FIM DA LENDA depois de vencer o Naufrágio
+	if not carimbo.is_empty():
+		r["stamp"] = carimbo
+	return r
 
 
 ## As páginas na ordem da chave: {id, fighter, image, rare, title, artist, caption, locked false} ou {id, fighter, locked true, title "???"}.
 ## Derivada do save: vilão vencido = página; desafio cumprido = a versão rara.
 func album() -> Array:
 	var r: Array = []
-	for pg in noite().get("comic", {}).get("pages", []):
+	for pg in paginas():
 		var f := _ficha(str(pg.fighter))
 		if int(f.won) < 1:
 			r.append({"id": str(pg.id), "fighter": str(pg.fighter), "locked": true, "title": _t("comic_locked", "???")})
 			continue
-		var rara: bool = bool(f.challenge)
+		var rara: bool = bool(f.challenge) and str(pg.image_rare) != ""
 		r.append({"id": str(pg.id), "fighter": str(pg.fighter), "locked": false, "rare": rara,
 			"image": str(pg.image_rare) if rara and str(pg.image_rare) != "" else str(pg.image), "title": _t(str(pg.title), ""),
 			"artist": _t(str(pg.artist), ""), "caption": _t(str(pg.caption), "")})
@@ -585,11 +614,13 @@ func fala_pendente() -> String:
 		anterior_ok = venceu
 	if anterior_ok and not ls.is_empty() and lines.has("boss_clue") and not _visto("boss_clue"):
 		return "boss_clue"
-	return ""
+	return gs._final.fala_pendente()  # 10c1
 
 
 ## O texto de uma fala (devida ou pontual: first, empty, unlock, win_N, loss, boss_clue, album, clue_<id>).
 func fala_texto(id: String) -> String:
+	if id.begins_with("final_"):
+		return gs._final.fala_texto(id)
 	if id.begins_with("clue_"):
 		var cl: Array = lutador(id.substr(5)).get("clue_lines", [])
 		return _t(str(cl[0]), "") if not cl.is_empty() else ""
@@ -627,6 +658,7 @@ func fala_album() -> Dictionary:
 func checar_abertura() -> void:
 	if gs.ronda_ativa != "" or not gs.fim.is_empty() or not existe():
 		return
+	gs._final.checar_osmar()  # 10c1: a fala do Osmar sobre o rio
 	if gs.marco("world_key_opened"):
 		# B5: a vaga de fala pode estar ocupada quando a chave abre e descartar o gatilho. O marco já existe, então o gatilho é
 		# reenviado (a cada ~1 s) até a fala tocar (entrar em `lines_seen`). Nunca há mais de um na fila.
@@ -660,6 +692,8 @@ func extras(b: Dictionary) -> Dictionary:
 		"moment": b.get("moment", {}).duplicate(), "signal": sinal, "clues": pistas(id), "clues_max": pistas_max()}
 	if duas_fases(id):
 		r.merge(_extras_fases(id))
+	if gs._final.e_final(id):
+		r.merge(gs._final.extras(b), true)
 	return r
 
 
@@ -692,6 +726,8 @@ func previa_extra(b: Dictionary) -> Dictionary:
 	if n > 0:
 		r["clue_line"] = gs.preencher(_t("world_clue_line", "PISTA DO CAPIVARÃO: {n}/2"), {"n": n, "max": pistas_max()})
 		r["clue_effect_line"] = _t(id + "_clue_effect", "")
+	if gs._final.e_final(id):
+		r.merge(gs._final.previa_extra(b, n), true)
 	if duas_fases(id):
 		r["phases"] = 2
 		r["phase2_seen"] = fase2_vista(id)
@@ -721,13 +757,13 @@ func arte(id: String) -> Dictionary:
 	var m := _manifest()
 	var vulto := str(m.get("by_data_id", {}).get("alley_fight", {}).get("vulto", "vulto_fight"))
 	var acoes: Dictionary = m.get("by_data_id", {}).get(id, {}).get("actions", {})
-	return {"opponent": id, "vulto": vulto, "arena": str(noite().get("arena", "arena_noite_mundial")), "portrait": "portrait_" + id,
+	return {"opponent": id, "vulto": vulto, "arena": gs._final.ARENA if gs._final.e_final(id) else str(noite().get("arena", "arena_noite_mundial")), "portrait": "portrait_" + id,
 		"silhouette": "portrait_%s_silhouette" % id, "entrance": str(acoes.get("entrance", "")), "transform": "", "peak_frame": 0,
 		"entrance_frame": {"w": 128, "h": 136, "pivot": [64, 130]}, "hold_peak": false}
 
 
 ## Campos do prêmio só da chave mundial. `pista_nova` = a derrota deu 1 pista agora.
-func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, pista_nova: bool, fases: Dictionary = {}) -> Dictionary:
+func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, pista_nova: bool, fases: Dictionary = {}, res: Dictionary = {}, melhor_tatica: String = "") -> Dictionary:
 	var id := str(b.id)
 	var passo := int(b.step)
 	var n := pistas(id)
@@ -746,7 +782,13 @@ func premio_extra(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: boo
 		r["sub"] = _t("world_lose_sub", "")
 	if duas_fases(id) and not fases.is_empty():
 		r.merge(_premio_fases(b, venceu, primeira, novo_desafio, fases))
+	if gs._final.e_final(id):
+		r["comic_page_new"] = ""  # no final são 2 páginas: `comic_new`
+		r.merge(gs._final.premio(b, venceu, primeira, novo_desafio, res, melhor_tatica), true)
+		r["title"] = _t("world_win_title", "DEGRAU VENCIDO") if primeira else r.get("title", "")
 	var pend := "loss" if not venceu else fala_pendente()
+	if not venceu and gs._final.e_final(id) and noite().final.capivarao_lines.has("loss"):
+		pend = "final_loss"
 	if not venceu and duas_fases(id) and noite().capivarao.lines.has("loss_3"):
 		pend = "loss_3"
 	if pend != "":
