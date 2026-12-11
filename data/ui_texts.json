@@ -1385,6 +1385,8 @@
 	"world_boing": "BOING!",
 	"world_escorregou": "ESCORREGOU!",
 	"world_victory_sub": "VITÓRIA",
+	"world_final_prize_title": "FIM DA LENDA",
+	"world_final_prize_line": "O CAMPINHO FICOU QUIETO. A LENDA FECHOU.",
 	"world_final_win_line": "AS LUZES VOLTARAM. O DISCO FOI EMBORA.",
 	"world_final_lose_line": "O BAIRRO CONTINUA APAGADO. O DISCO FICOU.",
 	"world_ch_final": "VENÇA COM METADE DA VIDA",

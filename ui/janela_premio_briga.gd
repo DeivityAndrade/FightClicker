@@ -17,6 +17,8 @@ func _degrau_novo() -> bool:
 
 
 func _titulo_da_janela(_sobe: bool) -> String:
+	if bool(_premio.get("final", false)) and bool(_premio.get("win", false)):  # 10c1 (P4): o fim da lenda tem título próprio
+		return UiTema.txt("world_final_prize_title", "FIM DA LENDA").to_upper()
 	if _degrau_novo():
 		return UiTema.txt("world_win_title", "DEGRAU VENCIDO").to_upper()
 	if str(_premio.get("night", "")) == "ringue" and bool(_premio.get("win", false)):
@@ -38,7 +40,9 @@ func _linhas(sobe: bool) -> Array:
 			r.append({"h": 9.0 * float(n) + 7.0, "f": func(y: float) -> void: _texto(sube, UiTema.Y1, y, n)})
 	if venceu:
 		var linha := str(p.get("line", "")).to_upper()
-		if _degrau_novo():
+		if bool(p.get("final", false)):
+			linha = UiTema.txt("world_final_prize_line", "O CAMPINHO FICOU QUIETO. A LENDA FECHOU.").to_upper()  # P4: não é a linha do beco
+		elif _degrau_novo():
 			var ultimo := 0
 			for f in GameState.dossie_mundo():
 				if not bool(f.get("hidden", false)):

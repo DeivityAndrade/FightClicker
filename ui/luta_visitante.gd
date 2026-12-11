@@ -50,6 +50,7 @@ var _banner_dado := false
 var _mask_id := 0
 var _mask_voou := false
 var _ja := 0.0
+var _pular_movido := false
 var _ko_real := 0  # ms do relógio real no golpe do K.O. (a câmera lenta não conta)
 var _venceu := false
 var _ko := false
@@ -232,6 +233,10 @@ func _pose(nome: String, quadro: int = -1, fps: float = 0.0, loop: bool = false)
 func _mostrar_pular(sim: bool) -> void:
 	if _pular_vis == sim:
 		return
+	if sim and not _pular_movido and t._botao_pular != null:  # P6: nesta luta o PULAR sobe um pouco: a placa BREJO do canto fica livre
+		_pular_movido = true
+		t._botao_pular.position.y -= 28.0
+		t._chip_pular.position.y -= 28.0
 	_pular_vis = sim
 	t._mostrar_pular(sim)
 
@@ -665,7 +670,7 @@ func _balao_fala(chave: String, onde: Vector2) -> void:
 		return
 	t._balao.modo_cena = true
 	t._balao.zona = TelaLuta.ZONA_CABECA_JOGADOR
-	t._balao.nome_fala = UiTema.txt("night_final_name", "").to_lower() if t._bandido_conhecido() else UiTema.txt("fighter_name_hidden", "???").to_lower()
+	t._balao.nome_fala = str(t._dados_bandido().get("name", "???")).to_lower()  # B8: a mesma regra do HUD (apelido se conhecido, senão o anônimo)
 	_balao_aberto = t._balao.mostrar("final_" + chave, "rival", texto, onde, 46.0, [])
 	t._balao.nome_fala = ""
 
