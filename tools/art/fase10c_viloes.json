@@ -1,0 +1,3289 @@
+{
+	"by_data_id": {
+		"night_final": {
+			"_nota": "Fase 10c1 (Artista de Personagens). Quadro 128x136, pivô (64,130), como o Cornélio (design §12); 112 px com a antena. Folhas do storyboard: boing (BOING! e ESCORREGOU!; signature), mascara (a máscara escorrega, 1 vez por luta), arruma, murcha (opcional), desce, gravata_aceno (entrada, derrota do jogador, topo da escada), senta_mascara e sobe (a ida embora). K.O. (ko, ko_back, ko_knees): mask_off_frame/mask_at dizem quando a máscara sai e de onde a camada mascara_solta (mask_layer) voa; daí em diante o rosto é verde. head_at = o centro da cabeça por quadro. Poses em tools/art/poses_10c.py; corpo em tools/art/viloes10c_lib.gd; folhas em tools/art/make_sprites_fase10c.gd. NÃO registrado no manifest (quem registra é o UI/UX).",
+			"actions": {
+				"arruma": "night_w4_arruma",
+				"block": "night_w4_block",
+				"boing": "night_w4_boing",
+				"desce": "night_w4_desce",
+				"dodge": "night_w4_dodge",
+				"entrance": "night_w4_entrance",
+				"fall": "night_w4_fall",
+				"fall_spin": "night_w4_fall_spin",
+				"gravata_aceno": "night_w4_gravata_aceno",
+				"ground_bottom_idle": "night_w4_ground_bottom_idle",
+				"ground_hit": "night_w4_ground_hit",
+				"ground_punch": "night_w4_ground_punch",
+				"heavy": "night_w4_heavy",
+				"held_clinch": "night_w4_held_clinch",
+				"hit": "night_w4_hit",
+				"hit_body": "night_w4_hit_body",
+				"hit_clinch": "night_w4_hit_clinch",
+				"hit_head": "night_w4_hit_head",
+				"hit_leg": "night_w4_hit_leg",
+				"hit_spin": "night_w4_hit_spin",
+				"hit_up": "night_w4_hit_up",
+				"idle": "night_w4_idle",
+				"jab": "night_w4_jab",
+				"ko": "night_w4_ko",
+				"ko_back": "night_w4_ko_back",
+				"ko_knees": "night_w4_ko_knees",
+				"limp": "night_w4_limp",
+				"limp_heavy": "night_w4_limp_heavy",
+				"mascara": "night_w4_mascara",
+				"murcha": "night_w4_murcha",
+				"senta_mascara": "night_w4_senta_mascara",
+				"signature": "night_w4_boing",
+				"sobe": "night_w4_sobe",
+				"tap_out": "night_w4_tap_out",
+				"tired": "night_w4_tired",
+				"victory": "night_w4_victory"
+			},
+			"color": "gr1",
+			"facing": "esquerda",
+			"mask_layer": "night_w4_mascara_solta",
+			"name_hint": "O Visitante",
+			"portrait": "portrait_night_w4",
+			"portrait_frame": "ui_portrait_frame_gold",
+			"portrait_silhouette": "portrait_night_w4_silhouette",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "RESISTENTE",
+			"scale": 1.3
+		}
+	},
+	"sprites": {
+		"night_w4_arruma": {
+			"action": "arruma",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_arruma.png",
+			"fps": 1.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						4.0,
+						-90.0
+					],
+					"hand_front": [
+						-22.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-2.0,
+					-89.0
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). ARRUMA: puxa a máscara de volta pela nuca (a luva de trás atrás da cabeça, a da frente fica na guarda); ela ainda está torta, o queixo verde aparece embaixo. O próximo quadro é a guarda (a máscara no lugar).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_block.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-17.0,
+						-80.0
+					],
+					"hand_front": [
+						-22.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-86.0
+					],
+					"hand_front": [
+						-20.0,
+						-84.0
+					]
+				},
+				{
+					"hand_back": [
+						-17.0,
+						-85.0
+					],
+					"hand_front": [
+						-20.0,
+						-83.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-88.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Bloqueio: as duas luvas de 3 dedos na frente da máscara, o queixo de borracha enterrado.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_boing": {
+			"action": "boing",
+			"belly_at": [
+				[
+					1.0,
+					-53.0
+				],
+				[
+					-2.0,
+					-53.0
+				]
+			],
+			"belly_note": "Por quadro: o centro da onda na barriga (onde o soco quica), relativo ao pivô, já virado; [] = sem onda. Bom lugar para o BOING! e o fx do impacto.",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_boing.png",
+			"fps": 6.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						10.0,
+						-92.0
+					],
+					"hand_front": [
+						-10.0,
+						-96.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-82.0
+					],
+					"hand_front": [
+						-20.0,
+						-76.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					6.0,
+					-88.0
+				],
+				[
+					-1.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). BOING! (o soco quica): o quadro da amostra aprovada. 0 = o impacto: a barriga de borracha faz ONDA em anéis no ponto do soco, o tronco cede para trás, os braços abrem e o chapéu pula 7 px na antena; 1 = volta (anéis menores, o chapéu descendo). Também é o quadro do ESCORREGOU! (sem o chapéu pular: a tela pode usar só o 1).",
+			"peak_frame": 0.0,
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_desce": {
+			"action": "desce",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_desce.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						16.0,
+						-66.0
+					],
+					"hand_front": [
+						-16.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-74.0
+					],
+					"hand_front": [
+						-12.0,
+						-104.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6.0,
+					-92.0
+				],
+				[
+					-7.0,
+					-99.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). DESCE a escadinha: 0 = um pé no chão e o de trás ainda no degrau (a luva de trás no corrimão); 1 = o pulinho (os dois pés no ar, 6-8 px acima do chão) com a luva da frente segurando o chapéu. Serve também no ar, escorregando pelo cone de luz.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_dodge.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-80.0
+					],
+					"hand_front": [
+						-16.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-80.0
+					],
+					"hand_front": [
+						-16.0,
+						-76.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					1.0,
+					-89.0
+				],
+				[
+					8.0,
+					-87.0
+				],
+				[
+					6.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Esquiva: joga o tronco comprido para trás sem tirar os pés (o pescoço vai junto, como uma vara), a guarda sobe para o rosto.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_entrance": {
+			"action": "entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_entrance.png",
+			"fps": 3.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-99.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						-13.0,
+						-100.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-90.0
+				],
+				[
+					-5.0,
+					-90.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Letreiro: de pé e reto, levanta o chapéu pela aba como um cavalheiro de filme antigo (a antena sobe junto com a copa... e fica).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-54.0
+					],
+					"hand_front": [
+						-10.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-54.0
+					],
+					"hand_front": [
+						-10.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-14.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-14.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-14.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-24.0
+					],
+					"hand_front": [
+						-26.0,
+						-26.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-60.0
+					],
+					"hand_front": [
+						-24.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					4.0,
+					-89.0
+				],
+				[
+					11.0,
+					-76.0
+				],
+				[
+					7.0,
+					-66.0
+				],
+				[
+					6.0,
+					-55.0
+				],
+				[
+					1.0,
+					-57.0
+				],
+				[
+					1.0,
+					-57.0
+				],
+				[
+					-22.0,
+					-63.0
+				],
+				[
+					-13.0,
+					-81.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Knockdown: tomba sentado (4 = no chão, o chapéu pula e volta torto), sacode a cabeça, apoia a luva no joelho e se levanta reto demais.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_fall_spin": {
+			"action": "fall_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_fall_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 10,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-54.0
+					],
+					"hand_front": [
+						-10.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-14.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-14.0,
+						-22.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-24.0
+					],
+					"hand_front": [
+						-26.0,
+						-26.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-60.0
+					],
+					"hand_front": [
+						-24.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					5.0,
+					-88.0
+				],
+				[
+					5.0,
+					-88.0
+				],
+				[
+					0.0,
+					-86.0
+				],
+				[
+					11.0,
+					-76.0
+				],
+				[
+					6.0,
+					-55.0
+				],
+				[
+					1.0,
+					-57.0
+				],
+				[
+					-22.0,
+					-63.0
+				],
+				[
+					-13.0,
+					-81.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Gira e cai: a cabeça roda, ele cambaleia, cai sentado (5 = no chão) e levanta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_gravata_aceno": {
+			"action": "gravata_aceno",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_gravata_aceno.png",
+			"fps": 5.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4.0,
+						-60.0
+					],
+					"hand_front": [
+						-8.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						6.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-60.0
+					],
+					"hand_front": [
+						10.0,
+						-96.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-90.0
+				],
+				[
+					-5.0,
+					-90.0
+				],
+				[
+					-5.0,
+					-90.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). GRAVATA E ACENO: 0 = ajeita o nó da gravata (a luva da frente no nó, a de trás puxando a ponta); 1-2 = acena com a MÃO ERRADA: o cotovelo para a frente e a luva de 3 dedos virada PARA TRÁS, para ele mesmo (é a mania da ficha). Reusada na derrota do jogador e na subida da vitória.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_bottom_idle.png",
+			"fps": 5.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-31.0
+					],
+					"hand_front": [
+						-2.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-33.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-3.0,
+						-32.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					27.0,
+					-23.0
+				],
+				[
+					30.0,
+					-15.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Por baixo no chão: de costas, os joelhos para cima e as luvas guardando a máscara; respira.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_hit.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-22.0
+					],
+					"hand_front": [
+						2.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-22.0
+					],
+					"hand_front": [
+						2.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-22.0
+					],
+					"hand_front": [
+						2.0,
+						-24.0
+					]
+				},
+				{
+					"hand_back": [
+						10.0,
+						-26.0
+					],
+					"hand_front": [
+						0.0,
+						-28.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					30.0,
+					-15.0
+				],
+				[
+					32.0,
+					-13.0
+				],
+				[
+					33.0,
+					-12.0
+				],
+				[
+					32.0,
+					-13.0
+				],
+				[
+					31.0,
+					-14.0
+				],
+				[
+					30.0,
+					-15.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Leva golpe no chão: a cabeça bate para trás, a guarda abre, volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ground_punch.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						2.0,
+						-28.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-30.0
+					],
+					"hand_front": [
+						-10.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-30.0
+					],
+					"hand_front": [
+						-16.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-30.0
+					],
+					"hand_front": [
+						-12.0,
+						-38.0
+					]
+				},
+				{
+					"hand_back": [
+						7.0,
+						-30.0
+					],
+					"hand_front": [
+						-7.0,
+						-35.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					27.0,
+					-19.0
+				],
+				[
+					27.0,
+					-19.0
+				],
+				[
+					27.0,
+					-19.0
+				],
+				[
+					29.0,
+					-17.0
+				],
+				[
+					30.0,
+					-15.0
+				]
+			],
+			"hit_frame": 3.0,
+			"hit_point": [
+				-16.0,
+				-40.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Soca por baixo: do chão, estica a luva para cima e para a frente (3 = contato).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_heavy.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-76.0
+					],
+					"hand_front": [
+						-21.0,
+						-73.0
+					]
+				},
+				{
+					"hand_back": [
+						-14.0,
+						-81.0
+					],
+					"hand_front": [
+						-22.0,
+						-68.0
+					]
+				},
+				{
+					"hand_back": [
+						-37.0,
+						-75.0
+					],
+					"hand_front": [
+						-20.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-34.0,
+						-75.0
+					],
+					"hand_front": [
+						-20.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					0.0,
+					-89.0
+				],
+				[
+					-8.0,
+					-89.0
+				],
+				[
+					-19.0,
+					-87.0
+				],
+				[
+					-16.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"hit_frame": 2.0,
+			"hit_point": [
+				-37.0,
+				-75.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Direto de trás (o golpe forte): arma o ombro de trás para trás, gira o quadril, o pé de trás empurra na ponta e o corpo inteiro avança atrás da luva; passa um pouco do alvo e volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_held_clinch.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-25.0,
+						-66.0
+					],
+					"hand_front": [
+						-28.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-13.0,
+					-86.0
+				],
+				[
+					-18.0,
+					-83.0
+				],
+				[
+					-21.0,
+					-81.0
+				],
+				[
+					-14.0,
+					-84.0
+				],
+				[
+					-19.0,
+					-79.0
+				],
+				[
+					-21.0,
+					-77.0
+				],
+				[
+					-16.0,
+					-81.0
+				],
+				[
+					-18.0,
+					-83.0
+				],
+				[
+					-13.0,
+					-86.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Preso no clinch: curvado sobre o vulto, as luvas agarrando, se debate (o tronco vai e volta) e é empurrado para baixo.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit.png",
+			"fps": 11.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-82.0
+					],
+					"hand_front": [
+						-20.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-82.0
+					],
+					"hand_front": [
+						-20.0,
+						-78.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-2.0,
+					-89.0
+				],
+				[
+					2.0,
+					-88.0
+				],
+				[
+					-1.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Leva o golpe: a cabeça vai para trás no pescoço de borracha, o chapéu dá um pulinho, as luvas abrem.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_body": {
+			"action": "hit_body",
+			"belly_at": [
+				[],
+				[
+					1.0,
+					-51.0
+				],
+				[
+					-1.0,
+					-50.0
+				],
+				[],
+				[],
+				[],
+				[]
+			],
+			"belly_note": "Por quadro: o centro da onda na barriga (onde o soco quica), relativo ao pivô, já virado; [] = sem onda. Bom lugar para o BOING! e o fx do impacto.",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_body.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-13.0,
+						-66.0
+					],
+					"hand_front": [
+						-20.0,
+						-63.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					-12.0,
+					-83.0
+				],
+				[
+					-14.0,
+					-82.0
+				],
+				[
+					-14.0,
+					-83.0
+				],
+				[
+					-10.0,
+					-85.0
+				],
+				[
+					-7.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Soco no corpo: dobra sobre a barriga de borracha (que faz a onda), as luvas descem para a barriga; levanta devagar.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_clinch.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				},
+				{
+					"hand_back": [
+						-22.0,
+						-68.0
+					],
+					"hand_front": [
+						-26.0,
+						-66.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-13.0,
+					-86.0
+				],
+				[
+					-8.0,
+					-88.0
+				],
+				[
+					-7.0,
+					-88.0
+				],
+				[
+					-10.0,
+					-87.0
+				],
+				[
+					-12.0,
+					-86.0
+				],
+				[
+					-13.0,
+					-86.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Leva o golpe no clinch: agarrado, a cabeça dá o tranco para trás e volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_head": {
+			"action": "hit_head",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_head.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-84.0
+					],
+					"hand_front": [
+						-20.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-84.0
+					],
+					"hand_front": [
+						-20.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-84.0
+					],
+					"hand_front": [
+						-20.0,
+						-80.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					2.0,
+					-89.0
+				],
+				[
+					4.0,
+					-89.0
+				],
+				[
+					0.0,
+					-89.0
+				],
+				[
+					-3.0,
+					-89.0
+				],
+				[
+					-4.0,
+					-89.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Soco na cabeça: o queixo sobe, a cabeça vai para trás no pescoço comprido e o chapéu pula na antena; volta à guarda.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_leg": {
+			"action": "hit_leg",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_leg.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-70.0
+					],
+					"hand_front": [
+						-26.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-70.0
+					],
+					"hand_front": [
+						-26.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-70.0
+					],
+					"hand_front": [
+						-26.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-74.0
+					],
+					"hand_front": [
+						-25.0,
+						-67.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					-8.0,
+					-83.0
+				],
+				[
+					-8.0,
+					-82.0
+				],
+				[
+					-8.0,
+					-83.0
+				],
+				[
+					-6.0,
+					-85.0
+				],
+				[
+					-5.0,
+					-87.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Chute na perna: o joelho da frente cede, ele afunda (a perna comprida dobra como borracha) e volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_spin": {
+			"action": "hit_spin",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_spin.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						14.0,
+						-72.0
+					],
+					"hand_front": [
+						-20.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						12.0,
+						-54.0
+					],
+					"hand_front": [
+						-16.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-66.0
+					],
+					"hand_front": [
+						-20.0,
+						-65.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					5.0,
+					-88.0
+				],
+				[
+					5.0,
+					-88.0
+				],
+				[
+					0.0,
+					-86.0
+				],
+				[
+					-3.0,
+					-87.0
+				],
+				[
+					-5.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Golpe giratório: a cabeça roda no pescoço, os braços abrem, ele cambaleia de lado com o chapéu torto e se acha de novo.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_hit_up": {
+			"action": "hit_up",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_hit_up.png",
+			"fps": 14.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					-1.0,
+					-90.0
+				],
+				[
+					-1.0,
+					-90.0
+				],
+				[
+					-1.0,
+					-90.0
+				],
+				[
+					-3.0,
+					-90.0
+				],
+				[
+					-4.0,
+					-90.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Gancho por baixo: o queixo sobe, ele sobe na ponta do sapato e o chapéu salta pela antena e cai de volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_idle.png",
+			"fps": 3.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-77.0
+					],
+					"hand_front": [
+						-24.0,
+						-69.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					-5.0,
+					-89.0
+				],
+				[
+					-5.0,
+					-88.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Guarda da amostra aprovada: comprido e reto demais (quem imita gente não relaxa), luvas de borracha de 3 dedos altas; respira devagar (o peito sobe menos de 1 px), a antena balança junto.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_jab.png",
+			"fps": 13.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-15.0,
+						-78.0
+					],
+					"hand_front": [
+						-19.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-77.0
+					],
+					"hand_front": [
+						-38.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-77.0
+					],
+					"hand_front": [
+						-33.0,
+						-72.0
+					]
+				},
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-3.0,
+					-89.0
+				],
+				[
+					-12.0,
+					-88.0
+				],
+				[
+					-9.0,
+					-89.0
+				],
+				[
+					-5.0,
+					-89.0
+				]
+			],
+			"hit_frame": 1.0,
+			"hit_point": [
+				-38.0,
+				-72.0
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Jab certinho de manual: recolhe a luva, estica o braço da frente inteiro com o ombro junto (o tronco avança 5 px, o calcanhar de trás sobe), volta.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko.png",
+			"fps": 9.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						22.0,
+						-58.0
+					],
+					"hand_front": [
+						-6.0,
+						-64.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-8.0
+					],
+					"hand_front": [
+						2.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-3.0
+					],
+					"hand_front": [
+						4.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-3.0
+					],
+					"hand_front": [
+						4.0,
+						-6.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					4.0,
+					-89.0
+				],
+				[
+					16.0,
+					-74.0
+				],
+				[
+					33.0,
+					-18.0
+				],
+				[
+					33.0,
+					-14.0
+				],
+				[
+					33.0,
+					-14.0
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"mask_at": [
+				4.0,
+				-89.0
+			],
+			"mask_note": "A MÁSCARA SAI NESTE QUADRO: do mask_off_frame em diante o rosto é VERDE (sem máscara). A tela solta a camada night_w4_mascara_solta em mask_at (o centro da cabeça no quadro de antes, relativo ao pivô, já virado) e faz o arco de ~24 px para trás (para a direita da tela) até o chão; o último quadro dela é a máscara caída.",
+			"mask_off_frame": 1,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). K.O. de costas: o impacto solta a máscara (0), os joelhos cedem e ele tomba para trás com o chapéu no ar (1: a máscara já saiu, a camada mascara_solta voa), bate no chão (2) e fica deitado com o ROSTO VERDE para cima, o olho amarelo zonzo; o chapéu cai ao lado da cabeça.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ko_back": {
+			"action": "ko_back",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_back.png",
+			"fps": 12.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 4.0,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-78.0
+					],
+					"hand_front": [
+						-24.0,
+						-70.0
+					]
+				},
+				{
+					"hand_back": [
+						-2.0,
+						-80.0
+					],
+					"hand_front": [
+						-16.0,
+						-78.0
+					]
+				},
+				{
+					"hand_back": [
+						34.0,
+						-52.0
+					],
+					"hand_front": [
+						0.0,
+						-60.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-8.0
+					],
+					"hand_front": [
+						2.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-3.0
+					],
+					"hand_front": [
+						4.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-3.0
+					],
+					"hand_front": [
+						4.0,
+						-6.0
+					]
+				},
+				{
+					"hand_back": [
+						28.0,
+						-3.0
+					],
+					"hand_front": [
+						4.0,
+						-6.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					0.0,
+					-89.0
+				],
+				[
+					6.0,
+					-88.0
+				],
+				[
+					28.0,
+					-66.0
+				],
+				[
+					33.0,
+					-18.0
+				],
+				[
+					33.0,
+					-14.0
+				],
+				[
+					33.0,
+					-14.0
+				],
+				[
+					33.0,
+					-14.0
+				]
+			],
+			"loop": false,
+			"mask_at": [
+				6.0,
+				-88.0
+			],
+			"mask_note": "A MÁSCARA SAI NESTE QUADRO: do mask_off_frame em diante o rosto é VERDE (sem máscara). A tela solta a camada night_w4_mascara_solta em mask_at (o centro da cabeça no quadro de antes, relativo ao pivô, já virado) e faz o arco de ~24 px para trás (para a direita da tela) até o chão; o último quadro dela é a máscara caída.",
+			"mask_off_frame": 2,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). K.O. para trás: tomba de costas como uma vara (a máscara solta no 1, voa no 2), bate no chão (4) e fica de rosto verde para cima, zonzo; o chapéu cai ao lado.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_ko_knees": {
+			"action": "ko_knees",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_ko_knees.png",
+			"fps": 9.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 7,
+			"ground_frame": 5.0,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-86.0
+					],
+					"hand_front": [
+						-18.0,
+						-82.0
+					]
+				},
+				{
+					"hand_back": [
+						-10.0,
+						-36.0
+					],
+					"hand_front": [
+						-22.0,
+						-40.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-26.0
+					],
+					"hand_front": [
+						-20.0,
+						-28.0
+					]
+				},
+				{
+					"hand_back": [
+						-8.0,
+						-26.0
+					],
+					"hand_front": [
+						-20.0,
+						-28.0
+					]
+				},
+				{
+					"hand_back": [
+						-18.0,
+						-10.0
+					],
+					"hand_front": [
+						-30.0,
+						-12.0
+					]
+				},
+				{
+					"hand_back": [
+						-24.0,
+						-2.0
+					],
+					"hand_front": [
+						-36.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						-24.0,
+						-2.0
+					],
+					"hand_front": [
+						-36.0,
+						-3.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					4.0,
+					-89.0
+				],
+				[
+					-15.0,
+					-74.0
+				],
+				[
+					-16.0,
+					-65.0
+				],
+				[
+					-20.0,
+					-64.0
+				],
+				[
+					-32.0,
+					-44.0
+				],
+				[
+					-34.0,
+					-13.0
+				],
+				[
+					-34.0,
+					-13.0
+				]
+			],
+			"loop": false,
+			"mask_at": [
+				-20.0,
+				-64.0
+			],
+			"mask_note": "A MÁSCARA SAI NESTE QUADRO: do mask_off_frame em diante o rosto é VERDE (sem máscara). A tela solta a camada night_w4_mascara_solta em mask_at (o centro da cabeça no quadro de antes, relativo ao pivô, já virado) e faz o arco de ~24 px para trás (para a direita da tela) até o chão; o último quadro dela é a máscara caída.",
+			"mask_off_frame": 4,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). K.O. de joelhos: as pernas compridas cedem, cai de joelhos, balança e tomba de cara (5 = no chão); a máscara sai no tombo (4) e o chapéu rola para a frente.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_limp": {
+			"action": "limp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-64.0
+					],
+					"hand_front": [
+						-22.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-64.0
+					],
+					"hand_front": [
+						-22.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-64.0
+					],
+					"hand_front": [
+						-22.0,
+						-61.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-64.0
+					],
+					"hand_front": [
+						-22.0,
+						-62.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6.0,
+					-86.0
+				],
+				[
+					-5.0,
+					-85.0
+				],
+				[
+					-6.0,
+					-85.0
+				],
+				[
+					-6.0,
+					-86.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Mancando: o peso na perna de trás, a da frente só encosta, a guarda caída.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_limp_heavy": {
+			"action": "limp_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_limp_heavy.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-6.0,
+						-46.0
+					],
+					"hand_front": [
+						-18.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-46.0
+					],
+					"hand_front": [
+						-18.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-46.0
+					],
+					"hand_front": [
+						-18.0,
+						-44.0
+					]
+				},
+				{
+					"hand_back": [
+						-6.0,
+						-46.0
+					],
+					"hand_front": [
+						-18.0,
+						-44.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9.0,
+					-81.0
+				],
+				[
+					-8.0,
+					-80.0
+				],
+				[
+					-9.0,
+					-81.0
+				],
+				[
+					-9.0,
+					-81.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Mancando muito: curvado, as luvas penduradas, a cabeça pende no pescoço comprido.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_mascara": {
+			"action": "mascara",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_mascara.png",
+			"fps": 1.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-16.0,
+						-58.0
+					],
+					"hand_front": [
+						8.0,
+						-79.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					3.0,
+					-88.0
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). A MÁSCARA ESCORREGOU (o da amostra B3): o rosto pintado vai parar na nuca, aparece a PELE VERDE com o olho amarelo, e a luva da frente agarra a máscara pela nuca. Segurado 0,45 s.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_mascara_solta": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_mascara_solta.png",
+			"floor_frame": 3,
+			"floor_y": 6,
+			"fps": 12.0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 4,
+			"loop": false,
+			"note": "Fase 10c1 (Artista de Personagens): A MÁSCARA SOLTA do Visitante (objeto/camada própria, design §12): a cabeça de borracha VAZIA (o mesmo cabelo pintado, o sorriso e o bigode da máscara; o buraco do olho agora é fundo, a boca da máscara aberta embaixo). 0-2 = girando no ar (giros de 90 graus, limpos), em loop enquanto voa; 3 = caída de cara para cima, murcha, no chão. Pivô = o centro do quadro; no quadro 3 a base dela fica em y +6 do pivô (floor_y): para pousar, ponha o pivô 6 px acima do chão. Arco do K.O.: sai do mask_at da folha do K.O., ~24 px para trás e para cima, e cai ao lado do corpo. Some no quadro 0 do senta_mascara (ele pega).",
+			"pivot": [
+				9,
+				10
+			]
+		},
+		"night_w4_murcha": {
+			"action": "murcha",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_murcha.png",
+			"fps": 1.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-8.0,
+						-52.0
+					],
+					"hand_front": [
+						-16.0,
+						-50.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9.0,
+					-82.0
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). MURCHA (opcional, no gongo do 1º round, 'fsss'): a fantasia perde o ar, os ombros caem, as luvas penduram e a cabeça pende no pescoço comprido.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_senta_mascara": {
+			"action": "senta_mascara",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_senta_mascara.png",
+			"fps": 2.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						12.0,
+						-8.0
+					],
+					"hand_front": [
+						-25.0,
+						-10.0
+					]
+				},
+				{
+					"hand_back": [
+						20.0,
+						-10.0
+					],
+					"hand_front": [
+						-12.0,
+						-62.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-16.0,
+					-54.0
+				],
+				[
+					1.0,
+					-57.0
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"mask_hand_at": [
+				[
+					-30.0,
+					-7.0
+				],
+				[]
+			],
+			"mask_note": "Quadro 0: a máscara está NA MÃO (mask_hand_at = o centro dela, relativo ao pivô): a camada night_w4_mascara_solta caída tem de sumir aqui. Quadro 1: a máscara está na cabeça, torta.",
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). SENTA E PÕE A MÁSCARA: 0 = sentado no chão, rosto verde, estica a luva e pega a máscara caída (a máscara vai na mão: some a camada mascara_solta); 1 = enfia a máscara TORTA (o queixo verde aparece, o olho amarelo no buraco) e ajeita com a luva. O chapéu fica no chão ao lado.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_sobe": {
+			"action": "sobe",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_sobe.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						14.0,
+						-60.0
+					],
+					"hand_front": [
+						10.0,
+						-62.0
+					]
+				},
+				{
+					"hand_back": [
+						16.0,
+						-68.0
+					],
+					"hand_front": [
+						12.0,
+						-70.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-2.0,
+					-92.0
+				],
+				[
+					-1.0,
+					-100.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). SOBE a escadinha DE COSTAS (de frente para a plateia), a máscara torta: as duas luvas atrás no corrimão e um pé de cada vez para trás e para cima (0 = o pé de trás no degrau, 1 = troca de pé, o corpo 8 px mais alto). O topo é a pose gravata_aceno.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tap_out.png",
+			"fps": 10.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						8.0,
+						-30.0
+					],
+					"hand_front": [
+						-2.0,
+						-32.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-10.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-12.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-10.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-12.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-10.0,
+						-14.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-12.0,
+						-3.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-28.0
+					],
+					"hand_front": [
+						-10.0,
+						-14.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				],
+				[
+					30.0,
+					-15.0
+				]
+			],
+			"loop": false,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Desiste: de costas, bate a luva de 3 dedos no chão três vezes, educadíssimo.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_tired.png",
+			"fps": 5.5,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-22.0,
+						-56.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-22.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-22.0,
+						-55.0
+					]
+				},
+				{
+					"hand_back": [
+						-12.0,
+						-58.0
+					],
+					"hand_front": [
+						-22.0,
+						-56.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9.0,
+					-85.0
+				],
+				[
+					-9.0,
+					-84.0
+				],
+				[
+					-9.0,
+					-84.0
+				],
+				[
+					-9.0,
+					-84.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Cansado: a fantasia murcha um pouco (o tronco desce, os ombros caem), as luvas pesam, a cabeça pende no pescoço comprido. O sorriso da máscara continua o mesmo (é a graça).",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"night_w4_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/night_w4/night_w4_victory.png",
+			"fps": 4.0,
+			"frame_size": [
+				128,
+				136
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.0,
+						-96.0
+					],
+					"hand_front": [
+						-10.0,
+						-97.0
+					]
+				},
+				{
+					"hand_back": [
+						8.0,
+						-95.0
+					],
+					"hand_front": [
+						-8.0,
+						-98.0
+					]
+				},
+				{
+					"hand_back": [
+						6.0,
+						-96.0
+					],
+					"hand_front": [
+						-10.0,
+						-97.0
+					]
+				},
+				{
+					"hand_back": [
+						4.0,
+						-97.0
+					],
+					"hand_front": [
+						-12.0,
+						-97.0
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5.0,
+					-90.0
+				],
+				[
+					-2.0,
+					-90.0
+				],
+				[
+					-5.0,
+					-90.0
+				],
+				[
+					-8.0,
+					-90.0
+				]
+			],
+			"loop": true,
+			"note": "O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado). Vence: as duas luvas para cima e balança de um lado para o outro como um boneco de posto; o chapéu pula na antena.",
+			"pivot": [
+				64,
+				130
+			]
+		},
+		"portrait_night_w4": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_night_w4.png",
+			"fps": 0.0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta), virado para a DIREITA (no HUD o adversário usa flip_h). Serve também de retrato do Dossiê, da prévia e do cartão CAPÍTULO FINAL. O Visitante (night_final, chefe final da lenda do Gato Preto, 10c1; amostra B aprovada pelo dono na 10b): um ser de fora numa fantasia de borracha de 'terráqueo' mal feita, comprido e magro demais, pescoço com as dobras da borracha, máscara de sorriso fixo com o olho vazado (o brilho verde lá dentro), bigode de cabeça para baixo, zíper na nuca, chapéu de feltro com a ANTENA furando a copa, camisa social de manga curta com gravata vermelha, calção xadrez com fivela, meia social, sapato de verniz, luvas de borracha de 3 dedos. Por baixo: pele verde-limo e o olho redondo amarelo. Corpo em tools/art/viloes10c_lib.gd, poses em tools/art/poses_10c.py, folhas em tools/art/make_sprites_fase10c.gd. head_at = o centro da cabeça por quadro (relativo ao pivô, já virado).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_night_w4_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_night_w4_silhouette.png",
+			"fps": 0.0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10c1 (Artista de Personagens): silhueta do Dossiê/cartão antes de vencer = o recorte do retrato pintado de escuro com o contorno em cima e UMA pista: a ANTENA com a bolinha verde acesa furando o chapéu ('o do chapéu com a antena').",
+			"pivot": [
+				0,
+				0
+			]
+		}
+	}
+}

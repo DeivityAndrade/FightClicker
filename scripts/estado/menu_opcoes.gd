@@ -128,6 +128,11 @@ func _requisito_ok(req: Dictionary) -> bool:
 				var ficha = ws.get("night_w3", {}) if ws is Dictionary else {}
 				if bool(req[chave]) and (not (ficha is Dictionary) or int(ficha.get("won", 0)) < 1):
 					return false
+			"black_cat_final_won":  # 10c1: O Visitante (capítulo final) vencido (permanent.black_cat.world.night_final.won >= 1)
+				var wf = gs.permanente.get("black_cat", {}).get("world", {})
+				var ficha_f = wf.get("night_final", {}) if wf is Dictionary else {}
+				if bool(req[chave]) and (not (ficha_f is Dictionary) or int(ficha_f.get("won", 0)) < 1):
+					return false
 			_:
 				return false
 	return true

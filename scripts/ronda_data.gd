@@ -358,7 +358,53 @@ func _noite_mundo(id: String, b: Dictionary) -> Dictionary:
 				x["phase1"] = {}
 	r["fighters"] = lutadores
 	r["occurrences"] = lutadores.filter(func(x: Dictionary) -> bool: return not bool(x.hidden)).map(func(x: Dictionary) -> Dictionary: return x.approach)
+	r["final"] = _final_mundo(b.get("final", null), p + "final.")
 	return r
+
+
+## 10c1: o capítulo final (O Visitante). `hidden` verdadeiro (ou ausente) = {} (o jogo não lê nada do bloco). Fica FORA de `fighters`
+## (cartão próprio, não é degrau). Sem lutador válido = {} com aviso.
+func _final_mundo(fb: Variant, p: String) -> Dictionary:
+	if not (fb is Dictionary) or fb.get("hidden", true) != false:
+		return {}
+	var item = fb.get("fighter", null)
+	var d := _bandido(item, p + "fighter.", [])
+	if d.is_empty():
+		_aviso("%s sem lutador válido: capítulo final desligado." % p)
+		return {}
+	d["hidden"] = false
+	d["step"] = 4
+	d["anon"] = str(item.get("anon", ""))
+	d["entrance_banner"] = str(item.get("entrance_banner", ""))
+	var cl: Array = []
+	for x in (item.get("clue_lines", []) if item.get("clue_lines", []) is Array else []):
+		cl.append(str(x))
+	d["clue_lines"] = cl
+	d["moment"] = (item.moment as Dictionary).duplicate(true) if item.get("moment", null) is Dictionary else {}
+	d["clue"] = {"agility_cut": _quieto(item.clue, "agility_cut", 0.0, 0.0, 1.0)} if item.get("clue", null) is Dictionary else {}
+	d["signal"] = (item.signal as Dictionary).duplicate(true) if item.get("signal", null) is Dictionary else {}
+	d["preview_samples"] = int(_quieto(item, "preview_samples", 500.0, 10.0, 5000.0))
+	d["arena"] = str(item.get("arena", "arena_brejo"))
+	_extras_chefe_mundo(item, d, p + "fighter.")
+	var rq = fb.get("requires", {})
+	var rqd: Dictionary = rq if rq is Dictionary else {}
+	var paginas: Array = []
+	for pg in (fb.get("comic_pages", []) if fb.get("comic_pages", []) is Array else []):
+		if pg is Dictionary and str(pg.get("id", "")) != "":
+			paginas.append({"id": str(pg.id), "fighter": str(pg.get("fighter", "")), "image": str(pg.get("image", "")),
+				"image_rare": str(pg.get("image_rare", "")), "title": str(pg.get("title", "")), "artist": str(pg.get("artist", "")),
+				"caption": str(pg.get("caption", "")), "panels": int(_quieto(pg, "panels", 0.0, 0.0, 99.0))})
+	var carimbo = fb.get("cover_stamp", {})
+	var lin: Dictionary = {}
+	var cap = fb.get("capivarao_lines", {})
+	for k in (cap if cap is Dictionary else {}):
+		lin[str(k)] = str(cap[k])
+	var cartao = fb.get("card", {})
+	return {"requires": {"won": str(rqd.get("won", "")), "after_campaigns": int(_quieto(rqd, "after_campaigns", 0.0, 0.0, 99.0))},
+		"card": {"title": str(cartao.get("title", "")), "subtitle": str(cartao.get("subtitle", "")), "art": str(cartao.get("art", ""))} if cartao is Dictionary else {},
+		"comic_pages": paginas,
+		"cover_stamp": {"id": str(carimbo.get("id", "")), "image": str(carimbo.get("image", "")), "text": str(carimbo.get("text", ""))} if carimbo is Dictionary else {},
+		"capivarao_lines": lin, "fighter": d}
 
 
 ## 10b: campos opcionais do chefe de 2 fases (Cornélio): `phase1` (o Magno "com tudo"), `between` (a virada), `lines`, `night_move`,
@@ -399,6 +445,9 @@ func _todos_lutadores() -> Array:
 	for wf in noites.get("world", {}).get("fighters", []):
 		if not bool(wf.hidden):
 			todos.append(wf)
+	var fin: Dictionary = noites.get("world", {}).get("final", {})
+	if not fin.is_empty():
+		todos.append(fin.fighter)  # 10c1: O Visitante (fora de `fighters`)
 	return todos
 
 

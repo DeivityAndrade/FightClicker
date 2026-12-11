@@ -1,0 +1,8707 @@
+{
+ "_doc": "Fase 10c1 (docs/fases/fase10c1-design.md). Gerado por tools/sim/fase10c1_sim.py exportar a partir de data/ronda.json -> nights.world.final.fighter (night_final, O VISITANTE). Luta de 1 fase; passiva adv_borracha = guard (1o round, taken_mult) + locks nos 3 jeitos de agarrar, ja com as pistas (guard_add, lock_add, agility_cut: a conta de chave_mundial.com_pistas; opp ja tem o corte de agilidade). chance_200 = vitoria nas sementes 1..200; challenge_200 = vitoria com pct_player >= challenge.min_life (clean_win 0,5). As sementes do Python nao sao as do Godot: o teste compara a chance (estatistica, <= 15 pontos por caso, media <= 0,04); opp e opp_passive sao EXATOS. Jogador = (0,36; 0,30; 0,34) x soma do Visitante x m (m = 0,9; 1; 1,1). Sem arte: art ''.",
+ "clues": {
+  "ally": "capivarao",
+  "max": 2,
+  "guard_add": 0.1,
+  "lock_add": 0.2,
+  "_doc": "PISTAS do aliado (Capivarao). Cada DERROTA para um vilao da chave (ainda nao vencido) da 1 pista dele, ate max. Cada pista afrouxa a passiva dele SO NA NOITE: guarda taken_mult + guard_add por pista; cada campo de trava + lock_add por pista (teto 1). A previa ja conta as pistas (honesta). Vencido o vilao, as pistas dele param de contar (o desafio usa as que ele tinha). Guardadas em permanent.black_cat.world.<id>.clues."
+ },
+ "agility_cut": 0.1,
+ "casos": [
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.05,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.0,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.035,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.445,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.37,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.245,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.905,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.73,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.2,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.02,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.065,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.755,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.61,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.505,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.955,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.895,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.45,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.155,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.28,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.85,
+   "challenge_200": 0.06
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.83,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.735,
+   "challenge_200": 0.095
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.29
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.05
+  },
+  {
+   "art": "",
+   "passive": 0,
+   "type": "",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.33
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.02,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.0,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.0,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.565,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.115,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.19,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.93,
+   "challenge_200": 0.205
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.905,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.75,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.11,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.0,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.065,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.815,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.54,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.53,
+   "challenge_200": 0.08
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.325
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.11
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.87,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.52,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.13,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.23,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.115
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.775,
+   "challenge_200": 0.1
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.695,
+   "challenge_200": 0.15
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.605
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.165
+  },
+  {
+   "art": "boxing",
+   "passive": 1,
+   "type": "fast_hands",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.95,
+   "challenge_200": 0.41
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.055,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.16,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.21,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.365,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.455,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.445,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.695,
+   "challenge_200": 0.05
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.755,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.71,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.135,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.28,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.3,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.535,
+   "challenge_200": 0.045
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.555,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.565,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.83,
+   "challenge_200": 0.1
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.835,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.85,
+   "challenge_200": 0.215
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.235,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.36,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.395,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.66,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.675,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.735,
+   "challenge_200": 0.125
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.91,
+   "challenge_200": 0.17
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.24
+  },
+  {
+   "art": "boxing",
+   "passive": 2,
+   "type": "counter_punch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.31
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.03,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.39,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.1,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.615,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.735,
+   "challenge_200": 0.195
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.56,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.955,
+   "challenge_200": 0.06
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.33
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.87,
+   "challenge_200": 0.11
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.26,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.685,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.33,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.765,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.875,
+   "challenge_200": 0.325
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.725,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.98,
+   "challenge_200": 0.13
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.435
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.23
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.515,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.76,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.475,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.835,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.37
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.865,
+   "challenge_200": 0.135
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.485
+  },
+  {
+   "art": "bjj",
+   "passive": 1,
+   "type": "submission",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.96,
+   "challenge_200": 0.36
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.225,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.195,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.13,
+   "challenge_200": 0.005
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.67,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.485,
+   "challenge_200": 0.085
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.485,
+   "challenge_200": 0.11
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.895,
+   "challenge_200": 0.21
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.81,
+   "challenge_200": 0.2
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.575,
+   "challenge_200": 0.175
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.465,
+   "challenge_200": 0.09
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.45,
+   "challenge_200": 0.125
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.865,
+   "challenge_200": 0.31
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.71,
+   "challenge_200": 0.245
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.75,
+   "challenge_200": 0.225
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.46
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.38
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.925,
+   "challenge_200": 0.41
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.785,
+   "challenge_200": 0.3
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.685,
+   "challenge_200": 0.21
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.665,
+   "challenge_200": 0.26
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.96,
+   "challenge_200": 0.495
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.395
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.4
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 1.0,
+   "challenge_200": 0.62
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.99,
+   "challenge_200": 0.605
+  },
+  {
+   "art": "bjj",
+   "passive": 2,
+   "type": "top_control",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.63
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.21,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.22,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.285,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.815,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.765,
+   "challenge_200": 0.105
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.695,
+   "challenge_200": 0.095
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.94,
+   "challenge_200": 0.185
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.27
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.93,
+   "challenge_200": 0.34
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.605,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.53,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.555,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.885,
+   "challenge_200": 0.065
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.895,
+   "challenge_200": 0.13
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.815,
+   "challenge_200": 0.145
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.265
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.265
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.965,
+   "challenge_200": 0.44
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.72,
+   "challenge_200": 0.035
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.645,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.695,
+   "challenge_200": 0.12
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.92,
+   "challenge_200": 0.105
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.13
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.9,
+   "challenge_200": 0.235
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.975,
+   "challenge_200": 0.37
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.315
+  },
+  {
+   "art": "muay_thai",
+   "passive": 1,
+   "type": "shin",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.985,
+   "challenge_200": 0.585
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.05,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.15,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.05,
+   "challenge_200": 0.0
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.34,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.52,
+   "challenge_200": 0.02
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.31,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.825,
+   "challenge_200": 0.05
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.895,
+   "challenge_200": 0.14
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 0,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    23800000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.5
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 0.8,
+      "sub_cap": 0.8
+     },
+     "top_control": {
+      "td_base": 0.35,
+      "td_cap": 0.35
+     },
+     "thai_clinch": {
+      "clinch_base": 0.5,
+      "clinch_cap": 0.5
+     }
+    }
+   },
+   "chance_200": 0.76,
+   "challenge_200": 0.135
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.2,
+   "challenge_200": 0.01
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.355,
+   "challenge_200": 0.015
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.235,
+   "challenge_200": 0.025
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.58,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.75,
+   "challenge_200": 0.1
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.565,
+   "challenge_200": 0.085
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.135
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.98,
+   "challenge_200": 0.335
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 1,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    21420000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.6
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.55,
+      "td_cap": 0.55
+     },
+     "thai_clinch": {
+      "clinch_base": 0.7,
+      "clinch_cap": 0.7
+     }
+    }
+   },
+   "chance_200": 0.88,
+   "challenge_200": 0.24
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.34,
+   "challenge_200": 0.03
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.565,
+   "challenge_200": 0.04
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    27540000000000.0,
+    22950000000000.0,
+    26010000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.42,
+   "challenge_200": 0.055
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.74,
+   "challenge_200": 0.095
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.935,
+   "challenge_200": 0.28
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    30600000000000.0,
+    25500000000000.0,
+    28900000000000.004
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.795,
+   "challenge_200": 0.2
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "aggressive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.97,
+   "challenge_200": 0.23
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "defensive",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.995,
+   "challenge_200": 0.535
+  },
+  {
+   "art": "muay_thai",
+   "passive": 2,
+   "type": "thai_clinch",
+   "clues": 2,
+   "player": [
+    33660000000000.004,
+    28050000000000.004,
+    31790000000000.008
+   ],
+   "tactic": "counter",
+   "opp": [
+    27200000000000.0,
+    19040000000000.0,
+    34000000000000.0
+   ],
+   "opp_passive": {
+    "id": "adv_borracha",
+    "guard": {
+     "rounds": 1,
+     "taken_mult": 0.7
+    },
+    "locks": {
+     "fast_hands": {
+      "damage_mult": 0.9
+     },
+     "counter_punch": {
+      "damage_mult": 0.8
+     },
+     "submission": {
+      "sub_base": 1.0,
+      "sub_cap": 1.0
+     },
+     "top_control": {
+      "td_base": 0.75,
+      "td_cap": 0.75
+     },
+     "thai_clinch": {
+      "clinch_base": 0.9,
+      "clinch_cap": 0.9
+     }
+    }
+   },
+   "chance_200": 0.945,
+   "challenge_200": 0.445
+  }
+ ]
+}

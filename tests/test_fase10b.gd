@@ -374,7 +374,7 @@ func _teste_vitoria_e_desafio() -> void:
 		g2.permanente["black_cat"].world[k].challenge = true
 	g2.permanente["black_cat"].world[W3] = {"won": 1, "lost": 0, "first_win_campaign": 13, "challenge": false, "clues": 0, "phase2_seen": true}
 	checar(g2._mundo.tem_noite(), "T12: vencido sem desafio: o capuz continua (desafio pendente)")
-	var c: Array = g2._mundo.cartoes()
+	var c: Array = g2._mundo.cartoes().filter(func(x: Dictionary) -> bool: return not bool(x.get("final", false)))  # 10c1: o cartão final vem à parte
 	checar(c.size() == 1 and bool(c[0].challenge_only), "T12: cartão DESAFIO do chefe")
 	_liberar(g2)
 	# o critério do desafio: vida final >= 0,4 e a conta da prévia concorda

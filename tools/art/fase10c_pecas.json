@@ -1,0 +1,599 @@
+{
+	"adv_borracha": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10c1: passiva adv_borracha (BORRACHA) do Visitante 16x16: a LUVA DE BORRACHA DE 3 DEDOS dele (rosada, punho creme) com os 3 anéis do quique saindo para a esquerda. É também o ícone que sobe com o aviso BOING!/ESCORREGOU! [ROT world_boing / world_escorregou] na luta, como os outros adv_* (SUMIU!, ATRAVESSOU, JÁ VI!).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_borracha.png"
+	},
+	"adv_borracha_9": {
+		"fps": 0.0,
+		"frame_size": [
+			9,
+			9
+		],
+		"frames": 1,
+		"note": "Fase 10c1: adv_borracha 9x9 (o cartão do adversário no HUD dele): a luva de 3 dedos com 2 risquinhos de quique.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/adv_borracha_9.png"
+	},
+	"arena_brejo_acesa_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c1: o campinho ACESO (o bairro com luz): os 6 postes e as janelas do morro acesos, a janela da Dona Neide acesa (com ela e os rolinhos), os refletores APAGADOS, sem círculo e sem disco. Só na entrada (E1, C1) e no fim da vitória (V5/V6: por cima, brejo_circulo quadro 3, porque o círculo fica). Convenção de troca das 4 camadas ao mesmo tempo, sem modulate. Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); faixa do HUD y 0..45 em ink; lona (o gramado do ringue) y 262..342, chão livre x 200..440, pés em y 318.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_acesa_bg.png"
+	},
+	"arena_brejo_acesa_crowd_back": {
+		"fps": 3.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10c1: o povo de pijama SENTADO CONVERSANDO (alguns com o copinho de café da garrafa térmica); quadro 1 = as cabeças viram para o vizinho e 2 gesticulam. Laço a 3 qps. Na E2 (4º poste apagado) a torcida para: congelar no quadro 0 e trocar pelo arena_brejo_crowd_back quando os refletores acendem. Na vitória use arena_brejo_vitoria_crowd_back (comemorando sem o verde).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_acesa_crowd_back.png"
+	},
+	"arena_brejo_acesa_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10c1: a frente ACESA: o mesmo alambrado e o garoto do pão com o saco de pão debaixo do braço (quadro 1 = morde a bengala). Laço a 2 qps. Nada no meio (x 138..502).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_acesa_crowd_front.png"
+	},
+	"arena_brejo_acesa_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10c1: as cordas e as estacas sem a borda verde (refletores apagados).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_acesa_ropes_side.png"
+	},
+	"arena_brejo_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c1: ARENA DA LUTA do Visitante (estado ESCURA com o círculo): o campinho de várzea do Brejo F.C. de noite, PARADO. Frente: alambrado remendado (crowd_front), banco de reserva com garrafão e toalha, o saco de bolas de rede com a bola velha de couro solta e um cone. Meio: o CÍRCULO QUEIMADO na grama (o ringue) e as cordas de varal amarradas em 4 estacas de madeira; nos 2 cantos de trás, o alambrado do fundo na escala da linha de trás (sem os gols: o dono pediu). Fundo: arquibancada de madeira de 3 degraus (o povo de pijama está no crowd_back), o placar pintado BREJO 0 x 0 ???, os 2 refletores velhos ACESOS EM VERDE com os fachos. Longe: o morro com as casas APAGADAS, os 6 postes apagados, a caixa-d'água, o sobrado da Dona Neide (janela apagada) e o portão. O DISCO NÃO ESTÁ NO _bg: é a peça ufo_disco por cima (parado no alto, sky_pos). Mesmas camadas e posições das outras arenas (_bg 0,0; _crowd_back 0,180; _crowd_front 0,312; _ropes_side 0,196); faixa do HUD y 0..45 em ink; lona (o gramado do ringue) y 262..342, chão livre x 200..440, pés em y 318.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_bg.png"
+	},
+	"arena_brejo_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10c1: o bairro de PIJAMA na arquibancada, na luz verde dos refletores: um terço de pé, metade dos de pé apontando para o disco; quadro 1 = metade ergue os braços e os sentados pulam 1 px. Laço [0,1] a 4 qps (a única coisa que mexe na luta, como em toda arena). Recortado onde as estacas e as cordas de trás ficam na frente.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_crowd_back.png"
+	},
+	"arena_brejo_crowd_front": {
+		"fps": 2.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 2,
+		"note": "Fase 10c1: a frente da luta: o alambrado nos 2 cantos (tela em losango, canos, o buraco remendado com arame) e o GAROTO DO PÃO espiando pelo buraco, desenhando o disco num papel (quadro 1 = o lápis sobe). Laço a 2 qps. Nada no meio (x 138..502).",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			312
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_crowd_front.png"
+	},
+	"arena_brejo_escura_bg": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"note": "Fase 10c1: o MESMO _bg da luta SEM o círculo queimado (o disco ainda não pintou o chão): entrada E3..E5 (refletores verdes, disco descendo, cone ligando). As outras 3 camadas são as da luta (arena_brejo_crowd_back/front/ropes_side). Quando o círculo termina de pintar (brejo_circulo quadro 3), trocar por arena_brejo_bg.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_escura_bg.png"
+	},
+	"arena_brejo_ropes_side": {
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			161
+		],
+		"frames": 1,
+		"note": "Fase 10c1: as cordas de varal dos lados (da estaca da frente até a estaca de trás) e as 2 estacas de madeira, com a borda verde do refletor. Por cima dos lutadores, como em toda arena. Chão livre x 200..440 vazio.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			196
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_ropes_side.png"
+	},
+	"arena_brejo_vitoria_crowd_back": {
+		"fps": 4.0,
+		"frame_size": [
+			640,
+			100
+		],
+		"frames": 2,
+		"note": "Fase 10c1: o povo de pijama COMEMORANDO na luz de volta (as poses do arena_brejo_crowd_back, sem o verde dos refletores): V4..V6 da vitória, com o arena_brejo_acesa_bg. Laço [0,1] a 4 qps.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			180
+		],
+		"rel": "chave_mundial/brejo/arena_brejo_vitoria_crowd_back.png"
+	},
+	"brejo_circulo": {
+		"anim": {
+			"aceso": [
+				2
+			],
+			"pinta": [
+				0,
+				1,
+				2
+			],
+			"queimado": [
+				3
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			440,
+			100
+		],
+		"frames": 4,
+		"note": "Fase 10c1: o CÍRCULO na grama (sobreposição 440x100, transparente fora do anel; logo acima do _bg, abaixo do público e dos lutadores). 0..2 = a luz do disco pinta de dentro para fora (0,1 s cada, E5), anel branco-azul aceso; 2 fica enquanto o cone estiver ligado; 3 = o anel QUEIMADO (brasa, terra e grama escura), o mesmo que já está desenhado no arena_brejo_bg. Na vitória o círculo FICA: por cima do arena_brejo_acesa_bg use o quadro 3.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			100,
+			254
+		],
+		"rel": "chave_mundial/brejo/brejo_circulo.png"
+	},
+	"brejo_janela_neide": {
+		"anim": {
+			"acesa": [
+				2
+			],
+			"apagada": [
+				0
+			],
+			"piscando": [
+				1
+			],
+			"volta": [
+				1,
+				0,
+				2
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			17,
+			14
+		],
+		"frames": 3,
+		"note": "Fase 10c1: a JANELA DA DONA NEIDE (recorte opaco, por cima do brejo_postes): 0 apagada, 1 meia-luz, 2 acesa com ela na janela (rolinhos no cabelo) e o brilho no parapeito. Entrada: quadro 2 até o brejo_postes chegar no 6, aí 0 (ela apaga com o último poste). Vitória V6: é a ÚLTIMA luz: 1 (0,08 s) → 0 (0,08 s) → 2 e fica. Igual ao arena_brejo_acesa_bg com o quadro 2.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			573,
+			167
+		],
+		"rel": "chave_mundial/brejo/brejo_janela_neide.png"
+	},
+	"brejo_postes": {
+		"anim": {
+			"acendendo": [
+				6,
+				5,
+				4,
+				3,
+				2,
+				1,
+				0
+			],
+			"apagando": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			152
+		],
+		"frames": 7,
+		"note": "Fase 10c1: A ONDA DOS POSTES (recorte opaco 640x152 do céu e do morro, por cima do arena_brejo_acesa_bg). Quadro k = os k postes de cima apagados (0 = os 6 acesos ... 6 = todos apagados), da CAIXA-D'ÁGUA ATÉ O CAMPO; as janelas do morro apagam junto com o poste delas (a onda sai da caixa). E2: 0→6, 0,15 s cada (1ª vez); C1: 0→3→6 (0,2 s). V5: 6→0 (o campo acende primeiro). A JANELA DA DONA NEIDE NÃO MUDA AQUI (está apagada em todos os quadros): ela é a peça brejo_janela_neide, desenhada por cima. Só com os refletores apagados (é recorte do estado aceso): quando eles acendem (E3) trocar para o arena_brejo_escura_bg, que já tem tudo apagado.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			46
+		],
+		"rel": "chave_mundial/brejo/brejo_postes.png"
+	},
+	"brejo_refletores": {
+		"anim": {
+			"acende": [
+				1,
+				0,
+				2
+			],
+			"apagado": [
+				0
+			],
+			"piscada": [
+				1
+			],
+			"verde": [
+				2
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			640,
+			48
+		],
+		"frames": 3,
+		"note": "Fase 10c1: as cabeças dos 2 REFLETORES VELHOS (sobreposição 640x48 transparente fora das 2 cabeças, só cores da paleta): 0 apagado (vazio), 1 piscada (verde fraco, sem halo), 2 verde (aceso com o halo). E3: 1 (0,06 s) → 0 (0,06 s) → 2 e logo troca a arena para arena_brejo_escura_bg (que já tem as cabeças acesas e os fachos). V4: os refletores apagam = trocar para o arena_brejo_acesa_bg com o brejo_postes 6 (some esta peça). Fica por cima do brejo_postes.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			46
+		],
+		"rel": "chave_mundial/brejo/brejo_refletores.png"
+	},
+	"comic_cover_stamp_fim": {
+		"cover_pos": [
+			30,
+			156
+		],
+		"fps": 0.0,
+		"frame_size": [
+			110,
+			52
+		],
+		"frames": 1,
+		"note": "Fase 10c1: o carimbo FIM DA LENDA (cover_stamp fim_da_lenda) de tinta vermelha falhada, borda dupla, 2 gatinhos, torto. Desenhar POR CIMA da capa comic_world_cover na posição cover_pos (30,156) da capa (na metade de baixo, livre da etiqueta e do gato), só com night_final.won >= 1. O texto está na arte (é carimbo, em 2 linhas); comic_cover_stamp_text [ROT] serve de leitura/legenda. 110x52.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_cover_stamp_fim.png"
+	},
+	"comic_final": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10c1: a ÚLTIMA PÁGINA do álbum, 'A CIDADE DESENHOU', a 7 mãos, sem versão rara (fica sempre por último). 6 quadrinhos, cada um com um traço e um vulto diferente: o garoto do pão (lápis, o vulto ALTO), Seu Amadeu (caneta azul, BAIXINHO no balcão com o copo), o vendedor de espetinho (caneta vermelha, GORDO com o espetinho), Seu Tião (canetão, uma SOMBRA no muro com 2 olhos brancos), Dona Gilda (caneta roxa caprichada, com ORELHAS DE GATO e o rabo) e o Capivarão (traço grosso marrom torto e as marcas da luva: 'desenhei com a luva'). Último quadro, largo, da DONA NEIDE a lápis de cor, da janela dela: o campinho de MANHÃ CEDO, o sol atrás do morro, o CÍRCULO QUEIMADO na grama e 4 crianças jogando bola dentro dele como se fosse o círculo central; ninguém mais. As 7 assinaturas embaixo e o carimbo do Esconderijo. Nada revela quem é o vulto. Legenda [ROT comic_final_caption]. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, a assinatura e o carimbo do Esconderijo).",
+		"panels": 7,
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_final.png"
+	},
+	"comic_w4": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10c1: página 4 do álbum, do VISITANTE, 'O JOGO QUE NINGUÉM APITOU' (o GAROTO DO PÃO, a lápis, traço de criança). 1) os postes do morro apagando um por um, TUC TUC TUC!; 2) o disco desenhado como uma BOLA DE FUTEBOL GIGANTE de perninhas e o homenzinho de chapéu dando OI! com a mão virada; 3) o campinho com os 2 gols, o placar VULTO 1 x 0 DISCO, o vulto grandão (o herói dele) dando o POW!, o homem de chapéu no chão com a cara verde, a máscara voando (FWIP), o disco-bola indo embora e ele mesmo atrás do alambrado com o saco de pão (EU). Assinatura 'ASS: EU', canto dobrado, mancha de café. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, a assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w4.png"
+	},
+	"comic_w4_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			176,
+			232
+		],
+		"frames": 1,
+		"note": "Fase 10c1: VERSÃO RARA (desafio): a mesma página colorida a lápis de cor (céu azul, a bola branca, a lâmpada que sobrou amarela, gravata vermelha, grama verde, o círculo marrom, a cara verde, o placar verde com letra branca, o saco de pão), com ESTRELINHAS amarelas e o SELO DOURADO DO GATO. 176x232. Desenhar a 1x (ou 2x inteiro) no álbum; título, desenhista e legenda completos [ROT] a UI escreve fora da página (na página só o título à mão, a assinatura e o carimbo do Esconderijo).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/comic/comic_w4_rare.png"
+	},
+	"final_card_disco": {
+		"fps": 0.0,
+		"frame_size": [
+			300,
+			160
+		],
+		"frames": 1,
+		"label_rect": [
+			10,
+			10,
+			136,
+			30
+		],
+		"note": "Fase 10c1: CARTÃO CAPÍTULO FINAL do Esconderijo (card.art final_card_disco), 300x160 como o quadro da chave (ui_world_bracket): o QUADRO DE CORTIÇA com moldura de madeira, o recorte de jornal do BREJO, a polaroide do campinho de noite (luz verde e o disco, '???'), o DESENHO DO DISCO em caneta azul rodeado de vermelho, o bilhete amarelo do Capivarão com o gato, as tachinhas e o BARBANTE VERMELHO ligando tudo. A plaquinha creme em label_rect fica EM BRANCO: a UI escreve world_final_card (CAPÍTULO FINAL) e world_final_card_sub nela, texto escuro. Trancado (world_final_lock): a UI põe o cadeado de sempre por cima.",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "chave_mundial/final_card_disco.png"
+	},
+	"icon_style_world_disco": {
+		"fps": 0.0,
+		"frame_size": [
+			16,
+			16
+		],
+		"frames": 1,
+		"note": "Fase 10c1: estilo CALÇÃO DISCO (world_disco, shorts_color): calção VERDE-LIMO (a pele dele) com o cós e a faixa da lateral AMARELOS (o olho dele), com o carimbo do gato (como os outros estilos da noite). A opção em disciples.json só troca a cor do calção (gr2/gr3 com o claro amarelo): a faixa estampada NO LUTADOR seria camada nova do Artista de Personagens (não existe).",
+		"pivot": [
+			0,
+			0
+		],
+		"rel": "ui/icon_style_world_disco.png"
+	},
+	"mascara_solta": {
+		"anim": {
+			"caida": [
+				3
+			],
+			"gira": [
+				0,
+				1,
+				2
+			]
+		},
+		"fps": 12.0,
+		"frame_size": [
+			20,
+			20
+		],
+		"frames": 4,
+		"note": "Fase 10c1: a MÁSCARA SOLTA do Visitante (20x20, pivô no centro): a cara de borracha de gente (pele rosada, cabelo e sobrancelha pintados, olhos vazados, bigode de cabeça para baixo, sorriso pintado e bochechas). 0..2 = girando no ar (K2: arco de ~24 px em 0,95 s, laço a 12 qps); 3 = caída virada no chão, achatada, com a sombra (fica ao lado do corpo até o fim). Objeto próprio porque o arco passa do quadro 128x136. Se o Artista de Personagens entregar a máscara junto da folha dele, vale a dele (mesmo id, mesmo tamanho).",
+		"pivot": [
+			10,
+			10
+		],
+		"rel": "chave_mundial/brejo/mascara_solta.png"
+	},
+	"menu_item_placar_brejo": {
+		"fps": 0.0,
+		"frame_size": [
+			70,
+			50
+		],
+		"frames": 1,
+		"note": "Fase 10c1: marco do menu (camada placar_brejo da assets/sprites/menu/parede.json, A REGISTRAR pelo UI/UX; o requires aqui é sugestão: night_final.won >= 1). O PLACAR PINTADO do Brejo F.C. pendurado num prego por um arame em V: BREJO / 0 x 0, o ??? RISCADO em vermelho e um GATO desenhado de giz no lugar; sombra na parede. 70x50 em (536,278): no canto de baixo à direita, à direita do cartaz do Apagão e embaixo dos recortes do Vale e do vulto, 2 px de folga de tudo, fora da coluna dos botões.",
+		"parede_id": "placar_brejo",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			536,
+			278
+		],
+		"rel": "menu/menu_item_placar_brejo.png",
+		"requires": {
+			"black_cat_world_final_won": true
+		}
+	},
+	"trophy_final_bola": {
+		"fps": 0.0,
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"note": "Fase 10c1: troféu bola_brejo (LUGAR 3 da prateleira): a BOLA DE COURO VELHA do saco de bolas do Brejo, CHAMUSCADA embaixo, num tufo de grama com o ANEL QUEIMADO da luz do disco em volta, com a fumacinha, no pedestal de madeira com plaquinha. 44x30, pivô (22,29) = meio da base, como os outros troféus (no nicho 64x38 fica em (10,7)).",
+		"pivot": [
+			22,
+			29
+		],
+		"rel": "chave_mundial/trophy_final_bola.png"
+	},
+	"trophy_final_bola_rare": {
+		"fps": 0.0,
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"note": "Fase 10c1: troféu RARO (desafio VENÇA COM METADE DA VIDA): a mesma bola com o ANEL ACESO EM VERDE (halo pontilhado e brilhinhos verdes) e a plaquinha dourada. 44x30, pivô (22,29).",
+		"pivot": [
+			22,
+			29
+		],
+		"rel": "chave_mundial/trophy_final_bola_rare.png"
+	},
+	"ufo_cone": {
+		"anim": {
+			"alto": [
+				1
+			],
+			"baixo": [
+				0
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			448,
+			268
+		],
+		"frames": 2,
+		"note": "Fase 10c1: o CONE DE LUZ do disco até o círculo (448x268 em (96,84)), em pontilhado: é o _bg da arena clareado para o azul (só os pixels trocados, o resto transparente; sem alfa parcial). Quadro 0 = do disco BAIXO (low_pos: E5, E6, V2); quadro 1 = do disco NO ALTO (sky_pos: C2 da entrada curta e V1c). 1 quadro, liga e desliga seco (sem fade). Logo acima do _bg e do brejo_circulo, abaixo da ufo_escada, do disco, do público e dos lutadores (ele desce DENTRO da luz). Calculado sobre o arena_brejo_escura_bg.",
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			96,
+			84
+		],
+		"rel": "chave_mundial/brejo/ufo_cone.png"
+	},
+	"ufo_disco": {
+		"anim": {
+			"luzes": [
+				0,
+				1
+			]
+		},
+		"fps": 2.0,
+		"frame_size": [
+			176,
+			60
+		],
+		"frames": 2,
+		"hatch": [
+			0,
+			11
+		],
+		"low_pos": [
+			320,
+			122
+		],
+		"note": "Fase 10c1: O DISCO (176x60, pivô (88,34) = centro do casco): casco de aço rebitado com a faixa de luzinhas (amarelo/verde/azul correndo), cúpula de vidro com o reflexo e a sombra de alguém lá dentro, a antena, a boca de luz embaixo e o halo em pontinhos (só paleta). Na LUTA fica PARADO em sky_pos (320,76): o topo da cúpula em y 53 e o halo nunca entra na faixa do HUD (y<46). Luzinhas em laço [0,1] a 2 qps (pode cortar: o quadro 0 parado também serve). E4: desce de y -30 até low_pos (320,122) freando; E7 sobe de volta para sky_pos; V4 sai por cima. Fica por cima do _bg, do brejo_postes, do brejo_circulo, do ufo_cone e da ufo_escada, e ABAIXO do crowd_back. A boca de luz (onde nasce o cone e onde pendura a escadinha) fica em pivô + hatch (0,11).",
+		"pivot": [
+			88,
+			34
+		],
+		"rel": "chave_mundial/brejo/ufo_disco.png",
+		"sky_pos": [
+			320,
+			76
+		]
+	},
+	"ufo_escada": {
+		"anim": {
+			"meio": [
+				1
+			],
+			"no_chao": [
+				2
+			],
+			"recolhida": [
+				0
+			]
+		},
+		"fps": 0.0,
+		"frame_size": [
+			14,
+			172
+		],
+		"frames": 3,
+		"note": "Fase 10c1: a ESCADINHA do disco (14x172, pivô (7,0) = o topo, pendurado na boca de luz: posição do disco + hatch). 0 recolhida (só o toco), 1 no meio, 2 no chão: com o disco em low_pos o pé da escada bate em y 300 (o centro do círculo, onde ele toca o chão aos 2,75 s). E6: 0→1→2 (2 quadros, 'clank'); E7/V4: 2→1→0. Na V2 o disco desce ao lado dele: a escada serve em qualquer x (é reta).",
+		"pivot": [
+			7,
+			0
+		],
+		"rel": "chave_mundial/brejo/ufo_escada.png"
+	}
+}

@@ -1923,3 +1923,25 @@ Gerador: `tools/art/make_arte_fase9c1_aparelhos.gd` (headless de uma pasta tempo
 - `temple_notice_board_<hora>` (6 horas), sprite 68x88 (desenho 64x84), 2 quadros: 0 normal, 1 hover (contorno `y1`). Pivô nos pés (36,84); pés em (38,324) no canto da frente à esquerda; `sort_y` 324 (entra na ordem da gente); `click_rect` (4,242,64,84).
 - A noite é troca de cor na paleta, como o resto do terraço; o lampião acende em dawn, sunset e night e clareia o painel ao redor.
 - Gerador: `tools/art/make_arte_fase9c1_pecas.gd`; dados em `tools/art/fase9c1_pecas.json`.
+
+## 51. Fase 10c1 (O Visitante: o campinho do Brejo F.C., parado; as luzes contam o resultado)
+Gerador: `tools/art/make_arte_fase10c.gd` (headless de uma pasta temporária, `-- <repo> [--no-assets]`). Registro:
+`tools/art/fase10c_pecas.json` (29 peças, o UI/UX registra no manifest). Prancha: `mockups/fase10c_brejo_pecas.png`. Base: a cena B
+aprovada (`mockups/fase10b_cenas.png`).
+- **Clareza primeiro:** na luta o cenário é uma foto parada (só o povo de pijama mexe, como em toda arena). As luzes são recortes na
+  posição exata, só com o relógio parado: entrada (o bairro apaga em onda, os refletores acendem verdes, o disco desce e pinta o círculo) e
+  ida embora (os postes voltam do campo até a caixa-d'água; a última luz é a janela da Dona Neide). Derrota: nada volta.
+- **Estados:** `arena_brejo_*` = a luta (escura, círculo queimado; o disco é a peça `ufo_disco` em `sky_pos` 320,76, abaixo da faixa do
+  HUD); `arena_brejo_escura_bg` = igual sem o círculo (entrada E3..E5); `arena_brejo_acesa_*` = o bairro com luz, refletores apagados,
+  sem círculo e sem disco; `arena_brejo_vitoria_crowd_back` = o povo comemorando sem o verde. Mesmo contrato das arenas (HUD y 0..45 ink,
+  chão livre x 200..440, frente vazia em x 138..502).
+- **Luz sem alfa:** `brejo_postes` e `brejo_janela_neide` são recortes opacos do estado aceso; `brejo_refletores`, `brejo_circulo` e
+  `ufo_cone` são sobreposições só com cores da paleta (o cone é o próprio `_bg` clareado para o azul em pontilhado).
+- **Ordem (de baixo para cima):** _bg > brejo_postes > brejo_janela_neide > brejo_refletores > brejo_circulo > ufo_cone > ufo_escada >
+  ufo_disco > crowd_back > lutadores > mascara_solta > ropes_side > crowd_front.
+- **Prêmios:** troféu `trophy_final_bola` (bola de couro chamuscada no anel queimado; rara com o anel verde aceso), páginas `comic_w4`
+  (garoto do pão, a lápis: o disco como bola de futebol, VULTO 1 x 0 DISCO) e `comic_final` (7 mãos, 7 vultos diferentes, o campinho de
+  manhã com o círculo queimado), carimbo `comic_cover_stamp_fim` (em `cover_pos` da capa), cartão `final_card_disco` (cortiça 300x160),
+  marco do menu `menu_item_placar_brejo` (camada `placar_brejo`, a registrar no `parede.json`), `adv_borracha` 16/9, `icon_style_world_disco`.
+- **Placeholder / precisa de pixel artist:** o disco de perto, o povo de pijama com rosto e gesto, os 7 traços da última página feitos à
+  mão de verdade e a máscara girando (hoje é rotação por código).

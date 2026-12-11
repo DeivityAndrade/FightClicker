@@ -12,6 +12,7 @@ const X0 := 164.0
 const X1 := 476.0
 const ATRIBUTOS := ["strength", "agility", "endurance"]
 const ALTURA := 290.0
+const ALTURA_EXTRA_FINAL := 14.0  # 10c1: o Visitante tem a nota "PRÉVIA DE 500 LUTAS SIMULADAS" embaixo das táticas
 const ALTURA_EXTRA_FASES := 32.0  # 10b: o chefe de 2 fases tem a linha "2 FASES / FASE 1 · FASE 2" e a da vida que continua
 
 var _dados: Dictionary = {}
@@ -33,7 +34,7 @@ var _t := 0.0
 
 func abrir_com(dados: Dictionary) -> void:
 	_dados = dados
-	_alt = ALTURA + (ALTURA_EXTRA_FASES if _dois_fases() else 0.0)
+	_alt = ALTURA + (ALTURA_EXTRA_FASES if _dois_fases() else 0.0) + (ALTURA_EXTRA_FINAL if _final() else 0.0)
 	_tatica = str(dados.get("tactic", ""))
 	_montar()
 	_escolher(_tatica, false)
@@ -52,6 +53,11 @@ func _mundo() -> bool:
 ## 10b: o chefe de 2 fases (o Cornélio): a prévia mostra 1 número (a luta inteira) e as linhas das fases.
 func _dois_fases() -> bool:
 	return _mundo() and int(_dados.get("phases", 1)) == 2
+
+
+## 10c1: o capítulo final (O Visitante): título CAPÍTULO FINAL e a nota das 500 lutas simuladas (a prévia dele é a mais fina da chave).
+func _final() -> bool:
+	return _mundo() and bool(_dados.get("final", false))
 
 
 ## 8b3: o id do lutador da noite (`fighter` no Ringue e na chave mundial, `bandit` na briga).
@@ -99,6 +105,9 @@ func _montar() -> void:
 	elif _mundo():
 		titulo = UiTema.txt("world_name", "CHAVE MUNDIAL")
 		var passo_w := str(_dados.get("steps_text", ""))
+		if _final():
+			titulo = UiTema.txt("world_final_card", "CAPÍTULO FINAL")
+			passo_w = ""
 		if passo_w != "":
 			titulo += "  -  " + passo_w
 	faixa_titulo("neutral", Rect2(154, topo + 2.0, 332, 16), titulo)
@@ -136,7 +145,10 @@ func _montar() -> void:
 	if (_ringue() or _mundo()) and not _conhecido(_rid()):
 		apelido = _anonimo_ringue(apelido)
 		if _mundo() and UiTema.largura(apelido.to_upper()) > 94.0:  # bate no selo VS: cai para a versão curta
-			apelido = UiTema.txt("world_short_%s_anon" % ("w1" if _rid() == "night_w1" else ("w3" if _rid() == "night_w3" else "w2")), apelido)
+			if _final():  # 10c1: "O HOMEM DA FANTASIA" (a versão curta já existe no HUD)
+				apelido = UiTema.txt("world_short_final_anon", apelido)
+			else:
+				apelido = UiTema.txt("world_short_%s_anon" % ("w1" if _rid() == "night_w1" else ("w3" if _rid() == "night_w3" else "w2")), apelido)
 	elif not _conhecido(_rid()):
 		apelido = UiTema.txt("alley_%s_anon" % str(_dados.get("bandit", "")), apelido)  # 2a1 B2: sem nome até a 1ª vitória
 		if UiTema.largura(apelido.to_upper()) > 94.0:  # "O LADRÃO DO ESTEPE" (101 px) bate no selo VS: cai para a versão curta do HUD
@@ -184,6 +196,11 @@ func _montar() -> void:
 	y += 22.0 + 2.0 + 13.0 + 2.0
 	_dica = UiTema.rotulo(painel, "", UiTema.G3, X0, y, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
 	y += 16.0
+	if _final():
+		var nota := UiTema.txt("world_final_preview_n", "PRÉVIA DE {n} LUTAS SIMULADAS", {"n": int(_dados.get("preview_n", 500))}).to_upper()
+		var ln := UiTema.rotulo(painel, nota, UiTema.G2, X0, y - 2.0, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
+		UiTema.alinhar(ln, "center_h")
+		y += ALTURA_EXTRA_FINAL
 
 	# --- Desafio: a chance por tática (ou FEITO / PERDIDO) e o que pede ---
 	divisor(X0, y, X1 - X0)

@@ -906,6 +906,174 @@
 					"_doc_calibre": "Fase 1 Magno 35T (RAPIDO 0,3/0,5/0,2), fase 2 Cornelio 46,5T (FORTE 0,38/0,28/0,34), vida continua, heal 0. No ponto de calibre (vetor do Bento x30 = ~50T, templo avancado): TOTAL 31-40% (mediana 38%), fase 1 100%, vida ao fim da fase 1 65-85%; 1 pista 41-80%, 2 pistas 52-96%; desafio 2-6%. Com plano B (base 0,6): 34-94%. x25 (~42T) 0-18%; x35 (~59T) 89-98%. Leitura por jeito igualada para o total ficar 31-40% nas 6."
 				}
 			],
+			"final": {
+				"_doc": "Fase 10c1 (docs/fases/fase10c1-design.md). CAPITULO FINAL da lenda: O VISITANTE, o ET que desce do disco numa fantasia de borracha de gente. 1 luta de 1 fase, no cartao proprio do Esconderijo (nao e um 4o degrau da chave). Mesma noite da chave mundial (aproximacao de 1 ocorrencia + luta no motor, previa honesta de 500 sementes, relogio parado, _rng_ronda, atributos crus, gravacao unica no LUTAR). So no complexo e no templo (as locations da chave). Perder so gasta o capuz, marca REVANCHE e da 1 pista do Capivarao (clues.max). Premios so visuais (ficha, 2 paginas do album, carimbo na capa, trofeu lugar 3, titulo, marco do menu, estilo do desafio). A arte do Gato Preto (10c2) sai DERIVADA de won >= 1.",
+				"id": "final",
+				"hidden": false,
+				"_doc_hidden": "Com hidden true o jogo de hoje IGNORA o bloco inteiro (nem cartao '???': este bloco e novo e fica fora de fighters). Ao ligar (Programador): hidden false.",
+				"card": {
+					"title": "world_final_card",
+					"subtitle": "world_final_card_sub",
+					"art": "final_card_disco"
+				},
+				"requires": {
+					"won": "night_w3",
+					"after_campaigns": 1
+				},
+				"_doc_requires": "As duas juntas, alem do que a chave ja pede (world_belts_min, ringue_won, legend_min 150): o Cornelio vencido (permanent.black_cat.world.night_w3.won >= 1) E after_campaigns campanhas depois da 1a vitoria dele (campanha atual >= night_w3.first_win_campaign + after_campaigns: 'o disco leva uma campanha para chegar'). Sem lenda nova: depois do Cornelio a lenda cresce +0 a +8 por campanha, entao um legend_min acima do de hoje seria espera sem fim ou nada. Falta mostrada UMA por vez: won (cartao nao aparece), after_campaigns (cartao trancado world_final_lock).",
+				"comic_pages": [
+					{
+						"id": "comic_w4",
+						"fighter": "night_final",
+						"image": "comic_w4",
+						"image_rare": "comic_w4_rare",
+						"title": "comic_w4_title",
+						"artist": "comic_w4_artist",
+						"caption": "comic_w4_caption"
+					},
+					{
+						"id": "comic_final",
+						"fighter": "night_final",
+						"image": "comic_final",
+						"title": "comic_final_title",
+						"artist": "comic_final_artist",
+						"caption": "comic_final_caption",
+						"panels": 7
+					}
+				],
+				"_doc_comic": "As 2 ultimas paginas do album (o mesmo comic.pages da chave, lidas daqui depois das 3 de la). comic_w4 ('O JOGO QUE NINGUEM APITOU', do garoto do pao) tem versao rara (desafio). comic_final ('A CIDADE DESENHOU') aparece junto na 1a vitoria, nao tem rara, e e a ultima pagina do album: 7 quadros por 7 maos (6 testemunhas + o Capivarao). Com o Visitante vencido a capa ganha o carimbo cover_stamp (FIM DA LENDA).",
+				"cover_stamp": {
+					"id": "fim_da_lenda",
+					"image": "comic_cover_stamp_fim",
+					"text": "comic_cover_stamp_text"
+				},
+				"capivarao_lines": {
+					"unlock": "capi_final_unlock",
+					"seen": "capi_final_seen",
+					"win": "capi_final_win",
+					"loss": "capi_final_loss",
+					"album_end": "capi_album_end",
+					"where": "capi_final_where"
+				},
+				"art_prize": {
+					"id": "gato_preto",
+					"from": "10c2",
+					"notice": "night_final_art_notice"
+				},
+				"_doc_art_prize": "So documentacao nesta fase: a arte do Gato Preto (10c2) e DERIVADA de night_final.won >= 1 (nada gravado a parte). Quando a 10c2 entrar, quem ja venceu ganha na hora e ve 1 vez o aviso notice. Na 10c1 nada disso aparece.",
+				"fighter": {
+					"id": "night_final",
+					"approach": {
+						"id": "world_final",
+						"name": "world_occ_final",
+						"spot": "world_spot_final",
+						"gap_min": 1.1,
+						"gap_max": 1.7,
+						"warn_s": 0.45,
+						"look_s": 1.8,
+						"fake_warn": 0.35
+					},
+					"name": "night_final_name",
+					"nickname": "night_final_nick",
+					"anon": "night_final_anon",
+					"profile": "RESISTENTE",
+					"preview_samples": 500,
+					"strength": 27200000000000.0,
+					"agility": 23800000000000.0,
+					"endurance": 34000000000000.0,
+					"passive": {
+						"id": "adv_borracha",
+						"_doc": "BORRACHA: a fantasia de gente e de borracha grossa. Feita SO com pecas que o motor ja tem (8a1): (1) guard {rounds 1, taken_mult}: no 1o round (t < round_length) todo golpe seu que acerta nele sai x taken_mult (numero cinza, BOING!; a guarda do Nonato); do 2o round em diante o numero volta a branco. (2) locks: o acabamento dos 3 jeitos de AGARRAR escorrega a luta inteira (sub/td/clinch; opp_block = ESCORREGOU!). fast_hands e counter_punch tem so damage_mult (calibre, sem sinal: nao gera opp_block); shin nao tem entrada. Plano B: jeito travado -> a 2a arte entra se for melhor (regra 9a). Nenhum sorteio novo, nenhum laco novo.",
+						"guard": {
+							"rounds": 1,
+							"taken_mult": 0.5
+						},
+						"locks": {
+							"fast_hands": {
+								"damage_mult": 0.9
+							},
+							"counter_punch": {
+								"damage_mult": 0.8
+							},
+							"submission": {
+								"sub_base": 0.8,
+								"sub_cap": 0.8
+							},
+							"top_control": {
+								"td_base": 0.35,
+								"td_cap": 0.35
+							},
+							"thai_clinch": {
+								"clinch_base": 0.5,
+								"clinch_cap": 0.5
+							}
+						}
+					},
+					"challenge": {
+						"type": "clean_win",
+						"min_life": 0.5,
+						"text": "world_ch_final",
+						"_doc": "VENCA COM METADE DA VIDA (50%): o clean_win de sempre (pct_player >= min_life). Nao fala da mascara (ela sempre cai no K.O.: storyboard 8.2)."
+					},
+					"clue": {
+						"agility_cut": 0.1,
+						"_doc": "Pistas do Capivarao (ate clues.max 2), so a noite: a conta de sempre da chave (com_pistas): guarda taken_mult + clues.guard_add, cada campo _base/_cap da trava + clues.lock_add (teto 1; damage_mult nao muda) e a agilidade x (1 - agility_cut x pistas). Pista 1 'o ziper dele e igual ao meu' (a borracha cede), pista 2 'ele molha a fantasia pra nao esquentar' (escorrega menos). Previa honesta."
+					},
+					"clue_lines": [
+						"night_final_clue",
+						"night_final_clue_1",
+						"night_final_clue_2"
+					],
+					"dossier": {
+						"portrait": "night_final_portrait",
+						"rap_sheet": "night_final_rap",
+						"headline": "night_final_headline",
+						"witness": "night_final_witness"
+					},
+					"clipping": "night_final_clipping",
+					"entrance_banner": "night_final_entrance",
+					"moment": {
+						"id": "ufo",
+						"when": "entrance",
+						"ufo_s": 4.0,
+						"ufo_s_short": 1.5,
+						"exit_s": 3.8,
+						"exit_s_short": 1.3,
+						"banner_at_end": true,
+						"_doc": "O BAIRRO APAGA (storyboard 10c1 secao 2 e 4; so tela, relogio parado). Entrada: os 6 postes apagam em onda, os refletores velhos acendem verdes, o disco desce, a luz pinta o circulo, ele desce a escadinha e acena com a mao errada; o letreiro do nome entra NO FIM (banner_at_end); depois o 1o ROUND/LUTEM! de sempre. ufo_s na 1a vez (_bandido_conhecido falso), ufo_s_short depois; pulavel apos 0,4 s. Saida (so na vitoria do vulto, depois do K.O. padrao): ele senta, poe a mascara torta, sobe a escadinha, o disco sobe e os postes reacendem na ordem contraria (a ultima luz e a janela da Dona Neide). exit_s na 1a vitoria, exit_s_short depois (won >= 1). Derrota do vulto: o bairro continua apagado. Nao muda evento, sorteio, dano nem chance. O cenario NAO anda durante a luta."
+					},
+					"signal": {
+						"bounce_text": "world_boing",
+						"slip_text": "world_escorregou",
+						"bounce_text_every": 3,
+						"gap_s": 1.2,
+						"mask_slip": "first_hit",
+						"_doc": "So tela (o resultado ja esta decidido). bounce: acerto seu com guard true (1o round) = numero cinza + quadro boing; o texto BOING! sai no 1o e depois 1 a cada bounce_text_every acertos que quicam. slip: opp_block (a trava de agarrar mudou o acerto) = ESCORREGOU!. No maximo 2 tipos de aviso por luta e 1 por vez, com gap_s entre avisos; se cairem juntos, ESCORREGOU! ganha. mask_slip first_hit: no 1o acerto que quica a mascara escorrega e mostra a pele verde (so imagem, sem texto), 1 vez por luta; ela so cai de vez no K.O. Se a luta acabar antes de qualquer acerto que quique, o K.O. mostra o quadro boing no impacto."
+					},
+					"lines": {
+						"win": "night_final_line_win",
+						"lose": "night_final_line_lose",
+						"_doc": "Convencao do Cornelio: win = o VULTO venceu (ele senta, poe a mascara torta: vou contar la em cima.); lose = o vulto perdeu (ele acena com a mao errada: saudacoes, terraqueo comum como eu.). Balao com o timbre visitor (storyboard secao 6)."
+					},
+					"arena": "arena_brejo",
+					"style": {
+						"id": "world_disco",
+						"field": "shorts_color",
+						"option": "world_disco"
+					},
+					"trophy": {
+						"id": "bola_brejo",
+						"slot": 3,
+						"sprite": "trophy_final_bola",
+						"sprite_rare": "trophy_final_bola_rare",
+						"name": "trophy_final_name",
+						"name_rare": "trophy_final_rare_name"
+					},
+					"press_title": "press_title_final",
+					"menu_layer": "placar_brejo",
+					"_doc_calibre": "Visitante 27,2T/23,8T/34T (soma 85T = 1,83x o Cornelio; RESISTENTE 0,32/0,28/0,40: a borracha). Ponto de calibre: vetor do Bento x50 (~84T; ~p86 das noites do templo). Melhor tatica, 500 sementes, 0 pistas: 34-46% (mediana 39%). 1 pista 48-69% (62%); 2 pistas 63-88% (75%). x46 (~78T) 8-26%; x55 (~93T) 72-82%; x60 (~101T) 92-99%. Desafio (50% da vida): 2-8% a x50, 9-21% a x55. Previa de 500 honesta: -2,6 a +2,5 pontos em 1.000 lutas. Toda luta: >= 1 acerto que quica antes do K.O. 99-100% (x50) e 97-100% (x100). Plano B: so a 2a arte Muay Thai para o Boxe (damage_mult travado) entra: +8 a +18; nos jeitos de agarrar nunca e melhor (0)."
+				}
+			},
 			"capivarao": {
 				"_doc": "Aliado (P3): busto no Esconderijo, falas fixas [ROT] (fase10a-propostas.md Parte 3). Nao luta, nao da poder.",
 				"bust": "capivarao_bust",

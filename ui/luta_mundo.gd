@@ -62,12 +62,20 @@ var _lua_ceu: AnimSprite  # a lua de verdade no céu
 var _carta_no: Node2D
 var _carta_ate := -10.0
 var _t_pos := Vector2.ZERO
+# 10c1: o capítulo final (O Visitante): arena do Brejo parada, entrada do disco, BOING!/ESCORREGOU!, K.O. com a máscara e a ida embora (ui/luta_visitante.gd)
+var _vis: LutaVisitante
 
 
 func _init(tela) -> void:
 	t = tela
 	lutador = str(tela.luta.get("fighter", ""))
 	momento = tela.luta.get("moment", {}) if tela.luta.get("moment", {}) is Dictionary else {}
+	_vis = LutaVisitante.new(tela, self) if bool(tela.luta.get("final", false)) else null
+
+
+## 10c1: o Visitante desta luta (null nas outras).
+func visitante() -> LutaVisitante:
+	return _vis
 
 
 static func e_da_chave(luta: Dictionary) -> bool:
@@ -113,6 +121,9 @@ static func dados_da_fase1(o: Dictionary) -> Dictionary:
 # ---------------------------------------------------------------- arena
 ## Depois que a tela montou as camadas da arena: o coelho (só no Magno) e as lampadinhas em laço.
 func montar() -> void:
+	if _vis != null:
+		_vis.montar()  # 10c1
+		return
 	var lay: Dictionary = UiTema.manifest().get("fight_layout", {}).get("arenas", {}).get(ARENA, {})
 	var seat: Dictionary = lay.get("coelho_seat", {})
 	_coelho = null  # a tela refez a cena: os nós antigos já se foram
@@ -182,6 +193,8 @@ func camadas(prefixo: String, parado: bool = false) -> void:
 # ---------------------------------------------------------------- entrada
 ## O letreiro de entrada com a folha `entrance` no lugar dele. Nonato: o ginásio acende uma lâmpada por vez. `true` = a tela fica em "mundo".
 func entrada(dados: Dictionary) -> bool:
+	if _vis != null:
+		return _vis.entrada(dados)  # 10c1: O BAIRRO APAGA
 	if TelaLuta.pular_entrada or str(dados.get("entrance_banner", "")) == "" or float(dados.get("entrance_s", 0.0)) <= 0.0:
 		return false
 	t._pre = "mundo"
@@ -233,6 +246,9 @@ func entrada(dados: Dictionary) -> bool:
 
 
 func passo(delta: float) -> void:
+	if _vis != null:
+		_vis.passo(delta)
+		return
 	t._pre_t += delta
 	var tt: float = t._pre_t
 	match _modo:
@@ -281,6 +297,9 @@ func passo(delta: float) -> void:
 func terminar() -> void:
 	if t._pre != "mundo":
 		return
+	if _vis != null:
+		_vis.terminar()
+		return
 	match _modo:
 		"virada":
 			_virada_fim()
@@ -321,6 +340,8 @@ func terminar() -> void:
 ## `trick_every` ataques (truque de ritmo), toda esquiva dele e toda vez que a trava segura um golpe. A cartola treme `tell_s` antes de cada um
 ## (se cai antes de 1 s, o tremor começa já no começo da luta). Truque de ritmo a menos de 1,2 s de outro sumiço é pulado.
 func agendar() -> void:
+	if _vis != null:
+		return  # 10c1: nada agendado: BOING!/ESCORREGOU! e a máscara saem dos eventos (`quica`)
 	if chefe and fase == 2:
 		_agendar_ja_vi()
 		return
@@ -437,6 +458,8 @@ func _lencol_comeca(dur: float, na_entrada: bool = false) -> void:
 # ---------------------------------------------------------------- sinais (ícone + texto)
 ## SUMIU! / ATRAVESSOU / O BRILHO APAGOU: o ícone da passiva sobe junto com o texto sobre a cabeça dele. `true` = tratado aqui.
 func sinal(chave: String) -> bool:
+	if _vis != null:
+		return _vis.sinal(chave)
 	var pass_id := str(t._opp_pass.get("id", ""))
 	if pass_id == "adv_ja_vi":  # 10b: o acerto que a leitura segurou: a carta erguida e JÁ VI!
 		if chave == "block":
@@ -632,6 +655,8 @@ func _carta_pop(tipo: String, riscado: bool, centro: Vector2, dur: float, de_cos
 # ---------------------------------------------------------------- o fim de cada fase
 ## A tela chama quando a luta (e a fala de depois) acabou. `true` = o chefe tomou a vez (virada, carta ou o fim dele) e chama `_finalizar` depois.
 func fim_da_luta() -> bool:
+	if _vis != null:
+		return _vis.fim_da_luta()  # 10c1: o K.O. primeiro e sozinho; depois ele vai embora (ou acena, se o jogador perdeu)
 	if not chefe or _fim_feito:
 		return false
 	_fim_feito = true

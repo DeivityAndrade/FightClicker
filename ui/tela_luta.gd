@@ -474,6 +474,11 @@ func _montar_letreiros_2() -> void:
 
 ## Nome do ícone 9x9 da passiva dele (aberta = a chapa aberta do Blindado depois dos 5,33 s).
 ## 8b4: o adversário tem a guarda do 1º round (o Blindado; o Açougueiro soma essa guarda com as travas do Campeão).
+## 10c1: a luta é a do Visitante (a BORRACHA: nada de guarda fechada, faísca de aço nem sinal da guarda).
+func _borracha() -> bool:
+	return _mn != null and _mn.visitante() != null
+
+
 func _guarda_do_adv() -> bool:
 	return str(_opp_pass.get("id", "")) in ["adv_blindado", "adv_acougueiro", "adv_legend_read", "adv_brilho"]
 
@@ -769,6 +774,11 @@ func _dados_bandido() -> Dictionary:
 		var p1: Dictionary = luta.get("opp_phase1", {})
 		return {"name": str(p1.get("nickname", p1.get("name", "???"))), "profile": str(p1.get("profile", ""))}
 	if _mundo_noite:  # 10a: apelido depois de vencer; antes, o anônimo (O HOMEM DA CARTOLA / O VELHO DE LUVA DE TIRA)
+		if bool(luta.get("final", false)):  # 10c1 (B3 do QA): o Visitante está fora de `fighters`; vem de chave_mundial_alvo
+			var alvo: Dictionary = GameState.chave_mundial_alvo(str(luta.get("fighter", "")))
+			if not alvo.is_empty():
+				var nome_f := UiTema.txt(str(alvo.get("nickname", "")), "???") if _bandido_conhecido() else UiTema.txt(str(alvo.get("anon", "")), UiTema.txt(str(alvo.get("nickname", "")), "???"))
+				return {"name": nome_f, "profile": str(alvo.get("profile", ""))}
 		for b in (GameState.ronda_cfg.noites.get("world", {}).get("fighters", []) as Array):
 			if str(b.id) == str(luta.get("fighter", "")) and not bool(b.get("hidden", false)):
 				var nome_w := UiTema.txt(str(b.nickname), "???") if _bandido_conhecido() else UiTema.txt(str(b.anon), UiTema.txt(str(b.nickname), "???"))
@@ -1140,11 +1150,16 @@ func _agendar_tudo() -> void:
 		_cue(t_end + 0.35, func() -> void:
 			if not (lencol_pontos and vencedor == 0):
 				_comemorar(vencedor)
-			if _alley and vencedor == 0:
+			var vis_pontos := _borracha() and vencedor == 0
+			if vis_pontos:
+				_mn.visitante().pontos()  # 10c1 (B2): ele não foge nem fica em guarda: cansa, a máscara escorrega e o letreiro é o dele
+			elif _alley and vencedor == 0:
 				_fuga_tonta(1)  # o bandido perdeu por pontos: SAIU TONTO E FUGIU
 			else:
 				_estado(1 - vencedor, "tired")
-			if _alley:
+			if vis_pontos:
+				pass
+			elif _alley:
 				_texto_banner(str(luta.get("points_banner", "")) if bool(res.win) else str(luta.get("lose_line", "")), UiTema.Y2, 2)
 			else:
 				_texto_sub(UiTema.txt("fight_points", "POR PONTOS"), UiTema.CREAM)
@@ -1451,6 +1466,10 @@ func _agendar_evento(e: Dictionary) -> void:
 ## 8a1: a reação dele quando a passiva dele agiu: guarda fechada do James = block; golpe que a trava segurou (AGUENTOU!/NÃO CAIU/ESCAPOU!)
 ## = a pose de assinatura; Bigorna: o embalo do jogador chega a 5 = sacode a cabeça e bate no queixo (só visual).
 func _reacao_passiva_adv(e: Dictionary, reacao: String) -> String:
+	if _borracha():  # 10c1: o acerto que quicou ou escorregou é o quadro boing (a barriga faz onda), nunca a guarda fechada
+		var r := _mn.visitante().reacao(e, reacao)
+		if r != "":
+			return r
 	if bool(e.get("guard", false)) and _existe_anim(1, "block"):
 		return "block"
 	if bool(e.get("opp_block", false)) and _existe_anim(1, "signature"):
@@ -1670,7 +1689,7 @@ func _acertou(e: Dictionary) -> void:
 		var sb := UiTema.sprite(_nome(alvo, "block"))
 		var mao := _vetor((sb.get("hands", [{"hand_front": [10, -67]}]) as Array)[1].get("hand_front", [10, -67]))
 		_tocar_fx("fx_block", (_l[alvo].base as Vector2) + mao, alvo == 1)
-	elif guarda and _fx.has("fx_guard_clink") and not (str(e.get("phase", "standing")) == "ground" and _pose_chao_ok()):
+	elif guarda and not _borracha() and _fx.has("fx_guard_clink") and not (str(e.get("phase", "standing")) == "ground" and _pose_chao_ok()):
 		_tocar_fx("fx_guard_clink", contato, quem == 1)  # o golpe bate na guarda: faísca de aço no lugar do impacto
 		if tipo == "crit":
 			_tocar_fx("fx_fight_crit", contato, quem == 1)
@@ -1684,6 +1703,8 @@ func _acertou(e: Dictionary) -> void:
 	if quem == 1 and _fx_choque != null and str(e.get("anim_usada", "")) in ["heavy", "ground_punch"] and not bloqueado:
 		_choque(contato)  # 2a2: o choque do Apagão no ponto do golpe forte
 
+	if alvo == 1 and _borracha():
+		_mn.visitante().quica(e)  # 10c1: BOING! / ESCORREGOU! (1 aviso por vez) e a máscara que escorrega
 	_hud_embalo(int(e.get("streak", 0)))
 	_hud_passiva2(e)
 	if _passiva == "shin":
@@ -1714,9 +1735,9 @@ func _acertou(e: Dictionary) -> void:
 		_combo = 0
 
 	# Som, tremida, flash, lâmpada e torcida: mais forte conforme o golpe.
-	if bloqueado or guarda:
+	if bloqueado or (guarda and not _borracha()):
 		sfx.bloqueio()
-	sfx.golpe_luta(forte, bloqueado or guarda)
+	sfx.golpe_luta(forte, bloqueado or (guarda and not _borracha()))
 	if alvo == 1 and bool(e.get("opp_block", false)):
 		_tremer(1, 0.1)
 	if tipo == "crit":
@@ -1736,7 +1757,11 @@ func _acertou(e: Dictionary) -> void:
 	elif ko and not finalizou:
 		_tremer(2, 0.2)
 	if ko and not finalizou:
-		_congelar(1.1, 0.3)  # K.O. em câmera lenta
+		if alvo == 1 and _borracha():
+			_mn.visitante().marcar_ko()  # 10c1 (B5): o relógio real do impacto; a câmera lenta é mais curta para os tempos do storyboard valerem
+			_congelar(0.45, 0.3)
+		else:
+			_congelar(1.1, 0.3)  # K.O. em câmera lenta
 
 
 ## 2a2: arco elétrico do golpe forte do Apagão (já virado para a esquerda, pivô no ponto do contato), ~0,15 s.
@@ -2093,6 +2118,8 @@ func _cair(i: int) -> void:
 	spr.tocar(seq, fps, false)
 	_ajustar_sombra(i)
 	l["suor"].visible = false
+	if i == 1 and _borracha():
+		_mn.visitante().cair(_ko_nome)  # 10c1: a máscara se solta e voa
 
 
 # Quadro 3 do ko = o corpo bate no chão: poeira, tremida, letreiro K.O., estrelinhas e torcida.
@@ -2107,6 +2134,8 @@ func _chao(i: int) -> void:
 	_lampada.tocar([1, 0, 1, 0], 8.0)
 	_publico_cheer(true)
 	_banner_ko_mostrar(str(luta.result.get("finish", "")))
+	if _borracha():
+		_mn.visitante().chao(i)  # 10c1: VITÓRIA embaixo do APAGOU!
 	var est: AnimSprite = l["estrelas"]
 	var ko_cab := _vetor(UiTema.manifest().get("fight_layout", {}).get("ko_head_point", [-36, -12]))
 	if frente:
