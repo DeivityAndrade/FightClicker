@@ -151,7 +151,7 @@ func _set_postes(f: int, neide_junto: bool = true) -> void:
 	_postes.visible = true
 	_postes.parar(f)
 	if f >= 0 and f <= 6:
-		t.sfx.por_id("metal_bump", 0.3 + 0.05 * float(f))  # o "tuc" do relé de cada poste
+		t.sfx.por_id("relay_tuc", 0.5 + 0.06 * float(f))  # o "tuc" do relé de cada poste
 	if neide_junto:  # na entrada a janela da Dona Neide apaga com o último poste; na ida embora ela é a última a acender
 		_neide.visible = true
 		_neide.parar(0 if f >= 6 else 2)
@@ -174,7 +174,7 @@ func _set_circ(q: int) -> void:  # -1 | 0..2 pintando | 3 queimado
 	if q >= 0:
 		_circ.parar(q)
 	if q == 0:
-		t.sfx.por_id("whoosh", 0.6)
+		t.sfx.por_id("ufo_beam", 0.6)
 
 
 func _set_cone(q: int) -> void:  # -1 | 0 baixo | 1 alto
@@ -186,13 +186,14 @@ func _set_cone(q: int) -> void:  # -1 | 0 baixo | 1 alto
 
 
 func _set_escada(q: int) -> void:  # -1 | 0 recolhida | 1 meio | 2 no chão
+	var antes: Variant = _ult.get("escada", -1)
 	if not _muda("escada", q):
 		return
 	_escada.visible = q >= 0
 	if q >= 0:
 		_escada.parar(q)
-	if q == 1 or q == 2:
-		t.sfx.por_id("metal_bump", 0.5)
+	if q == 2 or (q == 1 and antes == 2):  # 1 clank ao pousar no chão e 1 ao começar a recolher (não no meio da descida)
+		t.sfx.por_id("ladder_clank", 0.5)
 
 
 func _disco_em(p: Vector2) -> void:
@@ -301,7 +302,7 @@ func _banner_do_nome() -> void:
 	t._texto_banner(linhas[0], UiTema.Y2, 2)
 	if linhas.size() > 1:
 		t._texto_sub(linhas[1], UiTema.CREAM)
-	t.sfx.por_id("ring_clink", 0.8)  # 1 batida de prato
+	t.sfx.por_id("cymbal_short", 0.8)  # 1 batida de prato
 
 
 func _entrada_longa(tt: float) -> void:
@@ -317,7 +318,7 @@ func _entrada_longa(tt: float) -> void:
 			var u := _suave((tt - 1.25) / 0.7)
 			_disco_em(Vector2(_sky().x, lerpf(-30.0, _low().y, u)))
 			if _muda("hum", 1):
-				t.sfx.por_id("lamp_hum", 0.7)
+				t.sfx.por_id("ufo_hum", 0.7)
 		else:
 			var u2 := clampf((tt - 2.85) / 0.4, 0.0, 1.0)
 			_disco_em(Vector2(_sky().x, lerpf(_low().y, _sky().y, u2 * u2 * (3.0 - 2.0 * u2))))
@@ -353,14 +354,14 @@ func _entrada_longa(tt: float) -> void:
 			_pose("desce", 0)
 		if tt >= 2.5 and _muda("desce_q", 1):
 			_corpo().parar(1)
-			t.sfx.por_id("step_1", 0.5)  # squik
+			t.sfx.por_id("rubber_step", 0.5)  # squik
 	elif tt < 2.85:
 		(t._l[1].sombra as Sprite2D).visible = true
 		var u4 := (tt - 2.68) / 0.17
 		_corpo_em(Vector2(lerpf(x0, _base.x, u4), CHAO_Y))
 		if _muda("pose", "andando"):
 			_pose("idle", -1, 6.0, true)
-			t.sfx.por_id("step_2", 0.5)
+			t.sfx.por_id("rubber_step", 0.45)
 	elif tt < 3.25:
 		_corpo_em(_base)
 		(t._l[1].sombra as Sprite2D).visible = true
@@ -399,7 +400,7 @@ func _entrada_curta(tt: float) -> void:
 		_corpo_em(Vector2(lerpf(_sky().x, _base.x, u), lerpf(CHAO_Y - 70.0, CHAO_Y, u)))
 		if _muda("pose", "desce"):
 			_pose("desce", 0)
-			t.sfx.por_id("step_1", 0.5)
+			t.sfx.por_id("rubber_step", 0.5)
 		if tt >= 0.9 and _muda("desce_q", 1):
 			_corpo().parar(1)
 	else:
@@ -479,7 +480,7 @@ func quica(e: Dictionary) -> void:
 	if bool(e.get("mask_slip", false)):
 		_mascara_escorrega()
 	if bool(e.get("bounce", false)):
-		t.sfx.por_id("tap_glove", 0.45)  # o quique
+		t.sfx.boing(str(e.get("sign", "")) == "bounce")  # o quique: BOING! (com o aviso de texto, mais alto)
 	var sinal := str(e.get("sign", ""))
 	var texto := str(e.get("sign_text", ""))
 	if sinal != "" and texto != "" and not bool(e.get("ko", false)):  # B4: no golpe do K.O. nenhum aviso cobre a queda
@@ -529,7 +530,7 @@ func _passo_mascara(id: int, pose: String) -> void:
 	_corpo().definir(t._nome(1, pose))
 	_corpo().parar(0)
 	if pose == "mascara":
-		t.sfx.por_id("whoosh", 0.4)  # mask_fwip
+		t.sfx.por_id("mask_fwip", 0.5)
 
 
 ## O corpo dele cai (K.O.): quando o quadro `mask_off_frame` chega, a máscara solta voa num arco de ~24 px para trás e cai virada no chão.
@@ -554,7 +555,7 @@ func _mascara_voa(de: Vector2) -> void:
 	_mascara.position = de
 	_mascara.visible = true
 	_mascara.tocar([0, 1, 2], 12.0, true)
-	t.sfx.por_id("whoosh", 0.5)  # o assobio da máscara
+	t.sfx.por_id("mask_fwip", 0.6)  # o assobio da máscara
 	var tw := _mascara.create_tween()
 	tw.tween_method(func(u: float) -> void:
 		_mascara.position = Vector2(roundf(lerpf(de.x, ate.x, u)), roundf(lerpf(de.y, ate.y, u * u) - sin(u * PI) * 14.0)), 0.0, 1.0, 0.7)
@@ -670,9 +671,11 @@ func _balao_fala(chave: String, onde: Vector2) -> void:
 		return
 	t._balao.modo_cena = true
 	t._balao.zona = TelaLuta.ZONA_CABECA_JOGADOR
+	t._balao.timbre_fala = "visitor"  # 10c1-sons: voz própria dele (não a do rival)
 	t._balao.nome_fala = str(t._dados_bandido().get("name", "???")).to_lower()  # B8: a mesma regra do HUD (apelido se conhecido, senão o anônimo)
 	_balao_aberto = t._balao.mostrar("final_" + chave, "rival", texto, onde, 46.0, [])
 	t._balao.nome_fala = ""
+	t._balao.timbre_fala = ""
 
 
 func _fechar_balao() -> void:
@@ -699,8 +702,8 @@ func _saida_longa(s: float) -> void:
 	if s >= 0.8:
 		_disco_em(Vector2(lerpf(_sky().x, x0, _suave((s - 0.8) / 0.4)), lerpf(_sky().y, _low().y, _suave((s - 0.8) / 0.4))) if s < 2.3 else _disco.position)
 		if _muda("hum", 1):
-			t.sfx.por_id("lamp_hum", 0.7)
-	if s >= 1.05:
+			t.sfx.por_id("ufo_hum", 0.7)
+	if s >= 1.05 and s < 2.2:  # B1: depois de 2.2 quem manda na escada é o recolher (V4), senão os dois brigam a cada quadro
 		_set_escada(1 if s < 1.15 else 2)
 	# V3 1,30-2,10: ele sobe a escadinha de costas e, no alto, acena com a mão errada
 	if s >= 1.3 and s < 1.9:
@@ -713,7 +716,7 @@ func _saida_longa(s: float) -> void:
 		_corpo_em(Vector2(px, lerpf(CHAO_Y, topo.y, u)))
 		if s >= 1.65 and _muda("sobe_q", 1):
 			_corpo().parar(1)
-			t.sfx.por_id("step_1", 0.5)
+			t.sfx.por_id("rubber_step", 0.5)
 	elif s >= 1.9 and s < 2.3:
 		if _muda("pose", "aceno"):
 			_pose("gravata_aceno", -1, 8.0, false)

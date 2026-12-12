@@ -66,6 +66,17 @@ func _initialize() -> void:
 	# Fase 8a1 (DEPOIS de todos os outros, pelo mesmo motivo): a voz do James Blindado (timbre "rival", 240 Hz base; serrilhada e nasal).
 	for k in vogais.size():
 		_salvar("voice_rival_%s" % vogais[k], _voz("rival", 240.0 * pow(2.0, passos[k] / 12.0)))
+	# Fase 10c1-sons (DEPOIS de todos os antigos: o ruído tem semente fixa). O Visitante e a passiva BORRACHA.
+	_salvar("boing", _boing())
+	for k in vogais.size():
+		_salvar("voice_visitor_%s" % vogais[k], _voz_visitante(vogais[k]))
+	_salvar("ufo_hum", _ufo_zumbindo())
+	_salvar("ufo_beam", _ufo_feixe())
+	_salvar("relay_tuc", _rele_tuc())
+	_salvar("ladder_clank", _escada_tilintando())
+	_salvar("rubber_step", _passo_de_borracha())
+	_salvar("mask_fwip", _mascara_fwip())
+	_salvar("cymbal_short", _prato_curto())
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -827,3 +838,171 @@ func _tubo_acendendo() -> PackedFloat32Array:
 		var zumbido := (sin(fase) + 0.5 * sin(fase * 2.0) + 0.25 * sin(fase * 3.0)) * 0.2 * smoothstep(0.1, 0.9, x)
 		s[i] = estalo * 0.7 + zumbido
 	return _normalizar(s, 0.6)
+
+
+# --- Fase 10c1-sons (DEPOIS de todos os antigos: ruído com semente fixa) ---
+
+# BOING da passiva BORRACHA (0,3 s): mola de borracha. Seno cujo tom balança (vibrato que morre) e cai um pouco.
+func _boing() -> PackedFloat32Array:
+	var dur := 0.3
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var f := 190.0 + 230.0 * exp(-t * 7.0) + 120.0 * exp(-t * 9.0) * sin(TAU * 24.0 * t)
+		fase += TAU * f / TAXA
+		var v := sin(fase) * 0.8 + sin(fase * 2.0) * 0.28 * exp(-t * 14.0) + sin(fase * 3.0) * 0.1 * exp(-t * 30.0)
+		var env := minf(t / 0.004, 1.0) * exp(-t * 10.0)
+		if t > dur - 0.02:
+			env *= maxf((dur - t) / 0.02, 0.0)
+		s[i] = v * env
+	return _normalizar(s, 0.8)
+
+
+# Voz do Visitante (storyboard 10c1 §6): mesma nota (300 Hz) em todas as vogais, onda quadrada fina (pulso 25%),
+# sem vibrato, ritmo certinho (a tela toca 12 blips/s). No fim, um "ressoar" de 15 ms meio tom acima (máscara de borracha).
+# A vogal só muda o abafamento (passa-baixa): u mais escura, i mais clara.
+func _voz_visitante(vogal: String) -> PackedFloat32Array:
+	var coef := {"u": 0.16, "o": 0.22, "a": 0.30, "e": 0.40, "i": 0.55}
+	var c: float = coef[vogal]
+	var corpo := 0.045
+	var eco := 0.015
+	var n := int((corpo + eco) * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var no_eco := t >= corpo
+		fase += TAU * (300.0 * (1.0594631 if no_eco else 1.0)) / TAXA
+		var ph := fmod(fase / TAU, 1.0)
+		var x := 1.0 if ph < 0.25 else -1.0
+		lp += (x - lp) * c
+		var env := minf(t / 0.002, 1.0)
+		if no_eco:
+			env *= 0.35 * (1.0 - (t - corpo) / eco)
+		else:
+			env *= exp(-t * 14.0) * 0.9 + 0.1
+		s[i] = lp * env
+	return _normalizar(s, 0.2)  # R1: a quadrada é muito mais forte que a serrilhada do rival; pico 0,2 dá o mesmo RMS (~0,12)
+
+
+# Zumbido do disco (0,7 s): grave com tremolo lento e um agudo que treme. Sobe de leve.
+func _ufo_zumbindo() -> PackedFloat32Array:
+	var dur := 0.7
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var f1 := 0.0
+	var f2 := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		f1 += TAU * (82.0 + 14.0 * x) / TAXA
+		f2 += TAU * (410.0 + 40.0 * x + 14.0 * sin(TAU * 7.0 * t)) / TAXA
+		var trem := 0.75 + 0.25 * sin(TAU * 9.0 * t)
+		var v := (sin(f1) + 0.4 * sin(f1 * 2.0)) * 0.6 * trem + sin(f2) * 0.22
+		s[i] = v * sin(PI * x) * 1.0
+	return _normalizar(s, 0.55)
+
+
+# Feixe de luz do disco (0,5 s): varredura que sobe com brilho "pipipi" e termina num zum.
+func _ufo_feixe() -> PackedFloat32Array:
+	var dur := 0.5
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var f2 := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		fase += TAU * (260.0 + 900.0 * x * x) / TAXA
+		f2 += TAU * (1300.0 + 1500.0 * x) / TAXA
+		var brilho := 0.5 + 0.5 * sin(TAU * 26.0 * t)
+		var v := sin(fase) * 0.6 + sin(f2) * 0.22 * brilho
+		s[i] = v * sin(PI * minf(x * 1.15, 1.0)) * (0.5 + 0.5 * x)
+	return _normalizar(s, 0.55)
+
+
+# O "tuc" do relé de cada poste (0,08 s): estalo seco com batida grave pequena.
+func _rele_tuc() -> PackedFloat32Array:
+	var n := int(0.08 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var alta := _rng.randf_range(-1.0, 1.0)
+		lp += (alta - lp) * 0.5
+		var v := sin(TAU * 520.0 * t) * exp(-t * 110.0) * 0.6 + sin(TAU * 140.0 * t) * exp(-t * 60.0) * 0.55 + (alta - lp) * exp(-t * 400.0) * 0.5
+		s[i] = tanh(v * 1.3)
+	return _normalizar(s, 0.7)
+
+
+# Escadinha de metal batendo (0,3 s): duas batidas com tilintar inarmônico.
+func _escada_tilintando() -> PackedFloat32Array:
+	var n := int(0.3 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	for i in n:
+		var t := float(i) / TAXA
+		var v := 0.0
+		for golpe in [[0.0, 1.0], [0.11, 0.6]]:
+			if t >= golpe[0]:
+				var te: float = t - golpe[0]
+				v += golpe[1] * (sin(TAU * 740.0 * te) * 0.5 + sin(TAU * 1180.0 * te) * 0.35 + sin(TAU * 1930.0 * te) * 0.2 + sin(TAU * 310.0 * te) * 0.3) * exp(-te * 22.0)
+		s[i] = v
+	return _normalizar(s, 0.6)
+
+
+# Passo de sola de borracha (0,1 s): "squik" curto que sobe.
+func _passo_de_borracha() -> PackedFloat32Array:
+	var n := int(0.1 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (800.0 + 900.0 * smoothstep(0.0, 0.08, t)) / TAXA
+		var v := sin(fase) * 0.6 + sin(fase * 2.0) * 0.2
+		s[i] = v * minf(t / 0.004, 1.0) * exp(-t * 28.0)
+	return _normalizar(s, 0.5)
+
+
+# A máscara escorregando (0,18 s): sopro de ruído que sobe e some, como borracha deslizando.
+func _mascara_fwip() -> PackedFloat32Array:
+	var dur := 0.18
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var b := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		a += (_rng.randf_range(-1.0, 1.0) - a) * (0.12 + 0.5 * x)
+		b += (a - b) * 0.4
+		s[i] = (a - b) * 2.4 * sin(PI * x) * (1.0 - 0.4 * x)
+	return _normalizar(s, 0.5)
+
+
+# Uma batida de prato (0,35 s): ruído agudo que morre mais devagar e dois tons metálicos.
+func _prato_curto() -> PackedFloat32Array:
+	var n := int(0.35 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var alta := _rng.randf_range(-1.0, 1.0)
+		lp += (alta - lp) * 0.6
+		var v := (alta - lp) * exp(-t * 16.0) * 0.8 + (sin(TAU * 3100.0 * t) * 0.15 + sin(TAU * 4700.0 * t) * 0.1) * exp(-t * 12.0)
+		var env := minf(t / 0.002, 1.0)
+		if t > 0.33:
+			env *= maxf((0.35 - t) / 0.02, 0.0)
+		s[i] = v * env
+	return _normalizar(s, 0.5)

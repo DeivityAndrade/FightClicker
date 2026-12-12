@@ -50,7 +50,7 @@ cabe no quadro dos vilões da noite (128x136, pivô 64,130), virado para a esque
 
 ## 2. A ENTRADA — "O BAIRRO APAGA" (relógio parado, pulável)
 
-### 2.1 Primeira vez (`_bandido_conhecido()` falso): **4,0 s**
+### 2.1 Primeira vez (na 1ª luta contra ele, vencida ou perdida): **4,0 s**
 
 | Quadro | Tempo | O que se vê | Som |
 |---|---|---|---|
@@ -61,7 +61,7 @@ cabe no quadro dos vilões da noite (128x136, pivô 64,130), virado para a esque
 | E5 | 1,95–2,25 | **a luz de baixo liga** (cone de dither, 1 quadro) e **pinta o círculo** na grama de dentro para fora em 3 quadros (0,1 s cada). O círculo fica queimado | "fuuum" curto + estalo de grama |
 | E6 | 2,25–2,85 | a **escadinha** cai do disco até o chão (2 quadros, "clank") e **ele desce** os degraus em 2 pulinhos, ajeitando o chapéu; toca o chão no centro do círculo aos 2,75 e anda até o corner dele (72 px/s, passo cômico) | clank; 2 passos de borracha ("squik") |
 | E7 | 2,85–3,25 | **o gesto:** no corner, ajeita a gravata e **acena com a mão errada** (a luva de 3 dedos virada para trás). Ao mesmo tempo o disco **sobe** para o alto (y ~48) e recolhe a escadinha; o cone apaga, fica só o círculo | torcida faz "ooh" baixo |
-| E8 | 3,25–4,00 | **o nome:** letreiro grande no alto (o mesmo `_texto_banner` 2x das outras entradas) com o **nome que o HUD mostra** (o apelido anônimo na 1ª vez, o nome depois) e embaixo, menor, a linha 2 | 1 batida de prato |
+| E8 | 3,25–4,00 | **o nome:** letreiro grande no alto (o mesmo `_texto_banner` 2x das outras entradas) com o **nome que o HUD mostra** (na 1ª luta é sempre o apelido anônimo; o nome verdadeiro só depois da 1ª vitória) e embaixo, menor, a linha 2 | 1 batida de prato |
 | → | 4,00 | some o letreiro; entra o `1º ROUND` de sempre e, 0,8 s depois, **`LUTEM!` + sino** (o intro padrão de 1,5 s, `intro_seconds`) | sino de início |
 
 - **Sem balão de fala na entrada.** O aceno com a mão errada é a piada (é a MANIA da ficha). "O gesto antes da fala": a cena funciona sem texto.
@@ -71,7 +71,9 @@ cabe no quadro dos vilões da noite (128x136, pivô 64,130), virado para a esque
 - O letreiro entra **no fim**, não no começo (diferente das outras noites): assim o jogador olha a onda e o disco, e só lê quando o personagem já
   está parado no corner. É a única mudança no fluxo de entrada da tela [DES/Programador].
 
-### 2.2 Depois da 1ª vez: **1,5 s**
+### 2.2 Depois da 1ª luta (ganha ou perdida): **1,5 s**
+
+Quem perdeu já viu a onda e o disco: a REVANCHE usa esta entrada curta. O nome do letreiro segue o HUD (anônimo até a 1ª vitória).
 
 | Quadro | Tempo | O que se vê | Som |
 |---|---|---|---|
@@ -214,7 +216,7 @@ O resultado e os prêmios já foram gravados no LUTAR: pular não perde nada.
 
 ## 7. Resumo dos tempos
 
-| Momento | 1ª vez | Depois | Pulável |
+| Momento | 1ª vez (entrada: 1ª luta; ida embora: 1ª vitória) | Depois | Pulável |
 |---|---|---|---|
 | Entrada (até o `1º ROUND`) | 4,0 s | 1,5 s | sim (após 0,4 s) |
 | Momento da borracha (1º acerto) | 0,8 s (relógio andando, não para a luta) | igual | — |
@@ -228,7 +230,8 @@ O resultado e os prêmios já foram gravados no LUTAR: pular não perde nada.
 
 1. **Dados do momento** (proposta de chaves, o Designer fecha): `moment {id "ufo", when "entrance", ufo_s 4.0, ufo_s_short 1.5, exit_s 3.8,
    exit_s_short 1.3, banner_at_end true}`; `signal {bounce_text, slip_text, bounce_text_every 3, gap_s 1.2, mask_slip "first_hit"}`;
-   `lines {win, lose}`. "Depois da 1ª vez" usa o `_bandido_conhecido()` de sempre na entrada e o `won ≥ 1` na ida embora.
+   `lines {win, lose}`. Entrada longa só na 1ª luta contra ele (vencida ou perdida); depois de qualquer luta, a curta. A ida embora longa e o nome verdadeiro
+   ficam para a 1ª vitória (`won ≥ 1` só depois dela); até vencer, o nome no HUD e no letreiro é `O HOMEM DA FANTASIA`.
 2. **Desafio raro "VENÇA SEM A MÁSCARA CAIR"** (proposta B) **conflita com este storyboard:** aqui a máscara **sempre cai no K.O.** (é a prova de
    que ele perdeu). Sugestão: manter a regra (vencer com 70% da vida) e trocar o título por um que não fale da máscara (ex.: `VENÇA SEM
    QUE ELE TE ALCANCE`); o Designer e o Roteirista decidem. A tela não muda.
