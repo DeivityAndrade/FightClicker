@@ -7053,6 +7053,35 @@
 			],
 			"profile": "RESISTENTE",
 			"scale": 1.3
+		},
+		"sheet_hud": {
+			"pip": "ui_sheet_pip",
+			"count": 3,
+			"step_px": 9,
+			"icon": "passive_sheet",
+			"icon_9": "passive_sheet_9",
+			"banner": "ui_sheet_banner",
+			"fly": "sheet_fly",
+			"cover": {
+				"p": "sheet_cover_p",
+				"m": "sheet_cover_m",
+				"g": "sheet_cover_g"
+			},
+			"cover_top": {
+				"p": 77,
+				"m": 95,
+				"g": 119
+			},
+			"note": "Fase 10c2: O LENCOL na luta (ui/luta_pano.gd). 3 pontinhos de 7x7 (passo 9) depois do icone 9x9, ao lado da SUA vida; o pano em 3 tamanhos (escolhido pela altura da guarda do adversario, black_cat_art.sheet_view.size_by_height); cover_top = altura do topo do pano acima do pivo."
+		},
+		"gato_preto": {
+			"icon": "art_gato_preto",
+			"icon_9": "art_gato_preto_9",
+			"mentor_bust": "mural_portrait_capuz",
+			"passive_icon": "passive_sheet",
+			"passive_icon_9": "passive_sheet_9",
+			"passive_icon_locked": "passive_sheet_locked",
+			"note": "Fase 10c2: a 3a escolha de 2a arte (so plano B). O capuz no prego ocupa o lugar do busto do mentor (BustoMentor, mentor_kind black_cat)."
 		}
 	},
 	"palette_swap_glove": {
@@ -247665,6 +247694,273 @@
 				7,
 				0
 			]
+		},
+		"art_gato_preto": {
+			"file": "res://assets/sprites/ui/art_gato_preto.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10c2: ícone da arte O GATO PRETO (linhagem.black_cat_art.icon), no padrão art_boxing/art_muay_thai 16x16: o capuz de orelhas de gato com a faixa vermelha.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"art_gato_preto_9": {
+			"file": "res://assets/sprites/ui/art_gato_preto_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10c2: o mesmo capuz 9x9 (icon_9), como art_boxing_9.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"mural_portrait_capuz": {
+			"file": "res://assets/sprites/ui/mural_portrait_capuz.png",
+			"fps": 0,
+			"frame_size": [
+				28,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10c2: o CAPUZ do Gato Preto pendurado num prego, no lugar do busto do mentor na fileira 2ª ARTE (PLANO B) da janela de arte (3ª opção, gato_preto, ENSINA: O CAPUZ). Mesmo formato do busto (28x30, fundo transparente): a UI usa no mesmo lugar e na mesma escala do BustoMentor.rect (k 0,5 = 14x15, x 14, y 1); as formas são de 2 px para ler na metade. Capuz breu com orelhas de gato, boca vazia, faixa vermelha e barra costurada (a família do pano O LENÇOL).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"passive_sheet": {
+			"file": "res://assets/sprites/ui/passive_sheet.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10c2: ícone da passiva O LENÇOL (tipo sheet) 16x16: o pano dobrado com o gato a estêncil e a barra vermelha costurada. Sobe junto com o aviso DEBAIXO DO PANO! e vai na prévia/cartão da passiva.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"passive_sheet_9": {
+			"file": "res://assets/sprites/ui/passive_sheet_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10c2: o mesmo pano 9x9 para o HUD (antes dos 3 pontinhos), a prévia e o motivo da derrota.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"passive_sheet_locked": {
+			"file": "res://assets/sprites/ui/passive_sheet_locked.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10c2: o ícone 16x16 em cinza com cadeadinho, como os outros passive_*_locked.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"sheet_cover_g": {
+			"body_height": 116,
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_g.png",
+			"fps": 0,
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"frame_size": [
+				144,
+				144
+			],
+			"frames": 6,
+			"frames_note": "0 cai (L3 0,20-0,25 s: abrindo para baixo, o sprite dele ainda à vista por baixo), 1 mexe_a / 2 mexe_b (C2: alternar a 5 qps enquanto coberto; mexe_a = braço empurra para a frente/esquerda, mexe_b = para trás/direita), 3 afunda (C3: 1 quadro de 0,1 s a cada acerto seu, depois volta ao mexe da vez; a covinha fica do lado do jogador), 4 levanta (S1 1,50-1,60 s e a saída do K.O./gongo: a barra sobe até a cintura; o sprite dele no quadro dano aparece POR BAIXO e o pano por cima), 5 sombra (sombra própria no chão, atrás do pano, de cai até levanta).",
+			"note": "Fase 10c2: o pano O LENÇOL vestido no adversário, tamanho G (cobre corpo de até 120 px de altura; topo do pano 119 px acima do pivô, largura na barra 116 px). Pivô de base = o pivô dos pés do adversário: desenhar com o pivô do pano NO pivô dele. Com o pano em cena (de mexe_a até levanta) esconder o sprite e a sombra dele e desenhar o quadro 5 (sombra) atrás do pano. Mesmo pano de dia e de noite, sem modulate.",
+			"pivot": [
+				72,
+				138
+			],
+			"size_by_height": [
+				78,
+				96,
+				124
+			],
+			"size_by_height_note": "Aceito pelo Produtor (2026-12-12): sheet_view.size_by_height = [78, 96, 124]. Altura de guarda do adversário <= 78 usa P, <= 96 usa M, o resto G (o maior hoje é o Visitante, 112)."
+		},
+		"sheet_cover_m": {
+			"body_height": 92,
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_m.png",
+			"fps": 0,
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"frame_size": [
+				120,
+				112
+			],
+			"frames": 6,
+			"frames_note": "0 cai (L3 0,20-0,25 s: abrindo para baixo, o sprite dele ainda à vista por baixo), 1 mexe_a / 2 mexe_b (C2: alternar a 5 qps enquanto coberto; mexe_a = braço empurra para a frente/esquerda, mexe_b = para trás/direita), 3 afunda (C3: 1 quadro de 0,1 s a cada acerto seu, depois volta ao mexe da vez; a covinha fica do lado do jogador), 4 levanta (S1 1,50-1,60 s e a saída do K.O./gongo: a barra sobe até a cintura; o sprite dele no quadro dano aparece POR BAIXO e o pano por cima), 5 sombra (sombra própria no chão, atrás do pano, de cai até levanta).",
+			"note": "Fase 10c2: o pano O LENÇOL vestido no adversário, tamanho M (cobre corpo de até 96 px de altura; topo do pano 95 px acima do pivô, largura na barra 93 px). Pivô de base = o pivô dos pés do adversário: desenhar com o pivô do pano NO pivô dele. Com o pano em cena (de mexe_a até levanta) esconder o sprite e a sombra dele e desenhar o quadro 5 (sombra) atrás do pano. Mesmo pano de dia e de noite, sem modulate.",
+			"pivot": [
+				60,
+				106
+			],
+			"size_by_height": [
+				78,
+				96,
+				124
+			],
+			"size_by_height_note": "Aceito pelo Produtor (2026-12-12): sheet_view.size_by_height = [78, 96, 124]. Altura de guarda do adversário <= 78 usa P, <= 96 usa M, o resto G (o maior hoje é o Visitante, 112)."
+		},
+		"sheet_cover_p": {
+			"body_height": 74,
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_p.png",
+			"fps": 0,
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"frame_size": [
+				104,
+				96
+			],
+			"frames": 6,
+			"frames_note": "0 cai (L3 0,20-0,25 s: abrindo para baixo, o sprite dele ainda à vista por baixo), 1 mexe_a / 2 mexe_b (C2: alternar a 5 qps enquanto coberto; mexe_a = braço empurra para a frente/esquerda, mexe_b = para trás/direita), 3 afunda (C3: 1 quadro de 0,1 s a cada acerto seu, depois volta ao mexe da vez; a covinha fica do lado do jogador), 4 levanta (S1 1,50-1,60 s e a saída do K.O./gongo: a barra sobe até a cintura; o sprite dele no quadro dano aparece POR BAIXO e o pano por cima), 5 sombra (sombra própria no chão, atrás do pano, de cai até levanta).",
+			"note": "Fase 10c2: o pano O LENÇOL vestido no adversário, tamanho P (cobre corpo de até 78 px de altura; topo do pano 77 px acima do pivô, largura na barra 76 px). Pivô de base = o pivô dos pés do adversário: desenhar com o pivô do pano NO pivô dele. Com o pano em cena (de mexe_a até levanta) esconder o sprite e a sombra dele e desenhar o quadro 5 (sombra) atrás do pano. Mesmo pano de dia e de noite, sem modulate.",
+			"pivot": [
+				52,
+				90
+			],
+			"size_by_height": [
+				78,
+				96,
+				124
+			],
+			"size_by_height_note": "Aceito pelo Produtor (2026-12-12): sheet_view.size_by_height = [78, 96, 124]. Altura de guarda do adversário <= 78 usa P, <= 96 usa M, o resto G (o maior hoje é o Visitante, 112)."
+		},
+		"sheet_floor": {
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_floor.png",
+			"fps": 0,
+			"frame_size": [
+				36,
+				14
+			],
+			"frames": 1,
+			"note": "Fase 10c2 (OPCIONAL): o pano amassado no chão, para quando o pano for arrancado no K.O. e a tela quiser deixá-lo caído atrás do jogador em vez de voltar ao ombro. Pivô = ponto do chão (pés). O storyboard padrão (S2) não usa.",
+			"pivot": [
+				18,
+				12
+			]
+		},
+		"sheet_fly": {
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_fly.png",
+			"fps": 20,
+			"frame_names": [
+				"dobrado_a",
+				"dobrado_b",
+				"abrindo_a",
+				"abrindo_b"
+			],
+			"frame_size": [
+				48,
+				32
+			],
+			"frames": 4,
+			"frames_note": "0 dobrado (trouxa com a barra vermelha enrolada), 1 dobrado girando com uma ponta soltando, 2 abrindo (borda da frente solta), 3 aberto com a onda. 20 qps = 4 quadros em 0,2 s; com só 0,1 s de voo, usar 0,1,2,3 a 40 qps ou pular para 1,3.",
+			"note": "Fase 10c2: o pano voando (L2 e S2), um tamanho só para P/M/G. Pivô no centro. Ida (L2, 0,10-0,20 s): quadros 0,1 no arco do ombro de trás do jogador até o alto da cabeça dele e 2,3 já em cima da cabeça (topo do pano coberto, pivô ~16 px acima do topo do sheet_cover). Volta (S2, 1,60-1,70 s): quadros 1,0 voltando ao ombro, espelhado (flip_h). Desenhar por cima do adversário e atrás das cordas da frente.",
+			"pivot": [
+				24,
+				16
+			]
+		},
+		"ui_sheet_banner": {
+			"axis_stretch_h": "tile",
+			"file": "res://assets/sprites/ui/ui_sheet_banner.png",
+			"fps": 0,
+			"frame_size": [
+				18,
+				13
+			],
+			"frames": 1,
+			"nine_slice": {
+				"left": 6,
+				"top": 3,
+				"right": 6,
+				"bottom": 3
+			},
+			"note": "Fase 10c2: placa do aviso DEBAIXO DO PANO! (fight_pano_banner). 9-slice margens 6/3/6/3 (esq/cima/dir/baixo), meio horizontal em TILE (a costura r3 tem período 3). Texto pela UI: white 1x, y 2, centralizado, 6 px de folga em cada lado. Altura 13. Sobe 8 px do alto do pano e some em 0,7 s, como os outros avisos.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_sheet_banner_text": {
+			"file": "res://assets/sprites/ui/ui_sheet_banner_text.png",
+			"fps": 0,
+			"frame_size": [
+				97,
+				13
+			],
+			"frames": 1,
+			"note": "Fase 10c2: a placa já escrita DEBAIXO DO PANO! (para usar se a UI preferir imagem pronta). Pivô no meio de baixo: colocar 4 px acima do topo do pano.",
+			"pivot": [
+				48,
+				13
+			]
+		},
+		"ui_sheet_pip": {
+			"count": 3,
+			"file": "res://assets/sprites/ui/ui_sheet_pip.png",
+			"fps": 0,
+			"frame_names": [
+				"apagado",
+				"aceso",
+				"clarao",
+				"cheio"
+			],
+			"frame_size": [
+				7,
+				7
+			],
+			"frames": 4,
+			"frames_note": "0 apagado; 1 aceso; 2 clarão (1 quadro de 0,1 s quando acende, depois 1); 3 cheio (L1: os 3 alternam 1/3 uma vez; na espera de 'cheio sem tempo' alternam 1/3 a 2 qps). Coberto: apagam um por um (1 a cada 0,4 s) do último para o primeiro.",
+			"note": "Fase 10c2: os 3 pontinhos da passiva O LENÇOL ao lado da SUA vida, passo 9 px, depois do ícone passive_sheet_9 (como o Embalo). Evento sheet = quantos acesos (0-3).",
+			"pivot": [
+				3,
+				3
+			],
+			"step_px": 9
 		}
 	},
 	"fight_layout": {
