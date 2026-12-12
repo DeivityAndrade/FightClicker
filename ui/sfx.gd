@@ -166,6 +166,13 @@ func tap_glove() -> void:
 	_tocar("tap_glove", -6.0, 0.0)
 
 
+## 10c1-sons: o BOING! da passiva BORRACHA, altura sorteada em ±2 semitons. Com o aviso de texto fica mais alto (-4 dB; sem ele, -10 dB).
+func boing(com_texto: bool) -> void:
+	if not _fluxos.has("id:boing"):
+		_fluxos["id:boing"] = _carregar_variacoes("boing")
+	_tocar("id:boing", -4.0 if com_texto else -10.0, 0.12)
+
+
 ## Batida do selo na tela de vitória (som que já existe: hit_heavy).
 func selo() -> void:
 	_tocar("hit_heavy", -5.0, 0.02)

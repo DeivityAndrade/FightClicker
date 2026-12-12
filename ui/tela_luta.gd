@@ -1737,7 +1737,9 @@ func _acertou(e: Dictionary) -> void:
 	# Som, tremida, flash, lâmpada e torcida: mais forte conforme o golpe.
 	if bloqueado or (guarda and not _borracha()):
 		sfx.bloqueio()
-	sfx.golpe_luta(forte, bloqueado or (guarda and not _borracha()))
+	# 10c1-sons: no acerto que quica o BOING! (em luta_visitante) toca por cima; o impacto fica só como batida leve por baixo
+	var quica_borracha := alvo == 1 and _borracha() and bool(e.get("bounce", false))
+	sfx.golpe_luta(forte and not quica_borracha, bloqueado or quica_borracha or (guarda and not _borracha()))
 	if alvo == 1 and bool(e.get("opp_block", false)):
 		_tremer(1, 0.1)
 	if tipo == "crit":

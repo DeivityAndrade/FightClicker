@@ -30,6 +30,7 @@ func rodar_testes() -> void:
 	_teste_menu()
 	_teste_python_exato()
 	_teste_previa_honesta()
+	_teste_sons()
 
 
 ## `w3`: campanha da 1ª vitória do Cornélio (0 = não vencido). Campanha atual = 14.
@@ -691,4 +692,19 @@ func _teste_previa_honesta() -> void:
 		checar(mp > 0.05 and mp < 0.95, "T8: prévia plausível (%s %d: %.0f%%, %s)" % [str(ap[0]), int(ap[1]), 100.0 * mp, melhor])
 	gs.motor.passiva = {}
 	checar(pior <= 0.05, "T8: prévia de 500 a no máximo 5 pontos da luta real (pior: %s)" % piores)
+	_liberar(gs)
+
+
+# ---------------------------------------------------------------- 10c1-sons: os sons próprios do Visitante existem e estão ligados
+func _teste_sons() -> void:
+	for id in ["boing", "ufo_hum", "ufo_beam", "relay_tuc", "ladder_clank", "rubber_step", "mask_fwip", "cymbal_short",
+			"voice_visitor_a", "voice_visitor_e", "voice_visitor_i", "voice_visitor_o", "voice_visitor_u"]:
+		checar(FileAccess.file_exists("res://assets/sfx/%s.wav" % id) and ResourceLoader.exists("res://assets/sfx/%s.wav" % id), "som %s existe e importa" % id)
+	var lv := FileAccess.get_file_as_string("res://ui/luta_visitante.gd")
+	checar(lv.contains("sfx.boing("), "a luta do Visitante toca o boing no quique")
+	checar(lv.contains("timbre_fala = \"visitor\""), "a fala do Visitante usa o timbre visitor")
+	for id in ["relay_tuc", "ufo_hum", "ufo_beam", "ladder_clank", "mask_fwip", "cymbal_short", "rubber_step"]:
+		checar(lv.contains("\"%s\"" % id), "a luta do Visitante liga o som %s" % id)
+	var gs := _novo("r10c1_sons")
+	checar(gs.dialogos.voices.has("visitor"), "dados: a voz visitor existe em dialogos.json")
 	_liberar(gs)

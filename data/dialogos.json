@@ -11,7 +11,8 @@
 		"first": { "base_hz": 180, "cps": 28, "vowel_order": "uoaei", "vowel_steps": [0, 2, 4, 5, 7] },
 		"coach": { "base_hz": 110, "cps": 22, "vowel_order": "uoaei", "vowel_steps": [0, 2, 4, 5, 7] },
 		"disciple": { "base_hz": 260, "cps": 30, "vowel_order": "uoaei", "vowel_steps": [0, 2, 4, 5, 7] },
-		"rival": { "base_hz": 240, "cps": 32, "vowel_order": "uoaei", "vowel_steps": [0, 2, 4, 5, 7] }
+		"rival": { "base_hz": 240, "cps": 32, "vowel_order": "uoaei", "vowel_steps": [0, 2, 4, 5, 7] },
+		"visitor": { "base_hz": 300, "cps": 24, "vowel_order": "uoaei", "vowel_steps": [0, 0, 0, 0, 0] }
 	},
 	"typing": {
 		"pause_comma": 0.12, "pause_stop": 0.28, "pause_ellipsis_dot": 0.13,

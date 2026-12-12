@@ -43,6 +43,7 @@ var _raiz: Control
 var _fundo: NinePatchRect
 var _player: AudioStreamPlayer
 var _rng := RandomNumberGenerator.new()
+var timbre_fala := ""  # 10c1-sons: força o timbre da voz (ex.: "visitor"); vazio = o do personagem
 var _timbre := "first"
 var _mult_voz := 1.0  # 6c2: o mentor discípulo (speaker "last") usa o timbre do discípulo, mais grave, com a voz de mentor_voice
 var _cps_voz := 0.0
@@ -229,6 +230,8 @@ func _montar(w: float, h: float, ponta: Vector2) -> void:
 	_timbre = str(p.get("voice", speaker))
 	_mult_voz = 1.0
 	_cps_voz = 0.0
+	if timbre_fala != "":
+		_timbre = timbre_fala
 	if speaker == "last":
 		var vm := GameState.voz_do_mentor("disciple", int(GameState.mentor_do_caixote().get("campaign", 0)))
 		_timbre = "disciple"
@@ -377,7 +380,7 @@ func _blip(b: Dictionary) -> void:
 	if f == null:
 		return
 	var tp: Dictionary = GameState.dialogos.typing
-	var jit := float(tp.get("blip_pitch_jitter", 0.03))
+	var jit := 0.0 if _timbre == "visitor" else float(tp.get("blip_pitch_jitter", 0.03))  # a voz dele não varia nada
 	_player.stream = f
 	_player.volume_db = float(tp.get("blip_volume_db", -8.0)) + float(b.db)
 	_player.pitch_scale = float(b.mult) * _mult_voz * (1.0 + _rng.randf_range(-jit, jit))

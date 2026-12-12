@@ -113,6 +113,16 @@ Observação para a arte: o design fala em 6 testemunhas + o canto do Capivarão
 | `world_final_menu_mark` | O PLACAR DO BREJO NA PAREDE |
 | `disc_opt_shorts_color_world_disco` | CALÇÃO DISCO |
 
+## Janela de prêmio do fim da lenda (P4, revisão do Diretor)
+Substitui o cabeçalho do beco (`BRIGA GANHA` / `alley_win_line`, 38 caracteres) na vitória sobre o Visitante.
+| id | Texto | Caracteres |
+|---|---|---|
+| `world_final_prize_title` | FIM DA LENDA (mantido: curto, forte, já é o carimbo da capa) | 12 |
+| `world_final_prize_line` | O GATO PRETO DORMIU. A BOLA VOLTOU. | 35 |
+| `world_final_win_line` (abaixo, inalterada) | AS LUZES VOLTARAM. O DISCO FOI EMBORA. | 38 |
+
+Por quê: a linha provisória ("O CAMPINHO FICOU QUIETO. A LENDA FECHOU.", 40) era mais longa que a do beco (38) e ecoava o "FICOU QUIETO" dele. A nova fala do herói (o Gato Preto, lenda de bairro, descansa) e do campinho (a bola volta a rolar), sem repetir luzes/disco da linha de baixo.
+
 ## Capivarão
 | id | Quando | Fala |
 |---|---|---|
