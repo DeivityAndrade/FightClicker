@@ -887,7 +887,7 @@ func _voz_visitante(vogal: String) -> PackedFloat32Array:
 		else:
 			env *= exp(-t * 14.0) * 0.9 + 0.1
 		s[i] = lp * env
-	return _normalizar(s, 0.7)
+	return _normalizar(s, 0.2)  # R1: a quadrada é muito mais forte que a serrilhada do rival; pico 0,2 dá o mesmo RMS (~0,12)
 
 
 # Zumbido do disco (0,7 s): grave com tremolo lento e um agudo que treme. Sobe de leve.

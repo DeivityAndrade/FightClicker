@@ -186,12 +186,13 @@ func _set_cone(q: int) -> void:  # -1 | 0 baixo | 1 alto
 
 
 func _set_escada(q: int) -> void:  # -1 | 0 recolhida | 1 meio | 2 no chão
+	var antes: Variant = _ult.get("escada", -1)
 	if not _muda("escada", q):
 		return
 	_escada.visible = q >= 0
 	if q >= 0:
 		_escada.parar(q)
-	if q == 1 or q == 2:
+	if q == 2 or (q == 1 and antes == 2):  # 1 clank ao pousar no chão e 1 ao começar a recolher (não no meio da descida)
 		t.sfx.por_id("ladder_clank", 0.5)
 
 
@@ -702,7 +703,7 @@ func _saida_longa(s: float) -> void:
 		_disco_em(Vector2(lerpf(_sky().x, x0, _suave((s - 0.8) / 0.4)), lerpf(_sky().y, _low().y, _suave((s - 0.8) / 0.4))) if s < 2.3 else _disco.position)
 		if _muda("hum", 1):
 			t.sfx.por_id("ufo_hum", 0.7)
-	if s >= 1.05:
+	if s >= 1.05 and s < 2.2:  # B1: depois de 2.2 quem manda na escada é o recolher (V4), senão os dois brigam a cada quadro
 		_set_escada(1 if s < 1.15 else 2)
 	# V3 1,30-2,10: ele sobe a escadinha de costas e, no alto, acena com a mão errada
 	if s >= 1.3 and s < 1.9:
