@@ -6,11 +6,12 @@ extends RefCounted
 
 var gs: EstadoJogo  # o GameState (autoload)
 
-const TIPOS := ["fast_hands", "counter_punch", "submission", "top_control", "shin", "thai_clinch"]
+const TIPOS := ["fast_hands", "counter_punch", "submission", "top_control", "shin", "thai_clinch", "sheet"]  # 10c2: sheet = O LENÇOL (plano B)
 # nome do jeito (chave de ui_texts) por tipo de passiva do jogador, e o padrão se a chave faltar
 const NOME_JEITO := {"fast_hands": ["passive_boxing_name", "MÃO RÁPIDA"], "counter_punch": ["passive_counter_punch_name", "CONTRAGOLPISTA"],
 	"submission": ["passive_bjj_name", "FINALIZAÇÃO"], "top_control": ["passive_top_control_name", "POR CIMA"],
-	"shin": ["passive_muay_thai_name", "CANELA"], "thai_clinch": ["passive_thai_clinch_name", "CLINCH"]}
+	"shin": ["passive_muay_thai_name", "CANELA"], "thai_clinch": ["passive_thai_clinch_name", "CLINCH"],
+	"sheet": ["passive_gato_preto_name", "O LENÇOL"]}
 # sinal na tela (sufixo de `fight_opp_block_*`) por tipo de passiva do jogador travada
 const SINAL_DA_TRAVA := {"fast_hands": "adv_iron_chin", "top_control": "adv_wide_base", "thai_clinch": "adv_slippery",
 	"counter_punch": "counter", "shin": "spin", "submission": "sub"}

@@ -314,7 +314,8 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 	var taticas_lado := [tj if not tj.is_empty() else neutra, neutra]
 	var eventos: Array = []
 	var vmax: Array = res.life_max
-	var n: int = res.events.size()
+	var evs: Array = res.events.filter(func(x: Dictionary) -> bool: return int(x.who) >= 0)  # 10c2: o pano (who -1) vai em info.sheet
+	var n: int = evs.size()
 	# Golpes (só visual, nunca muda o resultado): cada lado usa os golpes do seu estilo. Jogador = boxe por enquanto;
 	# `liberados` é o gancho para a árvore de habilidades liberar golpes (ids de nós) no futuro.
 	var liberados: Array = []
@@ -334,7 +335,7 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 	var golpe_anterior: Array = ["", ""]
 	var semente_golpes := int(L.seed)
 	for i in n:
-		var e: Dictionary = res.events[i]
+		var e: Dictionary = evs[i]
 		var alvo: int = 1 - int(e.who)
 		var def_t: Dictionary = taticas_lado[alvo]
 		var fator_crit: float = 1.0 + (float(c.crit_multiplier) - 1.0) * (1.0 - float(def_t.crit_guard))
@@ -409,6 +410,9 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 			# 8a1: a passiva dele mudou este acerto (sinal: AGUENTOU! | NAO CAIU | ESCAPOU!) / o acerto caiu na guarda fechada dele
 			"opp_block": bool(e.get("opp_block", false)), "guard": bool(e.get("guard", false)),
 		})
+		if tipo_passiva == "sheet":  # 10c2: pontinhos do pano depois do golpe e se o golpe caiu debaixo do pano
+			eventos[-1]["sheet"] = int(e.get("sheet", 0))
+			eventos[-1]["covered"] = bool(e.get("covered", false))
 		fase = fase_depois
 	var perdedor := -1
 	if salvo.ko:
@@ -451,6 +455,8 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		info["marks_peak"] = int(res.get("marks_peak", 0))
 		info["marks_full_at"] = float(res.get("marks_full_at", -1.0))
 		info["spins"] = int(res.get("spins", 0))
+	if tipo_passiva == "sheet":
+		info["sheet"] = _info_pano(passiva, res, eventos, bool(salvo.ko))
 	# 7b2: campos das 2ªs passivas na luta (só com a passiva do tipo). Eventos já trazem charge | ground | clinch e move.
 	match str(passiva.get("type", "")):
 		"counter_punch":
@@ -470,6 +476,22 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 	if not info.result.has("finish"):
 		info.result["finish"] = "damage" if bool(salvo.ko) else "points"
 	return info
+
+
+## 10c2: o que a tela do pano lê (O LENÇOL). `covers` = [{hit_t (o 3º golpe), launch_t (o pano sai da mão), cover_t (cobre), end_t (sai),
+## waited (esperou o round), cut (cortado no gongo)}]; `pips` = pontinhos; `ko_under_cover` = o K.O. caiu debaixo do pano (a tela tira o
+## pano em `ko_out_s` antes de congelar); `view` = tempos da animação (data/linhagem.json -> black_cat_art.sheet_view).
+func _info_pano(passiva: Dictionary, res: Dictionary, eventos: Array, ko: bool) -> Dictionary:
+	var vista: Dictionary = gs.linhagem.black_cat.get("sheet_view", {}).duplicate(true)
+	var lanc := float(passiva.launch_s)
+	var panos: Array = []
+	for cv in res.get("covers", []):
+		panos.append({"hit_t": float(cv[0]), "launch_t": float(cv[1]) - lanc, "cover_t": float(cv[1]), "end_t": float(cv[2]),
+			"waited": bool(cv[3]), "cut": float(cv[2]) - float(cv[1]) < float(passiva.cover_s) - 1.0e-9})
+	var debaixo: bool = ko and not eventos.is_empty() and bool(eventos[-1].get("covered", false))
+	return {"pips": int(passiva.hits_to_fill), "cover_s": float(passiva.cover_s), "launch_s": lanc, "covers": panos,
+		"full_no_time": bool(res.get("full_no_time", false)), "pips_end": int(res.get("sheet_end", 0)), "attempts": int(res.get("attempts", 0)),
+		"ko_under_cover": debaixo, "ko_out_s": float(vista.get("ko_out_s", 0.15)) if debaixo else 0.0, "view": vista}
 
 
 ## Fim da animação (ou luta pendente ao reabrir): aplica o resultado UMA vez e salva.

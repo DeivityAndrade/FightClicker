@@ -49,7 +49,7 @@ func _teste_dados_e_textos_8b4() -> void:
 	checar(c.id == CAMPEAO and c.step == 3 and not bool(c.hidden) and c.profile == "FORTE", "campeao ligado: degrau 3, FORTE")
 	checar(absf(c.strength - 2.77e9) < 1.0 and absf(c.agility - 1.54e9) < 1.0 and absf(c.endurance - 3.39e9) < 1.0, "2,77 / 1,54 / 3,39B (soma 7,7B)")
 	checar(c.passive.id == "adv_acougueiro" and c.passive.has("guard") and c.passive.guard.rounds == 1 and absf(c.passive.guard.taken_mult - 0.6) < 1e-9, "passiva: guarda do Blindado (1o round, 60%)")
-	checar(c.passive.locks.size() == 6 and absf(c.passive.locks.shin.spin_ko - 0.5) < 1e-9, "passiva: as 6 travas x 0,5")
+	checar(c.passive.locks.size() == 7 and absf(c.passive.locks.shin.spin_ko - 0.5) < 1e-9, "passiva: as 6 travas x 0,5 (+ sheet, 10c2 E6)")
 	checar(c.challenge.type == "clean_win" and absf(float(c.challenge.min_life) - 0.8) < 1e-9, "desafio: 80% da vida")
 	checar(c.blackout.after_round == 1 and absf(c.blackout.dark_s - 1.2) < 1e-9 and c.blackout.chains and c.blackout.closer and c.blackout.visual_only, "momento: round 1, 1,2 s, correntes e aproximacao")
 	checar(c.trophy.slot == 1 and c.trophy.sprite == "trophy_ringue_gancho" and c.trophy.sprite_rare == "trophy_ringue_corrente", "troféu no lugar 1 (normal e raro)")

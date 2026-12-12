@@ -955,6 +955,11 @@ func escolher_arte(id: String, passiva: int = 0, segunda: String = "auto") -> bo
 func segundas_artes_para(arte_id: String) -> Array: return _linhagem.segundas_artes_para(arte_id)
 ## 9a2: o nó lin_mentor está comprado (a janela da arte mostra a fileira, ou `second_art_no_mentor` se a lista vier vazia).
 func segunda_arte_liberada() -> bool: return _linhagem.segunda_arte_liberada()
+## 10c2: a 3ª escolha de 2ª arte (O LENÇOL, "ENSINA: O CAPUZ") existe: Visitante vencido (derivado de night_final.won).
+func gato_preto_liberada() -> bool: return _linhagem.gato_preto_liberada()
+## 10c2: aviso único `night_final_art_notice`: {id, text} enquanto não foi visto, {} depois. A UI chama `aviso_arte_visto()` ao mostrar.
+func aviso_arte() -> Dictionary: return _linhagem.aviso_arte()
+func aviso_arte_visto() -> void: _linhagem.aviso_arte_visto()
 ## 9a2: a entrada do roster que ensina `arte` (mais vitórias; empate: a mais recente); {} se nenhuma.
 func mentor_da_arte(arte: String) -> Dictionary: return _linhagem.mentor_da_arte(arte)
 ## 9a2: arte cuja fala do mentor ainda não passou ("" = nada). A UI mostra `fala_mentor(arte)` e chama `fala_mentor_dita(arte)` (grava o marco).

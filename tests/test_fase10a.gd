@@ -132,7 +132,7 @@ func _teste_dados() -> void:
 	checar(fs.size() == 3 and fs[0].id == W1 and fs[1].id == W2 and bool(fs[2].hidden), "2 vilões e o '???' do 3º degrau")
 	checar(fs[0].agility > fs[0].strength and fs[0].strength > fs[0].endurance and fs[0].endurance > 1.0e10, "Magno: rápido e frágil (a soma exata vem do ronda.json / dos casos)")
 	checar(absf(fs[1].strength - 4.75e12) < 1.0 and absf(fs[1].agility - 3.8e12) < 1.0 and absf(fs[1].endurance - 7.13e12) < 1.0, "Nonato 4,75/3,8/7,13T")
-	checar_igual((fs[0].passive.locks as Dictionary).size(), 6, "Magno trava os 6 jeitos (passiva validada)")
+	checar_igual((fs[0].passive.locks as Dictionary).size(), 7, "Magno trava os 6 jeitos + sheet (10c2 E6; passiva validada)")
 	checar(fs[1].passive.has("guard") and int(fs[1].passive.guard.rounds) == 2 and absf(float(fs[1].passive.guard.taken_mult) - 0.5) < 1e-9, "Nonato: guarda de 2 rounds x0,5")
 	checar(fs[0].challenge.type == "early_finish" and fs[1].challenge.type == "clean_win", "desafios: 2 rounds / 60% da vida")
 	checar(fs[0].style.id == "world_cartola" and fs[1].style.id == "world_1961", "estilos lidos (opção existe no disciples.json)")

@@ -460,8 +460,13 @@ func dossie() -> Array:
 ## Tudo do Esconderijo de uma vez (ver o contrato).
 func esconderijo() -> Dictionary:
 	var rq: Dictionary = _noite().get("requires", {})
-	return {"open": aberta(), "legend": gs._ronda.lenda(), "board": quadro_noite(), "dossier": dossie(),
+	var r := {"open": aberta(), "legend": gs._ronda.lenda(), "board": quadro_noite(), "dossier": dossie(),
 		"boss": _ficha_chefe(), "trophies": _prateleira(), "requires": rq.duplicate(), "ringue": gs._ringue.resumo(), "world": gs._mundo.resumo()}
+	# 10c2: quem já venceu o Visitante antes da arte existir vê o aviso 1 vez (a UI chama `aviso_arte_visto()` ao mostrar)
+	var aviso_arte: Dictionary = gs._linhagem.aviso_arte()
+	if not aviso_arte.is_empty():
+		r["art_notice"] = aviso_arte
+	return r
 
 
 ## A ficha do chefe do Esconderijo. "???" e textos vazios até vencer. Sem chefe nos dados = a silhueta "LENDA 5" da 2a1.

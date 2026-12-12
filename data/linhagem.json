@@ -12,7 +12,8 @@
 		"fields": {
 			"fast_hands": ["ko_per_streak", "ko_cap"],
 			"submission": ["sub_base", "sub_cap"],
-			"shin": ["spin_ko", "crit_per_mark"]
+			"shin": ["spin_ko", "crit_per_mark"],
+			"sheet": ["ko_base", "ko_cap"]
 		}
 	},
 	"mentor": {
@@ -29,6 +30,23 @@
 	"minigame": {
 		"_doc": "Com a 2ª arte, o peso do minigame da arte principal na vaga train vira weight x (1 - second_art_split) e o da 2ª arte (invite.kinds[id].art == 2ª arte) entra na mesma vaga com weight x second_art_split. O prêmio usa a divisão do aparelho da arte PRINCIPAL. Sem a 2ª arte: sorteio idêntico ao da P2f.",
 		"second_art_split": 0.5
+	},
+	"black_cat_art": {
+		"_doc": "10c2: a 2a arte do Gato Preto (O LENCOL). Aparece como 3a escolha com night_final.won >= 1 (derivado, nada gravado) e o no lin_mentor. So plano B. Passiva = o 7o laco (type sheet, docs/fases/fase10c2-design.md). Sem este bloco, o jogo e o da 10c1.",
+		"id": "gato_preto",
+		"requires": {"night_final_won": 1},
+		"teacher_text": "art_gato_preto_teacher",
+		"name_text": "art_gato_preto_name",
+		"icon": "art_gato_preto",
+		"notice": "night_final_art_notice",
+		"passive": {
+			"id": "gato_preto_1", "name": "passive_gato_preto_name", "line": "passive_gato_preto_line",
+			"type": "sheet", "damage_mult": 0.8, "taken_mult": 1.0, "interval_mult": 1.0, "need_ahead": 0,
+			"hits_to_fill": 3, "launch_s": 0.3, "cover_s": 1.2, "cover_interval_mult": 0.5, "min_cover_s": 0.4, "round_wait_s": 0.9,
+			"ko_life_max": 0.4, "ko_base": 0.3, "ko_strength_min": 0.5, "ko_strength_max": 1.5, "ko_cap": 0.45,
+			"tactics": {"aggressive": {"ko_mult": 1.0}, "defensive": {"ko_mult": 1.0}, "counter": {"ko_mult": 1.0}}
+		},
+		"sheet_view": {"fly_s": 0.10, "cover_s": 0.10, "out_s": 0.20, "ko_out_s": 0.15, "wiggle_fps": 5, "sink_s": 0.10, "pips": 3, "pip_drain": true, "size_by_height": [78, 96, 124]}
 	},
 	"skill_tree": {
 		"region": {

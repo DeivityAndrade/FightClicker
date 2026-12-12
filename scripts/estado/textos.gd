@@ -176,6 +176,8 @@ func texto_regra_arte(id: String) -> String:
 func texto_passiva(id: String, passiva: int = 1) -> String:
 	var a = gs.academia.arte(id)
 	if a.is_empty():
+		if gs._linhagem.e_gato(id):  # 10c2: o cartão do plano B O LENÇOL (passiva em linhagem.json -> black_cat_art)
+			return gs.preencher(texto_ui("art_card_gato_preto_fight", ""), {"n": int(gs.linhagem.black_cat.passive.hits_to_fill)})
 		return ""
 	if passiva == 2 and not a.passive_2.is_empty():  # 7b2: a 2ª passiva tem o texto no próprio arts.json
 		return gs.preencher(str(a.passive_2.fight_text), {})
@@ -216,6 +218,8 @@ func passiva_da_previa(est: Dictionary, det: Dictionary, tatica_id: String, moto
 				"tired_round": est.tired_round, "tired": not descansa, "tires": not descansa, "opp_counter": est.opp_counter}}
 	if P.type == "shin":
 		return _passiva_shin(est, det, n10)
+	if P.type == "sheet":
+		return _passiva_sheet(est, n10, P)
 	if P.type in ["counter_punch", "top_control", "thai_clinch"]:
 		return _passiva2_da_previa(est, det, n10, P, tatica_id)
 	var linha_j := ""
@@ -228,6 +232,17 @@ func passiva_da_previa(est: Dictionary, det: Dictionary, tatica_id: String, moto
 		"share": gs.preencher(texto_ui("passive_share_bjj", "{n} EM 10 VITÓRIAS POR FINALIZAÇÃO"), {"n": n10}), "share_n": n10,
 		"state": {"grip_full_at": est.grip_full_at, "grip_round": est.grip_round, "grip_in_time": est.grip_in_time,
 			"sub_chance": est.sub_chance}}
+
+
+## O LENÇOL (10c2): linha do plano B. {n} golpes que você leva, {t} segundos coberto, {k}% = ele abaixo disso para o K.O.
+## `state` traz o que a prévia pode mostrar: quando o pano enche (`fill_s`), a chance de K.O. por golpe coberto e o fator de força.
+func _passiva_sheet(est: Dictionary, n10: int, P: Dictionary) -> Dictionary:
+	var linha := gs.preencher(texto_ui("passive_gato_preto_line", "A CADA {n} GOLPES QUE VOCÊ LEVA, O LENÇOL COBRE ELE {t} S. VOCÊ BATE LIVRE, COM K.O. SE ELE ESTIVER ABAIXO DE {k}%"),
+		{"n": est.hits_to_fill, "t": _dec(float(est.cover_s), 1), "k": int(round(100.0 * float(est.ko_life)))})
+	return {"name": texto_ui("passive_gato_preto_name", "O LENÇOL"), "kind": "sheet", "line": linha,
+		"share": gs.preencher(texto_ui("passive_share_gato_preto", "{n} EM 10 VITÓRIAS POR K.O. DEBAIXO DO PANO"), {"n": n10}), "share_n": n10,
+		"state": {"hits_to_fill": est.hits_to_fill, "cover_s": est.cover_s, "launch_s": est.launch_s, "ko_chance": est.ko_chance,
+			"ko_life": est.ko_life, "opp_hit": est.opp_hit, "fill_s": est.fill_s, "str_factor": est.str_factor, "damage_mult": P.damage_mult}}
 
 
 ## Muay Thai (7b1): linha da Canela. `det` traz full_share e full_at (Luta.chance_detalhada). Perna que só enche em menos de

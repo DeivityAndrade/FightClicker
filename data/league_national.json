@@ -106,6 +106,10 @@
 						"clinch_base": 0.3,
 						"clinch_cap": 0.3,
 						"escape_base": 2.0
+					},
+					"sheet": {
+						"ko_base": 0.25,
+						"ko_cap": 0.25
 					}
 				}
 			}
@@ -153,6 +157,10 @@
 					"thai_clinch": {
 						"clinch_base": 0.5,
 						"clinch_cap": 0.5
+					},
+					"sheet": {
+						"ko_base": 0.5,
+						"ko_cap": 0.5
 					}
 				}
 			}

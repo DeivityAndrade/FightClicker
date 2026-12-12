@@ -22,6 +22,48 @@ func segunda_arte_liberada() -> bool:
 	return ativa() and gs._arvore.tem_no("lin_mentor")
 
 
+## 10c2: a arte do Gato Preto (O LENÇOL) existe nos dados e o jogador já venceu O Visitante (`night_final.won >= requires`, derivado:
+## nada gravado à parte). Sem isso a 3ª escolha não existe.
+func gato_preto_liberada() -> bool:
+	if not ativa() or gs.linhagem.black_cat.is_empty() or not gs._final.ligado():
+		return false
+	return int(gs._final._ficha().won) >= int(gs.linhagem.black_cat.won)
+
+
+## O id da arte do Gato Preto ("" sem o bloco nos dados).
+func id_gato() -> String:
+	return str(gs.linhagem.black_cat.get("id", "")) if ativa() else ""
+
+
+func e_gato(arte: String) -> bool:
+	return arte != "" and arte == id_gato()
+
+
+## A passiva 1 de uma arte para o plano B (a do Gato Preto vem de `black_cat_art`). {} se não existe.
+func passiva_da_arte(arte: String) -> Dictionary:
+	if e_gato(arte):
+		return gs.linhagem.black_cat.passive.duplicate(true)
+	var a := gs.academia.arte(arte)
+	return a.get("passive", {}).duplicate(true) if not a.is_empty() else {}
+
+
+## Aviso único `night_final_art_notice` (marco da escola). `aviso_arte()` = {id, text} enquanto a arte está liberada e o aviso
+## não foi visto; {} depois. A janela de prêmio do FIM DA LENDA grava o marco na hora; o Esconderijo o mostra até `aviso_arte_visto()`.
+func aviso_arte() -> Dictionary:
+	if not gato_preto_liberada():
+		return {}
+	var id := str(gs.linhagem.black_cat.get("notice", ""))
+	if id == "" or gs.marco(id):
+		return {}
+	return {"id": id, "text": gs.texto_ui(id, "")}
+
+
+func aviso_arte_visto(salvar_agora: bool = true) -> void:
+	var a := aviso_arte()
+	if not a.is_empty():
+		gs._escola._gravar_marco(str(a.id), {}, salvar_agora)
+
+
 ## Força do plano B: base + soma dos nós `plan_b_bonus` ativos, até o teto (0,6 -> 0,7 -> 0,8).
 func mult_plano_b() -> float:
 	return minf(gs.linhagem.max_mult, gs.linhagem.base_mult + gs._arvore._b("plan_b_bonus"))
@@ -34,10 +76,9 @@ func refazer_motor_b() -> void:
 	gs.motor_b = null
 	if not ativa() or gs.segunda_arte == "" or gs.arte_id == "":
 		return
-	var a := gs.academia.arte(gs.segunda_arte)
-	if a.is_empty() or a.get("passive", {}).is_empty():
+	var P: Dictionary = passiva_da_arte(gs.segunda_arte)
+	if P.is_empty():
 		return
-	var P: Dictionary = a.passive.duplicate(true)
 	var m := mult_plano_b()
 	for campo in gs.linhagem.campos.get(str(P.type), []):
 		if P.has(campo):
@@ -128,7 +169,7 @@ func plano_b_info(adv: Array) -> Dictionary:
 		return {"art": gs.segunda_arte, "both_locked": true, "line": gs.texto_ui("plan_b_both_locked", "ELE TRAVA OS DOIS JEITOS")}
 	if not usa_b(adv):
 		return {}
-	var nome := gs.texto_ui("passive_%s_name" % gs.segunda_arte, str(gs.academia.arte(gs.segunda_arte).name)).to_upper()
+	var nome := gs.texto_ui("passive_%s_name" % gs.segunda_arte, str(gs.academia.arte(gs.segunda_arte).get("name", ""))).to_upper()
 	return {"art": gs.segunda_arte, "type": _tipo_b(), "name": nome, "mult": mult_plano_b(), "both_locked": false,
 		"line": gs.preencher(gs.texto_ui("plan_b_preview_line", "PLANO B: {passiva}"), {"passiva": nome})}
 
@@ -176,6 +217,8 @@ func segunda_padrao(arte_id: String) -> String:
 	for a in _artes_com_mentor(arte_id):
 		if a.id == ultima:
 			return ultima
+	if e_gato(ultima) and gato_preto_liberada():  # 10c2: a 3ª escolha também pode ser a pré-marcada
+		return ultima
 	return ""
 
 
@@ -194,6 +237,12 @@ func segundas_artes_para(arte_id: String) -> Array:
 			"taught_by": gs.preencher(gs.texto_ui("second_art_taught_by", "ENSINA: {nome}"), {"nome": str(m.get("name", "")).to_upper()}),
 			"passive_name": gs.texto_ui("passive_%s_name" % a.id, str(a.name)), "selected": a.id == padrao}.merged(
 			{"bento_tip": true, "bento_tip_tag": gs._templo.texto_etiqueta()} if not dica.is_empty() and str(dica.art) == str(a.id) else {}))
+	if gato_preto_liberada():  # 10c2: 3ª escolha, "ENSINA: O CAPUZ" (sem mentor do roster, sem fala)
+		var b: Dictionary = gs.linhagem.black_cat
+		r.append({"id": str(b.id), "name": gs.texto_ui(str(b.name_text), "GATO PRETO"), "mentor_name": gs.texto_ui(str(b.teacher_text), "O CAPUZ"),
+			"mentor_campaign": 0, "mentor_look": null, "mentor_kind": "black_cat", "icon": str(b.icon), "black_cat": true,
+			"taught_by": gs.preencher(gs.texto_ui("second_art_taught_by", "ENSINA: {nome}"), {"nome": gs.texto_ui(str(b.teacher_text), "O CAPUZ").to_upper()}),
+			"passive_name": gs.texto_ui("passive_%s_name" % b.id, "O LENÇOL"), "selected": str(b.id) == padrao})
 	return r
 
 
@@ -267,7 +316,8 @@ func validar_carreira(c: Dictionary) -> void:
 	if not (bruto is String) or bruto == "":
 		return
 	var s: String = bruto
-	if not ativa() or gs.arte_id == "" or s == gs.arte_id or gs.academia.arte(s).is_empty() or not (s in gs.permanente.get("arts_unlocked", [])) \
+	var arte_ok: bool = gato_preto_liberada() if e_gato(s) else (not gs.academia.arte(s).is_empty() and s in gs.permanente.get("arts_unlocked", []))  # 10c2: O LENÇOL só com o Visitante vencido
+	if not ativa() or gs.arte_id == "" or s == gs.arte_id or not arte_ok \
 			or not (bool(gs.permanente.get("skill_nodes", []).has("lin_mentor"))):
 		gs._avisar("Segunda arte salva inválida ('%s'): removida." % s)
 		return
@@ -276,14 +326,21 @@ func validar_carreira(c: Dictionary) -> void:
 
 ## 2ª parte (depois da escola): precisa de um mentor daquela arte no roster. Refaz o motor B.
 func validar_mentor() -> void:
-	if gs.segunda_arte != "" and mentor_da_arte(gs.segunda_arte).is_empty():
+	if gs.segunda_arte != "" and not e_gato(gs.segunda_arte) and mentor_da_arte(gs.segunda_arte).is_empty():
 		gs._avisar("Segunda arte salva sem mentor no mural ('%s'): removida." % gs.segunda_arte)
 		gs.segunda_arte = ""
 	gs._academia._atualizar_passiva()
 
 
+## Vitórias sobre O Visitante em um `permanent` já validado (a validação roda antes de `gs.permanente` mudar).
+func _won_final(p: Dictionary) -> int:
+	var w = p.get("black_cat", {}).get("world", {}) if p.get("black_cat", {}) is Dictionary else {}
+	var f = w.get("night_final", {}) if w is Dictionary else {}
+	return int(f.get("won", 0)) if f is Dictionary else 0
+
+
 ## permanent.last_second_art: só entra com uma arte conhecida (senão a chave nem existe).
 func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 	var v = p.get("last_second_art", "")
-	if v is String and v != "" and not gs.academia.arte(v).is_empty():
+	if v is String and v != "" and (not gs.academia.arte(v).is_empty() or (e_gato(v) and _won_final(r) >= int(gs.linhagem.black_cat.get("won", 1)))):
 		r["last_second_art"] = v
