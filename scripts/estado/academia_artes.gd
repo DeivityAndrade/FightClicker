@@ -112,6 +112,7 @@ func mudar() -> bool:
 	var chegou_elite: bool = gs._complexo.ao_mudar_para(gs.local_id)  # 8b2: marco e fala da chegada ao complexo (sem cena)
 	var abriu_mundial: bool = gs._mundial.ao_mudar_para(gs.local_id)  # 9b: marco da liga mundial (mesmo salvar da mudança)
 	var chegou_templo: bool = gs._templo.ao_mudar_para(gs.local_id)  # 9c1: marco e fala da chegada ao templo (sem cena)
+	gs._secreto.ao_mudar_para(gs.local_id)  # 10d1: o envelope aparece com o urso pela frente: marco `secret_invite_seen` (mesmo salvar); a fala sai pela vaga
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)
 		gs.cena_sala = cena_id

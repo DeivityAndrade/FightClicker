@@ -333,6 +333,7 @@ const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
 const _Ringue := preload("res://scripts/estado/ringue.gd")
 const _ChaveMundial := preload("res://scripts/estado/chave_mundial.gd")
 const _Visitante := preload("res://scripts/estado/visitante.gd")
+const _TorneioSecreto := preload("res://scripts/estado/torneio_secreto.gd")
 const _ReforcosEscola := preload("res://scripts/estado/reforcos_escola.gd")
 const _Linhagem := preload("res://scripts/estado/linhagem.gd")
 var _ronda := _Ronda.new(self)
@@ -341,6 +342,7 @@ var _reforcos := _ReforcosEscola.new(self)  # P1d: reforços, escolinha, Megafon
 var _beco := _BrigaBeco.new(self)  # Ronda 2a1: brigas de beco, Esconderijo, Dossiê, estilos
 var _ringue := _Ringue.new(self)  # 8b3: Ringue da Lua (destrave, quadro, Dossiê, arte da transformação)
 var _final := _Visitante.new(self)  # 10c1: o capítulo final (O Visitante, BORRACHA)
+var _secreto := _TorneioSecreto.new(self)  # 10d1: torneio secreto (convite no templo, o urso ARMANDO PARDO, troféu, urso parceiro)
 var _mundo := _ChaveMundial.new(self)  # 10a: chave mundial da noite (complexo e templo): destrave, pistas do Capivarão, álbum
 var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, parede, opções
 var _centro := _Centro.new(self)
@@ -424,6 +426,7 @@ func inicializar(pasta_save: String, caminho_config: String,
 	local_id = academia.local_padrao
 	lutas = dados_lutas if dados_lutas != null else FightData.carregar()
 	motor = Luta.new(lutas)
+	_secreto.resolver_textos()  # 10d1: os ids de texto do urso viram o texto pronto
 	golpes = MovesData.carregar()
 	minigames = MinigamesData.carregar()
 	_rng_treino.randomize()
@@ -1474,3 +1477,22 @@ func final_falta() -> String: return _final.falta()
 func adv_final(pistas_n: int = -1) -> Array: return _final.adv_final(pistas_n)
 ## Prévia honesta (500 sementes): {chance, wins, n, cond_wins}.
 func chance_final(jog: Array, tatica: String, n: int = 500, pistas_n: int = -1) -> Dictionary: return _final.chance_final(jog, tatica, n, pistas_n)
+
+# ===== Fase 10d1: torneio secreto (convite e o urso), repasses para scripts/estado/torneio_secreto.gd =====
+## O torneio secreto existe nos dados (data/league_secret.json)?
+func torneio_secreto_existe() -> bool: return _secreto.existe()
+## A escada passou do campeão mundial nesta campanha (o degrau zera por campanha, como as ligas).
+func torneio_secreto_aberto() -> bool: return _secreto.aberto()
+## O envelope está na mala do Osmar (no templo e com o urso pela frente nesta campanha; some com a vitória, D2).
+func convite_secreto_visivel() -> bool: return _secreto.convite_visivel()
+## {visible, object, on_object, title, line, paper [6 linhas com a data], hover, fight_day, days, next_text, seen, arena_name, arena_line, arena_rules...}.
+func convite_secreto() -> Dictionary: return _secreto.convite()
+## HUD: "PRÓXIMA LUTA SECRETA: {d} DIAS" ("" se o urso não é o próximo).
+func proxima_secreta_texto() -> String: return _secreto.proxima_texto()
+## O urso parceiro do templo (só visual): {spot, idle, react, hover} ou {} (nunca vencido ou fora do templo).
+func urso_no_templo() -> Dictionary: return _secreto.urso_no_templo()
+## Estado do templo para a tela: {here, envelope, fight_day, days, next_text, partner, partner_info, seen, invite}.
+func estado_templo_secreto() -> Dictionary: return _secreto.estado_templo()
+## Ficha do adversário do torneio: {won, lost, first_win_campaign, challenge}; troféus derivados do save: {common, rare, sprite, sprite_rare, name, name_rare}.
+func ficha_secreta(id: String) -> Dictionary: return _secreto.ficha(id)
+func trofeus_secretos() -> Dictionary: return _secreto.trofeus()

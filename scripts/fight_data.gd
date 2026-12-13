@@ -9,6 +9,7 @@ const CAMINHO_ADVERSARIOS := "res://data/opponents.json"
 const CAMINHO_LIGA := "res://data/league_regional.json"  # 8a1: a liga regional entra na escada depois do Kid
 const CAMINHO_LIGA_NACIONAL := "res://data/league_national.json"  # 8b1: a liga nacional entra depois dos regionais
 const CAMINHO_LIGA_MUNDIAL := "res://data/league_world.json"  # 9b: a liga mundial entra depois da nacional
+const CAMINHO_LIGA_SECRETA := "res://data/league_secret.json"  # 10d1: o torneio secreto (o urso) entra depois do campeão mundial
 const TIPOS_PASSIVA_JOGADOR := ["fast_hands", "submission", "shin", "counter_punch", "top_control", "thai_clinch", "sheet"]  # 10c2: sheet = O LENÇOL (só plano B)
 const CAMINHO_LOJA := "res://data/shop.json"
 const CAMINHO_CARREIRA := "res://data/career.json"
@@ -104,7 +105,7 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
 		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
-		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto", caminho_liga_mundial: String = "auto", caminho_templo: String = "auto") -> FightData:
+		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto", caminho_liga_mundial: String = "auto", caminho_templo: String = "auto", caminho_liga_secreta: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
@@ -124,6 +125,11 @@ static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios:
 				caminho_liga_mundial = CAMINHO_LIGA_MUNDIAL if caminho_liga_nacional == CAMINHO_LIGA_NACIONAL else ""
 			if caminho_liga_mundial != "" and FileAccess.file_exists(caminho_liga_mundial) and d.ligas.size() >= 2:
 				d._ler_liga(TrainingData._ler_json(caminho_liga_mundial))
+				# 10d1: o torneio secreto só entra com a mundial lida; arquivo ausente = jogo da 10c2
+				if caminho_liga_secreta == "auto":
+					caminho_liga_secreta = CAMINHO_LIGA_SECRETA if caminho_liga_mundial == CAMINHO_LIGA_MUNDIAL else ""
+				if caminho_liga_secreta != "" and FileAccess.file_exists(caminho_liga_secreta) and d.ligas.size() >= 3:
+					d._ler_liga(TrainingData._ler_json(caminho_liga_secreta))
 	d._ler_loja(TrainingData._ler_json(caminho_loja))
 	d._ler_carreira(TrainingData._ler_json(caminho_carreira))
 	# 8a2: a região CENTRO e os 3 nós vêm de data/center.json (só com a árvore de sempre; arquivo ausente = árvore da 8a1).
@@ -427,6 +433,8 @@ func _ler_liga(dados: Dictionary) -> void:
 		a["passive"] = _validar_passiva_adv(item.get("passive", null), id)
 		if liga_id == "world":  # 9b: campos só da liga mundial (o campeão); o resto da escada não ganha chave nova
 			_campos_mundiais(a, item, id)
+		if liga_id == "secret":  # 10d1: campos só do torneio secreto (o urso); o resto da escada não ganha chave nova
+			_campos_secretos(a, item, id)
 		novos.append(a)
 	if novos.is_empty():
 		return
@@ -437,6 +445,18 @@ func _ler_liga(dados: Dictionary) -> void:
 	adversarios.append_array(novos)
 	var nova := {"id": liga_id, "after": depois, "location": TrainingData._txt(dados, "location", "gym"),
 		"fight_arena": TrainingData._txt(dados, "fight_arena", "arena")}
+	if liga_id == "secret":  # 10d1: nomes, arena e o convite (ids de texto; só apresentação)
+		for chave in ["name", "short_name", "arena_name", "arena_line", "arena_rules_hover"]:
+			nova[chave] = TrainingData._txt(dados, chave, "")
+		var inv = dados.get("invite", null)
+		if inv is Dictionary:
+			var paper: Array = []
+			for p in inv.get("paper", []):
+				paper.append(str(p))
+			nova["invite"] = {"object": TrainingData._txt(inv, "object", "secret_invite"), "on_object": TrainingData._txt(inv, "on_object", ""),
+				"title": TrainingData._txt(inv, "title", ""), "line": TrainingData._txt(inv, "line", ""), "paper": paper,
+				"next_label": TrainingData._txt(inv, "next_label", "secret_next"), "hover": TrainingData._txt(inv, "hover", ""),
+				"coach_line": TrainingData._txt(inv, "coach_line", ""), "milestone": TrainingData._txt(inv, "milestone", "secret_invite_seen")}
 	ligas.append(nova)
 	if liga.is_empty():
 		liga = nova
@@ -464,6 +484,88 @@ func _campos_mundiais(a: Dictionary, item: Dictionary, id: String) -> void:
 			"cap": int(TrainingData._num(sg, "cap", 99999.0, 1.0, 9999999.0, id + ".sign."))}
 
 
+## 10d1: campos do urso: textos (ids), vinheta do banco (`moment`), tempos de tela, desafio raro, troféu e o parceiro do templo.
+## Tudo só apresentação ou prêmio visual; nenhum número daqui entra na luta (o roteiro mora em `passive.bear`).
+func _campos_secretos(a: Dictionary, item: Dictionary, id: String) -> void:
+	for chave in ["nick", "anon_name", "entry_anon", "fight_line", "bench_line", "clipping", "prize_title", "prize_line", "press_title", "menu_mark"]:
+		a[chave] = TrainingData._txt(item, chave, "")
+	var d = item.get("dossier", null)
+	if d is Dictionary:
+		a["dossier"] = {"rap_sheet": TrainingData._txt(d, "rap_sheet", ""), "headline": TrainingData._txt(d, "headline", ""), "witness": TrainingData._txt(d, "witness", "")}
+	var m = item.get("moment", null)
+	if m is Dictionary:
+		var marcos: Array = []
+		for x in m.get("full", []):
+			if x is Dictionary:
+				marcos.append({"t": float(x.get("t", 0.0)), "step": str(x.get("step", "")), "judge_line": str(x.get("judge_line", ""))})
+		a["moment"] = {"id": TrainingData._txt(m, "id", "bench_break"), "full": marcos,
+			"full_s": TrainingData._num(m, "full_s", 3.6, 0.1, 30.0, id + ".moment."), "short_s": TrainingData._num(m, "short_s", 1.2, 0.1, 30.0, id + ".moment."),
+			"skip_after_s": TrainingData._num(m, "skip_after_s", 0.3, 0.0, 30.0, id + ".moment."), "skippable": m.get("skippable", true) == true,
+			"debris_stack_max": int(TrainingData._num(m, "debris_stack_max", 3.0, 0.0, 20.0, id + ".moment."))}
+	var bs = item.get("bear_screen", null)
+	if bs is Dictionary:
+		var t := {}
+		for chave in bs:
+			if str(chave).begins_with("_"):
+				continue
+			t[str(chave)] = bs[chave] if bs[chave] is String else float(bs[chave])
+		a["bear_screen"] = t
+	var tp = item.get("temple_partner", null)
+	if tp is Dictionary:
+		a["temple_partner"] = {"spot": TrainingData._txt(tp, "spot", ""), "idle_anim": TrainingData._txt(tp, "idle_anim", ""),
+			"crit_anim": TrainingData._txt(tp, "crit_anim", ""), "hover": TrainingData._txt(tp, "hover", "")}
+	var ch = item.get("challenge", null)
+	if ch is Dictionary and str(ch.get("type", "")) == "no_paw":
+		a["challenge"] = {"type": "no_paw", "min_life": TrainingData._num(ch, "min_life", 0.9, 0.0, 1.0, id + ".challenge."), "text": TrainingData._txt(ch, "text", "")}
+	var tr = item.get("trophy", null)
+	if tr is Dictionary:
+		a["trophy"] = {"id": TrainingData._txt(tr, "id", "urso_claw"), "sprite": TrainingData._txt(tr, "sprite", ""), "sprite_rare": TrainingData._txt(tr, "sprite_rare", ""),
+			"name": TrainingData._txt(tr, "name", ""), "name_rare": TrainingData._txt(tr, "name_rare", "")}
+
+
+## 10d1: passive.bear (design §10.2). Qualquer campo fora da faixa = o roteiro todo é descartado, com aviso ({} = sem roteiro).
+func _validar_bear(b: Variant, id: String) -> Dictionary:
+	if not (b is Dictionary):
+		push_warning("FightData: passive.bear de '%s' não é um bloco; sem roteiro." % id)
+		return {}
+	var ord = b.get("order", null)
+	var ordem: Array = []
+	if ord is Array and ord.size() >= 1 and ord.size() <= 6:
+		for x in ord:
+			if str(x) != "paw" and str(x) != "scratch":
+				ordem = []
+				break
+			ordem.append(str(x))
+	if ordem.is_empty() or not ordem.has("paw"):
+		push_warning("FightData: passive.bear.order de '%s' inválido (1-6 de paw/scratch, com ao menos 1 paw); sem roteiro." % id)
+		return {}
+	var faixas := {"stand_s": [0.8, 2.0], "on4_s": [0.0, 3.0], "recover_s": [0.0, 60.0], "scratch_gap_s": [0.5, 3.0], "paw_mult": [0.0, 5.0],
+		"paw_dodge_add": [0.0, 1.0], "scratch_mult": [0.0, 2.0], "open_s": [0.0, 3.0], "open_mult": [1.0, 3.0]}
+	var r := {"order": ordem}
+	for chave in faixas:
+		var v = b.get(chave, null)
+		if not (v is float or v is int) or float(v) < float(faixas[chave][0]) or float(v) > float(faixas[chave][1]):
+			push_warning("FightData: passive.bear.%s de '%s' fora de %s-%s; sem roteiro." % [chave, id, str(faixas[chave][0]), str(faixas[chave][1])])
+			return {}
+		r[chave] = float(v)
+	if float(r.recover_s) < float(r.open_s):
+		push_warning("FightData: passive.bear.recover_s de '%s' menor que open_s; sem roteiro." % id)
+		return {}
+	r["paw_crit"] = b.get("paw_crit", true) != false
+	var q = b.get("quiet", null)
+	if q is Dictionary:
+		var rq := {}
+		for chave in ["fight_sign_end_s", "sign_s", "text_s", "after_s"]:
+			var v = q.get(chave, null)
+			if not (v is float or v is int) or float(v) < 0.0 or float(v) > 10.0:
+				push_warning("FightData: passive.bear.quiet.%s de '%s' inválido; sem roteiro." % [chave, id])
+				return {}
+			rq[chave] = float(v)
+		rq["fill"] = "wait" if str(q.get("fill", "scratch")) == "wait" else "scratch"
+		r["quiet"] = rq
+	return r
+
+
 ## Passiva do adversário: {id, locks {tipo: {campo: mult 0-5}}, guard {rounds 1-3, taken_mult 0-1}}. Inválida = {} (sem passiva, com aviso).
 func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 	if v == null:
@@ -478,6 +580,10 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 	var leitura := _validar_travas(v.get("read", {}), id)  # 9b: só o campeão mundial; na luta vira `locks` do tipo principal do jogador
 	if not leitura.is_empty():
 		r["read"] = leitura
+	if v.has("bear"):  # 10d1: o roteiro do urso (4 patas, EM PÉ, PATADA, arranhões); inválido = sem roteiro, com aviso
+		var bear := _validar_bear(v.bear, id)
+		if not bear.is_empty():
+			r["bear"] = bear
 	var estudo := _validar_travas(v.get("study", {}), id)  # 8b1: só o James preparado; na luta vira `locks` do tipo estudado
 	if not estudo.is_empty():
 		r["study"] = estudo
@@ -489,7 +595,7 @@ func _validar_passiva_adv(v: Variant, id: String) -> Dictionary:
 			r["guard"] = {"rounds": int(rounds), "taken_mult": float(tm)}
 		else:
 			push_warning("FightData: guarda de '%s' inválida; ignorada." % id)
-	if not r.has("locks") and not r.has("guard") and not r.has("study") and not r.has("read"):
+	if not r.has("locks") and not r.has("guard") and not r.has("study") and not r.has("read") and not r.has("bear"):
 		push_warning("FightData: passiva '%s' de '%s' sem trava nem guarda; sem passiva." % [r.id, id])
 		return {}
 	return r

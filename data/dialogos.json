@@ -66,6 +66,7 @@
 		"temple_arrival_more": { "priority": 6, "defer": true },
 		"james_respect": { "priority": 10, "defer": false },
 		"world_league_opened": { "priority": 9, "defer": true },
+		"secret_invite_seen": { "priority": 9, "defer": true },
 		"world_champ_seen": { "priority": 9, "defer": false },
 		"world_belt_first": { "priority": 9, "defer": true },
 		"james_world": { "priority": 10, "defer": false },

@@ -270,6 +270,8 @@ func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
 		if g is Dictionary:
 			cen["guard_t"] = float(g.rounds) * float(c.round_length)
 			cen["guard_m"] = float(g.taken_mult)
+		if pv.get("bear", null) is Dictionary:
+			cen["bear"] = pv.bear  # 10d1: o roteiro do urso (4 patas, EM PÉ, PATADA, arranhões)
 	return cen
 
 
@@ -309,6 +311,28 @@ func rodar(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64A
 		for i in st.ev_guard:
 			res.events[i]["guard"] = true
 	return res
+
+
+## 10d1: o roteiro do urso desta luta (`cen.bear` vem da passiva dele; sem ele = null e a luta é a de sempre).
+func _urso_novo(cen: Dictionary, chao_marca: Array = [], causa: String = "") -> RoteiroUrso:
+	if not cen.has("bear"):
+		return null
+	return RoteiroUrso.new(cen.bear, c, chao_marca, causa)
+
+
+## 10d1: fecha o resultado contra o urso: `res.bear` (moves, paws, stands, paw_hits...) e, no registro, `bear_move`/`posture` nos eventos.
+func _urso_fechar(res: Dictionary, urso: RoteiroUrso, registro: bool) -> Dictionary:
+	if urso == null:
+		return res
+	res["bear"] = urso.resultado()
+	if registro and res.has("events"):
+		urso.anotar(res.events)
+	return res
+
+
+## 10d1: desafio raro `no_paw` (design §5.1): venceu, nenhuma patada acertou e terminou com pelo menos `min_life` da vida.
+static func desafio_sem_patada(res: Dictionary, min_life: float) -> bool:
+	return bool(res.get("win", false)) and res.has("bear") and int(res.bear.paw_hits) == 0 and float(res.pct_player) >= min_life - 1.0e-9
 
 
 ## Guarda fechada dele (8a1): o dano nele sai x taken_mult. Soma o que a guarda segurou e marca o evento (índice do que vem).
@@ -365,6 +389,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var ko := false
 	var t_ko := -1.0
 	var vencedor_ko := -1
+	var urso := _urso_novo(cen)  # 10d1: o roteiro do urso (null = luta de sempre)
 
 	while true:
 		# Próximo evento: menor tempo; no empate, contra-golpe antes de ataque normal; depois jogador.
@@ -389,10 +414,17 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if eh_contra:
 			contra_t.remove_at(idx_contra)
 			contra_q.remove_at(idx_contra)
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		else:
 			prox[quem] += intervalo
+			if urso != null and quem == 1 and urso.ataque(t, prox, intervalo, true, 0.0):
+				continue
 		var alvo := 1 - quem
 		var n: Array = num[quem]
+		if urso != null:
+			n = urso.numeros(quem, t, n, tac, prox, true, 0.0)
 		var r_esq: float
 		var r_crit: float
 		var r_var: float
@@ -429,6 +461,8 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		if registro:
@@ -460,7 +494,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	}
 	if registro:
 		res["events"] = eventos
-	return res
+	return _urso_fechar(res, urso, registro)
 
 
 ## Laço da luta com passiva de arte (porta de RegrasArte._lutar_arte, tools/sim/fase7a1_sim.py). 4 sorteios por ataque,
@@ -532,6 +566,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vantagem_no_cansaco := false  # ao chegar ao cansaço, o jogador não estava atrás (vida %)?
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen, [] if box else [float(P.get("ground_at_grip", 0.5)), t_cheia], "ground")  # 10d1
 
 	while true:
 		# Próximo evento: igual ao laço de sempre (menor tempo; contra-golpe antes; jogador antes)
@@ -561,12 +596,19 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if eh_contra:
 			contra_t.remove_at(idx_contra)
 			contra_q.remove_at(idx_contra)
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] += iv_cans if passou_cansaco else iv_j
 		else:
 			prox[1] += base
+			if urso != null and urso.ataque(t, prox, base, not urso.chao, 0.0):
+				continue
 		var alvo := 1 - quem
 		var n: Array = num[quem]
+		if urso != null:
+			n = urso.numeros(quem, t, n, tac, prox, not urso.chao, 0.0)
 		var r_esq: float
 		var r_crit: float
 		var r_var: float
@@ -610,6 +652,8 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""  # "damage" | "knockout" | "submission"
@@ -667,7 +711,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	}
 	if registro:
 		res["events"] = eventos
-	return res
+	return _urso_fechar(res, urso, registro)
 
 
 ## Laço do Muay Thai (porta de _lutar_shin, tools/sim/fase7b1_sim.py). Mesmos 4 sorteios por ataque (r_esq, r_crit, r_var, r_arte;
@@ -720,6 +764,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen)  # 10d1
 
 	while true:
 		var t: float = prox[0]
@@ -744,12 +789,19 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if eh_contra:
 			contra_t.remove_at(idx_contra)
 			contra_q.remove_at(idx_contra)
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] += iv_j
 		else:
 			prox[1] += base * (1.0 + lento * marcas)  # mancando: ele ataca mais devagar
+			if urso != null and urso.ataque(t, prox, base, true, 0.0):
+				continue
 		var alvo := 1 - quem
 		var n: Array = num[quem]
+		if urso != null:
+			n = urso.numeros(quem, t, n, tac, prox, true, 0.0)
 		var r_esq: float
 		var r_crit: float
 		var r_var: float
@@ -795,6 +847,8 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var golpe_v := ""
@@ -854,7 +908,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	}
 	if registro:
 		res["events"] = eventos
-	return res
+	return _urso_fechar(res, urso, registro)
 
 
 # --- 7b2: as 2ªs passivas (porta de _lutar_contra, _lutar_cima e _lutar_clinch de tools/sim/fase7b2_sim.py) ---
@@ -973,6 +1027,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen)  # 10d1
 
 	while true:
 		var prox_ev := _proximo_evento(prox, contra_t, contra_q)
@@ -984,10 +1039,15 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		if eh_contra:
 			contra_t.remove_at(int(prox_ev[3]))
 			contra_q.remove_at(int(prox_ev[3]))
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] += iv_j
 		else:
 			prox[1] += base
+			if urso != null and urso.ataque(t, prox, base, true, 0.0):
+				continue
 		var alvo := 1 - quem
 		var rd := int(floor(t / c.round_length + 1e-9))  # rounds que já passaram (0, 1, 2)
 		if rd > rounds_vistos:
@@ -995,6 +1055,8 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			carga_pico = maxi(carga_pico, carga)
 			rounds_vistos = rd
 		var n: Array = num[quem]
+		if urso != null:
+			n = urso.numeros(quem, t, n, tac, prox, true, 0.0)
 		var sor := _sorteios4(rng, sorteios, usados)
 		if rng == null:
 			usados += 4
@@ -1028,6 +1090,8 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1048,8 +1112,8 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			t_ko = t
 			vencedor = quem
 			break
-	return _fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
-		{"charge_peak": carga_pico, "attempts": tentativas})
+	return _urso_fechar(_fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
+		{"charge_peak": carga_pico, "attempts": tentativas}), urso, registro)
 
 
 ## Jiu-jitsu, Por cima (design 7b2 §3): em pé, acerto seu (que não derrubou por dano) pode derrubar (r_arte < td). Por cima: você bate
@@ -1097,6 +1161,7 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen, [], "ground")  # 10d1
 
 	while true:
 		var prox_ev := _proximo_evento(prox, contra_t, contra_q)
@@ -1108,10 +1173,15 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if eh_contra:
 			contra_t.remove_at(int(prox_ev[3]))
 			contra_q.remove_at(int(prox_ev[3]))
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] += iv_chao if chao else iv_pe
 		else:
 			prox[1] += base
+			if urso != null and urso.ataque(t, prox, base, not chao, urso.desde):
+				continue
 		var alvo := 1 - quem
 		var sor := _sorteios4(rng, sorteios, usados)
 		if rng == null:
@@ -1123,10 +1193,17 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		if quem == 1 and not eh_contra and chao and r_arte < esc:
 			chao = false  # ele levantou (o ataque sai em pé)
 			levantou += 1
+			if urso != null:
+				urso.levantou(t)
 		var n: Array = num[quem]
 		var dano: float = n[0]
 		var crit: float = n[1]
 		var esq: float = n[2]
+		if urso != null:
+			var nu := urso.numeros(quem, t, [dano, crit, esq], tac, prox, not chao, urso.desde)
+			dano = nu[0]
+			crit = nu[1]
+			esq = nu[2]
 		if chao:
 			if quem == 0:
 				dano *= top_d
@@ -1158,6 +1235,8 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1187,9 +1266,9 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 			t_ko = t
 			vencedor = quem
 			break
-	return _fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
+	return _urso_fechar(_fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
 		{"takedowns": quedas, "stood_up": levantou, "takedown_at": queda_em, "attempts": tentativas,
-		"opp_counter_damage": dano_contra_dele})
+		"opp_counter_damage": dano_contra_dele}), urso, registro)
 
 
 ## Muay Thai, Clinch (design 7b2 §4): com ele abaixo de `clinch_life_max`, acerto seu pode prender (r_arte < ent) por `clinch_s`.
@@ -1241,6 +1320,7 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen, [], "clinch")  # 10d1
 
 	while true:
 		var prox_ev := _proximo_evento(prox, contra_t, contra_q)
@@ -1253,10 +1333,15 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		if eh_contra:
 			contra_t.remove_at(int(prox_ev[3]))
 			contra_q.remove_at(int(prox_ev[3]))
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] += iv_cl if preso else iv_j
 		else:
 			prox[1] += base
+			if urso != null and urso.ataque(t, prox, base, not preso, maxf(0.0, preso_ate)):
+				continue
 		var alvo := 1 - quem
 		var sor := _sorteios4(rng, sorteios, usados)
 		if rng == null:
@@ -1273,6 +1358,11 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		var dano: float = n[0]
 		var crit: float = n[1]
 		var esq: float = n[2]
+		if urso != null:
+			var nu := urso.numeros(quem, t, [dano, crit, esq], tac, prox, not preso, maxf(0.0, preso_ate))
+			dano = nu[0]
+			crit = nu[1]
+			esq = nu[2]
 		if preso:
 			if quem == 0:
 				esq = 0.0
@@ -1305,6 +1395,8 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1337,9 +1429,9 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 			t_ko = t
 			vencedor = quem
 			break
-	return _fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
+	return _urso_fechar(_fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
 		{"clinches": clinches, "released": soltou, "clinch_at": clinch_em, "knees": joelhadas, "attempts": tentativas,
-		"opp_counter_damage": dano_contra_dele})
+		"opp_counter_damage": dano_contra_dele}), urso, registro)
 
 
 ## Pegada (0..1) no instante t; 0 quando a arte não tem pegada (t_cheia < 0).
@@ -1399,6 +1491,7 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var urso := _urso_novo(cen, [], "cover")  # 10d1
 
 	while true:
 		var prox_ev := _proximo_evento(prox, contra_t, contra_q)
@@ -1427,12 +1520,19 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 		if eh_contra:
 			contra_t.remove_at(int(prox_ev[3]))
 			contra_q.remove_at(int(prox_ev[3]))
+			if urso != null and quem == 1:
+				urso.pulos += 1
+				continue
 		elif quem == 0:
 			prox[0] = t + (iv_c if coberto else iv_j)
 		else:
 			prox[1] += base
+			if urso != null and urso.ataque(t, prox, base, not coberto, cob_fim if tem_cob else 0.0):
+				continue
 		var alvo := 1 - quem
 		var n: Array = num[quem]
+		if urso != null:
+			n = urso.numeros(quem, t, n, tac, prox, not coberto, cob_fim if tem_cob else 0.0)
 		var esq: float = n[2]
 		if coberto and quem == 0:
 			esq = 0.0  # debaixo do pano ele não esquiva
@@ -1467,6 +1567,8 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 		vida[alvo] -= d
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
+		if urso != null:
+			urso.acerto(quem, t, d)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1503,8 +1605,8 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 			vencedor = quem
 			break
 	var pontos_fim := n_enche if (not pend.is_empty() or cheio_sem_tempo) else pano
-	return _fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
-		{"attempts": tentativas, "covers": covers, "full_no_time": cheio_sem_tempo, "sheet_end": pontos_fim})
+	return _urso_fechar(_fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
+		{"attempts": tentativas, "covers": covers, "full_no_time": cheio_sem_tempo, "sheet_end": pontos_fim}), urso, registro)
 
 
 func _pegada(t: float, t_cheia: float) -> float:
@@ -1551,12 +1653,34 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	var id := str(_pas_adv(adv).get("id", ""))
 	if id == "" or bool(res.win):
 		return {}
+	if _pas_adv(adv).has("bear") and res.has("bear"):
+		return _nota_bear(res, adv, id)  # 10d1: fur | paw | down | claws
 	if _pas_adv(adv).get("guard", null) is Dictionary:  # quem tem guarda pesa sempre (Blindado, James preparado, Açougueiro 8b4)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
 	var blocos := int(res.get("opp_blocks", 0))
 	if blocos >= 1 or (id == "adv_slippery" and int(res.get("released", 0)) >= 2):
 		return {"id": id, "n": blocos}
 	return {}
+
+
+## 10d1: motivo da derrota contra o urso (design §4), o 1º que valer: `fur` (seu jeito é travado e a luta foi sem plano B: este motor
+## tem trava ativa), `paw` (as patadas fizeram >= 50% do dano que você levou), `down` (houve patada e nenhum golpe seu caiu na janela
+## aberta), `claws` (o resto). {id: "<passiva>_<motivo>", n: patadas que acertaram}.
+func _nota_bear(res: Dictionary, adv: Array, id: String) -> Dictionary:
+	var b: Dictionary = res.bear
+	var n := int(b.paw_hits)
+	var travada := false
+	for campo in _travas_do_adv(adv).values():
+		if float(campo) < 1.0 - 1.0e-9:
+			travada = true
+	if travada:
+		return {"id": id + "_fur", "n": n}
+	var total := float(b.paw_damage) + float(b.scratch_damage)
+	if total > 0.0 and float(b.paw_damage) >= 0.5 * total:
+		return {"id": id + "_paw", "n": n}
+	if (b.paws as Array).size() >= 1 and int(b.open_hits) == 0:
+		return {"id": id + "_down", "n": n}
+	return {"id": id + "_claws", "n": n}
 
 
 ## Motivo da derrota das 2ªs passivas (design 7b2 §12), a 1ª que valer, na ordem da tabela. {} se nenhuma.
