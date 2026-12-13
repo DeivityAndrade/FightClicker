@@ -67,3 +67,12 @@ Sobre os 30 fps das janelas do QA: com `--max-fps 30` (e com `--audio-driver Dum
 - **R5** `test_soak_jogo` parou sob carga paralela (sem mensagem); sozinho 7/7. Provável sensibilidade a carga; não ligado à 10c2.
 - **R6** A rodada do harness mostra que lutas com falas de intro (Bento) travam em `_pre == "falas"` quando o balão não aparece (meu preparo com `baloes_escondidos`); não é bug do jogo, só aviso para quem filmar o Bento.
 - Sugestão: no critério 11 passar a régua de 1,2 s para o BOING! e para o letreiro de round (B2, B3).
+
+## Reteste (commit 9e294334)
+Rodado com `APPDATA` temporário, `--position 1950,40 --max-fps 30`; nada pendente no fim; save real intocado.
+| Bug | Resultado | Evidência |
+|---|---|---|
+| B1 | **CORRIGIDO** | `ui_audit --estados f10c1_premio_raro,f10c2_premio_aviso,f10c2_aviso_unico --estrito`: 3 estados, **0 problemas**, ignore 5. Capturas `out\audit2\f10c1_premio_raro.png` e `f10c2_premio_aviso.png`: janela cabe na tela (título e VOLTAR com folga). Nenhum texto encosta em outro. Ressalva R8: no prêmio raro a linha "O CAPUZ APRENDEU UM JEITO" ficou um pouco mais colada (19 px) nas vizinhas que as outras (22 px); legível, sem tocar |
+| B2 | **CORRIGIDO** | `qa_10c2_noite.gd --f=1.0 --tat=aggressive --sem=2`: avisos de texto só em t=0,26 e t=6,34 (antes 0,26, 0,93 e 5,70). Menor intervalo 6,08 s |
+| B3 | **CORRIGIDO (texto)** | DEBAIXO DO PANO! agora sai em t=6,34, depois do letreiro (`out\cap_noite3\p2_0273_t6.40.png`); em 5,80 só o "2º ROUND" e o pano (`p2_0213_t5.80.png`), nunca dois textos juntos. Ressalva R7: o próprio pano (imagem) ainda cobre o adversário enquanto o "2º ROUND" está em tela (cobre em 5,70); é só visual e raro |
+Regressão do dia (Zé Bigorna, `sem=3`): voo→coberto 0,15–0,17 s, avisos em 7,50 e 12,90, 0 falhas. Veredito do reteste: **aprovado** (R1 aceito, R7/R8 menores).
