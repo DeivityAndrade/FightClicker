@@ -67,7 +67,8 @@ mm = f4.mm
 # =================================================================== dados
 PADRAO_BEAR = {"order": ["paw", "scratch", "scratch"], "stand_s": 1.0, "on4_s": 0.6, "recover_s": 1.6, "scratch_gap_s": 1.2,
                "paw_mult": 1.5, "paw_crit": True, "paw_dodge_add": 0.15, "scratch_mult": 0.5, "open_s": 1.0, "open_mult": 1.5,
-               "on4_guard_mult": 1.0}
+               "on4_guard_mult": 1.0,
+               "quiet": {"fight_sign_end_s": 0.15, "sign_s": 0.9, "text_s": 0.7, "after_s": 1.2, "fill": "scratch"}}
 
 
 def carregar():
@@ -104,6 +105,12 @@ URSO_ID = URSO["id"] if URSO else "opp_sec_urso"
 ON = URSO is not None and os.environ.get("SIM_10D_ON", "1") == "1"
 
 
+def desafio_ok(r, U):
+    """Desafio raro (D3, design §5.1): venceu, nenhuma patada acertou e terminou com pelo menos challenge.min_life da vida."""
+    ch = URSO.get("challenge", {})
+    return bool(r["win"] and U is not None and U.paw_hits == 0 and r["pct"][0] >= float(ch.get("min_life", 0.0)) - 1e-9)
+
+
 def adv_urso():
     return (URSO["strength"], URSO["agility"], URSO["endurance"])
 
@@ -131,27 +138,72 @@ class Urso:
         self.pulos = 0               # contragolpes dele que sumiram
         self.postura = ""            # do golpe do jogador deste evento: open | guard | stand | held
         self.plog = []               # [(t, postura)] de cada ataque do jogador
+        self.paw_hits = 0            # patadas que ACERTARAM (desafio raro: vencer com 0)
+        self.hits = 0                # golpes dele que acertaram (qualquer um)
+        self.lost_vis = 0            # patadas perdidas com ele livre na hora (foi pego durante o aviso e soltou)
+        self.zonas = self._zonas(B.get("quiet"), c)
+        self.empurros = 0            # subidas empurradas para fora do letreiro do round
+        self.extra = False           # o proximo ataque e um arranhao a mais (a subida caia no letreiro)
+        self.extras = 0
+
+    @staticmethod
+    def _zonas(q, c):
+        """Faixas em que uma SUBIDA (inicio do EM PE) nao pode comecar (storyboard 10d1 §3.0): o texto do aviso (text_s) nao pode
+        estar na tela quando o letreiro do round entra, e a subida espera after_s depois de o letreiro sair. LUTEM! sai em fight_sign_end_s;
+        o letreiro do round k entra em k x round_length e fica sign_s."""
+        if not q:
+            return []
+        z = [(-1e9, q["fight_sign_end_s"] + q["after_s"])]
+        rl, lim = c["round_length"], c["time_limit"]
+        k = 1
+        while k * rl < lim - 1e-9:
+            R = k * rl
+            z.append((R - q["text_s"], R + q["sign_s"] + q["after_s"]))
+            k += 1
+        return z
+
+    def _fora_do_letreiro(self, s0):
+        s = s0
+        for (a, b) in self.zonas:
+            if a + 1e-9 < s < b - 1e-9:
+                s = b
+        if s > s0 + 1e-9:
+            self.empurros += 1
+        return s
 
     def ataque(self, t, prox, base, livre, desde):
         B = self.B
         if self.primeiro:
             self.primeiro = False
-            prox[1] = t + B["stand_s"]                   # ele levanta agora; a patada vem stand_s depois
+            prox[1] = self._fora_do_letreiro(t) + B["stand_s"]     # ele levanta agora (ou quando o letreiro deixa); a patada vem stand_s depois
             return True
         f = (prox[1] - t) / base
-        tipo = self.order[self.k % len(self.order)]
+        tipo = "scratch" if self.extra else self.order[self.k % len(self.order)]
         if tipo == "paw":
             cur = "paw" if (livre and desde <= t - B["stand_s"] + 1e-9) else "lost"
         else:
             cur = "scratch"
-        self.k += 1
+        if not self.extra:
+            self.k += 1
+        self.extra = False
         nxt = self.order[self.k % len(self.order)]
+        g_sc = B["recover_s"] if cur == "paw" else B["scratch_gap_s"]
         if nxt == "paw":
-            gap = B["on4_s"] + B["stand_s"]
+            prox[1] = t + (B["on4_s"] + B["stand_s"]) * f
+            s0 = prox[1] - B["stand_s"]
+            s1 = self._fora_do_letreiro(s0)
+            if s1 > s0 + 1e-9:
+                if B.get("quiet", {}).get("fill", "scratch") == "scratch":
+                    self.extra = True                    # a subida cairia no letreiro: ele arranha mais uma vez e tenta de novo
+                    self.extras += 1
+                    prox[1] = t + g_sc * f
+                else:
+                    prox[1] = s1 + B["stand_s"]          # espera de 4 ate o letreiro deixar
         else:
-            gap = B["recover_s"] if cur == "paw" else B["scratch_gap_s"]
-        prox[1] = t + gap * f
+            prox[1] = t + g_sc * f
         self.cur = cur
+        if cur == "lost" and livre:
+            self.lost_vis += 1                           # levantou (parte do aviso) e foi pego no meio: patada evitada a vista
         if cur == "paw":
             self.paws.append(t)
         self.log.append((t, cur))
@@ -161,9 +213,14 @@ class Urso:
         """Ele esta EM PE (aviso) em t: o proximo ataque normal dele e a patada, falta <= stand_s para ela e ele esta livre desde o
         comeco do aviso (quem chamou ja sabe que esta livre agora)."""
         B = self.B
-        if self.order[self.k % len(self.order)] != "paw":
+        if self.extra or self.order[self.k % len(self.order)] != "paw":
             return False
-        tp = prox[1] + B["stand_s"] if self.primeiro else prox[1]
+        if self.primeiro:
+            n0 = self.empurros
+            tp = self._fora_do_letreiro(prox[1]) + B["stand_s"]
+            self.empurros = n0
+        else:
+            tp = prox[1]
         return t >= tp - B["stand_s"] - 1e-9 and desde <= tp - B["stand_s"] + 1e-9
 
     def numeros(self, quem, t, dano, crit, esq, tac, prox, livre, desde):
@@ -173,7 +230,7 @@ class Urso:
             self.postura = ""
             if self.cur == "paw":
                 return (dano * B["paw_mult"], 1.0 if B.get("paw_crit", True) else crit,
-                        min(self.c["dodge_cap"], esq + B["paw_dodge_add"] * tac[0]["dodge_mult"]))
+                        min(B.get("paw_dodge_cap", self.c["dodge_cap"]), esq + B["paw_dodge_add"] * tac[0]["dodge_mult"]))
             return dano * B["scratch_mult"], crit, esq
         if self.paws and t > self.paws[-1] + 1e-9 and t <= self.paws[-1] + B["open_s"] + 1e-9:
             self.postura, m = "open", B["open_mult"]
@@ -185,6 +242,10 @@ class Urso:
         return dano * m, crit, esq
 
     def acerto(self, quem, t):
+        if quem == 1:
+            self.hits += 1
+        if quem == 1 and self.cur == "paw" and self.paws and abs(t - self.paws[-1]) < 1e-9:
+            self.paw_hits += 1
         if quem == 0 and self.chao_em is not None and not self.chao:
             if (min(1.0, t / self.chao_em[1]) if self.chao_em[1] > 0 else 0.0) >= self.chao_em[0]:
                 self.chao = True
@@ -565,13 +626,21 @@ def _luta_um(args):
     adv = adv_urso()
     out = {}
     for t in R.tac_ids:
-        w = sinal = paws = lead_ok = lead_tot = n_lost = 0
+        w = sinal = paws = lead_ok = lead_tot = n_lost = ch = 0
+        chv = [0, 0, 0]
         tela = []
         usa_b = bool(pas_b is not None and a9.escolhe_b(R, jog, adv, t))
         for s in range(1, n + 1):
             r = R.lutar(jog, adv, t, 100000 + s)
             U = _ULT[0]
             w += 1 if r["win"] else 0
+            ch += 1 if desafio_ok(r, U) else 0
+            if r["win"] and U is not None and U.paw_hits == 0:
+                ev_ = len(U.paws) + sum(1 for (_, c_) in U.log if c_ == "lost")   # evitadas: esquivadas ou perdidas
+                vida_ = r["pct"][0]
+                chv[0] += 1 if vida_ >= 0.6 else 0           # e com 60% da vida
+                chv[1] += 1 if vida_ >= 0.75 else 0          # e com 75% da vida
+                chv[2] += 1 if vida_ >= 0.9 else 0           # e com 90% da vida
             tela.append(R.tela(r))
             sinal += 1 if (U is not None and not U.primeiro) else 0      # ele levantou (1o ataque dele) antes do fim
             for (tt, cur) in (U.log if U else []):
@@ -582,8 +651,31 @@ def _luta_um(args):
                 elif cur == "lost":
                     n_lost += 1
         out[t] = {"win": w / n, "sinal": sinal / n, "paws": paws / n, "lost": n_lost / n, "tela": (min(tela), med(tela), max(tela)),
-                  "b": usa_b}
+                  "b": usa_b, "ch": ch / n, "chv": [x / n for x in chv]}
     return args[:2] + (arte2, mult), out
+
+
+def sec_desafio():
+    """Desafio raro (D3 aprovado): vencer o urso sem levar nenhuma patada (patada esquivada ou perdida nao conta).
+    Chance por tatica no vetor mediano x fatores; 'robo' = a tatica que o robo escolhe (maior vitoria); 'max' = a melhor para o desafio."""
+    V = _vetores10d()
+    fats = [float(x) for x in os.environ.get("SIM_10D_LFAT", "0.85,1.0").split(",")]
+    n = int(os.environ.get("SIM_10D_N", "400"))
+    tarefas = [(a, k, tuple(x * f for x in V["%s|%d" % (a, k)][:3]), n, "", 0.6) for (a, k) in _combos() if V.get("%s|%d" % (a, k)) for f in fats]
+    with Pool(f8._proc()) as pool:
+        res = pool.map(_luta_um, tarefas, chunksize=1)
+    print("\n## Desafio raro: vencer sem levar patada e com >= %.0f%% da vida (%d sementes)" % (
+        100 * float(URSO.get("challenge", {}).get("min_life", 0.0)), n))
+    print("| combinacao | vetor | desafio Agr / Def / Con | vitoria Agr / Def / Con | desafio na tatica do robo | melhor tatica p/ desafio |")
+    print("|---|---|---|---|---|---|")
+    for (args, out), tk in zip(res, tarefas):
+        T = ("aggressive", "defensive", "counter")
+        fat = tk[2][0] / V["%s|%d" % (tk[0], tk[1])][0]
+        robo = max(T, key=lambda t: out[t]["win"])
+        print("| %s | x%.2f | %s | %s | %.1f%% (%s) | %.1f%% |" % (NOME[(tk[0], tk[1])], fat, " / ".join("%.1f%%" % (100 * out[t]["ch"]) for t in T),
+              " / ".join("%.0f%%" % (100 * out[t]["win"]) for t in T), 100 * out[robo]["ch"], robo, 100 * max(out[t]["ch"] for t in T)), flush=True)
+        print("|  | por tatica A/D/C: vida>=60 %s; vida>=75 %s; vida>=90 %s |  |  |  |  |" % tuple(
+            " / ".join("%.1f" % (100 * out[t]["chv"][i]) for t in T) for i in range(3)), flush=True)
 
 
 def sec_sonda():
@@ -762,7 +854,8 @@ def _caso(R, jog, tat, semente, rotulo, life0=1.0):
             "bear": copy.deepcopy(URSO["passive"]["bear"]), "life0": life0, "draws": list(g.sorteados), "win": r["win"], "ko": r["ko"],
             "t_ko": r["t_ko"] if r["t_ko"] is not None else -1.0, "t_end": r["t"], "pct_player": r["pct"][0], "pct_opponent": r["pct"][1],
             "vmax": list(r["vmax"]), "finish": FIM.get(r["metodo"], r["metodo"]),
-            "bear_moves": [[t, cur] for (t, cur) in U.log], "paws": list(U.paws), "counters_dropped": U.pulos, "events": evs}
+            "bear_moves": [[t, cur] for (t, cur) in U.log], "paws": list(U.paws), "paw_hits": U.paw_hits,
+            "challenge": desafio_ok(r, U), "counters_dropped": U.pulos, "events": evs}
 
 
 def sec_exportar():
@@ -807,7 +900,7 @@ def sec_exportar():
 def main():
     secs = sys.argv[1:] or ["sonda"]
     for s in secs:
-        {"sonda": sec_sonda, "carreira": sec_carreira, "ritmo": sec_ritmo, "luta": sec_luta, "honesta": sec_honesta,
+        {"sonda": sec_sonda, "desafio": sec_desafio, "carreira": sec_carreira, "ritmo": sec_ritmo, "luta": sec_luta, "honesta": sec_honesta,
          "teto": sec_teto, "exportar": sec_exportar}[s]()
 
 
