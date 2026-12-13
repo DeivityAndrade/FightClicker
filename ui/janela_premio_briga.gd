@@ -104,11 +104,12 @@ func _linhas_mundo(venceu: bool) -> Array:
 		var luz := UiTema.txt("world_final_win_line" if venceu else "world_final_lose_line", "").to_upper()
 		if luz != "":
 			var nl := _linhas_de(luz)
-			r.append({"h": 9.0 * float(nl) + 6.0, "f": func(y: float) -> void: _texto(luz, UiTema.Y2 if venceu else UiTema.R3, y, nl)})
+			var apertado := 5.0 if (venceu and str(p.get("art_notice", "")) != "") else 0.0  # 10c2: com a linha do aviso a janela cabe na tela
+			r.append({"h": 9.0 * float(nl) + 6.0 - apertado, "f": func(y: float) -> void: _texto(luz, UiTema.Y2 if venceu else UiTema.R3, y, nl)})
 	var aviso := str(p.get("art_notice", "")).to_upper()  # 10c2: o aviso único da arte nova (O CAPUZ APRENDEU UM JEITO), 1 vez, só no FIM DA LENDA
 	if venceu and bool(p.get("final", false)) and aviso != "":
 		GameState.aviso_arte_visto()  # o marco já foi gravado pelo prêmio; garante (nunca 2 vezes)
-		r.append({"h": 13.0, "f": func(y: float) -> void: _linha_aviso_arte(aviso, y)})
+		r.append({"h": 10.0, "f": func(y: float) -> void: _linha_aviso_arte(aviso, y)})
 	if int(p.get("clue_new", 0)) > 0:
 		var novo := str(p.get("clue_new_line", "")).to_upper()
 		if novo != "":

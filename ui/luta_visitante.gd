@@ -483,6 +483,8 @@ func quica(e: Dictionary) -> void:
 		t.sfx.boing(str(e.get("sign", "")) == "bounce")  # o quique: BOING! (com o aviso de texto, mais alto)
 	var sinal := str(e.get("sign", ""))
 	var texto := str(e.get("sign_text", ""))
+	if sinal != "" and texto != "" and t._clock - float(t._aviso_t) < 1.2:
+		texto = ""  # 10c2: a régua dos avisos de texto (>= 1,2 s entre um e outro)
 	if sinal != "" and texto != "" and not bool(e.get("ko", false)):  # B4: no golpe do K.O. nenhum aviso cobre a queda
 		_aviso(texto, UiTema.G3 if sinal == "bounce" else UiTema.WHITE)
 

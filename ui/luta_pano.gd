@@ -371,6 +371,10 @@ func revelar() -> void:
 
 ## Um aviso de texto por vez, ≥ 1,2 s depois do anterior (a régua do storyboard §4). Barrado: o pano cobre sem texto (o pano é a leitura).
 func _mostrar_aviso() -> void:
+	if t._banner.visible:  # o letreiro do round ("2º ROUND") tem a vez: o aviso espera ele sair (só se ainda está coberto)
+		if _em_cena:
+			t._apos(0.15, _mostrar_aviso)
+		return
 	if t._clock - float(t._aviso_t) < AVISO_VIDA + AVISO_INTERVALO:
 		return
 	var info := _info()
