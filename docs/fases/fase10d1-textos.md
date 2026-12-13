@@ -1,6 +1,6 @@
 # Fase 10d1 (convite, arena secreta e o urso): textos (Roteirista)
 
-Proposta para `data/ui_texts.json` e `data/dialogos.json`. **Nada foi gravado**: o Produtor ou o Programador grava. Tela em MAIÚSCULAS; falas de personagem em minúsculas (como as do Osmar). Medidas: aviso ≤ 18 colunas, linha de passiva ≤ 110. A coluna "Col." é a largura máxima já com o número no lugar de `{n}`/`{d}`. Nada do Naufrágio, do ciborgue, do mestre nem do dono do torneio (nem em sinal). Nenhuma fala antiga muda.
+Proposta para `data/ui_texts.json` e `data/dialogos.json`. **Gravados** em `data/ui_texts.json` (depois de `night_final_art_notice`, bloco `_doc_10d1`) e `data/dialogos.json` (`cl_torneio_secreto`, depois de `cl_ginasio_rua9`). Tela em MAIÚSCULAS; falas de personagem em minúsculas (como as do Osmar). Medidas: aviso ≤ 18 colunas, linha de passiva ≤ 110. A coluna "Col." é a largura máxima já com o número no lugar de `{n}`/`{d}`. Nada do Naufrágio, do ciborgue, do mestre nem do dono do torneio (nem em sinal). Nenhuma fala antiga muda.
 
 ## 1. Nomes
 | id | Texto | Col. |
@@ -107,7 +107,10 @@ Sem fala do urso (a voz é o ruído grave do `linguagem.md`). A piada é o juiz 
 | `secret_urso_trophy_rare` | TROFÉU RARO: PERNA DE BANCO ASSINADA | 36 | aviso do raro |
 | `secret_urso_menu_mark` | UMA PERNA DE BANCO NA PRATELEIRA | 32 | marco da escola |
 | `press_title_urso` | QUEM DERRUBOU O ARMANDO PARDO | 29 | manchete |
-| `secret_urso_ch` | VENÇA O URSO SEM SAIR DA GUARDA | 31 | desafio raro (texto livre; o número é do Designer) |
+| `secret_urso_ch` | SEM PATADA E COM 90% DE VIDA | 28 | desafio raro: vencer sem nenhuma patada acertar e terminar com ≥ 90% da vida (padrão `world_ch_final`) |
+| `secret_urso_ch_tip` | ESQUIVE TODA PATADA. ELE SEMPRE AVISA | 37 | dica do desafio raro |
+
+Visual do urso aprovado (v2): **sem calção**; só o brinco amarelo de inscrito na orelha e uma fita velha no punho. Nenhum texto menciona calção.
 
 ## 8. O urso treinando no templo (E9)
 | id | Texto | Col. |
