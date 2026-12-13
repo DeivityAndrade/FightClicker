@@ -70,6 +70,8 @@ var _opp_id := ""
 var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena do beco; nada vai para a carreira)
 var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
 var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
+var _pn: LutaPano  # 10c2: O LENÇOL do Gato Preto (o pano que cobre o adversário; só visual; ui/luta_pano.gd). null = sem a arte nesta luta
+var _aviso_t := -100.0  # 10c2: o relógio em que o último aviso de texto do adversário/pano começou (a régua: ≥ 1,2 s entre avisos)
 var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
 var _dados_f2: Dictionary = {}  # 10b: a fase 2 do chefe (os dados completos da luta); vazio = a luta acaba na fase 1
 var _fase2 := false  # 10b: a tela está na fase 2 do chefe (sem "1º ROUND": a luta continua)
@@ -197,6 +199,8 @@ func _ready() -> void:
 # --- Montagem (depende do adversário e da luva equipada) ---
 
 func _montar(opp_id: String) -> void:
+	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
+	_aviso_t = -100.0
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -332,6 +336,8 @@ func _montar(opp_id: String) -> void:
 	_montar_banquinho()  # 9b
 	if _mn != null:
 		_mn.montar()  # 10a
+	if _pn != null:
+		_pn.montar()  # 10c2: o pano, a sombra dele e o pano voando
 
 	for nome in ["fx_fight_hit", "fx_fight_crit", "fx_whoosh", "fx_block", "fx_dust_fall", "fx_guard_clink"]:
 		if UiTema.sprite(nome).is_empty():
@@ -852,6 +858,8 @@ func _montar_hud_passiva(hud: Control, y_tatica: float) -> void:
 			[UiTema.txt("fight_hud_standing", "EM PÉ"), UiTema.txt("fight_hud_ground", "NO CHÃO")])
 	elif _passiva == "thai_clinch":
 		_montar_sinal_fixo(hud, y_tatica, "passive_thai_clinch_9", [UiTema.txt("fight_hud_apart", "SOLTO"), UiTema.txt("fight_hud_clinch", "CLINCH")])
+	elif _passiva == "sheet" and _pn != null:
+		_pn.montar_hud(hud, y_tatica)  # 10c2: o ícone do pano e os 3 pontinhos
 	elif _passiva == "submission":
 		_grip_larg = 128.0
 		if not UiTema.sprite("icon_grip").is_empty():
@@ -1102,6 +1110,8 @@ func _agendar_tudo() -> void:
 		_lc.marcar(eventos)  # 10b: O LENÇOL no golpe final das vitórias da noite (depois de o chefe vencido)
 	for e in eventos:
 		_agendar_evento(e)
+	if _pn != null:
+		_pn.agendar()  # 10c2: o pano (voo, cobertura, saída), depois de marcado o golpe final da noite
 	_ko_nome = "ko"
 	for e in eventos:
 		if bool(e.get("ko", false)):
@@ -1145,6 +1155,8 @@ func _agendar_tudo() -> void:
 		var lencol_pontos := vencedor == 0 and _lc != null and _lc.pontos(t_end)  # 10b: O LENÇOL também no gongo (design §8.1)
 		_cue(t_end, func() -> void:
 			_sair_do_chao(-1)
+			if _pn != null:
+				_pn.revelar()  # 10c2: o pano nunca fica em cena no TEMPO!
 			sfx.sino_fim()
 			_texto_banner(UiTema.txt("fight_time", "TEMPO!"), UiTema.Y2, 2))
 		_cue(t_end + 0.35, func() -> void:
@@ -1332,6 +1344,7 @@ func _quadro_marcas(q: int) -> void:
 func _numero_aviso(texto: String, cor: Color) -> void:
 	if _bloqueado(_ponto_cabeca(1) + Vector2(0, -14)):
 		return
+	_aviso_t = _clock  # 10c2: a régua dos avisos de texto
 	var n := _pegar_numero()
 	_ordem_numeros += 1
 	n.definir_z(940 + _ordem_numeros % 40)
@@ -1703,8 +1716,13 @@ func _acertou(e: Dictionary) -> void:
 	if quem == 1 and _fx_choque != null and str(e.get("anim_usada", "")) in ["heavy", "ground_punch"] and not bloqueado:
 		_choque(contato)  # 2a2: o choque do Apagão no ponto do golpe forte
 
+	var no_pano := alvo == 1 and _pn != null and _pn.coberto()  # 10c2: o soco cai debaixo do pano
 	if alvo == 1 and _borracha():
-		_mn.visitante().quica(e)  # 10c1: BOING! / ESCORREGOU! (1 aviso por vez) e a máscara que escorrega
+		_mn.visitante().quica(_pn.filtrar_quique(e) if _pn != null else e)  # 10c1: BOING! / ESCORREGOU! (1 aviso por vez) e a máscara que escorrega
+	if _pn != null:
+		_pn.evento(e)  # 10c2: os pontinhos (golpe dele que entrou)
+		if no_pano:
+			_pn.afundar()
 	_hud_embalo(int(e.get("streak", 0)))
 	_hud_passiva2(e)
 	if _passiva == "shin":
@@ -1712,7 +1730,10 @@ func _acertou(e: Dictionary) -> void:
 	_fase_visual = str(e.get("phase_after", _fase_visual))  # a queda leva os dois ao chão (as poses de repouso mudam)
 
 	# Número flutuante: sai do ponto de contato e sobe.
-	_numero_de_dano(float(e.damage), tipo, bloqueado, Vector2(contato.x, contato.y - 6.0), guarda)
+	if no_pano:
+		_numero_de_dano(float(e.damage), tipo, bloqueado, _pn.origem_do_numero(contato), guarda, true)  # 10c2: ao lado do pano, branco
+	else:
+		_numero_de_dano(float(e.damage), tipo, bloqueado, Vector2(contato.x, contato.y - 6.0), guarda)
 	if alvo == 1 and bool(e.get("opp_block", false)):
 		_sinal_adversario("block", str(e.get("opp_block_type", _passiva)))  # a passiva dele segurou: AGUENTOU! / NÃO CAIU / ESCAPOU! (8b1: pelo jeito travado)
 
@@ -1739,7 +1760,10 @@ func _acertou(e: Dictionary) -> void:
 		sfx.bloqueio()
 	# 10c1-sons: no acerto que quica o BOING! (em luta_visitante) toca por cima; o impacto fica só como batida leve por baixo
 	var quica_borracha := alvo == 1 and _borracha() and bool(e.get("bounce", false))
-	sfx.golpe_luta(forte and not quica_borracha, bloqueado or quica_borracha or (guarda and not _borracha()))
+	if no_pano:
+		sfx.golpe_abafado(forte and not quica_borracha)  # 10c2: o soco de sempre, abafado pelo pano (-4 dB e filtro de graves)
+	else:
+		sfx.golpe_luta(forte and not quica_borracha, bloqueado or quica_borracha or (guarda and not _borracha()))
 	if alvo == 1 and bool(e.get("opp_block", false)):
 		_tremer(1, 0.1)
 	if tipo == "crit":
@@ -2055,7 +2079,7 @@ func _mostrar_combo() -> void:
 
 ## Número de dano que sobe do ponto de contato. O mais recente fica por cima e os que estavam embaixo dele são
 ## empurrados para cima (a mesma solução da garagem), para dois golpes seguidos no mesmo ponto não se encavalarem.
-func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2, guarda: bool = false) -> void:
+func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2, guarda: bool = false, coberto: bool = false) -> void:
 	var forte := tipo == "crit" or tipo == "counter"
 	if _bloqueado(origem):
 		return
@@ -2071,7 +2095,7 @@ func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2
 	elif tipo == "counter":
 		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}), UiTema.B3, true, "", origem + Vector2(0, -6), 0.8, 24.0)
 	else:
-		n.iniciar(NumberFormat.fmt(dano), UiTema.G3 if bloqueado else UiTema.Y1, false, "", origem, 0.6, 20.0)
+		n.iniciar(NumberFormat.fmt(dano), UiTema.G3 if bloqueado else (UiTema.WHITE if coberto else UiTema.Y1), false, "", origem, 0.6, 20.0)  # 10c2: debaixo do pano o número é branco
 	Sala.afastar(_numeros, n, true)  # na arena o recém-chegado empurra todos (crítico ou não)
 
 
@@ -2108,6 +2132,8 @@ func _esquivou(e: Dictionary) -> void:
 
 
 func _cair(i: int) -> void:
+	if i == 1 and _pn != null:
+		_pn.revelar()  # 10c2: o corpo cai à vista (o pano já saiu)
 	var l: Dictionary = _l[i]
 	l.estado = "ko"
 	var spr: AnimSprite = l.spr
@@ -2339,6 +2365,9 @@ func _sinal_pequeno(chave: String) -> void:
 func _sinal_adversario(chave: String, trava: String = "") -> void:
 	if _pre != "" or _outro != 0:
 		return
+	if _pn != null and _pn.em_cena():
+		return  # 10c2: com o pano em cena nenhum outro aviso dele (ele não ataca nem esquiva)
+	_aviso_t = _clock
 	if _mn != null and _mn.sinal(chave):
 		return
 	if trava != "" and _opp_sinais.has("block:" + trava):

@@ -104,7 +104,12 @@ func _linhas_mundo(venceu: bool) -> Array:
 		var luz := UiTema.txt("world_final_win_line" if venceu else "world_final_lose_line", "").to_upper()
 		if luz != "":
 			var nl := _linhas_de(luz)
-			r.append({"h": 9.0 * float(nl) + 6.0, "f": func(y: float) -> void: _texto(luz, UiTema.Y2 if venceu else UiTema.R3, y, nl)})
+			var apertado := 5.0 if (venceu and str(p.get("art_notice", "")) != "") else 0.0  # 10c2: com a linha do aviso a janela cabe na tela
+			r.append({"h": 9.0 * float(nl) + 6.0 - apertado, "f": func(y: float) -> void: _texto(luz, UiTema.Y2 if venceu else UiTema.R3, y, nl)})
+	var aviso := str(p.get("art_notice", "")).to_upper()  # 10c2: o aviso único da arte nova (O CAPUZ APRENDEU UM JEITO), 1 vez, só no FIM DA LENDA
+	if venceu and bool(p.get("final", false)) and aviso != "":
+		GameState.aviso_arte_visto()  # o marco já foi gravado pelo prêmio; garante (nunca 2 vezes)
+		r.append({"h": 10.0, "f": func(y: float) -> void: _linha_aviso_arte(aviso, y)})
 	if int(p.get("clue_new", 0)) > 0:
 		var novo := str(p.get("clue_new_line", "")).to_upper()
 		if novo != "":
@@ -230,6 +235,24 @@ func _capacete(spr: String, y: float) -> void:
 	var q := UiTema.tamanho_quadro(spr)
 	var t := UiTema.textura_rect(painel, spr, roundf(320.0 - q.x / 2.0), y)
 	UiTema.alinhar(t, "center_h")
+
+
+## 10c2: o ícone do capuz (9x9) + o aviso, o grupo centralizado na linha.
+func _linha_aviso_arte(texto: String, y: float) -> void:
+	var ic := "art_gato_preto_9"
+	var tem := not UiTema.sprite(ic).is_empty()
+	var grupo := UiTema.largura_visivel(texto) + (12.0 if tem else 0.0)
+	var gx := roundf(320.0 - grupo / 2.0)
+	var linha := Control.new()
+	linha.name = "AvisoArte"
+	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	linha.position = Vector2(gx, y)
+	linha.size = Vector2(grupo, 9)
+	linha.set_meta("ui_pos", "center_h")
+	painel.add_child(linha)
+	if tem:
+		UiTema.textura_rect(linha, ic, 0, 0)
+	UiTema.rotulo(linha, texto, UiTema.Y1, 12.0 if tem else 0.0, 0)
 
 
 ## Faixa vermelha "DESAFIO CUMPRIDO" com o gato, no meio da janela (fundo escuro: texto cream).

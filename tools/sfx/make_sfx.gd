@@ -77,6 +77,7 @@ func _initialize() -> void:
 	_salvar("rubber_step", _passo_de_borracha())
 	_salvar("mask_fwip", _mascara_fwip())
 	_salvar("cymbal_short", _prato_curto())
+	_salvar("sheet_whoosh", _pano_voando())  # 10c2: o pano do LENÇOL voando (na saída a tela toca o mesmo som 2 semitons acima)
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -987,6 +988,28 @@ func _mascara_fwip() -> PackedFloat32Array:
 		a += (_rng.randf_range(-1.0, 1.0) - a) * (0.12 + 0.5 * x)
 		b += (a - b) * 0.4
 		s[i] = (a - b) * 2.4 * sin(PI * x) * (1.0 - 0.4 * x)
+	return _normalizar(s, 0.5)
+
+
+# O pano voando (10c2, ~0,25 s): tecido pesado cortando o ar. Ruído grave filtrado, abre e fecha devagar, com um "fofo" de tecido
+# (tom baixo curto) no meio. Mais surdo e mais gordo que o whoosh de soco.
+func _pano_voando() -> PackedFloat32Array:
+	var dur := 0.25
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var b := 0.0
+	var c := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		a += (_rng.randf_range(-1.0, 1.0) - a) * (0.07 + 0.16 * sin(PI * x))
+		b += (a - b) * 0.35
+		c += (b - c) * 0.5
+		var env := pow(sin(PI * minf(1.0, x * 1.05)), 0.8) * (1.0 - 0.3 * x)
+		var fofo := 0.35 * sin(TAU * 95.0 * t) * exp(-pow((x - 0.45) / 0.18, 2.0))
+		s[i] = (c * 3.2 + fofo) * env
 	return _normalizar(s, 0.5)
 
 

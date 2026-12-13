@@ -63,6 +63,8 @@ func _montar(fim: Dictionary = {}, camp_w3: int = 12, local: String = "temple") 
 	if not fim.is_empty():
 		mundo[FIM] = fim
 	_f()._montar(local, mundo)
+	if not fim.is_empty():
+		au.gs._linhagem.aviso_arte_visto(false)  # 10c2: quem já venceu vê o aviso do capuz 1 vez; os estados da 10c1 são sobre outra coisa (o aviso tem estado próprio: f10c2_aviso_unico)
 
 
 func _fim() -> void:

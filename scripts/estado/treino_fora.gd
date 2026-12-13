@@ -242,8 +242,18 @@ func _fator_arte(id: String) -> float:
 	if art == gs.segunda_arte:
 		return gs.linhagem.split
 	if art == gs.arte_id:
+		if not _segunda_tem_minigame():  # 10c2: O LENÇOL não tem minigame: o sorteio fica idêntico ao de quem não tem 2ª arte
+			return 1.0
 		return 1.0 - gs.linhagem.split
 	return 1.0
+
+
+## Algum minigame do convite (invite.kinds[*].art) é da 2ª arte?
+func _segunda_tem_minigame() -> bool:
+	for k in gs.minigames.invite.kinds:
+		if str(_kind_cfg(str(k)).get("art", "")) == gs.segunda_arte:
+			return true
+	return false
 
 
 ## Qual convite abre agora (sorteio com semente própria: não toca em nenhum sorteio do jogo e reabrir o jogo dá o mesmo).

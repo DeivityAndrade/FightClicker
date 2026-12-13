@@ -41,6 +41,21 @@ func marcar(eventos: Array) -> void:
 			return
 
 
+## 10c2: quando começa a cena do golpe final da noite (a capa que cobre o vulto), ou `INF` se o golpe final não é O LENÇOL. O pano do Gato Preto sai ANTES disso
+## (os dois panos nunca estão em cena juntos).
+func inicio_do_golpe_final() -> float:
+	var s := UiTema.sprite(ANIM)
+	if s.is_empty():
+		return INF
+	var fps := maxf(float(s.get("fps", 12.0)), 1.0)
+	var mostra := int(s.get("show_body_frame", 7))
+	for e in t.luta.events:
+		if int(e.who) == 0 and bool(e.get("lencol", false)):
+			var ini := float(e.t) - float(mostra) / fps
+			return ini if ini >= 0.15 else INF
+	return INF
+
+
 ## Agenda a camada e o golpe; `true` = o lençol tomou o lugar do golpe normal. Sem tempo para a cena (golpe nos primeiros instantes) = `false`.
 func golpe(t_contato: float, anim: String, _antes: float) -> bool:
 	var s := UiTema.sprite(ANIM)

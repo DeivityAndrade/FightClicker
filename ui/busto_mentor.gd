@@ -6,6 +6,8 @@ extends RefCounted
 
 ## `tipo` = "first" | "disciple"; `campanha` = número da campanha do mentor; `look` = o visual salvo (ou null).
 static func textura(tipo: String, campanha: int, look: Variant) -> Texture2D:
+	if tipo == "black_cat":  # 10c2: a 3ª escolha de 2ª arte não tem mentor: o capuz pendurado no prego ocupa o lugar do busto (mesmo 28x30)
+		return UiTema.textura("mural_portrait_capuz")
 	if tipo == "first":
 		return UiTema.textura("mural_portrait_john")
 	var lk: Dictionary = GameState.disciples.validar_look(look) if look is Dictionary else GameState.disciples.look_padrao.duplicate()

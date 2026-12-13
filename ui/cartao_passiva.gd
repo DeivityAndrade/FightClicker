@@ -35,6 +35,7 @@ func montar(bloco: Dictionary, arte: String, animar: bool, plano_b: bool = false
 	add_child(_corpo)
 	var tipo := str(bloco.get("kind", ""))
 	var segunda := tipo in ["counter_punch", "top_control", "thai_clinch"]  # 7b2: a 2ª passiva da arte
+	var pano := tipo == "sheet"  # 10c2: O LENÇOL (a 3ª escolha de 2ª arte): ícone do pano na linha e 3 pontinhos + K.O. por golpe coberto
 	var icone_linha := _icone_linha(tipo)
 	var shin := icone_linha != ""
 	var recuo := 12.0 if shin else 0.0  # Muay Thai e 2ªs passivas: o ícone fica na margem esquerda da linha
@@ -68,6 +69,8 @@ func montar(bloco: Dictionary, arte: String, animar: bool, plano_b: bool = false
 	var estado: Dictionary = bloco.get("state", {})
 	if boxe:
 		_indicador_boxe(estado, y_ind)
+	elif pano:
+		_indicador_pano(estado, y_ind)
 	elif tipo == "counter_punch":
 		_indicador_carga(estado, y_ind)
 	elif segunda:
@@ -141,6 +144,8 @@ func _icone_linha(tipo: String) -> String:
 			return "icon_charge"
 		"top_control", "thai_clinch":
 			return "passive_%s_9" % tipo
+		"sheet":
+			return "passive_sheet_9"  # 10c2
 	return ""
 
 
@@ -161,6 +166,26 @@ func _indicador_carga(est: Dictionary, y: float) -> void:
 	var gx := roundf((INTERIOR - grupo) / 2.0)
 	for i in n:
 		pip_carga(faixa, gx + passo * float(i), 1.0, 0)
+	UiTema.rotulo(faixa, pct, UiTema.WHITE, gx + largura_pips + 6.0, 2.0)
+
+
+## O LENÇOL (10c2): os 3 pontinhos apagados + a chance de K.O. por golpe coberto ("27%"), o grupo centralizado (como o Boxe).
+func _indicador_pano(est: Dictionary, y: float) -> void:
+	var n := int(est.get("hits_to_fill", 3))
+	var pct := "%d%%" % int(round(100.0 * float(est.get("ko_chance", 0.0))))
+	var faixa := Control.new()
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	faixa.position = Vector2(PAD, y)
+	faixa.size = Vector2(INTERIOR, ALT_INDICADOR)
+	faixa.set_meta("ui_margens", "h")
+	_corpo.add_child(faixa)
+	indicador = faixa
+	var passo := 9.0
+	var largura_pips := passo * float(n) - 2.0
+	var grupo := largura_pips + 6.0 + UiTema.largura_visivel(pct)
+	var gx := roundf((INTERIOR - grupo) / 2.0)
+	for i in n:
+		pip_pano(faixa, gx + passo * float(i), 2.0, 0)
 	UiTema.rotulo(faixa, pct, UiTema.WHITE, gx + largura_pips + 6.0, 2.0)
 
 
@@ -281,6 +306,36 @@ static func bolinha(pai: Control, x: float, y: float, estado: int) -> Control:
 	q.size = Vector2(7, 7)
 	pai.add_child(q)
 	return q
+
+
+## Pontinho do pano O LENÇOL (10c2, 7x7). estado: 0 apagado, 1 aceso, 2 clarão (1 quadro, ao acender), 3 cheio (pisca com o 1).
+static func pip_pano(pai: Control, x: float, y: float, estado: int) -> Control:
+	if not UiTema.sprite("ui_sheet_pip").is_empty():
+		var t := TextureRect.new()
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var at := AtlasTexture.new()
+		at.atlas = UiTema.textura("ui_sheet_pip")
+		at.region = Rect2(7.0 * float(estado), 0, 7, 7)
+		t.texture = at
+		t.stretch_mode = TextureRect.STRETCH_KEEP
+		t.position = Vector2(x, y)
+		t.size = Vector2(7, 7)
+		pai.add_child(t)
+		return t
+	var q := ColorRect.new()
+	q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	q.color = UiTema.G1 if estado == 0 else (UiTema.R3 if estado == 1 else UiTema.Y2)
+	q.position = Vector2(x, y)
+	q.size = Vector2(7, 7)
+	pai.add_child(q)
+	return q
+
+
+static func definir_pip_pano(b: Control, estado: int) -> void:
+	if b is TextureRect and (b as TextureRect).texture is AtlasTexture:
+		((b as TextureRect).texture as AtlasTexture).region = Rect2(7.0 * float(estado), 0, 7, 7)
+	elif b is ColorRect:
+		(b as ColorRect).color = UiTema.G1 if estado == 0 else (UiTema.R3 if estado == 1 else UiTema.Y2)
 
 
 ## Losango de carga do Contragolpista (9x9). estado: 0 vazia, 1 carregada, 2 acendendo (clarão de 1 quadro), 3 cheia (pisca com a 1).

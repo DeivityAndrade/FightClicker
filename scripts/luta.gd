@@ -147,6 +147,8 @@ func _estado(jog: Array, adv: Array, tatica_id: String, com_adv: bool) -> Dictio
 			"opp_counter": float(tp.get("opponent_counter", 0.0))}
 	if P.type == "shin":
 		return _estado_shin(ej, ea, P, tp)
+	if P.type == "sheet":
+		return _estado_sheet(ej, ea, P, tp, tatica_id)
 	var tem_r: bool = ej[2] + ea[0] > 0.0
 	var fr := _clamp_fator(2.0 * ej[2] / (ej[2] + ea[0]), P.grip_endurance_min, P.grip_endurance_max) if tem_r else 1.0
 	var taxa := minf(P.grip_rate_max, P.grip_per_round * fr * float(tp.get("grip_mult", 1.0)) * (1.0 + extra_passiva))
@@ -215,6 +217,18 @@ func _estado_shin(ej: Array, ea: Array, P: Dictionary, tp: Dictionary) -> Dictio
 		"agi_factor": fa, "crit_now": n1, "crit_per_mark": cpm, "crit_full": cheio,
 		"slow_full": P.slow_per_mark * float(tp.get("slow_mult", 1.0)) * mmax, "spin_ko": sko, "spin_chance": cheio * sko,
 		"opp_counter": float(tp.get("opponent_counter", 0.0)), "marks_per_counter": float(tp.get("marks_per_counter", 0.0))}
+
+
+## O LENÇOL (10c2, design §3.3): números fixos da prévia. Fator de força, chance de K.O. debaixo do pano, chance de ele te acertar
+## e quanto leva para o pano encher. Determinístico.
+func _estado_sheet(ej: Array, ea: Array, P: Dictionary, tp: Dictionary, tatica_id: String) -> Dictionary:
+	var ff := _fator(ej[0], ea[2], P.ko_strength_min, P.ko_strength_max)
+	var ko := minf(P.ko_cap, float(P.ko_base) * ff * float(tp.get("ko_mult", 1.0)))
+	var acerto: float = 1.0 - golpe(ea, ej, NEUTRA, _tatica(tatica_id))[2]  # chance de um ataque normal dele entrar em você
+	var n := int(P.hits_to_fill)
+	return {"kind": "sheet", "hits_to_fill": n, "cover_s": P.cover_s, "launch_s": P.launch_s, "str_factor": ff,
+		"ko_chance": ko, "ko_life": P.ko_life_max, "opp_hit": acerto,
+		"fill_s": float(n) * float(c.attack_interval) / acerto if acerto > 0.0 else 99.0}
 
 
 ## Prepara tudo o que é fixo na luta (calculado uma vez, §4.1).
@@ -322,6 +336,8 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 				return _rodar_cima(cen, rng, sorteios, registro)
 			"thai_clinch":
 				return _rodar_clinch(cen, rng, sorteios, registro)
+			"sheet":
+				return _rodar_sheet(cen, rng, sorteios, registro)  # 10c2: O LENÇOL (só plano B)
 		return _rodar_arte(cen, rng, sorteios, registro)
 	var limite: float = c.time_limit
 	var intervalo: float = c.attack_interval
@@ -1327,6 +1343,170 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 
 
 ## Pegada (0..1) no instante t; 0 quando a arte não tem pegada (t_cheia < 0).
+## Fim do round que contém o instante L: [fim, é o último round] (no último, o fim é o `time_limit`). Usado pelo pano (10c2).
+func _fim_do_round(L: float) -> Array:
+	var rl: float = c.round_length
+	var nr := int(round(float(c.time_limit) / rl))
+	var r := int(floor(L / rl + 1e-9))
+	if r + 1 >= nr:
+		return [float(c.time_limit), true]
+	return [float(r + 1) * rl, false]
+
+
+## O LENÇOL (10c2, design §3.2; porta de _lutar_sheet em tools/sim/fase10c2_sim.py). O laço sem arte com 4 sorteios por ataque
+## (r_esq, r_crit, r_var, r_arte). O pano é um pseudo-evento que NÃO sorteia e vem antes de tudo no empate: cada golpe dele que entra
+## (e não te derruba) acende 1 pontinho; cheio, o pano voa `launch_s` e cobre `cover_s` (cortado no gongo). Coberto, ele não ataca nem
+## esquiva e você bate a cada `attack_interval x cover_interval_mult`; com ele em `ko_life_max` ou menos, cada golpe seu coberto que
+## não derrubou pode ser K.O. (r_arte < ko_chance). Resultado: finish "sheet_ko", covers [[t_do_acerto, t0, t1, esperou]],
+## full_no_time, attempts, sheet_end (pontinhos no fim). Eventos ganham `sheet` (pontinhos depois do golpe) e `covered`;
+## o pano é o evento {who: -1, type: "sheet_on", until}.
+func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
+	var P: Dictionary = cen.pas if cen.get("pas", {}).size() > 0 else passiva  # 9a1: já com a trava dele
+	var est: Dictionary = cen.est
+	var limite: float = c.time_limit
+	var base: float = c.attack_interval
+	var atraso: float = c.counter_delay
+	var spread: float = c.damage_spread
+	var st: Dictionary = cen.get("st", {})  # 8a1: estado da passiva dele (vazio = nenhuma)
+	var guard_t: float = float(cen.get("guard_t", -1.0))
+	var guard_m: float = float(cen.get("guard_m", 1.0))
+	var cm: float = c.crit_multiplier
+	var tac: Array = cen.tac
+	var vmax: Array = cen.vmax
+	var num: Array = cen.num
+	var vida := [vmax[0] * float(cen.get("life0", 1.0)), vmax[1]]
+	var iv_j: float = base * float(P.interval_mult)
+	var iv_c: float = base * float(P.cover_interval_mult)
+	var n_enche := int(P.hits_to_fill)
+	var ko_chance: float = est.ko_chance
+	var ko_vida: float = P.ko_life_max
+	var prox := [0.0, 0.0]
+	prox[cen.primeiro] = c.first_attack
+	prox[1 - cen.primeiro] = c.first_attack + base / 2.0
+	var contra_t: Array[float] = []
+	var contra_q: Array[int] = []
+	var cont := {"attacks": [0, 0], "counters": [0, 0], "hits": [0, 0], "dodges": [0, 0], "crits": [0, 0], "damage": [0.0, 0.0]}
+	var eventos: Array = []
+	var usados := 0
+	var pano := 0  # pontinhos acesos (0 .. hits_to_fill - 1)
+	var pend: Array = []  # pano no ar: [L (cobre), fim, t_do_acerto, esperou]
+	var tem_cob := false
+	var cob_ini := 0.0
+	var cob_fim := 0.0
+	var cheio_sem_tempo := false
+	var covers: Array = []
+	var tentativas := 0
+	var finish := ""
+	var t_ko := -1.0
+	var vencedor := -1
+
+	while true:
+		var prox_ev := _proximo_evento(prox, contra_t, contra_q)
+		var t: float = prox_ev[0]
+		var quem: int = prox_ev[2]
+		var eh_contra: bool = int(prox_ev[1]) == 0
+		var eh_pano := false
+		if not pend.is_empty() and float(pend[0]) <= t:  # no empate o pano vem antes (tipo -1)
+			t = float(pend[0])
+			eh_pano = true
+		if t > limite + 1e-9:
+			break
+		if eh_pano:
+			cob_ini = float(pend[0])
+			cob_fim = float(pend[1])
+			tem_cob = true
+			covers.append([float(pend[2]), cob_ini, cob_fim, bool(pend[3])])
+			pend = []
+			if prox[0] > cob_ini:
+				prox[0] = cob_ini  # o 1º soco debaixo do pano sai na hora
+			prox[1] = maxf(prox[1], cob_fim)  # coberto ele não ataca; o ataque que cairia no meio sai no fim
+			if registro:
+				eventos.append(_evento2(cob_ini, -1, "sheet_on", false, 0.0, cob_fim, "", {"sheet": 0, "covered": false, "until": cob_fim}))
+			continue
+		var coberto: bool = tem_cob and cob_ini - 1.0e-9 <= t and t < cob_fim - 1.0e-9
+		if eh_contra:
+			contra_t.remove_at(int(prox_ev[3]))
+			contra_q.remove_at(int(prox_ev[3]))
+		elif quem == 0:
+			prox[0] = t + (iv_c if coberto else iv_j)
+		else:
+			prox[1] += base
+		var alvo := 1 - quem
+		var n: Array = num[quem]
+		var esq: float = n[2]
+		if coberto and quem == 0:
+			esq = 0.0  # debaixo do pano ele não esquiva
+		var sor := _sorteios4(rng, sorteios, usados)
+		if rng == null:
+			usados += 4
+		var r_esq: float = sor[0]
+		var r_crit: float = sor[1]
+		var r_var: float = sor[2]
+		var r_arte: float = sor[3]
+		cont.attacks[quem] += 1
+		if eh_contra:
+			cont.counters[quem] += 1
+		if not eh_contra and r_esq < esq:
+			cont.dodges[alvo] += 1
+			if tac[alvo].counter_mult > 0.0 and t + atraso <= limite + 1e-9:
+				contra_t.append(t + atraso)
+				contra_q.append(alvo)
+			if registro:
+				eventos.append(_evento2(t, quem, "dodge", false, 0.0, vida[alvo], "",
+					{"sheet": n_enche if cheio_sem_tempo else pano, "covered": coberto}))
+			continue
+		var e_crit: bool = r_crit < n[1]
+		var d: float = n[0]
+		if e_crit:
+			d *= 1.0 + (cm - 1.0) * (1.0 - tac[alvo].crit_guard)
+		if eh_contra:
+			d *= tac[quem].counter_mult
+		d *= 1.0 + spread * (2.0 * r_var - 1.0)
+		if alvo == 1 and t < guard_t:  # 8a1: guarda fechada dele
+			d = _guarda(st, d, guard_m, eventos.size())
+		vida[alvo] -= d
+		cont.hits[quem] += 1
+		cont.damage[quem] += d
+		if e_crit:
+			cont.crits[quem] += 1
+		var fim := ""
+		if vida[alvo] <= 1e-9 * vmax[alvo]:
+			fim = "damage"
+		elif quem == 0:
+			if coberto and vida[1] <= ko_vida * vmax[1]:
+				tentativas += 1
+				if r_arte < ko_chance:
+					fim = "sheet_ko"
+		elif pend.is_empty() and not cheio_sem_tempo and (not tem_cob or t >= cob_fim - 1.0e-9):
+			pano += 1  # golpe dele que entrou e não te derrubou: 1 pontinho
+			if pano >= n_enche:
+				pano = 0
+				var L: float = t + float(P.launch_s)
+				var fr := _fim_do_round(L)
+				var esperou := false
+				if float(fr[0]) - L < float(P.min_cover_s) - 1.0e-9:
+					if bool(fr[1]):
+						cheio_sem_tempo = true  # sem tempo no último round: o pano nunca cai
+					else:
+						L = float(fr[0]) + float(P.round_wait_s)  # espera o próximo round (depois do LUTEM!)
+						fr = _fim_do_round(L)
+						esperou = true
+				if not cheio_sem_tempo:
+					pend = [L, minf(L + float(P.cover_s), float(fr[0])), t, esperou]
+		if registro:
+			eventos.append(_evento2(t, quem, "crit" if e_crit else "hit", eh_contra, d, maxf(0.0, vida[alvo]),
+				fim if fim != "damage" else "",
+				{"sheet": n_enche if (not pend.is_empty() or cheio_sem_tempo) else pano, "covered": coberto}))
+		if fim != "":
+			finish = fim
+			t_ko = t
+			vencedor = quem
+			break
+	var pontos_fim := n_enche if (not pend.is_empty() or cheio_sem_tempo) else pano
+	return _fechar_passiva2(vida, vmax, finish, t_ko, vencedor, cont, usados, eventos, registro,
+		{"attempts": tentativas, "covers": covers, "full_no_time": cheio_sem_tempo, "sheet_end": pontos_fim})
+
+
 func _pegada(t: float, t_cheia: float) -> float:
 	return minf(1.0, t / t_cheia) if t_cheia > 0.0 else 0.0
 
@@ -1343,6 +1523,8 @@ func nota_passiva(res: Dictionary, tatica_id: String) -> Dictionary:
 		return _nota_passiva2(res)
 	if passiva.type == "shin":
 		return _nota_shin(res, tatica_id, vmax_j, t_fim)
+	if passiva.type == "sheet":
+		return _nota_sheet(res)
 	if passiva.type == "fast_hands":
 		var pct := 100.0 * float(res.opp_counter_damage) / vmax_j
 		if tatica_id == "aggressive" and float(res.opp_counter_damage) >= 0.2 * vmax_j:
@@ -1407,6 +1589,16 @@ func _nota_passiva2(res: Dictionary) -> Dictionary:
 	return {}
 
 
+## Motivo da derrota do LENÇOL (10c2 §7): pano_short (nunca cobriu: n = pontinhos de 3) | pano_held (cobriu e ele aguentou: n = vezes
+## em que tentou o K.O.) | pano_never_hurt (cobriu, mas ele nunca baixou de 40%).
+func _nota_sheet(res: Dictionary) -> Dictionary:
+	if res.covers.is_empty():
+		return {"id": "pano_short", "n": int(res.sheet_end), "r": 0}
+	if int(res.attempts) >= 1:
+		return {"id": "pano_held", "n": res.covers.size(), "r": 0}
+	return {"id": "pano_never_hurt", "n": 0, "r": 0}
+
+
 ## Motivo da derrota do Muay Thai (design 7b1 §11), a 1ª que valer: mt_counter | mt_marks_late | mt_held | mt_never_hurt.
 func _nota_shin(res: Dictionary, tatica_id: String, vmax_j: float, t_fim: float) -> Dictionary:
 	var cheia: float = res.marks_full_at
@@ -1459,7 +1651,7 @@ func chance_detalhada(jog: Array, adv: Array, tatica_id: String, n: int = 0, con
 		if r.win:
 			w += 1
 			var f: String = r.get("finish", "")
-			if f == "knockout" or f == "submission" or f == "spin_kick" or f == "counter_ko" or f == "ground_stop" or f == "knee_ko":
+			if f == "knockout" or f == "submission" or f == "spin_kick" or f == "counter_ko" or f == "ground_stop" or f == "knee_ko" or f == "sheet_ko":
 				wp += 1
 		if float(r.get("marks_full_at", -1.0)) >= 0.0:
 			cheias.append(float(r.marks_full_at))

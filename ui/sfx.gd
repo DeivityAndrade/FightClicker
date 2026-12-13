@@ -76,7 +76,7 @@ func _carregar_variacoes(base: String) -> Array:
 	return lista
 
 
-func _tocar(base: String, volume_db: float, variacao_tom: float) -> void:
+func _tocar(base: String, volume_db: float, variacao_tom: float, tom_base: float = 1.0, barramento: String = "Master") -> void:
 	var lista: Array = _fluxos.get(base, [])
 	if lista.is_empty():
 		return
@@ -89,7 +89,8 @@ func _tocar(base: String, volume_db: float, variacao_tom: float) -> void:
 	_proxima = (_proxima + 1) % _vozes.size()
 	p.stream = lista[idx]
 	p.volume_db = volume_db
-	p.pitch_scale = 1.0 + _rng.randf_range(-variacao_tom, variacao_tom)
+	p.pitch_scale = tom_base * (1.0 + _rng.randf_range(-variacao_tom, variacao_tom))
+	p.bus = barramento
 	p.play()
 
 
@@ -185,3 +186,38 @@ func por_id(id: String, volume: float = 1.0) -> void:
 	if not _fluxos.has("id:" + id):
 		_fluxos["id:" + id] = _carregar_variacoes(id)
 	_tocar("id:" + id, linear_to_db(maxf(volume, 0.01)) - 4.0, 0.0)
+
+
+# --- Fase 10c2: O LENÇOL (pano) ---
+
+const BARRAMENTO_ABAFADO := "Abafado"
+
+
+## O barramento do soco debaixo do pano: filtro de graves (só deixa passar o som "de dentro do pano"). Criado 1 vez, na hora.
+static func _garantir_abafado() -> void:
+	if AudioServer.get_bus_index(BARRAMENTO_ABAFADO) >= 0:
+		return
+	AudioServer.add_bus()
+	var i := AudioServer.bus_count - 1
+	AudioServer.set_bus_name(i, BARRAMENTO_ABAFADO)
+	AudioServer.set_bus_send(i, "Master")
+	var filtro := AudioEffectLowPassFilter.new()
+	filtro.cutoff_hz = 1300.0
+	AudioServer.add_bus_effect(i, filtro)
+
+
+## O pano cortando o ar (`sheet_whoosh`). `subida` = a saída do pano: o mesmo som 2 semitons acima. Sem o arquivo, cai no `whoosh` de sempre.
+func pano(subida: bool = false) -> void:
+	if not _fluxos.has("id:sheet_whoosh"):
+		_fluxos["id:sheet_whoosh"] = _carregar_variacoes("sheet_whoosh")
+		if (_fluxos["id:sheet_whoosh"] as Array).is_empty():
+			_fluxos["id:sheet_whoosh"] = _carregar_variacoes("whoosh")
+	_tocar("id:sheet_whoosh", -6.0, 0.02, 1.1225 if subida else 1.0)
+
+
+## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
+func golpe_abafado(forte: bool) -> void:
+	_garantir_abafado()
+	_tocar("punch_", -8.0, 0.05, 0.95, BARRAMENTO_ABAFADO)
+	if forte:
+		_tocar("hit_heavy", -7.0, 0.03, 0.95, BARRAMENTO_ABAFADO)

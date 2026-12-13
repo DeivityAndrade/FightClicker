@@ -275,7 +275,7 @@ func _validar_luta(v: Variant) -> Dictionary:
 	var tipo_arte := str(gs.motor_b.passiva.get("type", "")) if com_b else str(gs.motor.passiva.get("type", ""))  # 7b2: a passiva que vale na carreira (1ª ou 2ª)
 	var ko_ok: bool = luta_ok.result.ko
 	var ganhou: bool = luta_ok.result.win
-	var coerente: bool = (fim == "damage" and ko_ok) or (fim == "points" and not ko_ok) 		or (fim == "knockout" and ko_ok and ganhou and tipo_arte == "fast_hands") 		or (fim == "submission" and ko_ok and ganhou and tipo_arte == "submission") 		or (fim == "spin_kick" and ko_ok and ganhou and tipo_arte == "shin") 		or (fim == "counter_ko" and ko_ok and ganhou and tipo_arte == "counter_punch") 		or (fim == "ground_stop" and ko_ok and ganhou and tipo_arte == "top_control") 		or (fim == "knee_ko" and ko_ok and ganhou and tipo_arte == "thai_clinch")
+	var coerente: bool = (fim == "damage" and ko_ok) or (fim == "points" and not ko_ok) 		or (fim == "knockout" and ko_ok and ganhou and tipo_arte == "fast_hands") 		or (fim == "submission" and ko_ok and ganhou and tipo_arte == "submission") 		or (fim == "spin_kick" and ko_ok and ganhou and tipo_arte == "shin") 		or (fim == "counter_ko" and ko_ok and ganhou and tipo_arte == "counter_punch") 		or (fim == "ground_stop" and ko_ok and ganhou and tipo_arte == "top_control") 		or (fim == "knee_ko" and ko_ok and ganhou and tipo_arte == "thai_clinch") 		or (fim == "sheet_ko" and ko_ok and ganhou and tipo_arte == "sheet")
 	if coerente and tipo_arte != "":  # sem arte o jogo nunca grava `finish`
 		luta_ok.result["finish"] = fim
 	if com_b:

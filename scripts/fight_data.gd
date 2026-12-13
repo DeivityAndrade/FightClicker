@@ -9,7 +9,7 @@ const CAMINHO_ADVERSARIOS := "res://data/opponents.json"
 const CAMINHO_LIGA := "res://data/league_regional.json"  # 8a1: a liga regional entra na escada depois do Kid
 const CAMINHO_LIGA_NACIONAL := "res://data/league_national.json"  # 8b1: a liga nacional entra depois dos regionais
 const CAMINHO_LIGA_MUNDIAL := "res://data/league_world.json"  # 9b: a liga mundial entra depois da nacional
-const TIPOS_PASSIVA_JOGADOR := ["fast_hands", "submission", "shin", "counter_punch", "top_control", "thai_clinch"]
+const TIPOS_PASSIVA_JOGADOR := ["fast_hands", "submission", "shin", "counter_punch", "top_control", "thai_clinch", "sheet"]  # 10c2: sheet = O LENÇOL (só plano B)
 const CAMINHO_LOJA := "res://data/shop.json"
 const CAMINHO_CARREIRA := "res://data/career.json"
 const CAMINHO_ARVORE := "res://data/skill_tree.json"

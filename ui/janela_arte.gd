@@ -32,6 +32,13 @@ const SEG_TITULO_Y := 194.0
 const SEG_DICA_Y := 209.0
 const SEG_LINHA_Y := [221.0, 240.0]
 const SEG_ALT := 17.0
+# 10c2: com a 3ª escolha (O LENÇOL, o capuz) a fileira ganha uma linha e a janela inteira cresce 20 px (continua no meio: 4 px de sobra em cima e embaixo).
+const SEG_LINHA_Y3 := [221.0, 240.0, 259.0]
+const MAIS_ALTA := 20.0
+const JANELA_L := Rect2(110, 4, 420, 352)
+const CARTOES_L := [Rect2(124, 38, 190, 308), Rect2(326, 38, 190, 308)]
+const JANELA_3L := Rect2(18, 4, 604, 352)
+const CARTOES_3L := [Rect2(29, 38, 190, 308), Rect2(225, 38, 190, 308), Rect2(421, 38, 190, 308)]
 
 var sfx: Sfx
 var _cartoes: Array[Dictionary] = []  # {id, area, fundo, ultima, container, botao, hover}
@@ -41,6 +48,7 @@ var _opcoes: Dictionary = {}  # arte -> [{n, borda, fundo, botao, nome, estrela,
 var _t := 0.0
 # 9a2: fileira "2ª ARTE (PLANO B)" (só com o nó lin_mentor). Sem a ilustração do aparelho o cartão ganha 58 px para ela.
 var _com_segunda := false
+var _tres_linhas := false  # 10c2: algum cartão tem 3 opções de 2ª arte (as 2 de sempre + O LENÇOL): todos os cartões ficam mais altos
 var _seg: Dictionary = {}  # arte principal -> id da 2ª arte marcada ("" = NENHUMA)
 var _seg_opcoes: Dictionary = {}  # arte principal -> [{id, borda, fundo, nome, cor, botao}] (id "" = NENHUMA)
 
@@ -50,10 +58,18 @@ func abrir_com() -> void:
 	add_child(sfx)
 	var artes: Array = GameState.artes_para_escolha()
 	_com_segunda = GameState.segunda_arte_liberada()
+	_tres_linhas = false
+	if _com_segunda:
+		for a in artes:
+			if GameState.segundas_artes_para(str(a.id)).size() >= 3:
+				_tres_linhas = true
 	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get("art_window", {})
 	var tres := artes.size() >= 3
 	var janela := JANELA_3 if tres else JANELA
 	var posicoes: Array = CARTOES_3 if tres else CARTOES
+	if _tres_linhas:
+		janela = JANELA_3L if tres else JANELA_L
+		posicoes = CARTOES_3L if tres else CARTOES_L
 	moldura("ui_window", janela)
 	faixa_titulo("retire", Rect2(janela.position.x + 6.0, janela.position.y + 6.0, janela.size.x - 12.0, 16), UiTema.txt("art_title", "QUE TIPO DE LUTADOR VOCÊ QUER SER?"))
 	UiTema.rotulo_centro(painel, GameState.subtitulo_escolha_arte().to_upper(), UiTema.G3, 320.0, janela.position.y + 22.0)
@@ -164,7 +180,7 @@ func _montar_cartao(arte: Dictionary, r: Rect2, fundos: Control, cliques: Contro
 		_montar_segunda(c, id)
 
 	# Botão ESCOLHER, centralizado no cartão.
-	var b := UiTema.botao(c, Rect2(floorf((r.size.x - LARG_BOTAO) / 2.0), 262, LARG_BOTAO, ALT_BOTAO), "c_btn_foco")
+	var b := UiTema.botao(c, Rect2(floorf((r.size.x - LARG_BOTAO) / 2.0), 262.0 + (MAIS_ALTA if _tres_linhas else 0.0), LARG_BOTAO, ALT_BOTAO), "c_btn_foco")
 	UiTema.botao_conteudo(b, UiTema.txt("art_choose", "ESCOLHER"), UiTema.CREAM, 1)
 	b.set_meta("ui_pos", "center_h")
 	b.pressed.connect(func() -> void: _escolher(id))
@@ -275,9 +291,10 @@ func _montar_segunda(c: Control, id: String) -> void:
 		_texto(c, etiqueta.to_upper(), UiTema.Y1, SEG_DICA_Y, c.size.x)
 	else:
 		_texto(c, UiTema.txt("second_art_hint", "ENTRA QUANDO TRAVAM O SEU JEITO"), UiTema.G2, SEG_DICA_Y, c.size.x)
-	for k in mini(opcoes.size(), SEG_LINHA_Y.size()):
+	var linhas_y: Array = SEG_LINHA_Y3 if _tres_linhas else SEG_LINHA_Y
+	for k in mini(opcoes.size(), linhas_y.size()):
 		var o: Dictionary = opcoes[k]
-		var linha := _caixa_segunda(c, Rect2(OPC_X, float(SEG_LINHA_Y[k]), OPC_LARG, SEG_ALT))
+		var linha := _caixa_segunda(c, Rect2(OPC_X, float(linhas_y[k]), OPC_LARG, SEG_ALT))
 		linha["id"] = str(o.id)
 		linha["cor"] = _cor_arte(str(o.id))
 		linha["marca"] = _quadro(linha.borda, "ui_passive_goal_pip", 7, 7, 0, 4.0, 6.0)
@@ -289,6 +306,9 @@ func _montar_segunda(c: Control, id: String) -> void:
 		var texto_e := str(o.taught_by).to_upper()
 		var ensina := UiTema.rotulo(linha.borda, texto_e, UiTema.G3, OPC_LARG / 2.0, UiTema.y_texto(area_l), OPC_LARG / 2.0 - 6.0, HORIZONTAL_ALIGNMENT_RIGHT)
 		UiTema.alinhar_motivo(ensina, "right", "quem ensina, encostado à direita na linha da opção")
+		# 10c2: nome longo + "ENSINA: O CAPUZ" não cabem lado a lado com folga: sobra só o professor ("O CAPUZ"), sem o prefixo
+		if 32.0 + float(UiTema.largura(nome.text)) + 8.0 + float(UiTema.largura(texto_e)) > OPC_LARG - 6.0 and ": " in texto_e:
+			ensina.text = texto_e.get_slice(": ", 1)
 		linha["ensina"] = ensina
 		linha["nome"] = nome
 		linha["botao"] = _botao_segunda(c, linha.borda, id, str(o.id))
@@ -451,6 +471,8 @@ func _pintar(id: String) -> void:
 
 ## Cor da arte no texto da passiva: Boxe vermelho, Jiu-jitsu azul, Muay Thai laranja de couro (7b1).
 func _cor_arte(id: String) -> Color:
+	if id == "gato_preto":
+		return UiTema.P2  # 10c2: a 3ª escolha (o capuz) tem cor própria
 	return UiTema.R3 if id == "boxing" else (UiTema.BR3 if id == "muay_thai" else UiTema.B3)
 
 

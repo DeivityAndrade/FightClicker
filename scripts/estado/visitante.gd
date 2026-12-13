@@ -256,6 +256,11 @@ func premio(b: Dictionary, venceu: bool, primeira: bool, novo_desafio: bool, not
 		"card_line": _t(str(b.lines.get("win" if venceu else "lose", "")), ""),
 		"art_prize_new": primeira}  # 10c2: a arte do Gato Preto (derivada da vitória; a tela da 10c1 não mostra)
 	if primeira:
+		var aviso: Dictionary = gs._linhagem.aviso_arte()  # 10c2: 1 linha a mais na janela de prêmio; o marco grava aqui (nunca 2 vezes)
+		if not aviso.is_empty():
+			r["art_notice"] = str(aviso.text)
+			r["art_notice_id"] = str(aviso.id)
+			gs._linhagem.aviso_arte_visto(true)
 		r["comic_new"] = paginas().map(func(p: Dictionary) -> String: return str(p.id))
 	if novo_desafio:
 		r["comic_rare_new"] = str(paginas()[0].id) if not paginas().is_empty() else ""

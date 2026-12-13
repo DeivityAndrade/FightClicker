@@ -67,6 +67,19 @@ func abrir_com(dados: Dictionary = {}) -> void:
 	var b := botao_texto(Rect2(260, 318, 120, 22), UiTema.txt("hideout_back", "VOLTAR"))
 	b.pressed.connect(func() -> void: voltar_pedido.emit())
 	animar_entrada()
+	var aviso: Variant = _d.get("art_notice", {})
+	if aviso is Dictionary and not (aviso as Dictionary).is_empty():
+		_mostrar_aviso_arte(aviso)  # 10c2: o aviso único da arte nova do Gato Preto (quem já tinha vencido o Visitante)
+
+
+## 10c2: O CAPUZ APRENDEU UM JEITO, 1 vez por cima do Esconderijo. Mostrou = visto (o marco grava e salva); CONTINUAR fecha.
+func _mostrar_aviso_arte(aviso: Dictionary) -> void:
+	var j := JanelaAvisoArte.new()
+	j.name = "AvisoArte"
+	add_child(j)
+	j.abrir_com(aviso)
+	GameState.aviso_arte_visto()
+	j.fechou.connect(j.queue_free)
 
 
 ## 8b3: com o Ringue à vista (o Apagão já abriu) o Esconderijo ganha 2 abas no alto: BECO (a tela de sempre) e RINGUE DA LUA.

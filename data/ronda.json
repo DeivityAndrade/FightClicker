@@ -489,6 +489,10 @@
 							"thai_clinch": {
 								"clinch_base": 0.85,
 								"clinch_cap": 0.85
+							},
+							"sheet": {
+								"ko_base": 0.5,
+								"ko_cap": 0.5
 							}
 						}
 					},
@@ -652,6 +656,10 @@
 							"thai_clinch": {
 								"clinch_base": 0.7,
 								"clinch_cap": 0.7
+							},
+							"sheet": {
+								"ko_base": 0.6,
+								"ko_cap": 0.6
 							}
 						}
 					},
