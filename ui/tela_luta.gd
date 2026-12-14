@@ -2404,6 +2404,10 @@ func _sinal_adversario(chave: String, trava: String = "") -> void:
 		return
 	if _pn != null and _pn.em_cena():
 		return  # 10c2: com o pano em cena nenhum outro aviso dele (ele não ataca nem esquiva)
+	if _ur != null and _ur.has_method("aviso_trava"):
+		if chave == "block":
+			_ur.aviso_trava(str(_opp_pass.get("block_text", "")))  # 10d2 B1: A PRENSA tem o aviso da trava num lugar só dele
+		return
 	if _ur != null and not _ur.aviso_menor_livre():
 		return  # 10d1: a régua: o aviso menor (a trava) só sai se o próximo EM PÉ! ainda couber
 	_aviso_t = _clock
