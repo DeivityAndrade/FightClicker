@@ -235,6 +235,25 @@ func urso(nome: String) -> void:
 	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
 
 
+## 10d2: os sons da PRENSA. Procura `cib_<nome>.wav` (os sons proprios, quando a pasta tools/sfx os gerar) e, sem o arquivo, usa um som de sempre com o tom trocado
+## (placeholder aceitavel): tss = o compressor no contato do direto, jam = o servo engasgando, slap = o tapa de lata no cotovelo, plim = a prensa destravando,
+## land = a queda no chao, drop = ele cai do teto, spark = a faisca, drum = a batida do letreiro. Faltam os proprios: cib_tss, cib_jam, cib_plim, cib_slap, cib_land, cib_drop, cib_spark, cib_drum.
+const CIB_SONS := {
+	"tss": ["whoosh", -11.0, 2.3], "jam": ["frame_scrape", -6.0, 0.7], "slap": ["metal_bump", -7.0, 1.5], "plim": ["ring_clink", -6.0, 1.9],
+	"land": ["crate_down", -2.0, 0.65], "drop": ["whoosh", -4.0, 0.55], "spark": ["relay_tuc", -10.0, 1.6], "drum": ["hit_heavy", -6.0, 0.55],
+}
+
+
+func cib(nome: String) -> void:
+	var chave := "id:cib_" + nome
+	var def: Array = CIB_SONS.get(nome, ["whoosh", -12.0, 1.0])
+	if not _fluxos.has(chave):
+		var lista := _carregar_variacoes("cib_" + nome)
+		_fluxos[chave] = lista if not lista.is_empty() else _carregar_variacoes(str(def[0]))
+	var proprio: bool = ResourceLoader.exists(PASTA + "cib_" + nome + ".wav")
+	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
+
+
 ## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
 func golpe_abafado(forte: bool) -> void:
 	_garantir_abafado()

@@ -54,7 +54,7 @@ func _gs_no_james(nome: String, arte: String, passiva: int) -> Node:
 
 # --- Dados ---
 func _teste_dados_8b() -> void:
-	checar_igual(dados.adversarios.size(), 19, "escada = 6 + 4 regionais + 4 nacionais + 4 mundiais (9b) + o urso (10d1)")
+	checar_igual(dados.adversarios.size(), 20, "escada = 6 + 4 regionais + 4 nacionais + 4 mundiais (9b) + o urso (10d1) + o ciborgue (10d2)")
 	checar_igual(dados.adversarios.slice(10, 14).map(func(a: Dictionary) -> String: return a.id), NACIONAIS, "ordem da liga nacional")
 	checar_igual(dados.ligas.size(), 4, "quatro ligas lidas (9b: a mundial; 10d1: a secreta)")
 	checar_igual(dados.arena_da_liga(dados.adversario("opp_nac_1")), "arena_nacional", "arena nacional por liga")

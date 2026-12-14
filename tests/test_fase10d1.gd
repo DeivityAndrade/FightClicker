@@ -83,7 +83,7 @@ func _teste_dados() -> void:
 	var u := _urso_dado()
 	checar(not u.is_empty(), "o urso entra na escada (data/league_secret.json)")
 	checar_igual(dados.indice_adversario(URSO), 18, "índice 18 = o urso (depois do Bento, 17)")
-	checar_igual(dados.adversarios.size(), 19, "a escada tem 19 (19 = escada completa)")
+	checar_igual(dados.adversarios.size(), 20, "a escada tem 20 (19 = o ciborgue da 10d2, 20 = escada completa)")
 	checar_igual(dados.indice_adversario(BENTO), 17, "o Bento é o 18º (índice 17)")
 	checar(str(u.league) == "secret" and str(u.location) == "temple", "liga secret, no templo")
 	checar(absf(float(u.strength) - 3.9e12) < 1.0 and absf(float(u.agility) - 1.45e12) < 1.0 and absf(float(u.endurance) - 3.9e12) < 1.0, "força/agilidade/resistência 3,9T / 1,45T / 3,9T")
@@ -407,9 +407,16 @@ func _teste_escada() -> void:
 	var resumo: Dictionary = gs.concluir_luta()
 	checar(bool(resumo.win) and bool(resumo.get("secret_won", false)), "resumo: vitória sobre o urso (secret_won)")
 	checar_igual(gs.indice_escada, 19, "vencer leva ao índice 19")
-	checar_igual(gs.estado_escada(), "end", "vencer: CAMPANHA COMPLETA (end)")
-	checar(gs.escada_completa(), "escada completa")
+	# 10d2: depois do urso vem A PRENSA (índice 19); a escada completa é o 20
+	checar_igual(gs.estado_escada(), "fight", "vencer o urso: o próximo é o ciborgue da 10d2 (fight)")
+	checar(not gs.escada_completa(), "escada ainda não completa (falta o ciborgue)")
 	checar(not gs.convite_secreto_visivel(), "o envelope some depois da vitória (D2)")
+	_forte(gs)
+	gs.lutar()
+	gs.concluir_luta()
+	checar_igual(gs.indice_escada, 20, "vencer o ciborgue leva ao índice 20")
+	checar_igual(gs.estado_escada(), "end", "vencer os dois: CAMPANHA COMPLETA (end)")
+	checar(gs.escada_completa(), "escada completa")
 	checar_igual(gs.proxima_secreta_texto(), "", "HUD secreto some")
 	# o degrau zera por campanha
 	gs.aposentar() if gs.pode_aposentar() else null

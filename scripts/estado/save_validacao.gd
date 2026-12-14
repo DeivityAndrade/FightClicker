@@ -279,9 +279,15 @@ func _validar_luta(v: Variant) -> Dictionary:
 	if coerente and tipo_arte != "":  # sem arte o jogo nunca grava `finish`
 		luta_ok.result["finish"] = fim
 	var urso_r = r.get("bear", null)  # 10d1: só contra o urso (opcional): patadas que acertaram, patadas, golpes na janela
-	if urso_r is Dictionary and gs._secreto.e_urso(opp):
+	if urso_r is Dictionary and gs._secreto.e_roteiro(opp):
 		luta_ok.result["bear"] = {"paw_hits": gs._inteiro_valido(urso_r.get("paw_hits", 0), 1000.0), "paws": gs._inteiro_valido(urso_r.get("paws", 0), 1000.0),
 			"open_hits": gs._inteiro_valido(urso_r.get("open_hits", 0), 1000.0)}
+		if gs._secreto.e_ciborgue(opp) and urso_r.get("jams", null) is Array:  # 10d2: horas dos emperras (até 100, números >= 0)
+			var js: Array = []
+			for h in urso_r.jams:
+				if (h is float or h is int) and float(h) >= 0.0 and float(h) <= 1000.0 and js.size() < 100:
+					js.append(float(h))
+			luta_ok.result["bear"]["jams"] = js
 	if com_b:
 		luta_ok["plan_b"] = true
 	# Motivo calculado em lutar(); ausente (save antigo) = calculado sob demanda.

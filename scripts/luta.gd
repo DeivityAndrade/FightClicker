@@ -335,6 +335,18 @@ static func desafio_sem_patada(res: Dictionary, min_life: float) -> bool:
 	return bool(res.get("win", false)) and res.has("bear") and int(res.bear.paw_hits) == 0 and float(res.pct_player) >= min_life - 1.0e-9
 
 
+## 10d2: desafio raro `ko_open` (A PRENSA): venceu antes do fim e o golpe final caiu dentro de uma janela do emperra, t_ko em (T, T + open_s].
+static func desafio_ko_aberto(res: Dictionary, open_s: float) -> bool:
+	if not (bool(res.get("win", false)) and bool(res.get("ko", false)) and res.has("bear")):
+		return false
+	var t_ko := float(res.get("t_ko", -1.0))
+	var lista: Array = res.bear.get("jams", [])
+	for p in lista:
+		if float(p) + 1.0e-9 < t_ko and t_ko <= float(p) + open_s + 1.0e-9:
+			return true
+	return false
+
+
 ## Guarda fechada dele (8a1): o dano nele sai x taken_mult. Soma o que a guarda segurou e marca o evento (índice do que vem).
 func _guarda(st: Dictionary, d: float, mult: float, indice: int) -> float:
 	var novo := d * mult
@@ -1654,6 +1666,8 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	if id == "" or bool(res.win):
 		return {}
 	if _pas_adv(adv).has("bear") and res.has("bear"):
+		if str(_pas_adv(adv).bear.get("heavy", "")) == "jam":
+			return _nota_cib(res, adv, id)  # 10d2: metal | jam | tick | gears
 		return _nota_bear(res, adv, id)  # 10d1: fur | paw | down | claws
 	if _pas_adv(adv).get("guard", null) is Dictionary:  # quem tem guarda pesa sempre (Blindado, James preparado, Açougueiro 8b4)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
@@ -1681,6 +1695,21 @@ func _nota_bear(res: Dictionary, adv: Array, id: String) -> Dictionary:
 	if (b.paws as Array).size() >= 1 and int(b.open_hits) == 0:
 		return {"id": id + "_down", "n": n}
 	return {"id": id + "_claws", "n": n}
+
+
+## 10d2: motivo da derrota contra A PRENSA (design §4), o 1º que valer: `metal` (seu jeito é travado e a luta foi sem plano B), `jam` (houve emperra e
+## nenhum golpe seu caiu na janela), `tick` (a luta foi até o fim do tempo: ele não cansa), `gears` (o resto). {id: "<passiva>_<motivo>", n: emperras}.
+func _nota_cib(res: Dictionary, adv: Array, id: String) -> Dictionary:
+	var b: Dictionary = res.bear
+	var n := (b.paws as Array).size()
+	for campo in _travas_do_adv(adv).values():
+		if float(campo) < 1.0 - 1.0e-9:
+			return {"id": id + "_metal", "n": n}
+	if n >= 1 and int(b.open_hits) == 0:
+		return {"id": id + "_jam", "n": n}
+	if not bool(res.get("ko", false)):
+		return {"id": id + "_tick", "n": n}
+	return {"id": id + "_gears", "n": n}
 
 
 ## Motivo da derrota das 2ªs passivas (design 7b2 §12), a 1ª que valer, na ordem da tabela. {} se nenhuma.

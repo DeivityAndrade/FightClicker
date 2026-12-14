@@ -98,7 +98,7 @@ static func altura_do_sprite(nome: String) -> float:
 
 
 func _escolher_tamanho() -> String:
-	if t._ur != null:
+	if t._ur is LutaUrso:
 		return "u"  # 10d1: o urso tem pano próprio (alto em pé, baixo de 4); o P/M/G não serve
 	var lim: Array = vista.get("size_by_height", [78, 96, 124])
 	var forcado := str(t._opp_pass.get("sheet_size", ""))  # gancho de dados: um adversário pode forçar o tamanho
@@ -296,7 +296,7 @@ func _voar_ida(seg: float) -> void:
 ## L3: o pano abre para baixo (o sprite dele ainda aparece por baixo); a sombra própria do pano entra no chão.
 func _cai() -> void:
 	_voo.visible = false
-	if t._ur != null:
+	if t._ur is LutaUrso:
 		_urso_alto = t._ur.fase == "stand"  # em pé no aviso: o pano cai sobre a silhueta alta; de 4: sobre a larga
 		_pano.definir(_nome_do_pano())
 		_sombra.definir(_nome_do_pano())
@@ -315,7 +315,7 @@ func _cobre() -> void:
 	(l.sombra as Sprite2D).visible = false
 	_escondido = true
 	_em_cena = true
-	if t._ur != null and _urso_alto:
+	if t._ur is LutaUrso and _urso_alto:
 		_pano.parar(1)  # 0,1 s com o pano alto (mexe_a) e a silhueta afunda para a de 4: a patada morreu debaixo do pano
 		t._ur.fase = "de4"
 		t._apos(0.1, _virar_baixo)

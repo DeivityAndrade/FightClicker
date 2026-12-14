@@ -7175,6 +7175,97 @@
 			},
 			"trophy": "trophy_urso",
 			"trophy_rare": "trophy_urso_rare"
+		},
+		"opp_sec_ciborgue": {
+			"_nota": "Fase 10d2: A PRENSA, o ciborgue do torneio secreto (quadro 176x144, pivô 90,138; 109 px em guarda). Poses em tools/art/fase10d2_ciborgue_sprites.json (storyboard_poses). fight_dx 14: o pivô de luta dele fica em x 360 (o direto, hit_point -65, alcança o discípulo em 295). A tela (ui/luta_ciborgue.gd) escolhe as poses pelos eventos do motor (cyborg.*).",
+			"actions": {
+				"block": "opp_sec_ciborgue_hit",
+				"dodge": "opp_sec_ciborgue_dodge",
+				"entrance": "opp_sec_ciborgue_entrance",
+				"fall": "opp_sec_ciborgue_fall",
+				"ground_bottom_idle": "opp_sec_ciborgue_ground_bottom_idle",
+				"ground_hit": "opp_sec_ciborgue_ground_hit",
+				"ground_punch": "opp_sec_ciborgue_ground_punch",
+				"heavy": "opp_sec_ciborgue_heavy",
+				"held_clinch": "opp_sec_ciborgue_held_clinch",
+				"hit": "opp_sec_ciborgue_hit",
+				"hit_clinch": "opp_sec_ciborgue_hit_clinch",
+				"idle": "opp_sec_ciborgue_idle",
+				"jab": "opp_sec_ciborgue_jab",
+				"jam_clinch_hold": "opp_sec_ciborgue_jam_clinch_hold",
+				"jam_clinch_release": "opp_sec_ciborgue_jam_clinch_release",
+				"jam_clinch_start": "opp_sec_ciborgue_jam_clinch_start",
+				"jam_ground_hold": "opp_sec_ciborgue_jam_ground_hold",
+				"jam_ground_release": "opp_sec_ciborgue_jam_ground_release",
+				"jam_ground_start": "opp_sec_ciborgue_jam_ground_start",
+				"jam_hold": "opp_sec_ciborgue_jam_hold",
+				"jam_release": "opp_sec_ciborgue_jam_release",
+				"jam_start": "opp_sec_ciborgue_jam_start",
+				"ko": "opp_sec_ciborgue_ko",
+				"land": "opp_sec_ciborgue_land",
+				"signature": "opp_sec_ciborgue_hit",
+				"tap_out": "opp_sec_ciborgue_tap_out",
+				"tired": "opp_sec_ciborgue_idle",
+				"victory": "opp_sec_ciborgue_victory",
+				"walk": "opp_sec_ciborgue_idle"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "A Prensa",
+			"portrait": "portrait_opp_sec_ciborgue",
+			"portrait_silhouette": "portrait_opp_sec_ciborgue_silhouette",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.0,
+			"fight_dx": 14
+		},
+		"cyborg_hud": {
+			"_nota": "Fase 10d2 (ui/luta_ciborgue.gd): o que a tela da luta da PRENSA le. light_at = a luz-piloto pintada na folha, relativa ao pivô, por pose (em pé jam_hold -7,-82; no chão 24,-31; preso -21,-63); a tela acende um halo vermelho em volta dela na janela e um verde no 'plim'. elbow_at = o cotovelo travado (onde saem faísca e vapor). taps = as horas dos tapas no cotovelo desde o gesto (0,3 e 0,7 s, o quadro 1 do jam_hold). tss_sheets = só nestas folhas o 'tss' sai (quadro hit_frame = o contato, C6). trophy = o PARAFUSO DA PRENSA (comum e assinado).",
+			"light_at": {
+				"stand": [
+					-7,
+					-82
+				],
+				"ground": [
+					24,
+					-31
+				],
+				"clinch": [
+					-21,
+					-63
+				]
+			},
+			"elbow_at": {
+				"stand": [
+					-22,
+					-74
+				],
+				"ground": [
+					8,
+					-46
+				],
+				"clinch": [
+					-30,
+					-66
+				]
+			},
+			"taps": [
+				0.3,
+				0.7
+			],
+			"tss_sheets": [
+				"heavy",
+				"ground_punch"
+			],
+			"light_red": "R3",
+			"light_green": "G3",
+			"fall_from_y": -30,
+			"trophy": "trophy_cib",
+			"trophy_rare": "trophy_cib_rare"
 		}
 	},
 	"palette_swap_glove": {
@@ -250503,6 +250594,1775 @@
 				22,
 				29
 			]
+		},
+		"opp_sec_ciborgue_idle": {
+			"action": "idle",
+			"body_height_px": [
+				109,
+				108,
+				109,
+				108
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_idle.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-27,
+						-68
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-88
+					],
+					"hand_back": [
+						-27,
+						-67
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-27,
+						-68
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-88
+					],
+					"hand_back": [
+						-27,
+						-67
+					]
+				}
+			],
+			"head_at": [
+				[
+					-10,
+					-98
+				],
+				[
+					-10,
+					-97
+				],
+				[
+					-10,
+					-98
+				],
+				[
+					-10,
+					-97
+				]
+			],
+			"loop": true,
+			"note": "A PRENSA em guarda canhota (o braço de metal é o da frente, do lado de cá = o ESQUERDO dele). Sem 'tss' aqui (C6): o 'tss' sai só no contato do direto (heavy, quadro 1).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_heavy": {
+			"action": "heavy",
+			"body_height_px": [
+				108,
+				107,
+				107,
+				108
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_heavy.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-19,
+						-75
+					],
+					"hand_back": [
+						-27,
+						-68
+					]
+				},
+				{
+					"hand_front": [
+						-59,
+						-83
+					],
+					"hand_back": [
+						-26,
+						-71
+					]
+				},
+				{
+					"hand_front": [
+						-61,
+						-83
+					],
+					"hand_back": [
+						-28,
+						-71
+					]
+				},
+				{
+					"hand_front": [
+						-45,
+						-87
+					],
+					"hand_back": [
+						-25,
+						-73
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-97
+				],
+				[
+					-15,
+					-96
+				],
+				[
+					-17,
+					-96
+				],
+				[
+					-12,
+					-97
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-65,
+				-84
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Direto da prensa: a prensa recua ao peito, o quadril gira, o calcanhar de trás sobe e o compressor solta o 'tss' no contato.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jab": {
+			"action": "jab",
+			"body_height_px": [
+				109,
+				109,
+				109
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jab.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-18,
+						-84
+					]
+				},
+				{
+					"hand_front": [
+						-25,
+						-77
+					],
+					"hand_back": [
+						-36,
+						-89
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-18,
+						-84
+					]
+				}
+			],
+			"head_at": [
+				[
+					-10,
+					-98
+				],
+				[
+					-12,
+					-98
+				],
+				[
+					-10,
+					-98
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-41,
+				-90
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Golpe da mão de gente (luva de raspa): estica na altura do rosto; a prensa fica guardando o peito.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_start": {
+			"action": "jam_start",
+			"body_height_px": [
+				109,
+				108
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_start.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-36,
+						-101
+					],
+					"hand_back": [
+						-26,
+						-71
+					]
+				},
+				{
+					"hand_front": [
+						-27,
+						-100
+					],
+					"hand_back": [
+						-22,
+						-81
+					]
+				}
+			],
+			"head_at": [
+				[
+					-15,
+					-96
+				],
+				[
+					-7,
+					-95
+				]
+			],
+			"loop": false,
+			"note": "EMPERRADO, início: a JANELA começa no quadro 0 (o braço para no meio do soco, luz vermelha, faísca curta). Quadro 1: travou em L, faísca e vapor no cotovelo, a cabeça olha o braço.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_hold": {
+			"action": "jam_hold",
+			"body_height_px": [
+				108,
+				108
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_hold.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-27,
+						-100
+					],
+					"hand_back": [
+						-14,
+						-52
+					]
+				},
+				{
+					"hand_front": [
+						-27,
+						-100
+					],
+					"hand_back": [
+						-24,
+						-65
+					]
+				}
+			],
+			"head_at": [
+				[
+					-7,
+					-95
+				],
+				[
+					-7,
+					-95
+				]
+			],
+			"loop": true,
+			"note": "EMPERRADO, segurando: a mão de gente bate no cotovelo por baixo (quadro 1 = o tapa: som de lata). Loop até completar ~1 s desde o início do jam_start.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_release": {
+			"action": "jam_release",
+			"body_height_px": [
+				134,
+				109
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_release.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-25,
+						-126
+					],
+					"hand_back": [
+						-21,
+						-79
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-27,
+						-68
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-97
+				],
+				[
+					-10,
+					-98
+				]
+			],
+			"loop": false,
+			"note": "Destrava: o braço dispara para cima de uma vez ('plim' + vapor), a luz volta a verde, e cai de volta na guarda. Fim da janela no quadro 0.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_hit": {
+			"action": "hit",
+			"body_height_px": [
+				107,
+				105,
+				109
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_hit.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-31,
+						-62
+					],
+					"hand_back": [
+						22,
+						-92
+					]
+				},
+				{
+					"hand_front": [
+						-28,
+						-60
+					],
+					"hand_back": [
+						25,
+						-90
+					]
+				},
+				{
+					"hand_front": [
+						-34,
+						-89
+					],
+					"hand_back": [
+						-26,
+						-68
+					]
+				}
+			],
+			"head_at": [
+				[
+					-1,
+					-96
+				],
+				[
+					2,
+					-94
+				],
+				[
+					-9,
+					-98
+				]
+			],
+			"loop": false,
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_dodge": {
+			"action": "dodge",
+			"body_height_px": [
+				98,
+				93,
+				98
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_dodge.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-21,
+						-76
+					],
+					"hand_back": [
+						-10,
+						-69
+					]
+				},
+				{
+					"hand_front": [
+						-17,
+						-71
+					],
+					"hand_back": [
+						-6,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-21,
+						-76
+					],
+					"hand_back": [
+						-10,
+						-69
+					]
+				}
+			],
+			"head_at": [
+				[
+					9,
+					-87
+				],
+				[
+					13,
+					-82
+				],
+				[
+					9,
+					-87
+				]
+			],
+			"loop": false,
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_fall": {
+			"action": "fall",
+			"body_height_px": [
+				111,
+				73,
+				63
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_fall.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"ground_frame": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-9,
+						-35
+					],
+					"hand_back": [
+						33,
+						-96
+					]
+				},
+				{
+					"hand_front": [
+						-24,
+						-21
+					],
+					"hand_back": [
+						35,
+						-6
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-55
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					6,
+					-100
+				],
+				[
+					16,
+					-62
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": false,
+			"note": "Caído (knockdown): tomba e senta no chão, apoiado na mão de gente; a prensa no joelho, a luz piscando.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"body_height_px": [
+				63,
+				62
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_ground_bottom_idle.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						8,
+						-55
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-54
+					],
+					"hand_back": [
+						36,
+						-33
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-12
+				]
+			],
+			"loop": true,
+			"note": "No chão, de costas (Por cima / Finalização): os ombros apoiados no compressor, joelhos para cima, a prensa erguida em guarda, a cabeça levantada olhando.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_ground_hit": {
+			"action": "ground_hit",
+			"body_height_px": [
+				52,
+				51,
+				63
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_ground_hit.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						8,
+						-34
+					],
+					"hand_back": [
+						37,
+						-32
+					]
+				},
+				{
+					"hand_front": [
+						9,
+						-33
+					],
+					"hand_back": [
+						38,
+						-31
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-55
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					55,
+					-8
+				],
+				[
+					56,
+					-7
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": false,
+			"note": "Leva golpe no chão: a cabeça bate na lona, a prensa encolhe, a luz pisca; volta.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_ground_punch": {
+			"action": "ground_punch",
+			"body_height_px": [
+				54,
+				77,
+				63
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_ground_punch.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						11,
+						-31
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-4,
+						-67
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-55
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				35,
+				-39
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Soco de baixo: a prensa sobe reta contra quem está por cima (1 = contato, com o 'tss').",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_tap_out": {
+			"action": "tap_out",
+			"body_height_px": [
+				53,
+				40,
+				53,
+				40,
+				53,
+				40
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-2
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-2
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-2
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": false,
+			"note": "Desiste (Finalização): de costas, bate a prensa na lona três vezes (quadros 1, 3 e 5: som de lata no chão).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_held_clinch": {
+			"action": "held_clinch",
+			"body_height_px": [
+				85,
+				85,
+				84,
+				85,
+				85,
+				84
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_held_clinch.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_front": [
+						-35,
+						-27
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-36,
+						-27
+					],
+					"hand_back": [
+						-36,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-26
+					],
+					"hand_back": [
+						-35,
+						-47
+					]
+				},
+				{
+					"hand_front": [
+						-34,
+						-27
+					],
+					"hand_back": [
+						-34,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-27
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-36,
+						-26
+					],
+					"hand_back": [
+						-36,
+						-47
+					]
+				}
+			],
+			"head_at": [
+				[
+					-25,
+					-74
+				],
+				[
+					-26,
+					-74
+				],
+				[
+					-25,
+					-73
+				],
+				[
+					-24,
+					-74
+				],
+				[
+					-25,
+					-74
+				],
+				[
+					-26,
+					-73
+				]
+			],
+			"loop": true,
+			"note": "Preso no clinch: curvado para a frente, a cabeça baixa presa debaixo do braço do lutador, a prensa pendurada empurrando; se debate 1 px. Sem 'tss' (C6).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_hit_clinch": {
+			"action": "hit_clinch",
+			"body_height_px": [
+				83,
+				84,
+				85
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_hit_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-33,
+						-25
+					],
+					"hand_back": [
+						-33,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						-34,
+						-26
+					],
+					"hand_back": [
+						-34,
+						-47
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-27
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				}
+			],
+			"head_at": [
+				[
+					-23,
+					-72
+				],
+				[
+					-24,
+					-73
+				],
+				[
+					-25,
+					-74
+				]
+			],
+			"loop": false,
+			"note": "Leva golpe preso: o corpo afunda e recua 2 px; volta ao preso.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_ground_start": {
+			"action": "jam_ground_start",
+			"body_height_px": [
+				76,
+				68
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_ground_start.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-5,
+						-67
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						1,
+						-61
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": false,
+			"note": "EMPERRADO NO CHÃO (M4): o mesmo gesto do em pé. Quadro 0 = a janela começa (o braço para no meio do soco de baixo, luz vermelha, faísca).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_ground_hold": {
+			"action": "jam_ground_hold",
+			"body_height_px": [
+				68,
+				68
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_ground_hold.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						1,
+						-61
+					],
+					"hand_back": [
+						15,
+						-17
+					]
+				},
+				{
+					"hand_front": [
+						1,
+						-61
+					],
+					"hand_back": [
+						-2,
+						-32
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": true,
+			"note": "No chão, segurando: a mão de gente bate no cotovelo (quadro 1 = o tapa).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_ground_release": {
+			"action": "jam_ground_release",
+			"body_height_px": [
+				83,
+				63
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_ground_release.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						17,
+						-75
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-55
+					],
+					"hand_back": [
+						36,
+						-34
+					]
+				}
+			],
+			"head_at": [
+				[
+					53,
+					-13
+				],
+				[
+					53,
+					-13
+				]
+			],
+			"loop": false,
+			"note": "No chão, destrava: o braço dispara reto para cima ('plim'), luz verde; volta à guarda de chão.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_clinch_start": {
+			"action": "jam_clinch_start",
+			"body_height_px": [
+				85,
+				92
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_clinch_start.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-48,
+						-74
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-85
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				}
+			],
+			"head_at": [
+				[
+					-25,
+					-74
+				],
+				[
+					-25,
+					-74
+				]
+			],
+			"loop": false,
+			"note": "EMPERRADO PRESO NO CLINCH (M4): quadro 0 = a janela começa (o braço para no meio, luz vermelha, faísca).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_clinch_hold": {
+			"action": "jam_clinch_hold",
+			"body_height_px": [
+				92,
+				92
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_clinch_hold.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-39,
+						-85
+					],
+					"hand_back": [
+						-27,
+						-36
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-85
+					],
+					"hand_back": [
+						-40,
+						-51
+					]
+				}
+			],
+			"head_at": [
+				[
+					-25,
+					-74
+				],
+				[
+					-25,
+					-74
+				]
+			],
+			"loop": true,
+			"note": "Preso, segurando: a mão de gente bate no cotovelo (quadro 1 = o tapa).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_jam_clinch_release": {
+			"action": "jam_clinch_release",
+			"body_height_px": [
+				118,
+				85
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_jam_clinch_release.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-34,
+						-109
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-27
+					],
+					"hand_back": [
+						-35,
+						-48
+					]
+				}
+			],
+			"head_at": [
+				[
+					-25,
+					-74
+				],
+				[
+					-25,
+					-74
+				]
+			],
+			"loop": false,
+			"note": "Preso, destrava: o braço dispara para cima ('plim'), luz verde; volta ao preso.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_ko": {
+			"action": "ko",
+			"body_height_px": [
+				111,
+				86,
+				71,
+				37,
+				37
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_ko.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 5,
+			"ground_frame": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-9,
+						-35
+					],
+					"hand_back": [
+						33,
+						-96
+					]
+				},
+				{
+					"hand_front": [
+						-15,
+						-11
+					],
+					"hand_back": [
+						17,
+						-20
+					]
+				},
+				{
+					"hand_front": [
+						-15,
+						-3
+					],
+					"hand_back": [
+						41,
+						-5
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-5
+					],
+					"hand_back": [
+						57,
+						-4
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-5
+					],
+					"hand_back": [
+						57,
+						-4
+					]
+				}
+			],
+			"head_at": [
+				[
+					6,
+					-100
+				],
+				[
+					-5,
+					-75
+				],
+				[
+					27,
+					-60
+				],
+				[
+					53,
+					-9
+				],
+				[
+					53,
+					-9
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "K.O.: os joelhos cedem primeiro, depois senta e cai de costas em cima do compressor; luz apagada e um fio de vapor.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_entrance": {
+			"action": "entrance",
+			"body_height_px": [
+				130,
+				129
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_entrance.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-21,
+						-123
+					],
+					"hand_back": [
+						29,
+						-98
+					]
+				},
+				{
+					"hand_front": [
+						-22,
+						-122
+					],
+					"hand_back": [
+						28,
+						-96
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-100
+				],
+				[
+					-8,
+					-100
+				]
+			],
+			"loop": true,
+			"note": "Entrada: cai do alto em pé (a UI desce o sprite); loop de 2 quadros enquanto cai. Depois, 'land'.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_land": {
+			"action": "land",
+			"body_height_px": [
+				85,
+				99,
+				109
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_land.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"ground_frame": 0,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-8
+					],
+					"hand_back": [
+						26,
+						-36
+					]
+				},
+				{
+					"hand_front": [
+						-28,
+						-25
+					],
+					"hand_back": [
+						-17,
+						-50
+					]
+				},
+				{
+					"hand_front": [
+						-35,
+						-89
+					],
+					"hand_back": [
+						-27,
+						-68
+					]
+				}
+			],
+			"head_at": [
+				[
+					-23,
+					-74
+				],
+				[
+					-13,
+					-88
+				],
+				[
+					-10,
+					-98
+				]
+			],
+			"loop": false,
+			"note": "Aterrissagem: quadro 0 = o impacto (punho no chão, poeira, o chão estala: tremida de 2 px e o som de queda metálica aqui).",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"opp_sec_ciborgue_victory": {
+			"action": "victory",
+			"body_height_px": [
+				123,
+				124,
+				112,
+				124
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_ciborgue/opp_sec_ciborgue_victory.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-40,
+						-114
+					],
+					"hand_back": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-40,
+						-115
+					],
+					"hand_back": [
+						-17,
+						-58
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-104
+					],
+					"hand_back": [
+						-17,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-40,
+						-115
+					],
+					"hand_back": [
+						-17,
+						-58
+					]
+				}
+			],
+			"head_at": [
+				[
+					-10,
+					-98
+				],
+				[
+					-10,
+					-99
+				],
+				[
+					-10,
+					-98
+				],
+				[
+					-10,
+					-99
+				]
+			],
+			"loop": true,
+			"note": "Comemoração: a prensa no alto, o grito e o compressor soltando vapor; quadro 2 é o 'muque' da prensa.",
+			"pivot": [
+				90,
+				138
+			]
+		},
+		"portrait_opp_sec_ciborgue": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_ciborgue.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta: a cabeça da guarda com a chapa no crânio e o alto da ombreira), virado para a DIREITA (no HUD o adversário usa flip_h)."
+		},
+		"portrait_opp_sec_ciborgue_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_ciborgue_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Silhueta do Dossiê/cartão antes de vencer: o retrato pintado de escuro com o contorno e UMA pista: as listras amarelas de perigo e a luz verde do ombro."
+		},
+		"trophy_cib": {
+			"file": "res://assets/sprites/chave_mundial/trophy_cib.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"pivot": [
+				22,
+				29
+			],
+			"note": "Fase 10d2 (PLACEHOLDER até o polimento): troféu da PRENSA: o PARAFUSO DA PRENSA DOURADO (cabeça sextavada, rosca, pedestal de madeira com plaquinha). 44x30, pivô (22,29) como os outros troféus."
+		},
+		"trophy_cib_rare": {
+			"file": "res://assets/sprites/chave_mundial/trophy_cib_rare.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"pivot": [
+				22,
+				29
+			],
+			"note": "Fase 10d2 (PLACEHOLDER até o polimento): troféu da PRENSA: o PARAFUSO DA PRENSA ASSINADO (halo, brilhinhos e a assinatura riscada na cabeça). 44x30, pivô (22,29) como os outros troféus."
 		}
 	},
 	"fight_layout": {

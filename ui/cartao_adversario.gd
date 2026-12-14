@@ -69,7 +69,7 @@ func montar(d: Dictionary) -> void:
 	var y_luta := y + 4.0
 	if not linha_luta.is_empty():
 		y += 4.0 + float(linha_luta.size()) * PASSO
-	var desafio: Dictionary = d.get("bear_challenge", {}) if bool(d.get("secret", false)) else {}
+	var desafio: Dictionary = d.get("bear_challenge", d.get("cyborg_challenge", {})) if bool(d.get("secret", false)) else {}
 	var des_linhas: Array[String] = []
 	var tip_linhas: Array[String] = []
 	var y_des := y + 5.0

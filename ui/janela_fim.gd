@@ -57,7 +57,7 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 			t.erase(k)
 	# 10d1: derrota para o urso: o motivo é a nota dele (a patada, os arranhões, a queda ou o pelo) e a dica é a dela; a nota da passiva e a dica
 	# genérica não repetem o que a nota já diz.
-	if str(t.get("opp_note_id", "")).begins_with("adv_urso_") and str(t.get("opp_note", "")) != "":
+	if (str(t.get("opp_note_id", "")).begins_with("adv_urso_") or str(t.get("opp_note_id", "")).begins_with("adv_cib_")) and str(t.get("opp_note", "")) != "":
 		t = t.duplicate()
 		t["reason"] = str(t.opp_note)
 		t["tip"] = str(t.get("opp_note_tip", ""))
@@ -117,6 +117,20 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 			if not (l in nova) and str(l.texto) != str(t.tip).to_upper() and str(l.texto) != str(t.get("tip_extra", "")).to_upper():
 				nova.append(l)
 		linhas = nova
+	# 10d2: dica comprida (a da PRENSA tem 62 colunas) não passa da caixa: quebra em mais linhas, em vez de cortar.
+	var quebradas: Array = []
+	for l in linhas:
+		if UiTema.largura(str(l.texto)) > 345.0:
+			var partes := _quebrar(str(l.texto), 345.0)
+			for k in partes.size():
+				var nova_l: Dictionary = (l as Dictionary).duplicate()
+				nova_l["texto"] = str(partes[k])
+				if k > 0:
+					nova_l["sep"] = 0
+				quebradas.append(nova_l)
+		else:
+			quebradas.append(l)
+	linhas = quebradas
 	var altura := 10.0
 	for l in linhas:
 		altura += 11.0 + float(l.get("sep", 0))
@@ -141,6 +155,22 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 
 	var mais := _resumo(f, topo, true)
 	_rodape(f, topo + 78.0 + mais, false, "")
+
+
+## Quebra por palavra em linhas de até `larg` px (10d2: dicas compridas na caixa de motivos).
+func _quebrar(texto: String, larg: float) -> Array[String]:
+	var linhas: Array[String] = []
+	var atual := ""
+	for palavra in texto.split(" ", false):
+		var tentativa: String = palavra if atual == "" else atual + " " + palavra
+		if atual != "" and UiTema.largura_visivel(tentativa) > larg:
+			linhas.append(atual)
+			atual = palavra
+		else:
+			atual = tentativa
+	if atual != "":
+		linhas.append(atual)
+	return linhas
 
 
 # --- Aposentadoria ---

@@ -71,7 +71,7 @@ var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena
 var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
 var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
 var _pn: LutaPano  # 10c2: O LENÇOL do Gato Preto (o pano que cobre o adversário; só visual; ui/luta_pano.gd). null = sem a arte nesta luta
-var _ur: LutaUrso  # 10d1: o urso ARMANDO PARDO do torneio secreto (pose pelos eventos do motor, entrada do banco, EM PÉ!; só visual; ui/luta_urso.gd). null = outra luta
+var _ur  # LutaUrso | LutaCiborgue (10d2: mesma interface, sem tipo) -- 10d1: o urso ARMANDO PARDO do torneio secreto (pose pelos eventos do motor, entrada do banco, EM PÉ!; só visual; ui/luta_urso.gd). null = outra luta
 var _num_dourado := false  # 10d1: o número de dano deste golpe seu caiu na janela aberta do urso (cor Y0 + brilho)
 var _aviso_t := -100.0  # 10c2: o relógio em que o último aviso de texto do adversário/pano começou (a régua: ≥ 1,2 s entre avisos)
 var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
@@ -203,7 +203,7 @@ func _ready() -> void:
 func _montar(opp_id: String) -> void:
 	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
 	_aviso_t = -100.0
-	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else null
+	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else null)  # 10d2: a PRENSA
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -2404,6 +2404,10 @@ func _sinal_adversario(chave: String, trava: String = "") -> void:
 		return
 	if _pn != null and _pn.em_cena():
 		return  # 10c2: com o pano em cena nenhum outro aviso dele (ele não ataca nem esquiva)
+	if _ur != null and _ur.has_method("aviso_trava"):
+		if chave == "block":
+			_ur.aviso_trava(str(_opp_pass.get("block_text", "")))  # 10d2 B1: A PRENSA tem o aviso da trava num lugar só dele
+		return
 	if _ur != null and not _ur.aviso_menor_livre():
 		return  # 10d1: a régua: o aviso menor (a trava) só sai se o próximo EM PÉ! ainda couber
 	_aviso_t = _clock
