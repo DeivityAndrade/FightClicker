@@ -41,6 +41,11 @@ var _fogo_p: Node2D
 var _mascaras: Array[Sprite2D] = []
 var _lampioes: Array[Sprite2D] = []
 var _lamp_acesos := false
+var _env_visivel := false  # 10d1: o envelope amarelado na alça da mala do Osmar (o torneio secreto)
+var _env_sprites: Array = []
+var _env_t0 := -100.0  # quando ele apareceu (o brilho de 1 px sai aos 0,30 s e aos 0,80 s, só na 1ª vez)
+var _env_brilha := false
+var sim_sem_estado := false  # ferramentas sem GameState pronto
 
 
 func _ready() -> void:
@@ -160,6 +165,12 @@ func _atualizar(forte: bool) -> void:
 	var fase := str(c.phase)
 	var prox := str(c.next_phase)
 	var k := clampi(int(c.step), 0, int(c.get("steps", 16)))
+	var env := GameState.convite_secreto_visivel() if not sim_sem_estado else false
+	if env != _env_visivel:
+		_env_visivel = env
+		forte = true
+		_env_t0 = _t
+		_env_brilha = env and bool(GameState.convite_secreto().get("coach_pending", false))
 	if forte or fase != _hora:
 		_hora = fase
 		_montar_hora(_hora, false)
@@ -217,6 +228,11 @@ func _montar_hora(hora: String, proxima: bool) -> void:
 		_adicionar(tras, camada + hora)
 	for obj in OBJ_FUNDO:
 		_adicionar(tras, "%s_%s" % [obj, hora])
+		if obj == "temple_obj_suitcase" and _env_visivel:
+			var es := _adicionar(tras, "temple_obj_envelope_" + hora, false)
+			if es != null and not proxima:
+				_env_sprites = _env_sprites.filter(func(x: Sprite2D) -> bool: return is_instance_valid(x) and x.is_inside_tree())
+				_env_sprites.append(es)
 	_adicionar(meio, "temple_bunting_" + hora)
 	_adicionar(meio, "temple_banner_" + hora)
 	_adicionar(poste, "%s_%s" % [OBJ_POSTE, hora])
@@ -246,6 +262,12 @@ func _adicionar(pai: Node2D, nome: String, animado: bool = true) -> Sprite2D:
 
 
 func _animar() -> void:
+	if _env_visivel and _env_brilha:
+		var dt := _t - _env_t0
+		var on := (dt >= 0.30 and dt < 0.45) or (dt >= 0.80 and dt < 0.95)
+		for e in _env_sprites:
+			if is_instance_valid(e):
+				e.frame = mini(1 if on else 0, e.hframes - 1)
 	for d in _anims:
 		var seq: Array = d.seq
 		var i := int(floor(_t * float(d.fps)))

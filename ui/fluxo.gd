@@ -768,6 +768,19 @@ func _checar_aviso_templo() -> void:
 			_fechar())
 
 
+## 10d1: o papel do torneio secreto (lido da mala do Osmar). Só lê `GameState.convite_secreto()`.
+func abrir_convite_secreto() -> void:
+	if ocupado() or not GameState.convite_secreto_visivel():
+		return
+	var j := JanelaConviteSecreto.new()
+	_abrir(j)
+	Dica.limpar()
+	j.abrir_com(GameState.convite_secreto())
+	j.fechou.connect(func() -> void:
+		if janela == j:
+			_fechar())
+
+
 # --- Janelas ---
 
 func _abrir(j: JanelaBase) -> void:

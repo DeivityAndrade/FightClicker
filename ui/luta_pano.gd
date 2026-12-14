@@ -35,6 +35,7 @@ var _afunda_id := 0
 var _mascara_pendente := false  # o momento da borracha que caiu debaixo do pano espera o 1º quique à vista (storyboard §3)
 var _aviso: Control
 var _escondido := false
+var _urso_alto := false  # 10d1: o pano caiu sobre o urso EM PÉ (sheet_cover_urso_alto); no quadro seguinte a silhueta afunda para a de 4 (_baixo)
 
 
 func _init(tela) -> void:
@@ -45,6 +46,19 @@ func _init(tela) -> void:
 
 func _info() -> Dictionary:
 	return UiTema.manifest().get("by_data_id", {}).get("sheet_hud", {})
+
+
+## O nome da folha do pano: P/M/G pela altura dele; no urso, alto (em pé) ou baixo (de 4).
+func _nome_do_pano() -> String:
+	var info := _info()
+	if tam == "u":
+		var u: Dictionary = info.get("cover_urso", {})
+		return str(u.get("alto" if _urso_alto else "baixo", "sheet_cover_urso_baixo"))
+	return str(info.get("cover", {}).get(tam, "sheet_cover_" + tam))
+
+
+func _chave_medida() -> String:
+	return ("alto" if _urso_alto else "baixo") if tam == "u" else tam
 
 
 func em_cena() -> bool:
@@ -84,6 +98,8 @@ static func altura_do_sprite(nome: String) -> float:
 
 
 func _escolher_tamanho() -> String:
+	if t._ur != null:
+		return "u"  # 10d1: o urso tem pano próprio (alto em pé, baixo de 4); o P/M/G não serve
 	var lim: Array = vista.get("size_by_height", [78, 96, 124])
 	var forcado := str(t._opp_pass.get("sheet_size", ""))  # gancho de dados: um adversário pode forçar o tamanho
 	if forcado in ["p", "m", "g"]:
@@ -100,7 +116,7 @@ func _escolher_tamanho() -> String:
 func montar() -> void:
 	var info := _info()
 	tam = _escolher_tamanho()
-	var nome := str(info.get("cover", {}).get(tam, "sheet_cover_" + tam))
+	var nome := _nome_do_pano()
 	var base: Vector2 = t._l[1].base
 	_sombra = t._anim(nome, base, Z_SOMBRA + 1)
 	_sombra.parar(5)
@@ -254,7 +270,7 @@ func _ombro() -> Vector2:
 
 
 func _topo() -> float:
-	return float(_info().get("cover_top", {}).get(tam, 95))
+	return float(_info().get("cover_top", {}).get(_chave_medida(), 95))
 
 
 func _alto_da_cabeca() -> Vector2:
@@ -280,6 +296,11 @@ func _voar_ida(seg: float) -> void:
 ## L3: o pano abre para baixo (o sprite dele ainda aparece por baixo); a sombra própria do pano entra no chão.
 func _cai() -> void:
 	_voo.visible = false
+	if t._ur != null:
+		_urso_alto = t._ur.fase == "stand"  # em pé no aviso: o pano cai sobre a silhueta alta; de 4: sobre a larga
+		_pano.definir(_nome_do_pano())
+		_sombra.definir(_nome_do_pano())
+		_sombra.parar(5)
 	_sombra.visible = true
 	_pano.visible = true
 	_pano.parar(0)
@@ -294,7 +315,24 @@ func _cobre() -> void:
 	(l.sombra as Sprite2D).visible = false
 	_escondido = true
 	_em_cena = true
+	if t._ur != null and _urso_alto:
+		_pano.parar(1)  # 0,1 s com o pano alto (mexe_a) e a silhueta afunda para a de 4: a patada morreu debaixo do pano
+		t._ur.fase = "de4"
+		t._apos(0.1, _virar_baixo)
+		return
 	_pano.tocar([1, 2], float(vista.get("wiggle_fps", 5)), true)
+
+
+## O pano alto vira o baixo (a silhueta de 4, larga): 1 vez por cobertura, no quadro seguinte.
+func _virar_baixo() -> void:
+	if not _urso_alto or not is_instance_valid(_pano):
+		return
+	_urso_alto = false
+	_pano.definir(_nome_do_pano())
+	_sombra.definir(_nome_do_pano())
+	_sombra.parar(5)
+	if _em_cena:
+		_pano.tocar([1, 2], float(vista.get("wiggle_fps", 5)), true)
 
 
 ## Coberto de verdade (o motor diz): os 3 pontinhos cheios (sem piscar) e o aviso.
@@ -310,6 +348,8 @@ func afundar() -> void:
 		return
 	_afunda_id += 1
 	var meu := _afunda_id
+	if _urso_alto:
+		_virar_baixo()
 	_pano.parar(3)
 	t._apos(float(vista.get("sink_s", 0.1)), func() -> void:
 		if meu == _afunda_id and _em_cena and is_instance_valid(_pano):
@@ -377,6 +417,8 @@ func _mostrar_aviso() -> void:
 		return
 	if t._clock - float(t._aviso_t) < AVISO_VIDA + AVISO_INTERVALO:
 		return
+	if t._ur != null and not t._ur.aviso_menor_livre():
+		return  # 10d1: o aviso menor só sai se o próximo EM PÉ! ainda couber (o pano cobre sem texto: o pano é a leitura)
 	var info := _info()
 	var texto := UiTema.txt("fight_pano_banner", "DEBAIXO DO PANO!").to_upper()
 	var icone := str(info.get("icon", "passive_sheet"))
@@ -417,7 +459,7 @@ func _mostrar_aviso() -> void:
 
 ## O número de dano de um soco coberto sai AO LADO do pano (à direita, na área livre), não por cima dele.
 func origem_do_numero(contato: Vector2) -> Vector2:
-	var metade := float(_info().get("cover_half", {}).get(tam, {"p": 38, "m": 46, "g": 58}[tam]))
+	var metade := float(_info().get("cover_half", {}).get(_chave_medida(), {"p": 38, "m": 46, "g": 58, "u": 79}.get(tam, 46)))
 	var b: Vector2 = t._l[1].base
 	return Vector2(roundf(b.x + metade + 12.0), contato.y - 6.0)
 

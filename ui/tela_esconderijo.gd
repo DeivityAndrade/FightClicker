@@ -986,7 +986,7 @@ func _montar_prateleira() -> void:
 	else:
 		_txt_quebra(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 26.0, 228.0)  # 8b4: um nome por linha, nichos mais à direita (10c1: com 4 lugares a linha larga ganha folga)
 	# 4 lugares (nicho ink com o filete de cima em d2), no meio da prateleira; o troféu fica em (10,7) do nicho.
-	var n := 4
+	var n := maxi(4, tem.size())  # 10d1: 5 lugares com o troféu do urso
 	var w := 64.0
 	var gap := 12.0
 	var larg_nichos := float(n) * w + float(n - 1) * gap
@@ -1032,6 +1032,13 @@ func _trofeus() -> Array:
 				var raro := bool(f.get("challenge", false))
 				tem[slot] = {"slot": slot, "id": str(tr.get("id", "")), "state": "rare" if raro else "normal",
 					"sprite": str(tr.get("sprite_rare" if raro else "sprite", "")), "name": UiTema.txt(str(tr.get("name_rare" if raro else "name", "")), "")}
+	# 10d1: a PERNA DE BANCO do urso (comum ou assinada) ganha o 5º lugar da prateleira; só depois de vencido.
+	var urso: Dictionary = GameState.trofeus_secretos()
+	if not urso.is_empty() and bool(urso.get("common", false)):
+		var rara := bool(urso.get("rare", false))
+		var nm := str(urso.get("name_rare" if rara else "name", ""))
+		tem.append({"slot": tem.size(), "id": str(urso.get("id", "")), "state": "rare" if rara else "normal",
+			"sprite": str(urso.get("sprite_rare" if rara else "sprite", "")), "name": UiTema.txt(nm, nm)})
 	return tem
 
 

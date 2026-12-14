@@ -71,6 +71,8 @@ var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena
 var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
 var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
 var _pn: LutaPano  # 10c2: O LENÇOL do Gato Preto (o pano que cobre o adversário; só visual; ui/luta_pano.gd). null = sem a arte nesta luta
+var _ur: LutaUrso  # 10d1: o urso ARMANDO PARDO do torneio secreto (pose pelos eventos do motor, entrada do banco, EM PÉ!; só visual; ui/luta_urso.gd). null = outra luta
+var _num_dourado := false  # 10d1: o número de dano deste golpe seu caiu na janela aberta do urso (cor Y0 + brilho)
 var _aviso_t := -100.0  # 10c2: o relógio em que o último aviso de texto do adversário/pano começou (a régua: ≥ 1,2 s entre avisos)
 var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
 var _dados_f2: Dictionary = {}  # 10b: a fase 2 do chefe (os dados completos da luta); vazio = a luta acaba na fase 1
@@ -201,6 +203,7 @@ func _ready() -> void:
 func _montar(opp_id: String) -> void:
 	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
 	_aviso_t = -100.0
+	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else null
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -338,6 +341,8 @@ func _montar(opp_id: String) -> void:
 		_mn.montar()  # 10a
 	if _pn != null:
 		_pn.montar()  # 10c2: o pano, a sombra dele e o pano voando
+	if _ur != null:
+		_ur.montar()  # 10d1: o banco do córner, os efeitos do urso
 
 	for nome in ["fx_fight_hit", "fx_fight_crit", "fx_whoosh", "fx_block", "fx_dust_fall", "fx_guard_clink"]:
 		if UiTema.sprite(nome).is_empty():
@@ -655,7 +660,7 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	_esp_cheio.position = Vector2(1, 1)
 	_esp_cheio.size = Vector2(0, 2)
 	_esp_fundo.add_child(_esp_cheio)
-	_esp_rotulo = UiTema.rotulo(hud, "", UiTema.Y1, float(pt[0]) + 114.0, float(pt[1]) + 8.0)
+	_esp_rotulo = UiTema.rotulo(hud, "", UiTema.Y1, float(pt[0]) + 114.0, float(pt[1]) + 3.0)  # na fileira do nome da tática, dentro da tarja do HUD (a +8 o texto cruzava a borda de baixo dela)
 	_rotulo_combo.modulate.a = 0.0
 	_montar_hud_passiva(hud, float(pt[1]))
 
@@ -679,6 +684,11 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 		opp = _dados_bandido()
 	var on: Array = lay.get("opponent_name_right", [594, 6])
 	var nome_o := str(opp.get("name", opp_id)).to_upper()
+	if _ur != null and bool(luta.get("anon", false)):
+		nome_o = str(luta.get("shown_name", nome_o)).to_upper()  # 10d1: anônimo até a 1ª vitória (O INSCRITO Nº 12), como o Visitante
+		var sil_u := str(info_o.get("portrait_silhouette", ""))
+		if sil_u != "" and not UiTema.sprite(sil_u).is_empty():
+			ret.texture = UiTema.textura(sil_u)
 	var l_nome := UiTema.rotulo(hud, nome_o, UiTema.CREAM, 0, float(on[1]))
 	l_nome.position.x = roundf(float(on[0]) - UiTema.largura(nome_o))
 	_hud_nome_o = l_nome
@@ -1112,10 +1122,14 @@ func _agendar_tudo() -> void:
 		_agendar_evento(e)
 	if _pn != null:
 		_pn.agendar()  # 10c2: o pano (voo, cobertura, saída), depois de marcado o golpe final da noite
+	if _ur != null:
+		_ur.agendar()  # 10d1: o aviso EM PÉ!, os braços, a janela aberta, o bafo
 	_ko_nome = "ko"
 	for e in eventos:
 		if bool(e.get("ko", false)):
 			_ko_nome = _queda_do_golpe(int(e.target), e)
+	if _ur != null:
+		_ko_nome = _ur.nome_ko(_ko_nome)  # 10d1: K.O. no meio do aviso = cai de pé para trás (ko_stand)
 
 	# O motivo da derrota NÃO é lido aqui: o GameState o calcula em segundo plano e a tela de fim o lê ao abrir.
 
@@ -1354,6 +1368,9 @@ func _numero_aviso(texto: String, cor: Color) -> void:
 
 ## Vitória: se o jogador é o John, entra o gesto curto (0,15-0,59 s) e a pose de braços erguidos vem logo depois.
 func _comemorar(vencedor: int) -> void:
+	if vencedor == 1 and _ur != null:
+		_ur.volta_ao_banco()  # 10d1: o urso vence sério: volta de 4 ao canto e senta nos destroços
+		return
 	_cinturao_ativo = vencedor == 0 and bool(luta.result.get("win", false)) and _cinturao != null
 	if vencedor == 0:
 		var plano := GameState.pedir_gesto("victory")
@@ -1422,6 +1439,8 @@ func _agendar_evento(e: Dictionary) -> void:
 		return
 	# Golpe da luta (data/moves.json): usa o sprite do golpe se ele existir; senão, o jab/heavy de sempre.
 	var anim := _anim_do_golpe(quem, e)
+	if _ur != null and quem == 1:
+		anim = _ur.anim_do_ataque(e, anim, chao)  # 10d1: patada = heavy; arranhão sempre baixo (de 4, de baixo ou preso)
 	var especial := bool(e.get("especial", false))
 	if especial:
 		var esp := _golpe_especial(e)
@@ -1439,6 +1458,8 @@ func _agendar_evento(e: Dictionary) -> void:
 				break
 	if alvo == 1 and not chao and not _opp_pass.is_empty():
 		reacao = _reacao_passiva_adv(e, reacao)
+	if _ur != null and alvo == 1 and not chao:
+		reacao = _ur.reacao_do_golpe(e, reacao)  # 10d1: em pé ele balança de pé (hit_stand); nunca "desce" ao apanhar
 	if quem == 0:
 		_streak_ant = int(e.get("streak", 0))
 	e["reacao_usada"] = reacao
@@ -1450,6 +1471,8 @@ func _agendar_evento(e: Dictionary) -> void:
 	var t := t_real + d
 	if d > 0.0:
 		_bloqueio_ate = t - antes + 0.45
+	if _ur != null and quem == 1:
+		_ur.ao_agendar_ataque(e, t, antes, anim)  # 10d1: som, arco da patada, riscos do arranhão, poeira
 	# O golpe sai `hit_frame / fps` antes: o contato cai exatamente em `t`.
 	if quem == 0 and _lc != null and bool(e.get("lencol", false)) and _lc.golpe(t, anim, antes):
 		pass  # 10b: O LENÇOL toma o lugar do golpe final (a camada esconde o vulto e ele aparece já no contato)
@@ -1557,6 +1580,10 @@ func _tocar(i: int, acao: String) -> void:
 	var l: Dictionary = _l[i]
 	if str(l.estado) == "ko":
 		return
+	if i == 1 and _ur != null:
+		acao = _ur.filtrar_acao(acao)  # 10d1: em pé ele não esquiva nem "desce" ao apanhar
+		if acao == "":
+			return
 	var spr: AnimSprite = l.spr
 	spr.definir(_nome(i, acao))
 	spr.z_index = Z_ATACANTE if (acao in GameState.golpes.anims_de_ataque()) else _z_repouso(i)
@@ -1615,6 +1642,8 @@ func _repouso(i: int) -> void:
 ## Pose de repouso em pé. Muay Thai (7b1): o jogador fica na guarda tailandesa (mt_idle) e o adversário manca com 2 marcas
 ## (limp) ou 3 (limp_heavy; sem ela, limp). Sem a folha nova, o idle de sempre.
 func _idle_da_arte(i: int) -> String:
+	if i == 1 and _ur != null:
+		return _ur.pose_repouso()  # 10d1: de 4 (guarda), em pé (aviso e patada), cabeça baixa (janela aberta), preso
 	if i == 1 and _guarda_fechada and str(_opp_pass.get("id", "")) == "adv_brilho":
 		return "glow" if _existe_anim(1, "glow") else "idle"  # 10a: o Nonato brilha enquanto a guarda vale
 	if i == 1 and _guarda_fechada and _existe_anim(1, "guard"):
@@ -1716,6 +1745,9 @@ func _acertou(e: Dictionary) -> void:
 	if quem == 1 and _fx_choque != null and str(e.get("anim_usada", "")) in ["heavy", "ground_punch"] and not bloqueado:
 		_choque(contato)  # 2a2: o choque do Apagão no ponto do golpe forte
 
+	if _ur != null and alvo == 1 and quem == 0:
+		_ur.ao_golpe_seu(e)  # 10d1: derrubado ou preso, a subida acaba
+	_num_dourado = _ur != null and _ur.dourado(e)
 	var no_pano := alvo == 1 and _pn != null and _pn.coberto()  # 10c2: o soco cai debaixo do pano
 	if alvo == 1 and _borracha():
 		_mn.visitante().quica(_pn.filtrar_quique(e) if _pn != null else e)  # 10c1: BOING! / ESCORREGOU! (1 aviso por vez) e a máscara que escorrega
@@ -2094,6 +2126,10 @@ func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2
 		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}), UiTema.R3, true, "", origem + Vector2(0, -6), 0.8, 24.0)
 	elif tipo == "counter":
 		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}), UiTema.B3, true, "", origem + Vector2(0, -6), 0.8, 24.0)
+	elif _num_dourado and not bloqueado and _ur != null:
+		var txt_d := NumberFormat.fmt(dano)  # 10d1: a janela aberta do urso: número dourado (Y0) com brilho e 2 px de subida a mais, no tamanho normal
+		n.iniciar(txt_d, UiTema.Y0, false, "", origem, 0.6, 22.0)
+		_ur.brilho_do_numero(origem, txt_d)
 	else:
 		n.iniciar(NumberFormat.fmt(dano), UiTema.G3 if bloqueado else (UiTema.WHITE if coberto else UiTema.Y1), false, "", origem, 0.6, 20.0)  # 10c2: debaixo do pano o número é branco
 	Sala.afastar(_numeros, n, true)  # na arena o recém-chegado empurra todos (crítico ou não)
@@ -2367,6 +2403,8 @@ func _sinal_adversario(chave: String, trava: String = "") -> void:
 		return
 	if _pn != null and _pn.em_cena():
 		return  # 10c2: com o pano em cena nenhum outro aviso dele (ele não ataca nem esquiva)
+	if _ur != null and not _ur.aviso_menor_livre():
+		return  # 10d1: a régua: o aviso menor (a trava) só sai se o próximo EM PÉ! ainda couber
 	_aviso_t = _clock
 	if _mn != null and _mn.sinal(chave):
 		return
@@ -2476,6 +2514,8 @@ func _info_entrada() -> Dictionary:
 
 
 func _iniciar_pre(dados: Dictionary) -> void:
+	if _ur != null and _ur.entrada():  # 10d1: a vinheta do banco (completa na 1ª luta, curta depois)
+		return
 	if _bm_ativo() and not pular_entrada:  # 9b: o campeão mundial tem entrada própria (a do jogador não entra: já cheia o bastante)
 		_iniciar_bento(dados)
 		return
@@ -2685,6 +2725,9 @@ func _pular_entrada_ringue() -> void:
 
 
 func _passo_pre(delta: float) -> void:
+	if _pre == "urso":
+		_ur.passo(delta)
+		return
 	if _pre == "mundo":
 		_mn.passo(delta)
 		return
@@ -3404,6 +3447,8 @@ func _clique_geral() -> void:
 		_finalizar_letreiro()
 	elif _pre == "entrada":
 		_finalizar_entrada()
+	elif _pre == "urso":
+		_ur.pular()
 	elif _falando_apresentacao():
 		_clique_fala()
 
@@ -3445,6 +3490,8 @@ func _tick_esc(delta: float) -> void:
 			_finalizar_letreiro()
 		if _pre == "entrada":
 			_finalizar_entrada()
+		if _pre == "urso":
+			_ur.pular()
 		_pular_momento()
 		_encerrar_falas()
 

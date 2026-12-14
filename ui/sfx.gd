@@ -215,6 +215,26 @@ func pano(subida: bool = false) -> void:
 	_tocar("id:sheet_whoosh", -6.0, 0.02, 1.1225 if subida else 1.0)
 
 
+## 10d1: os sons do urso. Procura `bear_<nome>.wav` (os sons próprios, quando a pasta tools/sfx os gerar) e, sem o arquivo, usa um som de sempre mais grave
+## ou mais agudo (placeholder aceitável): stand = grunhido + tablado, paw = ar deslocado, scratch = rasgo seco, land = baque, breath = bafo,
+## step = passo pesado, creak/break = o banco, drum = a batida do letreiro, cough = a tosse da torcida.
+const URSO_SONS := {
+	"stand": ["hit_heavy", -8.0, 0.5], "paw": ["whoosh", -3.0, 0.6], "scratch": ["whoosh", -8.0, 1.8], "land": ["crate_down", -5.0, 0.8],
+	"breath": ["whoosh", -17.0, 0.5], "step": ["step_", -9.0, 0.6], "creak": ["rope_", -8.0, 0.6], "break": ["crate_down", -2.0, 1.3],
+	"drum": ["hit_heavy", -6.0, 0.55], "cough": ["crowd", -24.0, 1.0],
+}
+
+
+func urso(nome: String) -> void:
+	var chave := "id:bear_" + nome
+	var def: Array = URSO_SONS.get(nome, ["whoosh", -12.0, 1.0])
+	if not _fluxos.has(chave):
+		var lista := _carregar_variacoes("bear_" + nome)
+		_fluxos[chave] = lista if not lista.is_empty() else _carregar_variacoes(str(def[0]))
+	var proprio: bool = ResourceLoader.exists(PASTA + "bear_" + nome + ".wav")
+	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
+
+
 ## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
 func golpe_abafado(forte: bool) -> void:
 	_garantir_abafado()

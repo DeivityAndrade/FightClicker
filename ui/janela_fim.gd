@@ -55,6 +55,14 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 		t = t_.duplicate()
 		for k in ["opp_note", "opp_note_tip", "opp_note_id", "passive_note", "passive_note_tip", "passive_note_id"]:
 			t.erase(k)
+	# 10d1: derrota para o urso: o motivo é a nota dele (a patada, os arranhões, a queda ou o pelo) e a dica é a dela; a nota da passiva e a dica
+	# genérica não repetem o que a nota já diz.
+	if str(t.get("opp_note_id", "")).begins_with("adv_urso_") and str(t.get("opp_note", "")) != "":
+		t = t.duplicate()
+		t["reason"] = str(t.opp_note)
+		t["tip"] = str(t.get("opp_note_tip", ""))
+		for k in ["passive_note", "passive_note_tip", "passive_note_id", "tip_extra", "tip_tactic", "stat"]:
+			t.erase(k) if k in ["passive_note", "passive_note_tip", "passive_note_id"] else t.set(k, "")
 	moldura("ui_end_frame_defeat", Rect2(110, 10, 420, 326))
 	faixa_titulo("defeat", Rect2(150, 20, 340, 22), str(t.title).to_upper(), UiTema.WHITE, 2)
 	var apoio := str(t.support)
@@ -65,7 +73,11 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 	elif bool(GameState.lutas.adversario(str(f.get("opponent", ""))).get("regional_belt", false)):
 		apoio = UiTema.txt("belt_regional_lost", apoio)  # 8a1: perdeu para o dono do Cinturão do Vale
 	UiTema.rotulo_centro(painel, apoio.to_upper(), UiTema.G2, 320.0, 48.0)
-	UiTema.rotulo_centro(painel, UiTema.singular(str(t.who).to_upper()), UiTema.WHITE, 320.0, 62.0)
+	var quem := UiTema.singular(str(t.who).to_upper())
+	var opp_fim: Dictionary = GameState.lutas.adversario(str(f.get("opponent", "")))
+	if NomeAdv.anonimo(opp_fim):  # 10d1: o urso perde o nome até a 1ª vitória: "O INSCRITO Nº 12 VENCEU..."
+		quem = quem.replace(str(opp_fim.get("name", "")).to_upper(), NomeAdv.de(opp_fim).to_upper())
+	UiTema.rotulo_centro(painel, quem, UiTema.WHITE, 320.0, 62.0)
 
 	# Motivo principal com número + estatística + dica (a dica sempre bate com o atributo decisivo).
 	var linhas: Array = []

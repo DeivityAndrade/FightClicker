@@ -179,8 +179,8 @@ func atualizar() -> void:
 	_largura_caixa(112.0)
 	_nome.visible = not placa
 	if placa:
-		_mostrar_placa(dias, rotulo, str(opp.name))
-	_nome.text = UiTema.txt("hud_next_fight", "PRÓXIMA: {nome}", {"nome": str(opp.name)})
+		_mostrar_placa(dias, rotulo, NomeAdv.de(opp))
+	_nome.text = UiTema.txt("hud_next_fight", "PRÓXIMA: {nome}", {"nome": NomeAdv.de(opp)})
 	_nome.add_theme_color_override("font_color", UiTema.COL_TEXT_CLARO)
 	_marca_area.visible = revanche
 	_selo_area.visible = rotulo != ""
@@ -201,6 +201,8 @@ func atualizar() -> void:
 			nome_liga = UiTema.txt("league_national_name", "LIGA NACIONAL")
 		elif liga == "world":
 			nome_liga = UiTema.txt("league_world_name", "LIGA MUNDIAL")
+		elif liga == "secret":
+			nome_liga = UiTema.txt("secret_tourney_name", "TORNEIO DO NÃO CONSTA")  # 10d1
 		_premio.text = nome_liga.to_upper()
 		_premio.visible = true
 		_premio.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN  # a caixa tem 116 px; o rótulo fica com os 104 dele

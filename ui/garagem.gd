@@ -39,6 +39,7 @@ func _ready() -> void:
 	_sala.mural_clicado.connect(func() -> void: _fluxo.abrir_mural())  # 6c2: o mural da parede abre a janela do mural
 	_sala.avisos_clicado.connect(func() -> void: _fluxo.abrir_avisos())  # 9c1: o quadro de avisos do templo abre o pop-up
 	_sala.envelope_clicado.connect(func() -> void: _fluxo.abrir_patrocinio())  # 8a2: o envelope PROPOSTA abre o contrato
+	_sala.convite_clicado.connect(func() -> void: _fluxo.abrir_convite_secreto())  # 10d1: o envelope da mala do Osmar
 	_sala.capuz_clicado.connect(func() -> void: _fluxo.ir_para_ronda())  # Ronda: o capuz no prego abre a Ronda Noturna
 	_barra.compra_pedida.connect(_apontar_compra)
 
