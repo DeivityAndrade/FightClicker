@@ -472,6 +472,7 @@ static func alinhar_motivo(no: Node, modo: String, motivo: String) -> void:
 ## normais ficam vivos juntos (o crítico nunca entra na conta nem é cortado).
 const NUM_ESCALA_NORMAL := 1.0
 const NUM_ESCALA_CRITICO := 2.0
+const NUM_ESCALA_JANELA := 1.5  # 10d1: o número dourado da janela aberta do urso: meio caminho entre o normal e o crítico (sem "!" e sem a cor do crítico)
 const NUM_MAX_NORMAIS := 6
 
 

@@ -210,6 +210,29 @@ func trofeus() -> Dictionary:
 		"sprite_rare": str(t.get("sprite_rare", "")), "name": str(t.get("name", "")), "name_rare": str(t.get("name_rare", ""))}
 
 
+## 10d1 (B2): as fichas do Dossiê do torneio secreto. SÓ as de quem já foi vencido (antes disso a lista é vazia: nem "???" nem vaga).
+## Mesmo molde das fichas do Ringue (`fighter` = id do adversário); a 10d2 (o ciborgue) entra no laço quando existir no `_urso_dado`.
+func dossie() -> Array:
+	var r: Array = []
+	for a in gs.lutas.adversarios:
+		if not e_secreto(a):
+			continue
+		var id := str(a.id)
+		var f := ficha(id)
+		if int(f.won) < 1:
+			continue
+		var d: Dictionary = a.get("dossier", {})
+		var pv: Dictionary = a.get("passive", {})
+		var pid := str(pv.get("id", ""))
+		r.append({"fighter": id, "known": true, "won": int(f.won), "lost": int(f.lost), "first_win_campaign": int(f.first_win_campaign),
+			"challenge": int(f.challenge) >= 1, "name": str(a.get("name", "")), "nickname": str(a.get("nick", "")), "profile": str(a.get("profile", "")),
+			"passive": {"id": pid, "name": gs.texto_ui("opp_passive_%s_name" % pid, pid.to_upper()), "icon": pid} if pid != "" else {},
+			"rap_sheet": str(d.get("rap_sheet", "")), "headline": str(d.get("headline", "")), "witness": str(d.get("witness", "")),
+			"clipping": str(a.get("clipping", "")), "challenge_text": str(a.get("challenge", {}).get("text", "")),
+			"stamp": gs.preencher(gs.texto_ui("dossier_won_stamp", "VENCIDO NA {n}ª CAMPANHA"), {"n": int(f.first_win_campaign)})})
+	return r
+
+
 ## O urso treinando no canto do templo (só visual; nenhum número): {spot, idle, react, hover} ou {} (fora do templo ou nunca vencido).
 func urso_no_templo() -> Dictionary:
 	if not no_local() or not urso_vencido():

@@ -276,6 +276,8 @@ func _abrir_ficha(bandido: String) -> void:
 		for fr in GameState.dossie_ringue():
 			if bool(fr.get("known", false)):
 				fichas.append(fr)  # 8b3: as fichas do Ringue da Lua (`fighter`)
+	for fs in GameState.esconderijo().get("secret", []):
+		fichas.append(fs)  # 10d1: as fichas do torneio secreto (só vencidos; `fighter`)
 	for f in fichas:
 		if str(f.get("bandit", f.get("fighter", f.get("id", "")))) == bandido:
 			var j := JanelaFicha.new()

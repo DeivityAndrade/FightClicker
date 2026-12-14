@@ -12,7 +12,7 @@ const NOMES := [
 	"f10d1_luta_chao", "f10d1_luta_preso", "f10d1_luta_pano_alto", "f10d1_luta_pano_baixo",
 	"f10d1_ko_de4", "f10d1_ko_em_pe", "f10d1_pontos", "f10d1_derrota_banco",
 	"f10d1_fim_fur", "f10d1_fim_paw", "f10d1_fim_down", "f10d1_fim_claws",
-	"f10d1_premio", "f10d1_premio_raro", "f10d1_estante", "f10d1_estante_raro",
+	"f10d1_premio", "f10d1_premio_raro", "f10d1_estante", "f10d1_estante_raro", "f10d1_ficha_aba", "f10d1_ficha_ler",
 	"f10d1_previa_anon", "f10d1_previa_nome", "f10d1_cartao",
 ]
 const BENTO := "opp_mun_champ"
@@ -59,6 +59,7 @@ func _rodar_fase10d1() -> void:
 	await _casos_especiais()
 	await _kos_e_fins()
 	await _premios()
+	await _fichas()
 	await _previas()
 	Engine.time_scale = 1.0
 	au.gs.set_process(true)
@@ -521,6 +522,28 @@ func _premios() -> void:
 					achou = true
 			au._exigir(achou, q[0], "a prateleira lista a PERNA DE BANCO")
 		await au._ver(q[0])
+		au._f10a._fim()
+
+
+## B2: a aba NÃO CONSTA do Esconderijo com a ficha do urso (só depois da 1ª vitória) e a janela LER.
+func _fichas() -> void:
+	for q in ["f10d1_ficha_aba", "f10d1_ficha_ler"]:
+		if not au._quer(q):
+			continue
+		au._f10a._montar("temple", {})
+		au.gs.permanente["secret"] = {URSO: {"won": 1, "lost": 0, "first_win_campaign": 1, "challenge": 0}}
+		au.gs.indice_escada = au.gs.lutas.indice_adversario(BENTO) + 2
+		var j = await au._f10a._esconderijo_direto(q)
+		if j != null:
+			au._exigir(j._abas.has("secreto"), q, "a aba NÃO CONSTA existe com o urso vencido")
+			j._ir_pagina("secreto")
+			await au._esperar(0.5)
+			if q == "f10d1_ficha_ler":
+				j.ficha_pedida.emit(URSO)
+				await au._esperar(0.8)
+				var fl := _fluxo()
+				au._exigir(fl.janela != null and au._eh(fl.janela, "JanelaFicha"), q, "a janela da ficha abre")
+		await au._ver(q)
 		au._f10a._fim()
 
 

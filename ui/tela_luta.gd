@@ -2127,8 +2127,9 @@ func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2
 	elif tipo == "counter":
 		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}), UiTema.B3, true, "", origem + Vector2(0, -6), 0.8, 24.0)
 	elif _num_dourado and not bloqueado and _ur != null:
-		var txt_d := NumberFormat.fmt(dano)  # 10d1: a janela aberta do urso: número dourado (Y0) com brilho e 2 px de subida a mais, no tamanho normal
-		n.iniciar(txt_d, UiTema.Y0, false, "", origem, 0.6, 22.0)
+		var txt_d := NumberFormat.fmt(dano)  # 10d1: a janela aberta do urso: número dourado (Y0) com brilho, escala 1,5x e um pouco mais alto/longo para ler sobre a torcida
+		n.iniciar(txt_d, UiTema.Y0, false, "", origem + Vector2(0, -4), 0.7, 24.0)
+		n.realcar(UiTema.NUM_ESCALA_JANELA)
 		_ur.brilho_do_numero(origem, txt_d)
 	else:
 		n.iniciar(NumberFormat.fmt(dano), UiTema.G3 if bloqueado else (UiTema.WHITE if coberto else UiTema.Y1), false, "", origem, 0.6, 20.0)  # 10c2: debaixo do pano o número é branco

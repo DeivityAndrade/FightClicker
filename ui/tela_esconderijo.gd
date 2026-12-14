@@ -89,20 +89,25 @@ func _texto_aba(k: String) -> String:
 			return UiTema.txt("hideout_tab_ringue", "RINGUE")
 		"mundo":
 			return UiTema.txt("hideout_tab_world", "MUNDIAL")
+		"secreto":
+			return UiTema.txt("hideout_tab_secret", "SECRETO")
 	return UiTema.txt("hideout_tab_alley", "BECO")
 
 
 func _montar_abas() -> void:
 	var mundo_visivel := bool(_d.get("world", {}).get("visible", false))
-	if not bool(_d.get("ringue", {}).get("visible", false)) and not mundo_visivel:
+	var secreto_visivel := not (_d.get("secret", []) as Array).is_empty()
+	if not bool(_d.get("ringue", {}).get("visible", false)) and not mundo_visivel and not secreto_visivel:
 		return
 	var x := 12.0
 	var w := 0.0  # as abas têm a mesma largura (a do texto mais comprido)
 	var ids: Array = ["beco", "ringue"]
 	if mundo_visivel:
 		ids.append("mundo")  # 10a: a 3ª aba, a chave mundial
+	if secreto_visivel:
+		ids.append("secreto")  # 10d1: a aba só nasce com a 1ª ficha (nada de "???" antes)
 	for k in ids:
-		w = maxf(w, roundf(UiTema.largura_visivel(_texto_aba(k))) + 20.0)
+		w = maxf(w, roundf(UiTema.largura_visivel(_texto_aba(k))) + (12.0 if ids.size() > 3 else 20.0))  # 4 abas: folga menor para não encostar no título
 	if int(w) % 2 != 0:
 		w += 1.0
 	for k in ids:
@@ -138,6 +143,8 @@ func _montar_pagina() -> void:
 		_montar_ringue()
 	elif _aba == "mundo":
 		_montar_mundo()
+	elif _aba == "secreto":
+		_montar_secreto()
 	else:
 		_montar_quadro()
 		_montar_dossie()
@@ -715,6 +722,28 @@ func _ficha_ringue(f: Dictionary, x: float, y: float, w: float, h: float) -> voi
 		b.pressed.connect(func() -> void:
 			sfx.foco()
 			ficha_pedida.emit(id))
+
+
+# ---------------------------------------------------------------- 10d1: página NÃO CONSTA (Dossiê do torneio secreto)
+const ALT_FICHA_S := 52.0
+## Uma ficha por vencido (`esconderijo().secret`, só quem já caiu: nada de "???"), no molde das fichas do Ringue. À esquerda o recorte do
+## jornal da última ficha. A 10d2 só acrescenta a ficha do ciborgue na lista de dados: esta página não muda.
+func _montar_secreto() -> void:
+	_compacto = false
+	var fichas: Array = _d.get("secret", [])
+	_cabecalho(UiTema.txt("secret_tourney_name", "TORNEIO DO NÃO CONSTA"), COL_E)
+	_cabecalho(UiTema.txt("hideout_dossier_title", "DOSSIÊ"), COL_D)
+	var y := Y0
+	var ey := Y0
+	for f in fichas:
+		_ficha_ringue(f, COL_D, y, LARG_D, ALT_FICHA_S)
+		y += ALT_FICHA_S + 2.0 + GAP
+		var recorte := str(f.get("clipping", "")).to_upper()
+		if recorte != "":
+			var n := _n_linhas(recorte, LARG_E - 12.0)
+			var card := _cartao(COL_E, ey, LARG_E, 9.0 * float(n) + 12.0)
+			_txt_quebra(card, recorte, UiTema.INK, 6.0, 6.0, LARG_E - 12.0)
+			ey += 9.0 * float(n) + 12.0 + 2.0 + GAP
 
 
 # ---------------------------------------------------------------- 10a: página CHAVE MUNDIAL

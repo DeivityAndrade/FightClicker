@@ -1467,7 +1467,7 @@
 	"secret_invite_p5": "TRAGA LUVAS E DOCUMENTO.",
 	"secret_invite_p6": "OBS: O TORNEIO NÃO CONSTA.",
 	"opp_passive_adv_urso_name": "PATA E PELO",
-	"opp_passive_adv_urso_line": "DE 4 ELE SE GUARDA. EM PÉ, AVISA E BATE A PATADA. O PELO GROSSO SEGURA MÃO RÁPIDA E CANELA",
+	"opp_passive_adv_urso_line": "DE 4 ELE ARRANHA. EM PÉ, AVISA E BATE A PATADA. O PELO GROSSO SEGURA MÃO RÁPIDA E CANELA",
 	"opp_passive_adv_urso_jeito": "MÃO RÁPIDA E CANELA",
 	"opp_urso_fight_line": "EM PÉ: A PATADA VEM. QUANDO DESCE, BATA",
 	"fight_urso_guard": "GUARDA BAIXA",
@@ -1479,7 +1479,9 @@
 	"reason_opp_adv_urso_down": "ELE DESCEU E VOCÊ NÃO BATEU",
 	"reason_opp_adv_urso_claws": "OS ARRANHÕES SOMARAM MAIS QUE A PATADA",
 	"tip_opp_adv_urso": [
-		"EM PÉ, ELE AVISA: AGUENTE OU ESQUIVE. BATA FORTE QUANDO DESCER",
+		"EM PÉ, ELE AVISA: AGUENTE OU ESQUIVE. BATA FORTE QUANDO DESCER"
+	],
+	"tip_opp_adv_urso_fur": [
 		"MÃO RÁPIDA E CANELA NÃO PASSAM DO PELO. TENTE OUTRO PLANO B"
 	],
 	"secret_urso_entrance_anon": "O INSCRITO Nº 12\nPROFISSÃO: URSO",
@@ -1607,6 +1609,7 @@
 	"world_pages_new": "{n} PÁGINAS NOVAS NO ÁLBUM",
 	"hideout_album": "ÁLBUM",
 	"hideout_tab_world": "MUNDIAL",
+	"hideout_tab_secret": "SECRETO",
 	"hideout_tab_ringue": "RINGUE",
 	"album_close": "FECHAR",
 	"hideout_kind_world": "CHAVE",

@@ -524,6 +524,25 @@ func _teste_derrota() -> void:
 	for id in casos_n:
 		checar_igual(str(m.nota_adversario({"win": false, "bear": casos_n[id]}, adv).get("id", "")), id, "motivo %s" % id)
 	checar_igual(m.nota_adversario({"win": true, "bear": casos_n["adv_urso_paw"]}, adv), {}, "vitória não tem motivo")
+	# B1: a dica "Mão rápida e Canela não passam do pelo" só sai no motivo `fur`; nos outros 3 a dica é sempre a do aguente/esquive
+	var gs2 := _novo("f10d1_dica_pelo")
+	var dica_pelo := str(gs2._textos.lista_ui("tip_opp_adv_urso_fur")[0])
+	for id2 in ["adv_urso_paw", "adv_urso_down", "adv_urso_claws", "adv_urso_fur"]:
+		for sem in range(0, 12):
+			var tn: Dictionary = gs2._liga.textos_nota({"id": id2, "n": 1}, sem)
+			checar((str(tn.get("tip", "")) == dica_pelo) == (id2 == "adv_urso_fur"), "dica do pelo só no `fur` (%s, semente %d)" % [id2, sem])
+	_liberar(gs2)
+	# B2: a ficha do urso no Dossiê só existe depois da 1ª vitória
+	var gs3 := _novo("f10d1_dossie")
+	checar(gs3.esconderijo().get("secret", []).is_empty(), "antes da 1ª vitória: sem ficha do torneio secreto (nem vaga)")
+	gs3.permanente["secret"] = {URSO: {"won": 1, "lost": 2, "first_win_campaign": 3, "challenge": 0}}
+	var fs: Array = gs3.esconderijo().get("secret", [])
+	checar_igual(fs.size(), 1, "depois da vitória: 1 ficha")
+	if fs.size() == 1:
+		checar_igual(str(fs[0].fighter), URSO, "a ficha é a do urso")
+		checar(str(fs[0].rap_sheet) != "" and str(fs[0].headline) != "" and str(fs[0].witness) != "" and str(fs[0].clipping) != "", "a ficha traz os 4 textos")
+		checar(str(fs[0].stamp).find("3") >= 0, "o carimbo diz a campanha")
+	_liberar(gs3)
 
 
 # ---------------------------------------------------------------- T7: o convite

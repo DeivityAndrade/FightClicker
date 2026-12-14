@@ -461,7 +461,8 @@ func dossie() -> Array:
 func esconderijo() -> Dictionary:
 	var rq: Dictionary = _noite().get("requires", {})
 	var r := {"open": aberta(), "legend": gs._ronda.lenda(), "board": quadro_noite(), "dossier": dossie(),
-		"boss": _ficha_chefe(), "trophies": _prateleira(), "requires": rq.duplicate(), "ringue": gs._ringue.resumo(), "world": gs._mundo.resumo()}
+		"boss": _ficha_chefe(), "trophies": _prateleira(), "requires": rq.duplicate(), "ringue": gs._ringue.resumo(), "world": gs._mundo.resumo(),
+		"secret": gs._secreto.dossie()}  # 10d1: fichas do torneio secreto (vazio até a 1ª vitória; a aba só existe com ficha)
 	# 10c2: quem já venceu o Visitante antes da arte existir vê o aviso 1 vez (a UI chama `aviso_arte_visto()` ao mostrar)
 	var aviso_arte: Dictionary = gs._linhagem.aviso_arte()
 	if not aviso_arte.is_empty():
