@@ -96,10 +96,10 @@ Nota: o prêmio repete o molde do urso ("NOCAUTE REGULAR. BANCO IRREGULAR.") inv
 Fecha o torneio em tom de balcão, sem prometer nada: "não consta" é a frase do regulamento (do nome do torneio). Não cita mestre, dono, 10e nem "em breve".
 
 ## 10. A fala do fecho (Osmar, o mestre)
-Corrigido (B4): o falante é `coach` (Osmar), não a juíza. Mesmo tom seco de `cl_torneio_secreto` ("um dos nocautes da mala, foi um urso. de verdade."): ele comenta o fim do torneio.
+Corrigido (B4): o falante é `coach` (Osmar), não a juíza. Mesmo tom seco de `cl_torneio_secreto` ("um dos nocautes da mala, foi um urso. de verdade."): ele comenta o torneio deixando-o em aberto (sem "acabou" e sem "só", para não fechar a porta da 10e).
 | id | Quando | Fala | Col. |
 |---|---|---|---|
-| `cl_torneio_secreto_fim` | depois da linha de fecho, 1ª vez | acabou o torneio secreto.\num urso e um braço. só. | 25 / 23 |
+| `cl_torneio_secreto_fim` | depois da linha de fecho, 1ª vez | um urso, agora um braço.\nme pergunto quem vem. | 24 / 21 |
 
 Dados inalterados: `trigger` `secret_10d_closed`, `repeat: once`, `priority` 9, `conditions.milestone_present: ["secret_cyborg_won"]`. Máximo do balão: 26 colunas.
 

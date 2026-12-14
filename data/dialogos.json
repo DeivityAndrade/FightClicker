@@ -104,7 +104,7 @@
 		{ "id": "lg_james_previa", "speaker": "rival", "text": "o poste? olha os pés\ndele, não as mãos.", "trigger": "james_world", "repeat": "once" },
 		{ "id": "cl_ginasio_rua9", "speaker": "coach", "text": "tinha um velho que lutava\nno ginásio da rua 9.", "trigger": "world_key_opened", "repeat": "once", "conditions": { "milestone_present": ["world_key_opened"] } },
 		{ "id": "cl_torneio_secreto", "speaker": "coach", "text": "um dos nocautes da mala,\nfoi um urso. de verdade.", "trigger": "secret_invite_seen", "repeat": "once", "priority": 9, "conditions": { "milestone_present": ["secret_invite_seen"] } },
-		{ "id": "cl_torneio_secreto_fim", "speaker": "coach", "text": "acabou o torneio secreto.\num urso e um braço. só.", "trigger": "secret_10d_closed", "repeat": "once", "priority": 9, "conditions": { "milestone_present": ["secret_cyborg_won"] } },
+		{ "id": "cl_torneio_secreto_fim", "speaker": "coach", "text": "um urso, agora um braço.\nme pergunto quem vem.", "trigger": "secret_10d_closed", "repeat": "once", "priority": 9, "conditions": { "milestone_present": ["secret_cyborg_won"] } },
 		{ "id": "lg_hermes","speaker": "hermes", "text": "levanta, menino.\nsegunda tem turno.", "trigger": "hermes_corner", "repeat": "rest" },
 		{ "id": "cl_passar_posto", "speaker": "coach", "text": "a escola não para.\nquem sai ensina.", "trigger": "retire", "repeat": "once", "enabled": false, "conditions": { "location": "garage" } },
 
