@@ -209,3 +209,10 @@ o demônio que roubava almas.
 - Mestre: proposta **A, O Vigia** (vigia noturno de galpão, quepe azul, jaqueta cáqui, lanterna; sombra lilás pontilhada) — aprovado para a folha completa.
 - E8: pistola entregue à juíza, fica na mesa, nunca dispara, derrete na troca de fase — aprovado.
 - E9: demônio imponente e sério, sem sangue nem susto — aprovado.
+
+## Decisões do dono sobre a medição (2026-12-14)
+- **D1 aprovada:** o E5 vira teto — título em no máximo 4 idas ao templo, sem mínimo; limite de 6 campanhas mantido.
+- **D2 aprovada:** a campanha da 1ª chegada ao templo entra na conta das 6.
+- **D3 aprovada:** a chegada irregular (JJ Finalização, Boxe Contragolpista) fica fora da 10e; vai para o Polimento.
+- **D4 (Produtor, só clareza):** eco da sombra só no golpe forte, mesmo tempo em todo estado (lanterna 0; golpe 0,3 s; eco 0,8 s; janela 0,8–1,3 s).
+- **Arte do dono do torneio:** proposta A "O Sobretudo" aprovada na v3, com o aviso do saque corrigido (braços para o adversário).
