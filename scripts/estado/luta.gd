@@ -276,6 +276,8 @@ func _resultado_salvo(res: Dictionary) -> Dictionary:
 		r["finish"] = res.finish
 	if res.has("bear"):  # 10d1: só contra o urso: o que o desafio raro e o resumo leem (patadas que acertaram, golpes na janela)
 		r["bear"] = {"paw_hits": int(res.bear.paw_hits), "paws": (res.bear.paws as Array).size(), "open_hits": int(res.bear.open_hits)}
+		if bool(res.bear.get("jam", false)):  # 10d2: A PRENSA: as horas dos emperras (o desafio `ko_open` lê com `t_ko`)
+			r["bear"]["jams"] = (res.bear.jams as Array).duplicate()
 	return r
 
 
@@ -462,13 +464,16 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		info["spins"] = int(res.get("spins", 0))
 	if tipo_passiva == "sheet":
 		info["sheet"] = _info_pano(passiva, res, eventos, bool(salvo.ko))
-	if gs._secreto.e_urso(opp):  # 10d1: o urso (roteiro pronto para a tela, letreiro, vinheta do banco, desafio): só apresentação
+	if gs._secreto.e_roteiro(opp):  # 10d1: o urso (roteiro pronto para a tela, letreiro, vinheta do banco, desafio): só apresentação
 		info.merge(gs._secreto.extras_luta(opp, bool(salvo.win)))
 		var nota_u := {}
 		if not bool(salvo.win) and res.has("bear"):
 			var mu_u: Luta = usado if usado != null else gs.motor
 			nota_u = mu_u.nota_adversario(res, _array_adversario(opp))
-		info["bear"] = gs._secreto.info_luta(opp, res, salvo, nota_u)
+		if gs._secreto.e_ciborgue(opp):  # 10d2: A PRENSA: o bloco `cyborg` (tique, emperra e janela; poses em pé, no chão e no clinch)
+			info["cyborg"] = gs._secreto.info_cyborg(opp, res, salvo, nota_u, eventos)
+		else:
+			info["bear"] = gs._secreto.info_luta(opp, res, salvo, nota_u)
 	# 7b2: campos das 2ªs passivas na luta (só com a passiva do tipo). Eventos já trazem charge | ground | clinch e move.
 	match str(passiva.get("type", "")):
 		"counter_punch":

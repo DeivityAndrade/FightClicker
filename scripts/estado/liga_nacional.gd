@@ -158,6 +158,9 @@ func completar_info_luta(opp: Dictionary, r: Dictionary, tipo_usado: String = ""
 		var t := gs.texto_ui("fight_opp_block_%s" % SINAL_DA_TRAVA[kind], "")
 		if t != "":
 			r["block_text"] = t
+		var t2 := gs._secreto.texto_trava(opp, kind)  # 10d2: A PRENSA tem o sinal dela (NÃO DOBRA! / TRAVOU!)
+		if t2 != "":
+			r["block_text"] = t2
 	if e_james_nac(opp):
 		var est := estudado() if pv.has("locks") else ""
 		r["studied"] = est

@@ -1,6 +1,6 @@
 class_name RoteiroUrso
 extends RefCounted
-## 10d1: o roteiro de um adversário de ataques "em ordem" (o urso ARMANDO PARDO; o ciborgue da 10d2 usa o mesmo formato).
+## 10d1: o roteiro de um adversário de ataques "em ordem" (o urso ARMANDO PARDO). 10d2: o ciborgue A PRENSA usa o mesmo formato com `heavy: "jam"`.
 ## Porta de `Urso` em tools/sim/fase10d1_sim.py. NÃO sorteia nada: só decide QUANDO ele ataca e QUANTO cada golpe vale.
 ## Quem usa é `scripts/luta.gd`, em 4 pontos de cada laço da luta: `ataque` (depois de agendar o próximo ataque normal dele),
 ## `numeros` (ao ler os números do golpe), `acerto` (golpe que entrou) e `resultado` (fim). Design: docs/fases/fase10d1-design.md §3.
@@ -32,6 +32,9 @@ var empurros := 0
 var extras := 0
 var zonas: Array = []
 var causa := ""  # por que a patada se perde neste jeito de lutar: ground (queda / chão) | clinch | cover (pano)
+var jam := false  # 10d2: modo EMPERRA (ciborgue): `paw` não é golpe, é a prensa travando; `scratch` é o TIQUE
+var jam_lost := 0  # emperra que não saiu (só com jam_free_only)
+var jan_hit: Dictionary = {}  # índices das janelas em que pelo menos 1 golpe seu entrou
 
 
 func _init(bear: Dictionary, combate: Dictionary, chao_marca: Array = [], causa_perda: String = "") -> void:
@@ -41,6 +44,9 @@ func _init(bear: Dictionary, combate: Dictionary, chao_marca: Array = [], causa_
 	order = (bear.order as Array).duplicate()
 	chao_em = chao_marca
 	zonas = _faixas(bear.get("quiet", {}), combate)
+	jam = str(bear.get("heavy", "")) == "jam"
+	if jam:
+		primeiro = false  # sem subida: o 1º ataque dele é o 1º da ordem
 
 
 ## Faixas em que uma SUBIDA não pode começar (o texto do aviso não pode esbarrar no letreiro do round):
@@ -73,6 +79,8 @@ func _fora_do_letreiro(s0: float) -> float:
 ## Chamada logo depois de agendar o próximo ataque normal dele (`prox[1]` já tem t + intervalo de sempre). `livre` = ele está livre
 ## agora; `desde_` = livre desde quando. true = este ataque foi só a SUBIDA: o laço dá `continue` (nenhum sorteio).
 func ataque(t: float, prox: Array, base: float, livre: bool, desde_: float) -> bool:
+	if jam:
+		return _ataque_jam(t, prox, base, livre)
 	var stand: float = B.stand_s
 	if primeiro:
 		primeiro = false
@@ -120,8 +128,50 @@ func ataque(t: float, prox: Array, base: float, livre: bool, desde_: float) -> b
 	return false
 
 
+func _na_faixa(t: float) -> bool:
+	for f in zonas:
+		if float(f[0]) + 1.0e-9 < t and t < float(f[1]) - 1.0e-9:
+			return true
+	return false
+
+
+## 10d2: o ataque do ciborgue. `scratch` = TIQUE (golpe normal); `paw` = EMPERRA (não é golpe: nenhum sorteio, nenhum dano; a janela abre em t).
+## true = foi o emperra: o laço dá `continue`. Se a vez do emperra cai no letreiro do round, sai um tique e a ordem não anda.
+func _ataque_jam(t: float, prox: Array, base: float, livre: bool) -> bool:
+	var f: float = (prox[1] - t) / base  # fator de lentidão que o laço já aplicou (Canela)
+	var tipo := str(order[k % order.size()])
+	var atual := "scratch"
+	var anda := true
+	if tipo == "paw":
+		if _na_faixa(t):
+			anda = false
+			extras += 1
+		elif livre or not bool(B.get("jam_free_only", false)):
+			atual = "jam"
+		else:
+			jam_lost += 1
+	if anda:
+		k += 1
+	var g: float
+	if atual == "jam":
+		g = float(B.recover_s)
+	elif str(order[k % order.size()]) == "paw":
+		g = float(B.on4_s)
+	else:
+		g = float(B.scratch_gap_s)
+	prox[1] = t + g * f
+	cur = atual
+	log.append([t, atual])
+	if atual == "jam":
+		paws.append(t)  # a janela abre AGORA
+		return true
+	return false
+
+
 ## Ele está EM PÉ (aviso) em t: o próximo ataque normal dele é a patada, falta <= stand_s para ela e ele está livre desde o começo do aviso.
 func em_pe(t: float, prox: Array, desde_: float) -> bool:
+	if jam:
+		return false  # o emperra não avisa: a janela começa no gesto
 	var stand: float = B.stand_s
 	if extra or str(order[k % order.size()]) != "paw":
 		return false
@@ -171,6 +221,8 @@ func acerto(quem: int, t: float, d: float) -> void:
 		return
 	if postura == "open":
 		open_hits += 1
+		if jam:
+			jan_hit[paws.size() - 1] = true
 	if not chao_em.is_empty() and not chao:
 		var pegada := minf(1.0, t / float(chao_em[1])) if float(chao_em[1]) > 0.0 else 0.0
 		if pegada >= float(chao_em[0]):
@@ -188,7 +240,8 @@ func resultado() -> Dictionary:
 		paw_t.append(p)
 	return {"moves": log.duplicate(true), "paws": paw_t, "stands": stands.duplicate(true), "pending_stand": pending.duplicate(),
 		"paw_hits": paw_hits, "open_hits": open_hits, "paw_damage": paw_damage, "scratch_damage": scratch_damage,
-		"lost": lost_vis, "extras": extras, "dropped_counters": pulos}
+		"lost": lost_vis, "extras": extras, "dropped_counters": pulos,
+		"jam": jam, "jams": paw_t.duplicate(), "jam_lost": jam_lost, "jam_windows_hit": jan_hit.size()}
 
 
 ## Marca os eventos (só no modo registro): dele `bear_move` (paw|scratch|lost); seus `posture` (open|stand|on4|held).

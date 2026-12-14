@@ -487,7 +487,8 @@ func _campos_mundiais(a: Dictionary, item: Dictionary, id: String) -> void:
 ## 10d1: campos do urso: textos (ids), vinheta do banco (`moment`), tempos de tela, desafio raro, troféu e o parceiro do templo.
 ## Tudo só apresentação ou prêmio visual; nenhum número daqui entra na luta (o roteiro mora em `passive.bear`).
 func _campos_secretos(a: Dictionary, item: Dictionary, id: String) -> void:
-	for chave in ["nick", "anon_name", "entry_anon", "fight_line", "bench_line", "clipping", "prize_title", "prize_line", "press_title", "menu_mark"]:
+	for chave in ["nick", "anon_name", "entry_anon", "fight_line", "bench_line", "clipping", "prize_title", "prize_line", "press_title", "menu_mark",
+			"next_line", "close_line"]:  # 10d2: a chegada do próximo inscrito e o fecho da 10d
 		a[chave] = TrainingData._txt(item, chave, "")
 	var d = item.get("dossier", null)
 	if d is Dictionary:
@@ -514,9 +515,28 @@ func _campos_secretos(a: Dictionary, item: Dictionary, id: String) -> void:
 	if tp is Dictionary:
 		a["temple_partner"] = {"spot": TrainingData._txt(tp, "spot", ""), "idle_anim": TrainingData._txt(tp, "idle_anim", ""),
 			"crit_anim": TrainingData._txt(tp, "crit_anim", ""), "hover": TrainingData._txt(tp, "hover", "")}
+	var bt = item.get("block_texts", null)  # 10d2: o sinal da trava com texto próprio {tipo da passiva do jogador: id de texto}
+	if bt is Dictionary:
+		var tb := {}
+		for chave in bt:
+			tb[str(chave)] = str(bt[chave])
+		a["block_texts"] = tb
+	var cs = item.get("cyborg_screen", null)  # 10d2: tempos e folhas da tela do ciborgue (só apresentação)
+	if cs is Dictionary:
+		var t2 := {}
+		for chave in cs:
+			if str(chave).begins_with("_"):
+				continue
+			if cs[chave] is Dictionary:
+				t2[str(chave)] = (cs[chave] as Dictionary).duplicate()
+			else:
+				t2[str(chave)] = cs[chave] if cs[chave] is String else float(cs[chave])
+		a["cyborg_screen"] = t2
 	var ch = item.get("challenge", null)
 	if ch is Dictionary and str(ch.get("type", "")) == "no_paw":
 		a["challenge"] = {"type": "no_paw", "min_life": TrainingData._num(ch, "min_life", 0.9, 0.0, 1.0, id + ".challenge."), "text": TrainingData._txt(ch, "text", "")}
+	elif ch is Dictionary and str(ch.get("type", "")) == "ko_open":  # 10d2: vencer antes do fim com o golpe final dentro da janela
+		a["challenge"] = {"type": "ko_open", "text": TrainingData._txt(ch, "text", "")}
 	var tr = item.get("trophy", null)
 	if tr is Dictionary:
 		a["trophy"] = {"id": TrainingData._txt(tr, "id", "urso_claw"), "sprite": TrainingData._txt(tr, "sprite", ""), "sprite_rare": TrainingData._txt(tr, "sprite_rare", ""),
@@ -539,9 +559,19 @@ func _validar_bear(b: Variant, id: String) -> Dictionary:
 	if ordem.is_empty() or not ordem.has("paw"):
 		push_warning("FightData: passive.bear.order de '%s' inválido (1-6 de paw/scratch, com ao menos 1 paw); sem roteiro." % id)
 		return {}
+	var heavy := str(b.get("heavy", ""))
+	if heavy != "" and heavy != "jam":
+		push_warning("FightData: passive.bear.heavy de '%s' inválido (só \"jam\"); sem roteiro." % id)
+		return {}
 	var faixas := {"stand_s": [0.8, 2.0], "on4_s": [0.0, 3.0], "recover_s": [0.0, 60.0], "scratch_gap_s": [0.5, 3.0], "paw_mult": [0.0, 5.0],
 		"paw_dodge_add": [0.0, 1.0], "scratch_mult": [0.0, 2.0], "open_s": [0.0, 3.0], "open_mult": [1.0, 3.0]}
+	if heavy == "jam":  # 10d2: o ciborgue: a janela começa no gesto (stand_s = 0); o tique antes do emperra é um golpe de 0,5 a 3 s
+		faixas["stand_s"] = [0.0, 0.0]
+		faixas["on4_s"] = [0.5, 3.0]
 	var r := {"order": ordem}
+	if heavy == "jam":
+		r["heavy"] = "jam"
+		r["jam_free_only"] = b.get("jam_free_only", false) == true
 	for chave in faixas:
 		var v = b.get(chave, null)
 		if not (v is float or v is int) or float(v) < float(faixas[chave][0]) or float(v) > float(faixas[chave][1]):
