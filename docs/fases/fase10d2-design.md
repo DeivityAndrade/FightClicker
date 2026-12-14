@@ -1,12 +1,14 @@
-# Fase 10d2 — Torneio secreto: o ciborgue A PRENSA (design, RASCUNHO)
+# Fase 10d2 — Torneio secreto: o ciborgue A PRENSA (design)
 
 Designer de Jogo, 2026-12-13. Base: `fase10d-escopo.md` (§3.4, §3.5, §3.6, E1–E9 aprovados; critérios 1–12 e 16–18), `fase10d1-design.md` (o
 torneio, a escada, o formato de roteiro `passive.bear`, D1–D7), `fase10d1-storyboard.md` (régua de avisos, letreiro do round), `cenas-curtas.md`
 §3a (vinheta do ciborgue), `linguagem.md` (voz). Código lido: `scripts/roteiro_urso.gd`, `scripts/estado/torneio_secreto.gd` (por grep).
 Simulador: **`tools/sim/fase10d2_sim.py`** (roda em cima do `fase10d1_sim.py`, pilha inteira + o urso; só acrescenta).
-**Números PROVISÓRIOS** (escopo §2: fecham depois da 10d1). Estão marcados com **(P)**. A mecânica está completa. Os números foram medidos no
-simulador contra a 10d1 de hoje (urso 3,9T, data de 14 dias) e mudam se a 10d1 mudar.
-Dados: o 2º adversário de **`data/league_secret.json`** (proposta no §10; **não gravado**: `data/` está com outro agente agora).
+**Revisão 2 (2026-12-14):** decisões C1–C7 tomadas (§13); texto ajustado à folha atual da PRENSA (emperra no chão e no clinch, chão de
+costas, desistência); **números fechados**: medidos contra a 10d1 final (urso 3,9T/1,45T/3,9T, 14 dias, D1–D7; `league_secret.json` sem mudança
+desde a aprovação). Só voltam a mexer se a 10d1 mudar ou o teste em jogo pedir. O que ainda falta medir está no §8.8.
+Casos exatos já gerados: **`tests/data/fase10d2_casos.json`** (100).
+Dados: o 2º adversário de **`data/league_secret.json`** (valores fechados no §10.1; **não gravado por mim**: `data/` é do Programador nesta etapa).
 **Arte aprovada pelo dono: A PRENSA** (operário de usina com braço de prensa hidráulica). Folha em `assets/sprites/opponents/opp_sec_ciborgue/`,
 registro em `tools/art/fase10d2_ciborgue_sprites.json` (quadro 176x144, pivô (90,138), virado para a esquerda). Este documento segue a folha.
 
@@ -27,7 +29,7 @@ ele trava **Finalização** e **Contragolpista**.
 | **M1** | O emperra não é golpe | **Nenhum sorteio, nenhum dano, nenhum evento de golpe**. Se fosse uma "patada de dano 0", o jogo mostraria ESQUIVOU! ou um 0 num cotovelo: mentira na tela |
 | **M2** | Sem aviso antes | `stand_s = 0`: **a janela começa junto com o gesto** (critério 17). O sinal é o próprio braço travando. Nada de "rangido" antes: seria um 2º sinal |
 | **M3** | Emperra cedo | a ordem começa pelo emperra: **o 1º emperra sai aos 1,8–1,9 s** (o 1º tique sai antes, se cair na faixa do LUTEM!). O jogador vê a regra antes de qualquer K.O. |
-| **M4** | Emperra em qualquer estado | no chão (Por cima, Finalização), preso no Clinch ou logo que o pano sai: **o braço emperra igual** (defeito da máquina, não ataque). Recomendação C1 |
+| **M4** | Emperra em qualquer estado | no chão (Por cima, Finalização), preso no Clinch ou logo que o pano sai: **o braço emperra igual** (defeito da máquina, não ataque). **C1 decidido**: com o gesto inteiro em cada estado (`jam_*`, `jam_ground_*`, `jam_clinch_*`) |
 | **M5** | Nunca sob o letreiro do round | se a vez do emperra cairia na faixa do letreiro (a mesma da 10d1 §3.2a), ele dá **mais um tique** e emperra no próximo. O ritmo não para |
 | **M6** | Ele não contragolpeia | como o urso (N5): nada sai de surpresa; o que ele faz é sempre o tique |
 
@@ -35,9 +37,9 @@ ele trava **Finalização** e **Contragolpista**.
 | Peça | Regra |
 |---|---|
 | **Escada** | o ciborgue é o **índice 19** (2º da liga `secret`, `location temple`, arena `arena_hangar`); **20 = escada completa** (CAMPANHA COMPLETA). Degrau da escada (E8): zera com `indice_escada`, como o urso |
-| **Data** | vencer o urso → `fight_day` = hoje + **`prep_days` 8 (P)** (4 min de templo), pela regra de sempre da escada (luta vencida → próxima data). O HUD continua `secret_next` ("PRÓXIMA LUTA SECRETA: {d} DIAS") |
+| **Data** | vencer o urso → `fight_day` = hoje + **`prep_days` 8** (4 min de templo), pela regra de sempre da escada (luta vencida → próxima data). O HUD continua `secret_next` ("PRÓXIMA LUTA SECRETA: {d} DIAS") |
 | **Perder** | derrota de liga (fim de carreira, Legado com `defeat_share`, motivo §4). APOSENTAR antes da data vale |
-| **Envelope** | **some depois do urso, como hoje (D2)**. O ciborgue chega pela **janela de vitória do urso** (1 linha nova, `secret_cib_next_line`: "PRÓXIMO INSCRITO: {anon}. DIA {n}") e pelo calendário. Sem objeto novo. Ver C2 |
+| **Envelope** | **some depois do urso, como hoje (D2)**. O ciborgue chega pela **janela de vitória do urso** (1 linha nova, `secret_cib_next_line`: "PRÓXIMO INSCRITO: {anon}. DIA {n}") e pelo calendário. Sem objeto novo. (C2, decidido) |
 | **Nome anônimo** | até a 1ª vitória da linhagem: `secret_cib_anon` (ex.: "O INSCRITO Nº 13"), como o urso (`NomeAdv`) |
 | **Save antigo** | save no templo com a escada completa da 10d1 (`indice_escada = 19`, `fight_day = -1`): com o 2º adversário no arquivo, o índice 19 vira o ciborgue e a regra da 5.3 (`fight_day -1` com luta pela frente) põe a data em hoje + 8. Testar com a cópia do save do dono (ponto certo: urso vencido nesta campanha; errado: antes do urso) |
 | **Nada muda antes** | o ciborgue é o último da escada e só existe depois do urso; nenhum número antes dele muda (`foto.gd` idêntica até o urso) |
@@ -55,9 +57,9 @@ ele trava **Finalização** e **Contragolpista**.
 | `id` | `opp_sec_ciborgue` | liga `secret`, arena `arena_hangar` (ele **cai pelo buraco do teto** do hangar na vinheta) |
 | Nome / apelido / anônimo / ficha | `secret_cib_name` (**A PRENSA**, aprovado), `secret_cib_nick`, `secret_cib_anon`, `secret_cib_ficha` | operário de usina; braço de prensa hidráulica (esquerdo, o da frente na guarda canhota); mão de gente com luva de raspa. Textos: Roteirista |
 | `profile` | `FORTE` | metal: muita força e resistência |
-| Força / Agilidade / Resistência | **12T / 4T / 13T (P)** | o urso é 3,9T/1,45T/3,9T; o jogador cresce ~×2 a cada 2 min no templo (medido, §8.1) |
-| `prep_days` | **8 (P)** | 4 min depois do urso. Com 14 dias (7 min) o jogador cresce ×7 a ×13 conforme a arte: a diferença entre artes explode (§8.1) |
-| `prize_money` / `prize_fame` | **1.000.000 / 1.500 (P)** | um degrau acima do urso (800k/1.300); só LOJA e próxima campanha |
+| Força / Agilidade / Resistência | **12T / 4T / 13T** | o urso é 3,9T/1,45T/3,9T; o jogador cresce ~×2 a cada 2 min no templo (medido, §8.1) |
+| `prep_days` | **8** | 4 min depois do urso. Com 14 dias (7 min) o jogador cresce ×7 a ×13 conforme a arte: a diferença entre artes explode (§8.1) |
+| `prize_money` / `prize_fame` | **1.000.000 / 1.500** | um degrau acima do urso (800k/1.300); só LOJA e próxima campanha |
 | `belt` | não | prêmio = ficha, troféu, marco e o fecho da 10d (§6) |
 | `style` | `cyborg` | folha `opp_sec_ciborgue_*` (idle, heavy, jab, jam_start, jam_hold, jam_release, hit, dodge, fall, ground_bottom_idle, ko, entrance, land, victory) + retratos |
 
@@ -69,9 +71,9 @@ ataca, **quanto** vale o golpe e **quando ele emperra**.
 |---|---|
 | **Ordem** | `order = [paw, scratch, scratch]`, com `heavy: "jam"`: `paw` = **EMPERRA**, `scratch` = **TIQUE** (o golpe de máquina) |
 | **1º ataque** | no horário de sempre (0,9 s ou 1,8 s). **Sem subida** (o `primeiro` do urso não existe no modo jam): o 1º da ordem é o emperra. Se cair na faixa do LUTEM! (antes de 1,35 s), sai um tique e o emperra vem 1 s depois (1,9 s) |
-| **TIQUE** (`scratch`) | um golpe normal dele, dano × `scratch_mult` **0,6 (P)**, crítico e esquiva de sempre. Um a cada `scratch_gap_s` **1,0 s** (antes do emperra: `on4_s` **1,0 s**, o mesmo tique) |
+| **TIQUE** (`scratch`) | um golpe normal dele, dano × `scratch_mult` **0,6**, crítico e esquiva de sempre. Um a cada `scratch_gap_s` **1,0 s** (antes do emperra: `on4_s` **1,0 s**, o mesmo tique) |
 | **EMPERRA** (`paw` no modo jam) | em `T`: **não é golpe** (nenhum sorteio, dano 0, nenhum evento de golpe). Grava `T` em `paws`/`jams`. A janela abre **em T** |
-| **Janela (aberto)** | `t ∈ (T, T + open_s]`, `open_s` **1,0 s**: seus golpes (normais e contragolpes) × `open_mult` **2,0 (P)** |
+| **Janela (aberto)** | `t ∈ (T, T + open_s]`, `open_s` **1,0 s**: seus golpes (normais e contragolpes) × `open_mult` **2,0** |
 | **Depois do emperra** | o próximo tique vem em `T + recover_s` **1,4 s** (a janela fecha em 1,0; o braço destrava, "plim", e o tique volta 0,4 s depois) |
 | **Letreiro do round** | `quiet` igual ao urso. Se a vez do emperra cai numa faixa (antes de 1,35; 4,63–7,43; 9,97–12,77), **sai um tique no lugar** (a ordem não anda) e o emperra tenta de novo no tique seguinte |
 | **Lentidão** | todos os intervalos × o fator de lentidão do laço (Canela: a perna marcada **amassa** o metal e o tique atrasa). O pano empurra como sempre. **Ele mesmo nunca desacelera** (não cansa) |
@@ -95,7 +97,7 @@ emperra sai   ⇔ é a vez do emperra ∧ t fora das faixas do letreiro         
 ```
 
 ### 3.4 Travas (o metal)
-| Seu jeito | Trava (P) | Leitura |
+| Seu jeito | Trava | Leitura |
 |---|---|---|
 | Finalização (`submission`) | `sub_base` 0,5, `sub_cap` 0,5 | **a articulação não dobra**: a chave entra pela metade |
 | Contragolpista (`counter_punch`) | `ko_per_charge` 0,5, `ko_cap` 0,5 | **a máquina não erra o tempo**: o contragolpe carregado não derruba |
@@ -123,7 +125,9 @@ patada; aqui esperar não adianta, porque o ritmo dele nunca cai.
 | **Emperra (T)** | no mesmo quadro: `jam_start` quadro 0, **a prensa para no meio do soco**, a luz da ombreira vira **vermelha**, faísca curta; quadro 1 (0,1 s): travou em L, vapor no cotovelo, a cabeça olha o braço. Som `cib_jam` (servo engasgando). **Ele não bate**: não há número de dano dele |
 | **Janela (T a T + 1,0)** | `jam_hold` em loop (6 fps): a mão de gente **bate no cotovelo por baixo** (quadro 1 = o tapa, som de lata); **seus números saem em dourado** (o mesmo dourado do urso aberto). Texto `fight_cib_jam` (EMPERROU!) pela régua de avisos |
 | **Fecha (T + 1,0)** | `jam_release` quadro 0: a prensa dispara para cima de uma vez, **"plim"** + vapor, **a luz volta a verde** (fim da janela); quadro 1: guarda. 0,4 s depois o tique recomeça |
-| **No chão / no clinch** | não há quadro de emperra no chão nem no clinch na folha. Proposta (C1): o emperra acontece igual e se lê pela **luz da ombreira vermelha + faísca + som de lata + números dourados** sobre o quadro de chão/clinch; o "plim" e a luz verde fecham. Se o dono quiser o gesto inteiro também ali: 2 quadros a mais (Artista) |
+| **No chão (de costas)** | tique = `ground_punch` (a prensa sobe reta contra quem está por cima; "tss" no contato, quadro 1). Emperra = `jam_ground_start` → `jam_ground_hold` (tapas) → `jam_ground_release` ("plim", luz verde), nos mesmos tempos do em pé. Leva golpe: `ground_hit`. Desiste na Finalização: `tap_out` (bate a prensa na lona 3 vezes) |
+| **Preso no clinch** | parado: `held_clinch` (curvado, a prensa pendurada empurrando). Emperra = `jam_clinch_start` → `jam_clinch_hold` → `jam_clinch_release`, mesmos tempos. Leva golpe: `hit_clinch` |
+| **Som do tique (C6)** | o **"tss" sai só no contato do direto** (`heavy` quadro 1; no chão, `ground_punch` quadro 1). O `idle` (quadro 2) e o `held_clinch` (quadro 3) ficam **sem** "tss": um ritmo só na tela, o do tique |
 | **Letreiro do round** | o emperra nunca começa com o letreiro na tela nem 1,2 s depois (M5); o tique segue normal por baixo do letreiro |
 | **Dá para dizer o que ele faz 1 s antes?** | **Sim**: entre emperras ele só faz o tique, no mesmo tempo. O emperra não é previsto, mas **não é perigo**: é a chance, e ela começa junto com o gesto (critério 17: sem atraso que engane) |
 
@@ -157,7 +161,7 @@ mexe no teto. A prévia mostra a chance nas mesmas 200 sementes. Resultado na §
 ## 6. Prêmios e fim da 10d (só visual e lore)
 | Item | Regra |
 |---|---|
-| Dinheiro / fama | **$ 1.000.000 + 1.500 (P)** |
+| Dinheiro / fama | **$ 1.000.000 + 1.500** |
 | Ficha no Dossiê | `permanent.secret.opp_sec_ciborgue {won, lost, first_win_campaign, challenge}` (mesmo formato do urso); textos de ficha `secret_cib_rap/headline/witness`, recorte `secret_cib_clipping` |
 | Troféu | `cib_bolt` (comum na vitória; raro `cib_bolt_rare` com o desafio), 6º lugar na prateleira (`tela_esconderijo`) |
 | Marco | `secret_cyborg_won` (escola/menu: `secret_cib_menu_mark`); título da imprensa `press_title_cib` |
@@ -174,7 +178,7 @@ quadro 1 em 2,4 · 2,75 · 3,25, irregulares; os 2 toques ritmados são só do 1
 name` (+ `secret_cib_entrance` / `_anon`). Não muda evento, sorteio, dano, chance nem prévia (critério 7). **É a mesma imagem da regra**: o jogador vê o braço travar antes do
 sino e reconhece o emperra na luta.
 
-## 8. Medições (Python do Blender, `-I`; ciborgue (P) 12T/4T/13T, roteiro §3.2; tudo com O LENÇOL; urso da 10d1 de hoje)
+## 8. Medições (Python do Blender, `-I`; ciborgue 12T/4T/13T, roteiro §3.2; tudo com O LENÇOL; urso da 10d1 final)
 Comandos: `fase10d2_sim.py carreira ritmo` (10 jogadores × 18 campanhas × 6 combinações, 4/s), `luta desafio honesta`, `calib` (compacto).
 
 ### 8.1 Ritmo (critérios 4, 6, 16)
@@ -219,7 +223,7 @@ Com 14 dias (7 min) a MT chega com o dobro da JJ: nenhum ciborgue serve aos dois
 - **A lição lê:** Agressivo é a melhor em 8 de 12 pontos (bater forte na janela ×2,0); Defensivo é a pior em 7 (esperar não adianta contra quem
   não cansa). Exceção honesta: o **Clinch** (segurar e bater de joelho) prefere a Defensiva.
 - **Melhor − pior ≥ 15:** sim em 8 de 12. Ficam abaixo: Finalização ×0,85 (10), Canela ×1,0 (10), Clinch ×0,85 (12) e ×1,0 (13). Os mesmos
-  "a tática pesa menos" da 10d1 (D4), em outros jeitos. `open_mult` 1,6 dava 4–6 pontos a menos de separação; 2,0 é o escolhido (P).
+  "a tática pesa menos" da 10d1 (D4), em outros jeitos. `open_mult` 1,6 dava 4–6 pontos a menos de separação; 2,0 é o escolhido.
 
 ### 8.3 Luta clara (critério 17)
 | Medida | Resultado |
@@ -240,9 +244,9 @@ Com 14 dias (7 min) a MT chega com o dobro da JJ: nenhum ciborgue serve aos dois
 | JJ Por cima | 6,8% | 19,2% | 26,0% |
 | MT Canela | 25,0% | 29,0% | 30,8% |
 | MT Clinch | 6,5% | 24,0% | 20,8% |
-- Raro no ponto da luta (×1,0): 8–29%, um pouco acima da régua ≤ 20% na Canela e no Clinch (P: fecha com os números).
+- Raro no ponto da luta (×1,0): 8–29%, um pouco acima da régua ≤ 20% na Canela e no Clinch (aceito com a C3: o desafio só dá troféu visual).
 - **Contragolpista 0%**: o K.O. dele vem do contragolpe, que nasce de uma esquiva; o emperra não é golpe, então não há esquiva logo antes da
-  janela. Com plano B (MT ou O LENÇOL) é possível. Por isso a C3 tem alternativa.
+  janela. Com plano B (MT ou O LENÇOL) é possível. Aceito pelo dono (C3).
 
 ### 8.5 2ª arte, plano B e O LENÇOL (critério 6)
 Só Finalização e Contragolpista abrem plano B. Escolha da 2ª arte (melhor tática, ×0,6):
@@ -253,7 +257,7 @@ Só Finalização e Contragolpista abrem plano B. Escolha da 2ª arte (melhor t�
 | as 4 não travadas | — | plano B não entra (mesma chance com qualquer 2ª arte: empate) |
 - **Fatia na escolha do robô: O LENÇOL 56%**, JJ 17%, Boxe 17%, MT 11% (meta: nenhuma > 50%, critério 6): **passa da meta**. O LENÇOL vence o
   MT por **0,3 a 2 pontos** nos 4 pontos com plano B (empate técnico; com O LENÇOL "rende mais contra quem bate sem parar", como o escopo
-  previu). Ver C7.
+  previu). Aceito pelo dono (C7).
 
 ### 8.6 Prévia honesta (critério 5)
 180 pontos (6 combinações × 5 forças × 3 táticas × sem/com O LENÇOL), prévia 200 × real 1.000: **média 1,2 pontos; pior 8,0** (Boxe Mão
@@ -262,6 +266,15 @@ rápida ×0,85 Agressivo: 34% × 42%). O pior é o ruído de 200 sementes, o mes
 ### 8.7 Teto (critério 10)
 O teto de sempre vai até o campeão nacional (10d1 §8.6): o ciborgue tem data fixa no templo e nada desta fase dá bônus antes dele: **não muda o
 teto** (9,5% na 10d1). Medir o templo no teto fica para o QA, se o Diretor quiser.
+
+### 8.8 O que ainda falta medir
+| Item | Quem | Como |
+|---|---|---|
+| Casos exatos no motor do jogo (T1–T3, T7, T9) | Programador | `tests/data/fase10d2_casos.json` (100 casos já gerados: 61 vitórias; fins dano 72, pontos 13, joelhada 5, pano 4, chão 3, K.O. 2, chute rodado 1; **todos com emperra**; 7 com o desafio) |
+| Teto com o templo inteiro (urso + ciborgue) | QA, se o Diretor quiser | o teto de sempre não chega ao templo (§8.7) |
+| `foto.gd` antes do urso idêntica (critério 1) | QA | por construção não muda; conferir no jogo |
+| Clareza em movimento (critérios 3 e 17) | QA + dono | a pergunta-régua na 1ª luta: "deu para entender a prensa?" |
+| Save do dono no ponto certo e no errado (T5) | QA | cópia isolada do save |
 
 ## 9. Save (continua v13; só opcionais)
 | Campo | O que é |
@@ -274,7 +287,7 @@ teto** (9,5% na 10d1). Medir o templo no teto fica para o QA, se o Diretor quise
 
 ## 10. Contrato de dados e motor (Programador)
 
-### 10.1 `data/league_secret.json`: 2º item de `opponents` (PROPOSTA; valores do Designer, (P))
+### 10.1 `data/league_secret.json`: 2º item de `opponents` (valores fechados do Designer; o Programador grava)
 ```json
 {
   "id": "opp_sec_ciborgue", "location": "temple", "league": "secret",
@@ -300,7 +313,8 @@ teto** (9,5% na 10d1). Medir o templo no teto fica para o QA, se o Diretor quise
       {"t": 3.4, "step": "unlock"}, {"t": 3.6, "step": "name"} ],
     "full_s": 4.0, "short_s": 1.2, "skip_after_s": 0.3, "skippable": true },
   "cyborg_screen": { "tick_sheet": "heavy", "spare_sheet": "jab", "jam_start_s": 0.2, "jam_hold_fps": 6, "unlock_at_s": 1.0,
-    "pilot_light": "shoulder", "light_ok": "green", "light_jam": "red", "idle_fps": 4, "open_color": "Y2" },
+    "pilot_light": "shoulder", "light_ok": "green", "light_jam": "red", "tss_on": "contact", "open_color": "Y2",
+    "jam_sheets": { "stand": "jam", "ground": "jam_ground", "clinch": "jam_clinch" } },
   "fight_line": "opp_cib_fight_line", "next_line": "secret_cib_next_line",
   "dossier": { "rap_sheet": "secret_cib_rap", "headline": "secret_cib_headline", "witness": "secret_cib_witness" },
   "clipping": "secret_cib_clipping",
@@ -366,33 +380,35 @@ Só o `RoteiroUrso` muda; os 4 pontos de cada laço do `luta.gd` ficam iguais.
 | Vitória do urso | a linha `secret_cib_next_line` (próximo inscrito + dia) no lugar de CAMPANHA COMPLETA |
 | HUD / calendário | `secret_next` de sempre, nome anônimo até a 1ª vitória |
 | Prévia | cartão da passiva (TIQUE E TRAVA) + travas + plano B; linha do desafio |
-| Luta | tique = `heavy` ("tss" no contato, luz verde na ombreira); emperra = `jam_start` (luz vermelha, faísca, `cib_jam`) → `jam_hold` (tapas no cotovelo, números dourados, EMPERROU! pela régua) → `jam_release` quadro 0 em T + 1,0 ("plim", luz verde). `jab` sem uso (reserva). No chão/clinch: C1 |
+| Luta | tique = `heavy` ("tss" só no contato, C6; luz verde na ombreira); emperra = `jam_start` (luz vermelha, faísca, `cib_jam`) → `jam_hold` (tapas no cotovelo, números dourados, EMPERROU! pela régua) → `jam_release` quadro 0 em T + 1,0 ("plim", luz verde). No chão: `ground_punch`, `ground_hit`, `jam_ground_*`, `tap_out`; preso: `held_clinch`, `hit_clinch`, `jam_clinch_*`. Queda: o último quadro de `fall` termina de costas, igual ao `ground_bottom_idle`. `jab` sem uso (reserva) |
 | Vinheta | §7 (completa/curta, pulável) |
 | Vitória do ciborgue | prêmio, troféu, marco e, na 1ª vez, a linha de fecho da 10d |
 | Prateleira | 6º lugar (troféu `cib_bolt`) |
-| Arte | **A PRENSA aprovada, folha pronta** (`tools/art/fase10d2_ciborgue_sprites.json`). Falta: (a) o "tss" do `idle` (quadro 2, ciclo de 0,67 s) não bate com o tique de 1,0 s: proposta C6; (b) emperra no chão/clinch (C1). O UI/UX copia o registro para o manifest |
-| `ui_audit` | prévia com e sem plano B; luta: tique, emperra em pé, no chão e no clinch, janela; vitória com e sem fecho |
+| Arte | **A PRENSA aprovada, folha completa** (`tools/art/fase10d2_ciborgue_sprites.json`), com emperra em pé, no chão e no clinch (C1). O UI/UX copia o registro para o manifest e **tira o "tss" do `idle` e do `held_clinch`** (C6; o `_tempos` e as notas do registro ainda citam o "tss" no `idle`: vale o C6) |
+| `ui_audit` | prévia com e sem plano B; luta: tique em pé e no chão, emperra em pé, no chão e no clinch, janela, desistência (`tap_out`); vitória com e sem fecho |
 
-## 13. Decisões para o dono
-| # | Decisão | Recomendo | Alternativa |
+## 13. Decisões (2026-12-14)
+| # | Decisão | Ficou assim | Quem decidiu |
 |---|---|---|---|
-| C1 | A prensa emperra quando ele está no chão ou preso? | **Sim, sempre** (é defeito da máquina; o sinal aparece em 100% das lutas, inclusive JJ e Clinch). Sem quadro novo: luz vermelha + faísca + lata + dourado sobre o quadro de chão/clinch | (b) só emperra em pé (como a patada do urso): no JJ o emperra quase some; (c) sempre, com 2 quadros novos de chão/clinch (Artista) |
-| C2 | Como chega o 2º convite | **Pela vitória do urso**: 1 linha "PRÓXIMO INSCRITO… DIA {n}" + a data no calendário; o envelope some como hoje (D2) | uma 2ª folha no envelope (mais um clique e mais texto) |
-| C3 | Desafio raro do ciborgue | **"Derrube-o com o braço emperrado"** (golpe final dentro da janela): raro, e ensina a regra. Contragolpista quase 0% sem plano B (§8.4) | sem desafio raro (o escopo deixa opcional) |
-| C4 | Ciborgue no templo depois de vencido | **Não** (só o urso, E9; o fecho da 10d é a linha) | ele também treina no templo (mais arte; escopo não pede) |
-| C5 | Data do ciborgue | **8 dias (4 min) depois do urso** (P) | 14 dias como o urso: o jogador cresce ×7 a ×13 e a diferença entre artes passa de 28% |
-| C6 | O "tss" do `idle` (a cada 0,67 s) contra o tique de 1,0 s | **O "tss" sai só no contato do direto** (o tique); o `idle` sem som, ou a 4 fps (ciclo de 1,0 s, em fase com o tique) | deixar como está: 2 ritmos na tela, o tique perde a leitura de "máquina" |
-| C7 | O LENÇOL escolhido em 56% contra ele (meta ≤ 50%) | **Aceitar por ora** e medir de novo quando os números fecharem: ele só ganha do MT por 0,3–2 pontos, nos 2 jeitos travados | cortar a força das travas (0,5 → 0,7): o plano B entra menos e a fatia cai, mas a trava lê menos |
+| C1 | A prensa emperra no chão e no clinch? | **Sim, sempre**, com o gesto inteiro em cada estado (`jam_ground_*`, `jam_clinch_*`; o Artista já desenhou) | Produtor |
+| C2 | Como chega a 2ª luta | **Pela vitória do urso**: a linha `secret_cib_next_line` + a data no calendário; o envelope some (D2) | dono |
+| C3 | Desafio raro | **"Derrube-o com o braço emperrado"** (`ko_open`): o Contragolpista só consegue com plano B | dono |
+| C4 | Ciborgue no templo depois de vencido | **Não** (só o urso, E9) | dono |
+| C5 | Data | **8 dias (4 min) depois do urso** | dono |
+| C6 | O "tss" | **Só no contato do direto** (`heavy`/`ground_punch` quadro 1); `idle` e `held_clinch` sem "tss" | Produtor |
+| C7 | O LENÇOL em 56% da escolha de 2ª arte contra ele (meta ≤ 50%) | **Aceito**: ganha do Muay Thai por 0,3–2 pontos, só nos 2 jeitos travados. Remedir se as travas ou O LENÇOL mudarem | dono |
+
+**Para o Diretor saber (não pede decisão nova; é a mesma régua da D4):** melhor − pior ≥ 15 falha em 4 de 12 pontos (Finalização ×0,85,
+Canela ×1,0, Clinch ×0,85 e ×1,0; §8.2).
 
 ## 14. Resumo
-- **A PRENSA** (arte aprovada) é o 2º degrau do Torneio do Não Consta: índice 19 da escada, **8 dias (4 min) depois do urso** (P), $ 1.000.000
-  + 1.500 de fama (P), 12T/4T/13T (P). Chega pela vitória do urso (o envelope some, D2).
-- Mesmo formato de roteiro da 10d1 com `heavy: "jam"`: **tique** = o direto da prensa a cada 1,0 s (×0,6), **nunca desacelera**; a cada 3
-  ataques a **prensa emperra** (não é golpe, nenhum sorteio): luz da ombreira vermelha, tapas no cotovelo, **janela de 1,0 s que começa no
-  gesto** com seus golpes ×2,0; "plim" e luz verde fecham. Nunca sob o letreiro do round; o 1º emperra aos 1,8–1,9 s.
-- Trava **Finalização e Contragolpista** (0,5; nada em comum com o urso). Lição: **bata forte quando trava** (Agressivo melhor em 8 de 12).
-- Medido (P): sinal 100%; tela 8–19 s; 1–2 visitas ao templo até vencer (critério 16 ok); tempo até ele 367–447 min (22%); prévia média
-  1,2 (pior 8,0); melhor − pior ≥ 15 em 8 de 12; **O LENÇOL 56% da escolha de 2ª arte (passa da meta de 50%: C7)**; desafio raro 8–29%,
-  Contragolpista 0%.
-- 7 decisões para o dono (C1–C7). Os números fecham quando a 10d1 fechar: rodar `fase10d2_sim.py carreira ritmo luta desafio honesta` e
-  depois `exportar`.
+- **A PRENSA** é o 2º degrau do Torneio do Não Consta: índice 19 da escada, **8 dias (4 min) depois do urso**, $ 1.000.000 + 1.500 de fama,
+  12T/4T/13T. Chega pela vitória do urso (o envelope some, D2).
+- Mesmo roteiro da 10d1 com `heavy: "jam"`. O **tique** é o direto da prensa a cada 1,0 s (×0,6), com "tss" só no contato, e **nunca
+  desacelera**. A cada 3 ataques a **prensa emperra** (não é golpe, sem sorteio), em pé, no chão ou no clinch: a luz da ombreira fica vermelha,
+  ele bate no cotovelo, e a **janela de 1,0 s começa no gesto**, com os golpes do jogador ×2,0. O "plim" e a luz verde fecham. Nunca sob o
+  letreiro do round; o 1º emperra aos 1,8–1,9 s.
+- Trava **Finalização e Contragolpista** (0,5; nada em comum com o urso). Lição: **bata forte quando trava** (Agressivo é a melhor em 8 de 12).
+- Números **fechados** contra a 10d1 final: sinal 100%; tela 8–19 s; 1–2 visitas ao templo até vencer (critério 16 ok); tempo até ele
+  367–447 min (22%); prévia média 1,2 pontos (pior 8,0); O LENÇOL 56% (aceito, C7); desafio raro 8–29%, Contragolpista 0% (aceito, C3).
+- C1–C7 decididas. Falta: o motor do jogo bater os 100 casos exatos, o QA e a 1ª luta do dono (§8.8).
