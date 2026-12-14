@@ -329,6 +329,35 @@ func sombra_chao(im: Image, cx: float, cy: float, rx: float, ry: float) -> void:
 			if e <= 1.0 and (e < 0.6 or bayer(x, y) < 0.5 - (e - 0.6) * 1.6):
 				P(im, x, y, "ink")
 
+## 10d1 B6: a ponta QUEBRADA de uma peça mostra a madeira crua (sem tinta): os pixels cheios perto de c viram madeira
+## clara com veio, e alguns somem (o serrilhado da quebra). Pinta na camada, antes do contorno.
+func quebra_crua(im: Image, c: Vector2, r: float, seed: int) -> void:
+	for y in range(int(c.y - r) - 1, int(c.y + r) + 2):
+		for x in range(int(c.x - r) - 1, int(c.x + r) + 2):
+			if vazio(im, x, y):
+				continue
+			var d := Vector2(x + 0.5, y + 0.5).distance_to(c)
+			if d > r:
+				continue
+			if d > r - 1.2 and hsh(x, y, seed + 1) < 0.30:
+				continue
+			var cc := "br3"
+			if hsh(x, y, seed) > 0.62:
+				cc = "y0"
+			elif hsh(x, y, seed + 2) > 0.72:
+				cc = "br2"
+			if vazio(im, x, y + 1):
+				cc = "br1"
+			P(im, x, y, cc)
+	# o serrilhado: tira 1-2 px soltos da borda da quebra
+	for k in 3:
+		var dx := int(round((hsh(k, 0, seed + 3) - 0.5) * r * 2.0))
+		var dy := int(round((hsh(k, 1, seed + 3) - 0.5) * r * 2.0))
+		var x := int(c.x) + dx
+		var y := int(c.y) + dy
+		if cheio(im, x, y) and (vazio(im, x - 1, y) or vazio(im, x + 1, y) or vazio(im, x, y - 1)):
+			im.set_pixel(x, y, Color(0, 0, 0, 0))
+
 # ================================================================================================ banco do córner
 func bench_frame(q: String) -> Image:
 	MAT = "tinta"
@@ -408,36 +437,55 @@ func bench_frame(q: String) -> Image:
 			P(im, cx - 10, seat - 6, "st3")
 			P(im, cx - 10, seat - 5, "st1")
 		_:
+			# 10d1 B6 (Artista de Personagens): destroços que leem como MADEIRA QUEBRADA, não como um corpo deitado.
+			# Antes: as 2 metades do assento quase alinhadas no chão + uma perna deitada embaixo + uma perna em pé na ponta
+			# = uma massa verde comprida com "cabeça" (QA B6). Agora: 2 tábuas CURTAS e tortas que se apoiam uma na outra
+			# (uma tenda baixa, Λ, com o vão no meio), pontas lascadas com a madeira CRUA aparecendo, um toco de perna ainda
+			# em pé e uma perna SOLTA tombada de lado, separada da pilha. Nenhuma peça verde passa de ~26 px de comprimento.
 			var nivel := 1
 			if q == "destrocos_2":
 				nivel = 2
 			elif q == "destrocos_3":
 				nivel = 3
-			sombra_chao(im, cx + (2 if nivel > 1 else 0), fy + 0.5, 30 + nivel * 2, 1.6)
+			sombra_chao(im, cx + (2 if nivel > 1 else 0), fy + 0.5, 28 + nivel * 2, 1.6)
+			# atrás: o toco de uma perna de trás, ainda em pé, com o topo arrancado
+			var toco: Image = L.blank(BW, BH)
+			perna(toco, Vector2(sx0 + 8, fy - 12), Vector2(sx0 + 8, fy - 2), 4.0, DARK, true, 41)
+			peca(im, toco)
 			if nivel >= 3:
+				# 3ª vez: uma terceira tábua em pé, encostada na pilha por trás, ponta de cima lascada
 				var b3: Image = L.blank(BW, BH)
-				tabua(b3, Vector2(sx1 - 4, fy - 23), Vector2(sx1 + 8, fy - 16), 4, 2, false, true, 31)
-				perna(b3, Vector2(sx1 + 1, fy - 27), Vector2(sx1 + 9, fy - 1), 4.6, WOOD, true, 32)
+				tabua(b3, Vector2(cx + 9, fy - 22), Vector2(cx + 15, fy - 6), 3, 2, true, false, 31)
+				quebra_crua(b3, Vector2(cx + 10, fy - 22), 3.0, 31)
 				peca(im, b3)
-			if nivel >= 2:
-				var b2: Image = L.blank(BW, BH)
-				perna(b2, Vector2(sx1 - 16, fy - 6), Vector2(sx1 + 6, fy - 3), 4.4, ["ink", "br0", "br1", "br2", "br3"], true, 33)
-				tabua(b2, Vector2(sx1 - 1, fy - 19), Vector2(sx1 + 5, fy - 1), 3, 2, true, false, 34)
-				peca(im, b2)
+			# tábua da direita (metade do assento): cai da ponta de cima (a quebra) para o chão à direita
+			var tb: Image = L.blank(BW, BH)
+			tabua(tb, Vector2(cx + 1, fy - 13), Vector2(sx1 - 8, fy - 3), 4, 2, true, false, 27)
+			quebra_crua(tb, Vector2(cx + 2, fy - 12), 3.5, 27)
+			peca(im, tb)
+			# tábua da esquerda (a outra metade): sobe do chão e para ANTES da da direita (vão de 2 px), a quebra em cima
+			var ta: Image = L.blank(BW, BH)
+			tabua(ta, Vector2(sx0 - 1, fy - 3), Vector2(cx - 3, fy - 11), 4, 2, false, true, 26)
+			quebra_crua(ta, Vector2(cx - 4, fy - 10), 3.5, 26)
+			peca(im, ta)
+			# perna SOLTA, tombada de lado à direita, longe da pilha: o pé torneado lê como perna de móvel
 			var pe: Image = L.blank(BW, BH)
-			perna(pe, Vector2(sx1 + 2, fy - 21), Vector2(sx1 - 5, fy - 1), 5.0, WOOD, true, 9)
+			perna(pe, Vector2(sx1 - 3, fy - 9), Vector2(sx1 + 8, fy - 1), 4.6, WOOD, true, 9)
 			peca(im, pe)
-			var s4: Image = L.blank(BW, BH)
-			tabua(s4, Vector2(sx0 - 3, fy - 4), Vector2(cx, fy - 6), 4, 2, false, true, 26)
-			tabua(s4, Vector2(cx + 2, fy - 9), Vector2(sx1 + 2, fy - 4), 4, 3, true, false, 27)
-			peca(im, s4)
-			var deit: Image = L.blank(BW, BH)
-			perna(deit, Vector2(sx0 + 6, fy - 2), Vector2(sx0 + 26, fy - 1), 4.8, WOOD, true, 10)
-			peca(im, deit)
-			for p in [[cx - 4, fy - 8, 0], [cx + 6, fy - 11, 1], [sx0 + 2, fy - 7, 2], [cx + 12, fy - 7, 5], [sx1 - 1, fy - 4, 0]]:
+			if nivel >= 2:
+				# 2ª vez: um pedaço curto de tábua no chão, na frente, as 2 pontas lascadas e cruas
+				var b2: Image = L.blank(BW, BH)
+				tabua(b2, Vector2(cx - 12, fy - 1), Vector2(cx + 1, fy - 3), 3, 2, true, true, 34)
+				quebra_crua(b2, Vector2(cx - 12, fy - 2), 2.5, 34)
+				quebra_crua(b2, Vector2(cx + 1, fy - 3), 2.5, 35)
+				peca(im, b2)
+			# farpas soltas no chão e na quebra, e os pregos que saltaram
+			for p in [[cx - 2, fy - 14, 2], [cx + 3, fy - 16, 1], [cx - 6, fy - 13, 3], [sx0 + 7, fy - 14, 2], [cx + 13, fy - 1, 0],
+					[sx0 + 1, fy - 1, 4]]:
 				lasca(im, p[0], p[1], p[2])
-			P(im, cx - 12, fy - 1, "st3")
-			P(im, cx + 16, fy, "st2")
+			P(im, cx - 1, fy - 1, "st3")
+			P(im, cx - 1, fy - 2, "st1")
+			P(im, sx1 - 12, fy, "st2")
 	MAT = "madeira"
 	return im
 

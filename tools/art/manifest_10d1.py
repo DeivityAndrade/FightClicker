@@ -104,7 +104,7 @@ def main():
     sh["cover_half"] = dict(sh.get("cover_half", {}), alto=56, baixo=79)
     sh["cover_urso"] = {"alto": "sheet_cover_urso_alto", "baixo": "sheet_cover_urso_baixo"}
     # o canto do urso no templo: longe do saco (303,272), dos botoes, do HUD, do caixote e do Osmar (548,250)
-    L["temple_bear_partner_spot"] = [236, 324]
+    L["temple_bear_partner_spot"] = [172, 326]
     if gravar(PATH, raw, m):
         print("manifest: 10d1 aplicada (%d pecas, hangar, opp_sec_urso, urso_hud)" % n)
     else:

@@ -2921,6 +2921,10 @@ class Numero extends RefCounted:
 		_extra.position = Vector2(-100, -7 - 15.0 - _alt)
 		_raiz.modulate.a = _alfa * (1.0 if p < 0.65 else 1.0 - (p - 0.65) / 0.35) * _sumir
 
+	## Destaque da janela aberta do urso (dourado): escala própria, entre o normal e o crítico. Chamar logo depois de iniciar().
+	func realcar(esc: float) -> void:
+		_principal.scale = Vector2(esc, esc)
+
 	## Some na hora (usado pela regra de números do UiTema quando há normais demais).
 	func encerrar() -> void:
 		ativo = false
