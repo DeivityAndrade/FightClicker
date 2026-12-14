@@ -78,6 +78,17 @@ func _initialize() -> void:
 	_salvar("mask_fwip", _mascara_fwip())
 	_salvar("cymbal_short", _prato_curto())
 	_salvar("sheet_whoosh", _pano_voando())  # 10c2: o pano do LENÇOL voando (na saída a tela toca o mesmo som 2 semitons acima)
+	# Fase 10d1 (DEPOIS de todos: o ruido tem semente fixa). Os sons do urso, graves e pesados, nada gritante.
+	_salvar("bear_stand", _urso_grunhido(0.45, 70.0, 0.5))
+	_salvar("bear_paw", _urso_ar(0.22, 0.05))
+	_salvar("bear_scratch", _urso_rasgo())
+	_salvar("bear_land", _urso_baque(0.3, 52.0))
+	_salvar("bear_breath", _urso_bafo())
+	_salvar("bear_step", _urso_baque(0.2, 64.0))
+	_salvar("bear_creak", _urso_rangido(0.3))
+	_salvar("bear_break", _urso_madeira_quebrando())
+	_salvar("bear_drum", _urso_baque(0.26, 78.0))
+	_salvar("bear_cough", _urso_tosse())
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -1029,3 +1040,142 @@ func _prato_curto() -> PackedFloat32Array:
 			env *= maxf((0.35 - t) / 0.02, 0.0)
 		s[i] = v * env
 	return _normalizar(s, 0.5)
+
+
+# --- Fase 10d1: sons do urso (curtos, graves, normalizados baixo) ---
+
+# Grunhido grave (rosnado): tom baixo com leve vibração e ruído abafado.
+func _urso_grunhido(dur: float, f0: float, alvo: float) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var a := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		fase += TAU * f0 * (1.0 + 0.12 * sin(TAU * 7.0 * t) - 0.2 * x) / TAXA
+		a += (_rng.randf_range(-1.0, 1.0) - a) * 0.12
+		var v := sin(fase) * 0.6 + sin(fase * 2.0) * 0.25 + sin(fase * 3.0) * 0.1 + a * 0.5
+		s[i] = v * minf(t / 0.05, 1.0) * pow(sin(PI * minf(1.0, x * 1.02)), 0.6)
+	return _normalizar(s, alvo)
+
+
+# Ar deslocado por uma pata grande: ruído grave que sobe e some.
+func _urso_ar(dur: float, base: float) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var b := 0.0
+	for i in n:
+		var x := float(i) / TAXA / dur
+		a += (_rng.randf_range(-1.0, 1.0) - a) * (base + 0.12 * x)
+		b += (a - b) * 0.4
+		s[i] = b * 3.0 * sin(PI * x) * sin(PI * x)
+	return _normalizar(s, 0.4)
+
+
+# Garras rasgando: três arranhões secos em ruído um pouco mais claro.
+func _urso_rasgo() -> PackedFloat32Array:
+	var dur := 0.28
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.35
+		var env := 0.0
+		for k in 3:
+			var d := t - 0.02 - k * 0.07
+			if d > 0.0:
+				env += exp(-d * 30.0) * (1.0 - 0.2 * k)
+		s[i] = (r - lp * 0.5) * env * minf(t / 0.003, 1.0)
+	return _normalizar(s, 0.35)
+
+
+# Baque pesado (pata, passo, batida do letreiro): tom que cai rápido mais um estalo surdo.
+func _urso_baque(dur: float, f0: float) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var a := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (f0 * (1.0 + 1.2 * exp(-t * 30.0))) / TAXA
+		a += (_rng.randf_range(-1.0, 1.0) - a) * 0.15
+		s[i] = (sin(fase) * 0.9 + a * 0.5 * exp(-t * 50.0)) * exp(-t * (9.0 / dur * 0.3)) * minf(t / 0.003, 1.0)
+	return _normalizar(s, 0.55)
+
+
+# Bafo do urso: sopro longo e grave, entra e sai devagar.
+func _urso_bafo() -> PackedFloat32Array:
+	var dur := 0.6
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var b := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		a += (_rng.randf_range(-1.0, 1.0) - a) * 0.06
+		b += (a - b) * 0.3
+		s[i] = (b * 3.0 + sin(TAU * 55.0 * t) * 0.08) * pow(sin(PI * x), 1.5)
+	return _normalizar(s, 0.3)
+
+
+# Madeira velha rangendo sob peso: tom grave que desliza com trepidação.
+func _urso_rangido(dur: float) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		fase += TAU * (140.0 + 60.0 * x + 15.0 * sin(TAU * 23.0 * t)) / TAXA
+		var serra := fmod(fase / TAU, 1.0) * 2.0 - 1.0
+		var trep := 0.6 + 0.4 * sin(TAU * 31.0 * t)
+		s[i] = serra * trep * sin(PI * x) * 0.6 + _rng.randf_range(-0.05, 0.05)
+	return _normalizar(s, 0.3)
+
+
+# O banco quebrando: estalo seco, lascas e baque grave.
+func _urso_madeira_quebrando() -> PackedFloat32Array:
+	var dur := 0.45
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.3
+		fase += TAU * (60.0 * (1.0 + exp(-t * 20.0))) / TAXA
+		var estalo := (r - lp) * exp(-t * 60.0)
+		var lascas := (r - lp * 0.7) * exp(-t * 14.0) * (0.3 if fmod(t, 0.06) < 0.02 else 0.08)
+		var baque := sin(fase) * exp(-t * 9.0) * minf(t / 0.003, 1.0) * (1.0 if t > 0.03 else 0.0)
+		s[i] = estalo * 0.8 + lascas + baque * 0.8
+	return _normalizar(s, 0.5)
+
+
+# Tosse grave do urso: dois "uff" curtos, ruído com tom baixo.
+func _urso_tosse() -> PackedFloat32Array:
+	var dur := 0.4
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		a += (_rng.randf_range(-1.0, 1.0) - a) * 0.1
+		fase += TAU * 90.0 / TAXA
+		var env := exp(-pow((t - 0.07) / 0.04, 2.0)) + 0.7 * exp(-pow((t - 0.2) / 0.05, 2.0))
+		s[i] = (a * 2.0 + sin(fase) * 0.4) * env
+	return _normalizar(s, 0.4)
