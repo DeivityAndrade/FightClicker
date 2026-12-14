@@ -24,6 +24,8 @@ var momento: Dictionary = {}
 var fase := "livre"  # livre | jam (a janela do emperra: entre T e o "plim")
 var preso := false  # clinch do jogador (ele é preso, cabeça baixa)
 var _aviso: Control
+var _aviso_tr: Control  # B1 da 10d2: o aviso da trava (NÃO DOBRA!/TRAVOU!), num lugar só dele (mais alto que o EMPERROU!)
+var _trava_t := -100.0
 var _halo: Control
 var _jams: Array = []  # horas dos emperras (a régua guarda a vaga do EMPERROU!)
 var _jam_t := -1.0  # hora do emperra em andamento (quem não bate com ela, não anima mais)
@@ -109,6 +111,8 @@ func _modo_limpar() -> void:
 		_tween_queda.kill()
 	_tween_queda = null
 	_aviso = null
+	_aviso_tr = null
+	_trava_t = -100.0
 	_halo = null
 	_penumbra = null
 	_linha = null
@@ -197,6 +201,43 @@ func aviso_menor_livre() -> bool:
 	for j in _jams:
 		if float(j) > agora and float(j) < agora + AVISO_VIDA + AVISO_INTERVALO:
 			return false
+	return true
+
+
+## B1 da 10d2: o sinal da trava NÃO disputa a régua do EMPERROU!: tem lugar próprio (22 px acima dele), então os dois podem estar na tela juntos sem se cobrir.
+## Só espera 1,2 s do aviso de trava anterior (um por vez).
+func aviso_trava(texto: String) -> bool:
+	if texto == "" or t._clock - _trava_t < AVISO_INTERVALO:
+		return false
+	_trava_t = t._clock
+	if is_instance_valid(_aviso_tr):
+		_aviso_tr.queue_free()
+	var esc := 2
+	var w := roundf(UiTema.largura(texto)) * float(esc)
+	var base: Vector2 = _l1().base
+	var x := clampf(roundf(base.x - 10.0 - w / 2.0), 4.0, 636.0 - w)
+	var y := maxf(roundf(base.y - 98.0 - 34.0 - 24.0), 30.0)
+	var a := Control.new()
+	a.name = "AvisoTrava"
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	a.position = Vector2(x, y + 8.0)
+	a.size = Vector2(w, 18)
+	a.z_index = TelaLuta.ZSINAL_OPP
+	t._mundo.add_child(a)
+	_aviso_tr = a
+	var placa := ColorRect.new()
+	placa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	placa.color = Color(UiTema.INK, 0.72)
+	placa.position = Vector2(-3, -1)
+	placa.size = Vector2(w + 6.0, 20)
+	a.add_child(placa)
+	var rot := UiTema.rotulo(a, texto, UiTema.WHITE, 0.0, 2.0, 0.0, HORIZONTAL_ALIGNMENT_LEFT, false, true)
+	rot.scale = Vector2(esc, esc)
+	t._limpar_numeros_em(Rect2(x - 4.0, y - 8.0, w + 8.0, 34.0))
+	var tw: Tween = a.create_tween()
+	tw.tween_property(a, "position:y", y, AVISO_VIDA).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(a, "modulate:a", 0.0, 0.15).set_delay(AVISO_VIDA * 0.9)  # a trava fica um pouco mais: pode coincidir com o EMPERROU!
+	tw.tween_callback(a.queue_free)
 	return true
 
 
@@ -410,8 +451,7 @@ func _travar(te: float) -> void:
 	spr.modulate = Color(1.7, 0.75, 0.75)  # o clarão vermelho do travamento
 	spr.create_tween().tween_property(spr, "modulate", Color.WHITE, 0.2)
 	t._tremer(1, 0.12)
-	if aviso_livre():
-		_aviso_texto("fight_cib_jam", "EMPERROU!")
+	_aviso_texto("fight_cib_jam", "EMPERROU!")  # B2 da 10d2: o EMPERROU! nunca é coberto (nem por banner nem pela régua)
 
 
 ## O mesmo emperra ainda é o de agora e a pose de lá é a de cá (se ele caiu ou foi preso no meio da janela, a pose de queda manda).
