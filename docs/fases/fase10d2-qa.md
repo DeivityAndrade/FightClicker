@@ -119,3 +119,23 @@ teto: `SIM_10C2_TETO=1 fase10d1_sim.py teto` (24 jogadores). Os números **repro
   `tests/qa_10d2_bloqueio.gd` (B1), `tests/qa_10d2_fim.gd` (sementes de finalização), `tests/qa_10d2_montagem.gd` (folha de contato das capturas).
 - Capturas e logs: `%TEMP%\qa10d2\` (`L1_m1.png` luta completa, `L2_m1.png` clinch, `V1_m.png` entrada completa, `D1_v.png` entrada curta, `D1_m.png` derrota, `S1_m.png` desistência, `B3_m.png` bloqueio sem sinal; `audit10d2\` os 30 estados da fase).
 - `tools/sim/fase10d2_vetores.json` foi regravado pelo simulador e restaurado com `git checkout` (nenhum arquivo do jogo alterado).
+
+---
+
+## Reteste (commit `1e2b227e`, 2026-12-14)
+Conferido nas capturas (`%TEMP%\qa10d2\audit_re\`), `ui_audit` com janela nos `f10d2_*` e `tests/test_fase10d2.gd` headless sozinho.
+
+| Item | Resultado |
+|---|---|
+| `ui_audit --estrito` nos 34 estados `f10d2_*` | **0 problemas**, ignore 3 (meta <= 15) |
+| `test_fase10d2.gd` | **188/188 PASS**, sem erro de script |
+| `qa_10d2_trava_regua.gd` | 123 lutas com bloqueio: aviso aparece em **123 (100%)** (antes, sem contar banner: 48%); a guarda do save real passou |
+| **B1** | **Corrigido.** `f10d2_trava_contra`: "TRAVOU!" legível logo abaixo do letreiro "3º ROUND"; `f10d2_trava_sub`: "NÃO DOBRA!" abaixo de "SUPER PEGADA!"; `f10d2_trava_junto`: "NÃO DOBRA!" (cinza, mais fraco) acima de "EMPERROU!" sem se cobrirem. Ressalva pequena: no cinza o aviso é menos contrastado que o EMPERROU!, mas lê |
+| **B2** | **Corrigido** nas capturas: EMPERROU! visível com o banner "3º ROUND" e junto da trava |
+| **B3** | **Corrigido:** `reason_opp_adv_cib_gears` = "O TIQUE PEGOU VOCÊ NO FIM", sem o nome |
+| **B4** | **Corrigido:** fala do Osmar (`coach`): "um urso, agora um braço. / me pergunto quem vem." (não afirma mais que ele conferiu o braço) |
+| **B5** | **Corrigido:** `f10d2_tap_out` mostra FINALIZOU! com a prensa derrubada no chão, legível |
+| Ficha no Dossiê | `f10d2_ficha_aba`: aba SECRETO com Armando Pardo e A PRENSA ("O DO BRAÇO EMPERRADO", "VENCIDO NA 2ª CAMPANHA", desafio); `f10d2_ficha_ler`: janela com o que faz, manchete, testemunha e desafio, sem corte |
+| Desvio do UI/UX (sem o corte de 0,9 s) | **Aceito:** os dois avisos ficam em lugares diferentes e nas capturas nunca se cobrem; com o corte seria 79,7% em vez de 100% |
+
+**Veredito do reteste: B1 a B5 corrigidos, nenhum bug novo achado. Pronto para o Diretor fechar a 10d2.** As ressalvas de medição R1–R3 acima seguem como estavam (decisão do Diretor).
