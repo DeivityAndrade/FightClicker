@@ -118,3 +118,26 @@ Pontos que o UI/UX levantou, minha leitura:
 `C:\Users\deivi\AppData\Local\Temp\claude\4ea5d9e6a0b1fa65\ba632f0d-dc81-4067-8465-81b47bdd6b21\scratchpad\` (`seq1`, `seq_a` a `seq_d`, `audit`).
 
 **Veredito: pronto para o Diretor revisar.** Nenhum bug trava a fase; B1 vale corrigir antes de mostrar ao dono (a dica errada aparece na tela de derrota).
+
+
+---
+
+# Reteste (commit 87a19669), 2026-12-14
+Só os itens pedidos pelo Diretor; sem a bateria inteira (outro QA roda a 10d2). `APPDATA` temporário, janela em 1950,40.
+
+| Verificação | Resultado |
+|---|---|
+| `test_fase10d1.gd` sozinho, headless | **236/236 PASS** (antes 183: os testes novos das correções entraram), 0 FAIL, save real intacto |
+| `ui_audit --estrito` só nos estados `f10d1_*` (42 estados, com `f10d1_ficha_aba` e `f10d1_ficha_ler`) | **0 PROBLEMAS**, 0 achados estritos |
+
+| Bug | Resultado | Evidência |
+|---|---|---|
+| **B1** dica por motivo | **CORRIGIDO** | `f10d1_fim_paw`: motivo "A PATADA PEGOU..." com a dica "EM PÉ, ELE AVISA: AGUENTE OU ESQUIVE. BATA FORTE QUANDO DESCER" (o mesmo jogador de JJ que antes recebia a dica do pelo). `f10d1_fim_fur`: "O PELO GROSSO SEGUROU O GOLPE LEVE" com a dica "MÃO RÁPIDA E CANELA NÃO PASSAM DO PELO...", só aqui |
+| **B2** ficha no Dossiê | **CORRIGIDO** | `f10d1_ficha_aba`: aba nova SECRETO ao lado de MUNDIAL, com cartão "ARMANDO PARDO / O DO BANCO QUEBRADO / VENCIDO NA 1ª CAMPANHA / SEM PATADA E COM 90% DE VIDA" e a recortada "URSO SENTA NO BANCO E LEVA O BANCO JUNTO". `f10d1_ficha_ler`: janela com perfil, "O QUE FAZ", manchete, testemunha do juiz e desafio, tudo inteiro e centralizado |
+| **B3** texto da passiva | **CORRIGIDO** | `f10d1_previa_anon`: "DE 4 ELE ARRANHA. EM PÉ, AVISA E BATE A PATADA..." |
+| **B4** número dourado | **CORRIGIDO** | `f10d1_luta_aberto`: "5.62T" dourado, maior, sobre placa escura, lê bem sobre a corda e a torcida |
+| **B6** urso do templo e destroços | **CORRIGIDO** | `f10d1_templo_urso`: urso em [172,326], longe do parceiro de luvas vermelhas e sem cobrir saco, botões ou texto. `f10d1_entrada_e4`: destroços agora são pernas e tábuas verdes quebradas (não parecem mais um corpo deitado) |
+
+Sem bug novo. B5 (lutas < 8 s para jogador forte) continua como decisão do Designer, fora deste reteste.
+
+**Veredito do reteste: aprovado. A 10d1 está pronta para o Diretor fechar.**
