@@ -201,10 +201,15 @@ Com 14 dias (7 min) a MT chega com o dobro da JJ: nenhum ciborgue serve aos dois
 | JJ Por cima | 11 | 1; 3 | 81%; 91% | 41 de 45 (91%) | 2 | 4,2 | 367:19 |
 | MT Canela | 12 | 1; 3 | 94%; 98% | 31 de 35 (89%) | 0 | 3,3 | 371:03 |
 | MT Clinch | 10 | 2; 3 (1 nunca) | 90%; 97% | 33 de 39 (85%) | 2 | 3,6 | 387:24 |
-- **Critério 16 (≤ 2 campanhas depois da 1ª chegada):** mediana de **1 a 2 visitas ao templo** = **0 a 1 campanha depois da 1ª chegada**; o
-  urso, no mesmo robô, é 1 visita. "Nunca" = jogadores que chegaram ao templo só nas últimas campanhas simuladas ou que perderam para o urso
-  nelas (os mesmos casos da 10d1). Contando campanhas de calendário (inclui as que não chegam ao templo), a mediana fica em 0–2, menos a
-  Finalização (4: um jogador chegou cedo, na campanha 6, e só voltou ao templo na 13).
+- **Critério 16 (≤ 2 campanhas depois da 1ª chegada): duas leituras** (revisão do Diretor, 2026-12-14):
+  | Leitura | Resultado | Vale? |
+  |---|---|---|
+  | **Por idas ao templo** (campanhas que chegam ao templo, até a 1ª vitória sobre a PRENSA) | mediana **1 a 2** (= 0 a 1 campanha depois da 1ª chegada); o urso, no mesmo robô, é 1 | **esta é a que vale**: mede o degrau, que só existe no templo |
+  | Por campanhas de calendário (conta também as campanhas que nem chegam ao templo) | mediana 0–2, **menos o JJ Finalização: 4** (um jogador chegou ao templo na campanha 6 e só voltou na 13) | não: mede a chegada ao templo, que é da 9c, não deste degrau |
+- **Nunca venceram a PRENSA nas 18 campanhas:** **2 no Boxe Contragolpista, 1 no JJ Finalização, 1 no MT Clinch** (4 de 57 jogadores). São
+  jogadores que chegaram ao templo só nas últimas campanhas simuladas ou perderam para o urso nelas; nenhum ficou preso na PRENSA com várias
+  idas. **Risco 1 da 10e:** o 3º degrau vem depois deste, então esses jogadores (os 2 jeitos que a PRENSA trava + o Clinch) chegam ao topo
+  ainda mais tarde; o design da 10e tem de medir campanhas até o topo **por combinação** e olhar a cauda, não só a mediana.
 - O robô só luta com ~90% (espera o VERDE); a data de 8 dias deixa ele chegar lá. Um jogador que luta no dia, sem esperar, luta com menos.
 - **Tempo até a 1ª vitória sobre o ciborgue:** 367–447 min → **diferença 22%** (meta ≤ 28%, critério 6).
 - **Templo** (urso + ciborgue, 15 min por estadia): maior intervalo sem compra p90 2:52–3:54 (≤ 10 min, critério 4); 1 clique = 91–299% da
@@ -244,6 +249,9 @@ Com 14 dias (7 min) a MT chega com o dobro da JJ: nenhum ciborgue serve aos dois
 | JJ Por cima | 6,8% | 19,2% | 26,0% |
 | MT Canela | 25,0% | 29,0% | 30,8% |
 | MT Clinch | 6,5% | 24,0% | 20,8% |
+- **Os 39% da captura da prévia (QA O3) não são o jogador mediano:** o estado `f10d2_previa_*` (`tools/ui/audit/estados_10d2.gd`, `_forca()` →
+  `_forte(12T)`) usa Boxe Mão rápida com **12T / 8,0T / 12T**, contra o mediano da luta de 7,1T / 7,9T / 6,5T (≈ ×1,7 em força e resistência).
+  Jogador forte vê mais chance (×1,15 já dá 23%): **prévia e simulador concordam; não é bug.**
 - Raro no ponto da luta (×1,0): 8–29%, um pouco acima da régua ≤ 20% na Canela e no Clinch (aceito com a C3: o desafio só dá troféu visual).
 - **Contragolpista 0%**: o K.O. dele vem do contragolpe, que nasce de uma esquiva; o emperra não é golpe, então não há esquiva logo antes da
   janela. Com plano B (MT ou O LENÇOL) é possível. Aceito pelo dono (C3).
