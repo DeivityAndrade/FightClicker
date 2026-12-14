@@ -89,20 +89,25 @@ func _texto_aba(k: String) -> String:
 			return UiTema.txt("hideout_tab_ringue", "RINGUE")
 		"mundo":
 			return UiTema.txt("hideout_tab_world", "MUNDIAL")
+		"secreto":
+			return UiTema.txt("hideout_tab_secret", "SECRETO")
 	return UiTema.txt("hideout_tab_alley", "BECO")
 
 
 func _montar_abas() -> void:
 	var mundo_visivel := bool(_d.get("world", {}).get("visible", false))
-	if not bool(_d.get("ringue", {}).get("visible", false)) and not mundo_visivel:
+	var secreto_visivel := not (_d.get("secret", []) as Array).is_empty()
+	if not bool(_d.get("ringue", {}).get("visible", false)) and not mundo_visivel and not secreto_visivel:
 		return
 	var x := 12.0
 	var w := 0.0  # as abas têm a mesma largura (a do texto mais comprido)
 	var ids: Array = ["beco", "ringue"]
 	if mundo_visivel:
 		ids.append("mundo")  # 10a: a 3ª aba, a chave mundial
+	if secreto_visivel:
+		ids.append("secreto")  # 10d1: a aba só nasce com a 1ª ficha (nada de "???" antes)
 	for k in ids:
-		w = maxf(w, roundf(UiTema.largura_visivel(_texto_aba(k))) + 20.0)
+		w = maxf(w, roundf(UiTema.largura_visivel(_texto_aba(k))) + (12.0 if ids.size() > 3 else 20.0))  # 4 abas: folga menor para não encostar no título
 	if int(w) % 2 != 0:
 		w += 1.0
 	for k in ids:
@@ -138,6 +143,8 @@ func _montar_pagina() -> void:
 		_montar_ringue()
 	elif _aba == "mundo":
 		_montar_mundo()
+	elif _aba == "secreto":
+		_montar_secreto()
 	else:
 		_montar_quadro()
 		_montar_dossie()
@@ -717,6 +724,28 @@ func _ficha_ringue(f: Dictionary, x: float, y: float, w: float, h: float) -> voi
 			ficha_pedida.emit(id))
 
 
+# ---------------------------------------------------------------- 10d1: página NÃO CONSTA (Dossiê do torneio secreto)
+const ALT_FICHA_S := 52.0
+## Uma ficha por vencido (`esconderijo().secret`, só quem já caiu: nada de "???"), no molde das fichas do Ringue. À esquerda o recorte do
+## jornal da última ficha. A 10d2 só acrescenta a ficha do ciborgue na lista de dados: esta página não muda.
+func _montar_secreto() -> void:
+	_compacto = false
+	var fichas: Array = _d.get("secret", [])
+	_cabecalho(UiTema.txt("secret_tourney_name", "TORNEIO DO NÃO CONSTA"), COL_E)
+	_cabecalho(UiTema.txt("hideout_dossier_title", "DOSSIÊ"), COL_D)
+	var y := Y0
+	var ey := Y0
+	for f in fichas:
+		_ficha_ringue(f, COL_D, y, LARG_D, ALT_FICHA_S)
+		y += ALT_FICHA_S + 2.0 + GAP
+		var recorte := str(f.get("clipping", "")).to_upper()
+		if recorte != "":
+			var n := _n_linhas(recorte, LARG_E - 12.0)
+			var card := _cartao(COL_E, ey, LARG_E, 9.0 * float(n) + 12.0)
+			_txt_quebra(card, recorte, UiTema.INK, 6.0, 6.0, LARG_E - 12.0)
+			ey += 9.0 * float(n) + 12.0 + 2.0 + GAP
+
+
 # ---------------------------------------------------------------- 10a: página CHAVE MUNDIAL
 const ALT_MUNDO := 68.0
 const ALT_MUNDO_TRANC := 52.0
@@ -986,7 +1015,7 @@ func _montar_prateleira() -> void:
 	else:
 		_txt_quebra(card, "\n".join(nomes) if nomes.size() <= 2 else ", ".join(nomes), UiTema.G0, 6, 26.0, 228.0)  # 8b4: um nome por linha, nichos mais à direita (10c1: com 4 lugares a linha larga ganha folga)
 	# 4 lugares (nicho ink com o filete de cima em d2), no meio da prateleira; o troféu fica em (10,7) do nicho.
-	var n := 4
+	var n := maxi(4, tem.size())  # 10d1: 5 lugares com o troféu do urso
 	var w := 64.0
 	var gap := 12.0
 	var larg_nichos := float(n) * w + float(n - 1) * gap
@@ -1032,6 +1061,13 @@ func _trofeus() -> Array:
 				var raro := bool(f.get("challenge", false))
 				tem[slot] = {"slot": slot, "id": str(tr.get("id", "")), "state": "rare" if raro else "normal",
 					"sprite": str(tr.get("sprite_rare" if raro else "sprite", "")), "name": UiTema.txt(str(tr.get("name_rare" if raro else "name", "")), "")}
+	# 10d1: a PERNA DE BANCO do urso (comum ou assinada) ganha o 5º lugar da prateleira; só depois de vencido.
+	var urso: Dictionary = GameState.trofeus_secretos()
+	if not urso.is_empty() and bool(urso.get("common", false)):
+		var rara := bool(urso.get("rare", false))
+		var nm := str(urso.get("name_rare" if rara else "name", ""))
+		tem.append({"slot": tem.size(), "id": str(urso.get("id", "")), "state": "rare" if rara else "normal",
+			"sprite": str(urso.get("sprite_rare" if rara else "sprite", "")), "name": UiTema.txt(nm, nm)})
 	return tem
 
 

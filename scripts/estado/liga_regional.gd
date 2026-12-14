@@ -67,6 +67,7 @@ func chaves_previa(opp: Dictionary) -> Dictionary:
 			r["opp_passive_open_text"] = d_aberta
 	gs._nacional.ajustar_previa(opp, r)  # 8b1: campeão (METADE) e James preparado (ELE ESTUDOU...)
 	gs._mundial.ajustar_previa(opp, r)  # 9b: o Bento (ELE LÊ O SEU JEITO), falas da prévia e a placa
+	gs._secreto.ajustar_previa(opp, r)  # 10d1: o urso (linha da luta, tempos do aviso, chance do desafio raro)
 	return r
 
 
@@ -97,6 +98,8 @@ func textos_nota(nota: Dictionary, semente: int) -> Dictionary:
 	if texto == "":
 		return {}
 	var dicas := gs._textos.lista_ui("tip_opp_%s" % id)
+	if dicas.is_empty() and id.rfind("_") > 0:  # 10d1: motivo com sufixo (adv_urso_fur...) usa a lista de dicas da passiva (tip_opp_adv_urso)
+		dicas = gs._textos.lista_ui("tip_opp_%s" % id.substr(0, id.rfind("_")))
 	var dica := str(dicas[semente % dicas.size()]) if not dicas.is_empty() else ""
 	return {"id": id, "text": texto, "tip": dica}
 
@@ -130,6 +133,7 @@ func ao_vencer(opp: Dictionary) -> Dictionary:
 func ao_carregar() -> void:
 	gs._nacional.ao_carregar()  # 8b1: liga nacional (save parado no centro); o regional abaixo só vale com a liga regional aberta
 	gs._mundial.ao_carregar()  # 9b: liga mundial (save parado no complexo)
+	gs._secreto.ao_carregar()  # 10d1: save parado no templo com o urso pela frente: marco do convite e a fala (nunca se perde)
 	if not liga_aberta():
 		return
 	if gs._escola._gravar_marco("regional_league_opened", {}, false) or not gs.escola.lines_seen.has("cl_liga_regional"):

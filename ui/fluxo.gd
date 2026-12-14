@@ -276,6 +276,8 @@ func _abrir_ficha(bandido: String) -> void:
 		for fr in GameState.dossie_ringue():
 			if bool(fr.get("known", false)):
 				fichas.append(fr)  # 8b3: as fichas do Ringue da Lua (`fighter`)
+	for fs in GameState.esconderijo().get("secret", []):
+		fichas.append(fs)  # 10d1: as fichas do torneio secreto (só vencidos; `fighter`)
 	for f in fichas:
 		if str(f.get("bandit", f.get("fighter", f.get("id", "")))) == bandido:
 			var j := JanelaFicha.new()
@@ -764,6 +766,19 @@ func _checar_aviso_templo() -> void:
 	j.abrir_com(a)
 	j.fechou.connect(func() -> void:
 		GameState.aviso_templo_visto()
+		if janela == j:
+			_fechar())
+
+
+## 10d1: o papel do torneio secreto (lido da mala do Osmar). Só lê `GameState.convite_secreto()`.
+func abrir_convite_secreto() -> void:
+	if ocupado() or not GameState.convite_secreto_visivel():
+		return
+	var j := JanelaConviteSecreto.new()
+	_abrir(j)
+	Dica.limpar()
+	j.abrir_com(GameState.convite_secreto())
+	j.fechou.connect(func() -> void:
 		if janela == j:
 			_fechar())
 

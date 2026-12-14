@@ -53,10 +53,10 @@ func _bento() -> Dictionary:
 # ---------------------------------------------------------------- dados
 func _teste_dados() -> void:
 	var l: FightData = gs.lutas
-	checar_igual(l.adversarios.size(), 18, "escada = 6 + 4 + 4 + 4 mundiais")
+	checar_igual(l.adversarios.size(), 19, "escada = 6 + 4 + 4 + 4 mundiais + o urso (10d1)")
 	for i in 4:
 		checar_igual(str(l.adversarios[14 + i].id), ["opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"][i], "índice %d" % (14 + i))
-	checar_igual(l.ligas.size(), 3, "3 ligas lidas")
+	checar_igual(l.ligas.size(), 4, "4 ligas lidas (a 4ª é a secreta, 10d1)")
 	checar_igual(l.indice_cinturao_mundial(), 17, "campeão mundial no índice 17")
 	checar_igual(l.arena_da_liga(l.adversarios[14]), "arena_mundial", "arena mundial")
 	checar_igual(str(l.liga_por_id("world").after), "opp_nac_champ", "a liga abre depois do Soberano")
@@ -310,7 +310,7 @@ func _teste_vitoria_e_cinturao() -> void:
 	r = _vencer("opp_mun_champ")
 	checar(bool(r.world_belt) and bool(r.first_world_belt) and bool(r.legend_zero) and not bool(r.world_belt_again), "vitória sobre o Bento: cinturão, 1ª vez, placa zerada")
 	checar_igual(str(r.legend_sign_text), "0 DIAS SEM CAIR", "texto da placa zerada")
-	checar(gs.cinturao_mundial() and gs.escada_completa(), "cinturão mundial e escada completa")
+	checar(gs.cinturao_mundial() and not gs.escada_completa() and gs.indice_escada == 18, "cinturão mundial; depois do Bento vem o urso (10d1), a escada completa só depois dele")
 	checar_igual(int(gs.permanente.world_belts), 1, "permanent.world_belts = 1")
 	checar_igual(int(gs.permanente.first_world_belt_campaign), 3, "first_world_belt_campaign = 3")
 	checar(gs.marco("world_belt_first"), "marco world_belt_first")

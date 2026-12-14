@@ -78,9 +78,9 @@ func _montar() -> void:
 
 	# --- Retratos: ELE à esquerda, VOCÊ à direita (espelhado, olha para ele) ---
 	var y := 46.0 + oy - topo
-	retrato(str(info_opp.get("portrait", "")), str(info_opp.get("portrait_frame", "ui_portrait_frame")), X0, y, false)
+	retrato(NomeAdv.retrato(opp, info_opp), str(info_opp.get("portrait_frame", "ui_portrait_frame")), X0, y, false)
 	UiTema.rotulo(painel, UiTema.txt("preview_him", "ELE"), UiTema.G2, X0 + 42, y + 2)
-	UiTema.rotulo(painel, str(opp.name).to_upper(), UiTema.WHITE, X0 + 42, y + 13)
+	UiTema.rotulo(painel, NomeAdv.de(opp).to_upper(), UiTema.WHITE, X0 + 42, y + 13)
 	UiTema.rotulo(painel, str(opp.profile).to_upper(), UiTema.cor_nome(str(info_opp.get("color", "g3"))), X0 + 42, y + 24)
 
 	var vs := UiTema.textura_rect(painel, "ui_vs_badge", 304, y + 6)

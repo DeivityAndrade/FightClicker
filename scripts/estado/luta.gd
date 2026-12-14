@@ -274,6 +274,8 @@ func _resultado_salvo(res: Dictionary) -> Dictionary:
 		r["guard_absorbed"] = res.guard_absorbed
 	if res.has("finish"):  # 7a1: só lutas com arte; save sem ele = "damage" se ko, senão "points"
 		r["finish"] = res.finish
+	if res.has("bear"):  # 10d1: só contra o urso: o que o desafio raro e o resumo leem (patadas que acertaram, golpes na janela)
+		r["bear"] = {"paw_hits": int(res.bear.paw_hits), "paws": (res.bear.paws as Array).size(), "open_hits": int(res.bear.open_hits)}
 	return r
 
 
@@ -410,6 +412,9 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 			# 8a1: a passiva dele mudou este acerto (sinal: AGUENTOU! | NAO CAIU | ESCAPOU!) / o acerto caiu na guarda fechada dele
 			"opp_block": bool(e.get("opp_block", false)), "guard": bool(e.get("guard", false)),
 		})
+		if res.has("bear"):  # 10d1: `bear_move` (dele: paw | scratch | lost) e `posture` (seu: open | stand | on4 | held), só visual
+			eventos[-1]["bear_move"] = str(e.get("bear_move", ""))
+			eventos[-1]["posture"] = str(e.get("posture", ""))
 		if tipo_passiva == "sheet":  # 10c2: pontinhos do pano depois do golpe e se o golpe caiu debaixo do pano
 			eventos[-1]["sheet"] = int(e.get("sheet", 0))
 			eventos[-1]["covered"] = bool(e.get("covered", false))
@@ -457,6 +462,13 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		info["spins"] = int(res.get("spins", 0))
 	if tipo_passiva == "sheet":
 		info["sheet"] = _info_pano(passiva, res, eventos, bool(salvo.ko))
+	if gs._secreto.e_urso(opp):  # 10d1: o urso (roteiro pronto para a tela, letreiro, vinheta do banco, desafio): só apresentação
+		info.merge(gs._secreto.extras_luta(opp, bool(salvo.win)))
+		var nota_u := {}
+		if not bool(salvo.win) and res.has("bear"):
+			var mu_u: Luta = usado if usado != null else gs.motor
+			nota_u = mu_u.nota_adversario(res, _array_adversario(opp))
+		info["bear"] = gs._secreto.info_luta(opp, res, salvo, nota_u)
 	# 7b2: campos das 2ªs passivas na luta (só com a passiva do tipo). Eventos já trazem charge | ground | clinch e move.
 	match str(passiva.get("type", "")):
 		"counter_punch":
@@ -554,6 +566,7 @@ func concluir_luta() -> Dictionary:
 		if bonus_patro > 0:
 			resumo["sponsor_money"] = bonus_patro  # 8a2: a UI mostra "PATROCÍNIO {marca}: +${n}" (gs.patrocinio().win_line)
 		resumo.merge(liga)  # 8a1: so ao vencer o Kid (league_opened) ou o James (regional_belt, first_regional_belt); nos outros nem existe
+		resumo.merge(gs._secreto.ao_vencer(opp, snap))  # 10d1: o urso: ficha, troféu (e o raro), marco; nos outros só avalia o envelope (mesmo save)
 		gs.dinheiro_mudou.emit(gs.dinheiro)
 		gs.fama_mudou.emit(gs.fama)
 		gs.escada_mudou.emit()
@@ -569,6 +582,7 @@ func concluir_luta() -> Dictionary:
 	else:
 		var motivo := motivo_da_luta(snap)
 		gs._liga.registrar_luta(opp, false)  # 8a1: placar contra o James (no mesmo save do fim)
+		gs._secreto.ao_perder(opp)  # 10d1: a derrota entra na ficha do urso (mesmo save do fim de carreira)
 		gs.luta = {}
 		gs._carreira._encerrar_carreira("defeat", snap, motivo)
 		resumo = {"win": false, "fim": gs.fim.duplicate(true)}

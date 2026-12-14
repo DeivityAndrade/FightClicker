@@ -1,0 +1,336 @@
+{
+	"_sobre": "Fase 10d1 (Diretor de Arte): registro das peças do TORNEIO DO NÃO CONSTA para o UI/UX copiar no manifest (sprites.<chave>) DEPOIS da aprovação do dono. Gerado por tools/art/make_arte_fase10d1_pecas.gd. NÃO foi registrado no manifest.",
+	"sprites": {
+		"hangar_bench": {
+			"file": "res://assets/sprites/chave_mundial/hangar/hangar_bench.png",
+			"frame_size": [
+				72,
+				40
+			],
+			"frames": 6,
+			"pivot": [
+				36,
+				37
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o BANCO DO CÓRNER do urso (storyboard §2). Madeira pintada de verde velho e descascada (a madeira crua aparece nas lascas e nas quebras), pernas torneadas, pregos. Fica no córner da direita, dentro das cordas, ATRÁS do urso (z abaixo dele) e acima do chão do ringue. Pivô (36,37) = chão no meio do banco. Posição de amostra: pivô do banco em (478,318); o urso sentado fica com o pivô dele 32 px à ESQUERDA do pivô do banco (446,318), e o assento (15 px acima do chão) cai no traseiro do opp_sec_urso_bench_sit. Quadros: 0 inteiro (E1-E2), 1 quebra_a (E3, 0,2 s), 2 quebra_b (E3, 0,2 s; no mesmo quadro o urso troca para bench_wreck, 6 px mais baixo; o meio do V fica 9 px acima do chão), 3 destrocos (E4 em diante e a luta toda: fica no canto), 4 destrocos_2 e 5 destrocos_3 (opcional, a pilha da 2ª e da 3ª tentativa em diante). Parado: nada pisca na luta (U6).",
+			"frame_names": [
+				"inteiro",
+				"quebra_a",
+				"quebra_b",
+				"destrocos",
+				"destrocos_2",
+				"destrocos_3"
+			],
+			"pos_amostra": [
+				478,
+				318
+			],
+			"bear_pivot_dx": -32,
+			"seat_height": [
+				15,
+				15,
+				12,
+				9,
+				9,
+				9
+			]
+		},
+		"temple_obj_envelope_dawn": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_dawn.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora dawn. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_dawn (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"temple_obj_envelope_morning": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_morning.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora morning. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_morning (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"temple_obj_envelope_noon": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_noon.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora noon. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_noon (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"temple_obj_envelope_afternoon": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_afternoon.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora afternoon. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_afternoon (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"temple_obj_envelope_sunset": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_sunset.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora sunset. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_sunset (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"temple_obj_envelope_night": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_night.png",
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora night. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_night (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pos": [
+				14,
+				152
+			],
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			]
+		},
+		"sheet_cover_urso_alto": {
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_urso_alto.png",
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"pivot": [
+				95,
+				138
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o pano O LENÇOL no URSO ALTO (o G genérico não serve). Mesmo quadro e pivô das folhas do urso (176x144, pivô 95,138): desenhar com o pivô do pano NO pivô dele. Mesmos 6 quadros e as mesmas regras do sheet_cover_p/m/g (0 cai, 1 mexe_a, 2 mexe_b, 3 afunda, 4 levanta, 5 sombra). Topo do pano 122 px acima do pivô, largura 112 px. Storyboard §3.6: o pano cai sobre ele EM PÉ (este, quadro 0 cai e depois 1 mexe_a por 0,1 s) e no quadro seguinte troca para o sheet_cover_urso_baixo (a patada morreu debaixo do pano).",
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"body_height": 118
+		},
+		"sheet_cover_urso_baixo": {
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_urso_baixo.png",
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"pivot": [
+				95,
+				138
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: o pano O LENÇOL no URSO BAIXO (o G genérico não serve). Mesmo quadro e pivô das folhas do urso (176x144, pivô 95,138): desenhar com o pivô do pano NO pivô dele. Mesmos 6 quadros e as mesmas regras do sheet_cover_p/m/g (0 cai, 1 mexe_a, 2 mexe_b, 3 afunda, 4 levanta, 5 sombra). Topo do pano 70 px acima do pivô, largura 158 px. Toda cobertura do urso de 4 usa este (e é para onde o alto afunda depois de 0,1 s). A saída (4 levanta) é deste.",
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"body_height": 66
+		},
+		"fx_urso_paw_trail": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_paw_trail.png",
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"pivot": [
+				95,
+				138
+			],
+			"fps": 15.0,
+			"note": "Fase 10d1: o ARCO DA PATADA que fica no ar (storyboard §3.3). O arco do contato já vem desenhado no quadro patada_a do Artista (heavy 1); este é o rastro que continua: tocar 1 vez a 15 fps a partir do patada_b (T+0,1), por cima do urso e abaixo das cordas da frente. Pivô = o pivô do urso. Mesmo quando a patada erra (esquiva): o arco passa no vazio."
+		},
+		"fx_urso_claw": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_claw.png",
+			"frame_size": [
+				28,
+				20
+			],
+			"frames": 3,
+			"pivot": [
+				16,
+				10
+			],
+			"fps": 15.0,
+			"note": "Fase 10d1: os 3 RISCOS DO ARRANHÃO que ficam no ar (storyboard §3.4). O risco do contato já vem no arranha_b do Artista (jab 1); este é o resto que some: tocar 1 vez a 15 fps a partir do quadro 2 do jab, com o pivô no hit_point do jab. chao_arranha (ground_punch): flip_v e pivô no hit_point dele (riscos para cima). preso_arranha (clinch_scratch): igual ao jab."
+		},
+		"fx_urso_dust": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_dust.png",
+			"frame_size": [
+				32,
+				14
+			],
+			"frames": 4,
+			"pivot": [
+				16,
+				13
+			],
+			"fps": 12.0,
+			"note": "Fase 10d1: POEIRA das patas (storyboard D1 desce, E3 banco quebra, K.O.). 4 quadros a 12 fps, 1 vez. desce (heavy quadro 3): uma em cada pata da frente (pivô + hands[3].hand_front e hand_back, y no chão). Banco (quebra_b): uma em cada ponta do banco (pivô do banco ±18, 0). Sem contorno, como o fx_dust_fall."
+		},
+		"fx_open_glint": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_open_glint.png",
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 3,
+			"pivot": [
+				4,
+				4
+			],
+			"fps": 12.0,
+			"note": "Fase 10d1: o brilho do NÚMERO DOURADO (janela aberta, storyboard D3). 1 vez a 12 fps no canto de cima à direita do número (centro do número + (meia largura + 2, -5)), junto com a cor open. Ajuda o dourado a não se confundir com o amarelo normal."
+		},
+		"icon_urso_stand": {
+			"file": "res://assets/sprites/ui/icon_urso_stand.png",
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"pivot": [
+				8,
+				8
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: ícone 16x16 do aviso EM PÉ! (fight_urso_stand): a silhueta do urso de pé, boca aberta, patas para a frente. Vai à esquerda do texto, pelo caminho de sempre dos avisos."
+		},
+		"trophy_secret_perna": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna.png",
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"pivot": [
+				22,
+				29
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: troféu do urso (id do design urso_claw, nome em tela trophy_urso_name): a PERNA DE BANCO DOURADA, torneada, arrancada do banco (topo lascado com a madeira de verdade aparecendo e o prego espetado), deitada no pedestal de madeira com plaquinha. 44x30, pivô (22,29) como os outros troféus."
+		},
+		"trophy_secret_perna_rare": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna_rare.png",
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"pivot": [
+				22,
+				29
+			],
+			"fps": 0.0,
+			"note": "Fase 10d1: troféu RARO (desafio da Defensiva): a PERNA DE BANCO ASSINADA: a mesma perna com a PEGADA do urso carimbada e 3 riscos de garra, halo pontilhado dourado, brilhinhos e a plaquinha dourada. 44x30, pivô (22,29)."
+		},
+		"_cor_open": {
+			"nome": "open",
+			"fill": "y0",
+			"hex": "#e0a040",
+			"contorno": "ink (a fonte de contorno de sempre)",
+			"escala": "a normal (1x), não a de crítico",
+			"note": "Número dourado da janela aberta (D3). Atenção: o número NORMAL do jogo hoje é Y1 (f5d26b), não branco como diz o storyboard; por isso o dourado é Y0 (e0a040, mais quente e escuro) + o fx_open_glint + o pop de 2 px a mais. Os outros: crítico R3 2x, contra-ataque B3 2x, bloqueado G3, guarda G2, coberto WHITE."
+		}
+	}
+}

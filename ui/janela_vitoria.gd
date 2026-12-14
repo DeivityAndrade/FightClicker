@@ -21,6 +21,8 @@ func abrir_com(resumo: Dictionary, tocar_som: bool) -> void:
 		_montar_cinturao_regional(resumo, "national")  # 8b1: o campeão caiu: Cinturão Nacional (a mesma janela, com o cinturão e os textos nacionais)
 	elif bool(resumo.get("regional_belt", false)):
 		_montar_cinturao_regional(resumo)  # 8a1: o James caiu: Cinturão do Vale
+	elif bool(resumo.get("secret_won", false)):
+		_montar_secreto(resumo)  # 10d1: o urso caiu: o troféu (a PERNA DE BANCO)
 	elif cinturao:
 		_montar_cinturao(resumo)
 	else:
@@ -358,6 +360,42 @@ func _montar_cinturao_regional(r: Dictionary, liga: String = "regional") -> void
 	UiTema.alinhar_motivo(l1, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")
 	UiTema.alinhar_motivo(l2, "left", "aviso de 2 linhas ao lado do ícone, na caixa escura")
 	var b := botao_texto(Rect2(240, 298 + sp + d, 160, 28), UiTema.txt("victory_continue", "CONTINUAR"), UiTema.WHITE, "ui_button_normal", 1, "", true)
+	b.pressed.connect(func() -> void: continuar_pedido.emit())
+
+
+## 10d1: o urso do torneio secreto caiu. O troféu (PERNA DE BANCO DOURADA, ou ASSINADA com o desafio raro) em 2x, a frase da luta, o aviso do desafio
+## raro (só quando ele saiu agora), os ganhos de sempre e CONTINUAR. Tudo vem do resumo (`secret_*`).
+func _montar_secreto(r: Dictionary) -> void:
+	var tr: Dictionary = r.get("secret_trophy", {})
+	var sp := 14.0 if int(r.get("sponsor_money", 0)) > 0 and not GameState.patrocinio().is_empty() else 0.0
+	var linhas := _quebrar(str(r.get("secret_prize_line", "")).to_upper(), 300.0)
+	var mais := 10.0 * float(maxi(linhas.size() - 1, 0)) + (12.0 if bool(r.get("secret_rare_new", false)) else 0.0)
+	var altura := 294.0 + sp + mais  # o botão fica a 12 px da borda de baixo (como nas outras janelas de prêmio)
+	var oy := roundf((360.0 - altura) / 2.0) - 22.0
+	moldura("ui_window", Rect2(150, 22 + oy, 340, altura))
+	faixa_titulo("victory", Rect2(156, 28 + oy, 328, 22), str(r.get("secret_prize_title", "")).to_upper(), UiTema.Y1, 1)
+	var tro := AnimSprite.new()
+	tro.definir(str(tr.get("sprite", "trophy_urso")))
+	tro.position = Vector2(320, 128 + oy)  # o pivô fica no meio da base do troféu (22, 29)
+	tro.scale = Vector2(2, 2)
+	painel.add_child(tro)
+	UiTema.ignorar(tro, "troféu em 2x: posição do pivô (meio da base) no centro da janela")
+	UiTema.rotulo_centro(painel, UiTema.txt(str(tr.get("name", "")), str(tr.get("name", ""))).to_upper(), UiTema.Y1 if bool(tr.get("rare", false)) else UiTema.CREAM, 320.0, 136.0 + oy)
+	var yf := 150.0 + oy
+	for t in linhas:
+		UiTema.rotulo_centro(painel, str(t), UiTema.CREAM, 320.0, yf)
+		yf += 10.0
+	if bool(r.get("secret_rare_new", false)):
+		UiTema.rotulo_centro(painel, UiTema.txt("alley_challenge_cleared", "DESAFIO CUMPRIDO").to_upper(), UiTema.GR3, 320.0, yf + 2.0)
+	var d := mais + oy
+	var larg := _largura_ganhos(r, 1)
+	_linhas_ganhos(r, roundf(320.0 - larg / 2.0), 186.0 + d, 1, true)
+	_linha_patrocinio(r, 238.0 + d)
+	divisor(166, 238 + sp + d, 308)
+	linha_icone("icon_legacy", UiTema.txt("hud_legacy_run", "LEGADO EM JOGO"), UiTema.P2, 172, 245 + sp + d)
+	var v := UiTema.rotulo(painel, str(int(r.legacy_run)), UiTema.P2, 0, 245 + sp + d)
+	v.position.x = roundf(468.0 - UiTema.largura(v.text))
+	var b := botao_texto(Rect2(240, 276 + sp + d, 160, 28), UiTema.txt("victory_continue", "CONTINUAR"), UiTema.WHITE, "ui_button_normal", 1, "", true)
 	b.pressed.connect(func() -> void: continuar_pedido.emit())
 
 

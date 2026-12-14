@@ -36,6 +36,7 @@ signal avisos_clicado
 
 ## 8a2: clique no envelope PROPOSTA no chão: o Fluxo abre a janela do contrato.
 signal envelope_clicado
+signal convite_clicado  # 10d1: o envelope amarelado na mala do Osmar (torneio secreto)
 
 ## 7a2: clique no Osmar com o balão do convite aberto (o Garagem decide se vai).
 signal osmar_convite
@@ -149,6 +150,9 @@ var _capuz_sobre := false
 var _capuz_clicavel := false
 var _capuz_t := 0.0
 var _prox_brilho_envelope := 3.0
+var _urso_parc: AnimSprite  # 10d1: o urso treinando no canto do templo depois da 1ª vitória (só visual)
+var _urso_rect := Rect2()
+var _urso_ultimo := -10.0  # quando reagiu pela última vez (no máximo 1 reação a cada 1,5 s)
 var _patro_anterior := ""
 
 # 6d2: aparelho que não foi comprado é invisível (sem fita, silhueta nem cadeado): comprou = só a caixa; abriu = o aparelho.
@@ -655,6 +659,12 @@ func _clique_em(p: Vector2) -> void:
 			sfx.foco()
 			envelope_clicado.emit()
 		return
+	# 10d1: o envelope amarelado na alça da mala do Osmar abre o papel do torneio secreto.
+	if _convite_rect().has_point(p):
+		if caixa_liberada():
+			sfx.foco()
+			convite_clicado.emit()
+		return
 	# Ronda: o capuz no prego abre a Ronda (só com a sala livre: o GameState diz se está clicável).
 	if _capuz != null and _capuz.visible and _capuz_rect.has_point(p):
 		if bool(GameState.capuz_info().get("clickable", false)) and caixa_liberada():
@@ -739,6 +749,8 @@ func _juice_clique(p: Vector2, ganho: float, critico: bool, aparelho: String, at
 	else:
 		_mostrar_numero(p, ganho, critico, atributo, texto)
 	_tremer(2 if critico else 1, 0.16 if critico else 0.07)
+	if critico:
+		_urso_reage()
 	sfx.golpe(aparelho, critico)
 	if critico:
 		_piscar_luz(true)
@@ -2054,6 +2066,9 @@ func _montar_parede() -> void:
 	_envelope.visible = false
 	_envelope.z_index = -10
 	_mundo.add_child(_envelope)
+	_urso_parc = AnimSprite.new()
+	_urso_parc.visible = false
+	_mundo.add_child(_urso_parc)
 	# Ronda: o capuz no prego, na camada da parede.
 	_capuz = AnimSprite.new()
 	_capuz.visible = false
@@ -2459,6 +2474,42 @@ func _ao_patrocinio(estado: String) -> void:
 	sfx.compra()
 
 
+## 10d1: o urso no canto do templo (parado treinando em ciclo); só aparece depois de vencido, nunca no resto dos locais.
+func _atualizar_urso_parceiro() -> void:
+	if _urso_parc == null:
+		return
+	var inf: Dictionary = GameState.urso_no_templo() if GameState.no_templo() else {}
+	var spot: Array = UiTema.manifest().get("layout", {}).get(str(inf.get("spot", "")), [])
+	var ver := not inf.is_empty() and spot.size() == 2 and not _cena_ativa and not UiTema.sprite(str(inf.get("idle", ""))).is_empty()
+	_urso_parc.visible = ver
+	if not ver:
+		_urso_rect = Rect2()
+		return
+	_urso_parc.position = Vector2(float(spot[0]), float(spot[1]))
+	_urso_parc.z_index = int(spot[1])
+	if _urso_parc.nome_sprite != str(inf.idle):
+		_urso_parc.definir(str(inf.idle))
+		var fps := float(UiTema.sprite(str(inf.idle)).get("fps", 4.0))
+		_urso_parc.tocar([0, 1, 2, 3], fps, true)
+	_urso_rect = Rect2(float(spot[0]) - 36.0, float(spot[1]) - 62.0, 72.0, 62.0)
+
+
+## 10d1: o crítico do jogador faz o urso reagir (no máximo 1 vez a cada 1,5 s), depois volta a treinar.
+func _urso_reage() -> void:
+	if _urso_parc == null or not _urso_parc.visible:
+		return
+	var agora := Time.get_ticks_msec() / 1000.0
+	if agora - _urso_ultimo < 1.5:
+		return
+	_urso_ultimo = agora
+	var inf: Dictionary = GameState.urso_no_templo()
+	if inf.is_empty():
+		return
+	_urso_parc.definir(str(inf.react))
+	var fps := float(UiTema.sprite(str(inf.react)).get("fps", 5.0))
+	_urso_parc.tocar([0, 1, 1], fps, false, func() -> void: _atualizar_urso_parceiro())  # no fim volta ao treino
+
+
 ## 8a2: o envelope PROPOSTA no chão (mesmo ponto nos 3 locais) enquanto o patrocínio está "offered" (a oferta não some ao fechar a janela).
 func _atualizar_envelope() -> void:
 	if _envelope == null:
@@ -2568,6 +2619,7 @@ func _atualizar_parede() -> void:
 	_atualizar_clipvale()
 	_atualizar_assinado()
 	_atualizar_envelope()
+	_atualizar_urso_parceiro()
 	_atualizar_mural()
 	_atualizar_recorte()
 	_atualizar_quadro()
@@ -2675,9 +2727,21 @@ func _texto_parede(p: Vector2) -> String:
 
 
 ## 9c1: hover dos objetos do Osmar no templo (só texto, sem clique). A área vem do manifest (hover_rect da folha do objeto).
+## 10d1: o retângulo do envelope na mala (vazio quando ele não está lá).
+func _convite_rect() -> Rect2:
+	if not GameState.no_templo() or not GameState.convite_secreto_visivel():
+		return Rect2()
+	var r: Array = UiTema.sprite("temple_obj_envelope_afternoon").get("hover_rect", [])
+	return Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3])) if r.size() == 4 else Rect2()
+
+
 func _texto_objeto_templo(p: Vector2) -> String:
 	if not GameState.no_templo():
 		return ""
+	if _convite_rect().has_point(p):
+		return str(GameState.convite_secreto().get("hover", ""))
+	if _urso_rect.has_point(p):
+		return str(GameState.urso_no_templo().get("hover", ""))
 	for o in GameState.objetos_do_templo():
 		var info: Dictionary = UiTema.sprite(str(o.sprite) + "_afternoon")
 		var r: Array = info.get("hover_rect", [])
@@ -2856,6 +2920,10 @@ class Numero extends RefCounted:
 		_principal.position = Vector2(-100, -7)
 		_extra.position = Vector2(-100, -7 - 15.0 - _alt)
 		_raiz.modulate.a = _alfa * (1.0 if p < 0.65 else 1.0 - (p - 0.65) / 0.35) * _sumir
+
+	## Destaque da janela aberta do urso (dourado): escala própria, entre o normal e o crítico. Chamar logo depois de iniciar().
+	func realcar(esc: float) -> void:
+		_principal.scale = Vector2(esc, esc)
 
 	## Some na hora (usado pela regra de números do UiTema quando há normais demais).
 	func encerrar() -> void:

@@ -60,7 +60,7 @@ Regras das três:
 | Tempo | O que acontece | Som |
 |---|---|---|
 | 0,0–1,2 | Luz apaga. Uma linha vermelha varre a arena. Ele **cai do alto** em pé (tremida de 2 px). Faixa de apresentação. | queda metálica; locutor em blip |
-| 1,2–2,4 | Ergue os braços para a pose imponente. O braço direito **trava no meio do caminho**. | servo subindo e engasgando |
+| 1,2–2,4 | Ergue os braços para a pose imponente. O braço **esquerdo** (o de prensa) **trava no meio do caminho**. | servo subindo e engasgando |
 | 2,4–3,4 | Ele olha o braço e **bate três vezes no próprio cotovelo**, cada vez mais forte. O braço destrava e sobe de uma vez. (Três, e irregulares: os dois toques ritmados são só do 1º lutador.) | 3 batidas de lata; "plim" |
 | 3,4–4,0 | Guarda. Sino. | `bell_start` |
 

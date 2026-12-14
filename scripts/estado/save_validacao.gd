@@ -278,6 +278,10 @@ func _validar_luta(v: Variant) -> Dictionary:
 	var coerente: bool = (fim == "damage" and ko_ok) or (fim == "points" and not ko_ok) 		or (fim == "knockout" and ko_ok and ganhou and tipo_arte == "fast_hands") 		or (fim == "submission" and ko_ok and ganhou and tipo_arte == "submission") 		or (fim == "spin_kick" and ko_ok and ganhou and tipo_arte == "shin") 		or (fim == "counter_ko" and ko_ok and ganhou and tipo_arte == "counter_punch") 		or (fim == "ground_stop" and ko_ok and ganhou and tipo_arte == "top_control") 		or (fim == "knee_ko" and ko_ok and ganhou and tipo_arte == "thai_clinch") 		or (fim == "sheet_ko" and ko_ok and ganhou and tipo_arte == "sheet")
 	if coerente and tipo_arte != "":  # sem arte o jogo nunca grava `finish`
 		luta_ok.result["finish"] = fim
+	var urso_r = r.get("bear", null)  # 10d1: só contra o urso (opcional): patadas que acertaram, patadas, golpes na janela
+	if urso_r is Dictionary and gs._secreto.e_urso(opp):
+		luta_ok.result["bear"] = {"paw_hits": gs._inteiro_valido(urso_r.get("paw_hits", 0), 1000.0), "paws": gs._inteiro_valido(urso_r.get("paws", 0), 1000.0),
+			"open_hits": gs._inteiro_valido(urso_r.get("open_hits", 0), 1000.0)}
 	if com_b:
 		luta_ok["plan_b"] = true
 	# Motivo calculado em lutar(); ausente (save antigo) = calculado sob demanda.
@@ -302,6 +306,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._liga.validar_permanente(p, r)  # 8a1: cinturoes regionais (opcionais)
 	gs._centro.validar_permanente(p, r)  # 8a2: center_reached (só entra quando verdadeiro)
 	gs._complexo.validar_permanente(p, r)  # 8b2: elite_reached / elite_campaign (só entram quando verdadeiros)
+	gs._secreto.validar_permanente(p, r)  # 10d1: permanent.secret (a ficha do urso; precisa de world_belts, já validado)
 	gs._templo.validar_permanente(p, r)  # 9c1: temple_reached / temple_campaign (precisa de world_belts, já validado)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)

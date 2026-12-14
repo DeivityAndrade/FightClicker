@@ -62,6 +62,26 @@ func montar(d: Dictionary) -> void:
 	var y_dica := y + 4.0
 	if not dica_linhas.is_empty():
 		y += 4.0 + float(dica_linhas.size()) * PASSO
+	# 10d1: o urso do torneio secreto: a linha da luta e o DESAFIO RARO (texto, chance na tática escolhida e a dica)
+	var linha_luta: Array[String] = []
+	if bool(d.get("secret", false)):
+		linha_luta = _quebrar(str(d.get("fight_line", "")).to_upper(), INTERIOR)
+	var y_luta := y + 4.0
+	if not linha_luta.is_empty():
+		y += 4.0 + float(linha_luta.size()) * PASSO
+	var desafio: Dictionary = d.get("bear_challenge", {}) if bool(d.get("secret", false)) else {}
+	var des_linhas: Array[String] = []
+	var tip_linhas: Array[String] = []
+	var y_des := y + 5.0
+	var y_tip := y_des
+	if not desafio.is_empty():
+		des_linhas = _quebrar(str(desafio.get("text", "")).to_upper(), INTERIOR)
+		des_linhas.append(UiTema.txt("challenge_chance_line", "CHANCE DO DESAFIO: {n}%", {"n": int(desafio.get("percent", 0))}).to_upper())
+		tip_linhas = _quebrar(str(desafio.get("tip", "")).to_upper(), INTERIOR)
+		y += 5.0 + float(des_linhas.size()) * PASSO
+		y_tip = y + 2.0
+		if not tip_linhas.is_empty():
+			y += 2.0 + float(tip_linhas.size()) * PASSO
 	y += 7.0  # 5 de margem + 2 da sombra do c_cartao
 	_altura = y
 	size = Vector2(LARG, _altura)
@@ -96,6 +116,12 @@ func montar(d: Dictionary) -> void:
 	if not dica_linhas.is_empty():
 		var dica_rotulo := _texto(dica_linhas, UiTema.GR3, y_dica)
 		dica_rotulo.name = "LinhaDicaBento"
+	if not linha_luta.is_empty():
+		_texto(linha_luta, UiTema.Y1, y_luta).name = "LinhaLutaUrso"
+	if not des_linhas.is_empty():
+		_texto(des_linhas, UiTema.GR3 if bool(desafio.get("done_before", false)) else UiTema.WHITE, y_des).name = "LinhaDesafioUrso"
+	if not tip_linhas.is_empty():
+		_texto(tip_linhas, UiTema.G3, y_tip).name = "LinhaDicaUrso"
 
 
 func _tem_plano_b() -> bool:

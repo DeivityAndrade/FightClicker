@@ -1253,7 +1253,11 @@
 			"scale": 1.5,
 			"when": "GameState.capuz_visivel() != '' (so com a chave mundial aberta e algo a fazer)",
 			"_nota": "Fase 10a (QA): capuz no TEMPLO, so para a chave mundial. Pilar de pedra da direita do portal, abaixo do recorte azul. Escala 1,5 para ler bem."
-		}
+		},
+		"temple_bear_partner_spot": [
+			172,
+			326
+		]
 	},
 	"by_data_id": {
 		"first_fighter": {
@@ -7070,9 +7074,19 @@
 			"cover_top": {
 				"p": 77,
 				"m": 95,
-				"g": 119
+				"g": 119,
+				"alto": 122,
+				"baixo": 70
 			},
-			"note": "Fase 10c2: O LENCOL na luta (ui/luta_pano.gd). 3 pontinhos de 7x7 (passo 9) depois do icone 9x9, ao lado da SUA vida; o pano em 3 tamanhos (escolhido pela altura da guarda do adversario, black_cat_art.sheet_view.size_by_height); cover_top = altura do topo do pano acima do pivo."
+			"note": "Fase 10c2: O LENCOL na luta (ui/luta_pano.gd). 3 pontinhos de 7x7 (passo 9) depois do icone 9x9, ao lado da SUA vida; o pano em 3 tamanhos (escolhido pela altura da guarda do adversario, black_cat_art.sheet_view.size_by_height); cover_top = altura do topo do pano acima do pivo.",
+			"cover_half": {
+				"alto": 56,
+				"baixo": 79
+			},
+			"cover_urso": {
+				"alto": "sheet_cover_urso_alto",
+				"baixo": "sheet_cover_urso_baixo"
+			}
 		},
 		"gato_preto": {
 			"icon": "art_gato_preto",
@@ -7082,6 +7096,85 @@
 			"passive_icon_9": "passive_sheet_9",
 			"passive_icon_locked": "passive_sheet_locked",
 			"note": "Fase 10c2: a 3a escolha de 2a arte (so plano B). O capuz no prego ocupa o lugar do busto do mentor (BustoMentor, mentor_kind black_cat)."
+		},
+		"opp_sec_urso": {
+			"_nota": "Fase 10d1: ARMANDO PARDO, o urso do torneio secreto (quadro 176x144, pivo 95,138; de 4 = 66 px, em pe = 118 px). Poses do storyboard em tools/art/fase10d_urso_sprites.json (storyboard_poses). fight_dx 14: o pivo de luta dele fica em x 360 (a patada alcanca o discipulo em 296). A tela (ui/luta_urso.gd) escolhe as poses pelos eventos do motor (bear.*).",
+			"actions": {
+				"arm": "opp_sec_urso_arm",
+				"bench_rise": "opp_sec_urso_bench_rise",
+				"bench_sit": "opp_sec_urso_bench_sit",
+				"bench_wreck": "opp_sec_urso_bench_wreck",
+				"block": "opp_sec_urso_hit",
+				"clinch_scratch": "opp_sec_urso_clinch_scratch",
+				"close": "opp_sec_urso_close",
+				"dodge": "opp_sec_urso_dodge",
+				"entrance": "opp_sec_urso_walk",
+				"fall": "opp_sec_urso_fall",
+				"fall_stand": "opp_sec_urso_fall_stand",
+				"ground_bottom_idle": "opp_sec_urso_ground_bottom_idle",
+				"ground_hit": "opp_sec_urso_ground_hit",
+				"ground_punch": "opp_sec_urso_ground_punch",
+				"heavy": "opp_sec_urso_heavy",
+				"held_clinch": "opp_sec_urso_held_clinch",
+				"hit": "opp_sec_urso_hit",
+				"hit_clinch": "opp_sec_urso_hit_clinch",
+				"hit_stand": "opp_sec_urso_hit_stand",
+				"idle": "opp_sec_urso_idle",
+				"jab": "opp_sec_urso_jab",
+				"ko": "opp_sec_urso_ko",
+				"ko_stand": "opp_sec_urso_ko_stand",
+				"open": "opp_sec_urso_open",
+				"signature": "opp_sec_urso_hit",
+				"stand": "opp_sec_urso_stand",
+				"stand_up": "opp_sec_urso_stand_up",
+				"tap_out": "opp_sec_urso_tap_out",
+				"tired": "opp_sec_urso_tired",
+				"victory": "opp_sec_urso_victory",
+				"walk": "opp_sec_urso_walk"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "Armando Pardo",
+			"portrait": "portrait_opp_sec_urso",
+			"portrait_silhouette": "portrait_opp_sec_urso_silhouette",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.0,
+			"fight_dx": 14
+		},
+		"urso_hud": {
+			"_nota": "Fase 10d1 (ui/luta_urso.gd): o que a tela da luta do urso le. open_color = a cor Y0 do numero dourado da janela aberta (mais quente e escura que o Y1 normal; storyboard U4/D3); glint = o brilho 1 vez; stand_icon = o icone 16x16 do aviso EM PE!; bench = o banco do corner (6 quadros: inteiro, quebra_a, quebra_b, destrocos, destrocos_2, destrocos_3).",
+			"open_color": "Y0",
+			"glint": "fx_open_glint",
+			"stand_icon": "icon_urso_stand",
+			"bench": "hangar_bench",
+			"bench_pos": [
+				478,
+				318
+			],
+			"bench_bear_dx": -32,
+			"paw_trail": "fx_urso_paw_trail",
+			"claw": "fx_urso_claw",
+			"dust": "fx_urso_dust",
+			"breath": "fx_urso_breath",
+			"stand_head": [
+				-21,
+				-106
+			],
+			"cover": {
+				"alto": "sheet_cover_urso_alto",
+				"baixo": "sheet_cover_urso_baixo"
+			},
+			"envelope": {
+				"hour_prefix": "temple_obj_envelope_",
+				"glint_frame": 1
+			},
+			"trophy": "trophy_urso",
+			"trophy_rare": "trophy_urso_rare"
 		}
 	},
 	"palette_swap_glove": {
@@ -247961,6 +248054,2455 @@
 				3
 			],
 			"step_px": 9
+		},
+		"opp_sec_urso_idle": {
+			"action": "idle",
+			"body_height_px": [
+				66,
+				67,
+				67
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_idle.png",
+			"fps": 3,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-48,
+					-32
+				],
+				[
+					-48,
+					-33
+				],
+				[
+					-49,
+					-33
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). de4 (a guarda): respira com o lombo, a cabeça balança 1 px; as patas plantadas. Corpo largo e baixo (66 px).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_walk": {
+			"action": "walk",
+			"body_height_px": [
+				66,
+				67,
+				66,
+				67
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_walk.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-36,
+						-3
+					],
+					"hand_back": [
+						-4,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-3
+					],
+					"hand_back": [
+						-9,
+						-6
+					]
+				},
+				{
+					"hand_front": [
+						-26,
+						-3
+					],
+					"hand_back": [
+						-14,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-6
+					],
+					"hand_back": [
+						-9,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-48,
+					-32
+				],
+				[
+					-48,
+					-33
+				],
+				[
+					-48,
+					-32
+				],
+				[
+					-48,
+					-33
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). anda_de4: passo de urso (lateral: as duas patas do mesmo lado quase juntas), o lombo sobe 1 px na passagem. Anda para a esquerda; quem move o sprite é a tela.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_stand_up": {
+			"action": "stand_up",
+			"body_height_px": [
+				80
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_stand_up.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-20
+					],
+					"hand_back": [
+						-24,
+						-18
+					]
+				}
+			],
+			"head_at": [
+				[
+					-39,
+					-65
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). levanta (S1, 0,15 s): meio corpo, as patas da frente saindo do chão, já urrando. Depois 'stand'.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_stand": {
+			"action": "stand",
+			"body_height_px": [
+				118,
+				118
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_stand.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-70
+					],
+					"hand_back": [
+						-23,
+						-65
+					]
+				}
+			],
+			"head_at": [
+				[
+					-21,
+					-106
+				],
+				[
+					-21,
+					-106
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). em_pe (S2, 118 px): de pé, boca aberta, patas da frente meio abertas; o peito enche e esvazia (a cabeça NÃO muda de altura: o EM PÉ! tem y fixo).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_arm": {
+			"action": "arm",
+			"body_height_px": [
+				132
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_arm.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-9,
+						-119
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				}
+			],
+			"head_at": [
+				[
+					-21,
+					-106
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). arma (S4, 0,15 s antes da patada): a pata de perto vai para trás e para cima, o corpo pende para trás. A cabeça na altura do em_pe.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_heavy": {
+			"action": "heavy",
+			"body_height_px": [
+				132,
+				100,
+				73,
+				64
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_heavy.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-9,
+						-119
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-53,
+						-52
+					],
+					"hand_back": [
+						-24,
+						-30
+					]
+				},
+				{
+					"hand_front": [
+						-53,
+						-12
+					],
+					"hand_back": [
+						-24,
+						-8
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-21,
+					-106
+				],
+				[
+					-35,
+					-88
+				],
+				[
+					-43,
+					-48
+				],
+				[
+					-48,
+					-33
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-53,
+				-52
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). PATADA: arma (0), patada_a = CONTATO no alto (1, a v2, 100 px, com o arco), patada_b o peso continua (2), desce: as patas batem no chão com poeira (3). Depois 'open' por 1,0 s. O 'stand' + 'arm' antes somam o stand_s de 1,0 s.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_open": {
+			"action": "open",
+			"body_height_px": [
+				64,
+				63
+			],
+			"breath_at": [
+				[
+					-67,
+					-12
+				],
+				[
+					-67,
+					-11
+				]
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_open.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-31,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-51,
+					-16
+				],
+				[
+					-51,
+					-15
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). ABERTO (D2, a janela de 1,0 s): de 4, a cabeça ABAIXO da linha do ombro (a única pose de 4 assim), pálpebra caída, boca aberta, língua de fora; ofega. O bafo é o fx_urso_breath, na boca (breath_at).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_close": {
+			"action": "close",
+			"body_height_px": [
+				64
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_close.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-49,
+					-27
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). fecha (D4, 0,1 s): a cabeça sobe de volta para a guarda; depois 'idle'.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_tired": {
+			"action": "tired",
+			"body_height_px": [
+				64,
+				63
+			],
+			"breath_at": [
+				[
+					-67,
+					-12
+				],
+				[
+					-67,
+					-11
+				]
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_tired.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-31,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-51,
+					-16
+				],
+				[
+					-51,
+					-15
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Cansado / vitória do jogador por pontos: o mesmo corpo do 'open' (de 4, ofegando).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_jab": {
+			"action": "jab",
+			"body_height_px": [
+				64,
+				66,
+				66
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_jab.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-29,
+						-12
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-64,
+						-31
+					],
+					"hand_back": [
+						-20,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-49,
+					-31
+				],
+				[
+					-47,
+					-54
+				],
+				[
+					-48,
+					-32
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-66,
+				-33
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). ARRANHÃO: arranha_a (0): a cabeça baixa e o ombro avança, a pata recolhe; arranha_b (1) = CONTATO, a pata varre baixo com os 3 riscos e as linhas de velocidade (a v2, 66 px); volta ao de4 (2). Sempre de 4.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_hit": {
+			"action": "hit",
+			"body_height_px": [
+				67,
+				67,
+				66
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_hit.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-44,
+					-37
+				],
+				[
+					-44,
+					-37
+				],
+				[
+					-48,
+					-32
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). dano_de4: a cabeça recua e sobe, o ombro arrepia, o corpo recua sem tirar as patas; volta. (Na janela aberta, segurar o quadro 0 um quadro a mais.)",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_hit_stand": {
+			"action": "hit_stand",
+			"body_height_px": [
+				118,
+				118
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_hit_stand.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-34,
+						-73
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				}
+			],
+			"head_at": [
+				[
+					-19,
+					-107
+				],
+				[
+					-21,
+					-106
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). dano_em_pe: leva o golpe DE PÉ, balança para trás e CONTINUA DE PÉ (acertar não cancela a patada). A cabeça na mesma altura.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_dodge": {
+			"action": "dodge",
+			"body_height_px": [
+				66,
+				66,
+				66
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_dodge.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-23,
+						-3
+					],
+					"hand_back": [
+						-1,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-27,
+						-3
+					],
+					"hand_back": [
+						-5,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-37,
+					-29
+				],
+				[
+					-43,
+					-31
+				],
+				[
+					-48,
+					-32
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). esquiva_de4 (0): o corpo inteiro recua de 4 e a cabeça baixa; volta. Nunca levanta para esquivar.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"body_height_px": [
+				61,
+				61
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_ground_bottom_idle.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-32,
+						-46
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-33,
+						-48
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). chao: de costas, as 4 patas no ar, a cabeça na lona rosnando; as patas mexem devagar. Nunca em pé.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_fall": {
+			"action": "fall",
+			"body_height_px": [
+				67,
+				66,
+				61
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_fall.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"ground_frame": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-39
+					],
+					"hand_back": [
+						-26,
+						-37
+					]
+				},
+				{
+					"hand_front": [
+						-32,
+						-46
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-44,
+					-37
+				],
+				[
+					-42,
+					-19
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Derrubado (Por cima / Finalização): o tranco (0), rola de costas e bate com poeira (1), de costas (2 = chao).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_fall_stand": {
+			"action": "fall_stand",
+			"body_height_px": [
+				107,
+				66,
+				61
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_fall_stand.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"ground_frame": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-39
+					],
+					"hand_back": [
+						-26,
+						-37
+					]
+				},
+				{
+					"hand_front": [
+						-32,
+						-46
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-12,
+					-96
+				],
+				[
+					-42,
+					-19
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Derrubado NO MEIO DO AVISO (em pé -> chao): tomba para trás (0), bate de costas (1), chao (2). As patas que armavam caem junto.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_ground_hit": {
+			"action": "ground_hit",
+			"body_height_px": [
+				61,
+				61,
+				61
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_ground_hit.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-29,
+						-43
+					],
+					"hand_back": [
+						-17,
+						-41
+					]
+				},
+				{
+					"hand_front": [
+						-29,
+						-43
+					],
+					"hand_back": [
+						-17,
+						-41
+					]
+				},
+				{
+					"hand_front": [
+						-32,
+						-46
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-40,
+					-12
+				],
+				[
+					-40,
+					-12
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Leva golpe no chão: a cabeça bate na lona, as patas da frente encolhem; volta.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_ground_punch": {
+			"action": "ground_punch",
+			"body_height_px": [
+				61,
+				59,
+				61
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_ground_punch.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-33,
+						-48
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-47,
+						-43
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-32,
+						-46
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-50,
+				-44
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). chao_arranha: de costas, varre a pata de perto para cima com os riscos de garra para cima (1 = contato); volta.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_tap_out": {
+			"action": "tap_out",
+			"body_height_px": [
+				59,
+				59,
+				59,
+				59,
+				59,
+				59
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_front": [
+						-42,
+						-28
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-47,
+						-4
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-42,
+						-28
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-47,
+						-4
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-42,
+						-28
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_front": [
+						-47,
+						-4
+					],
+					"hand_back": [
+						-20,
+						-44
+					]
+				}
+			],
+			"head_at": [
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				],
+				[
+					-42,
+					-14
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Desiste (Finalização): de costas, bate a pata na lona três vezes.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_held_clinch": {
+			"action": "held_clinch",
+			"body_height_px": [
+				62,
+				61,
+				62,
+				63,
+				61,
+				62
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_held_clinch.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-54,
+					-20
+				],
+				[
+					-54,
+					-19
+				],
+				[
+					-54,
+					-20
+				],
+				[
+					-54,
+					-21
+				],
+				[
+					-54,
+					-19
+				],
+				[
+					-54,
+					-20
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). preso: de 4, a cabeça baixa e para a frente (presa debaixo do braço do lutador), o lombo empurrado para baixo; se debate 1 px. Nunca em pé.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_hit_clinch": {
+			"action": "hit_clinch",
+			"body_height_px": [
+				60,
+				60,
+				62
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_hit_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-54,
+					-18
+				],
+				[
+					-54,
+					-18
+				],
+				[
+					-54,
+					-20
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Leva golpe preso: o corpo afunda e recua 2 px; volta ao preso.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_clinch_scratch": {
+			"action": "clinch_scratch",
+			"body_height_px": [
+				62,
+				62,
+				62
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_clinch_scratch.png",
+			"fps": 12,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-55,
+						-9
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-3
+					],
+					"hand_back": [
+						-19,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-54,
+					-20
+				],
+				[
+					-54,
+					-20
+				],
+				[
+					-54,
+					-20
+				]
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-58,
+				-12
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). preso_arranha: preso, uma pata varre a perna do lutador (1 = contato, baixo); volta.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_ko": {
+			"action": "ko",
+			"body_height_px": [
+				67,
+				60,
+				38,
+				32,
+				32
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_ko.png",
+			"fps": 8,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 5,
+			"ground_frame": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-36,
+						-4
+					],
+					"hand_back": [
+						-14,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-51,
+						-9
+					],
+					"hand_back": [
+						-40,
+						-11
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-3
+					],
+					"hand_back": [
+						-38,
+						-5
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-3
+					],
+					"hand_back": [
+						-38,
+						-5
+					]
+				}
+			],
+			"head_at": [
+				[
+					-44,
+					-37
+				],
+				[
+					-48,
+					-22
+				],
+				[
+					-44,
+					-19
+				],
+				[
+					-42,
+					-13
+				],
+				[
+					-42,
+					-13
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). K.O. de 4: o golpe (0), as patas da frente cedem (1), tomba de lado (2), bate com poeira (3), ko_chao deitado de olho fechado e língua de fora (4).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_ko_stand": {
+			"action": "ko_stand",
+			"body_height_px": [
+				118,
+				117,
+				71,
+				32,
+				32
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_ko_stand.png",
+			"fps": 6,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 5,
+			"ground_frame": 3,
+			"hands": [
+				{
+					"hand_front": [
+						-34,
+						-73
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-85
+					],
+					"hand_back": [
+						-13,
+						-78
+					]
+				},
+				{
+					"hand_front": [
+						-26,
+						-56
+					],
+					"hand_back": [
+						-14,
+						-54
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-3
+					],
+					"hand_back": [
+						-38,
+						-5
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-3
+					],
+					"hand_back": [
+						-38,
+						-5
+					]
+				}
+			],
+			"head_at": [
+				[
+					-19,
+					-107
+				],
+				[
+					-12,
+					-104
+				],
+				[
+					-36,
+					-24
+				],
+				[
+					-42,
+					-13
+				],
+				[
+					-42,
+					-13
+				]
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). K.O. EM PÉ (no meio do aviso): balança (0), cai para trás alto e lento com as patas para o alto (1-2), bate (3), ko_chao (4). A patada não sai.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_victory": {
+			"action": "victory",
+			"body_height_px": [
+				118,
+				130,
+				118,
+				118
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_victory.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						16,
+						-119
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-71
+					],
+					"hand_back": [
+						-23,
+						-66
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-70
+					],
+					"hand_back": [
+						-23,
+						-65
+					]
+				}
+			],
+			"head_at": [
+				[
+					-21,
+					-106
+				],
+				[
+					-21,
+					-106
+				],
+				[
+					-21,
+					-106
+				],
+				[
+					-21,
+					-106
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). Ele vence: em pé urrando, ergue uma pata. (A derrota do storyboard §5 usa o walk de volta ao banco e o bench_wreck.)",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_bench_sit": {
+			"action": "bench_sit",
+			"body_height_px": [
+				101
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_bench_sit.png",
+			"fps": 1,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_front": [
+						-14,
+						-33
+					],
+					"hand_back": [
+						-4,
+						-33
+					]
+				}
+			],
+			"head_at": [
+				[
+					-14,
+					-88
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). sentado_banco (E2): nas ancas sobre o banco (o banco é do Diretor de Arte), largo e baixo, as patas da frente nos joelhos. O traseiro fica em y=123 do quadro (15 px acima do chão): o assento do banco do Diretor de Arte vai aí.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_bench_wreck": {
+			"action": "bench_wreck",
+			"body_height_px": [
+				95,
+				95,
+				95,
+				95
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_bench_wreck.png",
+			"fps": 4,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_front": [
+						-14,
+						-27
+					],
+					"hand_back": [
+						-4,
+						-27
+					]
+				},
+				{
+					"hand_front": [
+						-14,
+						-27
+					],
+					"hand_back": [
+						-4,
+						-27
+					]
+				},
+				{
+					"hand_front": [
+						-14,
+						-27
+					],
+					"hand_back": [
+						-4,
+						-27
+					]
+				},
+				{
+					"hand_front": [
+						-14,
+						-27
+					],
+					"hand_back": [
+						-4,
+						-27
+					]
+				}
+			],
+			"head_at": [
+				[
+					-14,
+					-82
+				],
+				[
+					-14,
+					-82
+				],
+				[
+					-14,
+					-82
+				],
+				[
+					-14,
+					-82
+				]
+			],
+			"loop": true,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). sentado_destrocos (E3-E4): o MESMO sentado 6 px mais baixo (o banco quebrou), sem expressão; 1 piscada (quadro 2).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"opp_sec_urso_bench_rise": {
+			"action": "bench_rise",
+			"body_height_px": [
+				80,
+				66
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_urso/opp_sec_urso_bench_rise.png",
+			"fps": 10,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-38,
+						-20
+					],
+					"hand_back": [
+						-24,
+						-18
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-3
+					],
+					"hand_back": [
+						-8,
+						-3
+					]
+				}
+			],
+			"head_at": [
+				[
+					-39,
+					-65
+				],
+				[
+					-48,
+					-32
+				]
+			],
+			"loop": false,
+			"note": "ARMANDO PARDO (urso-pardo de verdade, sem roupa; brinco amarelo de inscrito na orelha, fita velha no punho da frente). levanta_dos_destrocos (no LUTEM!, 0,2 s): sai dos destroços inclinando para a frente (0) e cai em de4 (1).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"portrait_opp_sec_urso": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_urso.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Retrato 32x32 (recorte do próprio sprite de luta, a cabeça da guarda), virado para a DIREITA (no HUD o adversário usa flip_h)."
+		},
+		"portrait_opp_sec_urso_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_urso_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Silhueta do Dossiê/cartão antes de vencer: o retrato pintado de escuro com o contorno e UMA pista: o BRINCO AMARELO de inscrito na orelha."
+		},
+		"bear_partner_idle": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/temple/bear_partner_idle.png",
+			"fps": 4,
+			"frame_size": [
+				112,
+				96
+			],
+			"frames": 4,
+			"loop": true,
+			"note": "Urso no templo (só enfeite, design §7, storyboard §6.2 tronco): sentado nas ancas, EMPURRA um tronco velho em pé (o tronco tomba para longe e volta), em loop, 4 quadros a 4 fps. Baque de madeira no quadro 2. Tamanho das pessoas das salas (~66 px). Pivô (56,92) = no chão, sob o traseiro. Sem variação por hora do dia (o UI/UX decide se escurece à noite como as pessoas).",
+			"pivot": [
+				56,
+				92
+			]
+		},
+		"bear_partner_react": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/temple/bear_partner_react.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				96
+			],
+			"frames": 2,
+			"loop": false,
+			"note": "Reação ao crítico do clique (storyboard §6.2 reage, 2 quadros, 0,4 s): vira a cabeça para o outro lado (para o saco, se o canto dele for à direita do saco) e volta ao bear_partner_idle. No máximo 1 vez a cada 1,5 s.",
+			"pivot": [
+				56,
+				92
+			]
+		},
+		"hangar_bench": {
+			"bear_pivot_dx": -32,
+			"file": "res://assets/sprites/chave_mundial/hangar/hangar_bench.png",
+			"fps": 0,
+			"frame_names": [
+				"inteiro",
+				"quebra_a",
+				"quebra_b",
+				"destrocos",
+				"destrocos_2",
+				"destrocos_3"
+			],
+			"frame_size": [
+				72,
+				40
+			],
+			"frames": 6,
+			"note": "Fase 10d1: o BANCO DO CÓRNER do urso (storyboard §2). Madeira pintada de verde velho e descascada (a madeira crua aparece nas lascas e nas quebras), pernas torneadas, pregos. Fica no córner da direita, dentro das cordas, ATRÁS do urso (z abaixo dele) e acima do chão do ringue. Pivô (36,37) = chão no meio do banco. Posição de amostra: pivô do banco em (478,318); o urso sentado fica com o pivô dele 32 px à ESQUERDA do pivô do banco (446,318), e o assento (15 px acima do chão) cai no traseiro do opp_sec_urso_bench_sit. Quadros: 0 inteiro (E1-E2), 1 quebra_a (E3, 0,2 s), 2 quebra_b (E3, 0,2 s; no mesmo quadro o urso troca para bench_wreck, 6 px mais baixo; o meio do V fica 9 px acima do chão), 3 destrocos (E4 em diante e a luta toda: fica no canto), 4 destrocos_2 e 5 destrocos_3 (opcional, a pilha da 2ª e da 3ª tentativa em diante). Parado: nada pisca na luta (U6).",
+			"pivot": [
+				36,
+				37
+			],
+			"pos_amostra": [
+				478,
+				318
+			],
+			"seat_height": [
+				15,
+				15,
+				12,
+				9,
+				9,
+				9
+			]
+		},
+		"temple_obj_envelope_dawn": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_dawn.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora dawn. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_dawn (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"temple_obj_envelope_morning": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_morning.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora morning. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_morning (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"temple_obj_envelope_noon": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_noon.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora noon. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_noon (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"temple_obj_envelope_afternoon": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_afternoon.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora afternoon. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_afternoon (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"temple_obj_envelope_sunset": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_sunset.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora sunset. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_sunset (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"temple_obj_envelope_night": {
+			"file": "res://assets/sprites/temple/temple_obj_envelope_night.png",
+			"fps": 0,
+			"frame_size": [
+				13,
+				10
+			],
+			"frames": 2,
+			"hover_rect": [
+				7,
+				152,
+				26,
+				25
+			],
+			"note": "Fase 10d1: o ENVELOPE AMARELADO enfiado na alça da mala do Osmar (storyboard §1), hora night. Desenhar em pos (canto de cima à esquerda), por cima do temple_obj_suitcase_night (a alça da mala já vem desenhada por cima do envelope, com a luz da hora). Quadro 0 = quieto; quadro 1 = o brilho de 1 px no canto do selo (V2: mostrar o 1 por 0,15 s aos 0,30 s e aos 0,80 s, só na 1ª vez da linhagem). Some depois da vitória sobre o urso (D2). Hover/clique: retângulo do quadro + o da mala.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				14,
+				152
+			]
+		},
+		"sheet_cover_urso_alto": {
+			"body_height": 118,
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_urso_alto.png",
+			"fps": 0,
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"note": "Fase 10d1: o pano O LENÇOL no URSO ALTO (o G genérico não serve). Mesmo quadro e pivô das folhas do urso (176x144, pivô 95,138): desenhar com o pivô do pano NO pivô dele. Mesmos 6 quadros e as mesmas regras do sheet_cover_p/m/g (0 cai, 1 mexe_a, 2 mexe_b, 3 afunda, 4 levanta, 5 sombra). Topo do pano 122 px acima do pivô, largura 112 px. Storyboard §3.6: o pano cai sobre ele EM PÉ (este, quadro 0 cai e depois 1 mexe_a por 0,1 s) e no quadro seguinte troca para o sheet_cover_urso_baixo (a patada morreu debaixo do pano).",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"sheet_cover_urso_baixo": {
+			"body_height": 66,
+			"file": "res://assets/sprites/chave_mundial/pano/sheet_cover_urso_baixo.png",
+			"fps": 0,
+			"frame_names": [
+				"cai",
+				"mexe_a",
+				"mexe_b",
+				"afunda",
+				"levanta",
+				"sombra"
+			],
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 6,
+			"note": "Fase 10d1: o pano O LENÇOL no URSO BAIXO (o G genérico não serve). Mesmo quadro e pivô das folhas do urso (176x144, pivô 95,138): desenhar com o pivô do pano NO pivô dele. Mesmos 6 quadros e as mesmas regras do sheet_cover_p/m/g (0 cai, 1 mexe_a, 2 mexe_b, 3 afunda, 4 levanta, 5 sombra). Topo do pano 70 px acima do pivô, largura 158 px. Toda cobertura do urso de 4 usa este (e é para onde o alto afunda depois de 0,1 s). A saída (4 levanta) é deste.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"fx_urso_paw_trail": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_paw_trail.png",
+			"fps": 15,
+			"frame_size": [
+				176,
+				144
+			],
+			"frames": 3,
+			"note": "Fase 10d1: o ARCO DA PATADA que fica no ar (storyboard §3.3). O arco do contato já vem desenhado no quadro patada_a do Artista (heavy 1); este é o rastro que continua: tocar 1 vez a 15 fps a partir do patada_b (T+0,1), por cima do urso e abaixo das cordas da frente. Pivô = o pivô do urso. Mesmo quando a patada erra (esquiva): o arco passa no vazio.",
+			"pivot": [
+				95,
+				138
+			]
+		},
+		"fx_urso_claw": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_claw.png",
+			"fps": 15,
+			"frame_size": [
+				28,
+				20
+			],
+			"frames": 3,
+			"note": "Fase 10d1: os 3 RISCOS DO ARRANHÃO que ficam no ar (storyboard §3.4). O risco do contato já vem no arranha_b do Artista (jab 1); este é o resto que some: tocar 1 vez a 15 fps a partir do quadro 2 do jab, com o pivô no hit_point do jab. chao_arranha (ground_punch): flip_v e pivô no hit_point dele (riscos para cima). preso_arranha (clinch_scratch): igual ao jab.",
+			"pivot": [
+				16,
+				10
+			]
+		},
+		"fx_urso_dust": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_urso_dust.png",
+			"fps": 12,
+			"frame_size": [
+				32,
+				14
+			],
+			"frames": 4,
+			"note": "Fase 10d1: POEIRA das patas (storyboard D1 desce, E3 banco quebra, K.O.). 4 quadros a 12 fps, 1 vez. desce (heavy quadro 3): uma em cada pata da frente (pivô + hands[3].hand_front e hand_back, y no chão). Banco (quebra_b): uma em cada ponta do banco (pivô do banco ±18, 0). Sem contorno, como o fx_dust_fall.",
+			"pivot": [
+				16,
+				13
+			]
+		},
+		"fx_open_glint": {
+			"file": "res://assets/sprites/chave_mundial/secreto/fx_open_glint.png",
+			"fps": 12,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 3,
+			"note": "Fase 10d1: o brilho do NÚMERO DOURADO (janela aberta, storyboard D3). 1 vez a 12 fps no canto de cima à direita do número (centro do número + (meia largura + 2, -5)), junto com a cor open. Ajuda o dourado a não se confundir com o amarelo normal.",
+			"pivot": [
+				4,
+				4
+			]
+		},
+		"icon_urso_stand": {
+			"file": "res://assets/sprites/ui/icon_urso_stand.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10d1: ícone 16x16 do aviso EM PÉ! (fight_urso_stand): a silhueta do urso de pé, boca aberta, patas para a frente. Vai à esquerda do texto, pelo caminho de sempre dos avisos.",
+			"pivot": [
+				8,
+				8
+			]
+		},
+		"trophy_secret_perna": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10d1: troféu do urso (id do design urso_claw, nome em tela trophy_urso_name): a PERNA DE BANCO DOURADA, torneada, arrancada do banco (topo lascado com a madeira de verdade aparecendo e o prego espetado), deitada no pedestal de madeira com plaquinha. 44x30, pivô (22,29) como os outros troféus.",
+			"pivot": [
+				22,
+				29
+			]
+		},
+		"trophy_secret_perna_rare": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna_rare.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10d1: troféu RARO (desafio da Defensiva): a PERNA DE BANCO ASSINADA: a mesma perna com a PEGADA do urso carimbada e 3 riscos de garra, halo pontilhado dourado, brilhinhos e a plaquinha dourada. 44x30, pivô (22,29).",
+			"pivot": [
+				22,
+				29
+			]
+		},
+		"fx_urso_breath": {
+			"file": "res://assets/sprites/opponents/opp_sec_urso/fx_urso_breath.png",
+			"fps": 12,
+			"frame_size": [
+				16,
+				12
+			],
+			"frames": 3,
+			"pivot": [
+				8,
+				6
+			],
+			"loop": false,
+			"note": "Fase 10d1: o BAFO do urso aberto (storyboard D2): 3 quadros a 12 qps, 1 vez, a cada 0,4 s na boca (open.breath_at, ja virado para a esquerda)."
+		},
+		"arena_hangar_bg": {
+			"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"layer": "fundo",
+			"z": -100,
+			"note": "Fase 10d1: ARENA DA LUTA do urso: o HANGAR DO DIRIGIVEL PARADO (parado: nada pisca; so o povo mexe). Mesmo contrato das outras arenas (docs/arte/direcao-visual.md)."
+		},
+		"arena_hangar_crowd_back": {
+			"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_crowd_back.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				100
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				180
+			],
+			"loop": true,
+			"note": "Fase 10d1: o povo de tras do hangar. Laco [0,1]."
+		},
+		"arena_hangar_crowd_front": {
+			"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_crowd_front.png",
+			"fps": 4,
+			"frame_size": [
+				640,
+				48
+			],
+			"frames": 2,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				312
+			],
+			"loop": true,
+			"note": "Fase 10d1: o povo da frente do hangar. Laco [0,1]."
+		},
+		"arena_hangar_ropes_side": {
+			"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_ropes_side.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				161
+			],
+			"frames": 1,
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				196
+			],
+			"note": "Fase 10d1: as cordas laterais por cima dos lutadores. Chao livre x 200..440 vazio."
+		},
+		"trophy_urso": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10d1: troféu do urso (id do design urso_claw, nome em tela trophy_urso_name): a PERNA DE BANCO DOURADA, torneada, arrancada do banco (topo lascado com a madeira de verdade aparecendo e o prego espetado), deitada no pedestal de madeira com plaquinha. 44x30, pivô (22,29) como os outros troféus.",
+			"pivot": [
+				22,
+				29
+			]
+		},
+		"trophy_urso_rare": {
+			"file": "res://assets/sprites/chave_mundial/trophy_secret_perna_rare.png",
+			"fps": 0,
+			"frame_size": [
+				44,
+				30
+			],
+			"frames": 1,
+			"note": "Fase 10d1: troféu RARO (desafio da Defensiva): a PERNA DE BANCO ASSINADA: a mesma perna com a PEGADA do urso carimbada e 3 riscos de garra, halo pontilhado dourado, brilhinhos e a plaquinha dourada. 44x30, pivô (22,29).",
+			"pivot": [
+				22,
+				29
+			]
 		}
 	},
 	"fight_layout": {
