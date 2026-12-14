@@ -204,3 +204,8 @@ o demônio que roubava almas.
 - Riscos altos: **John Bullet** (nada de bala, tiro ou gesto dele) e **copiar a referência** (sem braço espinhoso de um lado, sem pistola
   clara, sem chapéu e rosto dela; amostra lado a lado). Visitante e Naufrágio separados por cor, direção e fundo parado.
 - 2 perguntas novas ao dono: **E8** (pistola na mesa, nunca dispara) e **E9** (demônio imponente, sem terror).
+
+## Decisões do dono (2026-12-14, fim)
+- Mestre: proposta **A, O Vigia** (vigia noturno de galpão, quepe azul, jaqueta cáqui, lanterna; sombra lilás pontilhada) — aprovado para a folha completa.
+- E8: pistola entregue à juíza, fica na mesa, nunca dispara, derrete na troca de fase — aprovado.
+- E9: demônio imponente e sério, sem sangue nem susto — aprovado.
