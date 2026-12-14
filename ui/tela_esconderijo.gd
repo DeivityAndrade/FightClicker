@@ -989,10 +989,15 @@ func _montar_prateleira() -> void:
 	var n := maxi(4, tem.size())  # 10d1: 5 lugares com o troféu do urso
 	var w := 64.0
 	var gap := 12.0
+	if n >= 6:
+		w = 56.0  # 10d2: com 6 lugares os nichos encolhem e ficam colados à direita, para os 3 nomes caberem na esquerda
+		gap = 6.0
 	var larg_nichos := float(n) * w + float(n - 1) * gap
 	var x0 := roundf((616.0 - larg_nichos) / 2.0)
 	if not nomes.is_empty():
 		x0 = roundf(190.0 + (610.0 - 190.0 - larg_nichos) / 2.0)  # no espaço à direita dos nomes
+		if n >= 6:
+			x0 = roundf(610.0 - larg_nichos)
 	for i in n:
 		var nicho := ColorRect.new()
 		nicho.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1009,7 +1014,7 @@ func _montar_prateleira() -> void:
 		var t: Dictionary = tem[i] if i < tem.size() else {}
 		var spr := str(t.get("sprite", ""))
 		if str(t.get("state", "empty")) != "empty" and spr != "" and not UiTema.sprite(spr).is_empty():
-			var img := UiTema.textura_rect(nicho, spr, 10, 7)
+			var img := UiTema.textura_rect(nicho, spr, roundf((w - 44.0) / 2.0), 7)
 			if str(t.state) == "rare":
 				_piscar_raro(img, spr)
 	chip.visible = true
@@ -1033,8 +1038,11 @@ func _trofeus() -> Array:
 				tem[slot] = {"slot": slot, "id": str(tr.get("id", "")), "state": "rare" if raro else "normal",
 					"sprite": str(tr.get("sprite_rare" if raro else "sprite", "")), "name": UiTema.txt(str(tr.get("name_rare" if raro else "name", "")), "")}
 	# 10d1: a PERNA DE BANCO do urso (comum ou assinada) ganha o 5º lugar da prateleira; só depois de vencido.
-	var urso: Dictionary = GameState.trofeus_secretos()
-	if not urso.is_empty() and bool(urso.get("common", false)):
+	var secretos: Dictionary = GameState.trofeus_secretos()
+	var lista_s: Array = secretos.get("items", [secretos]) if not secretos.is_empty() else []  # 10d2: o urso e A PRENSA (o 6º lugar), na ordem da escada
+	for urso in lista_s:
+		if not bool(urso.get("common", false)):
+			continue
 		var rara := bool(urso.get("rare", false))
 		var nm := str(urso.get("name_rare" if rara else "name", ""))
 		tem.append({"slot": tem.size(), "id": str(urso.get("id", "")), "state": "rare" if rara else "normal",

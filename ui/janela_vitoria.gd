@@ -369,7 +369,12 @@ func _montar_secreto(r: Dictionary) -> void:
 	var tr: Dictionary = r.get("secret_trophy", {})
 	var sp := 14.0 if int(r.get("sponsor_money", 0)) > 0 and not GameState.patrocinio().is_empty() else 0.0
 	var linhas := _quebrar(str(r.get("secret_prize_line", "")).to_upper(), 300.0)
-	var mais := 10.0 * float(maxi(linhas.size() - 1, 0)) + (12.0 if bool(r.get("secret_rare_new", false)) else 0.0)
+	# 10d2: a linha da chegada do próximo inscrito (vitória do urso: PRÓXIMO INSCRITO… DIA n) e a linha de fecho da 10d (1ª vitória sobre A PRENSA), nesta ordem.
+	var extras: Array = []
+	for k in ["secret_next_line", "secret_close_line"]:
+		for ln in _quebrar(str(r.get(k, "")).replace("…", "...").to_upper(), 300.0):
+			extras.append({"texto": str(ln), "cor": UiTema.Y1 if k == "secret_next_line" else UiTema.CREAM})
+	var mais := 10.0 * float(maxi(linhas.size() - 1, 0)) + (12.0 if bool(r.get("secret_rare_new", false)) else 0.0) + (4.0 + 10.0 * float(extras.size()) if not extras.is_empty() else 0.0)
 	var altura := 294.0 + sp + mais  # o botão fica a 12 px da borda de baixo (como nas outras janelas de prêmio)
 	var oy := roundf((360.0 - altura) / 2.0) - 22.0
 	moldura("ui_window", Rect2(150, 22 + oy, 340, altura))
@@ -387,6 +392,11 @@ func _montar_secreto(r: Dictionary) -> void:
 		yf += 10.0
 	if bool(r.get("secret_rare_new", false)):
 		UiTema.rotulo_centro(painel, UiTema.txt("alley_challenge_cleared", "DESAFIO CUMPRIDO").to_upper(), UiTema.GR3, 320.0, yf + 2.0)
+		yf += 12.0
+	yf += 4.0
+	for ex in extras:
+		UiTema.rotulo_centro(painel, str(ex.texto), ex.cor, 320.0, yf)
+		yf += 10.0
 	var d := mais + oy
 	var larg := _largura_ganhos(r, 1)
 	_linhas_ganhos(r, roundf(320.0 - larg / 2.0), 186.0 + d, 1, true)
