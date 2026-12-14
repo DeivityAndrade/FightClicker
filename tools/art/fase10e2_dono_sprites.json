@@ -1,0 +1,3266 @@
+{
+	"_sobre": "Fase 10e2 (Artista de Personagens): registro das folhas do DONO DO TORNEIO (opp_sec_demonio): o CAÇADOR (fase 1, arquivos opp_sec_demonio_cacador_*), a TROCA (opp_sec_demonio_troca_*) e o DEMÔNIO (fase 2, opp_sec_demonio_*), mais o K.O. final, o objeto de cena da pistola e os retratos, para o UI/UX copiar no manifest. Gerado por tools/art/make_sprites_fase10e2_demonio.gd + demonio10e2_folha_lib.gd. Quadro 176x152, pivô (96,146) = sola entre os pés, IGUAL nas 2 formas (a troca não pula); virado para a ESQUERDA. hit_point, hands e head_at relativos ao pivô, já virados. hand_front = a mão de cá (a do saque e a de brasa); hand_back = a de trás. NÃO foi registrado no manifest.",
+	"sprites": {
+		"opp_sec_demonio_cacador_idle": {
+			"action": "cacador_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_idle.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 5.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-31,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-81
+					],
+					"hand_back": [
+						-22,
+						-90
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-81
+					],
+					"hand_back": [
+						-22,
+						-90
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-97
+				],
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-97
+				]
+			],
+			"body_height_px": [
+				117,
+				116,
+				117,
+				116
+			],
+			"phase": 1,
+			"note": "O CAÇADOR em guarda: punhos altos, chapéu de aba larga, sobretudo aberto, coldre VAZIO (a pistola está na mesa da juíza). Respira 1 px."
+		},
+		"opp_sec_demonio_cacador_heavy": {
+			"action": "cacador_heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_heavy.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 10,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-54,
+						-77
+					],
+					"hand_back": [
+						-18,
+						-85
+					]
+				},
+				{
+					"hand_front": [
+						-33,
+						-82
+					],
+					"hand_back": [
+						-24,
+						-91
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				],
+				[
+					-14,
+					-96
+				],
+				[
+					-10,
+					-98
+				]
+			],
+			"body_height_px": [
+				112,
+				112,
+				112,
+				112,
+				112,
+				112,
+				112,
+				112,
+				115,
+				117
+			],
+			"phase": 1,
+			"hit_frame": 8,
+			"note": "O SAQUE. Quadros 0-7 = AVISO (0,8 s a 10 fps): base de duelo larga, a aba tapa os olhos, a mão do coldre aberta logo ACIMA do coldre vazio, a outra à frente na altura da barriga; a espora tilinta nos quadros pares. Quadro 8 = CONTATO: soco que sai do quadril em arco (não é tiro). Se o jogador acerta golpe forte durante o aviso, a tela troca para 'draw_broken' (o duelo é cortado).",
+			"warn_frames": [
+				0,
+				7
+			],
+			"hit_point": [
+				-58,
+				-78
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_cacador_draw_warn": {
+			"action": "cacador_draw_warn",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_draw_warn.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 5.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				},
+				{
+					"hand_front": [
+						-13,
+						-56
+					],
+					"hand_back": [
+						-32,
+						-62
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-93
+				],
+				[
+					-6,
+					-93
+				]
+			],
+			"body_height_px": [
+				112,
+				112
+			],
+			"phase": 1,
+			"note": "O mesmo AVISO em loop (2 quadros: a espora tilinta no 0), para a tela segurar o tempo que o Designer fechar."
+		},
+		"opp_sec_demonio_cacador_draw_broken": {
+			"action": "cacador_draw_broken",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_draw_broken.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-4,
+						-66
+					],
+					"hand_back": [
+						-26,
+						-60
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-62
+					],
+					"hand_back": [
+						-24,
+						-59
+					]
+				},
+				{
+					"hand_front": [
+						-29,
+						-81
+					],
+					"hand_back": [
+						-20,
+						-90
+					]
+				}
+			],
+			"head_at": [
+				[
+					0,
+					-91
+				],
+				[
+					2,
+					-90
+				],
+				[
+					-6,
+					-97
+				]
+			],
+			"body_height_px": [
+				110,
+				109,
+				116
+			],
+			"phase": 1,
+			"note": "Duelo CORTADO (golpe forte do jogador no aviso): ele cambaleia para trás, a mão sai do coldre, o chapéu levanta: abre a janela."
+		},
+		"opp_sec_demonio_cacador_jab": {
+			"action": "cacador_jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_jab.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-27,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				},
+				{
+					"hand_front": [
+						-27,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-98
+				]
+			],
+			"body_height_px": [
+				117,
+				117,
+				117
+			],
+			"phase": 1,
+			"hit_frame": 1,
+			"note": "Jab da mão da frente. Sem aviso (o aviso só existe para o SAQUE).",
+			"hit_point": [
+				-53,
+				-82
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_cacador_hit": {
+			"action": "cacador_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_hit.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-24,
+						-79
+					],
+					"hand_back": [
+						-15,
+						-88
+					]
+				},
+				{
+					"hand_front": [
+						-17,
+						-75
+					],
+					"hand_back": [
+						-8,
+						-84
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-82
+					],
+					"hand_back": [
+						-21,
+						-91
+					]
+				}
+			],
+			"head_at": [
+				[
+					-4,
+					-97
+				],
+				[
+					0,
+					-96
+				],
+				[
+					-7,
+					-98
+				]
+			],
+			"body_height_px": [
+				116,
+				115,
+				117
+			],
+			"phase": 1
+		},
+		"opp_sec_demonio_cacador_dodge": {
+			"action": "cacador_dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_dodge.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-26,
+						-79
+					],
+					"hand_back": [
+						-17,
+						-88
+					]
+				},
+				{
+					"hand_front": [
+						-22,
+						-76
+					],
+					"hand_back": [
+						-13,
+						-85
+					]
+				},
+				{
+					"hand_front": [
+						-26,
+						-79
+					],
+					"hand_back": [
+						-17,
+						-88
+					]
+				}
+			],
+			"head_at": [
+				[
+					-3,
+					-95
+				],
+				[
+					1,
+					-92
+				],
+				[
+					-3,
+					-95
+				]
+			],
+			"body_height_px": [
+				114,
+				111,
+				114
+			],
+			"phase": 1,
+			"note": "Esquiva curta para trás: o tronco recua e desce, os punhos ficam."
+		},
+		"opp_sec_demonio_cacador_fall": {
+			"action": "cacador_fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_fall.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-17,
+						-75
+					],
+					"hand_back": [
+						-8,
+						-84
+					]
+				},
+				{
+					"hand_front": [
+						-10,
+						-29
+					],
+					"hand_back": [
+						30,
+						-3
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_at": [
+				[
+					0,
+					-96
+				],
+				[
+					12,
+					-59
+				],
+				[
+					19,
+					-50
+				]
+			],
+			"body_height_px": [
+				115,
+				67,
+				58
+			],
+			"phase": 1,
+			"ground_frame": 1,
+			"note": "Knockdown (não é o K.O. da fase 1): tomba, senta e termina de costas em guarda; o chapéu cai e fica no chão atrás dele."
+		},
+		"opp_sec_demonio_cacador_ground_bottom_idle": {
+			"action": "cacador_ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_ground_bottom_idle.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-44
+					],
+					"hand_back": [
+						5,
+						-48
+					]
+				}
+			],
+			"head_at": [
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-49
+				]
+			],
+			"body_height_px": [
+				58,
+				57
+			],
+			"phase": 1,
+			"note": "No chão de costas (Por cima / Finalização): apoiado, joelhos para cima, punhos em guarda; o chapéu no chão atrás."
+		},
+		"opp_sec_demonio_cacador_ground_hit": {
+			"action": "cacador_ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_ground_hit.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						1,
+						-42
+					],
+					"hand_back": [
+						8,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						3,
+						-41
+					],
+					"hand_back": [
+						10,
+						-45
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_at": [
+				[
+					22,
+					-47
+				],
+				[
+					24,
+					-46
+				],
+				[
+					19,
+					-50
+				]
+			],
+			"body_height_px": [
+				55,
+				54,
+				58
+			],
+			"phase": 1
+		},
+		"opp_sec_demonio_cacador_ground_punch": {
+			"action": "cacador_ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_ground_punch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						9,
+						-37
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-14,
+						-55
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-2,
+						-45
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_at": [
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				]
+			],
+			"body_height_px": [
+				58,
+				61,
+				58
+			],
+			"phase": 1,
+			"hit_frame": 1,
+			"note": "Soco de baixo para cima.",
+			"hit_point": [
+				-18,
+				-58
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_cacador_tap_out": {
+			"action": "cacador_tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_tap_out.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 6,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-12,
+						-18
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-12,
+						-7
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-12,
+						-18
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-12,
+						-7
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-12,
+						-18
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_front": [
+						-12,
+						-7
+					],
+					"hand_back": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_at": [
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				],
+				[
+					19,
+					-50
+				]
+			],
+			"body_height_px": [
+				58,
+				58,
+				58,
+				58,
+				58,
+				58
+			],
+			"phase": 1,
+			"note": "Desiste: bate a mão aberta na lona 3 vezes (quadros 1, 3 e 5)."
+		},
+		"opp_sec_demonio_cacador_held_clinch": {
+			"action": "cacador_held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_held_clinch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 8.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-44,
+						-54
+					],
+					"hand_back": [
+						-40,
+						-60
+					]
+				},
+				{
+					"hand_front": [
+						-45,
+						-54
+					],
+					"hand_back": [
+						-41,
+						-60
+					]
+				},
+				{
+					"hand_front": [
+						-44,
+						-53
+					],
+					"hand_back": [
+						-40,
+						-59
+					]
+				},
+				{
+					"hand_front": [
+						-43,
+						-54
+					],
+					"hand_back": [
+						-39,
+						-60
+					]
+				}
+			],
+			"head_at": [
+				[
+					-26,
+					-85
+				],
+				[
+					-27,
+					-85
+				],
+				[
+					-26,
+					-84
+				],
+				[
+					-25,
+					-85
+				]
+			],
+			"body_height_px": [
+				104,
+				104,
+				103,
+				104
+			],
+			"phase": 1,
+			"note": "Preso no clinch: curvado, a aba baixa, as mãos agarradas na cintura do lutador; se debate 1 px."
+		},
+		"opp_sec_demonio_cacador_hit_clinch": {
+			"action": "cacador_hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_hit_clinch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-42,
+						-52
+					],
+					"hand_back": [
+						-38,
+						-58
+					]
+				},
+				{
+					"hand_front": [
+						-43,
+						-53
+					],
+					"hand_back": [
+						-39,
+						-59
+					]
+				},
+				{
+					"hand_front": [
+						-44,
+						-54
+					],
+					"hand_back": [
+						-40,
+						-60
+					]
+				}
+			],
+			"head_at": [
+				[
+					-24,
+					-83
+				],
+				[
+					-25,
+					-84
+				],
+				[
+					-26,
+					-85
+				]
+			],
+			"body_height_px": [
+				102,
+				103,
+				104
+			],
+			"phase": 1
+		},
+		"opp_sec_demonio_cacador_entrance": {
+			"action": "cacador_entrance",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_entrance.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-11,
+						-52
+					],
+					"hand_back": [
+						22,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						-7,
+						-52
+					],
+					"hand_back": [
+						18,
+						-45
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9,
+					-98
+				],
+				[
+					-9,
+					-99
+				]
+			],
+			"body_height_px": [
+				117,
+				118
+			],
+			"phase": 1,
+			"note": "Entrada: anda devagar (a UI anda com o sprite) trazendo a pistola na mão de lá, SEGURA PELO CANO e apontada para o chão (nunca para alguém). Depois, 'land'."
+		},
+		"opp_sec_demonio_cacador_land": {
+			"action": "cacador_land",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_land.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-11,
+						-52
+					],
+					"hand_back": [
+						34,
+						-53
+					]
+				},
+				{
+					"hand_front": [
+						-11,
+						-52
+					],
+					"hand_back": [
+						34,
+						-53
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-82
+					],
+					"hand_back": [
+						-22,
+						-91
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-98
+				]
+			],
+			"body_height_px": [
+				117,
+				117,
+				117
+			],
+			"phase": 1,
+			"note": "Chegou: estende a pistola para trás, para a juíza no córner (quadro 0); a mão volta vazia (quadro 1); a guarda. A pistola passa a ser o objeto de cena da mesa (opp_sec_demonio_pistola quadro 0). Sem gesto no chapéu."
+		},
+		"opp_sec_demonio_cacador_victory": {
+			"action": "cacador_victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_victory.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 3.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-14,
+						-55
+					],
+					"hand_back": [
+						7,
+						-55
+					]
+				},
+				{
+					"hand_front": [
+						-14,
+						-55
+					],
+					"hand_back": [
+						7,
+						-55
+					]
+				}
+			],
+			"head_at": [
+				[
+					-8,
+					-98
+				],
+				[
+					-8,
+					-98
+				]
+			],
+			"body_height_px": [
+				117,
+				117
+			],
+			"phase": 1,
+			"note": "Venceu na fase 1: polegares no cinto, o queixo sobe e a brasa do olho aparece embaixo da aba."
+		},
+		"opp_sec_demonio_idle": {
+			"action": "idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_idle.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 5.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-39,
+						-90
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-89
+					],
+					"hand_back": [
+						-28,
+						-100
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-90
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-89
+					],
+					"hand_back": [
+						-28,
+						-100
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9,
+					-109
+				],
+				[
+					-9,
+					-108
+				],
+				[
+					-9,
+					-109
+				],
+				[
+					-9,
+					-108
+				]
+			],
+			"body_height_px": [
+				137,
+				136,
+				137,
+				136
+			],
+			"phase": 2,
+			"note": "O DEMÔNIO em guarda: chifres no lugar da aba, asas de couro (o sobretudo virou ele), punho de cá em brasa com crosta. Cinto, coldre vazio, relicário e espora continuam: é o mesmo homem."
+		},
+		"opp_sec_demonio_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_heavy.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-20,
+						-83
+					],
+					"hand_back": [
+						-27,
+						-102
+					]
+				},
+				{
+					"hand_front": [
+						-20,
+						-83
+					],
+					"hand_back": [
+						-27,
+						-102
+					]
+				},
+				{
+					"hand_front": [
+						-64,
+						-87
+					],
+					"hand_back": [
+						-34,
+						-101
+					]
+				},
+				{
+					"hand_front": [
+						-41,
+						-90
+					],
+					"hand_back": [
+						-30,
+						-101
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-108
+				],
+				[
+					-6,
+					-108
+				],
+				[
+					-15,
+					-109
+				],
+				[
+					-11,
+					-109
+				]
+			],
+			"body_height_px": [
+				136,
+				136,
+				137,
+				137
+			],
+			"phase": 2,
+			"hit_frame": 2,
+			"note": "Direto pesado da mão de brasa (golpe comum, sem regra especial).",
+			"hit_point": [
+				-68,
+				-87
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_soul_warn": {
+			"action": "soul_warn",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_soul_warn.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 5.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-39,
+						-92
+					],
+					"hand_back": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-91
+					],
+					"hand_back": [
+						-7,
+						-56
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-107
+				],
+				[
+					-6,
+					-106
+				]
+			],
+			"body_height_px": [
+				135,
+				134
+			],
+			"phase": 2,
+			"note": "AVISO DA ALMA em loop: a mão de brasa sobe e ABRE com os dedos à mostra e o halo; a outra vai ao relicário. Fica enquanto a tela quiser (>= 0,8 s)."
+		},
+		"opp_sec_demonio_soul_grab": {
+			"action": "soul_grab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_soul_grab.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 10,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-39,
+						-92
+					],
+					"hand_back": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-91
+					],
+					"hand_back": [
+						-7,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-92
+					],
+					"hand_back": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-91
+					],
+					"hand_back": [
+						-7,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-92
+					],
+					"hand_back": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-91
+					],
+					"hand_back": [
+						-7,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-92
+					],
+					"hand_back": [
+						-7,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-91
+					],
+					"hand_back": [
+						-7,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-40,
+						-55
+					],
+					"hand_back": [
+						-12,
+						-59
+					]
+				},
+				{
+					"hand_front": [
+						-31,
+						-54
+					],
+					"hand_back": [
+						-12,
+						-59
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-107
+				],
+				[
+					-6,
+					-106
+				],
+				[
+					-6,
+					-107
+				],
+				[
+					-6,
+					-106
+				],
+				[
+					-6,
+					-107
+				],
+				[
+					-6,
+					-106
+				],
+				[
+					-6,
+					-107
+				],
+				[
+					-6,
+					-106
+				],
+				[
+					-17,
+					-105
+				],
+				[
+					-17,
+					-105
+				]
+			],
+			"body_height_px": [
+				135,
+				134,
+				135,
+				134,
+				135,
+				134,
+				135,
+				134,
+				133,
+				133
+			],
+			"phase": 2,
+			"hit_frame": 8,
+			"note": "AGARRÃO DA ALMA. Quadros 0-7 = AVISO (0,8 s a 10 fps). Quadro 8 = CONTATO (a mão fecha no peito do lutador). Quadro 9 = PUXA: a alma dourada vem na mão, na HORIZONTAL; a tela desenha o fio dourado do peito do lutador até a mão (ver _alma). Se errar, volta ao idle; se acertar, 'soul_swallow'.",
+			"warn_frames": [
+				0,
+				7
+			],
+			"soul_frame": 9,
+			"hit_point": [
+				-43,
+				-53
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"soul_point": [
+				-35,
+				-52
+			],
+			"soul_point_note": "Onde está a ALMA na mão (quadro soul_frame), relativo ao pivô: a ponta do fio dourado que sai do peito do lutador."
+		},
+		"opp_sec_demonio_soul_swallow": {
+			"action": "soul_swallow",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_soul_swallow.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 2.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-27,
+						-47
+					],
+					"hand_back": [
+						19,
+						-51
+					]
+				},
+				{
+					"hand_front": [
+						-27,
+						-46
+					],
+					"hand_back": [
+						19,
+						-50
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-110
+				],
+				[
+					-6,
+					-109
+				]
+			],
+			"body_height_px": [
+				138,
+				137
+			],
+			"phase": 2,
+			"note": "ENGOLIU: 1 s parado de olhos fechados, o relicário aceso (a janela do jogador). 2 quadros a 2 fps = 1 s."
+		},
+		"opp_sec_demonio_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_jab.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-34,
+						-89
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				},
+				{
+					"hand_front": [
+						-62,
+						-90
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				},
+				{
+					"hand_front": [
+						-34,
+						-89
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				}
+			],
+			"head_at": [
+				[
+					-9,
+					-109
+				],
+				[
+					-9,
+					-109
+				],
+				[
+					-9,
+					-109
+				]
+			],
+			"body_height_px": [
+				137,
+				137,
+				137
+			],
+			"phase": 2,
+			"hit_frame": 1,
+			"hit_point": [
+				-66,
+				-90
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_hit.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-32,
+						-87
+					],
+					"hand_back": [
+						-21,
+						-98
+					]
+				},
+				{
+					"hand_front": [
+						-25,
+						-83
+					],
+					"hand_back": [
+						-14,
+						-94
+					]
+				},
+				{
+					"hand_front": [
+						-38,
+						-90
+					],
+					"hand_back": [
+						-27,
+						-101
+					]
+				}
+			],
+			"head_at": [
+				[
+					-5,
+					-108
+				],
+				[
+					-1,
+					-107
+				],
+				[
+					-8,
+					-109
+				]
+			],
+			"body_height_px": [
+				136,
+				135,
+				137
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_dodge.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-34,
+						-87
+					],
+					"hand_back": [
+						-23,
+						-98
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-84
+					],
+					"hand_back": [
+						-19,
+						-95
+					]
+				},
+				{
+					"hand_front": [
+						-34,
+						-87
+					],
+					"hand_back": [
+						-23,
+						-98
+					]
+				}
+			],
+			"head_at": [
+				[
+					-4,
+					-106
+				],
+				[
+					0,
+					-103
+				],
+				[
+					-4,
+					-106
+				]
+			],
+			"body_height_px": [
+				134,
+				131,
+				134
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_fall.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-25,
+						-83
+					],
+					"hand_back": [
+						-14,
+						-94
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-19
+					],
+					"hand_back": [
+						-22,
+						-41
+					]
+				},
+				{
+					"hand_front": [
+						-1,
+						-51
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				}
+			],
+			"head_at": [
+				[
+					-1,
+					-107
+				],
+				[
+					-17,
+					-77
+				],
+				[
+					24,
+					-54
+				]
+			],
+			"body_height_px": [
+				135,
+				105,
+				82
+			],
+			"phase": 2,
+			"ground_frame": 2,
+			"note": "Knockdown do demônio (não é o K.O.): cai num joelho, a mão de brasa no chão, e vai ao chão de costas."
+		},
+		"opp_sec_demonio_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_ground_bottom_idle.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-1,
+						-51
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-1,
+						-50
+					],
+					"hand_back": [
+						5,
+						-55
+					]
+				}
+			],
+			"head_at": [
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-53
+				]
+			],
+			"body_height_px": [
+				82,
+				81
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_ground_hit.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						2,
+						-48
+					],
+					"hand_back": [
+						8,
+						-53
+					]
+				},
+				{
+					"hand_front": [
+						4,
+						-47
+					],
+					"hand_back": [
+						10,
+						-52
+					]
+				},
+				{
+					"hand_front": [
+						-1,
+						-51
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				}
+			],
+			"head_at": [
+				[
+					27,
+					-51
+				],
+				[
+					29,
+					-50
+				],
+				[
+					24,
+					-54
+				]
+			],
+			"body_height_px": [
+				79,
+				78,
+				82
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_ground_punch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						7,
+						-43
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-19,
+						-68
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-1,
+						-51
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				}
+			],
+			"head_at": [
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				]
+			],
+			"body_height_px": [
+				82,
+				82,
+				82
+			],
+			"phase": 2,
+			"hit_frame": 1,
+			"hit_point": [
+				-22,
+				-70
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
+		"opp_sec_demonio_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_tap_out.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 6,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-16,
+						-23
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-7
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-16,
+						-23
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-7
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-16,
+						-23
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-18,
+						-7
+					],
+					"hand_back": [
+						5,
+						-56
+					]
+				}
+			],
+			"head_at": [
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				],
+				[
+					24,
+					-54
+				]
+			],
+			"body_height_px": [
+				82,
+				82,
+				82,
+				82,
+				82,
+				82
+			],
+			"phase": 2,
+			"note": "Desiste: a mão de brasa bate na lona 3 vezes (quadros 1, 3, 5)."
+		},
+		"opp_sec_demonio_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_held_clinch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 8.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-50,
+						-62
+					],
+					"hand_back": [
+						-46,
+						-69
+					]
+				},
+				{
+					"hand_front": [
+						-51,
+						-62
+					],
+					"hand_back": [
+						-47,
+						-69
+					]
+				},
+				{
+					"hand_front": [
+						-50,
+						-61
+					],
+					"hand_back": [
+						-46,
+						-68
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-62
+					],
+					"hand_back": [
+						-45,
+						-69
+					]
+				}
+			],
+			"head_at": [
+				[
+					-28,
+					-94
+				],
+				[
+					-29,
+					-94
+				],
+				[
+					-28,
+					-93
+				],
+				[
+					-27,
+					-94
+				]
+			],
+			"body_height_px": [
+				122,
+				122,
+				121,
+				122
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_hit_clinch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-48,
+						-60
+					],
+					"hand_back": [
+						-44,
+						-67
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-61
+					],
+					"hand_back": [
+						-45,
+						-68
+					]
+				},
+				{
+					"hand_front": [
+						-50,
+						-62
+					],
+					"hand_back": [
+						-46,
+						-69
+					]
+				}
+			],
+			"head_at": [
+				[
+					-26,
+					-92
+				],
+				[
+					-27,
+					-93
+				],
+				[
+					-28,
+					-94
+				]
+			],
+			"body_height_px": [
+				120,
+				121,
+				122
+			],
+			"phase": 2
+		},
+		"opp_sec_demonio_land": {
+			"action": "land",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_land.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-36,
+						-58
+					],
+					"hand_back": [
+						-24,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-90
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				}
+			],
+			"head_at": [
+				[
+					-13,
+					-95
+				],
+				[
+					-9,
+					-109
+				]
+			],
+			"body_height_px": [
+				123,
+				137
+			],
+			"phase": 2,
+			"note": "Fim da troca, se a tela quiser um respiro: meio de pé e a guarda. A ENTRADA do demônio é a troca (troca_*)."
+		},
+		"opp_sec_demonio_victory": {
+			"action": "victory",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_victory.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 3.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": true,
+			"hands": [
+				{
+					"hand_front": [
+						-33,
+						-50
+					],
+					"hand_back": [
+						31,
+						-52
+					]
+				},
+				{
+					"hand_front": [
+						-36,
+						-53
+					],
+					"hand_back": [
+						34,
+						-54
+					]
+				}
+			],
+			"head_at": [
+				[
+					-6,
+					-110
+				],
+				[
+					-6,
+					-111
+				]
+			],
+			"body_height_px": [
+				138,
+				139
+			],
+			"phase": 2,
+			"note": "Venceu na fase 2: braços abertos, olhos fechados, o relicário aceso. Sério, sem grito."
+		},
+		"opp_sec_demonio_troca_cai": {
+			"action": "troca_cai",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_troca_cai.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 8.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-17,
+						-75
+					],
+					"hand_back": [
+						-8,
+						-84
+					]
+				},
+				{
+					"hand_front": [
+						2,
+						-53
+					],
+					"hand_back": [
+						38,
+						-18
+					]
+				},
+				{
+					"hand_front": [
+						15,
+						-5
+					],
+					"hand_back": [
+						58,
+						-4
+					]
+				}
+			],
+			"head_at": [
+				[
+					0,
+					-96
+				],
+				[
+					20,
+					-53
+				],
+				[
+					54,
+					-8
+				]
+			],
+			"body_height_px": [
+				115,
+				90,
+				36
+			],
+			"phase": 0,
+			"hold_last": true,
+			"note": "TROCA 0,0-0,4 s: K.O. da fase 1 À VISTA: toma o golpe, cai de COSTAS, o chapéu sai voando e rola para fora (fica de pé sobre a aba). Ao mesmo tempo a pistola da mesa começa a derreter (opp_sec_demonio_pistola quadro 1)."
+		},
+		"opp_sec_demonio_troca_brasa": {
+			"action": "troca_brasa",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_troca_brasa.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 1,
+			"fps": 1.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						15,
+						-5
+					],
+					"hand_back": [
+						58,
+						-4
+					]
+				}
+			],
+			"head_at": [
+				[
+					54,
+					-8
+				]
+			],
+			"body_height_px": [
+				36
+			],
+			"phase": 0,
+			"hold_last": true,
+			"note": "TROCA 0,5-1,5 s: caído, a brasa sobe pelas COSTURAS do sobretudo, das mangas e da calça (segurar este quadro ~1 s)."
+		},
+		"opp_sec_demonio_troca_levanta": {
+			"action": "troca_levanta",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_troca_levanta.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 4.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-30,
+						-19
+					],
+					"hand_back": [
+						-22,
+						-41
+					]
+				},
+				{
+					"hand_front": [
+						-36,
+						-58
+					],
+					"hand_back": [
+						-24,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-90
+					],
+					"hand_back": [
+						-28,
+						-101
+					]
+				}
+			],
+			"head_at": [
+				[
+					-17,
+					-77
+				],
+				[
+					-13,
+					-95
+				],
+				[
+					-9,
+					-109
+				]
+			],
+			"body_height_px": [
+				105,
+				123,
+				137
+			],
+			"phase": 0,
+			"hold_last": true,
+			"note": "TROCA 1,5-2,25 s: levanta já DEMÔNIO: um joelho e a mão de brasa no chão, meio de pé, guarda. Depois a tela enche a barra e troca o nome (até 3 s no total)."
+		},
+		"opp_sec_demonio_ko": {
+			"action": "ko",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_ko.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 4,
+			"fps": 8.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-25,
+						-83
+					],
+					"hand_back": [
+						-14,
+						-94
+					]
+				},
+				{
+					"hand_front": [
+						-22,
+						-33
+					],
+					"hand_back": [
+						0,
+						-31
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-6
+					],
+					"hand_back": [
+						-25,
+						-13
+					]
+				},
+				{
+					"hand_front": [
+						-39,
+						-6
+					],
+					"hand_back": [
+						-25,
+						-13
+					]
+				}
+			],
+			"head_at": [
+				[
+					-1,
+					-107
+				],
+				[
+					-13,
+					-85
+				],
+				[
+					-36,
+					-59
+				],
+				[
+					-36,
+					-59
+				]
+			],
+			"body_height_px": [
+				135,
+				113,
+				87,
+				87
+			],
+			"phase": 2,
+			"ground_frame": 2,
+			"hold_last": true,
+			"note": "K.O. FINAL (só na fase 2): os joelhos cedem, ele tomba para a frente e apoia as mãos no chão, a cabeça e os chifres pendem; no último quadro a brasa APAGA (rachaduras e costuras viram brasa morta, olhos fechados). Ajoelhado e não deitado: continua grande em 1x. Sem sangue."
+		},
+		"opp_sec_demonio_pistola": {
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_pistola.png",
+			"frame_size": [
+				14,
+				9
+			],
+			"frames": 2,
+			"fps": 0,
+			"note": "Objeto de cena: a pistola entregue à juíza, em cima da mesa do córner (mockup: canto em (546,311) do hangar). Quadro 0 = inteira (a luta toda da fase 1); quadro 1 = derretendo em brasa (a partir da troca). Metal escuro, liso; NUNCA dispara."
+		},
+		"portrait_opp_sec_demonio": {
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_demonio.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0,
+			"facing": "direita",
+			"note": "Retrato 32x32 do CAÇADOR (é assim que ele se apresenta): a cabeça da guarda com o chapéu, a sombra da aba e a brasa do olho. Virado para a DIREITA (no HUD o adversário usa flip_h)."
+		},
+		"portrait_opp_sec_demonio_silhouette": {
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_demonio_silhouette.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0,
+			"note": "Silhueta do Dossiê/cartão antes de vencer: escura, contorno de couro, e UMA pista: a brasa do olho embaixo da aba."
+		},
+		"portrait_opp_sec_demonio_f2": {
+			"file": "res://assets/sprites/opponents/portrait_opp_sec_demonio_f2.png",
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"fps": 0,
+			"facing": "direita",
+			"note": "Retrato 32x32 do DEMÔNIO (HUD na fase 2, quando o nome troca): cabeça, chifres e olhos de brasa."
+		}
+	},
+	"storyboard_poses": {
+		"guarda": {
+			"sprite": "opp_sec_demonio_cacador_idle",
+			"frame": -1
+		},
+		"aviso": {
+			"sprite": "opp_sec_demonio_cacador_heavy",
+			"frame": -1
+		},
+		"aviso_loop": {
+			"sprite": "opp_sec_demonio_cacador_draw_warn",
+			"frame": -1
+		},
+		"duelo_cortado": {
+			"sprite": "opp_sec_demonio_cacador_draw_broken",
+			"frame": -1
+		},
+		"arma_jab": {
+			"sprite": "opp_sec_demonio_cacador_jab",
+			"frame": 0
+		},
+		"jab": {
+			"sprite": "opp_sec_demonio_cacador_jab",
+			"frame": 1
+		},
+		"volta_jab": {
+			"sprite": "opp_sec_demonio_cacador_jab",
+			"frame": 2
+		},
+		"tomou_a": {
+			"sprite": "opp_sec_demonio_cacador_hit",
+			"frame": 0
+		},
+		"tomou_b": {
+			"sprite": "opp_sec_demonio_cacador_hit",
+			"frame": 1
+		},
+		"volta": {
+			"sprite": "opp_sec_demonio_cacador_hit",
+			"frame": 2
+		},
+		"esquiva_a": {
+			"sprite": "opp_sec_demonio_cacador_dodge",
+			"frame": 0
+		},
+		"esquiva_b": {
+			"sprite": "opp_sec_demonio_cacador_dodge",
+			"frame": 1
+		},
+		"esquiva_c": {
+			"sprite": "opp_sec_demonio_cacador_dodge",
+			"frame": 2
+		},
+		"cai": {
+			"sprite": "opp_sec_demonio_cacador_fall",
+			"frame": 0
+		},
+		"senta": {
+			"sprite": "opp_sec_demonio_cacador_fall",
+			"frame": 1
+		},
+		"chao_caiu": {
+			"sprite": "opp_sec_demonio_cacador_fall",
+			"frame": 2
+		},
+		"chao": {
+			"sprite": "opp_sec_demonio_cacador_ground_bottom_idle",
+			"frame": -1
+		},
+		"chao_dano_a": {
+			"sprite": "opp_sec_demonio_cacador_ground_hit",
+			"frame": 0
+		},
+		"chao_dano_b": {
+			"sprite": "opp_sec_demonio_cacador_ground_hit",
+			"frame": 1
+		},
+		"chao_volta": {
+			"sprite": "opp_sec_demonio_cacador_ground_hit",
+			"frame": 2
+		},
+		"chao_arma": {
+			"sprite": "opp_sec_demonio_cacador_ground_punch",
+			"frame": 0
+		},
+		"chao_soco": {
+			"sprite": "opp_sec_demonio_cacador_ground_punch",
+			"frame": 1
+		},
+		"chao_volta2": {
+			"sprite": "opp_sec_demonio_cacador_ground_punch",
+			"frame": 2
+		},
+		"desiste": {
+			"sprite": "opp_sec_demonio_cacador_tap_out",
+			"frame": -1
+		},
+		"preso": {
+			"sprite": "opp_sec_demonio_cacador_held_clinch",
+			"frame": -1
+		},
+		"preso_dano_a": {
+			"sprite": "opp_sec_demonio_cacador_hit_clinch",
+			"frame": 0
+		},
+		"preso_dano_b": {
+			"sprite": "opp_sec_demonio_cacador_hit_clinch",
+			"frame": 1
+		},
+		"preso_volta": {
+			"sprite": "opp_sec_demonio_cacador_hit_clinch",
+			"frame": 2
+		},
+		"entra": {
+			"sprite": "opp_sec_demonio_cacador_entrance",
+			"frame": -1
+		},
+		"entrega": {
+			"sprite": "opp_sec_demonio_cacador_land",
+			"frame": 0
+		},
+		"mao_vazia": {
+			"sprite": "opp_sec_demonio_cacador_land",
+			"frame": 1
+		},
+		"guarda_entrada": {
+			"sprite": "opp_sec_demonio_cacador_land",
+			"frame": 2
+		},
+		"vitoria": {
+			"sprite": "opp_sec_demonio_cacador_victory",
+			"frame": -1
+		},
+		"guarda2": {
+			"sprite": "opp_sec_demonio_idle",
+			"frame": -1
+		},
+		"arma2": {
+			"sprite": "opp_sec_demonio_heavy",
+			"frame": 0
+		},
+		"arma2b": {
+			"sprite": "opp_sec_demonio_heavy",
+			"frame": 1
+		},
+		"direto2": {
+			"sprite": "opp_sec_demonio_heavy",
+			"frame": 2
+		},
+		"recupera2": {
+			"sprite": "opp_sec_demonio_heavy",
+			"frame": 3
+		},
+		"alma_aviso": {
+			"sprite": "opp_sec_demonio_soul_grab",
+			"frame": 0
+		},
+		"agarra": {
+			"sprite": "opp_sec_demonio_soul_grab",
+			"frame": 1
+		},
+		"puxa": {
+			"sprite": "opp_sec_demonio_soul_grab",
+			"frame": 2
+		},
+		"engoliu": {
+			"sprite": "opp_sec_demonio_soul_swallow",
+			"frame": -1
+		},
+		"arma_jab2": {
+			"sprite": "opp_sec_demonio_jab",
+			"frame": 0
+		},
+		"jab2": {
+			"sprite": "opp_sec_demonio_jab",
+			"frame": 1
+		},
+		"volta_jab2": {
+			"sprite": "opp_sec_demonio_jab",
+			"frame": 2
+		},
+		"tomou2_a": {
+			"sprite": "opp_sec_demonio_hit",
+			"frame": 0
+		},
+		"tomou2_b": {
+			"sprite": "opp_sec_demonio_hit",
+			"frame": 1
+		},
+		"volta2": {
+			"sprite": "opp_sec_demonio_hit",
+			"frame": 2
+		},
+		"esquiva2_a": {
+			"sprite": "opp_sec_demonio_dodge",
+			"frame": 0
+		},
+		"esquiva2_b": {
+			"sprite": "opp_sec_demonio_dodge",
+			"frame": 1
+		},
+		"esquiva2_c": {
+			"sprite": "opp_sec_demonio_dodge",
+			"frame": 2
+		},
+		"cai2": {
+			"sprite": "opp_sec_demonio_fall",
+			"frame": 0
+		},
+		"joelho2": {
+			"sprite": "opp_sec_demonio_fall",
+			"frame": 1
+		},
+		"chao2": {
+			"sprite": "opp_sec_demonio_fall",
+			"frame": 2
+		},
+		"chao2_idle": {
+			"sprite": "opp_sec_demonio_ground_bottom_idle",
+			"frame": -1
+		},
+		"chao2_dano_a": {
+			"sprite": "opp_sec_demonio_ground_hit",
+			"frame": 0
+		},
+		"chao2_dano_b": {
+			"sprite": "opp_sec_demonio_ground_hit",
+			"frame": 1
+		},
+		"chao2_volta": {
+			"sprite": "opp_sec_demonio_ground_hit",
+			"frame": 2
+		},
+		"chao2_arma": {
+			"sprite": "opp_sec_demonio_ground_punch",
+			"frame": 0
+		},
+		"chao2_soco": {
+			"sprite": "opp_sec_demonio_ground_punch",
+			"frame": 1
+		},
+		"chao2_volta2": {
+			"sprite": "opp_sec_demonio_ground_punch",
+			"frame": 2
+		},
+		"desiste2": {
+			"sprite": "opp_sec_demonio_tap_out",
+			"frame": -1
+		},
+		"preso2": {
+			"sprite": "opp_sec_demonio_held_clinch",
+			"frame": -1
+		},
+		"preso2_dano_a": {
+			"sprite": "opp_sec_demonio_hit_clinch",
+			"frame": 0
+		},
+		"preso2_dano_b": {
+			"sprite": "opp_sec_demonio_hit_clinch",
+			"frame": 1
+		},
+		"preso2_volta": {
+			"sprite": "opp_sec_demonio_hit_clinch",
+			"frame": 2
+		},
+		"chegou2": {
+			"sprite": "opp_sec_demonio_land",
+			"frame": -1
+		},
+		"vitoria2": {
+			"sprite": "opp_sec_demonio_victory",
+			"frame": -1
+		},
+		"troca_tomou": {
+			"sprite": "opp_sec_demonio_troca_cai",
+			"frame": 0
+		},
+		"troca_caindo": {
+			"sprite": "opp_sec_demonio_troca_cai",
+			"frame": 1
+		},
+		"troca_caido": {
+			"sprite": "opp_sec_demonio_troca_cai",
+			"frame": 2
+		},
+		"troca_brasa": {
+			"sprite": "opp_sec_demonio_troca_brasa",
+			"frame": -1
+		},
+		"troca_joelho": {
+			"sprite": "opp_sec_demonio_troca_levanta",
+			"frame": 0
+		},
+		"troca_meio": {
+			"sprite": "opp_sec_demonio_troca_levanta",
+			"frame": 1
+		},
+		"troca_de_pe": {
+			"sprite": "opp_sec_demonio_troca_levanta",
+			"frame": 2
+		},
+		"ko_tomou": {
+			"sprite": "opp_sec_demonio_ko",
+			"frame": 0
+		},
+		"ko_joelhos": {
+			"sprite": "opp_sec_demonio_ko",
+			"frame": 1
+		},
+		"ko_chao": {
+			"sprite": "opp_sec_demonio_ko",
+			"frame": 2
+		},
+		"ko_fim": {
+			"sprite": "opp_sec_demonio_ko",
+			"frame": 3
+		}
+	},
+	"_tempos": "PROVISÓRIO: o Designer fecha os números; aqui estão os tempos desenhados. SAQUE (fase 1, cacador_heavy a 10 fps): aviso nos quadros 0-7 = 0,8 s (critério 18: >= 0,8 s), contato no quadro 8 = 0,8 s depois do início. Para um aviso mais longo, a tela segura cacador_draw_warn em loop e depois toca cacador_heavy a partir do quadro 8. Golpe forte do jogador durante o aviso = cacador_draw_broken (o duelo é cortado: não há finta). ALMA (fase 2, soul_grab a 10 fps): aviso nos quadros 0-7 = 0,8 s, contato no quadro 8 (0,8 s), puxa a alma no quadro 9 (0,9 s); se pegou, soul_swallow 1,0 s (2 quadros a 2 fps) = a janela. Para outro tempo de aviso, a tela usa soul_warn em loop e entra em soul_grab no quadro 8. TROCA (<= 3 s na 1ª vez): troca_cai 0,0-0,4 s (8 fps, o chapéu rola; a pistola passa ao quadro 1 = derrete) -> troca_brasa 0,5-1,5 s (1 quadro parado) -> troca_levanta 1,5-2,25 s (4 fps) -> a barra enche e o nome troca até 3,0 s. Depois da 1ª vez, a tela pode pular para o último quadro de troca_levanta (<= 1 s).",
+	"_alma": "A ALMA é dourada e quente (white/y2/y1/y0 com borda br3 pontilhada), sempre na HORIZONTAL, curta, do peito do lutador até a mão de brasa (soul_point); nunca de cima, nunca lilás (a sombra do mestre é lilás e fria). O fio é desenhado pela TELA (2 px, y2 em cima e y1 embaixo, uma ondinha), como no mockup fase10e2_demonio_v3_hangar_f2.png. Depois a luz entra no relicário do cinto (soul_swallow acende o relicário)."
+}
