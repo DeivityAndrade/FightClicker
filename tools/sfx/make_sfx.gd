@@ -89,6 +89,15 @@ func _initialize() -> void:
 	_salvar("bear_break", _urso_madeira_quebrando())
 	_salvar("bear_drum", _urso_baque(0.26, 78.0))
 	_salvar("bear_cough", _urso_tosse())
+	# Fase 10d2 (DEPOIS de todos: o ruido tem semente fixa). Os sons do ciborgue A PRENSA: maquina de usina feita em oficina.
+	_salvar("cib_tss", _cib_vapor(0.16, 0.5))
+	_salvar("cib_jam", _cib_travada())
+	_salvar("cib_plim", _cib_plim())
+	_salvar("cib_slap", _cib_tapa())
+	_salvar("cib_land", _cib_pouso())
+	_salvar("cib_drop", _cib_queda())
+	_salvar("cib_spark", _cib_faisca())
+	_salvar("cib_drum", _cib_batida())
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -1179,3 +1188,118 @@ func _urso_tosse() -> PackedFloat32Array:
 		var env := exp(-pow((t - 0.07) / 0.04, 2.0)) + 0.7 * exp(-pow((t - 0.2) / 0.05, 2.0))
 		s[i] = (a * 2.0 + sin(fase) * 0.4) * env
 	return _normalizar(s, 0.4)
+
+
+# Fase 10d2 - ciborgue A PRENSA.
+# Vapor curto de compressor: sopro filtrado que sobe e cai.
+func _cib_vapor(dur: float, nivel: float) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.55
+		var env := minf(t / 0.012, 1.0) * exp(-t * (5.0 / dur))
+		s[i] = (r - lp * 0.6) * env
+	return _normalizar(s, nivel * 0.6)
+
+
+# Travada metalica seca: clack curto + rangido de piston.
+func _cib_travada() -> PackedFloat32Array:
+	var n := int(0.32 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var fase2 := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var clack := sin(TAU * 410.0 * t) * exp(-t * 55.0) + sin(TAU * 1130.0 * t) * exp(-t * 70.0) * 0.5
+		fase += TAU * (180.0 + 60.0 * sin(t * 40.0)) / TAXA
+		fase2 += TAU * 233.0 / TAXA
+		var ranger := (signf(sin(fase)) * 0.25 + sin(fase2) * 0.15) * (1.0 if t > 0.07 else 0.0) * exp(-(t - 0.07) * 12.0) * minf((t - 0.07) / 0.02, 1.0)
+		s[i] = clack * 0.9 + maxf(ranger, -1.0)
+	return _normalizar(s, 0.45)
+
+
+# Destrava: "plim" de mola/metal, tom que cai um pouco.
+func _cib_plim() -> PackedFloat32Array:
+	var n := int(0.28 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	for i in n:
+		var t := float(i) / TAXA
+		var f := 1320.0 * (1.0 + 0.05 * exp(-t * 30.0))
+		s[i] = (sin(TAU * f * t) + 0.4 * sin(TAU * f * 2.41 * t) * exp(-t * 30.0)) * exp(-t * 16.0) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.35)
+
+
+# Tapa de mao de gente no metal: "tonc" abafado.
+func _cib_tapa() -> PackedFloat32Array:
+	var n := int(0.16 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.2
+		s[i] = (sin(TAU * 260.0 * t) * 0.7 + sin(TAU * 540.0 * t) * 0.25 * exp(-t * 40.0) + lp * 0.6 * exp(-t * 90.0)) * exp(-t * 28.0) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.45)
+
+
+# Aterrissagem pesada de metal no ringue: baque grave + tilintar curto.
+func _cib_pouso() -> PackedFloat32Array:
+	var n := int(0.4 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (58.0 * (1.0 + 1.0 * exp(-t * 28.0))) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.3
+		var metal := (sin(TAU * 310.0 * t) + sin(TAU * 497.0 * t) * 0.6) * exp(-t * 22.0) * 0.25
+		s[i] = (sin(fase) * exp(-t * 8.0) * 0.9 + lp * exp(-t * 60.0) * 0.4 + metal) * minf(t / 0.003, 1.0)
+	return _normalizar(s, 0.55)
+
+
+# Assobio curto de queda: tom que desce rapido.
+func _cib_queda() -> PackedFloat32Array:
+	var n := int(0.3 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (1500.0 * exp(-t * 4.0) + 300.0) / TAXA
+		s[i] = sin(fase) * minf(t / 0.03, 1.0) * exp(-pow(t / 0.2, 2.0))
+	return _normalizar(s, 0.25)
+
+
+# Faisca: chiado eletrico curto, em estalos.
+func _cib_faisca() -> PackedFloat32Array:
+	var n := int(0.22 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.7
+		var estalos := 1.0 if fmod(t, 0.021) < 0.006 else 0.25
+		s[i] = (r - lp * 0.3) * estalos * exp(-t * 11.0) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.3)
+
+
+# Batida grave (tambor/bombo da oficina).
+func _cib_batida() -> PackedFloat32Array:
+	var n := int(0.28 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (68.0 * (1.0 + 0.9 * exp(-t * 35.0))) / TAXA
+		s[i] = sin(fase) * exp(-t * 14.0) * minf(t / 0.003, 1.0)
+	return _normalizar(s, 0.5)
