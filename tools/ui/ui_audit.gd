@@ -48,6 +48,7 @@ const _F10C1 := preload("res://tools/ui/audit/estados_10c1.gd")
 const _F10C2 := preload("res://tools/ui/audit/estados_10c2.gd")
 const _F10D1 := preload("res://tools/ui/audit/estados_10d1.gd")
 const _F10D2 := preload("res://tools/ui/audit/estados_10d2.gd")
+const _F10E1 := preload("res://tools/ui/audit/estados_10e1.gd")
 const ESTADOS_TODOS := [
 	"garagem_treino", "garagem_dica", "garagem_loja", "garagem_maximo", "garagem_numeros_grandes", "hud_legado_grande",
 	"f12",
@@ -210,7 +211,7 @@ const ESTADOS_TODOS := [
 	"r2b_esc_vencido", "r2b_esc_raro", "r2b_ficha_chefe", "r2b_previa_susto", "r2b_previa_perdido", "r2b_entrada", "r2b_luta_arena",
 	"r2b_apagao", "r2b_premio_normal", "r2b_premio_raro", "r2b_menu_cartaz", "r2b_personalizacao", "r2b_capuz_convite",
 	# Fase 8b1: liga nacional (telão ao vivo da arena nacional, HUD, prévias, sinais, vitória e fim com o cinturão nacional, cartaz)
-] + _F8B1.NOMES + _F8B2.NOMES + _F8B3.NOMES + _F8B4.NOMES + _P2D.NOMES + _P2E.NOMES + _P2F.NOMES + _F9A2.NOMES + _F9B.NOMES + _F9C1.NOMES + _F9C2.NOMES + _F10A.NOMES + _F10B.NOMES + _F10C1.NOMES + _F10C2.NOMES + _F10D1.NOMES + _F10D2.NOMES
+] + _F8B1.NOMES + _F8B2.NOMES + _F8B3.NOMES + _F8B4.NOMES + _P2D.NOMES + _P2E.NOMES + _P2F.NOMES + _F9A2.NOMES + _F9B.NOMES + _F9C1.NOMES + _F9C2.NOMES + _F10A.NOMES + _F10B.NOMES + _F10C1.NOMES + _F10C2.NOMES + _F10D1.NOMES + _F10D2.NOMES + _F10E1.NOMES
 
 const NOS_MISTA := ["body_jab", "career_purse", "career_scouting"]
 const NOS_TODOS := ["body_jab", "body_muscle_memory", "body_heavy_hands", "body_crew", "body_crew_2", "career_purse",
@@ -273,6 +274,7 @@ var _f10c1 = preload("res://tools/ui/audit/estados_10c1.gd").new(self)
 var _f10c2 = preload("res://tools/ui/audit/estados_10c2.gd").new(self)
 var _f10d1 = preload("res://tools/ui/audit/estados_10d1.gd").new(self)
 var _f10d2 = preload("res://tools/ui/audit/estados_10d2.gd").new(self)
+var _f10e1 = preload("res://tools/ui/audit/estados_10e1.gd").new(self)
 var _estr = preload("res://tools/ui/audit/regras_estritas.gd").new(self)  # regras da fase Identidade (--estrito)
 var achados_arquivo := ""  # --achados <arquivo>: grava os achados das regras estritas (TSV)
 var simular_trava := ""  # --simular-trava <estado>: prende esse estado de propósito (prova o vigia de tempo)
@@ -738,6 +740,7 @@ func _rodar() -> void:
 	await _f10c2._rodar_fase10c2()
 	await _f10d1._rodar_fase10d1()
 	await _f10d2._rodar_fase10d2()
+	await _f10e1._rodar_fase10e1()
 	await _menu._rodar_menu()
 	_fechar_cena()
 

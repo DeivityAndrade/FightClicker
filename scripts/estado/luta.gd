@@ -278,6 +278,10 @@ func _resultado_salvo(res: Dictionary) -> Dictionary:
 		r["bear"] = {"paw_hits": int(res.bear.paw_hits), "paws": (res.bear.paws as Array).size(), "open_hits": int(res.bear.open_hits)}
 		if bool(res.bear.get("jam", false)):  # 10d2: A PRENSA: as horas dos emperras (o desafio `ko_open` lê com `t_ko`)
 			r["bear"]["jams"] = (res.bear.jams as Array).duplicate()
+		if bool(res.bear.get("echo", false)):  # 10e1: O VIGIA: as horas dos ecos e os golpes fortes que acertaram (o desafio `no_heavy` lê)
+			r["bear"]["echoes"] = (res.bear.echoes as Array).duplicate()
+			r["bear"]["echo_hits"] = int(res.bear.echo_hits)
+			r["bear"]["heavy_hits"] = int(res.bear.heavy_hits)
 	return r
 
 
@@ -470,7 +474,9 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		if not bool(salvo.win) and res.has("bear"):
 			var mu_u: Luta = usado if usado != null else gs.motor
 			nota_u = mu_u.nota_adversario(res, _array_adversario(opp))
-		if gs._secreto.e_ciborgue(opp):  # 10d2: A PRENSA: o bloco `cyborg` (tique, emperra e janela; poses em pé, no chão e no clinch)
+		if gs._secreto.e_mestre(opp):  # 10e1: O VIGIA: o bloco `mestre` (lanterna, sombra, eco e janela; poses em pé, no chão e no clinch)
+			info["mestre"] = gs._secreto.info_mestre(opp, res, salvo, nota_u, eventos)
+		elif gs._secreto.e_ciborgue(opp):  # 10d2: A PRENSA: o bloco `cyborg` (tique, emperra e janela; poses em pé, no chão e no clinch)
 			info["cyborg"] = gs._secreto.info_cyborg(opp, res, salvo, nota_u, eventos)
 		else:
 			info["bear"] = gs._secreto.info_luta(opp, res, salvo, nota_u)

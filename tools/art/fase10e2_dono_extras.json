@@ -1,0 +1,200 @@
+{
+	"_sobre": "Fase 10e2 (Artista de Personagens): peças NOVAS do dono do torneio pedidas no design §12.3 (a folha aprovada em fase10e2_dono_sprites.json não mudou; lá só entraram cacador_clinch_punch, clinch_punch, troca_cai_chao, o relicário e as âncoras relic_at). Gerado por tools/art/make_arte_fase10e2_demonio_extras.gd. NÃO registrado no manifest.",
+	"sprites": {},
+	"fx_signal_holster": {
+		"frame_size": [
+			24,
+			24
+		],
+		"frames": 3,
+		"fps": 8,
+		"pivot": [
+			12,
+			12
+		],
+		"anim": {
+			"pulsa": [
+				0,
+				1,
+				2,
+				1
+			]
+		},
+		"note": "10e2 §3.10: sinal da FASE 1 por cima do pano: a mão de cá aberta, dedos para baixo, pairando sobre a boca do coldre vazio; a espora tilinta embaixo à esquerda (maior no quadro 1, junto com o som dono_spur). Dourado e couro. 3 quadros 24x24 em laço (0-1-2-1) a 8 fps enquanto o sinal está ativo e o pano está em cima; pivô (12,12) = o meio, posto na âncora do quadro (signal_over_sheet.anchor). Contorno ink e halo pontilhado: lê por cima do pano claro e do fundo escuro.",
+		"file": "res://assets/sprites/chave_mundial/secreto/fx_signal_holster.png"
+	},
+	"fx_signal_ember": {
+		"frame_size": [
+			24,
+			24
+		],
+		"frames": 3,
+		"fps": 8,
+		"pivot": [
+			12,
+			12
+		],
+		"anim": {
+			"pulsa": [
+				0,
+				1,
+				2,
+				1
+			]
+		},
+		"note": "10e2 §3.10: sinal da FASE 2 por cima do pano: a mão de brasa ABERTA, dedos para cima, crosta escura com rachaduras quentes; halo laranja (nada de dourado: o dourado é só a alma). 3 quadros 24x24 em laço (0-1-2-1) a 8 fps enquanto o sinal está ativo e o pano está em cima; pivô (12,12) = o meio, posto na âncora do quadro (signal_over_sheet.anchor). Contorno ink e halo pontilhado: lê por cima do pano claro e do fundo escuro.",
+		"file": "res://assets/sprites/chave_mundial/secreto/fx_signal_ember.png"
+	},
+	"fx_signal_lantern": {
+		"frame_size": [
+			24,
+			24
+		],
+		"frames": 3,
+		"fps": 8,
+		"pivot": [
+			12,
+			12
+		],
+		"anim": {
+			"pulsa": [
+				0,
+				1,
+				2,
+				1
+			]
+		},
+		"note": "10e2 §3.10 (regra geral R1): o sinal do VIGIA por cima do pano: a lanterna do cinto acesa, a lente de frente e o facho curto; 3-4 pontinhos lilás embaixo = a sombra começando no chão. Âncora 'lantern' do registro do mestre. 3 quadros 24x24 em laço (0-1-2-1) a 8 fps enquanto o sinal está ativo e o pano está em cima; pivô (12,12) = o meio, posto na âncora do quadro (signal_over_sheet.anchor). Contorno ink e halo pontilhado: lê por cima do pano claro e do fundo escuro.",
+		"file": "res://assets/sprites/chave_mundial/secreto/fx_signal_lantern.png"
+	},
+	"arena_hangar_sunset": {
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"note": "10e2 §3.9: camada PARADA da final, só nesta luta: o sol baixo entrando pela porta do hangar (o céu da porta esquenta, as árvores ficam em contraluz), um facho de luz dourada pontilhada deitado na lona e poeira PARADA no chão. Desenhar logo acima do arena_hangar_bg e abaixo do crowd_back, na posição (0,0). Nada se move.",
+		"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_sunset.png"
+	},
+	"arena_hangar_ember": {
+		"frame_size": [
+			640,
+			360
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			0,
+			0
+		],
+		"pos": [
+			0,
+			0
+		],
+		"note": "10e2 §3.9: a MESMA camada em brasa: troca no lugar da sunset uma vez, na troca de fase (junto com a pistola derretendo, 0,5 s). Mesma posição e ordem. Parada.",
+		"file": "res://assets/sprites/chave_mundial/hangar/arena_hangar_ember.png"
+	},
+	"secret_wanted_poster": {
+		"frame_size": [
+			112,
+			152
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			56,
+			4
+		],
+		"portrait_rect": [
+			24,
+			34,
+			64,
+			64
+		],
+		"title_rect": [
+			8,
+			11,
+			96,
+			16
+		],
+		"reward_rect": [
+			12,
+			102,
+			84,
+			38
+		],
+		"note": "10e2 §6: o cartaz PROCURA-SE pregado (pivô = o prego). A tela escreve: secret_dono_wanted_title na faixa do título (title_rect), secret_dono_wanted_reward e o dia nas linhas (reward_rect), e desenha o retrato do discípulo (32x32) em 2x em portrait_rect. O lacre de cera com o chapéu é a marca da organização. Fundo de papel envelhecido, sem texto embutido.",
+		"file": "res://assets/sprites/chave_mundial/secreto/secret_wanted_poster.png"
+	},
+	"secret_wanted_stamp": {
+		"frame_size": [
+			103,
+			21
+		],
+		"frames": 2,
+		"fps": 0,
+		"pivot": [
+			51,
+			10
+		],
+		"note": "10e2 §6: o carimbo vermelho sobre o cartaz quando ele é vencido (título secreto). Quadro 1 = com o texto RECOMPENSA: PAGA (tinta falhada); quadro 0 = só a moldura dupla, para a tela escrever outro texto por dentro com a mesma cor (r2). Colar centralizado sobre a janela do retrato (o rosto continua aparecendo nas bordas).",
+		"file": "res://assets/sprites/chave_mundial/secreto/secret_wanted_stamp.png"
+	},
+	"secret_ficha_verso": {
+		"frame_size": [
+			128,
+			88
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			64,
+			44
+		],
+		"fine_print_rect": [
+			10,
+			52,
+			108,
+			26
+		],
+		"note": "10e2 §6: o VERSO da ficha de inscrição da 10d1: o papel virado, com a frente aparecendo pelo avesso (linhas e a assinatura do discípulo espelhadas, bem claras), o vinco da dobra e o lacre pequeno. A tela escreve secret_ficha_verso (a letra miúda da alma) dentro de fine_print_rect, em fonte pequena e cor escura (br0). Dossiê e vinheta (a juíza vira a ficha).",
+		"file": "res://assets/sprites/chave_mundial/secreto/secret_ficha_verso.png"
+	},
+	"trophy_dono": {
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			22,
+			29
+		],
+		"note": "10e2: troféu do DONO DO TORNEIO (dono_relicario): o RELICÁRIO dourado APAGADO (vidro escuro), deitado sobre os pinos, a corrente caindo pela frente do pedestal. 44x30, pivô (22,29) como os outros.",
+		"file": "res://assets/sprites/chave_mundial/trophy_dono.png"
+	},
+	"trophy_dono_rare": {
+		"frame_size": [
+			44,
+			30
+		],
+		"frames": 1,
+		"fps": 0,
+		"pivot": [
+			22,
+			29
+		],
+		"note": "10e2: troféu raro (desafio NO SEGUNDO DA ALMA): o relicário com a LUZ DOURADA intacta dentro, halo pontilhado, brilhinhos e um fio dourado curto saindo na horizontal; plaquinha dourada.",
+		"file": "res://assets/sprites/chave_mundial/trophy_dono_rare.png"
+	}
+}

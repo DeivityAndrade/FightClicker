@@ -71,8 +71,9 @@ var _alley := false  # Ronda 2a1: luta da noite de briga (vulto x bandido, arena
 var _mundo_noite := false  # 10a: a noite é a CHAVE MUNDIAL (`night == "world"`; também conta como `_alley`)
 var _mn: LutaMundo  # 10a: arena do terraço, coelho, aviso/lençol do Magno, brilho e ginásio do Nonato (ui/luta_mundo.gd)
 var _pn: LutaPano  # 10c2: O LENÇOL do Gato Preto (o pano que cobre o adversário; só visual; ui/luta_pano.gd). null = sem a arte nesta luta
-var _ur  # LutaUrso | LutaCiborgue (10d2: mesma interface, sem tipo) -- 10d1: o urso ARMANDO PARDO do torneio secreto (pose pelos eventos do motor, entrada do banco, EM PÉ!; só visual; ui/luta_urso.gd). null = outra luta
+var _ur  # LutaUrso | LutaCiborgue | LutaMestre (10d2/10e1: mesma interface, sem tipo) -- 10d1: o urso ARMANDO PARDO do torneio secreto (pose pelos eventos do motor, entrada do banco, EM PÉ!; só visual; ui/luta_urso.gd). null = outra luta
 var _num_dourado := false  # 10d1: o número de dano deste golpe seu caiu na janela aberta do urso (cor Y0 + brilho)
+var _num_eco := false  # 10e1: o número de dano deste golpe é o do ECO do Vigia (cor lilás)
 var _aviso_t := -100.0  # 10c2: o relógio em que o último aviso de texto do adversário/pano começou (a régua: ≥ 1,2 s entre avisos)
 var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
 var _dados_f2: Dictionary = {}  # 10b: a fase 2 do chefe (os dados completos da luta); vazio = a luta acaba na fase 1
@@ -203,7 +204,7 @@ func _ready() -> void:
 func _montar(opp_id: String) -> void:
 	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
 	_aviso_t = -100.0
-	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else null)  # 10d2: a PRENSA
+	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else (LutaMestre.new(self) if LutaMestre.e_mestre(luta) else null))  # 10d2: a PRENSA; 10e1: O VIGIA
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -1635,6 +1636,8 @@ func _repouso(i: int) -> void:
 				spr.parar(2)  # guarda alta parada (como o "guard")
 			else:
 				spr.tocar([0, 1, 2, 3], float(UiTema.sprite(spr.nome_sprite).get("fps", 6.0)), true)
+				if i == 1 and _ur != null and _ur.has_method("ajustar_repouso"):
+					_ur.ajustar_repouso(spr)  # 10e1: espera do eco e janela são folhas de 2 quadros
 	_ajustar_sombra(i)
 	_atualizar_suor(i)
 
@@ -1748,6 +1751,7 @@ func _acertou(e: Dictionary) -> void:
 	if _ur != null and alvo == 1 and quem == 0:
 		_ur.ao_golpe_seu(e)  # 10d1: derrubado ou preso, a subida acaba
 	_num_dourado = _ur != null and _ur.dourado(e)
+	_num_eco = _ur != null and _ur.has_method("eco") and _ur.eco(e)  # 10e1: o número do eco da sombra sai em lilás
 	var no_pano := alvo == 1 and _pn != null and _pn.coberto()  # 10c2: o soco cai debaixo do pano
 	if alvo == 1 and _borracha():
 		_mn.visitante().quica(_pn.filtrar_quique(e) if _pn != null else e)  # 10c1: BOING! / ESCORREGOU! (1 aviso por vez) e a máscara que escorrega
@@ -2122,6 +2126,8 @@ func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2
 		# 8a1: contra a guarda fechada o número é cinza e pequeno (1x) mesmo no crítico: o dano que passou é menor, e se vê.
 		var txt_g := UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}) if forte else NumberFormat.fmt(dano)
 		n.iniciar(txt_g, UiTema.G2, false, "", origem, 0.6, 20.0)
+	elif _num_eco and not bloqueado:
+		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}) if forte else NumberFormat.fmt(dano), UiTema.P2, forte, "", origem + Vector2(0, -6), 0.8, 24.0)  # 10e1: o eco da sombra, em lilás
 	elif tipo == "crit":
 		n.iniciar(UiTema.txt("fight_crit", "{n}!", {"n": NumberFormat.fmt(dano)}), UiTema.R3, true, "", origem + Vector2(0, -6), 0.8, 24.0)
 	elif tipo == "counter":

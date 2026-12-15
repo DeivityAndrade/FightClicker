@@ -57,7 +57,7 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 			t.erase(k)
 	# 10d1: derrota para o urso: o motivo é a nota dele (a patada, os arranhões, a queda ou o pelo) e a dica é a dela; a nota da passiva e a dica
 	# genérica não repetem o que a nota já diz.
-	if (str(t.get("opp_note_id", "")).begins_with("adv_urso_") or str(t.get("opp_note_id", "")).begins_with("adv_cib_")) and str(t.get("opp_note", "")) != "":
+	if (str(t.get("opp_note_id", "")).begins_with("adv_urso_") or str(t.get("opp_note_id", "")).begins_with("adv_cib_") or str(t.get("opp_note_id", "")).begins_with("adv_mestre_")) and str(t.get("opp_note", "")) != "":
 		t = t.duplicate()
 		t["reason"] = str(t.opp_note)
 		t["tip"] = str(t.get("opp_note_tip", ""))

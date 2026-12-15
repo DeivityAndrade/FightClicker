@@ -90,7 +90,7 @@ func _teste_dados() -> void:
 	checar(not c.is_empty(), "o ciborgue entra na escada (data/league_secret.json)")
 	checar_igual(dados.indice_adversario(URSO), 18, "o urso segue no índice 18")
 	checar_igual(dados.indice_adversario(CIB), 19, "índice 19 = A PRENSA (depois do urso)")
-	checar_igual(dados.adversarios.size(), 20, "a escada tem 20 (20 = escada completa)")
+	checar_igual(dados.adversarios.size(), 21, "a escada tem 21 (20 = o vigia da 10e1, 21 = escada completa)")
 	checar(str(c.league) == "secret" and str(c.location) == "temple", "liga secret, no templo")
 	checar(absf(float(c.strength) - 12.0e12) < 1.0 and absf(float(c.agility) - 4.0e12) < 1.0 and absf(float(c.endurance) - 13.0e12) < 1.0, "força/agilidade/resistência 12T / 4T / 13T")
 	checar(int(c.prize_money) == 1000000 and int(c.prize_fame) == 1500 and int(c.prep_days) == 8 and not bool(c.belt), "prêmio $1.000.000, 1.500 de fama, 8 dias, sem cinturão")
@@ -339,8 +339,8 @@ func _teste_escada() -> void:
 	var r2: Dictionary = gs.concluir_luta()
 	checar(bool(r2.win) and bool(r2.get("secret_won", false)), "vence A PRENSA")
 	checar_igual(gs.indice_escada, 20, "vencer leva ao índice 20")
-	checar_igual(gs.estado_escada(), "end", "CAMPANHA COMPLETA (end)")
-	checar(not r2.has("secret_next_line"), "depois do último não há próximo inscrito")
+	checar_igual(gs.estado_escada(), "fight", "10e1: depois da PRENSA vem o vigia (fight)")
+	checar(r2.has("secret_next_line") and not r2.has("secret_close_line"), "10e1: a PRENSA anuncia o próximo inscrito e não fecha a escada")
 	_liberar(gs)
 
 
@@ -559,8 +559,8 @@ func _teste_vitoria_e_fecho() -> void:
 	checar(int(r.fame) == 1500 and gs.fama - fama0 == 1500 and gs.dinheiro > din0, "prêmio de fama: 1.500")
 	checar(bool(r.secret_first_win) and str(r.secret_prize_title) == "PRENSA VENCIDA" and str(r.secret_press_title) == "QUEM TRAVOU A PRENSA", "1ª vitória: título e manchete")
 	checar(str(r.get("secret_menu_mark", "")) == "UM PARAFUSO NA PRATELEIRA", "1ª vitória: marca do menu")
-	checar(str(r.get("secret_close_line", "")) == "LISTA CONFERIDA. NÃO CONSTA MAIS NADA.", "fecho da 10d na 1ª vitória: '%s'" % str(r.get("secret_close_line", "")))
-	checar(not r.has("bear_partner") and not r.has("secret_next_line"), "sem parceiro do templo e sem próximo inscrito")
+	checar(not r.has("secret_close_line"), "10e1: o fecho da 10d saiu da PRENSA (só o último da liga fecha)")
+	checar(not r.has("bear_partner") and str(r.get("secret_next_line", "")) != "", "sem parceiro do templo; com o próximo inscrito (o vigia)")
 	checar(gs.marco("secret_cyborg_won"), "marco secret_cyborg_won")
 	checar(str(r.secret_trophy.id) == "cib_bolt" and not bool(r.secret_trophy.rare) and str(r.secret_trophy.name) == "PARAFUSO DA PRENSA DOURADO", "troféu comum cib_bolt")
 	var disparou := false
@@ -569,7 +569,7 @@ func _teste_vitoria_e_fecho() -> void:
 			disparou = true
 	checar(disparou, "a fala da juíza (secret_10d_closed) entra na fila")
 	var t: Dictionary = gs.trofeus_secretos()
-	checar(str(t.id) == "urso_claw" and (t.items as Array).size() == 2, "trofeus: as chaves do urso em cima e `items` com os 2")
+	checar(str(t.id) == "urso_claw" and (t.items as Array).size() == 3, "trofeus: as chaves do urso em cima e `items` com os 3")
 	checar(str(t.items[1].id) == "cib_bolt" and bool(t.items[1].common) and not bool(t.items[1].rare) and bool(t.items[0].common), "troféu do ciborgue: comum (e o do urso vem da ficha)")
 	checar(int(gs.ficha_secreta(CIB).won) == 1 and int(gs.ficha_secreta(CIB).first_win_campaign) == 14, "ficha: 1 vitória, campanha 14")
 	checar(gs.urso_no_templo().is_empty() == false and not gs.urso_no_templo().has("x"), "o parceiro do templo continua sendo só o urso (C4)")
