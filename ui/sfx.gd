@@ -254,7 +254,7 @@ func cib(nome: String) -> void:
 	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
 
 
-## 10e1: os sons do VIGIA. Procura `mestre_<nome>.wav` e, sem o arquivo, usa um som de sempre com o tom trocado (placeholder aceitavel): lantern_on = clique da lanterna
+## 10e1: os sons do VIGIA (definitivos: assets/sfx/mestre_*.wav, gerados em tools/sfx/make_sfx.gd). A tabela abaixo so e o reserva se um arquivo faltar: lantern_on = clique da lanterna
 ## (o som do sinal), shadow_rise = a sombra descolando do chao, echo_hit = o golpe da sombra (abafado), shadow_land = a sombra tocando o chao (a janela fechou),
 ## lantern_off = a lanterna apagando no K.O., keys = o chaveiro da ronda, whoosh = o direto no ar da vinheta, drum = a batida do letreiro.
 const MESTRE_SONS := {

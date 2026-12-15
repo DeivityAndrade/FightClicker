@@ -98,6 +98,15 @@ func _initialize() -> void:
 	_salvar("cib_drop", _cib_queda())
 	_salvar("cib_spark", _cib_faisca())
 	_salvar("cib_drum", _cib_batida())
+	# Fase 10e1 (DEPOIS de todos): os sons do VIGIA e da sua sombra.
+	_salvar("mestre_lantern_on", _mestre_lanterna(true))
+	_salvar("mestre_shadow_rise", _mestre_sombra_sobe())
+	_salvar("mestre_echo_hit", _mestre_eco())
+	_salvar("mestre_shadow_land", _mestre_sombra_deita())
+	_salvar("mestre_lantern_off", _mestre_lanterna(false))
+	_salvar("mestre_keys", _mestre_chaveiro())
+	_salvar("mestre_whoosh", _mestre_direto())
+	_salvar("mestre_drum", _mestre_letreiro())
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -1303,3 +1312,127 @@ func _cib_batida() -> PackedFloat32Array:
 		fase += TAU * (68.0 * (1.0 + 0.9 * exp(-t * 35.0))) / TAXA
 		s[i] = sin(fase) * exp(-t * 14.0) * minf(t / 0.003, 1.0)
 	return _normalizar(s, 0.5)
+
+
+# Fase 10e1 - o VIGIA e a sombra.
+# Lanterna: clique de interruptor + zumbido fino que sobe (acende) ou clique + zumbido que morre (apaga).
+func _mestre_lanterna(acende: bool) -> PackedFloat32Array:
+	var dur := 0.3 if acende else 0.26
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	for i in n:
+		var t := float(i) / TAXA
+		var clique := (sin(TAU * 2100.0 * t) * 0.6 + sin(TAU * 900.0 * t) * 0.5) * exp(-t * 130.0)
+		var zumbido := 0.0
+		if acende:
+			var f := 330.0 + 90.0 * minf(t / 0.2, 1.0)
+			zumbido = (sin(TAU * f * t) + 0.3 * sin(TAU * f * 2.0 * t)) * minf(maxf(t - 0.02, 0.0) / 0.05, 1.0) * exp(-maxf(t - 0.12, 0.0) * 14.0) * 0.35
+		else:
+			var f2 := 420.0 * exp(-t * 6.0)
+			zumbido = sin(TAU * f2 * t) * exp(-t * 20.0) * 0.4
+		s[i] = (clique + zumbido) * minf(t / 0.001, 1.0)
+	return _normalizar(s, 0.4)
+
+
+# Sombra subindo: sopro grave e frio, sem brilho, como pano se erguendo.
+func _mestre_sombra_sobe() -> PackedFloat32Array:
+	var n := int(0.4 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	var lp2 := 0.0
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * (0.05 + 0.1 * t)
+		lp2 += (lp - lp2) * 0.3
+		fase += TAU * (70.0 + 60.0 * t) / TAXA
+		var env := sin(PI * minf(t / 0.4, 1.0)) * 0.9
+		s[i] = (lp2 * 2.2 + sin(fase) * 0.35) * env
+	return _normalizar(s, 0.35)
+
+
+# Eco do golpe: o mesmo "tump" do soco forte, abafado (passa-baixas) e com repeticoes curtas e secas.
+func _mestre_eco() -> PackedFloat32Array:
+	var n := int(0.5 * TAXA)
+	var seco := PackedFloat32Array()
+	seco.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (95.0 * (1.0 + 1.2 * exp(-t * 40.0))) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.12
+		seco[i] = (sin(fase) * exp(-t * 18.0) + lp * exp(-t * 50.0) * 0.8) * minf(t / 0.002, 1.0)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var atrasos := [0.0, 0.07, 0.14, 0.22]
+	var ganhos := [1.0, 0.45, 0.25, 0.12]
+	for k in atrasos.size():
+		var d := int(float(atrasos[k]) * TAXA)
+		for i in range(0, n - d):
+			s[i + d] += seco[i] * float(ganhos[k])
+	return _normalizar(s, 0.4)
+
+
+# Sombra deitando: "tum" baixo e curto, fecha a janela.
+func _mestre_sombra_deita() -> PackedFloat32Array:
+	var n := int(0.3 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (48.0 * (1.0 + 0.6 * exp(-t * 30.0))) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.08
+		s[i] = (sin(fase) * exp(-t * 13.0) + lp * exp(-t * 40.0) * 0.5) * minf(t / 0.004, 1.0)
+	return _normalizar(s, 0.45)
+
+
+# Chaveiro de vigia: tres tilintares metalicos desencontrados.
+func _mestre_chaveiro() -> PackedFloat32Array:
+	var n := int(0.45 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var inicios := [0.0, 0.07, 0.15, 0.24]
+	var freqs := [2350.0, 3070.0, 2680.0, 3410.0]
+	for i in n:
+		var t := float(i) / TAXA
+		var v := 0.0
+		for k in inicios.size():
+			var tt := t - float(inicios[k])
+			if tt >= 0.0:
+				var f := float(freqs[k])
+				v += (sin(TAU * f * tt) + 0.5 * sin(TAU * f * 1.58 * tt)) * exp(-tt * 30.0) * minf(tt / 0.001, 1.0) * (0.9 - 0.15 * k)
+		s[i] = v
+	return _normalizar(s, 0.3)
+
+
+# Direto no ar da vinheta: chiado de ar rapido, mais agudo que o sopro da sombra.
+func _mestre_direto() -> PackedFloat32Array:
+	var n := int(0.2 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * (0.25 + 0.4 * t / 0.2)
+		s[i] = (r - lp) * sin(PI * minf(t / 0.2, 1.0)) * 0.9
+	return _normalizar(s, 0.3)
+
+
+# Batida do letreiro: toc seco de madeira + baque curto.
+func _mestre_letreiro() -> PackedFloat32Array:
+	var n := int(0.24 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (82.0 * (1.0 + 0.8 * exp(-t * 40.0))) / TAXA
+		var toc := sin(TAU * 360.0 * t) * exp(-t * 70.0) * 0.5
+		s[i] = (sin(fase) * exp(-t * 16.0) + toc) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.45)
