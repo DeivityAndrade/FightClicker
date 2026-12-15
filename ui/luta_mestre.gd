@@ -459,15 +459,16 @@ func _lanterna(e: Dictionary, estreia: bool) -> void:
 
 ## A sombra sobe: em pé `sombra_rise` e depois `sombra_hold` (de pé, em loop); no chão e preso, os quadros de erguer da própria folha do eco, parada em pé.
 func _subir(estado: String) -> void:
-	if estado == "stand":
-		_sombra_tocar(str(tela.get("rise_sheet", "sombra_rise")), _seq(str(tela.get("rise_sheet", "sombra_rise"))), _fps(str(tela.get("rise_sheet", "sombra_rise"))), false, func() -> void:
-			var hold := str(tela.get("hold_sheet", "sombra_hold"))
-			_sombra_tocar(hold, _seq(hold), _fps(hold), true))
-	else:
-		var folha := _folha_eco(estado)
-		var hf := int(UiTema.sprite(_nome(folha)).get("hit_frame", 1))
-		var ate := maxi(hf - 1, 0)
-		_sombra_tocar(folha, _seq(folha, 0, ate), _fps(folha), false, func() -> void: _sombra_tocar(folha, [ate], _fps(folha), false))
+	var rise := _do_estado(str(tela.get("rise_sheet", "sombra_rise")), estado)
+	var hold := _do_estado(str(tela.get("hold_sheet", "sombra_hold")), estado)
+	_sombra_tocar(rise, _seq(rise), _fps(rise), false, func() -> void: _sombra_tocar(hold, _seq(hold), _fps(hold), true))
+
+
+## B2 (QA): a faixa da sombra do estado certo (`sombra_rise_ground`, `sombra_sink_clinch`...); sem ela, a de pé.
+func _do_estado(folha: String, estado: String) -> String:
+	if estado != "stand" and not UiTema.sprite(_nome(folha + "_" + estado)).is_empty():
+		return folha + "_" + estado
+	return folha
 
 
 func _folha_eco(estado: String) -> String:
@@ -488,9 +489,9 @@ func _agendar_eco(e: Dictionary) -> void:
 		if str(_l1().estado) == "ko":
 			return
 		_sombra_tocar(folha, _seq(folha, de), fps, false))
-	if estado == "stand":
+	if true:
 		var fim_eco := te + float(int(UiTema.sprite(_nome(folha)).get("frames", 3)) - hf - 1) / maxf(fps, 1.0)
-		var sink := str(tela.get("sink_sheet", "sombra_sink"))
+		var sink := _do_estado(str(tela.get("sink_sheet", "sombra_sink")), estado)
 		var dur := maxf(te + float(tela.get("sink_s", 0.5)) - fim_eco, 0.2)
 		t._cue(fim_eco, func() -> void:
 			if str(_l1().estado) == "ko":
@@ -509,7 +510,7 @@ func _abrir(e: Dictionary, idx: int) -> void:
 	var janela := str(folhas.get(estado, "window"))
 	if _estado_visual() == estado and _pose_livre():
 		_tocar_folha(janela, true)
-	if idx in c.get("window_text_at", []):
+	if idx in c.get("window_text_at", []) and not (t._banner.visible or t._banner_sub.visible):  # nunca sobre o letreiro (ROUND)
 		_aviso_texto(str(tela.get("window_text", "fight_mestre_open")), "BATA!", UiTema.Y2, true)
 
 
@@ -651,6 +652,9 @@ func _marco(m: Dictionary) -> void:
 			spr.definir(_nome("land"))
 			spr.tocar([0, 1], 4.0, false)
 		"demo_lantern":
+			_tap_s.erase("bow")
+			var hold_d := str(tela.get("hold_sheet", "sombra_hold"))  # B3 (QA): o cumprimento acabou; a demonstração volta à faixa de pé
+			_sombra_tocar(hold_d, _seq(hold_d), _fps(hold_d), true)
 			_tocar_folha("heavy", false, func() -> void:
 				if t._pre == "urso":
 					fase = "wait"

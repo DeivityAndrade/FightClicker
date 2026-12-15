@@ -495,6 +495,9 @@ func info_mestre(opp: Dictionary, res: Dictionary, salvo: Dictionary, nota: Dict
 		i += 1
 		if avisos.size() >= qtd or i < de:
 			continue
+		var r_ja: float = floor((float(e) + 0.1) / rl) * rl  # B1 (QA): eco que já cai dentro do letreiro do round (de R até R + 1,1) não leva o BATA!
+		if r_ja > 0.0 and float(e) < r_ja + 1.1:
+			continue
 		var r_prox: float = (floor(float(e) / rl + 1.0e-9) + 1.0) * rl  # o próximo letreiro de round depois do eco
 		if float(e) + dur_aviso <= r_prox + 1.0e-9 and r_prox < float(gs.lutas.combate.time_limit) - 1.0e-9 or r_prox >= float(gs.lutas.combate.time_limit) - 1.0e-9:
 			avisos.append(i - 1)

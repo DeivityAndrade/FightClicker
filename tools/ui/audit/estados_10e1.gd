@@ -311,7 +311,7 @@ func _casos() -> void:
 		var lt := _ev(info, "lantern", estado, 1.5, 1.2)
 		if quer_lan:
 			await _d1()._ver_luta(n_lan, tl, float(lt.t) + 0.12, func() -> void:
-				au._exigir(_camada(tl) in ["sombra_echo_ground", "sombra_echo_clinch", "sombra_idle_ground"], n_lan, "a sombra do chão se ergue (%s)" % _camada(tl)))
+				au._exigir(_camada(tl) in ["sombra_echo_ground", "sombra_echo_clinch", "sombra_idle_ground", "sombra_rise_ground", "sombra_rise_clinch", "sombra_hold_ground", "sombra_hold_clinch"], n_lan, "a sombra do chão se ergue (%s)" % _camada(tl)))
 		if au._quer(n_eco):
 			await _d1()._ver_luta(n_eco, tl, float(op.t) + 0.04, func() -> void:
 				au._exigir(_camada(tl).begins_with("sombra_echo"), n_eco, "a sombra bate no %s (%s)" % [estado, _camada(tl)])
