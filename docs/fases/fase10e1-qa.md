@@ -72,3 +72,6 @@ Comparado com "A SOMBRA REPETE!" (capturas na pasta de rascunho: `luta33\c004_t1
 
 ### Veredito do reteste
 B1, B2 e B3 fechados. **B4 aberto** (visual, não mexe em regra): recomendo corrigir antes do Diretor, é pequeno. Demais ressalvas (R1 lanterna sob o pano, R2 rótulo LANTERNA) continuam como estavam.
+
+## Reteste B4 (Produtor, 2026-12-15)
+- B4 corrigido em ui/luta_mestre.gd: cor Y1, 34 px acima da cabeça em cada estado, opaco a janela inteira. ui_audit estrito f10e1_* 0 problemas; run_tests passou. Capturas no auge de pé e no chão conferidas pelo Produtor.
