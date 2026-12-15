@@ -255,6 +255,10 @@ func faixas_f1() -> Array:
 		["held_clinch", [Pr, sobe(Pr, V(1, 0)), sobe(Pr, V(0, 1)), sobe(Pr, V(-1, 0))], 8.0, true, {"sb": ["preso"],
 			"note": "Preso no clinch: curvado, a aba baixa, as mãos agarradas na cintura do lutador; se debate 1 px."}],
 		["hit_clinch", [sobe(Pr, V(-2, 2)), sobe(Pr, V(-1, 1)), Pr], 12.0, false, {"sb": ["preso_dano_a", "preso_dano_b", "preso_volta"]}],
+		["clinch_punch", [com(sobe(Pr, V(-2, 0)), {"hN": V(98, 106), "hF": V(118, 88), "maoN": "punho"}),
+			com(sobe(Pr, V(3, -1)), {"hN": V(122, 72), "hF": V(116, 90), "maoN": "punho", "head": "golpe"}), Pr], 10.0, false,
+			{"hit_frame": 1, "sb": ["preso_arma", "preso_soco", "preso_volta2"],
+			"note": "10e2 (pedido §12.3): preso no clinch ele ainda bate: solta a mão de cá, encolhe e dá um soco curto de baixo na costela. Sem aviso (o saque nunca sai preso)."}],
 		["entrance", [ANDA1(0), ANDA1(1)], 4.0, true, {"sb": ["entra"],
 			"note": "Entrada: anda devagar (a UI anda com o sprite) trazendo a pistola na mão de lá, SEGURA PELO CANO e apontada para o chão (nunca para alguém). Depois, 'land'."}],
 		["land", [ENTREGA1(false), ENTREGA1(true), G], 4.0, false, {"sb": ["entrega", "mao_vazia", "guarda_entrada"],
@@ -296,6 +300,10 @@ func faixas_f2() -> Array:
 			{"sb": ["desiste2"], "note": "Desiste: a mão de brasa bate na lona 3 vezes (quadros 1, 3, 5)."}],
 		["held_clinch", [Pr, sobe(Pr, V(1, 0)), sobe(Pr, V(0, 1)), sobe(Pr, V(-1, 0))], 8.0, true, {"sb": ["preso2"]}],
 		["hit_clinch", [sobe(Pr, V(-2, 2)), sobe(Pr, V(-1, 1)), Pr], 12.0, false, {"sb": ["preso2_dano_a", "preso2_dano_b", "preso2_volta"]}],
+		["clinch_punch", [com(sobe(Pr, V(-2, 0)), {"hN": V(104, 112), "maoN": "punho"}),
+			com(sobe(Pr, V(4, -1)), {"hN": V(136, 76), "maoN": "punho", "head": "aviso"}), Pr], 10.0, false,
+			{"hit_frame": 1, "sb": ["preso2_arma", "preso2_soco", "preso2_volta2"],
+			"note": "10e2 (pedido §12.3): o golpe do demônio preso no clinch: o punho de brasa sobe curto na costela. Sem aviso (o agarrão nunca sai preso)."}],
 		["land", [LEVANTA2(true), G], 4.0, false, {"sb": ["chegou2"],
 			"note": "Fim da troca, se a tela quiser um respiro: meio de pé e a guarda. A ENTRADA do demônio é a troca (troca_*)."}],
 		["victory", [com(ENGOLIU(), {"hN": V(112, 96), "hF": V(48, 94), "maoN": "aberta", "maoF": "aberta"}),
@@ -309,6 +317,10 @@ func faixas_troca() -> Array:
 		["troca_cai", [TOMOU(G, true), CAI_MEIO(), limpa(D.t1_caido(false))], 8.0, false, {"hold_last": true,
 			"sb": ["troca_tomou", "troca_caindo", "troca_caido"],
 			"note": "TROCA 0,0-0,4 s: K.O. da fase 1 À VISTA: toma o golpe, cai de COSTAS, o chapéu sai voando e rola para fora (fica de pé sobre a aba). Ao mesmo tempo a pistola da mesa começa a derreter (opp_sec_demonio_pistola quadro 1)."}],
+		["troca_cai_chao", [com(CHAO1(), {"hN": V(70, 124), "hF": V(60, 128), "sN": 1.0, "sF": 1.0, "maoN": "pende", "maoF": "pende",
+			"head": "golpe", "chapeu_solto": [V(112, 114), 0.0, "rola"]}), limpa(D.t1_caido(false))], 6.0, false, {"hold_last": true,
+			"sb": ["troca_chao_solta", "troca_chao_caido"],
+			"note": "10e2 (pedido §12.3): a troca quando a fase 1 acaba com ele JÁ NO CHÃO (finalização): solta a guarda e tomba de costas, o chapéu levanta do chão e rola para a frente; o último quadro é o mesmo de troca_cai (segue para troca_brasa)."}],
 		["troca_brasa", [limpa(D.t1_caido(true))], 1.0, false, {"hold_last": true, "sb": ["troca_brasa"],
 			"note": "TROCA 0,5-1,5 s: caído, a brasa sobe pelas COSTURAS do sobretudo, das mangas e da calça (segurar este quadro ~1 s)."}],
 		["troca_levanta", [LEVANTA2(false), LEVANTA2(true), G2()], 4.0, false, {"hold_last": true,
@@ -364,6 +376,51 @@ func cartao(fr: Image, r: Rect2i, k: int) -> Image:
 func rel(p: Vector2) -> Array:
 	return [int(round(D.W - 1 - p.x)) - PIVO.x, int(round(p.y)) - PIVO.y]
 
+const RELIC_Q := 15
+
+## recorta o relicário de verdade (a guarda do demônio) e acende 0, 1 ou 2 pontos na janela
+func relicario_camada() -> Image:
+	var G := G2().duplicate(true)
+	D.build("A", G)
+	var im: Image = D.render()
+	var rc: Vector2 = (G.hip as Vector2) + V(3, -7)
+	var c := Vector2i(int(rc.x), int(rc.y))
+	var h := RELIC_Q / 2
+	var base := Image.create_empty(RELIC_Q, RELIC_Q, false, Image.FORMAT_RGBA8)
+	for y in range(-h, h + 1):
+		for x in range(-h, h + 1):
+			var q := c + Vector2i(x, y)
+			if D.idat(q.x, q.y) == D.P_RELIC:
+				base.set_pixel(x + h, y + h, im.get_pixel(q.x, q.y))
+	# apagado: a janela escura (vidro sem luz) no meio
+	var f0: Image = base.duplicate()
+	for o: Vector2i in [Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1)]:
+		f0.set_pixel(h + o.x, h + o.y, L.col("br0"))
+	var quadros := [f0]
+	for n in [1, 2]:
+		var f: Image = f0.duplicate()
+		var pts := [Vector2i(0, 0)] if n == 1 else [Vector2i(0, -1), Vector2i(0, 1)]
+		for p: Vector2i in pts:
+			f.set_pixel(h + p.x, h + p.y, L.col("white"))
+			for o: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0)]:
+				if f.get_pixel(h + p.x + o.x, h + p.y + o.y).a > 0.0:
+					f.set_pixel(h + p.x + o.x, h + p.y + o.y, L.col("y2"))
+		# reflexo dourado pontilhado em volta (no couro do cinto), mais forte com 2 almas
+		for y in RELIC_Q:
+			for x in RELIC_Q:
+				if f.get_pixel(x, y).a > 0.0:
+					continue
+				var dd := Vector2(x - h, (y - h) * 0.8).length()
+				if dd < 5.6 + n * 0.6 and dd > 4.2 and (x + y * 2) % (4 - n) == 0:
+					f.set_pixel(x, y, L.col("y0" if n == 1 else "y1"))
+		quadros.append(f)
+	var out := Image.create_empty(RELIC_Q * 3, RELIC_Q, false, Image.FORMAT_RGBA8)
+	for k in 3:
+		var fl: Image = quadros[k]
+		fl.flip_x()
+		out.blend_rect(fl, Rect2i(0, 0, RELIC_Q, RELIC_Q), Vector2i(k * RELIC_Q, 0))
+	return out
+
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	R = args[0].replace("\\", "/").trim_suffix("/") + "/"
@@ -400,6 +457,8 @@ func _init() -> void:
 			var heads := []
 			var alts := []
 			var hitp := []
+			var relic := []
+			var relic_vis := []
 			for P0 in quadros:
 				var P: Dictionary = (P0 as Dictionary).duplicate(true)
 				D.build("A", P)
@@ -420,6 +479,13 @@ func _init() -> void:
 				var sb := bbox(flipped(D.silhueta()))
 				alts.append(GY - sb.position.y + 1)
 				hitp.append(rel((aN[1] as Vector2) + dN * 7.0))
+				if int(P.forma) == 2 and not P.get("deitado", false):
+					var rc: Vector2 = (P.hip as Vector2) + V(3, -7)
+					relic.append(rel(rc))
+					relic_vis.append(D.idat(int(rc.x), int(rc.y)) == D.P_RELIC)
+				else:
+					relic.append(null)
+					relic_vis.append(false)
 			var strip := Image.create_empty(W * frs.size(), H, false, Image.FORMAT_RGBA8)
 			for k in frs.size():
 				blit(strip, frs[k], k * W, 0)
@@ -428,6 +494,9 @@ func _init() -> void:
 				"frame_size": [W, H], "frames": frs.size(), "fps": f[2], "pivot": [PIVO.x, PIVO.y], "loop": f[3],
 				"hands": hands, "head_at": heads, "body_height_px": alts,
 				"phase": 1 if pre == "cacador_" else (0 if act.begins_with("troca") else 2)}
+			if relic.any(func(r): return r != null):
+				e["relic_at"] = relic
+				e["relic_visible"] = relic_vis
 			for k in ["hit_frame", "ground_frame", "hold_last", "note", "warn_frames", "soul_frame"]:
 				if ex.has(k):
 					e[k] = ex[k]
@@ -451,6 +520,12 @@ func _init() -> void:
 	pist.save_png(dir + "%s_pistola.png" % OPP)
 	reg.sprites["%s_pistola" % OPP] = {"file": "res://assets/sprites/opponents/%s/%s_pistola.png" % [OPP, OPP], "frame_size": [14, 9],
 		"frames": 2, "fps": 0, "note": "Objeto de cena: a pistola entregue à juíza, em cima da mesa do córner (mockup: canto em (546,311) do hangar). Quadro 0 = inteira (a luta toda da fase 1); quadro 1 = derretendo em brasa (a partir da troca). Metal escuro, liso; NUNCA dispara."}
+	# ---- relicário com 0, 1 e 2 pontos de luz (camada pequena por cima do cinto do demônio, em relic_at)
+	var rq := relicario_camada()
+	rq.save_png(dir + "%s_relicario.png" % OPP)
+	reg.sprites["%s_relicario" % OPP] = {"file": "res://assets/sprites/opponents/%s/%s_relicario.png" % [OPP, OPP], "frame_size": [RELIC_Q, RELIC_Q],
+		"frames": 3, "fps": 0, "pivot": [RELIC_Q / 2, RELIC_Q / 2],
+		"note": "10e2 (pedido §12.3): o relicário do cinto com as ALMAS GUARDADAS. Quadro 0 = apagado (0 almas), 1 = um ponto de luz dourada, 2 = dois. Desenhar com o pivô em relic_at do quadro atual (registro de cada folha do demônio, relativo ao pivô dela, já virado), só quando relic_visible for true (a mão ou o braço pode estar na frente). Em soul_swallow a própria folha já acende o relicário inteiro (a alma entrando); a camada vale para o resto da luta."}
 	reg["storyboard_poses"] = sbm
 	reg["_tempos"] = "PROVISÓRIO: o Designer fecha os números; aqui estão os tempos desenhados. SAQUE (fase 1, cacador_heavy a 10 fps): aviso nos quadros 0-7 = 0,8 s (critério 18: >= 0,8 s), contato no quadro 8 = 0,8 s depois do início. Para um aviso mais longo, a tela segura cacador_draw_warn em loop e depois toca cacador_heavy a partir do quadro 8. Golpe forte do jogador durante o aviso = cacador_draw_broken (o duelo é cortado: não há finta). ALMA (fase 2, soul_grab a 10 fps): aviso nos quadros 0-7 = 0,8 s, contato no quadro 8 (0,8 s), puxa a alma no quadro 9 (0,9 s); se pegou, soul_swallow 1,0 s (2 quadros a 2 fps) = a janela. Para outro tempo de aviso, a tela usa soul_warn em loop e entra em soul_grab no quadro 8. TROCA (<= 3 s na 1ª vez): troca_cai 0,0-0,4 s (8 fps, o chapéu rola; a pistola passa ao quadro 1 = derrete) -> troca_brasa 0,5-1,5 s (1 quadro parado) -> troca_levanta 1,5-2,25 s (4 fps) -> a barra enche e o nome troca até 3,0 s. Depois da 1ª vez, a tela pode pular para o último quadro de troca_levanta (<= 1 s)."
 	reg["_alma"] = "A ALMA é dourada e quente (white/y2/y1/y0 com borda br3 pontilhada), sempre na HORIZONTAL, curta, do peito do lutador até a mão de brasa (soul_point); nunca de cima, nunca lilás (a sombra do mestre é lilás e fria). O fio é desenhado pela TELA (2 px, y2 em cima e y1 embaixo, uma ondinha), como no mockup fase10e2_demonio_v3_hangar_f2.png. Depois a luz entra no relicário do cinto (soul_swallow acende o relicário)."

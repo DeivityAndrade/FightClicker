@@ -1137,6 +1137,81 @@
 			],
 			"phase": 1
 		},
+		"opp_sec_demonio_cacador_clinch_punch": {
+			"action": "cacador_clinch_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_cacador_clinch_punch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-21,
+						-38
+					],
+					"hand_back": [
+						-42,
+						-57
+					]
+				},
+				{
+					"hand_front": [
+						-45,
+						-76
+					],
+					"hand_back": [
+						-40,
+						-56
+					]
+				},
+				{
+					"hand_front": [
+						-44,
+						-54
+					],
+					"hand_back": [
+						-40,
+						-60
+					]
+				}
+			],
+			"head_at": [
+				[
+					-24,
+					-85
+				],
+				[
+					-29,
+					-86
+				],
+				[
+					-26,
+					-85
+				]
+			],
+			"body_height_px": [
+				104,
+				105,
+				104
+			],
+			"phase": 1,
+			"hit_frame": 1,
+			"note": "10e2 (pedido §12.3): preso no clinch ele ainda bate: solta a mão de cá, encolhe e dá um soco curto de baixo na costela. Sem aviso (o saque nunca sai preso).",
+			"hit_point": [
+				-47,
+				-80
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
+		},
 		"opp_sec_demonio_cacador_entrance": {
 			"action": "cacador_entrance",
 			"facing": "esquerda",
@@ -1396,6 +1471,30 @@
 				136
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true,
+				true
+			],
 			"note": "O DEMÔNIO em guarda: chifres no lugar da aba, asas de couro (o sobretudo virou ele), punho de cá em brasa com crosta. Cinto, coldre vazio, relicário e espora continuam: é o mesmo homem."
 		},
 		"opp_sec_demonio_heavy": {
@@ -1480,6 +1579,30 @@
 				137
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				],
+				[
+					-8,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true,
+				true
+			],
 			"hit_frame": 2,
 			"note": "Direto pesado da mão de brasa (golpe comum, sem regra especial).",
 			"hit_point": [
@@ -1540,6 +1663,20 @@
 				134
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				]
+			],
+			"relic_visible": [
+				true,
+				true
+			],
 			"note": "AVISO DA ALMA em loop: a mão de brasa sobe e ABRE com os dedos à mostra e o halo; a outra vai ao relicário. Fica enquanto a tela quiser (>= 0,8 s)."
 		},
 		"opp_sec_demonio_soul_grab": {
@@ -1714,6 +1851,60 @@
 				133
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					0,
+					-61
+				],
+				[
+					-8,
+					-61
+				],
+				[
+					-8,
+					-61
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true,
+				true,
+				true,
+				true,
+				true,
+				true,
+				false,
+				false
+			],
 			"hit_frame": 8,
 			"note": "AGARRÃO DA ALMA. Quadros 0-7 = AVISO (0,8 s a 10 fps). Quadro 8 = CONTATO (a mão fecha no peito do lutador). Quadro 9 = PUXA: a alma dourada vem na mão, na HORIZONTAL; a tela desenha o fio dourado do peito do lutador até a mão (ver _alma). Se errar, volta ao idle; se acertar, 'soul_swallow'.",
 			"warn_frames": [
@@ -1784,6 +1975,20 @@
 				137
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true
+			],
 			"note": "ENGOLIU: 1 s parado de olhos fechados, o relicário aceso (a janela do jogador). 2 quadros a 2 fps = 1 s."
 		},
 		"opp_sec_demonio_jab": {
@@ -1853,6 +2058,25 @@
 				137
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true
+			],
 			"hit_frame": 1,
 			"hit_point": [
 				-66,
@@ -1926,7 +2150,26 @@
 				135,
 				137
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				false,
+				true
+			]
 		},
 		"opp_sec_demonio_dodge": {
 			"action": "dodge",
@@ -1994,7 +2237,26 @@
 				131,
 				134
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					3,
+					-60
+				],
+				[
+					7,
+					-57
+				],
+				[
+					3,
+					-60
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true
+			]
 		},
 		"opp_sec_demonio_fall": {
 			"action": "fall",
@@ -2063,6 +2325,25 @@
 				82
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					2,
+					-39
+				],
+				[
+					3,
+					-21
+				]
+			],
+			"relic_visible": [
+				false,
+				true,
+				false
+			],
 			"ground_frame": 2,
 			"note": "Knockdown do demônio (não é o K.O.): cai num joelho, a mão de brasa no chão, e vai ao chão de costas."
 		},
@@ -2117,7 +2398,21 @@
 				82,
 				81
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				]
+			],
+			"relic_visible": [
+				false,
+				false
+			]
 		},
 		"opp_sec_demonio_ground_hit": {
 			"action": "ground_hit",
@@ -2185,7 +2480,26 @@
 				78,
 				82
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				]
+			],
+			"relic_visible": [
+				false,
+				false,
+				false
+			]
 		},
 		"opp_sec_demonio_ground_punch": {
 			"action": "ground_punch",
@@ -2254,6 +2568,25 @@
 				82
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				false
+			],
 			"hit_frame": 1,
 			"hit_point": [
 				-22,
@@ -2373,6 +2706,40 @@
 				82
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				],
+				[
+					3,
+					-21
+				]
+			],
+			"relic_visible": [
+				false,
+				false,
+				false,
+				false,
+				false,
+				false
+			],
 			"note": "Desiste: a mão de brasa bate na lona 3 vezes (quadros 1, 3, 5)."
 		},
 		"opp_sec_demonio_held_clinch": {
@@ -2456,7 +2823,31 @@
 				121,
 				122
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true,
+				true
+			]
 		},
 		"opp_sec_demonio_hit_clinch": {
 			"action": "hit_clinch",
@@ -2524,7 +2915,120 @@
 				121,
 				122
 			],
-			"phase": 2
+			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true
+			]
+		},
+		"opp_sec_demonio_clinch_punch": {
+			"action": "clinch_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_clinch_punch.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 3,
+			"fps": 10.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						-25,
+						-34
+					],
+					"hand_back": [
+						-44,
+						-69
+					]
+				},
+				{
+					"hand_front": [
+						-60,
+						-71
+					],
+					"hand_back": [
+						-50,
+						-70
+					]
+				},
+				{
+					"hand_front": [
+						-50,
+						-62
+					],
+					"hand_back": [
+						-46,
+						-69
+					]
+				}
+			],
+			"head_at": [
+				[
+					-26,
+					-94
+				],
+				[
+					-32,
+					-95
+				],
+				[
+					-28,
+					-94
+				]
+			],
+			"body_height_px": [
+				122,
+				123,
+				122
+			],
+			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				],
+				[
+					-2,
+					-62
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true
+			],
+			"hit_frame": 1,
+			"note": "10e2 (pedido §12.3): o golpe do demônio preso no clinch: o punho de brasa sobe curto na costela. Sem aviso (o agarrão nunca sai preso).",
+			"hit_point": [
+				-64,
+				-72
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui."
 		},
 		"opp_sec_demonio_land": {
 			"action": "land",
@@ -2578,6 +3082,20 @@
 				137
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					0,
+					-51
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true
+			],
 			"note": "Fim da troca, se a tela quiser um respiro: meio de pé e a guarda. A ENTRADA do demônio é a troca (troca_*)."
 		},
 		"opp_sec_demonio_victory": {
@@ -2632,6 +3150,20 @@
 				139
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true
+			],
 			"note": "Venceu na fase 2: braços abertos, olhos fechados, o relicário aceso. Sério, sem grito."
 		},
 		"opp_sec_demonio_troca_cai": {
@@ -2703,6 +3235,61 @@
 			"phase": 0,
 			"hold_last": true,
 			"note": "TROCA 0,0-0,4 s: K.O. da fase 1 À VISTA: toma o golpe, cai de COSTAS, o chapéu sai voando e rola para fora (fica de pé sobre a aba). Ao mesmo tempo a pistola da mesa começa a derreter (opp_sec_demonio_pistola quadro 1)."
+		},
+		"opp_sec_demonio_troca_cai_chao": {
+			"action": "troca_cai_chao",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_troca_cai_chao.png",
+			"frame_size": [
+				176,
+				152
+			],
+			"frames": 2,
+			"fps": 6.0,
+			"pivot": [
+				96,
+				146
+			],
+			"loop": false,
+			"hands": [
+				{
+					"hand_front": [
+						10,
+						-19
+					],
+					"hand_back": [
+						21,
+						-16
+					]
+				},
+				{
+					"hand_front": [
+						15,
+						-5
+					],
+					"hand_back": [
+						58,
+						-4
+					]
+				}
+			],
+			"head_at": [
+				[
+					19,
+					-50
+				],
+				[
+					54,
+					-8
+				]
+			],
+			"body_height_px": [
+				58,
+				36
+			],
+			"phase": 0,
+			"hold_last": true,
+			"note": "10e2 (pedido §12.3): a troca quando a fase 1 acaba com ele JÁ NO CHÃO (finalização): solta a guarda e tomba de costas, o chapéu levanta do chão e rola para a frente; o último quadro é o mesmo de troca_cai (segue para troca_brasa)."
 		},
 		"opp_sec_demonio_troca_brasa": {
 			"action": "troca_brasa",
@@ -2811,6 +3398,25 @@
 				137
 			],
 			"phase": 0,
+			"relic_at": [
+				[
+					2,
+					-39
+				],
+				[
+					0,
+					-51
+				],
+				[
+					-2,
+					-63
+				]
+			],
+			"relic_visible": [
+				true,
+				true,
+				true
+			],
 			"hold_last": true,
 			"note": "TROCA 1,5-2,25 s: levanta já DEMÔNIO: um joelho e a mão de brasa no chão, meio de pé, guarda. Depois a tela enche a barra e troca o nome (até 3 s no total)."
 		},
@@ -2896,6 +3502,30 @@
 				87
 			],
 			"phase": 2,
+			"relic_at": [
+				[
+					-2,
+					-63
+				],
+				[
+					-4,
+					-41
+				],
+				[
+					0,
+					-37
+				],
+				[
+					0,
+					-37
+				]
+			],
+			"relic_visible": [
+				false,
+				true,
+				true,
+				true
+			],
 			"ground_frame": 2,
 			"hold_last": true,
 			"note": "K.O. FINAL (só na fase 2): os joelhos cedem, ele tomba para a frente e apoia as mãos no chão, a cabeça e os chifres pendem; no último quadro a brasa APAGA (rachaduras e costuras viram brasa morta, olhos fechados). Ajoelhado e não deitado: continua grande em 1x. Sem sangue."
@@ -2909,6 +3539,20 @@
 			"frames": 2,
 			"fps": 0,
 			"note": "Objeto de cena: a pistola entregue à juíza, em cima da mesa do córner (mockup: canto em (546,311) do hangar). Quadro 0 = inteira (a luta toda da fase 1); quadro 1 = derretendo em brasa (a partir da troca). Metal escuro, liso; NUNCA dispara."
+		},
+		"opp_sec_demonio_relicario": {
+			"file": "res://assets/sprites/opponents/opp_sec_demonio/opp_sec_demonio_relicario.png",
+			"frame_size": [
+				15,
+				15
+			],
+			"frames": 3,
+			"fps": 0,
+			"pivot": [
+				7,
+				7
+			],
+			"note": "10e2 (pedido §12.3): o relicário do cinto com as ALMAS GUARDADAS. Quadro 0 = apagado (0 almas), 1 = um ponto de luz dourada, 2 = dois. Desenhar com o pivô em relic_at do quadro atual (registro de cada folha do demônio, relativo ao pivô dela, já virado), só quando relic_visible for true (a mão ou o braço pode estar na frente). Em soul_swallow a própria folha já acende o relicário inteiro (a alma entrando); a camada vale para o resto da luta."
 		},
 		"portrait_opp_sec_demonio": {
 			"file": "res://assets/sprites/opponents/portrait_opp_sec_demonio.png",
@@ -3054,6 +3698,18 @@
 		},
 		"preso_volta": {
 			"sprite": "opp_sec_demonio_cacador_hit_clinch",
+			"frame": 2
+		},
+		"preso_arma": {
+			"sprite": "opp_sec_demonio_cacador_clinch_punch",
+			"frame": 0
+		},
+		"preso_soco": {
+			"sprite": "opp_sec_demonio_cacador_clinch_punch",
+			"frame": 1
+		},
+		"preso_volta2": {
+			"sprite": "opp_sec_demonio_cacador_clinch_punch",
 			"frame": 2
 		},
 		"entra": {
@@ -3208,6 +3864,18 @@
 			"sprite": "opp_sec_demonio_hit_clinch",
 			"frame": 2
 		},
+		"preso2_arma": {
+			"sprite": "opp_sec_demonio_clinch_punch",
+			"frame": 0
+		},
+		"preso2_soco": {
+			"sprite": "opp_sec_demonio_clinch_punch",
+			"frame": 1
+		},
+		"preso2_volta2": {
+			"sprite": "opp_sec_demonio_clinch_punch",
+			"frame": 2
+		},
 		"chegou2": {
 			"sprite": "opp_sec_demonio_land",
 			"frame": -1
@@ -3227,6 +3895,14 @@
 		"troca_caido": {
 			"sprite": "opp_sec_demonio_troca_cai",
 			"frame": 2
+		},
+		"troca_chao_solta": {
+			"sprite": "opp_sec_demonio_troca_cai_chao",
+			"frame": 0
+		},
+		"troca_chao_caido": {
+			"sprite": "opp_sec_demonio_troca_cai_chao",
+			"frame": 1
 		},
 		"troca_brasa": {
 			"sprite": "opp_sec_demonio_troca_brasa",
