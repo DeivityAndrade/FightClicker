@@ -231,8 +231,20 @@ func _estado_sheet(ej: Array, ea: Array, P: Dictionary, tp: Dictionary, tatica_i
 		"fill_s": float(n) * float(c.attack_interval) / acerto if acerto > 0.0 else 99.0}
 
 
+## 10e2: adversário de 2 fases (o dono do torneio): `adv[4]` = {phase1: [F, A, R, passiva], carry, heal}; `adv[0..3]` é a fase 2 (o demônio).
+## O cenário da fase 2 leva `fase1` (o da fase 1) e `entre`; `rodar` luta as duas com o mesmo sorteio e a vida que passa de uma à outra.
+func _preparar_duas(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
+	var extra: Dictionary = adv[4]
+	var cen := preparar(jog, [adv[0], adv[1], adv[2], adv[3]], tatica_id)
+	cen["fase1"] = preparar(jog, extra.phase1, tatica_id)
+	cen["entre"] = {"carry": bool(extra.get("carry", true)), "heal": float(extra.get("heal", 0.0))}
+	return cen
+
+
 ## Prepara tudo o que é fixo na luta (calculado uma vez, §4.1).
 func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
+	if adv.size() > 4 and adv[4] is Dictionary and (adv[4] as Dictionary).has("phase1"):
+		return _preparar_duas(jog, adv, tatica_id)
 	var ef_j := efetivos(jog)
 	var ef_a := efetivos(adv)
 	# 9a1: a trava dele vale na passiva inteira (dano, contragolpe...), não só nos campos da prévia (design 9a §5.2).
@@ -254,6 +266,7 @@ func preparar(jog: Array, adv: Array, tatica_id: String) -> Dictionary:
 		tj = tj.duplicate()
 		tj["counter_mult"] = est.counter_mult
 	var cen := {
+		"tid": tatica_id,
 		"tac": [tj, ta],
 		"vmax": [vida_max(ef_j), vida_max(ef_a)],
 		"num": num,
@@ -294,6 +307,8 @@ func lutar_com_sorteios(jog: Array, adv: Array, tatica_id: String, sorteios: Pac
 ## 8a1: contra adversário com passiva a luta ganha o estado dela (cópia rasa do cenário, para não acumular entre lutas) e os
 ## campos opp_blocks / guard_absorbed (+ opp_block / guard nos eventos). Sem passiva dele: exatamente o laço de sempre.
 func rodar(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
+	if cen.has("fase1"):
+		return _rodar_duas(cen, rng, sorteios, registro)
 	if not cen.has("adv_pas"):
 		return _rodar_base(cen, rng, sorteios, registro)
 	var st := {"blk": 0, "guard_abs": 0.0, "ev_blk": [], "ev_guard": []}
@@ -311,6 +326,34 @@ func rodar(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64A
 		for i in st.ev_guard:
 			res.events[i]["guard"] = true
 	return res
+
+
+## 10e2: a luta inteira do dono: fase 1 (o caçador), e se você vence, fase 2 (o demônio) com a vida que sobrou (`entre.carry`, `entre.heal`);
+## o MESMO sorteio continua (o `rng` segue; na lista, a fase 2 começa onde a 1 parou). Resultado = o da última fase lutada + `phase_end` (1|2),
+## `life_start_2` (-1 se não houve fase 2), `phases` [r1, r2], `draws_used` somado. Perder na fase 1 = perder a luta.
+func _rodar_duas(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFloat64Array, registro: bool) -> Dictionary:
+	var r1 := rodar(cen.fase1, rng, sorteios, registro)
+	if not bool(r1.win):
+		var p1 := r1.duplicate()
+		p1["phase_end"] = 1
+		p1["life_start_2"] = -1.0
+		p1["phases"] = [r1]
+		return p1
+	var carry: bool = cen.entre.carry
+	var v := clampf(float(r1.pct_player) + float(cen.entre.heal), 0.0, 1.0) if carry else 1.0
+	var c2 := cen.duplicate()
+	c2.erase("fase1")
+	c2["life0"] = v
+	var s2 := sorteios
+	if rng == null:
+		s2 = sorteios.slice(int(r1.draws_used))
+	var r2 := rodar(c2, rng, s2, registro)
+	var r := r2.duplicate()
+	r["phase_end"] = 2
+	r["life_start_2"] = v
+	r["phases"] = [r1, r2]
+	r["draws_used"] = int(r1.draws_used) + int(r2.draws_used)
+	return r
 
 
 ## 10d1: o roteiro do urso desta luta (`cen.bear` vem da passiva dele; sem ele = null e a luta é a de sempre).
@@ -343,6 +386,17 @@ static func desafio_ko_aberto(res: Dictionary, open_s: float) -> bool:
 	var lista: Array = res.bear.get("jams", [])
 	for p in lista:
 		if float(p) + 1.0e-9 < t_ko and t_ko <= float(p) + open_s + 1.0e-9:
+			return true
+	return false
+
+
+## 10e2: desafio raro `ko_soul` (o dono): venceu com o K.O. final dentro da janela da alma (o segundo em que ele engole): `res.bear.souls` = [[t, dano, cura, volta]].
+static func desafio_ko_alma(res: Dictionary, open_s: float) -> bool:
+	if not (bool(res.get("win", false)) and bool(res.get("ko", false)) and res.has("bear")):
+		return false
+	var t_ko := float(res.get("t_ko", -1.0))
+	for a in res.bear.get("souls", []):
+		if float(a[0]) + 1.0e-9 < t_ko and t_ko <= float(a[0]) + open_s + 1.0e-9:
 			return true
 	return false
 
@@ -409,6 +463,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var ko := false
 	var t_ko := -1.0
 	var vencedor_ko := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen)  # 10d1: o roteiro do urso (null = luta de sempre)
 
 	while true:
@@ -482,7 +537,7 @@ func _rodar_base(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		if registro:
@@ -586,6 +641,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var vantagem_no_cansaco := false  # ao chegar ao cansaço, o jogador não estava atrás (vida %)?
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen, [] if box else [float(P.get("ground_at_grip", 0.5)), t_cheia], "ground")  # 10d1
 
 	while true:
@@ -673,7 +729,7 @@ func _rodar_arte(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""  # "damage" | "knockout" | "submission"
@@ -784,6 +840,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen)  # 10d1
 
 	while true:
@@ -868,7 +925,7 @@ func _rodar_shin(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var golpe_v := ""
@@ -1047,6 +1104,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen)  # 10d1
 
 	while true:
@@ -1111,7 +1169,7 @@ func _rodar_contra(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1181,6 +1239,7 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen, [], "ground")  # 10d1
 
 	while true:
@@ -1256,7 +1315,7 @@ func _rodar_cima(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedFl
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1340,6 +1399,7 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen, [], "clinch")  # 10d1
 
 	while true:
@@ -1416,7 +1476,7 @@ func _rodar_clinch(cen: Dictionary, rng: RandomNumberGenerator, sorteios: Packed
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1511,6 +1571,7 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 	var finish := ""
 	var t_ko := -1.0
 	var vencedor := -1
+	var tid := str(cen.get("tid", ""))  # 10e2: a tática do jogador (o duelo do dono lê)
 	var urso := _urso_novo(cen, [], "cover")  # 10d1
 
 	while true:
@@ -1588,7 +1649,7 @@ func _rodar_sheet(cen: Dictionary, rng: RandomNumberGenerator, sorteios: PackedF
 		cont.hits[quem] += 1
 		cont.damage[quem] += d
 		if urso != null:
-			urso.acerto(quem, t, d)
+			urso.acerto(quem, t, d, e_crit, eh_contra, tid, vida, vmax)
 		if e_crit:
 			cont.crits[quem] += 1
 		var fim := ""
@@ -1678,6 +1739,8 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 			return _nota_cib(res, adv, id)  # 10d2: metal | jam | tick | gears
 		if str(_pas_adv(adv).bear.get("heavy", "")) == "echo":
 			return _nota_mestre(res, adv, id)  # 10e1: lock | window | echo | shadow
+		if str(_pas_adv(adv).bear.get("heavy", "")) in ["soul", "draw"]:
+			return _nota_dono(res, id)  # 10e2: draw | hunter (fase 1) | soul | demon (fase 2)
 		return _nota_bear(res, adv, id)  # 10d1: fur | paw | down | claws
 	if _pas_adv(adv).get("guard", null) is Dictionary:  # quem tem guarda pesa sempre (Blindado, James preparado, Açougueiro 8b4)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
@@ -1736,6 +1799,23 @@ func _nota_mestre(res: Dictionary, adv: Array, id: String) -> Dictionary:
 	if total > 0.0 and float(b.echo_damage) >= 0.5 * total:
 		return {"id": id + "_echo", "n": n}
 	return {"id": id + "_shadow", "n": n}
+
+
+## 10e2: motivo da derrota contra o dono (design §4), sempre pela fase em que caiu. Fase 1: `draw` (os saques fizeram >= 40% do dano que ele te deu)
+## ou `hunter`. Fase 2: `soul` (ele terminou com pelo menos 1 alma guardada) ou `demon`. {id: "<passiva>_<motivo>", n}.
+func _nota_dono(res: Dictionary, id: String) -> Dictionary:
+	var b: Dictionary = res.bear
+	if bool(b.get("draw", false)):
+		var total := float(b.damage_taken)
+		var n1 := int(b.draw_hits)
+		if total > 0.0 and float(b.draw_damage) >= 0.4 * total - 1.0e-12:
+			return {"id": id + "_draw", "n": n1}
+		return {"id": id + "_hunter", "n": n1}
+	var presas := 0
+	for a in b.souls:
+		if float(a[3]) < 0.0:
+			presas += 1
+	return {"id": id + ("_soul" if presas >= 1 else "_demon"), "n": presas}
 
 
 ## Motivo da derrota das 2ªs passivas (design 7b2 §12), a 1ª que valer, na ordem da tabela. {} se nenhuma.

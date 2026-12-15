@@ -1496,3 +1496,6 @@ func estado_templo_secreto() -> Dictionary: return _secreto.estado_templo()
 ## Ficha do adversário do torneio: {won, lost, first_win_campaign, challenge}; troféus derivados do save: {common, rare, sprite, sprite_rare, name, name_rare}.
 func ficha_secreta(id: String) -> Dictionary: return _secreto.ficha(id)
 func trofeus_secretos() -> Dictionary: return _secreto.trofeus()
+func cartaz_dono() -> Dictionary: return _secreto.cartaz()
+func verso_da_ficha() -> Dictionary: return _secreto.verso_da_ficha()
+func dojo_liberado() -> bool: return _secreto.dojo_liberado()

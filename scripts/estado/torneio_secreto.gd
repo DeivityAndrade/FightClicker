@@ -6,7 +6,8 @@ extends RefCounted
 
 const MARCO_URSO := "secret_bear_won"
 const MARCO_CIBORGUE := "secret_cyborg_won"  # 10d2: 1ª vitória da linhagem sobre A PRENSA (marco da escola/menu e o fecho da 10d)
-const MARCO_MESTRE := "secret_master_won"  # 10e1: 1ª vitória da linhagem sobre O VIGIA (marco da escola/menu e o fecho da escada)
+const MARCO_MESTRE := "secret_master_won"  # 10e1: 1ª vitória da linhagem sobre O VIGIA (marco da escola/menu)
+const MARCO_DONO := "secret_owner_won"  # 10e2: 1ª vitória da linhagem sobre o dono do torneio (título RECOMPENSA: PAGA, aviso do dojo, fala do Osmar, menu)
 
 var gs: EstadoJogo  # o GameState (autoload)
 var fala_pendente := false  # a fala do Osmar do convite espera uma vaga livre (desenho do world_league_opened)
@@ -50,9 +51,14 @@ func e_mestre(opp: Dictionary) -> bool:
 	return e_roteiro(opp) and str(opp.passive.bear.get("heavy", "")) == "echo"
 
 
+## 10e2: o dono do torneio: o roteiro com `heavy: "soul"` (a fase 2, o demônio) ou `"draw"` (a fase 1, o caçador, quando a tela pergunta pela fase).
+func e_dono(opp: Dictionary) -> bool:
+	return e_roteiro(opp) and str(opp.passive.bear.get("heavy", "")) in ["soul", "draw"]
+
+
 ## O urso: o adversário da liga com roteiro de patada (sem `heavy`).
 func e_urso(opp: Dictionary) -> bool:
-	return e_roteiro(opp) and not e_ciborgue(opp) and not e_mestre(opp)
+	return e_roteiro(opp) and not e_ciborgue(opp) and not e_mestre(opp) and not e_dono(opp)
 
 
 ## 10e1: o último adversário da liga na escada (o fecho da escada só aparece nele).
@@ -163,6 +169,8 @@ func tick_fala() -> void:
 func ao_carregar() -> void:
 	if gs.marco(MARCO_CIBORGUE) and not gs.escola.lines_seen.has("cl_torneio_secreto_fim"):
 		gs.disparar_gatilho("secret_10d_closed")  # 10d2: fechou o jogo antes da fala da juíza: ela nunca se perde
+	if gs.marco(MARCO_DONO) and not gs.escola.lines_seen.has("cl_torneio_dono"):
+		gs.disparar_gatilho(MARCO_DONO)  # 10e2: fechou o jogo antes da fala do Osmar sobre a alma: ela nunca se perde
 	if not convite_visivel():
 		return
 	var id_fala := str(liga().get("invite", {}).get("coach_line", "cl_torneio_secreto"))
@@ -178,9 +186,14 @@ func resolver_textos() -> void:
 		if not e_secreto(a):
 			continue
 		for chave in ["name", "description", "profile", "entry", "nick", "anon_name", "entry_anon", "fight_line", "bench_line", "clipping",
-				"prize_title", "prize_line", "press_title", "menu_mark", "next_line", "close_line"]:
+				"prize_title", "prize_line", "press_title", "menu_mark", "next_line", "close_line", "name_f2", "verso", "dojo_line", "osmar_line"]:
 			if a.has(chave) and str(a[chave]) != "":
 				a[chave] = gs.texto_ui(str(a[chave]), str(a[chave]))
+		var w: Dictionary = a.get("wanted", {})  # 10e2: o cartaz PROCURA-SE e o carimbo
+		for chave in w:
+			w[chave] = gs.texto_ui(str(w[chave]), str(w[chave]))
+		if a.has("phase1") and str(a.phase1.get("name", "")) != "":
+			a.phase1["name"] = gs.texto_ui(str(a.phase1.name), str(a.phase1.name))
 		var d: Dictionary = a.get("dossier", {})
 		for chave in d:
 			d[chave] = gs.texto_ui(str(d[chave]), str(d[chave]))
@@ -282,7 +295,51 @@ func dossie() -> Array:
 			"rap_sheet": str(d.get("rap_sheet", "")), "headline": str(d.get("headline", "")), "witness": str(d.get("witness", "")),
 			"clipping": str(a.get("clipping", "")), "challenge_text": str(a.get("challenge", {}).get("text", "")),
 			"stamp": gs.preencher(gs.texto_ui("dossier_won_stamp", "VENCIDO NA {n}ª CAMPANHA"), {"n": int(f.first_win_campaign)})})
+		if a.has("phase1"):  # 10e2: o dono tem 2 formas: o retrato do caçador e, depois da 1ª vitória, o do demônio (`_f2`)
+			r[-1]["name_f2"] = str(a.get("name_f2", ""))
+			r[-1]["portrait_f2"] = true
 	return r
+
+
+## 10e2: o cartaz PROCURA-SE do dono: aparece na janela de vitória do Vigia e no Dossiê. `paid` = o carimbo RECOMPENSA: PAGA (depois da 1ª vitória sobre o dono).
+## {} se o dono não está no arquivo. `visible` = o Vigia já foi vencido alguma vez (o cartaz existe na linhagem).
+func cartaz() -> Dictionary:
+	var a := _dono_dado()
+	if a.is_empty():
+		return {}
+	var w: Dictionary = a.get("wanted", {})
+	var mes := _mestre_dado()
+	var pago := gs.marco(MARCO_DONO)
+	return {"visible": not mes.is_empty() and int(ficha(str(mes.id)).won) >= 1, "paid": pago, "title": str(w.get("title", "")), "reward": str(w.get("reward", "")),
+		"stamp": str(w.get("paid", "")) if pago else "", "name": str(a.get("name", "")) if pago else str(a.get("anon_name", "")), "day": gs.fight_day}
+
+
+## 10e2: o verso da ficha de inscrição (a letra miúda da alma): existe a partir da vitória sobre o Vigia. {visible, text}.
+func verso_da_ficha() -> Dictionary:
+	var a := _dono_dado()
+	var mes := _mestre_dado()
+	if a.is_empty() or mes.is_empty():
+		return {"visible": false, "text": ""}
+	return {"visible": int(ficha(str(mes.id)).won) >= 1, "text": str(a.get("verso", ""))}
+
+
+## 10e2: o aviso "DOJO NO FIM DA REALIDADE LIBERADO" vale desde a 1ª vitória sobre o dono (derivado do marco; o dojo em si é da fase 10f).
+func dojo_liberado() -> bool:
+	return gs.marco(MARCO_DONO)
+
+
+func _dono_dado() -> Dictionary:
+	for a in gs.lutas.adversarios:
+		if e_dono(a):
+			return a
+	return {}
+
+
+func _mestre_dado() -> Dictionary:
+	for a in gs.lutas.adversarios:
+		if e_mestre(a):
+			return a
+	return {}
 
 
 ## O urso treinando no canto do templo (só visual; nenhum número): {spot, idle, react, hover} ou {} (fora do templo ou nunca vencido).
@@ -314,6 +371,8 @@ func desafio_cumprido(opp: Dictionary, res: Dictionary) -> bool:
 		return false
 	if str(ch.get("type", "")) == "no_heavy":  # 10e1: o vigia: sem golpe forte, nem o dele nem o da sombra
 		return Luta.desafio_sem_forte(res)
+	if str(ch.get("type", "")) == "ko_soul":  # 10e2: o dono: o K.O. final dentro da janela da alma (fase 2)
+		return Luta.desafio_ko_alma(res, float(opp.passive.bear.open_s))
 	if str(ch.get("type", "")) == "ko_open":
 		return Luta.desafio_ko_aberto(res, float(opp.passive.bear.open_s))
 	return Luta.desafio_sem_patada(res, float(ch.min_life))
@@ -341,6 +400,9 @@ func extras_luta(opp: Dictionary, ganhou: bool) -> Dictionary:
 		r["cyborg_screen"] = (opp.cyborg_screen as Dictionary).duplicate(true)
 	if opp.has("mestre_screen"):
 		r["mestre_screen"] = (opp.mestre_screen as Dictionary).duplicate(true)
+	if opp.has("dono_screen"):  # 10e2: o dono: folhas, tempos, textos, cores e o sinal por cima do pano (só apresentação)
+		r["dono_screen"] = (opp.dono_screen as Dictionary).duplicate(true)
+		r["verso_line"] = str(opp.get("verso", ""))
 	return r
 
 
@@ -510,6 +572,134 @@ func info_mestre(opp: Dictionary, res: Dictionary, salvo: Dictionary, nota: Dict
 	return r
 
 
+## 10e2: o bloco de UMA FASE do dono (`res` = o resultado dessa fase: `bear.draw` = fase 1, `bear.soul` = fase 2; `opp` = o lutador dessa fase).
+## `events`: [{t, kind, state, anim, ...}] em ordem de tempo (t = tempo DENTRO da fase), `state` = stand | ground | clinch na hora do evento. Fase 1: draw_warn (a mão no
+## coldre, de S a `until`; `anim` = a folha em loop; `signal_lead_s` = T - S; `over_sheet` = o brilho por cima do pano) | draw (o saque em T; `anim` = o quadro de contato) |
+## draw_broken (o duelo cortado em t: você sacou primeiro) | open / close (janela x`open_mult`) | warn_lost (o aviso parou: preso, no chão ou coberto) | jab.
+## Fase 2: soul_warn (a mão em brasa abre, de S a T) | grab (o agarrão em T; `taken` = acertou) | soul_out (a alma sai do seu peito em T: `damage` = o que a sua
+## vida perdeu, `heal` = o que a barra dele subiu) | swallow (olhos fechados, T a T + open_s) | soul_back (a alma volta em t: `player_gain`, `opp_loss`) | soul_keep (a janela
+## fechou sem golpe seu: a alma fica) | souls_return (K.O. final: as almas guardadas voltam todas) | punch (o direto).
+func info_dono_fase(opp: Dictionary, res: Dictionary, salvo: Dictionary, nota: Dictionary, eventos: Array) -> Dictionary:
+	if not res.has("bear"):
+		return {}
+	var b: Dictionary = res.bear
+	var draw: bool = bool(b.get("draw", false))
+	var rot: Dictionary = opp.passive.bear
+	var tela: Dictionary = opp.get("dono_screen", {})
+	var folhas_jab: Dictionary = tela.get("jab_sheets", {"stand": "cacador_jab", "ground": "cacador_ground_punch", "clinch": "cacador_clinch_punch"})
+	var folhas_soco: Dictionary = tela.get("punch_sheets", {"stand": "heavy", "ground": "ground_punch", "clinch": "clinch_punch"})
+	var draw_f: Dictionary = tela.get("draw_sheets", {})
+	var soul_f: Dictionary = tela.get("soul_sheets", {})
+	var sinal: Dictionary = (tela.get("signal_over_sheet", {}) as Dictionary).get("phase1" if draw else "phase2", {})
+	var open_s := float(rot.open_s)
+	var fim := float(salvo.get("t_end", gs.lutas.combate.time_limit))
+	var ev: Array = []
+	var cortes: Array = b.breaks
+	var almas: Array = b.souls
+	for w in b.warnings:
+		var S := float(w[0])
+		var T := float(w[1])
+		var como := str(w[2])
+		var ate := T
+		if como == "lost":  # o aviso para na hora em que ele fica preso / no chão / coberto (o 1º evento seu fora do "em pé" depois de S)
+			for e in eventos:
+				if float(e.t) > S + 1.0e-9 and float(e.t) <= T + 1.0e-9 and _pose_em(eventos, float(e.t)) != "stand":
+					ate = float(e.t)
+					break
+		if como == "broken":
+			for q in cortes:
+				if float(q) >= S - 1.0e-9 and float(q) <= T + 1.0e-9:
+					ate = float(q)
+					break
+		var base := {"state": "stand", "until": ate, "signal_lead_s": T - S, "over_sheet": sinal.duplicate(), "outcome": como}
+		if draw:
+			var ev_w := base.duplicate()
+			ev_w.merge({"t": S, "kind": "draw_warn", "anim": str(draw_f.get("warn_loop", "cacador_draw_warn")), "play": str(draw_f.get("draw", "cacador_heavy")),
+				"warn_frames": int(draw_f.get("warn_frames", 8))})
+			ev.append(ev_w)
+			match como:
+				"paw":
+					ev.append({"t": T, "kind": "draw", "state": _pose_em(eventos, T), "anim": str(draw_f.get("draw", "cacador_heavy")), "hit_frame": int(draw_f.get("hit_frame", 8))})
+				"broken":
+					ev.append({"t": ate, "kind": "draw_broken", "state": "stand", "anim": str(draw_f.get("broken", "cacador_draw_broken")), "until": ate + open_s})
+					ev.append({"t": ate, "kind": "open", "state": "stand", "until": ate + open_s})
+					if ate + open_s <= fim + 1.0e-9:
+						ev.append({"t": ate + open_s, "kind": "close", "state": "stand"})
+				_:
+					ev.append({"t": ate, "kind": "warn_lost", "state": _pose_em(eventos, ate)})
+		else:
+			var ev_s := base.duplicate()
+			ev_s.merge({"t": S, "kind": "soul_warn", "anim": str(soul_f.get("warn_loop", "soul_warn")), "play": str(soul_f.get("grab", "soul_grab")),
+				"warn_frames": int(soul_f.get("hit_frame", 8))})
+			ev.append(ev_s)
+			if como == "lost":
+				ev.append({"t": ate, "kind": "warn_lost", "state": _pose_em(eventos, ate)})
+			elif como == "paw":
+				var alma := []
+				for a in almas:
+					if absf(float(a[0]) - T) < 1.0e-9:
+						alma = a
+				ev.append({"t": T, "kind": "grab", "state": "stand", "anim": str(soul_f.get("grab", "soul_grab")), "hit_frame": int(soul_f.get("hit_frame", 8)),
+					"soul_frame": int(soul_f.get("soul_frame", 9)), "taken": not alma.is_empty()})
+				if not alma.is_empty():
+					ev.append({"t": T, "kind": "soul_out", "state": "stand", "damage": float(alma[1]), "heal": float(alma[2])})
+					ev.append({"t": T, "kind": "swallow", "state": "stand", "anim": str(soul_f.get("swallow", "soul_swallow")), "until": T + open_s})
+					if float(alma[3]) >= 0.0:
+						ev.append({"t": float(alma[3]), "kind": "soul_back", "state": "stand", "player_gain": float(alma[1]), "opp_loss": float(alma[2])})
+					elif T + open_s <= fim + 1.0e-9:
+						ev.append({"t": T + open_s, "kind": "soul_keep", "state": "stand"})
+					if T + open_s <= fim + 1.0e-9:
+						ev.append({"t": T + open_s, "kind": "close", "state": "stand"})
+	for m in b.moves:
+		var t := float(m[0])
+		if str(m[1]) in ["scratch", "lost"]:
+			var estado := _pose_em(eventos, t)
+			ev.append({"t": t, "kind": "jab" if draw else "punch", "state": estado, "anim": str((folhas_jab if draw else folhas_soco).get(estado, "jab" if draw else "heavy"))})
+	if not draw and bool(salvo.get("win", false)) and bool(salvo.get("ko", false)):
+		var presas := 0
+		for a in almas:
+			if float(a[3]) < 0.0:
+				presas += 1
+		if presas >= 1:
+			ev.append({"t": float(salvo.get("t_ko", fim)), "kind": "souls_return", "state": "ground", "count": presas})
+	ev.sort_custom(func(a: Dictionary, c2: Dictionary) -> bool: return float(a.t) < float(c2.t))
+	var r := {"phase": 1 if draw else 2, "events": ev, "moves": (b.moves as Array).duplicate(true), "warnings": (b.warnings as Array).duplicate(true), "breaks": (b.breaks as Array).duplicate(),
+		"souls": (b.souls as Array).duplicate(true), "draw_hits": int(b.draw_hits), "grabs": int(b.grabs), "open_hits": int(b.open_hits), "windows_hit": (b.windows_hit as Array).duplicate(),
+		"stand_s": float(rot.stand_s), "open_s": open_s, "open_mult": float(rot.open_mult), "t_end": fim, "defeat_reason": ""}
+	if not draw:
+		r["soul_heal"] = float(rot.soul_heal)
+		r["soul_max"] = int(rot.soul_max)
+		r["souls_kept"] = (b.souls as Array).filter(func(a: Array) -> bool: return float(a[3]) < 0.0).size()
+	if not bool(salvo.get("win", false)) and not nota.is_empty():
+		r["defeat_reason"] = str(nota.id).trim_prefix(str(opp.passive.id) + "_")
+	return r
+
+
+## 10e2: a troca de fase (só tela). `t1` = o fim da fase 1 (o K.O. à vista, ou o fim do tempo), `primeira` = a 1ª luta da linhagem (3 s; depois 1 s).
+## `suppress_round_sign` = o fim da fase 1 caiu no letreiro de um round: ele NÃO aparece (nada sob o letreiro, regra do B1).
+func info_troca(opp: Dictionary, t1: float, primeira: bool, v2: float) -> Dictionary:
+	var entre: Dictionary = opp.get("between", {})
+	var tela: Dictionary = opp.get("dono_screen", {})
+	var c: Dictionary = gs.lutas.combate
+	var q: Dictionary = opp.phase1.passive.bear.get("quiet", {})
+	var suprime := false
+	var rl: float = c.round_length
+	var kk := 1
+	while float(kk) * rl < float(c.time_limit) - 1.0e-9:
+		var R := float(kk) * rl
+		if t1 >= R - 1.0e-9 and t1 < R + float(q.get("sign_s", 0.9)) + float(q.get("after_s", 0.2)) - 1.0e-9:
+			suprime = true
+		kk += 1
+	var seg := float(entre.get("turn_s", 3.0)) if primeira else float(entre.get("turn_s_short", 1.0))
+	var tempos: Array = tela.get("turn_times", [0.0, 0.5, 1.5, 2.25, 3.0])
+	return {"start_t": t1, "seconds": seg, "short": not primeira, "skippable": true, "skip_after_s": float(entre.get("skip_after_s", 0.3)),
+		"sheets": (tela.get("turn_sheets", []) as Array).duplicate(), "times": (tempos as Array).duplicate(), "pistol_sprite": str(tela.get("pistol_sprite", "")),
+		"pistol_melt_at_s": float(tela.get("pistol_melt_at_s", 0.5)), "banner": str(tela.get("phase2_banner", "")),
+		"banner_at_s": float(tempos[3]) if primeira and tempos.size() > 3 else 0.5, "suppress_round_sign": suprime,
+		"arena_layer_f2": str(tela.get("arena_layer_f2", "")), "life_start_2": v2, "name_f2": str(opp.get("name_f2", "")),
+		"overall_s": seg}
+
+
 # ---------------------------------------------------------------- prévia
 ## Chamada no fim de `_liga.chaves_previa`: o urso (bloco `bear`, `bear_challenge`) e o ciborgue (bloco `cyborg`, `cyborg_challenge`).
 ## A linha da luta, os tempos do roteiro e a chance do desafio raro (200 sementes, por tática).
@@ -519,9 +709,18 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 	var rot: Dictionary = opp.passive.bear
 	var cib := e_ciborgue(opp)
 	var mes := e_mestre(opp)
+	var dono := e_dono(opp)
 	r["secret"] = true
 	r["fight_line"] = str(opp.get("fight_line", ""))
-	if mes:  # 10e1: o bloco `mestre` da prévia (a tirinha de 3 quadros usa os textos previa_mestre_strip_1/2/3)
+	if dono:  # 10e2: o dono: as 2 regras, a tirinha de 4 quadros e os números das 2 fases (a chance é a da luta inteira)
+		var r1: Dictionary = opp.phase1.passive.bear if opp.has("phase1") else {}
+		r["dono"] = {"phases": 2 if opp.has("phase1") else 1, "name_f2": str(opp.get("name_f2", "")),
+			"phase1": {"stand_s": float(r1.get("stand_s", 0.0)), "open_s": float(r1.get("open_s", 0.0)), "open_mult": float(r1.get("open_mult", 1.0)),
+				"paw_mult": float(r1.get("paw_mult", 1.0)), "break_recover_s": float(r1.get("break_recover_s", 0.0)), "break_tactics": (r1.get("break_tactics", []) as Array).duplicate()},
+			"phase2": {"stand_s": float(rot.stand_s), "open_s": float(rot.open_s), "soul_heal": float(rot.soul_heal), "soul_max": int(rot.soul_max), "paw_dodge_add": float(rot.paw_dodge_add)},
+			"strip": [gs.texto_ui("previa_dono_strip_1", ""), gs.texto_ui("previa_dono_strip_2", ""), gs.texto_ui("previa_dono_strip_3", ""), gs.texto_ui("previa_dono_strip_4", "")],
+			"strip_frames": ["cacador_heavy:3", "cacador_draw_broken:1", "soul_warn:0", "soul_swallow:0"]}
+	elif mes:  # 10e1: o bloco `mestre` da prévia (a tirinha de 3 quadros usa os textos previa_mestre_strip_1/2/3)
 		r["mestre"] = {"heavy": "echo", "lead_s": float(rot.lead_s), "echo_s": float(rot.echo_s), "open_s": float(rot.open_s), "open_mult": float(rot.open_mult),
 			"echo_mult": float(rot.echo_mult), "paw_mult": float(rot.paw_mult), "scratch_mult": float(rot.scratch_mult),
 			"strip": [gs.texto_ui("previa_mestre_strip_1", ""), gs.texto_ui("previa_mestre_strip_2", ""), gs.texto_ui("previa_mestre_strip_3", "")]}
@@ -539,17 +738,31 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 	var min_life := float(ch.get("min_life", 0.0))
 	var open_s := float(rot.open_s)
 	var cond := func(res: Dictionary) -> bool:
+		if dono:
+			return Luta.desafio_ko_alma(res, open_s)
 		if mes:
 			return Luta.desafio_sem_forte(res)
 		return Luta.desafio_ko_aberto(res, open_s) if cib else Luta.desafio_sem_patada(res, min_life)
 	var por_tatica := {}
+	var passa1 := {}  # 10e2: "PASSA DA 1ª FASE" por tática (as mesmas sementes)
 	for t in gs.lutas.taticas:
 		var mt: Luta = gs._linhagem.motor_para(adv, str(t.id), jog)
-		var det: Dictionary = mt.chance_detalhada(jog, adv, str(t.id), 0, cond)
+		var cnt := [0]
+		var cnd: Callable = cond
+		if dono:
+			cnd = func(res: Dictionary) -> bool:
+				if int(res.get("phase_end", 1)) == 2:
+					cnt[0] += 1
+				return cond.call(res)
+		var det: Dictionary = mt.chance_detalhada(jog, adv, str(t.id), 0, cnd)
 		por_tatica[str(t.id)] = gs._textos._porcentagem(float(det.cond_wins) / float(det.n))
+		passa1[str(t.id)] = gs._textos._porcentagem(float(cnt[0]) / float(det.n))
+	if dono:
+		var p1 := int(passa1.get(gs.tatica, 0))
+		r["phase1_chance"] = {"percent": p1, "tactics": passa1, "text": gs.preencher(gs.texto_ui("previa_dono_phase1", "PASSA DA 1ª FASE: {n}%"), {"n": p1})}
 	var bloco := {"type": str(ch.type), "min_life": min_life, "text": str(ch.text), "tip": str(ch.get("tip", "")),
 		"percent": int(por_tatica.get(gs.tatica, 0)), "tactics": por_tatica, "done_before": int(ficha(str(opp.id)).challenge) >= 1}
-	r["mestre_challenge" if mes else ("cyborg_challenge" if cib else "bear_challenge")] = bloco
+	r["dono_challenge" if dono else ("mestre_challenge" if mes else ("cyborg_challenge" if cib else "bear_challenge"))] = bloco
 
 
 # ---------------------------------------------------------------- vitória e derrota
@@ -565,6 +778,7 @@ func ao_vencer(opp: Dictionary, snap: Dictionary) -> Dictionary:
 		return {}
 	var cib := e_ciborgue(opp)
 	var mes := e_mestre(opp)
+	var dono := e_dono(opp)
 	var f := _ficha_gravar(str(opp.id))
 	var antes := int(f.won)
 	var desafio_antes := int(f.get("challenge", 0))
@@ -576,14 +790,20 @@ func ao_vencer(opp: Dictionary, snap: Dictionary) -> Dictionary:
 		"bear": res.get("bear", {"paw_hits": 1})})
 	if cumpriu:
 		f["challenge"] = desafio_antes + 1
-	var primeira := gs._escola._gravar_marco(MARCO_MESTRE if mes else (MARCO_CIBORGUE if cib else MARCO_URSO), {}, false)
+	var primeira := gs._escola._gravar_marco(MARCO_DONO if dono else (MARCO_MESTRE if mes else (MARCO_CIBORGUE if cib else MARCO_URSO)), {}, false)
 	var t: Dictionary = opp.get("trophy", {})
 	var r := {"secret_won": true, "secret_first_win": primeira, "secret_challenge": cumpriu, "secret_rare_new": cumpriu and desafio_antes == 0,
 		"secret_trophy": {"id": str(t.get("id", "urso_claw")), "rare": cumpriu, "sprite": str(t.get("sprite_rare", "")) if cumpriu else str(t.get("sprite", "")),
 			"name": str(t.get("name_rare", "")) if cumpriu else str(t.get("name", ""))},
 		"secret_prize_title": str(opp.get("prize_title", "")), "secret_prize_line": str(opp.get("prize_line", "")),
 		"secret_press_title": str(opp.get("press_title", ""))}
-	if cib or mes:
+	if dono:  # 10e2: o último da liga: sem fecho, sem próximo, sem parceiro. 1ª vez: o título (carimbo sobre o cartaz), o aviso do dojo e a fala do Osmar
+		if primeira:
+			r["secret_title"] = str(opp.get("wanted", {}).get("paid", ""))
+			r["secret_dojo_line"] = str(opp.get("dojo_line", ""))
+			r["secret_osmar_line"] = str(opp.get("osmar_line", ""))
+			gs.disparar_gatilho(MARCO_DONO)  # a fala do Osmar (uma vez, na próxima vaga livre)
+	elif cib or mes:
 		if primeira and e_ultimo_da_liga(opp):  # 10e1: o fecho da escada só aparece no último da liga (nada anuncia o dono do torneio)
 			r["secret_close_line"] = str(opp.get("close_line", ""))
 		if primeira and cib:
@@ -609,6 +829,8 @@ func _chegada_do_proximo(r: Dictionary) -> void:
 	r["secret_next_line"] = gs.preencher(str(prox.next_line), {"n": gs.fight_day})
 	r["secret_next_name"] = str(prox.name) if conhecido else str(prox.get("anon_name", ""))
 	r["secret_next_day"] = gs.fight_day
+	if prox.has("wanted"):  # 10e2: o cartaz PROCURA-SE do dono (rosto do discípulo) na janela de vitória do Vigia, no lugar do fecho
+		r["secret_wanted"] = {"title": str(prox.wanted.title), "reward": str(prox.wanted.reward), "day": gs.fight_day, "line": r.secret_next_line}
 
 
 ## Chamada em `concluir_luta` (derrota, antes de encerrar a carreira): soma a derrota na ficha (mesmo save do fim).
@@ -649,6 +871,9 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		if won >= 1 and _e_mestre_id(str(id)) and not _ciborgue_vencido_no_bruto(s):  # 10e1: o vigia só existe depois da PRENSA
 			gs._avisar("Vitória sobre O VIGIA sem A PRENSA vencida na linhagem: descartada.")
 			continue
+		if won >= 1 and _e_dono_id(str(id)) and not _mestre_vencido_no_bruto(s):  # 10e2: o dono só existe depois do vigia
+			gs._avisar("Vitória sobre o dono do torneio sem O VIGIA vencido na linhagem: descartada.")
+			continue
 		var limpo := {"won": won, "lost": lost, "first_win_campaign": cap if won >= 1 else 0}
 		if ch > 0:
 			limpo["challenge"] = ch
@@ -661,6 +886,21 @@ func _e_ciborgue_id(id: String) -> bool:
 	for a in gs.lutas.adversarios:
 		if str(a.id) == id and e_ciborgue(a):
 			return true
+	return false
+
+
+func _e_dono_id(id: String) -> bool:
+	for a in gs.lutas.adversarios:
+		if str(a.id) == id and e_dono(a):
+			return true
+	return false
+
+
+## O vigia tem `won >= 1` no bloco bruto do save (ainda não limpo).
+func _mestre_vencido_no_bruto(s: Dictionary) -> bool:
+	for a in gs.lutas.adversarios:
+		if e_mestre(a) and s.get(str(a.id), null) is Dictionary:
+			return gs._inteiro_valido((s[str(a.id)] as Dictionary).get("won", 0), 1.0e9) >= 1
 	return false
 
 

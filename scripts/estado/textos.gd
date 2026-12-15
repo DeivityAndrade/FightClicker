@@ -443,6 +443,10 @@ func textos_fim(f: Dictionary = {}) -> Dictionary:
 		saida["passive_note"] = nota_adv.text
 		saida["passive_note_tip"] = nota_adv.tip
 		saida["passive_note_id"] = nota_adv.id
+	if int(r.get("defeat_phase", 0)) > 0:  # 10e2: o dono: "CAIU NA 1ª/2ª FASE" e, na 2ª, "ALMA DEVOLVIDA: REGULAMENTO"
+		saida["defeat_phase"] = int(r.defeat_phase)
+		saida["defeat_phase_text"] = texto_ui("defeat_phase_%d" % int(r.defeat_phase), "")
+		saida["defeat_soul_text"] = texto_ui("defeat_soul_returned", "") if int(r.defeat_phase) == 2 else ""
 	var dica_bento: String = gs._templo.dica_do_fim(f)  # 9c1: 3ª dica contra o Bento (a 2ª arte que mais ajuda)
 	if dica_bento != "":
 		saida["bento_tip"] = dica_bento

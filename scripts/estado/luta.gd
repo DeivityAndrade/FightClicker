@@ -27,6 +27,9 @@ func _array_adversario(opp: Dictionary) -> Array:
 	var pv = gs._nacional.passiva_efetiva(opp)  # 8b1: o James preparado leva a trava do jeito estudado
 	if pv is Dictionary and not pv.is_empty():
 		a.append(pv)
+		if opp.has("phase1") and gs._secreto.e_dono(opp):  # 10e2: o dono luta em 2 fases: a fase 1 (o caçador) vai como 5º item
+			var f1: Dictionary = opp.phase1
+			a.append({"phase1": [f1.strength, f1.agility, f1.endurance, f1.passive], "carry": bool(opp.between.carry_life), "heal": float(opp.between.heal)})
 	return a
 
 
@@ -282,6 +285,10 @@ func _resultado_salvo(res: Dictionary) -> Dictionary:
 			r["bear"]["echoes"] = (res.bear.echoes as Array).duplicate()
 			r["bear"]["echo_hits"] = int(res.bear.echo_hits)
 			r["bear"]["heavy_hits"] = int(res.bear.heavy_hits)
+		if bool(res.bear.get("soul", false)):  # 10e2: o dono, fase 2: as almas (o desafio `ko_soul` lê com `t_ko`)
+			r["bear"]["souls"] = (res.bear.souls as Array).duplicate(true)
+	if res.has("phase_end"):  # 10e2: a luta de 2 fases: em que fase acabou (o bloco `bear` é o da última fase lutada)
+		r["phase_end"] = int(res.phase_end)
 	return r
 
 
@@ -315,6 +322,8 @@ func luta_atual() -> Dictionary:
 ## `luta_d` (opcional): {opponent, tactic, seed, player} da luta; vazio = a da carreira (`gs.luta`). A noite de briga (Ronda 2a1) passa a dela.
 ## `usado` (opcional, 9a2): o motor que lutou (o do plano B ou o principal); vazio = o principal.
 func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta_d: Dictionary = {}, usado: Luta = null) -> Dictionary:
+	if res.has("phases") and gs._secreto.e_dono(opp):  # 10e2: o dono luta em 2 fases: uma info por fase e o bloco `dono` com a troca
+		return _montar_info_dono(opp, res, salvo, luta_d, usado)
 	var L: Dictionary = luta_d if not luta_d.is_empty() else gs.luta
 	var c: Dictionary = gs.lutas.combate
 	var tj := gs.lutas.tatica(str(L.tactic))
@@ -474,7 +483,9 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 		if not bool(salvo.win) and res.has("bear"):
 			var mu_u: Luta = usado if usado != null else gs.motor
 			nota_u = mu_u.nota_adversario(res, _array_adversario(opp))
-		if gs._secreto.e_mestre(opp):  # 10e1: O VIGIA: o bloco `mestre` (lanterna, sombra, eco e janela; poses em pé, no chão e no clinch)
+		if gs._secreto.e_dono(opp):  # 10e2: o dono (uma fase): o bloco `dono` da fase (aviso do saque / do agarrão, corte, alma)
+			info["dono"] = gs._secreto.info_dono_fase(opp, res, salvo, nota_u, eventos)
+		elif gs._secreto.e_mestre(opp):  # 10e1: O VIGIA: o bloco `mestre` (lanterna, sombra, eco e janela; poses em pé, no chão e no clinch)
 			info["mestre"] = gs._secreto.info_mestre(opp, res, salvo, nota_u, eventos)
 		elif gs._secreto.e_ciborgue(opp):  # 10d2: A PRENSA: o bloco `cyborg` (tique, emperra e janela; poses em pé, no chão e no clinch)
 			info["cyborg"] = gs._secreto.info_cyborg(opp, res, salvo, nota_u, eventos)
@@ -498,6 +509,70 @@ func _montar_info_luta(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta
 	# Save antigo (ou luta sem arte) não guarda `finish`: "damage" se ko, senão "points". Só na cópia que vai para a UI.
 	if not info.result.has("finish"):
 		info.result["finish"] = "damage" if bool(salvo.ko) else "points"
+	return info
+
+
+## 10e2: o lutador de uma fase do dono: fase 1 = o caçador (nome, F/A/R e roteiro `draw`, sem `phase1`); fase 2 = o próprio dono.
+func _opp_fase_dono(opp: Dictionary, fase: int) -> Dictionary:
+	if fase >= 2:
+		return opp
+	var o := opp.duplicate()
+	var f1: Dictionary = opp.phase1
+	o["passive"] = f1.passive
+	o["strength"] = f1.strength
+	o["agility"] = f1.agility
+	o["endurance"] = f1.endurance
+	o["name"] = f1.name
+	o.erase("phase1")
+	return o
+
+
+## 10e2: a info da luta inteira do dono. O topo é a ÚLTIMA fase lutada (como o chefe da 10b); `phase_infos` traz as duas (cada uma no formato de sempre);
+## `dono` traz os eventos juntos (cada um com `phase` e t DENTRO da fase), a troca e o motivo. `screen_seconds` = intro + fase 1 + troca + fase 2 + saída.
+func _montar_info_dono(opp: Dictionary, res: Dictionary, salvo: Dictionary, luta_d: Dictionary, usado: Luta) -> Dictionary:
+	var infos: Array = []
+	var fases: Array = res.phases
+	for i in fases.size():
+		var ri: Dictionary = fases[i]
+		infos.append(_montar_info_luta(_opp_fase_dono(opp, i + 1), ri, _resultado_salvo(ri), luta_d, usado))
+	var pe := int(res.phase_end)
+	var info: Dictionary = (infos[-1] as Dictionary).duplicate()
+	var c: Dictionary = gs.lutas.combate
+	var primeira: bool = gs._secreto.primeira_vez(opp)
+	var blocos: Array = []
+	var turn := {}
+	for i in infos.size():
+		blocos.append(infos[i].dono)
+	var t1 := float(fases[0].t_ko) if bool(fases[0].ko) else float(fases[0].t_end)
+	if pe == 2:
+		turn = gs._secreto.info_troca(opp, t1, primeira, float(res.life_start_2))
+	var planos_ev: Array = []
+	for i in blocos.size():
+		for e in (blocos[i].events as Array):
+			var x: Dictionary = (e as Dictionary).duplicate()
+			x["phase"] = i + 1
+			planos_ev.append(x)
+		if i == 0 and not turn.is_empty():
+			planos_ev.append({"t": t1, "kind": "turn", "phase": 1, "state": "stand", "seconds": turn.seconds})
+	var perdeu: bool = not bool(salvo.win)
+	var dono := {"phase_end": pe, "life_start_2": float(res.life_start_2), "phases": blocos, "events": planos_ev, "turn": turn, "between": (opp.get("between", {}) as Dictionary).duplicate(),
+		"screen": (opp.get("dono_screen", {}) as Dictionary).duplicate(true), "names": [str(opp.phase1.name) if opp.has("phase1") else str(opp.name), str(opp.get("name_f2", opp.name))], "name_f2": str(opp.get("name_f2", "")),
+		"challenge_done": gs._secreto.desafio_cumprido(opp, {"win": salvo.win, "ko": salvo.get("ko", false), "t_ko": salvo.get("t_ko", -1.0), "pct_player": salvo.get("pct_player", 0.0), "bear": res.bear}),
+		"defeat_reason": str(blocos[-1].defeat_reason), "defeat_phase": pe if perdeu else 0,
+		"defeat_phase_text": gs.texto_ui("defeat_phase_%d" % pe, "") if perdeu else "", "soul_returned_line": gs.texto_ui("defeat_soul_returned", "") if perdeu and pe == 2 else ""}
+	info["dono"] = dono
+	info["phase_infos"] = infos
+	info["phase_end"] = pe
+	info["life_start_2"] = float(res.life_start_2)
+	info["result"] = salvo.duplicate()
+	if not info.result.has("finish"):
+		info.result["finish"] = "damage" if bool(salvo.ko) else "points"
+	var total := float(c.intro_seconds) + float(c.outro_seconds) + float(fases[-1].t_end)
+	if not turn.is_empty():
+		total += t1 + float(turn.seconds)
+	else:
+		total = float(c.intro_seconds) + float(c.outro_seconds) + float(fases[0].t_end)
+	info["screen_seconds"] = total
 	return info
 
 
@@ -659,4 +734,6 @@ func _calcular_motivo(snap: Dictionary) -> Dictionary:
 	# 8a1: a passiva DELE pesou ({id, n}); so contra adversario com passiva (a chave nem existe nos outros)
 	if adv.size() > 3:
 		r["opp_note"] = mu.nota_adversario(res, adv)
+	if res.has("phase_end"):  # 10e2: o dono: a fase em que caiu (1 | 2); a janela de fim escreve "CAIU NA 1ª/2ª FASE"
+		r["defeat_phase"] = int(res.phase_end)
 	return r

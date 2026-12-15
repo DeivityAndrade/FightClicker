@@ -90,7 +90,7 @@ func _teste_dados() -> void:
 	checar(not c.is_empty(), "o ciborgue entra na escada (data/league_secret.json)")
 	checar_igual(dados.indice_adversario(URSO), 18, "o urso segue no índice 18")
 	checar_igual(dados.indice_adversario(CIB), 19, "índice 19 = A PRENSA (depois do urso)")
-	checar_igual(dados.adversarios.size(), 21, "a escada tem 21 (20 = o vigia da 10e1, 21 = escada completa)")
+	checar_igual(dados.adversarios.size(), 22, "a escada tem 22 (20 = o vigia da 10e1, 21 = o dono da 10e2, 22 = escada completa)")
 	checar(str(c.league) == "secret" and str(c.location) == "temple", "liga secret, no templo")
 	checar(absf(float(c.strength) - 12.0e12) < 1.0 and absf(float(c.agility) - 4.0e12) < 1.0 and absf(float(c.endurance) - 13.0e12) < 1.0, "força/agilidade/resistência 12T / 4T / 13T")
 	checar(int(c.prize_money) == 1000000 and int(c.prize_fame) == 1500 and int(c.prep_days) == 8 and not bool(c.belt), "prêmio $1.000.000, 1.500 de fama, 8 dias, sem cinturão")
@@ -569,7 +569,7 @@ func _teste_vitoria_e_fecho() -> void:
 			disparou = true
 	checar(disparou, "a fala da juíza (secret_10d_closed) entra na fila")
 	var t: Dictionary = gs.trofeus_secretos()
-	checar(str(t.id) == "urso_claw" and (t.items as Array).size() == 3, "trofeus: as chaves do urso em cima e `items` com os 3")
+	checar(str(t.id) == "urso_claw" and (t.items as Array).size() == 4, "trofeus: as chaves do urso em cima e `items` com os 4")
 	checar(str(t.items[1].id) == "cib_bolt" and bool(t.items[1].common) and not bool(t.items[1].rare) and bool(t.items[0].common), "troféu do ciborgue: comum (e o do urso vem da ficha)")
 	checar(int(gs.ficha_secreta(CIB).won) == 1 and int(gs.ficha_secreta(CIB).first_win_campaign) == 14, "ficha: 1 vitória, campanha 14")
 	checar(gs.urso_no_templo().is_empty() == false and not gs.urso_no_templo().has("x"), "o parceiro do templo continua sendo só o urso (C4)")
