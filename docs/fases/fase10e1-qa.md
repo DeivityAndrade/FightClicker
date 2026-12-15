@@ -51,3 +51,24 @@ QA, 2026-12-15. Worktree `fase-10e`, commit ea9ce1a8. APPDATA temporário em tod
 `tests/qa_10e1_extra.gd` (motor em massa, extremos, fluxo urso->PRENSA->vigia, saves sujos, save v13 antigo, cópia do save do dono) e `tests/qa_10e1_luta.gd` (luta real por quadro com folha, camada da sombra, aviso, letreiro, pano e sons). Capturas e logs: `C:\Users\deivi\AppData\Local\Temp\claude\4ea5d9e6a0b1fa65\ba632f0d-dc81-4067-8465-81b47bdd6b21\scratchpad\` (`audit\`, `luta1`..`luta13`).
 
 alinhamento-ui: 112 estados verificados, 0 problemas (ignore 4, todos com motivo).
+
+---
+
+## RETESTE (commit 74b1d0a0)
+`run_tests.ps1` sozinho: **TODOS OS TESTES PASSARAM**. `ui_audit --estrito` nos estados f10e1_*: **0 problemas**, estrito 0 achados, ignore 12 (meta <= 15). Save real do dono intacto (APPDATA temporário).
+
+| Bug | Resultado do reteste |
+|---|---|
+| **B1** BATA! sobre o letreiro | **CORRIGIDO.** Reprodução original (`--arte=muay_thai --pas=2 --sem=12 --lencol`): eco em 5,333 agora sem aviso (`window_text_at=[]`), 0 quadros com aviso sobre letreiro. Mais 6 lutas (pano em bjj/muay_thai, sementes 11, 21, 22, 23; sem pano 4, 5, 7, vinheta): 0 quadros sobre letreiro em todas. Efeito colateral aceito: em lutas curtas pode não sair nenhum BATA! (boxe sem 7: dois ecos, nenhum aviso) |
+| **B2** sombra de pé na janela | **CORRIGIDO** nos 3 estados, em luta real: de pé `sombra_echo -> sombra_sink` (2,3-2,8); chão `sombra_sink_ground` (7,44-7,70); clinch `sombra_sink_clinch` (4,94-5,24), depois `idle_clinch` |
+| **B3** cumprimento na demonstração | **CORRIGIDO**: na vinheta a sombra faz `rise -> bow` e passa para `sombra_hold` na lanterna/direto, depois `echo -> sink -> idle` |
+
+### Novo: B4 (pedido do Diretor) - "BATA!" fraco e alto: **BUG, baixa/média, UI/UX** (`ui/luta_mestre.gd` `_aviso_texto`, chamado em `_abrir` com `UiTema.Y2, alto=true`)
+Comparado com "A SOMBRA REPETE!" (capturas na pasta de rascunho: `luta33\c004_t1.60.png` x `luta4\c022_t7.41.png`, `luta4\c024_t7.61.png`, `luta33\c023_t7.37.png`):
+- **Cor:** a SOMBRA REPETE! é amarelo saturado (Y1 f5d26b); o BATA! é Y2 (fff3c4, quase branco-creme), de menos contraste sobre a plateia clara. É o aviso mais importante da luta e o mais apagado.
+- **Fade:** vive 0,7 s com 0,21 s de esmaecer; como a janela só dura 0,5 s, na captura do ui_audit (`f10e1_luta_janela`) ele pegou o meio do fade e saiu cinza/transparente (o "BATAI" apagado que o Diretor viu). No quadro do auge (`luta4\c022_t7.41.png`) ele está opaco, mas ainda creme.
+- **Posição:** fica fixo 157 px acima do pivô (`base.y - 99 - 58`): em pé cerca de 45 px acima da cabeça dele (a SOMBRA REPETE! fica a 20 px); **no chão e no clinch flutua ~100 px acima da ação** (`luta33\c023_t7.37.png`, lutador deitado), sobre a plateia e longe dos números.
+- Tamanho igual (escala 2). Sugestão: usar Y1/Y0 (ou o mesmo estilo da SOMBRA REPETE!), baixar para a mesma altura (ou seguir a cabeça da pose atual: mais baixo no chão) e segurar opaco pela janela inteira (0,5 s) antes de esmaecer.
+
+### Veredito do reteste
+B1, B2 e B3 fechados. **B4 aberto** (visual, não mexe em regra): recomendo corrigir antes do Diretor, é pequeno. Demais ressalvas (R1 lanterna sob o pano, R2 rótulo LANTERNA) continuam como estavam.
