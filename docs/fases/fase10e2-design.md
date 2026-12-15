@@ -33,7 +33,7 @@ luta. Perder na fase 2 é perder a luta.
 | **N5** | Nada sai da luta | a alma só existe dentro da fase 2; ao fim da luta, ganhe ou perca, nada fica (sem atributo, Legado, dinheiro ou dia). Na derrota: "ALMA DEVOLVIDA: REGULAMENTO". `foto.gd` igual com vitória e com derrota, menos os campos do torneio |
 | **N6** | Sem trava (E6) | o dono **não trava nenhum jeito** (critério 20: os 6 jeitos já estão travados 1 vez cada por urso, PRENSA e mestre). Sem trava, **plano B nunca abre** contra ele |
 | **N7** | Ele não contragolpeia | como os outros 3 do torneio: nada sai de surpresa |
-| **N8** | A tática do dono | cada chefe ensinou uma: urso = Defensivo, PRENSA = Agressivo, mestre = Contra-ataque. O dono **cobra as 3**: o **Agressivo** corta o duelo e é **a melhor em 12 de 12** (D8); o **Defensivo** aguenta o saque (a 2ª no JJ); o **Contra-ataque** esquiva mais o agarrão (+0,30) e o contragolpe corta o duelo |
+| **N8** | A tática do dono | cada chefe ensinou uma: urso = Defensivo, PRENSA = Agressivo, mestre = Contra-ataque. O dono **cobra as 3**: o **Agressivo** corta o duelo e é **a melhor em 11 de 12** (D8); o **Defensivo** aguenta o saque (a 2ª no JJ); o **Contra-ataque** esquiva mais o agarrão (+0,30) e o contragolpe corta o duelo |
 
 ## 1a. Itens da revisão da 10e1 que entram aqui (`fase10e1-revisao.md`)
 | # | Item | Como fica |
@@ -268,40 +268,43 @@ contra ele (JJ Finalização e JJ Por cima) chega ao dia com ~90% na melhor tát
 
 | Combinação | Mestre: idas | Mestre: campanhas | **Dono (título): idas** | **Dono: campanhas** | dono na mesma ida do mestre | lutas / vitórias | passou | prévia na 1ª luta (med; p25) | min do mestre ao dono (med; máx) |
 |---|---|---|---|---|---|---|---|---|---|
-| Boxe Mão rápida | 2; 3 | 2; 9 | **2; 3** | **2; 9** | 20 de 20 | 117 / 111 | 0 | 90%; 95% | 2,3; 4,8 |
-| Boxe Contragolpista | 2; 6 | 4; 11 | **2; 9** | **4; 11** | 18 de 20 | 95 / 89 | 0 | 91%; 93% | 2,4; 5,1 |
-| JJ Finalização | 2; nunca (1) | 3; nunca | **2; nunca (1)** | **4; nunca** | 18 de 19 | 86 / 80 | 0 | 92%; 95% | 2,1; 4,3 |
-| JJ Por cima | 1; 3 | 1; 5 | **1; 3** | **1; 5** | 18 de 20 | 131 / 117 | 0 | 90%; 95% | 1,8; 4,3 |
-| MT Canela | 2; 3 | 2; 9 | **2; nunca (1)** | **2; nunca** | 18 de 19 | 105 / 101 | 0 | 90%; 94% | 2,1; 4,8 |
-| MT Clinch | 2; nunca (1) | 3; nunca | **2; nunca (1)** | **3; nunca** | 16 de 19 | 130 / 116 | 0 | 90%; 96% | 1,7; 4,2 |
+| Boxe Mão rápida | 2; 3 | 2; 9 | **2; 3** | **2; 9** | 18 de 20 | 119 / 113 | 0 | 90%; 94% | 2,1; 4,7 |
+| Boxe Contragolpista | 2; 6 | 4; 11 | **2; 7** | **5; 11** | 18 de 20 | 94 / 86 | 0 | 91%; 92% | 2,3; 4,8 |
+| JJ Finalização | 2; nunca (1) | 3; nunca | **2; nunca (1)** | **5; nunca** | 15 de 19 | 87 / 68 | 0 | 91%; 96% | 2,0; 4,0 |
+| JJ Por cima | 1; 3 | 1; 5 | **1; 3** | **1; 5** | 18 de 20 | 136 / 125 | 0 | 91%; 94% | 1,7; 3,9 |
+| MT Canela | 2; 3 | 2; 9 | **2; 4** | **2; 14** | 17 de 19 | 109 / 99 | 0 | 90%; 92% | 1,9; 4,2 |
+| MT Clinch | 2; nunca (1) | 3; nunca | **2; nunca (1)** | **3; nunca** | 19 de 19 | 118 / 108 | 0 | 90%; 96% | 1,6; 4,1 |
 (célula: mediana; p90; "nunca" = chegou ao templo e não venceu nas 24)
-- **Critério 16 / D1 (título em ≤ 4 idas na mediana):** **1–2 idas**. **Guarda de 6 campanhas (D2):** **1–4** na mediana (JJ Finalização 4, Boxe
-  Contragolpista 4). **Ok em todas.**
-- **R2 (mesma ida do Vigia):** **16–20 de 19–20** jogadores por combinação vencem o dono na mesma ida em que vencem o mestre, **2,1 min** depois
-  dele (mediana; máx 5,1). **Nunca "passou" no dia: 0.** A data de 6 dias sobra.
-- Os "nunca" do dono são os mesmos do mestre (chegada tardia ao templo, D3) mais 1 jogador da Canela que chegou ao templo na campanha 21 e venceu o
-  mestre sem tempo de voltar. Campanhas por jogador até o título: JJ Finalização 1,1,1,1,1,1,1,3,3,3,4,5,5,5,6,6,6,8,8,x; Boxe Contragolpista
-  1,1,1,1,2,2,3,3,3,3,4,5,6,6,7,9,9,10,11,11 (a cauda é a chegada irregular, D3, Polimento).
-- **Tempo até a 1ª vitória sobre o dono** (24 campanhas): 384–509 min → **33%** (meta ≤ 28%). É **a mesma diferença do mestre com 24 campanhas
-  (33%)**: o que abre é a chegada irregular do Contragolpista (D3), não o dono (sem o Contragolpista: 384–459, 20%).
+- **Rodada final (2026-12-15), com os números do §10.1** (janela do duelo cortado 1,8 s / `break_recover_s` 2,2), 20 jogadores × 24 campanhas,
+  as mesmas sementes da 1ª rodada (que usava 1,0 / 1,4 s).
+- **Critério 16 / D1 (título em ≤ 4 idas na mediana):** **1–2 idas**. **Guarda de 6 campanhas (D2):** **1–5** na mediana (JJ Finalização 5, Boxe
+  Contragolpista 5; na 1ª rodada, 4 e 4). **Ok em todas, com 1 campanha de folga no pior.**
+- **R2 (mesma ida do Vigia):** **15–19 de 19–20** jogadores por combinação vencem o dono na mesma ida em que vencem o mestre, **1,6–2,3 min**
+  depois dele (mediana; máx 4,8). **Nunca "passou" no dia: 0.** A data de 6 dias sobra.
+- **O que piorou na rodada final: JJ Finalização.** Vitórias nas lutas com o dono 80/86 (93%) → **68/87 (78%)**, com prévia de 91% na hora;
+  mesma ida 18 → 15 de 19; campanhas 4 → 5. A janela maior não ajuda o JJ (ele quase não corta o duelo: 0–3% das janelas com golpe), e o robô
+  luta no 1º VERDE, onde a prévia de 200 sementes do JJ é a mais ruidosa. É o risco a vigiar (D12).
+- Os "nunca" do dono são os mesmos do mestre (chegada tardia ao templo, D3). Campanhas por jogador até o título: JJ Finalização
+  1,1,1,1,3,3,3,3,4,5,5,5,6,6,6,6,8,8,12,x; Boxe Contragolpista 1,1,1,2,2,3,3,3,3,4,5,6,6,7,8,8,9,9,10,11 (a cauda é a chegada irregular, D3).
+- **Tempo até a 1ª vitória sobre o dono** (24 campanhas): 390–513 min → **32%** (meta ≤ 28%). É **a diferença do mestre com 24 campanhas
+  (33%)**: o que abre é a chegada irregular do Contragolpista (D3), não o dono (sem o Contragolpista: 390–463, 19%).
 - **Templo** (urso + PRENSA + mestre + dono): estadia 15 min (máx 23,9); maior intervalo sem compra p90 3:34–4:10 (≤ 10 min); 1 clique = 91–299% da
   renda sem a mão (≥ 25%).
-- **Nota:** as carreiras rodaram com a janela do duelo cortado em 1,0 s (`break_recover_s` 1,4). O número final é **1,8 s / 2,2 s** (§3.2: com 1,0 s
-  quase nenhum golpe caía na janela). A mudança só **facilita** a fase 1 (o caçador ataca menos depois de um corte); o ritmo acima é o pior caso.
+- **Fase 1 não ficou fácil demais:** passa-se da fase 1 em 95–98% no vetor mediano (era 96–98%); o que decide continua sendo a fase 2.
 
 ### 8.2 Táticas (vetor mediano das lutas com o dono, 300 sementes) — critério 5
 | Combinação | ×0,85: Agr / Def / Con (melhor − pior) | ×1,00: Agr / Def / Con (melhor − pior) | passa da fase 1 (melhor, ×1,0) | fase 2 dado a fase 1 | motivo da derrota (melhor, ×1,0) |
 |---|---|---|---|---|---|
-| Boxe Mão rápida | **81** / 10 / 31 (71) | **95** / 58 / 60 (37) | 97% | 98% | draw 60%, soul 33%, demon 7% |
-| Boxe Contragolpista | **76** / 24 / 42 (52) | **94** / 64 / 76 (31) | 98% | 96% | demon 41%, draw 35%, soul 24% |
-| JJ Finalização | 32 / 24 / 3 (28) | **88** / 70 / 31 (57) | 98% | 90% | demon 47%, soul 33%, draw 19% |
-| JJ Por cima | 44 / 25 / 14 (29) | **83** / 58 / 42 (41) | 97% | 85% | demon 69%, soul 15%, draw 15% |
-| MT Canela | **90** / 12 / 36 (78) | **96** / 52 / 73 (44) | 97% | 99% | draw 67%, soul 25%, demon 8% |
-| MT Clinch | **68** / 29 / 33 (39) | **96** / 69 / 66 (30) | 98% | 98% | draw 54%, soul 31%, demon 15% |
-- **Uma tática ≥ 50%** em toda combinação no vetor mediano (×1,0: 83–96%). **Melhor − pior ≥ 15 em 12 de 12 pontos** (28–78).
-- **A lição lê, mas é uma só:** o **Agressivo é a melhor em 12 de 12** ("quem saca primeiro ganha": ele corta o duelo com qualquer golpe). O
+| Boxe Mão rápida | **78** / 7 / 26 (71) | **95** / 51 / 57 (44) | 97% | 98% | draw 56%, soul 31%, demon 12% |
+| Boxe Contragolpista | **62** / 13 / 26 (49) | **91** / 47 / 62 (44) | 97% | 94% | demon 46%, draw 38%, soul 15% |
+| JJ Finalização | 15 / **17** / 1 (16) | **72** / 57 / 20 (52) | 96% | 75% | demon 65%, soul 20%, draw 14% |
+| JJ Por cima | **37** / 15 / 10 (27) | **77** / 51 / 33 (43) | 95% | 81% | demon 61%, draw 21%, soul 17% |
+| MT Canela | **85** / 6 / 25 (79) | **93** / 36 / 60 (58) | 96% | 97% | draw 55%, soul 25%, demon 20% |
+| MT Clinch | **67** / 27 / 31 (40) | **96** / 67 / 63 (32) | 98% | 98% | draw 54%, soul 31%, demon 15% |
+- **Uma tática ≥ 50%** em toda combinação no vetor mediano (×1,0: 72–96%). **Melhor − pior ≥ 15 em 12 de 12 pontos** (16–79).
+- **A lição lê, mas é uma só:** o **Agressivo é a melhor em 11 de 12** (no JJ Finalização ×0,85 o Defensivo empata por cima, 17 × 15) ("quem saca primeiro ganha": ele corta o duelo com qualquer golpe). O
   Defensivo aguenta o saque e é a 2ª no JJ; o Contra-ataque esquiva o agarrão, mas bate pouco. A PRENSA também ensinava Agressivo; ver D8.
-- No ×0,85 o JJ cai para 32–44%: o JJ é o que mais sente o dono (bate devagar e quase não corta o duelo). No dia, a carreira mostra que ele vence
+- O vetor mediano da rodada final é a mediana de todas as lutas com o dono, e o do JJ ficou mais baixo (ele luta mais vezes perto do limiar). No ×0,85 o JJ cai para 17–37%: o JJ é o que mais sente o dono (bate devagar e quase não corta o duelo). No dia, a carreira mostra que ele vence
   na mesma ida (§8.1).
 - Vetores (F/A/R, mediana das lutas da carreira): JJ 15,6–16,9T / 9,5–10,2T / 37,8–40,7T; Boxe 23,2–25,9T / 26,0–29,1T / 14,2–14,6T; MT 30,1–33,9T /
   21,1–23,8T / 14,9–15,5T (`tools/sim/fase10e2_vetores.json`).
@@ -339,8 +342,8 @@ contra ele (JJ Finalização e JJ Por cima) chega ao dia com ~90% na melhor tát
 O dono não trava nenhum jeito: **plano B nunca abre**, a escolha de 2ª arte não muda por causa dele (fica a da 10e1, D6).
 
 ### 8.6 Prévia honesta (critério 5)
-90 pontos (6 combinações × 5 forças × 3 táticas), prévia 200 × real 1.000 da luta inteira: **média 1,7 pontos; pior 7,2** (MT Clinch ×0,85
-Defensivo: 36,0% × 28,8%). O pior é o ruído de 200 sementes (10e1 7,9; 10d2 8,0).
+90 pontos (6 combinações × 5 forças × 3 táticas), prévia 200 × real 1.000 da luta inteira: **média 1,8 pontos; pior 8,8** (Boxe Mão rápida
+×0,85 Agressivo: 67,5% × 76,3%; a prévia errou para baixo). O pior é o ruído de 200 sementes (10e1 7,9; 10d2 8,0).
 
 ### 8.7 Comandos e o que falta medir
 ```
@@ -561,10 +564,11 @@ Os do escopo (1–12, 16–20) continuam valendo; estes são os testes. `tests/t
 ## 14. Decisões para o dono
 | # | Decisão | Recomendo | Alternativa |
 |---|---|---|---|
-| **D8** | A tática que vence o dono é sempre a **Agressiva** (melhor em 12 de 12; a PRENSA também ensinava Agressivo) | **Aceitar**: é a regra da fase 1 dita em voz alta ("quem saca primeiro ganha"), o jogador entende na hora, e a fase 2 ainda pede esquivar ou bater na janela. Melhor − pior 28–78 pontos, prévia honesta | Tirar o "qualquer golpe do Agressivo corta" e deixar só crítico/contragolpe: Defensivo e Contra-ataque sobem, mas o corte vira raro e quase invisível no JJ e no Boxe (medido antes: 0 cortes no JJ) |
+| **D8** | A tática que vence o dono é sempre a **Agressiva** (melhor em 11 de 12; a PRENSA também ensinava Agressivo) | **Aceitar**: é a regra da fase 1 dita em voz alta ("quem saca primeiro ganha"), o jogador entende na hora, e a fase 2 ainda pede esquivar ou bater na janela. Melhor − pior 16–79 pontos, prévia honesta | Tirar o "qualquer golpe do Agressivo corta" e deixar só crítico/contragolpe: Defensivo e Contra-ataque sobem, mas o corte vira raro e quase invisível no JJ e no Boxe (medido antes: 0 cortes no JJ) |
 | **D9** | Fases mais curtas que o "8–15 s" do escopo nos strikers (fase 1 e fase 2 com mediana 5–7 s) e tela de até **37–38 s** no JJ quando uma fase vai ao relógio (mediana 24,5–26,5 s) | **Aceitar o relógio de sempre** por fase: os strikers veem o saque, a troca e a alma em 100% das lutas; o JJ passa de 30 s só nas lutas que vão aos pontos | Relógio de 2 rounds por fase (10,7 s): garante ≤ 28 s sempre, mas mexe nos 7 laços e corta a pegada da Finalização (o JJ perde chance) |
 | **D10** | Desafio raro: a sugestão "sem perder nenhuma alma" dá 81–95% (a alma volta quase sempre). Proponho **"K.O. no segundo da alma"** (`ko_soul`): 1–20%; JJ ≈ 1–2% | **Aceitar `ko_soul`**, como o D5 do Vigia: o troféu raro é só visual | (b) `no_sign_hit` (nem saque nem agarrão te acertam): 8–48%, raro só no JJ; (c) `no_soul`: não é raro |
-| **D11** | Tempo até o título: diferença entre combinações **33%** (meta ≤ 28%) | **Aceitar**: é a mesma do mestre com 24 campanhas (33%); vem da chegada irregular do Contragolpista (D3, Polimento). Sem ele: 20% | Mexer na chegada ao templo agora (fase antiga; D3 já mandou para o Polimento) |
+| **D12** | Na rodada final o **JJ Finalização** vence 78% das lutas com o dono (prévia 91%) e faz o título em **5 campanhas** (guarda 6); 15 de 19 na mesma ida | **Aceitar e vigiar**: cabe na guarda e a prévia honesta mede ±1,8 em média; é o ruído da prévia de 200 sementes no limiar, no JJ. Se o QA ou o dono acharem pesado: demônio com 10% menos resistência (18T), sem rodar de novo o resto | Enfraquecer o demônio para todos agora (o JJ Por cima e os strikers já vencem com folga) |
+| **D11** | Tempo até o título: diferença entre combinações **32%** (meta ≤ 28%) | **Aceitar**: é a do mestre com 24 campanhas (33%); vem da chegada irregular do Contragolpista (D3, Polimento). Sem ele: 19% | Mexer na chegada ao templo agora (fase antiga; D3 já mandou para o Polimento) |
 
 ## 15. Resumo
 - **O dono do torneio** é o 4º degrau (índice 21; 22 = escada completa), **6 dias (3 min) depois do Vigia**, $ 2.000.000 + 2.500, sem trava.
@@ -577,7 +581,8 @@ Os do escopo (1–12, 16–20) continuam valendo; estes são os testes. `tests/t
   dourada do peito e **a barra dele sobe 12%**; **acerte-o no 1 s em que engole e a alma volta**. Máx. 2 por luta, nada sai da luta.
 - **Revisão da 10e1:** sinal do chefe **por cima do pano** (regra geral para Vigia e dono, ≥ 0,8 s em 100%), nada sob o letreiro, sombra
   lilás/chão × alma dourada/peito, fecho do Vigia some.
-- **Números:** título em **1–2 idas** e **1–4 campanhas** (mediana); **16–20 de 20** vencem o dono na mesma ida do Vigia, 2,1 min depois; passou 0;
-  prévia na 1ª luta 90–92%; sinais em **100%**; aviso ≥ 0,8 s em 100%; alma volta em 64–91%; tela 16,5–26,5 s (mediana); prévia ±1,7 (pior 7,2).
-- **Para o dono:** D8 (Agressivo sempre a melhor), D9 (fases curtas nos strikers; JJ até 38 s nas lutas aos pontos), D10 (desafio `ko_soul`),
-  D11 (33% de diferença de tempo, a mesma do Vigia).
+- **Números (rodada final):** título em **1–2 idas** e **1–5 campanhas** (mediana); **15–19 de 19–20** vencem o dono na mesma ida do Vigia,
+  ~2 min depois; passou 0; prévia na 1ª luta 90–91%; fase 1 passada em 95–98%; sinais em **100%**; aviso ≥ 0,8 s em 100%; alma volta em 64–91%;
+  tela 16,5–25,9 s (mediana); prévia ±1,8 (pior 8,8).
+- **Para o dono:** D8 (Agressivo a melhor), D9 (fases curtas nos strikers; JJ até 38 s nas lutas aos pontos), D10 (desafio `ko_soul`),
+  D11 (32% de diferença de tempo, a mesma do Vigia), D12 (JJ Finalização no limite: 5 de 6 campanhas).
