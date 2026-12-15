@@ -6,6 +6,7 @@ extends RefCounted
 
 const MARCO_URSO := "secret_bear_won"
 const MARCO_CIBORGUE := "secret_cyborg_won"  # 10d2: 1ª vitória da linhagem sobre A PRENSA (marco da escola/menu e o fecho da 10d)
+const MARCO_MESTRE := "secret_master_won"  # 10e1: 1ª vitória da linhagem sobre O VIGIA (marco da escola/menu e o fecho da escada)
 
 var gs: EstadoJogo  # o GameState (autoload)
 var fala_pendente := false  # a fala do Osmar do convite espera uma vaga livre (desenho do world_league_opened)
@@ -44,9 +45,23 @@ func e_ciborgue(opp: Dictionary) -> bool:
 	return e_roteiro(opp) and str(opp.passive.bear.get("heavy", "")) == "jam"
 
 
+## 10e1: o vigia O VIGIA: o roteiro com `heavy: "echo"` (o golpe forte vem duas vezes: a sombra repete).
+func e_mestre(opp: Dictionary) -> bool:
+	return e_roteiro(opp) and str(opp.passive.bear.get("heavy", "")) == "echo"
+
+
 ## O urso: o adversário da liga com roteiro de patada (sem `heavy`).
 func e_urso(opp: Dictionary) -> bool:
-	return e_roteiro(opp) and not e_ciborgue(opp)
+	return e_roteiro(opp) and not e_ciborgue(opp) and not e_mestre(opp)
+
+
+## 10e1: o último adversário da liga na escada (o fecho da escada só aparece nele).
+func e_ultimo_da_liga(opp: Dictionary) -> bool:
+	var ultimo := ""
+	for a in gs.lutas.adversarios:
+		if e_secreto(a):
+			ultimo = str(a.id)
+	return ultimo != "" and ultimo == str(opp.get("id", ""))
 
 
 ## Índice do 1º adversário da liga na escada (o urso): só com ele pela frente o envelope aparece (D2).
@@ -297,6 +312,8 @@ func desafio_cumprido(opp: Dictionary, res: Dictionary) -> bool:
 	var ch: Dictionary = opp.get("challenge", {})
 	if ch.is_empty() or not res.has("bear"):
 		return false
+	if str(ch.get("type", "")) == "no_heavy":  # 10e1: o vigia: sem golpe forte, nem o dele nem o da sombra
+		return Luta.desafio_sem_forte(res)
 	if str(ch.get("type", "")) == "ko_open":
 		return Luta.desafio_ko_aberto(res, float(opp.passive.bear.open_s))
 	return Luta.desafio_sem_patada(res, float(ch.min_life))
@@ -322,6 +339,8 @@ func extras_luta(opp: Dictionary, ganhou: bool) -> Dictionary:
 			"done_before": int(f.challenge) >= 1}
 	if opp.has("cyborg_screen"):
 		r["cyborg_screen"] = (opp.cyborg_screen as Dictionary).duplicate(true)
+	if opp.has("mestre_screen"):
+		r["mestre_screen"] = (opp.mestre_screen as Dictionary).duplicate(true)
 	return r
 
 
@@ -430,6 +449,64 @@ func _pose_em(eventos: Array, t: float) -> String:
 	return estado
 
 
+## 10e1: o bloco `mestre` de `luta_atual()` (só contra O VIGIA): o roteiro pronto para a tela. `eventos` = os eventos da luta (para a pose em cada hora).
+## `events`: [{t, kind, state, ...}] em ordem de tempo: lantern (a lanterna acende e a sombra sobe; `until` = o forte) | heavy (o forte; `anim` = folha do
+## estado) | echo (a sombra bate em t; `start` = quando a folha da sombra começa; `anim`) | open (a janela abre em t, `until` = t + open_s; ele de olhos
+## fechados, a sombra deita) | close (a janela fecha; volta ao idle) | jab (sem lanterna, sem sombra). `state` = stand | ground | clinch na hora do evento.
+## `lanterns`/`heavies`/`echoes` = as horas; `window_text_at` = os ecos (índices) onde sai o aviso `fight_mestre_open` (régua do design §3.6).
+## `defeat_reason` = lock | window | echo | shadow (só na derrota).
+func info_mestre(opp: Dictionary, res: Dictionary, salvo: Dictionary, nota: Dictionary, eventos: Array) -> Dictionary:
+	if not res.has("bear"):
+		return {}
+	var b: Dictionary = res.bear
+	var rot: Dictionary = opp.passive.bear
+	var tela: Dictionary = opp.get("mestre_screen", {})
+	var pesadas: Dictionary = tela.get("heavy_sheets", {"stand": "heavy", "ground": "ground_punch", "clinch": "clinch_punch"})
+	var jabs: Dictionary = tela.get("jab_sheets", {"stand": "jab", "ground": "ground_jab", "clinch": "clinch_jab"})
+	var ecos: Dictionary = tela.get("echo_sheets", {"stand": "sombra_echo", "ground": "sombra_echo_ground", "clinch": "sombra_echo_clinch"})
+	var janelas: Dictionary = tela.get("window_sheets", {"stand": "window", "ground": "window_ground", "clinch": "window_clinch"})
+	var open_s := float(rot.open_s)
+	var lead_s := float(rot.lead_s)
+	var antes := float(tela.get("echo_start_before_s", 0.1))
+	var fim := float(salvo.get("t_end", gs.lutas.combate.time_limit))
+	var ev: Array = []
+	for m in b.moves:
+		var t := float(m[0])
+		var estado := _pose_em(eventos, t)
+		match str(m[1]):
+			"paw":
+				ev.append({"t": t - lead_s, "kind": "lantern", "state": estado, "until": t})
+				ev.append({"t": t, "kind": "heavy", "state": estado, "anim": str(pesadas.get(estado, "heavy"))})
+			"echo":
+				ev.append({"t": t, "kind": "echo", "state": estado, "anim": str(ecos.get(estado, "sombra_echo")), "start": t - antes})
+				ev.append({"t": t, "kind": "open", "state": estado, "anim": str(janelas.get(estado, "window")), "until": t + open_s})
+				if t + open_s <= fim + 1.0e-9:
+					ev.append({"t": t + open_s, "kind": "close", "state": estado})
+			_:
+				ev.append({"t": t, "kind": "jab", "state": estado, "anim": str(jabs.get(estado, "jab"))})
+	ev.sort_custom(func(a: Dictionary, c2: Dictionary) -> bool: return float(a.t) < float(c2.t))
+	var avisos: Array = []  # ecos onde sai "BATA!": os `window_text_count` primeiros, a partir do `window_text_from`-ésimo, cujo aviso termina antes do letreiro do round
+	var de := int(tela.get("window_text_from", 2))
+	var qtd := int(tela.get("window_text_count", 2))
+	var dur_aviso := float(tela.get("window_text_s", 0.8))
+	var rl: float = gs.lutas.combate.round_length
+	var i := 0
+	for e in b.echoes:
+		i += 1
+		if avisos.size() >= qtd or i < de:
+			continue
+		var r_prox: float = (floor(float(e) / rl + 1.0e-9) + 1.0) * rl  # o próximo letreiro de round depois do eco
+		if float(e) + dur_aviso <= r_prox + 1.0e-9 and r_prox < float(gs.lutas.combate.time_limit) - 1.0e-9 or r_prox >= float(gs.lutas.combate.time_limit) - 1.0e-9:
+			avisos.append(i - 1)
+	var r := {"events": ev, "moves": (b.moves as Array).duplicate(true), "lanterns": (b.lanterns as Array).duplicate(), "heavies": (b.heavies as Array).duplicate(),
+		"echoes": (b.echoes as Array).duplicate(), "echo_hits": int(b.echo_hits), "heavy_hits": int(b.heavy_hits), "open_hits": int(b.open_hits),
+		"open_s": open_s, "open_mult": float(rot.open_mult), "lead_s": lead_s, "echo_s": float(rot.echo_s), "screen": tela.duplicate(true), "window_text_at": avisos,
+		"challenge_done": desafio_cumprido(opp, {"win": salvo.get("win", false), "bear": b}), "defeat_reason": ""}
+	if not bool(salvo.win) and not nota.is_empty():
+		r["defeat_reason"] = str(nota.id).trim_prefix(str(opp.passive.id) + "_")
+	return r
+
+
 # ---------------------------------------------------------------- prévia
 ## Chamada no fim de `_liga.chaves_previa`: o urso (bloco `bear`, `bear_challenge`) e o ciborgue (bloco `cyborg`, `cyborg_challenge`).
 ## A linha da luta, os tempos do roteiro e a chance do desafio raro (200 sementes, por tática).
@@ -438,9 +515,14 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 		return
 	var rot: Dictionary = opp.passive.bear
 	var cib := e_ciborgue(opp)
+	var mes := e_mestre(opp)
 	r["secret"] = true
 	r["fight_line"] = str(opp.get("fight_line", ""))
-	if cib:
+	if mes:  # 10e1: o bloco `mestre` da prévia (a tirinha de 3 quadros usa os textos previa_mestre_strip_1/2/3)
+		r["mestre"] = {"heavy": "echo", "lead_s": float(rot.lead_s), "echo_s": float(rot.echo_s), "open_s": float(rot.open_s), "open_mult": float(rot.open_mult),
+			"echo_mult": float(rot.echo_mult), "paw_mult": float(rot.paw_mult), "scratch_mult": float(rot.scratch_mult),
+			"strip": [gs.texto_ui("previa_mestre_strip_1", ""), gs.texto_ui("previa_mestre_strip_2", ""), gs.texto_ui("previa_mestre_strip_3", "")]}
+	elif cib:
 		r["cyborg"] = {"heavy": "jam", "open_s": float(rot.open_s), "open_mult": float(rot.open_mult), "tick_s": float(rot.scratch_gap_s),
 			"scratch_mult": float(rot.scratch_mult), "recover_s": float(rot.recover_s)}
 	else:
@@ -454,6 +536,8 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 	var min_life := float(ch.get("min_life", 0.0))
 	var open_s := float(rot.open_s)
 	var cond := func(res: Dictionary) -> bool:
+		if mes:
+			return Luta.desafio_sem_forte(res)
 		return Luta.desafio_ko_aberto(res, open_s) if cib else Luta.desafio_sem_patada(res, min_life)
 	var por_tatica := {}
 	for t in gs.lutas.taticas:
@@ -462,7 +546,7 @@ func ajustar_previa(opp: Dictionary, r: Dictionary) -> void:
 		por_tatica[str(t.id)] = gs._textos._porcentagem(float(det.cond_wins) / float(det.n))
 	var bloco := {"type": str(ch.type), "min_life": min_life, "text": str(ch.text), "tip": str(ch.get("tip", "")),
 		"percent": int(por_tatica.get(gs.tatica, 0)), "tactics": por_tatica, "done_before": int(ficha(str(opp.id)).challenge) >= 1}
-	r["cyborg_challenge" if cib else "bear_challenge"] = bloco
+	r["mestre_challenge" if mes else ("cyborg_challenge" if cib else "bear_challenge")] = bloco
 
 
 # ---------------------------------------------------------------- vitória e derrota
@@ -477,6 +561,7 @@ func ao_vencer(opp: Dictionary, snap: Dictionary) -> Dictionary:
 		ao_avancar()
 		return {}
 	var cib := e_ciborgue(opp)
+	var mes := e_mestre(opp)
 	var f := _ficha_gravar(str(opp.id))
 	var antes := int(f.won)
 	var desafio_antes := int(f.get("challenge", 0))
@@ -488,17 +573,20 @@ func ao_vencer(opp: Dictionary, snap: Dictionary) -> Dictionary:
 		"bear": res.get("bear", {"paw_hits": 1})})
 	if cumpriu:
 		f["challenge"] = desafio_antes + 1
-	var primeira := gs._escola._gravar_marco(MARCO_CIBORGUE if cib else MARCO_URSO, {}, false)
+	var primeira := gs._escola._gravar_marco(MARCO_MESTRE if mes else (MARCO_CIBORGUE if cib else MARCO_URSO), {}, false)
 	var t: Dictionary = opp.get("trophy", {})
 	var r := {"secret_won": true, "secret_first_win": primeira, "secret_challenge": cumpriu, "secret_rare_new": cumpriu and desafio_antes == 0,
 		"secret_trophy": {"id": str(t.get("id", "urso_claw")), "rare": cumpriu, "sprite": str(t.get("sprite_rare", "")) if cumpriu else str(t.get("sprite", "")),
 			"name": str(t.get("name_rare", "")) if cumpriu else str(t.get("name", ""))},
 		"secret_prize_title": str(opp.get("prize_title", "")), "secret_prize_line": str(opp.get("prize_line", "")),
 		"secret_press_title": str(opp.get("press_title", ""))}
-	if cib:
-		if primeira:
+	if cib or mes:
+		if primeira and e_ultimo_da_liga(opp):  # 10e1: o fecho da escada só aparece no último da liga (nada anuncia o dono do torneio)
 			r["secret_close_line"] = str(opp.get("close_line", ""))
-			gs.disparar_gatilho("secret_10d_closed")  # a fala da juíza (uma vez, na próxima vaga livre)
+		if primeira and cib:
+			gs.disparar_gatilho("secret_10d_closed")  # a fala do Osmar da 10d (uma vez, na próxima vaga livre), como antes
+		if not e_ultimo_da_liga(opp):
+			_chegada_do_proximo(r)  # a PRENSA: a linha do próximo inscrito (o vigia)
 	else:
 		r["bear_partner"] = true
 		_chegada_do_proximo(r)
@@ -555,6 +643,9 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 		if won >= 1 and _e_ciborgue_id(str(id)) and not _urso_vencido_no_bruto(s):  # 10d2: o ciborgue só existe depois do urso
 			gs._avisar("Vitória sobre A PRENSA sem o urso vencido na linhagem: descartada.")
 			continue
+		if won >= 1 and _e_mestre_id(str(id)) and not _ciborgue_vencido_no_bruto(s):  # 10e1: o vigia só existe depois da PRENSA
+			gs._avisar("Vitória sobre O VIGIA sem A PRENSA vencida na linhagem: descartada.")
+			continue
 		var limpo := {"won": won, "lost": lost, "first_win_campaign": cap if won >= 1 else 0}
 		if ch > 0:
 			limpo["challenge"] = ch
@@ -567,6 +658,21 @@ func _e_ciborgue_id(id: String) -> bool:
 	for a in gs.lutas.adversarios:
 		if str(a.id) == id and e_ciborgue(a):
 			return true
+	return false
+
+
+func _e_mestre_id(id: String) -> bool:
+	for a in gs.lutas.adversarios:
+		if str(a.id) == id and e_mestre(a):
+			return true
+	return false
+
+
+## A PRENSA tem `won >= 1` no bloco bruto do save (ainda não limpo).
+func _ciborgue_vencido_no_bruto(s: Dictionary) -> bool:
+	for a in gs.lutas.adversarios:
+		if e_ciborgue(a) and s.get(str(a.id), null) is Dictionary:
+			return gs._inteiro_valido((s[str(a.id)] as Dictionary).get("won", 0), 1.0e9) >= 1
 	return false
 
 

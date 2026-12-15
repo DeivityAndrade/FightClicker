@@ -532,9 +532,18 @@ func _campos_secretos(a: Dictionary, item: Dictionary, id: String) -> void:
 			else:
 				t2[str(chave)] = cs[chave] if cs[chave] is String else float(cs[chave])
 		a["cyborg_screen"] = t2
+	var ms = item.get("mestre_screen", null)  # 10e1: folhas e tempos da tela do vigia (só apresentação; copia como está, sem os "_doc")
+	if ms is Dictionary:
+		var t3 := {}
+		for chave in ms:
+			if not str(chave).begins_with("_"):
+				t3[str(chave)] = (ms[chave].duplicate(true) if (ms[chave] is Dictionary) else ms[chave])
+		a["mestre_screen"] = t3
 	var ch = item.get("challenge", null)
 	if ch is Dictionary and str(ch.get("type", "")) == "no_paw":
 		a["challenge"] = {"type": "no_paw", "min_life": TrainingData._num(ch, "min_life", 0.9, 0.0, 1.0, id + ".challenge."), "text": TrainingData._txt(ch, "text", "")}
+	elif ch is Dictionary and str(ch.get("type", "")) == "no_heavy":  # 10e1: vencer sem golpe forte (nem o dele nem o da sombra)
+		a["challenge"] = {"type": "no_heavy", "text": TrainingData._txt(ch, "text", "")}
 	elif ch is Dictionary and str(ch.get("type", "")) == "ko_open":  # 10d2: vencer antes do fim com o golpe final dentro da janela
 		a["challenge"] = {"type": "ko_open", "text": TrainingData._txt(ch, "text", "")}
 	var tr = item.get("trophy", null)
@@ -560,24 +569,50 @@ func _validar_bear(b: Variant, id: String) -> Dictionary:
 		push_warning("FightData: passive.bear.order de '%s' inválido (1-6 de paw/scratch, com ao menos 1 paw); sem roteiro." % id)
 		return {}
 	var heavy := str(b.get("heavy", ""))
-	if heavy != "" and heavy != "jam":
-		push_warning("FightData: passive.bear.heavy de '%s' inválido (só \"jam\"); sem roteiro." % id)
+	if heavy != "" and heavy != "jam" and heavy != "echo":
+		push_warning("FightData: passive.bear.heavy de '%s' inválido (só \"jam\" ou \"echo\"); sem roteiro." % id)
 		return {}
 	var faixas := {"stand_s": [0.8, 2.0], "on4_s": [0.0, 3.0], "recover_s": [0.0, 60.0], "scratch_gap_s": [0.5, 3.0], "paw_mult": [0.0, 5.0],
 		"paw_dodge_add": [0.0, 1.0], "scratch_mult": [0.0, 2.0], "open_s": [0.0, 3.0], "open_mult": [1.0, 3.0]}
-	if heavy == "jam":  # 10d2: o ciborgue: a janela começa no gesto (stand_s = 0); o tique antes do emperra é um golpe de 0,5 a 3 s
+	if heavy == "jam" or heavy == "echo":  # 10d2: o ciborgue: a janela começa no gesto (stand_s = 0); o tique antes do emperra é um golpe de 0,5 a 3 s
 		faixas["stand_s"] = [0.0, 0.0]
 		faixas["on4_s"] = [0.5, 3.0]
+	if heavy == "echo":  # 10e1: o vigia: a lanterna acende lead_s antes do forte e a sombra repete echo_s depois (sinal total >= 0,8 s)
+		faixas["lead_s"] = [0.1, 0.6]
+		faixas["echo_s"] = [0.3, 1.0]
+		faixas["echo_mult"] = [0.0, 3.0]
+		faixas["echo_dodge_add"] = [0.0, 0.5]
+		faixas["open_s"] = [0.3, 1.0]
+		var seguidos := false  # sem 2 golpes fortes seguidos (em ciclo): a lanterna nunca fica sem o jab entre eles
+		for i in ordem.size():
+			if ordem[i] == "paw" and ordem[(i + 1) % ordem.size()] == "paw":
+				seguidos = true
+		if seguidos:
+			push_warning("FightData: passive.bear.order de '%s' com 2 paw seguidos; sem roteiro." % id)
+			return {}
 	var r := {"order": ordem}
 	if heavy == "jam":
 		r["heavy"] = "jam"
 		r["jam_free_only"] = b.get("jam_free_only", false) == true
+	if heavy == "echo":
+		r["heavy"] = "echo"
+		r["jam_free_only"] = b.get("jam_free_only", false) == true
+		r["echo_crit"] = b.get("echo_crit", false) == true
 	for chave in faixas:
 		var v = b.get(chave, null)
 		if not (v is float or v is int) or float(v) < float(faixas[chave][0]) or float(v) > float(faixas[chave][1]):
 			push_warning("FightData: passive.bear.%s de '%s' fora de %s-%s; sem roteiro." % [chave, id, str(faixas[chave][0]), str(faixas[chave][1])])
 			return {}
 		r[chave] = float(v)
+	if heavy == "echo" and float(r.lead_s) + float(r.echo_s) < 0.8 - 1.0e-9:
+		push_warning("FightData: passive.bear de '%s': lead_s + echo_s menor que 0,8 s; sem roteiro." % id)
+		return {}
+	if heavy == "echo" and b.get("echo_dodge_cap", null) != null:
+		var ec = b.get("echo_dodge_cap")
+		if not (ec is float or ec is int) or float(ec) < 0.0 or float(ec) > 1.0:
+			push_warning("FightData: passive.bear.echo_dodge_cap de '%s' inválido; sem roteiro." % id)
+			return {}
+		r["echo_dodge_cap"] = float(ec)
 	if float(r.recover_s) < float(r.open_s):
 		push_warning("FightData: passive.bear.recover_s de '%s' menor que open_s; sem roteiro." % id)
 		return {}

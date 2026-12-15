@@ -34,6 +34,14 @@ var zonas: Array = []
 var causa := ""  # por que a patada se perde neste jeito de lutar: ground (queda / chão) | clinch | cover (pano)
 var jam := false  # 10d2: modo EMPERRA (ciborgue): `paw` não é golpe, é a prensa travando; `scratch` é o TIQUE
 var jam_lost := 0  # emperra que não saiu (só com jam_free_only)
+var eco := false  # 10e1: modo ECO (o vigia): `paw` = golpe forte (lanterna antes), a sombra repete o forte `echo_s` depois; `scratch` = jab
+var pend := -1.0  # 10e1: hora do forte cujo eco ainda vem (-1 = nenhum)
+var heavies: Array[float] = []  # 10e1: horas dos fortes que saíram
+var lanterns: Array[float] = []  # 10e1: horas em que a lanterna acendeu (forte - lead_s)
+var echo_hits := 0
+var heavy_hits := 0
+var echo_damage := 0.0
+var heavy_damage := 0.0
 var jan_hit: Dictionary = {}  # índices das janelas em que pelo menos 1 golpe seu entrou
 
 
@@ -45,7 +53,8 @@ func _init(bear: Dictionary, combate: Dictionary, chao_marca: Array = [], causa_
 	chao_em = chao_marca
 	zonas = _faixas(bear.get("quiet", {}), combate)
 	jam = str(bear.get("heavy", "")) == "jam"
-	if jam:
+	eco = str(bear.get("heavy", "")) == "echo"
+	if jam or eco:
 		primeiro = false  # sem subida: o 1º ataque dele é o 1º da ordem
 
 
@@ -81,6 +90,8 @@ func _fora_do_letreiro(s0: float) -> float:
 func ataque(t: float, prox: Array, base: float, livre: bool, desde_: float) -> bool:
 	if jam:
 		return _ataque_jam(t, prox, base, livre)
+	if eco:
+		return _ataque_eco(t, prox, base)
 	var stand: float = B.stand_s
 	if primeiro:
 		primeiro = false
@@ -168,10 +179,46 @@ func _ataque_jam(t: float, prox: Array, base: float, livre: bool) -> bool:
 	return false
 
 
+## 10e1: o ataque do vigia. SEMPRE devolve false (todo ataque é golpe, com os 4 sorteios). Com um forte pendente, este ataque é o ECO da sombra
+## (a janela abre agora). Senão: `paw` = forte (a lanterna acendeu `lead_s` antes; o eco vem `echo_s` depois, tempo FIXO, sem o fator da Canela) e
+## `scratch` = jab. Se a lanterna cairia no letreiro do round, ou o eco não caberia no tempo, sai um jab e a ordem não anda.
+func _ataque_eco(t: float, prox: Array, base: float) -> bool:
+	var f: float = (prox[1] - t) / base  # fator de lentidão que o laço já aplicou (Canela)
+	var cur_novo := ""
+	if pend >= 0.0:
+		cur_novo = "echo"
+		pend = -1.0
+		paws.append(t)  # a janela (t, t + open_s] abre no eco
+		prox[1] = t + float(B.recover_s) * f
+	else:
+		var tipo := str(order[k % order.size()])
+		cur_novo = "scratch"
+		var anda := true
+		if tipo == "paw":
+			if _na_faixa(t - float(B.lead_s)) or t + float(B.echo_s) > float(c.time_limit) + 1.0e-9:
+				anda = false
+				extras += 1
+			else:
+				cur_novo = "paw"
+		if anda:
+			k += 1
+		if cur_novo == "paw":
+			pend = t
+			heavies.append(t)
+			lanterns.append(t - float(B.lead_s))
+			prox[1] = t + float(B.echo_s)  # FIXO: a sombra repete sempre echo_s depois
+		else:
+			var g: float = float(B.on4_s) if str(order[k % order.size()]) == "paw" else float(B.scratch_gap_s)
+			prox[1] = t + g * f
+	cur = cur_novo
+	log.append([t, cur])
+	return false
+
+
 ## Ele está EM PÉ (aviso) em t: o próximo ataque normal dele é a patada, falta <= stand_s para ela e ele está livre desde o começo do aviso.
 func em_pe(t: float, prox: Array, desde_: float) -> bool:
-	if jam:
-		return false  # o emperra não avisa: a janela começa no gesto
+	if jam or eco:
+		return false  # o emperra não avisa: a janela começa no gesto (o vigia avisa pela lanterna, só na tela)
 	var stand: float = B.stand_s
 	if extra or str(order[k % order.size()]) != "paw":
 		return false
@@ -189,6 +236,14 @@ func em_pe(t: float, prox: Array, desde_: float) -> bool:
 func numeros(quem: int, t: float, n: Array, tac: Array, prox: Array, livre: bool, desde_: float) -> Array:
 	if quem == 1:
 		postura = ""
+		if eco:
+			if cur == "echo":
+				var teto_e: float = float(B.get("echo_dodge_cap", c.dodge_cap))
+				var esq_e := minf(teto_e, float(n[2]) + float(B.echo_dodge_add) * float(tac[0].dodge_mult))
+				return [float(n[0]) * float(B.echo_mult), 1.0 if bool(B.get("echo_crit", false)) else float(n[1]), esq_e]
+			if cur == "paw":
+				return [float(n[0]) * float(B.paw_mult), n[1], n[2]]
+			return [float(n[0]) * float(B.scratch_mult), n[1], n[2]]
 		if cur == "paw":
 			var teto: float = c.dodge_cap
 			var esq := minf(teto, float(n[2]) + float(B.paw_dodge_add) * float(tac[0].dodge_mult))
@@ -198,6 +253,8 @@ func numeros(quem: int, t: float, n: Array, tac: Array, prox: Array, livre: bool
 	if not paws.is_empty() and t > paws[-1] + 1.0e-9 and t <= paws[-1] + float(B.open_s) + 1.0e-9:
 		postura = "open"
 		m = float(B.open_mult)
+	elif eco:
+		postura = "guard" if livre else "held"
 	elif livre and not em_pe(t, prox, desde_):
 		postura = "on4"
 	else:
@@ -213,6 +270,16 @@ func numeros(quem: int, t: float, n: Array, tac: Array, prox: Array, livre: bool
 func acerto(quem: int, t: float, d: float) -> void:
 	if quem == 1:
 		hits += 1
+		if eco:
+			if cur == "echo":
+				echo_hits += 1
+				echo_damage += d
+			elif cur == "paw":
+				heavy_hits += 1
+				heavy_damage += d
+			else:
+				scratch_damage += d
+			return
 		if cur == "paw":
 			paw_hits += 1
 			paw_damage += d
@@ -221,7 +288,7 @@ func acerto(quem: int, t: float, d: float) -> void:
 		return
 	if postura == "open":
 		open_hits += 1
-		if jam:
+		if jam or eco:
 			jan_hit[paws.size() - 1] = true
 	if not chao_em.is_empty() and not chao:
 		var pegada := minf(1.0, t / float(chao_em[1])) if float(chao_em[1]) > 0.0 else 0.0
@@ -241,7 +308,15 @@ func resultado() -> Dictionary:
 	return {"moves": log.duplicate(true), "paws": paw_t, "stands": stands.duplicate(true), "pending_stand": pending.duplicate(),
 		"paw_hits": paw_hits, "open_hits": open_hits, "paw_damage": paw_damage, "scratch_damage": scratch_damage,
 		"lost": lost_vis, "extras": extras, "dropped_counters": pulos,
-		"jam": jam, "jams": paw_t.duplicate(), "jam_lost": jam_lost, "jam_windows_hit": jan_hit.size()}
+		"jam": jam, "jams": paw_t.duplicate(), "jam_lost": jam_lost, "jam_windows_hit": jan_hit.size(),
+		"echo": eco, "lanterns": lanterns.duplicate(), "heavies": heavies.duplicate(), "echoes": paw_t.duplicate(), "echo_hits": echo_hits,
+		"heavy_hits": heavy_hits, "echo_damage": echo_damage, "heavy_damage": heavy_damage, "windows_hit": _janelas_com_golpe()}
+
+
+func _janelas_com_golpe() -> Array:
+	var r: Array = jan_hit.keys()
+	r.sort()
+	return r
 
 
 ## Marca os eventos (só no modo registro): dele `bear_move` (paw|scratch|lost); seus `posture` (open|stand|on4|held).
@@ -259,7 +334,10 @@ func anotar(eventos: Array) -> void:
 		var chave := "%d@%.9f" % [who, float(e.t)]
 		if who == 1:
 			if not bool(e.get("counter", false)):
-				e["bear_move"] = str(moves.get(chave.substr(2), ""))
+				var mv := str(moves.get(chave.substr(2), ""))
+				if eco:  # 10e1: heavy (o forte) | echo (a sombra) | jab
+					mv = {"paw": "heavy", "scratch": "jab"}.get(mv, mv)
+				e["bear_move"] = mv
 		else:
 			e["posture"] = ""
 			if pos.has(chave) and not (pos[chave] as Array).is_empty():

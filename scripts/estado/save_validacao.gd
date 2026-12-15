@@ -288,6 +288,14 @@ func _validar_luta(v: Variant) -> Dictionary:
 				if (h is float or h is int) and float(h) >= 0.0 and float(h) <= 1000.0 and js.size() < 100:
 					js.append(float(h))
 			luta_ok.result["bear"]["jams"] = js
+		if gs._secreto.e_mestre(opp) and urso_r.get("echoes", null) is Array:  # 10e1: horas dos ecos e golpes fortes que acertaram
+			var es: Array = []
+			for h in urso_r.echoes:
+				if (h is float or h is int) and float(h) >= 0.0 and float(h) <= 1000.0 and es.size() < 100:
+					es.append(float(h))
+			luta_ok.result["bear"]["echoes"] = es
+			luta_ok.result["bear"]["echo_hits"] = gs._inteiro_valido(urso_r.get("echo_hits", 0), 1000.0)
+			luta_ok.result["bear"]["heavy_hits"] = gs._inteiro_valido(urso_r.get("heavy_hits", 0), 1000.0)
 	if com_b:
 		luta_ok["plan_b"] = true
 	# Motivo calculado em lutar(); ausente (save antigo) = calculado sob demanda.

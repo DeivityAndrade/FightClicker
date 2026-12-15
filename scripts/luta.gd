@@ -347,6 +347,14 @@ static func desafio_ko_aberto(res: Dictionary, open_s: float) -> bool:
 	return false
 
 
+## 10e1: desafio raro `no_heavy` (o vigia): venceu, houve pelo menos 1 eco e nenhum golpe forte te acertou (nem o dele nem o da sombra).
+static func desafio_sem_forte(res: Dictionary) -> bool:
+	if not (bool(res.get("win", false)) and res.has("bear")):
+		return false
+	var b: Dictionary = res.bear
+	return (b.get("echoes", []) as Array).size() >= 1 and int(b.get("echo_hits", 1)) == 0 and int(b.get("heavy_hits", 1)) == 0
+
+
 ## Guarda fechada dele (8a1): o dano nele sai x taken_mult. Soma o que a guarda segurou e marca o evento (índice do que vem).
 func _guarda(st: Dictionary, d: float, mult: float, indice: int) -> float:
 	var novo := d * mult
@@ -1668,6 +1676,8 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	if _pas_adv(adv).has("bear") and res.has("bear"):
 		if str(_pas_adv(adv).bear.get("heavy", "")) == "jam":
 			return _nota_cib(res, adv, id)  # 10d2: metal | jam | tick | gears
+		if str(_pas_adv(adv).bear.get("heavy", "")) == "echo":
+			return _nota_mestre(res, adv, id)  # 10e1: lock | window | echo | shadow
 		return _nota_bear(res, adv, id)  # 10d1: fur | paw | down | claws
 	if _pas_adv(adv).get("guard", null) is Dictionary:  # quem tem guarda pesa sempre (Blindado, James preparado, Açougueiro 8b4)
 		return {"id": id, "n": int(round(100.0 * float(res.get("guard_absorbed", 0.0))))}
@@ -1710,6 +1720,22 @@ func _nota_cib(res: Dictionary, adv: Array, id: String) -> Dictionary:
 	if not bool(res.get("ko", false)):
 		return {"id": id + "_tick", "n": n}
 	return {"id": id + "_gears", "n": n}
+
+
+## 10e1: motivo da derrota contra o vigia (design §4), o 1º que valer: `lock` (seu jeito é travado e a luta foi sem plano B), `window` (houve eco e nenhum
+## golpe seu caiu numa janela), `echo` (os ecos fizeram >= 50% do dano que ele te deu), `shadow` (o resto). {id: "<passiva>_<motivo>", n: ecos}.
+func _nota_mestre(res: Dictionary, adv: Array, id: String) -> Dictionary:
+	var b: Dictionary = res.bear
+	var n := (b.paws as Array).size()
+	for campo in _travas_do_adv(adv).values():
+		if float(campo) < 1.0 - 1.0e-9:
+			return {"id": id + "_lock", "n": n}
+	if n >= 1 and int(b.open_hits) == 0:
+		return {"id": id + "_window", "n": n}
+	var total := float(b.heavy_damage) + float(b.echo_damage) + float(b.scratch_damage)
+	if total > 0.0 and float(b.echo_damage) >= 0.5 * total:
+		return {"id": id + "_echo", "n": n}
+	return {"id": id + "_shadow", "n": n}
 
 
 ## Motivo da derrota das 2ªs passivas (design 7b2 §12), a 1ª que valer, na ordem da tabela. {} se nenhuma.
