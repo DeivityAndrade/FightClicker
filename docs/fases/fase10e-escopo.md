@@ -216,3 +216,6 @@ o demônio que roubava almas.
 - **D3 aprovada:** a chegada irregular (JJ Finalização, Boxe Contragolpista) fica fora da 10e; vai para o Polimento.
 - **D4 (Produtor, só clareza):** eco da sombra só no golpe forte, mesmo tempo em todo estado (lanterna 0; golpe 0,3 s; eco 0,8 s; janela 0,8–1,3 s).
 - **Arte do dono do torneio:** proposta A "O Sobretudo" aprovada na v3, com o aviso do saque corrigido (braços para o adversário).
+
+## Decisões do dono sobre o design da 10e1 (2026-12-15)
+- **D5, D6 e D7 aprovadas** como recomendado pelo Designer: desafio raro "nem ele nem a sombra"; O LENÇOL em 56%; 1 ida a mais aceita no Muay Thai Canela.
