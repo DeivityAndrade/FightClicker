@@ -219,3 +219,6 @@ o demônio que roubava almas.
 
 ## Decisões do dono sobre o design da 10e1 (2026-12-15)
 - **D5, D6 e D7 aprovadas** como recomendado pelo Designer: desafio raro "nem ele nem a sombra"; O LENÇOL em 56%; 1 ida a mais aceita no Muay Thai Canela.
+
+## Decisões do dono sobre o design da 10e2 (2026-12-15)
+- **D8, D9, D10 e D11 aprovadas** como recomendado: Agressivo como melhor tática; relógio normal por fase; desafio raro `ko_soul`; 33% de diferença aceita (vem do D3).
