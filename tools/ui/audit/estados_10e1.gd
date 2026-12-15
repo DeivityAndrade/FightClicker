@@ -246,7 +246,7 @@ func _luta() -> void:
 			au._exigir(_camada(tl) == "sombra_echo", "f10e1_luta_eco", "a sombra bate (%s)" % _camada(tl))
 			au._exigir(tl._ur.fase == "janela", "f10e1_luta_eco", "a janela abriu"))
 	if au._quer("f10e1_luta_janela"):
-		await _d1()._ver_luta("f10e1_luta_janela", tl, maxf(_golpe_na_janela(info, t_eco, 0.1, 0.45) + 0.06, t_eco + 0.14), func() -> void:
+		await _d1()._ver_luta("f10e1_luta_janela", tl, clampf(_golpe_na_janela(info, t_eco, 0.1, 0.45) + 0.06, t_eco + 0.14, t_eco + 0.45), func() -> void:
 			au._exigir(_pose(tl) in ["window", "hit"], "f10e1_luta_janela", "olhos fechados, guarda aberta (%s)" % _pose(tl))
 			au._exigir(tl.find_child("AvisoVigia", true, false) != null, "f10e1_luta_janela", "BATA! está em tela")
 			au._exigir(_dourados(tl) >= 1, "f10e1_luta_janela", "os números do jogador saem dourados (%d)" % _dourados(tl)))

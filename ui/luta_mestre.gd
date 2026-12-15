@@ -327,23 +327,30 @@ func _placa(texto: String, cor: Color, x: float, y: float, nome: String, w: floa
 
 
 ## Aviso de texto sobre a cabeça dele (A SOMBRA REPETE! na 1ª lanterna, BATA! na janela). `alto` = mais acima (a janela tem os números dourados embaixo).
-func _aviso_texto(chave: String, padrao: String, cor: Color, alto: bool) -> void:
+func _aviso_texto(chave: String, padrao: String, cor: Color, janela: bool, estado: String = "stand") -> void:
 	var texto := UiTema.txt(chave, padrao)
 	var esc := 2
 	var w := roundf(UiTema.largura(texto)) * float(esc)
 	var base: Vector2 = _l1().base
 	var x := clampf(roundf(base.x - 2.0 - w / 2.0), 4.0, 636.0 - w)
-	var y := maxf(roundf(base.y - 99.0 - (58.0 if alto else 34.0)), 54.0)
+	var cab := Vector2(-2.0, -99.0)  # a cabeça dele na pose (de pé, no chão, preso): o aviso fica sempre 34 px acima dela
+	if janela:
+		var ha: Variant = UiTema.sprite(_nome({"ground": "window_ground", "clinch": "window_clinch"}.get(estado, "window"))).get("head_at", [])
+		if ha is Array and not (ha as Array).is_empty():
+			cab = Vector2(float(((ha as Array)[0] as Array)[0]), float(((ha as Array)[0] as Array)[1]))
+		x = clampf(roundf(base.x + cab.x - w / 2.0), 4.0, 636.0 - w)
+	var y := maxf(roundf(base.y + cab.y - 34.0), 54.0)
 	if is_instance_valid(_aviso):
 		_aviso.queue_free()
 	var a := _placa(texto, cor, x, y, "AvisoVigia", w, esc)
 	_aviso = a
-	if not alto:
+	if not janela:
 		t._limpar_numeros_em(Rect2(x - 4.0, y - 8.0, w + 8.0, 34.0))
 	t._aviso_t = t._clock
 	var tw: Tween = a.create_tween()
-	tw.tween_property(a, "position:y", y, AVISO_VIDA).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(a, "modulate:a", 0.0, AVISO_VIDA * 0.3).set_delay(AVISO_VIDA * 0.7)
+	tw.tween_property(a, "position:y", y, 0.15 if janela else AVISO_VIDA).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# B4: o BATA! fica opaco a janela inteira (0,5 s) e só depois esmaece; A SOMBRA REPETE! como sempre
+	tw.parallel().tween_property(a, "modulate:a", 0.0, 0.15 if janela else AVISO_VIDA * 0.3).set_delay(0.55 if janela else AVISO_VIDA * 0.7)
 	tw.tween_callback(a.queue_free)
 
 
@@ -511,7 +518,7 @@ func _abrir(e: Dictionary, idx: int) -> void:
 	if _estado_visual() == estado and _pose_livre():
 		_tocar_folha(janela, true)
 	if idx in c.get("window_text_at", []) and not (t._banner.visible or t._banner_sub.visible):  # nunca sobre o letreiro (ROUND)
-		_aviso_texto(str(tela.get("window_text", "fight_mestre_open")), "BATA!", UiTema.Y2, true)
+		_aviso_texto(str(tela.get("window_text", "fight_mestre_open")), "BATA!", UiTema.Y1, true, estado)
 
 
 ## E + 0,5: a sombra tocou o chão, a janela fechou: ele volta à guarda (lanterna apagada).
