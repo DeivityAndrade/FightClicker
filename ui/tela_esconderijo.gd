@@ -1021,6 +1021,9 @@ func _montar_prateleira() -> void:
 	if n >= 6:
 		w = 56.0  # 10d2: com 6 lugares os nichos encolhem e ficam colados à direita, para os 3 nomes caberem na esquerda
 		gap = 6.0
+	if n >= 7:
+		w = 48.0  # 10e1: com 7 lugares (o troféu do Vigia) os nichos encolhem de novo; o troféu de 44 px ainda cabe
+		gap = 4.0
 	var larg_nichos := float(n) * w + float(n - 1) * gap
 	var x0 := roundf((616.0 - larg_nichos) / 2.0)
 	if not nomes.is_empty():

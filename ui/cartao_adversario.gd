@@ -8,6 +8,7 @@ extends Control
 const LARG := 136.0
 const PAD := 6.0
 const INTERIOR := LARG - PAD * 2.0
+const TIRA_ALT := 34.0  # 10e1: altura dos quadros da tirinha do Vigia
 const PASSO := 10.0  # o rótulo de verdade gasta 10 px por linha (fonte 12 - 2 de espaçamento)
 
 var _altura := 0.0
@@ -69,7 +70,15 @@ func montar(d: Dictionary) -> void:
 	var y_luta := y + 4.0
 	if not linha_luta.is_empty():
 		y += 4.0 + float(linha_luta.size()) * PASSO
-	var desafio: Dictionary = d.get("bear_challenge", d.get("cyborg_challenge", {})) if bool(d.get("secret", false)) else {}
+	# 10e1: o Vigia: a tirinha de 3 quadros (lanterna acesa com a sombra de pé / o eco batendo / a sombra deitada: BATA!) logo depois da linha da luta
+	var tira: Array = []
+	var mes: Variant = d.get("mestre", {}) if bool(d.get("secret", false)) else {}
+	if mes is Dictionary and not (mes as Dictionary).is_empty() and (mes as Dictionary).get("strip", []) is Array and ((mes as Dictionary).strip as Array).size() == 3:
+		tira = ((mes as Dictionary).strip as Array).duplicate()
+	var y_tira := y + 5.0
+	if not tira.is_empty():
+		y += 5.0 + TIRA_ALT + 1.0 + 9.0
+	var desafio: Dictionary = d.get("bear_challenge", d.get("cyborg_challenge", d.get("mestre_challenge", {}))) if bool(d.get("secret", false)) else {}
 	var des_linhas: Array[String] = []
 	var tip_linhas: Array[String] = []
 	var y_des := y + 5.0
@@ -118,10 +127,80 @@ func montar(d: Dictionary) -> void:
 		dica_rotulo.name = "LinhaDicaBento"
 	if not linha_luta.is_empty():
 		_texto(linha_luta, UiTema.Y1, y_luta).name = "LinhaLutaUrso"
+	if not tira.is_empty():
+		_tirinha(y_tira, tira)
 	if not des_linhas.is_empty():
 		_texto(des_linhas, UiTema.GR3 if bool(desafio.get("done_before", false)) else UiTema.WHITE, y_des).name = "LinhaDesafioUrso"
 	if not tip_linhas.is_empty():
 		_texto(tip_linhas, UiTema.G3, y_tip).name = "LinhaDicaUrso"
+
+
+## 10e1: a tirinha do Vigia: 3 quadros de 40x34 (a sombra atrás dele, o recorte do quadro em 1/4 de escala, suavizado) com o rótulo embaixo
+## (LANTERNA / ECO / BATA!). Os quadros são os das folhas que já existem (`by_data_id.mestre_hud.tira_quadros`): nada de arte nova.
+func _tirinha(y: float, rotulos: Array) -> void:
+	var hud: Dictionary = UiTema.manifest().get("by_data_id", {}).get("mestre_hud", {})
+	var quadros: Array = hud.get("tira_quadros", [])
+	var cores := [UiTema.Y1, UiTema.P2, UiTema.Y0]
+	var passo := 42.0
+	for i in mini(3, quadros.size()):
+		var x := PAD + passo * float(i)
+		var caixa := ColorRect.new()
+		caixa.name = "TirinhaQuadro%d" % (i + 1)
+		caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		caixa.color = UiTema.INK
+		caixa.position = Vector2(x, y)
+		caixa.size = Vector2(40, TIRA_ALT)
+		caixa.set_meta("ui_fundo_escuro", true)
+		add_child(caixa)
+		var tex := _quadro_tirinha(quadros[i], hud.get("tira_recorte", [28, 20, 144, 128]))
+		if tex != null:
+			var img := TextureRect.new()
+			img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			img.texture = tex
+			img.position = Vector2(roundf((40.0 - float(tex.get_width())) / 2.0), roundf((TIRA_ALT - float(tex.get_height())) / 2.0))
+			img.size = Vector2(tex.get_width(), tex.get_height())
+			img.stretch_mode = TextureRect.STRETCH_KEEP
+			caixa.add_child(img)
+		var texto := str(rotulos[i]).to_upper()
+		var w := roundf(UiTema.largura(texto))
+		var lx := maxf(x + roundf((40.0 - w) / 2.0), PAD)  # LANTERNA (a mais larga) é mais larga que o quadro: sai à direita, nunca para fora da margem
+		var l := UiTema.rotulo(self, texto, cores[i], lx, y + TIRA_ALT + 2.0)
+		l.name = "TirinhaRotulo%d" % (i + 1)
+		l.size = Vector2(w, 9)
+
+
+## Um quadro da tirinha: a sombra (se houver) e o mestre empilhados no mesmo recorte, reduzidos a 1/4 e guardados (um por quadro).
+static var _tira_cache: Dictionary = {}
+
+static func _quadro_tirinha(spec: Array, rec: Array) -> Texture2D:
+	var chave := str(spec) + str(rec)
+	if _tira_cache.has(chave):
+		return _tira_cache[chave]
+	var base := Image.create(int(rec[2]), int(rec[3]), false, Image.FORMAT_RGBA8)
+	var algum := false
+	for k in [2, 0]:  # a sombra primeiro (atrás), depois ele
+		var nome := "opp_sec_mestre_" + str(spec[k])
+		var def: Dictionary = UiTema.sprite(nome)
+		if def.is_empty():
+			continue
+		var fonte: Image = UiTema.textura(nome).get_image()
+		if fonte == null:
+			continue
+		var fs: Array = def.get("frame_size", [220, 156])
+		var q := int(spec[k + 1])
+		var reg := Rect2i(q * int(fs[0]) + int(rec[0]), int(rec[1]), int(rec[2]), int(rec[3]))
+		reg = reg.intersection(Rect2i(0, 0, fonte.get_width(), fonte.get_height()))
+		if reg.size.x <= 0 or reg.size.y <= 0:
+			continue
+		fonte.convert(Image.FORMAT_RGBA8)
+		base.blend_rect(fonte, reg, Vector2i(reg.position.x - q * int(fs[0]) - int(rec[0]), reg.position.y - int(rec[1])))
+		algum = true
+	if not algum:
+		return null
+	base.resize(int(rec[2]) / 4, int(rec[3]) / 4, Image.INTERPOLATE_LANCZOS)
+	var tex := ImageTexture.create_from_image(base)
+	_tira_cache[chave] = tex
+	return tex
 
 
 func _tem_plano_b() -> bool:

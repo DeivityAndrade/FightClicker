@@ -254,6 +254,25 @@ func cib(nome: String) -> void:
 	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
 
 
+## 10e1: os sons do VIGIA. Procura `mestre_<nome>.wav` e, sem o arquivo, usa um som de sempre com o tom trocado (placeholder aceitavel): lantern_on = clique da lanterna
+## (o som do sinal), shadow_rise = a sombra descolando do chao, echo_hit = o golpe da sombra (abafado), shadow_land = a sombra tocando o chao (a janela fechou),
+## lantern_off = a lanterna apagando no K.O., keys = o chaveiro da ronda, whoosh = o direto no ar da vinheta, drum = a batida do letreiro.
+const MESTRE_SONS := {
+	"lantern_on": ["relay_tuc", -7.0, 1.5], "shadow_rise": ["whoosh", -12.0, 0.5], "echo_hit": ["hit_heavy", -10.0, 0.8], "shadow_land": ["crate_down", -10.0, 0.5],
+	"lantern_off": ["relay_tuc", -8.0, 0.8], "keys": ["ring_clink", -15.0, 2.2], "whoosh": ["whoosh", -10.0, 1.0], "drum": ["hit_heavy", -6.0, 0.55],
+}
+
+
+func mestre(nome: String) -> void:
+	var chave := "id:mestre_" + nome
+	var def: Array = MESTRE_SONS.get(nome, ["whoosh", -12.0, 1.0])
+	if not _fluxos.has(chave):
+		var lista := _carregar_variacoes("mestre_" + nome)
+		_fluxos[chave] = lista if not lista.is_empty() else _carregar_variacoes(str(def[0]))
+	var proprio: bool = ResourceLoader.exists(PASTA + "mestre_" + nome + ".wav")
+	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
+
+
 ## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
 func golpe_abafado(forte: bool) -> void:
 	_garantir_abafado()
