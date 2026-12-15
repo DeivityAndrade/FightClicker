@@ -7271,15 +7271,17 @@
 			"_nota": "Fase 10e1: O VIGIA, o 3º do torneio secreto (quadro 220x156, pivô 100,146; 110 px em guarda). Poses em tools/art/fase10e1_mestre_sprites.json (storyboard_poses). A sombra é camada própria (opp_sec_mestre_sombra_*), desenhada atrás dele no mesmo pivô; cada faixa diz em shadow_layer qual sombra fica por baixo. fight_dx 14: o pivô de luta dele fica em x 360 (o direto, hit_point -57, e o eco, -60, alcançam o discípulo em ~300). A tela (ui/luta_mestre.gd) escolhe as poses pelos eventos do motor (mestre.*).",
 			"actions": {
 				"block": "opp_sec_mestre_hit",
-				"clinch_jab": "opp_sec_mestre_clinch_punch",
+				"clinch_jab": "opp_sec_mestre_clinch_jab",
 				"clinch_punch": "opp_sec_mestre_clinch_punch",
 				"dodge": "opp_sec_mestre_dodge",
 				"echo_wait": "opp_sec_mestre_echo_wait",
+				"echo_wait_clinch": "opp_sec_mestre_echo_wait_clinch",
+				"echo_wait_ground": "opp_sec_mestre_echo_wait_ground",
 				"entrance": "opp_sec_mestre_entrance",
 				"fall": "opp_sec_mestre_fall",
 				"ground_bottom_idle": "opp_sec_mestre_ground_bottom_idle",
 				"ground_hit": "opp_sec_mestre_ground_hit",
-				"ground_jab": "opp_sec_mestre_ground_punch",
+				"ground_jab": "opp_sec_mestre_ground_jab",
 				"ground_punch": "opp_sec_mestre_ground_punch",
 				"heavy": "opp_sec_mestre_heavy",
 				"held_clinch": "opp_sec_mestre_held_clinch",
@@ -7290,24 +7292,30 @@
 				"ko": "opp_sec_mestre_ko",
 				"land": "opp_sec_mestre_land",
 				"signature": "opp_sec_mestre_hit",
-				"sombra_bow": "opp_sec_mestre_sombra_hold",
+				"sombra_bow": "opp_sec_mestre_sombra_bow",
 				"sombra_echo": "opp_sec_mestre_sombra_echo",
 				"sombra_echo_clinch": "opp_sec_mestre_sombra_echo_clinch",
 				"sombra_echo_ground": "opp_sec_mestre_sombra_echo_ground",
 				"sombra_echo_jab": "opp_sec_mestre_sombra_echo_jab",
 				"sombra_hold": "opp_sec_mestre_sombra_hold",
+				"sombra_hold_clinch": "opp_sec_mestre_sombra_hold_clinch",
+				"sombra_hold_ground": "opp_sec_mestre_sombra_hold_ground",
 				"sombra_idle": "opp_sec_mestre_sombra_idle",
 				"sombra_idle_clinch": "opp_sec_mestre_sombra_idle_clinch",
 				"sombra_idle_ground": "opp_sec_mestre_sombra_idle_ground",
 				"sombra_rise": "opp_sec_mestre_sombra_rise",
+				"sombra_rise_clinch": "opp_sec_mestre_sombra_rise_clinch",
+				"sombra_rise_ground": "opp_sec_mestre_sombra_rise_ground",
 				"sombra_sink": "opp_sec_mestre_sombra_sink",
+				"sombra_sink_clinch": "opp_sec_mestre_sombra_sink_clinch",
+				"sombra_sink_ground": "opp_sec_mestre_sombra_sink_ground",
 				"tap_out": "opp_sec_mestre_tap_out",
 				"tired": "opp_sec_mestre_idle",
 				"victory": "opp_sec_mestre_victory",
 				"walk": "opp_sec_mestre_entrance",
 				"window": "opp_sec_mestre_window",
-				"window_clinch": "opp_sec_mestre_held_clinch",
-				"window_ground": "opp_sec_mestre_ground_bottom_idle"
+				"window_clinch": "opp_sec_mestre_window_clinch",
+				"window_ground": "opp_sec_mestre_window_ground"
 			},
 			"color": "p2",
 			"facing": "esquerda",
@@ -252710,12 +252718,12 @@
 			],
 			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
 			"loop": false,
-			"note": "Golpe rápido da mão da frente (a faca vira punho). A lanterna acende no quadro 0 (a sombra sobe junto).",
+			"note": "Golpe rápido da mão da frente (a faca vira punho). SEM ECO: a lanterna NÃO acende e a sombra fica deitada (o sinal só existe para o golpe forte, e nunca mente).",
 			"pivot": [
 				100,
 				146
 			],
-			"shadow_layer": "opp_sec_mestre_sombra_rise"
+			"shadow_layer": "opp_sec_mestre_sombra_idle"
 		},
 		"opp_sec_mestre_echo_wait": {
 			"action": "echo_wait",
@@ -253159,26 +253167,48 @@
 			"action": "ground_punch",
 			"body_height_px": [
 				53,
+				53,
+				52,
 				70,
 				54
 			],
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_ground_punch.png",
-			"fps": 12,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
 			],
-			"frames": 3,
+			"frames": 5,
 			"hands": [
 				{
 					"hand_front": [
-						14,
-						-38
+						12,
+						-42
 					],
 					"hand_back": [
 						16,
 						-46
+					]
+				},
+				{
+					"hand_front": [
+						16,
+						-36
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						18,
+						-33
+					],
+					"hand_back": [
+						17,
+						-45
 					]
 				},
 				{
@@ -253212,23 +253242,31 @@
 					-42
 				],
 				[
+					32,
+					-41
+				],
+				[
+					31,
+					-42
+				],
+				[
 					31,
 					-42
 				]
 			],
-			"hit_frame": 1,
+			"hit_frame": 3,
 			"hit_point": [
 				6,
 				-69
 			],
 			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
 			"loop": false,
-			"note": "Soco de baixo, reto para cima. A lanterna acende no quadro 0 (sombra_echo_ground começa junto); o eco do chão bate 0,5 s depois do contato.",
+			"note": "Soco de baixo, reto para cima, com os MESMOS tempos do heavy: a lanterna acende no quadro 0 (sombra_rise_ground junto), contato no quadro 3 (0,3 s).",
 			"pivot": [
 				100,
 				146
 			],
-			"shadow_layer": "opp_sec_mestre_sombra_echo_ground"
+			"shadow_layer": "opp_sec_mestre_sombra_rise_ground"
 		},
 		"opp_sec_mestre_tap_out": {
 			"action": "tap_out",
@@ -253502,24 +253540,46 @@
 			"body_height_px": [
 				100,
 				100,
+				100,
+				100,
 				100
 			],
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_clinch_punch.png",
-			"fps": 12,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
 			],
-			"frames": 3,
+			"frames": 5,
 			"hands": [
 				{
 					"hand_front": [
-						-43,
-						-58
+						-35,
+						-54
 					],
 					"hand_back": [
 						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-48
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-28,
+						-46
+					],
+					"hand_back": [
+						-35,
 						-64
 					]
 				},
@@ -253554,23 +253614,31 @@
 					-89
 				],
 				[
+					-23,
+					-89
+				],
+				[
+					-24,
+					-89
+				],
+				[
 					-24,
 					-89
 				]
 			],
-			"hit_frame": 1,
+			"hit_frame": 3,
 			"hit_point": [
 				-52,
 				-76
 			],
 			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
 			"loop": false,
-			"note": "Gancho curto preso no clinch (se o Designer quiser golpe no clinch). A lanterna acende no quadro 0; sombra_echo_clinch começa junto.",
+			"note": "Gancho curto preso no clinch, com os MESMOS tempos do heavy: a lanterna acende no quadro 0 (sombra_rise_clinch junto), contato no quadro 3 (0,3 s).",
 			"pivot": [
 				100,
 				146
 			],
-			"shadow_layer": "opp_sec_mestre_sombra_echo_clinch"
+			"shadow_layer": "opp_sec_mestre_sombra_rise_clinch"
 		},
 		"opp_sec_mestre_ko": {
 			"action": "ko",
@@ -253892,7 +253960,7 @@
 			"frames": 2,
 			"layer": "sombra (atrás do mestre)",
 			"loop": true,
-			"note": "Deitada no chão, atrás dele (a projeção da guarda), com a poça ligando os pés. Fica por baixo de TODAS as faixas de pé que não são golpe (idle, hit, dodge, window, entrance, land, victory).",
+			"note": "Deitada no chão, atrás dele (de pé), com a poça ligando os pés. Fica por baixo de: idle, hit, dodge, jab, entrance, land, victory, ko.",
 			"pivot": [
 				100,
 				146
@@ -253910,7 +253978,7 @@
 			"frames": 4,
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "SOBE: começa JUNTO com o quadro 0 do heavy/jab (a lanterna acende). 4 quadros a 10 fps = 0,4 s: descola do chão, inclinada para trás, até ficar de pé em guarda. É o SINAL.",
+			"note": "SOBE (de pé): começa JUNTO com o quadro 0 do heavy (a lanterna acende). 4 quadros a 10 fps = 0,4 s. É o SINAL.",
 			"pivot": [
 				100,
 				146
@@ -253920,7 +253988,7 @@
 			"action": "sombra_hold",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_hold.png",
-			"fps": 5,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
@@ -253928,7 +253996,7 @@
 			"frames": 2,
 			"layer": "sombra (atrás do mestre)",
 			"loop": true,
-			"note": "De pé em guarda, atrás dele, esperando a vez (loop até o sombra_echo).",
+			"note": "De pé (de pé), esperando a vez: loop de 0,4 s a 0,7 s.",
 			"pivot": [
 				100,
 				146
@@ -253952,7 +254020,7 @@
 			"hit_point_note": "Ponto do contato do ECO relativo ao pivô do mestre (já no lado certo): o mesmo lugar do golpe dele. fx_fight_hit aqui, na cor da sombra se houver.",
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "O ECO do direto: o mesmo golpe, com o braço esticado 1,4x (a sombra está atrás dele) até o MESMO ponto do golpe dele. Contato no quadro 1, que deve cair 0,5 s depois do contato do heavy.",
+			"note": "O ECO (de pé): o mesmo golpe, com o braço esticado até o MESMO ponto do golpe dele. Começa em 0,7 s; contato no quadro 1 = 0,8 s (0,5 s depois do golpe dele, 0,8 s depois do sinal).",
 			"pivot": [
 				100,
 				146
@@ -253976,7 +254044,7 @@
 			"hit_point_note": "Ponto do contato do ECO relativo ao pivô do mestre (já no lado certo): o mesmo lugar do golpe dele. fx_fight_hit aqui, na cor da sombra se houver.",
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "O ECO do jab: igual, mais curto.",
+			"note": "RESERVA, SEM USO (design 10e1 §12.3): o jab NÃO tem eco. Fica na folha como o jab da PRENSA.",
 			"pivot": [
 				100,
 				146
@@ -253986,15 +254054,15 @@
 			"action": "sombra_sink",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_sink.png",
-			"fps": 8,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
 			],
-			"frames": 4,
+			"frames": 3,
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "VOLTA AO CHÃO: deita de novo, mais vazada (0,5 s). Junto com o 'window' do mestre. No último quadro volta a ser o sombra_idle.",
+			"note": "VOLTA AO CHÃO (de pé): de 1,0 s a 1,3 s. A janela (window do mestre) vai de 0,8 s a 1,3 s; no fim deste quadro 2 a sombra volta ao sombra_idle.",
 			"pivot": [
 				100,
 				146
@@ -254004,7 +254072,7 @@
 			"action": "sombra_idle_ground",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_idle_ground.png",
-			"fps": 4,
+			"fps": 5,
 			"frame_size": [
 				220,
 				156
@@ -254012,7 +254080,7 @@
 			"frames": 2,
 			"layer": "sombra (atrás do mestre)",
 			"loop": true,
-			"note": "Deitada com ele no chão (projeção da guarda de chão). Por baixo de ground_bottom_idle, ground_hit e tap_out.",
+			"note": "Deitada no chão, atrás dele (no chão), com a poça ligando os pés. Fica por baixo de: ground_bottom_idle, ground_hit, tap_out, fall.",
 			"pivot": [
 				100,
 				146
@@ -254022,13 +254090,13 @@
 			"action": "sombra_echo_ground",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_echo_ground.png",
-			"fps": 6,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
 			],
-			"frames": 5,
-			"hit_frame": 2,
+			"frames": 3,
+			"hit_frame": 1,
 			"hit_point": [
 				4,
 				-69
@@ -254036,7 +254104,7 @@
 			"hit_point_note": "Ponto do contato do ECO relativo ao pivô do mestre (já no lado certo): o mesmo lugar do golpe dele. fx_fight_hit aqui, na cor da sombra se houver.",
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "ECO NO CHÃO: começa junto com o quadro 0 do ground_punch. A sombra do corpo deitado se ergue atrás dele e repete o soco para cima (contato no quadro 2: 0,33 s + o tempo do eco); depois deita de novo. A 6 fps o contato cai 0,5 s depois do contato do ground_punch se a tela segurar o quadro 0 por 0,25 s (ou trocar o fps: ver _tempos).",
+			"note": "O ECO (no chão): o mesmo golpe, com o braço esticado até o MESMO ponto do golpe dele. Começa em 0,7 s; contato no quadro 1 = 0,8 s (0,5 s depois do golpe dele, 0,8 s depois do sinal).",
 			"pivot": [
 				100,
 				146
@@ -254046,7 +254114,7 @@
 			"action": "sombra_idle_clinch",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_idle_clinch.png",
-			"fps": 4,
+			"fps": 5,
 			"frame_size": [
 				220,
 				156
@@ -254054,7 +254122,7 @@
 			"frames": 2,
 			"layer": "sombra (atrás do mestre)",
 			"loop": true,
-			"note": "Deitada com ele preso no clinch. Por baixo de held_clinch e hit_clinch.",
+			"note": "Deitada no chão, atrás dele (no clinch), com a poça ligando os pés. Fica por baixo de: held_clinch, hit_clinch.",
 			"pivot": [
 				100,
 				146
@@ -254064,13 +254132,13 @@
 			"action": "sombra_echo_clinch",
 			"facing": "esquerda",
 			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_echo_clinch.png",
-			"fps": 6,
+			"fps": 10,
 			"frame_size": [
 				220,
 				156
 			],
-			"frames": 5,
-			"hit_frame": 2,
+			"frames": 3,
+			"hit_frame": 1,
 			"hit_point": [
 				-52,
 				-75
@@ -254078,7 +254146,7 @@
 			"hit_point_note": "Ponto do contato do ECO relativo ao pivô do mestre (já no lado certo): o mesmo lugar do golpe dele. fx_fight_hit aqui, na cor da sombra se houver.",
 			"layer": "sombra (atrás do mestre)",
 			"loop": false,
-			"note": "ECO NO CLINCH: começa junto com o quadro 0 do clinch_punch; a sombra curvada se ergue atrás dele e repete o gancho na cintura do lutador; depois deita.",
+			"note": "O ECO (no clinch): o mesmo golpe, com o braço esticado até o MESMO ponto do golpe dele. Começa em 0,7 s; contato no quadro 1 = 0,8 s (0,5 s depois do golpe dele, 0,8 s depois do sinal).",
 			"pivot": [
 				100,
 				146
@@ -254132,6 +254200,558 @@
 				29
 			],
 			"note": "Fase 10e1: troféu do VIGIA: a LANTERNA ASSINADA (acesa, com a sombra lilás pintada no corpo). 44x30, pivô (22,29) como os outros troféus."
+		},
+		"opp_sec_mestre_ground_jab": {
+			"action": "ground_jab",
+			"body_height_px": [
+				53,
+				53,
+				52,
+				70,
+				54
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_ground_jab.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_front": [
+						12,
+						-42
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						16,
+						-36
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						18,
+						-33
+					],
+					"hand_back": [
+						17,
+						-45
+					]
+				},
+				{
+					"hand_front": [
+						6,
+						-65
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						6,
+						-49
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				}
+			],
+			"head_at": [
+				[
+					31,
+					-42
+				],
+				[
+					31,
+					-42
+				],
+				[
+					32,
+					-41
+				],
+				[
+					31,
+					-42
+				],
+				[
+					31,
+					-42
+				]
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				6,
+				-69
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Jab no chão: o mesmo soco de baixo, com a lanterna APAGADA em todos os quadros e a sombra parada (sombra_idle_ground). Sem sinal e sem eco.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_idle_ground"
+		},
+		"opp_sec_mestre_echo_wait_ground": {
+			"action": "echo_wait_ground",
+			"body_height_px": [
+				54,
+				53
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_echo_wait_ground.png",
+			"fps": 5,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						6,
+						-49
+					],
+					"hand_back": [
+						16,
+						-46
+					]
+				},
+				{
+					"hand_front": [
+						6,
+						-48
+					],
+					"hand_back": [
+						16,
+						-45
+					]
+				}
+			],
+			"head_at": [
+				[
+					31,
+					-42
+				],
+				[
+					31,
+					-41
+				]
+			],
+			"loop": true,
+			"note": "No chão, esperando o eco: a guarda de chão com a lanterna acesa.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_hold_ground"
+		},
+		"opp_sec_mestre_window_ground": {
+			"action": "window_ground",
+			"body_height_px": [
+				53,
+				52
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_window_ground.png",
+			"fps": 3,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						8,
+						-41
+					],
+					"hand_back": [
+						18,
+						-38
+					]
+				},
+				{
+					"hand_front": [
+						8,
+						-40
+					],
+					"hand_back": [
+						18,
+						-37
+					]
+				}
+			],
+			"head_at": [
+				[
+					31,
+					-42
+				],
+				[
+					31,
+					-41
+				]
+			],
+			"loop": true,
+			"note": "A JANELA no chão: a sombra deitou de novo; ele fecha os olhos e baixa os punhos.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_sink_ground"
+		},
+		"opp_sec_mestre_clinch_jab": {
+			"action": "clinch_jab",
+			"body_height_px": [
+				100,
+				100,
+				100,
+				100,
+				100
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_clinch_jab.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_front": [
+						-35,
+						-54
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-30,
+						-48
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-28,
+						-46
+					],
+					"hand_back": [
+						-35,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-49,
+						-74
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-43,
+						-58
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				}
+			],
+			"head_at": [
+				[
+					-24,
+					-89
+				],
+				[
+					-24,
+					-89
+				],
+				[
+					-23,
+					-89
+				],
+				[
+					-24,
+					-89
+				],
+				[
+					-24,
+					-89
+				]
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-52,
+				-76
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Jab no clinch: o mesmo gancho curto, com a lanterna APAGADA em todos os quadros e a sombra parada (sombra_idle_clinch). Sem sinal e sem eco.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_idle_clinch"
+		},
+		"opp_sec_mestre_echo_wait_clinch": {
+			"action": "echo_wait_clinch",
+			"body_height_px": [
+				100,
+				100
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_echo_wait_clinch.png",
+			"fps": 5,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-43,
+						-58
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-44,
+						-58
+					],
+					"hand_back": [
+						-37,
+						-64
+					]
+				}
+			],
+			"head_at": [
+				[
+					-24,
+					-89
+				],
+				[
+					-25,
+					-89
+				]
+			],
+			"loop": true,
+			"note": "Preso, esperando o eco: a lanterna acesa.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_hold_clinch"
+		},
+		"opp_sec_mestre_window_clinch": {
+			"action": "window_clinch",
+			"body_height_px": [
+				100,
+				99
+			],
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_window_clinch.png",
+			"fps": 3,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_front": [
+						-40,
+						-52
+					],
+					"hand_back": [
+						-36,
+						-64
+					]
+				},
+				{
+					"hand_front": [
+						-40,
+						-51
+					],
+					"hand_back": [
+						-36,
+						-63
+					]
+				}
+			],
+			"head_at": [
+				[
+					-24,
+					-89
+				],
+				[
+					-24,
+					-88
+				]
+			],
+			"loop": true,
+			"note": "A JANELA no clinch: a sombra deitou; ele fecha os olhos e afrouxa a pegada.",
+			"pivot": [
+				100,
+				146
+			],
+			"shadow_layer": "opp_sec_mestre_sombra_sink_clinch"
+		},
+		"opp_sec_mestre_sombra_rise_ground": {
+			"action": "sombra_rise_ground",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_rise_ground.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 4,
+			"layer": "sombra (atrás do mestre)",
+			"loop": false,
+			"note": "SOBE (no chão): começa JUNTO com o quadro 0 do ground_punch (a lanterna acende). 4 quadros a 10 fps = 0,4 s. É o SINAL.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_hold_ground": {
+			"action": "sombra_hold_ground",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_hold_ground.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"layer": "sombra (atrás do mestre)",
+			"loop": true,
+			"note": "De pé (no chão), esperando a vez: loop de 0,4 s a 0,7 s.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_sink_ground": {
+			"action": "sombra_sink_ground",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_sink_ground.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 3,
+			"layer": "sombra (atrás do mestre)",
+			"loop": false,
+			"note": "VOLTA AO CHÃO (no chão): de 1,0 s a 1,3 s. A janela (window_ground do mestre) vai de 0,8 s a 1,3 s; no fim deste quadro 2 a sombra volta ao sombra_idle_ground.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_rise_clinch": {
+			"action": "sombra_rise_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_rise_clinch.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 4,
+			"layer": "sombra (atrás do mestre)",
+			"loop": false,
+			"note": "SOBE (no clinch): começa JUNTO com o quadro 0 do clinch_punch (a lanterna acende). 4 quadros a 10 fps = 0,4 s. É o SINAL.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_hold_clinch": {
+			"action": "sombra_hold_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_hold_clinch.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"layer": "sombra (atrás do mestre)",
+			"loop": true,
+			"note": "De pé (no clinch), esperando a vez: loop de 0,4 s a 0,7 s.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_sink_clinch": {
+			"action": "sombra_sink_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_sink_clinch.png",
+			"fps": 10,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 3,
+			"layer": "sombra (atrás do mestre)",
+			"loop": false,
+			"note": "VOLTA AO CHÃO (no clinch): de 1,0 s a 1,3 s. A janela (window_clinch do mestre) vai de 0,8 s a 1,3 s; no fim deste quadro 2 a sombra volta ao sombra_idle_clinch.",
+			"pivot": [
+				100,
+				146
+			]
+		},
+		"opp_sec_mestre_sombra_bow": {
+			"action": "sombra_bow",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_sec_mestre/opp_sec_mestre_sombra_bow.png",
+			"fps": 4,
+			"frame_size": [
+				220,
+				156
+			],
+			"frames": 2,
+			"layer": "sombra (atrás do mestre)",
+			"loop": false,
+			"note": "Vinheta (shadow_bow_entrance, passo shadow_bow, t = 1,9 s): depois do sombra_rise, a sombra de pé leva dois dedos à aba do quepe (quadro 1 = o cumprimento; segura até o mestre cumprimentar). Depois volta pelo sombra_sink.",
+			"pivot": [
+				100,
+				146
+			]
 		}
 	},
 	"fight_layout": {

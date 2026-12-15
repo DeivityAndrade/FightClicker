@@ -115,10 +115,10 @@ func RECUPERA() -> Dictionary:
 
 ## jab: a mão de faca vira punho e estica na altura do rosto
 func ARMA_J() -> Dictionary:
-	return com(sobe(GUARDA(true), V(-1, 0)), {"hN": V(144, 64), "maoN": "punho"})
+	return com(sobe(GUARDA(), V(-1, 0)), {"hN": V(144, 64), "maoN": "punho"})
 
 func JAB() -> Dictionary:
-	var P := move(GUARDA(true), V(2, 0))
+	var P := move(GUARDA(), V(2, 0))
 	P["hN"] = V(165, 58)
 	P["maoN"] = "punho"
 	P["head"] = "golpe"
@@ -297,8 +297,21 @@ func CHAO_DANO(forte := false) -> Dictionary:
 	P["hF"] = (P.hF as Vector2) + V(-3, 5)
 	return P
 
-func CHAO_ARMA() -> Dictionary:
-	return com(CHAO(), {"hN": V(106, 110), "lanterna": true})
+## soco de baixo: 3 quadros de antecipação (a lanterna acende no 1º), como o direto em pé
+func CHAO_ARMA(k := 0) -> Dictionary:
+	var P := com(CHAO(), {"lanterna": true})
+	P["hN"] = [V(108, 106), V(104, 112), V(103, 114)][k]
+	if k > 0:
+		P["head"] = "golpe"
+	if k == 2:
+		P = sobe(P, V(-1, 1))
+	return P
+
+func CHAO_JANELA() -> Dictionary:
+	var P := com(CHAO(), {"head": "fecha"})
+	P["hN"] = (P.hN as Vector2) + V(-2, 8)
+	P["hF"] = (P.hF as Vector2) + V(-2, 8)
+	return P
 
 func CHAO_SOCO() -> Dictionary:
 	return com(CHAO(), {"hN": V(112, 83), "head": "golpe", "lanterna": true})
@@ -325,6 +338,21 @@ func PRESO() -> Dictionary:
 ## o gancho de baixo (para o eco da sombra no clinch)
 func PRESO_GANCHO() -> Dictionary:
 	return com(PRESO(), {"hN": V(166, 74), "lanterna": true})
+
+## gancho no clinch: 3 quadros de antecipação (a lanterna acende no 1º)
+func PRESO_ARMA(k := 0) -> Dictionary:
+	var P := com(PRESO(), {"lanterna": true})
+	P["hN"] = [V(152, 92), V(147, 97), V(146, 99)][k]
+	if k > 0:
+		P["head"] = "golpe"
+	if k == 2:
+		P = sobe(P, V(-1, 0))
+	return P
+
+func PRESO_JANELA() -> Dictionary:
+	var P := com(PRESO(), {"head": "fecha"})
+	P["hN"] = (P.hN as Vector2) + V(-3, 6)
+	return P
 
 func VITORIA(k: int) -> Dictionary:
 	var P := {
@@ -579,7 +607,7 @@ func faixas() -> Array:
 			"sb": ["arma_1", "arma_2", "arma_3", "direto", "recupera"],
 			"note": "Direto longo com 3 quadros de ANTECIPAÇÃO. Quadro 0: a lanterna do cinto ACENDE e a sombra começa a subir (sombra_rise junto). Contato no quadro 3 (0,3 s depois do início). O eco da sombra bate 0,5 s depois do contato."}],
 		["jab", [ARMA_J(), JAB(), ARMA_J()], 12.0, false, {"hit_frame": 1, "sb": ["arma_jab", "jab", "volta_jab"],
-			"note": "Golpe rápido da mão da frente (a faca vira punho). A lanterna acende no quadro 0 (a sombra sobe junto)."}],
+			"note": "Golpe rápido da mão da frente (a faca vira punho). SEM ECO: a lanterna NÃO acende e a sombra fica deitada (o sinal só existe para o golpe forte, e nunca mente)."}],
 		["echo_wait", [GUARDA(true), sobe(GUARDA(true), V(0, 1))], 5.0, true, {"sb": ["espera_eco"],
 			"note": "Depois do golpe, ele volta à guarda e ESPERA o eco: mesma guarda, a lanterna ACESA. Loop enquanto a sombra está de pé e bate."}],
 		["window", [JANELA(), sobe(JANELA(), V(0, 1))], 3.0, true, {"sb": ["janela"],
@@ -593,17 +621,34 @@ func faixas() -> Array:
 			"note": "No chão de costas (Por cima / Finalização): costas meio erguidas, joelhos para cima, punhos em guarda, a cabeça erguida olhando quem está por cima."}],
 		["ground_hit", [CHAO_DANO(), CHAO_DANO(true), CHAO()], 12.0, false, {"sb": ["chao_dano_a", "chao_dano_b", "chao_volta"],
 			"note": "Leva golpe no chão: a cabeça afunda na lona e os punhos cedem; volta."}],
-		["ground_punch", [CHAO_ARMA(), CHAO_SOCO(), CHAO()], 12.0, false, {"hit_frame": 1, "sb": ["chao_arma", "chao_soco", "chao_volta2"],
-			"note": "Soco de baixo, reto para cima. A lanterna acende no quadro 0 (sombra_echo_ground começa junto); o eco do chão bate 0,5 s depois do contato."}],
+		["ground_punch", [CHAO_ARMA(0), CHAO_ARMA(1), CHAO_ARMA(2), CHAO_SOCO(), com(CHAO(), {"lanterna": true})], 10.0, false,
+			{"hit_frame": 3, "sb": ["chao_arma_1", "chao_arma_2", "chao_arma_3", "chao_soco", "chao_volta2"],
+			"note": "Soco de baixo, reto para cima, com os MESMOS tempos do heavy: a lanterna acende no quadro 0 (sombra_rise_ground junto), contato no quadro 3 (0,3 s)."}],
+		["ground_jab", [com(CHAO_ARMA(0), {"lanterna": false}), com(CHAO_ARMA(1), {"lanterna": false}), com(CHAO_ARMA(2), {"lanterna": false}),
+			com(CHAO_SOCO(), {"lanterna": false}), CHAO()], 10.0, false, {"hit_frame": 3,
+			"sb": ["chao_jab_1", "chao_jab_2", "chao_jab_3", "chao_jab", "chao_jab_volta"],
+			"note": "Jab no chão: o mesmo soco de baixo, com a lanterna APAGADA em todos os quadros e a sombra parada (sombra_idle_ground). Sem sinal e sem eco."}],
+		["echo_wait_ground", [com(CHAO(), {"lanterna": true}), sobe(com(CHAO(), {"lanterna": true}), V(0, 1))], 5.0, true,
+			{"sb": ["chao_espera_eco"], "note": "No chão, esperando o eco: a guarda de chão com a lanterna acesa."}],
+		["window_ground", [CHAO_JANELA(), sobe(CHAO_JANELA(), V(0, 1))], 3.0, true, {"sb": ["chao_janela"],
+			"note": "A JANELA no chão: a sombra deitou de novo; ele fecha os olhos e baixa os punhos."}],
 		["tap_out", [CHAO_TAPA(false), CHAO_TAPA(true), CHAO_TAPA(false), CHAO_TAPA(true), CHAO_TAPA(false), CHAO_TAPA(true)], 10.0, false,
 			{"sb": ["desiste"], "note": "Desiste (Finalização): de costas, bate a mão na lona três vezes (quadros 1, 3 e 5: som na lona)."}],
 		["held_clinch", [PRESO(), sobe(PRESO(), V(1, 0)), sobe(PRESO(), V(0, 1)), sobe(PRESO(), V(-1, 0))], 8.0, true, {"sb": ["preso"],
 			"note": "Preso no clinch: curvado para a frente, a cabeça baixa debaixo do braço do lutador, as mãos agarradas na cintura dele; se debate 1 px."}],
 		["hit_clinch", [sobe(com(PRESO(), {"head": "dor"}), V(-2, 2)), sobe(com(PRESO(), {"head": "dor"}), V(-1, 1)), PRESO()], 12.0, false,
 			{"sb": ["preso_dano_a", "preso_dano_b", "preso_volta"], "note": "Leva golpe preso: o corpo afunda e recua 2 px; volta ao preso."}],
-		["clinch_punch", [com(PRESO(), {"lanterna": true}), PRESO_GANCHO(), PRESO()], 12.0, false, {"hit_frame": 1,
-			"sb": ["preso_arma", "preso_gancho", "preso_volta3"],
-			"note": "Gancho curto preso no clinch (se o Designer quiser golpe no clinch). A lanterna acende no quadro 0; sombra_echo_clinch começa junto."}],
+		["clinch_punch", [PRESO_ARMA(0), PRESO_ARMA(1), PRESO_ARMA(2), PRESO_GANCHO(), com(PRESO(), {"lanterna": true})], 10.0, false,
+			{"hit_frame": 3, "sb": ["preso_arma_1", "preso_arma_2", "preso_arma_3", "preso_gancho", "preso_volta3"],
+			"note": "Gancho curto preso no clinch, com os MESMOS tempos do heavy: a lanterna acende no quadro 0 (sombra_rise_clinch junto), contato no quadro 3 (0,3 s)."}],
+		["clinch_jab", [com(PRESO_ARMA(0), {"lanterna": false}), com(PRESO_ARMA(1), {"lanterna": false}), com(PRESO_ARMA(2), {"lanterna": false}),
+			com(PRESO_GANCHO(), {"lanterna": false}), PRESO()], 10.0, false, {"hit_frame": 3,
+			"sb": ["preso_jab_1", "preso_jab_2", "preso_jab_3", "preso_jab", "preso_jab_volta"],
+			"note": "Jab no clinch: o mesmo gancho curto, com a lanterna APAGADA em todos os quadros e a sombra parada (sombra_idle_clinch). Sem sinal e sem eco."}],
+		["echo_wait_clinch", [com(PRESO(), {"lanterna": true}), sobe(com(PRESO(), {"lanterna": true}), V(1, 0))], 5.0, true,
+			{"sb": ["preso_espera_eco"], "note": "Preso, esperando o eco: a lanterna acesa."}],
+		["window_clinch", [PRESO_JANELA(), sobe(PRESO_JANELA(), V(0, 1))], 3.0, true, {"sb": ["preso_janela"],
+			"note": "A JANELA no clinch: a sombra deitou; ele fecha os olhos e afrouxa a pegada."}],
 		["ko", [KO_TOMOU(), KO_JOELHOS(), KO_SENTA(), KO_DEITADO(), KO_DEITADO(true)], 8.0, false,
 			{"ground_frame": 3, "hold_last": true, "sb": ["ko_tomou", "ko_joelhos", "ko_senta", "ko_chao", "ko_fim"],
 			"note": "K.O.: o quepe voa, os joelhos cedem, senta e deita de costas; o quepe cai ao lado da cabeça. A lanterna apaga."}],
@@ -617,32 +662,37 @@ func faixas() -> Array:
 
 ## a SOMBRA: camada própria, mesmo quadro e mesmo pivô da folha do mestre, desenhada ATRÁS dele
 func faixas_sombra() -> Array:
-	var G := GUARDA()
-	var Gb := sobe(G, V(0, 1))
-	return [
-		["sombra_idle", [S(G, -4, 0.16), S(Gb, -4, 0.16)], 5.0, true, {},
-			"Deitada no chão, atrás dele (a projeção da guarda), com a poça ligando os pés. Fica por baixo de TODAS as faixas de pé que não são golpe (idle, hit, dodge, window, entrance, land, victory)."],
-		["sombra_rise", [S(G, -6, 0.30), S(G, -10, 0.55), S(G, -14, 0.80), S(G, -16, 1.0)], 10.0, false, {},
-			"SOBE: começa JUNTO com o quadro 0 do heavy/jab (a lanterna acende). 4 quadros a 10 fps = 0,4 s: descola do chão, inclinada para trás, até ficar de pé em guarda. É o SINAL."],
-		["sombra_hold", [S(G, -16, 1.0), S(Gb, -16, 1.0)], 5.0, true, {},
-			"De pé em guarda, atrás dele, esperando a vez (loop até o sombra_echo)."],
-		["sombra_echo", [S(ARMA2(), -16, 1.0), S(GOLPE(), -16, 1.0, 0.0, 1.4, ALVO_FORTE, true), S(RECUPERA(), -16, 1.0, 0.0, 1.2)], 10.0, false,
-			{"hit_frame": 1}, "O ECO do direto: o mesmo golpe, com o braço esticado 1,4x (a sombra está atrás dele) até o MESMO ponto do golpe dele. Contato no quadro 1, que deve cair 0,5 s depois do contato do heavy."],
-		["sombra_echo_jab", [S(ARMA_J(), -16, 1.0), S(JAB(), -16, 1.0, 0.0, 1.4, ALVO_JAB, true), S(ARMA_J(), -16, 1.0)], 12.0, false,
-			{"hit_frame": 1}, "O ECO do jab: igual, mais curto."],
-		["sombra_sink", [S(G, -14, 0.70, 0.05), S(G, -11, 0.45, 0.15), S(G, -7, 0.28, 0.30), S(G, -4, 0.16, 0.10)], 8.0, false, {},
-			"VOLTA AO CHÃO: deita de novo, mais vazada (0,5 s). Junto com o 'window' do mestre. No último quadro volta a ser o sombra_idle."],
-		["sombra_idle_ground", [S(CHAO(), -4, 0.16), S(sobe(CHAO(), V(0, 1)), -4, 0.16)], 4.0, true, {},
-			"Deitada com ele no chão (projeção da guarda de chão). Por baixo de ground_bottom_idle, ground_hit e tap_out."],
-		["sombra_echo_ground", [S(CHAO(), -10, 0.5), S(CHAO_ARMA(), -14, 1.0), S(CHAO_SOCO(), -14, 1.0, 0.0, 1.3, ALVO_CHAO, true),
-			S(CHAO(), -10, 0.6, 0.1), S(CHAO(), -4, 0.25, 0.25)], 6.0, false, {"hit_frame": 2},
-			"ECO NO CHÃO: começa junto com o quadro 0 do ground_punch. A sombra do corpo deitado se ergue atrás dele e repete o soco para cima (contato no quadro 2: 0,33 s + o tempo do eco); depois deita de novo. A 6 fps o contato cai 0,5 s depois do contato do ground_punch se a tela segurar o quadro 0 por 0,25 s (ou trocar o fps: ver _tempos)."],
-		["sombra_idle_clinch", [S(PRESO(), -4, 0.16), S(sobe(PRESO(), V(0, 1)), -4, 0.16)], 4.0, true, {},
-			"Deitada com ele preso no clinch. Por baixo de held_clinch e hit_clinch."],
-		["sombra_echo_clinch", [S(PRESO(), -12, 0.5), S(PRESO(), -16, 1.0), S(PRESO_GANCHO(), -16, 1.0, 0.0, 1.3, ALVO_CLINCH, true),
-			S(PRESO(), -12, 0.6, 0.1), S(PRESO(), -4, 0.25, 0.25)], 6.0, false, {"hit_frame": 2},
-			"ECO NO CLINCH: começa junto com o quadro 0 do clinch_punch; a sombra curvada se ergue atrás dele e repete o gancho na cintura do lutador; depois deita."],
+	var out := []
+	# [sufixo, pose parada, pose armada, pose do golpe, alvo, nome do estado, faixas do mestre que ela acompanha]
+	var estados := [
+		["", GUARDA(), ARMA2(), GOLPE(), ALVO_FORTE, "de pé", "idle, hit, dodge, jab, entrance, land, victory, ko"],
+		["_ground", CHAO(), CHAO_ARMA(1), CHAO_SOCO(), ALVO_CHAO, "no chão", "ground_bottom_idle, ground_hit, tap_out, fall"],
+		["_clinch", PRESO(), PRESO_ARMA(1), PRESO_GANCHO(), ALVO_CLINCH, "no clinch", "held_clinch, hit_clinch"],
 	]
+	for e in estados:
+		var suf: String = e[0]
+		var P0: Dictionary = e[1]
+		var Pb := sobe(P0, V(0, 1))
+		var golpe_m: String = {"": "heavy", "_ground": "ground_punch", "_clinch": "clinch_punch"}[suf]
+		out.append(["sombra_idle" + suf, [S(P0, -4, 0.16), S(Pb, -4, 0.16)], 5.0, true, {},
+			"Deitada no chão, atrás dele (%s), com a poça ligando os pés. Fica por baixo de: %s." % [e[5], e[6]]])
+		out.append(["sombra_rise" + suf, [S(P0, -6, 0.30), S(P0, -10, 0.55), S(P0, -14, 0.80), S(P0, -16, 1.0)], 10.0, false, {},
+			"SOBE (%s): começa JUNTO com o quadro 0 do %s (a lanterna acende). 4 quadros a 10 fps = 0,4 s. É o SINAL." % [e[5], golpe_m]])
+		out.append(["sombra_hold" + suf, [S(P0, -16, 1.0), S(Pb, -16, 1.0)], 10.0, true, {},
+			"De pé (%s), esperando a vez: loop de 0,4 s a 0,7 s." % e[5]])
+		out.append(["sombra_echo" + suf, [S(e[2], -16, 1.0), S(e[3], -16, 1.0, 0.0, 1.4 if suf == "" else 1.3, e[4], true), S(e[2], -16, 0.9)],
+			10.0, false, {"hit_frame": 1},
+			"O ECO (%s): o mesmo golpe, com o braço esticado até o MESMO ponto do golpe dele. Começa em 0,7 s; contato no quadro 1 = 0,8 s (0,5 s depois do golpe dele, 0,8 s depois do sinal)." % e[5]])
+		out.append(["sombra_sink" + suf, [S(P0, -11, 0.60, 0.10), S(P0, -7, 0.35, 0.25), S(P0, -4, 0.16, 0.10)], 10.0, false, {},
+			"VOLTA AO CHÃO (%s): de 1,0 s a 1,3 s. A janela (window%s do mestre) vai de 0,8 s a 1,3 s; no fim deste quadro 2 a sombra volta ao sombra_idle%s." % [e[5], suf, suf]])
+	# vinheta (moment shadow_bow_entrance, passo shadow_bow): depois do sombra_rise, a sombra de pé leva dois dedos à aba
+	# do quepe ANTES dele (a mesma pose do cumprimento dele, na forma da sombra)
+	var bow0 := com(CUMPRIMENTA(), {"hN": V(134, 50), "maoN": "punho"})
+	out.append(["sombra_bow", [S(bow0, -16, 1.0), S(CUMPRIMENTA(), -16, 1.0)], 4.0, false, {},
+		"Vinheta (shadow_bow_entrance, passo shadow_bow, t = 1,9 s): depois do sombra_rise, a sombra de pé leva dois dedos à aba do quepe (quadro 1 = o cumprimento; segura até o mestre cumprimentar). Depois volta pelo sombra_sink."])
+	out.append(["sombra_echo_jab", [S(ARMA_J(), -16, 1.0), S(JAB(), -16, 1.0, 0.0, 1.4, ALVO_JAB, true), S(ARMA_J(), -16, 1.0)], 12.0, false,
+		{"hit_frame": 1}, "RESERVA, SEM USO (design 10e1 §12.3): o jab NÃO tem eco. Fica na folha como o jab da PRENSA."])
+	return out
 
 func rel(p: Vector2) -> Array:
 	return [int(round(C.W - 1 - p.x)) - PIVO.x, int(round(p.y)) - PIVO.y]
@@ -737,7 +787,7 @@ func folha(out: String, mock: String) -> void:
 	conferir(todas, nomes)
 	reg["storyboard_poses"] = sbm
 	reg["_camada_sombra"] = "DECISÃO (aprovada pelo dono): a sombra é uma camada separada para a TELA controlar o tempo do eco sem mudar a folha. Desenhar o sprite da sombra ANTES do mestre, na mesma posição e com o mesmo pivô (100,146) e o mesmo flip. Cada faixa do mestre diz em 'shadow_layer' qual sombra fica por baixo quando nada está acontecendo. Durante um golpe a tela troca a sombra: rise -> hold (loop) -> echo -> sink -> idle. A sombra nunca sobe fora de um golpe (o sinal não mente); no K.O. e na entrada ela fica deitada. Cores: só a paleta (lilás p0/p1/p2 + ink), sem modulate; a 'transparência' é por pixel (pontilhado), então a camada é desenhada com alpha cheio."
-	reg["_tempos"] = "GOLPE FORTE (critério 15, sinal >= 0,8 s antes do golpe que importa = o ECO): t = 0: heavy quadro 0 e sombra_rise quadro 0 juntos (a lanterna acende, a sombra descola). t = 0,3 s: contato do heavy (quadro 3). t = 0,4 s: sombra de pé (sombra_hold em loop; o mestre volta à guarda e passa a echo_wait quando o heavy termina). t = 0,7 s: começa o sombra_echo (3 quadros a 10 fps). t = 0,8 s: CONTATO DO ECO (sombra_echo quadro 1) = 0,5 s depois do contato do heavy e 0,8 s depois do sinal. Depois: sombra_sink (4 quadros a 8 fps, 0,5 s) junto com o 'window' do mestre: é a JANELA; ela fecha quando a sombra volta ao sombra_idle. JAB: com o jab a 12 fps o contato cai em t = 0,08 s; para o eco cair 0,5 s depois do jab e ainda ter 0,8 s de sinal, a tela pode atrasar o sombra_echo_jab para t = 0,8 s (eco 0,72 s depois do jab) ou o Designer usa o eco só no heavy: decisão do Designer. CHÃO e CLINCH: sombra_echo_ground / sombra_echo_clinch começam juntos com o quadro 0 do ground_punch / clinch_punch; a 6 fps o contato do eco cai em t = 0,33 s; para o eco cair 0,5 s depois do soco a tela segura o quadro 1 (de pé) da sombra até t = 0,58 s (o mesmo 'hold' do em pé). 'frame': -1 = a folha toda."
+	reg["_tempos"] = "O MESMO RELÓGIO NOS 3 ESTADOS (de pé, no chão, no clinch). Só o golpe forte tem eco (heavy / ground_punch / clinch_punch); o jab NÃO tem eco e não acende a lanterna. t = 0,0 s: mestre heavy|ground_punch|clinch_punch quadro 0 (10 fps) + sombra_rise[_ground|_clinch] quadro 0 (10 fps): a lanterna ACENDE e a sombra descola = o SINAL. t = 0,3 s: CONTATO DO GOLPE DO MESTRE (quadro 3). t = 0,4 s: a sombra está de pé: sombra_hold* em loop até 0,7 s. t = 0,5 s: o golpe do mestre termina: echo_wait[_ground|_clinch] em loop até 0,8 s. t = 0,7 s: sombra_echo* quadro 0 (10 fps). t = 0,8 s: CONTATO DO ECO (sombra_echo* quadro 1) = 0,5 s depois do golpe e 0,8 s depois do sinal (critério 15). A JANELA abre em 0,8 s: o mestre passa a window[_ground|_clinch]. t = 1,0 s: sombra_sink* (3 quadros a 10 fps). t = 1,3 s: a sombra está deitada (volta ao sombra_idle*) e a JANELA FECHA: o mestre volta ao idle / ground_bottom_idle / held_clinch. 'frame': -1 = a folha toda."
 	# ---- retrato 32x32 (virado para a DIREITA) e a silhueta com UMA pista: o distintivo do quepe e o contorno lilás
 	C.build(GUARDA())
 	var g: Image = C.render()
@@ -768,6 +818,7 @@ func folha(out: String, mock: String) -> void:
 		"note": "Retrato 32x32 (recorte do próprio sprite de luta: a cabeça da guarda com o quepe, o bigode e a gola levantada), virado para a DIREITA (no HUD o adversário usa flip_h)."}
 	reg.sprites["portrait_%s_silhouette" % OPP] = {"file": "res://assets/sprites/opponents/portrait_%s_silhouette.png" % OPP, "frame_size": [32, 32], "frames": 1, "fps": 0,
 		"note": "Silhueta do Dossiê/cartão antes de vencer: o retrato pintado de escuro com o contorno LILÁS (a cor da sombra) e UMA pista: o distintivo de latão do quepe."}
+	DirAccess.make_dir_recursive_absolute(out + "tools/art/")
 	var fj := FileAccess.open(out + "tools/art/fase10e1_mestre_sprites.json", FileAccess.WRITE)
 	fj.store_string(JSON.stringify(reg, "\t", false))
 	fj.close()
@@ -865,7 +916,7 @@ func folha(out: String, mock: String) -> void:
 		["GOLPE: A SOMBRA SOBE", fr_s["sombra_rise"][3], por_nome["heavy"][3]],
 		["+0,5 S: O ECO", fr_s["sombra_echo"][1], por_nome["echo_wait"][0]],
 		["JANELA: BATA!", fr_s["sombra_sink"][2], por_nome["window"][0]],
-		["NO CHÃO: O ECO", fr_s["sombra_echo_ground"][2], por_nome["ground_bottom_idle"][0]],
+		["NO CHÃO: O ECO", fr_s["sombra_echo_ground"][1], por_nome["echo_wait_ground"][0]],
 		["K.O.", fr_s["sombra_idle"][0], por_nome["ko"][4]],
 	]
 	var hz := Image.create_empty(3 * 212 - 2, 2 * 182 - 2, false, Image.FORMAT_RGBA8)
@@ -888,20 +939,28 @@ func folha(out: String, mock: String) -> void:
 ## qual faixa da sombra fica por baixo de cada faixa do mestre (quando nada acontece)
 func sombra_de(act: String) -> String:
 	match act:
-		"heavy", "jab":
+		"heavy":
 			return "rise"
 		"echo_wait":
 			return "hold"
 		"window":
 			return "sink"
-		"ground_bottom_idle", "ground_hit", "tap_out", "fall":
-			return "idle_ground"
 		"ground_punch":
-			return "echo_ground"
-		"held_clinch", "hit_clinch":
-			return "idle_clinch"
+			return "rise_ground"
+		"echo_wait_ground":
+			return "hold_ground"
+		"window_ground":
+			return "sink_ground"
+		"ground_bottom_idle", "ground_hit", "tap_out", "fall", "ground_jab":
+			return "idle_ground"
 		"clinch_punch":
-			return "echo_clinch"
+			return "rise_clinch"
+		"echo_wait_clinch":
+			return "hold_clinch"
+		"window_clinch":
+			return "sink_clinch"
+		"held_clinch", "hit_clinch", "clinch_jab":
+			return "idle_clinch"
 	return "idle"
 
 func _init() -> void:
