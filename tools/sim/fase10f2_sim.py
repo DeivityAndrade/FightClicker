@@ -33,6 +33,7 @@ os.environ.setdefault("SIM_10F1_STINT", "600")
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import fase10f1_sim as f1  # noqa: E402
+import polimento1_sim as p1  # noqa: E402  (ja carregado pela pilha: _perk com o perk_bonus do P1d, fator_marcas)
 
 e2, d1, b1, f8, P = f1.e2, f1.d1, f1.b1, f1.f8, f1.P
 b2 = f1.b2
@@ -150,6 +151,17 @@ def _mudar(self):
     if dj is None:
         return
     a = self.foco()
+    # R1 da 10f2: o que o teste no motor precisa para comparar igual com igual.
+    #  - art_seconds: tempo de sala com a arte (o jogo: arte_segundos; o bonus do Jiu-jitsu na equipe anda com ele e NAO zera no MUDAR);
+    #  - perk_avg: a media da CANELA (chute rodado) que valor_clique() ja traz; o por_clique() do jogo e o clique SEM ela (o rodado e
+    #    um soco a parte em clicar()). click_plain = valor_clique / perk_avg = o por_clique() do jogo.
+    sala = (self.t - self.t_arte0) - (getattr(self, "t_mg", 0.0) - getattr(self, "t_mg_arte0", 0.0)) if self.arte else 0.0
+    pk = p1._perk(self)
+    pf = 1.0
+    if pk and pk["type"] == "marks" and self.__dict__.get("_fa") == self.sig:
+        ch_, mu_ = p1.mt_crit_ef(self)
+        pf = p1.fator_marcas(pk, ch_, mu_)
+    dj["c2x"] = {"art_seconds": float(sala), "art_crew_bonus": float(self.jj_bonus()), "perk_avg": float(pf)}
     dj["c2"] = {"saldo": float(self.saldo), "total": float(b2._renda(self)), "renda": float(self.renda_sem_mao(a)),
                 "clique": float(self.valor_clique(a)), "cps": float(self.cps), "media_crit": float(self.media_crit),
                 "custo0": float(f1.f2.custo_gerador(GEN, 0)), "loc": float(self.loc),
@@ -198,7 +210,11 @@ def _foto(self):
         "expected": {"total_per_s_4cps": c2_["total"], "passive_per_s": c2_["renda"], "click": c2_["clique"],
                      "first_compass_cost": c2_["custo0"],
                      "first_compass_s": max(0.0, c2_["custo0"] - c2_["saldo"]) / c2_["total"] if c2_["total"] > 0 else None,
-                     "click_over_passive": c2_["clique"] / c2_["renda"] if c2_["renda"] > 0 else None},
+                     "click_over_passive": c2_["clique"] / c2_["renda"] if c2_["renda"] > 0 else None,
+                     # R1: 'click' e a MEDIA com a CANELA; 'click_plain' = por_clique() do jogo (sem o rodado); art_crew_bonus = bonus_arte_equipe()
+                     "click_plain": c2_["clique"] / self.dj10["c2x"]["perk_avg"], "click_perk_avg": self.dj10["c2x"]["perk_avg"],
+                     "art_crew_bonus": self.dj10["c2x"]["art_crew_bonus"]},
+        "art_seconds": self.dj10["c2x"]["art_seconds"],
     }
 
 
