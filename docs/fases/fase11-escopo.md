@@ -166,3 +166,4 @@ Nomes dos créditos (respondido pelo dono em 2026-12-16):
 - Deivity Andrade: fez tudo (criação, direção, produção).
 - Henrique Correa: testes.
 - Matheus Cardoso: algumas movimentações de personagem e testes.
+Arte do John mais velho: o dono aprovou a amostra v2 (docs/arte/mockups/fase11_john_amostra_v2.png, gerador make_amostra_fase11_john_v2.gd) em 2026-12-16 ("gostei assim"). A folha completa segue a v2 sem mudar o que foi aprovado.
