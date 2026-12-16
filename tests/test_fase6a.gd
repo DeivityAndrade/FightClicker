@@ -22,6 +22,7 @@ func _pronto(nome: String) -> Node:
 	gs.pular_abertura()
 	_tickar(gs, 3.0)
 	gs._ultimo_comentario = -1.0e9
+	gs._rng_fala.seed = 6001  # sorteio das falas determinístico
 	return gs
 
 
@@ -399,6 +400,7 @@ func _teste_abertura_pular_e_janela() -> void:
 
 func _teste_comentarios_espacamento() -> void:
 	var gs := _pronto("f6a_gap")
+	gs._parado = -1.0e9  # sem gesto/comentário idle sorteado no meio da contagem (o teste avança o tempo sem clicar)
 	var vistos: Array = []
 	gs.comentario.connect(func(id: String) -> void: vistos.append(id))
 	var falas: Array = []
@@ -449,6 +451,7 @@ func _teste_comentarios_espacamento() -> void:
 	checar_igual(vistos.size(), 4, "com balão na tela nada entra")
 	# Dois gatilhos no mesmo quadro: só a melhor, o resto é descartado
 	var g2 := _pronto("f6a_dois")
+	g2._parado = -1.0e9
 	var v2: Array = []
 	g2.comentario.connect(func(id: String) -> void: v2.append(id))
 	g2.disparar_gatilho("box_opened", {"kind": "glove", "item": "glove_l1"})

@@ -294,6 +294,11 @@ func _teste_botao_principal() -> void:
 	checar(bool(gs.acao_principal().highlight) and not bool(gs.acao_principal().done), "600 s: destaque (aviso)")
 	gs.dojo_estado["s"] = 2400.0
 	checar(bool(gs.acao_principal().highlight) and bool(gs.acao_principal().done), "2.400 s: destaque e volta completa")
+	var estado_salvo: Dictionary = gs.dojo_estado
+	gs.dojo_estado = {}
+	var ab: Dictionary = gs.acao_principal()
+	checar(str(ab.mode) == "retire" and not bool(ab.highlight) and not bool(ab.done), "dojo sem dojo_estado: PASSAR O POSTO calmo (nunca LUTAR! morto)")
+	gs.dojo_estado = estado_salvo
 	checar(gs.pode_aposentar(), "no dojo o posto pode ser passado (mesmo caminho do ícone de hoje)")
 	# fora do dojo: LUTAR! como hoje
 	gs.local_id = "temple"

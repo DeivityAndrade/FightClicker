@@ -16,7 +16,7 @@ var tabela: Array = []
 
 func rodar_testes() -> void:
 	casos = JSON.parse_string(ler(CASOS))
-	var tol := float(casos.engine_states.tolerance)
+	var tol := 1.5  # apertado de 2x para 1,5x (a JSON diz 2x; não regerada)
 	for combo in casos.engine_states.combos:
 		_combinacao(str(combo), casos.engine_states.combos[combo], tol)
 	print("")
@@ -108,9 +108,11 @@ func _combinacao(chave: String, c: Dictionary, tol: float) -> void:
 	var e: Dictionary = c.state
 	var nome := "f10f2_motor_" + chave.replace("@", "_")
 	var gs := _montar(nome, e)
+	gs.arte_segundos = 3600.0  # o bônus do JJ na equipe depende do tempo de arte (0 = metade)
 	checar(gs.mudar(), "%s: o MUDAR do motor chegou ao dojo" % chave)
 	checar(gs.no_dojo(), "%s: no dojo" % chave)
 	gs._balao = {}
+	gs.arte_segundos = 3600.0
 	gs.treino = float(e.training)  # o saldo do robô depois da mudança
 	# ---- conferência da montagem
 	var ck: Dictionary = e.check
@@ -125,7 +127,7 @@ func _combinacao(chave: String, c: Dictionary, tol: float) -> void:
 	# ---- medida
 	var ex: Dictionary = e.expected
 	var renda: float = gs.producao_total() + gs.socos_por_segundo_metronomo() * gs.por_auto_soco()
-	var clique: float = gs.por_clique()
+	var clique: float = gs.por_clique() * _fator_rodado(gs)
 	var total: float = renda + CPS * clique * MEDIA_CRIT
 	var custo: float = gs.custo_gerador("dojo_compass")
 	var conta: float = maxf(0.0, custo - gs.treino) / total if total > 0.0 else INF
@@ -147,6 +149,21 @@ func _combinacao(chave: String, c: Dictionary, tol: float) -> void:
 		_c(float(ex.passive_per_s)), renda / float(ex.passive_per_s), _c(clique), _c(float(ex.click)), clique / float(ex.click), _c(total),
 		_c(float(ex.total_per_s_4cps)), total / float(ex.total_per_s_4cps), conta, jogado, sim_s, cr * 100.0, cr_sim * 100.0])
 	_liberar(gs)
+
+
+## Muay Thai: o `click` do simulador é a média com o CHUTE RODADO (a cada n críticos o rodado vale spin_mult). Outras artes: 1.
+## n = marks_max / chance; E = 1 + chance * (mult - 1); fator = (n*E + spin_mult + perk_extra) / ((n+1)*E).
+func _fator_rodado(gs: Node) -> float:
+	var p: Dictionary = gs._aparelhos._perk(gs.foco)
+	if p.is_empty() or str(p.get("type", "")) != "marks":
+		return 1.0
+	var cc: Dictionary = gs.bonus_arte_critico()
+	var chance := float(cc.chance)
+	if chance <= 0.0:
+		return 1.0
+	var n := float(p.marks_max) / chance
+	var e := 1.0 + chance * (float(cc.mult) - 1.0)
+	return (n * e + float(p.spin_mult) + gs._reforcos.perk_extra(gs.foco)) / ((n + 1.0) * e)
 
 
 func _razao(chave: String, medida: String, motor: float, sim: float, tol: float) -> void:

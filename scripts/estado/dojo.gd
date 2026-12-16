@@ -209,8 +209,10 @@ func volta_info() -> Dictionary:
 ## 10f2: o que o botão grande da faixa de baixo faz: {mode "fight" | "retire", highlight, done}. Fora do dojo é o LUTAR! de sempre; no dojo é
 ## PASSAR O POSTO (destaque a partir de `hint_s`, igual ao aviso da volta; `done` = volta completa). Habilitar (janela aberta etc.) é da tela.
 func acao_principal() -> Dictionary:
-	if not no_dojo() or gs.dojo_estado.is_empty():
+	if not no_dojo():
 		return {"mode": "fight", "highlight": false, "done": false}
+	if gs.dojo_estado.is_empty():
+		return {"mode": "retire", "highlight": false, "done": false}
 	var s := float(gs.dojo_estado.s)
 	return {"mode": "retire", "highlight": s >= float(_v().hint_s), "done": s >= float(_v().end_s)}
 
