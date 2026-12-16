@@ -158,3 +158,7 @@ remendado (§8)?
 - As decisões mais importantes: **F2** (ÚLTIMA LUTA como botão grande no dojo), **F3** (luta no próprio dojo, com a lâmpada e a porta da
   garagem; ele pisa nos pés marcados) e **F5** (vencível na mesma estadia, sem refazer a campanha).
 - Revanche só no dojo e sem prêmio; nenhuma região nova na árvore (o Legado que sobra é da Fase 12). Duas perguntas: nomes dos créditos e a luva do John.
+
+## Aprovação do dono (2026-12-16)
+O dono aprovou F1–F10 como recomendado ("aprovo"). Luva do John mais velho: um par igual, também remendado (aprovado).
+Ainda em aberto: os nomes dos créditos (perguntar ao dono antes da 11b).
