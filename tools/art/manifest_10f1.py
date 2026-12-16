@@ -11,6 +11,7 @@ import os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 PATH = os.path.join(ROOT, "assets", "sprites", "manifest.json")
 META = os.path.join(ROOT, "tools", "art", "fase10f_dojo_sprites.json")
+META_ICONES = os.path.join(ROOT, "tools", "art", "fase10f_dojo_icones.json")  # icone do HUD e cartao da mudanca (make_arte_fase10f_dojo_icones.gd)
 COPY_KEYS = ("positions", "loop", "sort_y", "sort_y_offset", "layer", "z", "anim", "hit_frame", "facing", "frames_note", "tick_frames", "hands")
 GEN = " Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
 LOCATION_ID = "dojo"
@@ -49,6 +50,7 @@ def main():
     m = json.loads(raw)
     S, B, LY = m["sprites"], m["by_data_id"], m["layout"]
     meta = json.load(open(META, encoding="utf-8"))["sprites"]
+    meta.update(json.load(open(META_ICONES, encoding="utf-8"))["sprites"])
     reais = 0
     for sid, d in meta.items():
         if "from" in d:  # aparelho _dojo: mesmo tamanho/quadros/fps/pivo/anim da folha de origem
@@ -88,14 +90,15 @@ def main():
     for k in ("mural", "photo", "clipping", "black_cat_clipping", "james_poster", "league_poster"):
         pts.pop(k, None)
     B[LOCATION_ID] = {
-        "bg": "dojo_bg", "no_lamp": True, "scene": "dojo", "icon": "icon_location_gym", "suffix": SUFFIX,
+        "bg": "dojo_bg", "no_lamp": True, "scene": "dojo", "icon": "icon_location_dojo", "suffix": SUFFIX,
         "sprite_rule": "nome do sprite + _dojo (bag_l1_idle -> bag_l1_idle_dojo).",
         "fighter": t["fighter"], "metronome": {"pos": PONTOS["dojo_metronome_spot"], "note": "No chao, junto da parede de madeira."},
         "people_pos": t["people_pos"], "students_pos": t["students_pos"], "points": pts, "chain": t.get("chain", {}),
         "no_scenes": "Sem cena no dojo: a chegada e a vista por ~1,5 s e os 3 baloes do Osmar.",
         "move_icon": "icon_dojo_compass",
+        "move_card": {"normal": "ui_move_card_dojo", "ready": "ui_move_card_dojo_ready", "dim": "ui_move_card_dojo_dim"},
         "note": "Fase 10f1 (UI/UX): local 6, a sala de madeira em pe numa pagina em branco (fase10f_dojo_sprites.json). Sem parede de itens: o cenario e a pagina. "
-                "Falta arte: icone de 9 px do HUD (icon_location_dojo) e cartao da mudanca (ui_move_card_dojo); ate la o HUD usa o da academia.",
+                "Icone do HUD (icon_location_dojo) e cartao da mudanca (ui_move_card_dojo*): fase10f_dojo_icones.json.",
     }
     B[GEN_ID] = {"icon": "icon_dojo_compass", "people": [], "rings": ["dojo_compass_ring_%d" % (i + 1) for i in range(len(RODAS))],
                  "_nota": "Fase 10f1: O COMPASSO nao tem gente: o sprite dojo_compass_* e as rodas no chao (1, 5, 12 e 25 unidades) sao desenhados por ui/cenario_dojo.gd."}

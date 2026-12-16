@@ -48,6 +48,8 @@ func _no_dojo(nome: String, calendario: bool = false) -> Node:
 	var gs := _novo(nome, calendario)
 	_no_dono(gs)
 	gs.mudar()
+	gs._gatilhos_quadro.clear()  # a fala de chegada do Osmar para o relogio da volta por natureza; aqui medimos o relogio puro
+	gs._balao = {}
 	return gs
 
 
@@ -150,7 +152,7 @@ func _relogio_estados() -> void:
 	for nome in casos:
 		var antes: float = float(gs.dojo_estado.s)
 		casos[nome].call()
-		gs.tick(7.0)
+		_andar(gs, 7.0, true)
 		var depois: float = float(gs.dojo_estado.s)
 		if absf(depois - antes) > 1.0e-9:
 			quebrados.append("%s(+%.1f)" % [nome, depois - antes])
@@ -165,12 +167,13 @@ func _relogio_estados() -> void:
 		gs._gesto = {}
 		gs.sucessao = "none"
 	checar(quebrados.is_empty(), "relogio da volta parado em: luta, fim, cena, minigame, ronda, janela, fala, gesto, sucessao %s" % str(quebrados))
-	gs.tick(7.0)
+	_andar(gs, 7.0)
 	checar(absf(float(gs.dojo_estado.s) - 7.0) < 1.0e-6, "e anda quando tudo isso termina (s=%.2f)" % float(gs.dojo_estado.s))
 	# escolha de arte pendente
 	# um unico tick enorme (suspender o computador) enche a volta de uma vez
+	var antes_s := float(gs.dojo_estado.s)
 	gs.tick(3600.0)
-	checar_igual(float(gs.dojo_estado.s), 2400.0, "[RISCO] um tick de 3600 s (computador suspenso) leva a volta ao teto")
+	checar(float(gs.dojo_estado.s) - antes_s <= 1.0 + 1.0e-6, "[R1] um tick de 3600 s (computador suspenso) soma no maximo 1 s")
 	# a producao tambem usa delta cru (padrao do jogo), so informativo
 	_liberar(gs)
 
@@ -180,7 +183,7 @@ func _relogio_com_calendario_real() -> void:
 	checar(gs.calendario_ligado(), "calendario real ligado neste teste")
 	gs.dojo_estado = {"base": 50000, "s": 0.0}
 	var dia0: int = gs.dia_campanha()
-	gs.tick(10.0)
+	_andar(gs, 10.0)
 	checar(absf(float(gs.dojo_estado.s) - 10.0) < 1.0e-6, "calendario ligado + campanha completa: relogio anda (s=%.2f)" % float(gs.dojo_estado.s))
 	checar_igual(gs.dia_campanha(), dia0, "o dia da campanha nao anda no dojo")
 	checar(not gs.no_dia_da_luta(), "dojo nunca e dia de luta")
@@ -191,15 +194,15 @@ func _salvar_carregar_relogio() -> void:
 	var gs := _no_dojo("qa10f1_sl")
 	gs.fama = 30000
 	gs.dojo_estado = {"base": gs.legado_em_jogo(), "s": 0.0}
-	gs.tick(599.0)
+	_andar(gs, 599.0)
 	var s: Dictionary = gs.para_save()
 	checar(not bool(gs.dica_aposentar().show), "599 s: ainda sem aviso")
 	# salvar e carregar nao reinicia nem avanca
 	gs.aplicar_save(JSON.parse_string(JSON.stringify(s)))
 	checar(absf(float(gs.dojo_estado.s) - 599.0) < 1.0e-6, "salvar+carregar mantem s=599 (obtido %.4f)" % float(gs.dojo_estado.s))
-	gs.tick(1.5)
+	_andar(gs, 1.5)
 	checar(bool(gs.dica_aposentar().show) and bool(gs.volta_vitoria().hint), "aos 600 s aparecem aviso e destaque do APOSENTAR")
-	gs.tick(1800.0)
+	_andar(gs, 1800.0)
 	checar(bool(gs.volta_vitoria().done) and int(gs.volta_vitoria().rate_per_min) == 0, "aos 40 min VOLTA COMPLETA")
 	checar_igual(int(gs.volta_vitoria().pot_bonus), int(floor(float(gs.dojo_estado.base) * 0.75 + 1.0e-9)), "teto exato")
 	# gravar em disco de verdade e reabrir
@@ -223,7 +226,7 @@ func _legado_so_com_fim() -> void:
 	gs.fama = 30000
 	gs.dojo_estado = {"base": gs.legado_em_jogo(), "s": 600.0}
 	var legado0: int = int(gs.permanente.legacy_total)
-	gs.tick(100.0)
+	_andar(gs, 100.0)
 	gs.salvar()
 	checar_igual(int(gs.permanente.legacy_total), legado0, "voltar no dojo nao soma Legado sozinho (so no fim)")
 	var esperado: int = int(gs.previa_aposentar().total)
@@ -236,7 +239,7 @@ func _legado_so_com_fim() -> void:
 	checar_igual(int(gs.permanente.legacy_total), legado0 + esperado, "Legado nao dobrou")
 	# o relogio nao anda com o fim pendente
 	var s_antes: float = float(gs.dojo_estado.s)
-	gs.tick(50.0)
+	_andar(gs, 50.0)
 	checar_igual(float(gs.dojo_estado.s), s_antes, "com a tela de fim o relogio nao anda")
 	# recarregar com fim pendente: a linha da volta continua
 	var estado: Dictionary = JSON.parse_string(JSON.stringify(gs.para_save()))
@@ -476,3 +479,13 @@ func _save_ponto_certo_e_errado() -> void:
 	checar_igual(g3.reserva_mudanca(), 0.0, "reaberto no ponto errado: reserva 0")
 	_liberar(g3)
 	_liberar(gs)
+
+
+## Anda `seg` segundos em passos de 1 s (o dojo limita cada tick a 1 s).
+func _andar(gs: Node, seg: float, manter := false) -> void:
+	var resto := seg
+	while resto > 0.0:
+		if not manter:  # comentarios aleatorios do Osmar param o relogio por natureza; aqui medimos o relogio puro
+			gs._balao = {}
+		gs.tick(minf(1.0, resto))
+		resto -= 1.0

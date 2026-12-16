@@ -383,7 +383,7 @@ func _validar_fim(v: Variant) -> Dictionary:
 	var r = v.get("result", {})
 	var rs = v.get("reason", {})
 	var pl = v.get("player", {})
-	return {
+	var fim_ok := {
 		"kind": str(v.kind), "career_number": maxi(1, gs._inteiro_valido(v.get("career_number", 1), 1.0e9)),
 		"legacy_gained": gs._inteiro_valido(v.get("legacy_gained", 0), 1.0e15),
 		"legacy_notebook": gs._inteiro_valido(v.get("legacy_notebook", 0), 1.0e15),
@@ -399,6 +399,9 @@ func _validar_fim(v: Variant) -> Dictionary:
 			"play_seconds": gs._numero_valido(s.get("play_seconds", 0.0)), "art": _validar_arte_id(s.get("art", "")),
 			"location": str(s.get("location", ""))},
 	}
+	if int(gs._inteiro_valido(s.get("dojo_lap", 0), 1.0e15)) > 0:
+		fim_ok["summary"]["dojo_lap"] = gs._inteiro_valido(s.get("dojo_lap", 0), 1.0e15)  # 10f1: volta do dojo (opcional)
+	return fim_ok
 
 
 func _emitir_tudo(pedir_arte: bool = true) -> void:

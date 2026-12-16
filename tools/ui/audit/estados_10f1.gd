@@ -297,11 +297,11 @@ func _rasgo() -> void:
 	d._parar_rasgo()
 	au.gs._dojo.ao_critico_do_clique({"critico": false})
 	au._exigir(not d.rasgo_aberto(), au._estado, "clique normal não rasga o papel")
-	au.gs._dojo.ao_critico_do_clique({"critico": true, "auto": true})
+	au.gs._dojo.ao_critico_do_clique({"critico": true, "critico_real": true, "auto": true})
 	au._exigir(not d.rasgo_aberto(), au._estado, "auto-soco crítico não rasga o papel")
 	var vistos: Array = []
 	for i in 7:
-		au.gs._dojo.ao_critico_do_clique({"critico": true})
+		au.gs._dojo.ao_critico_do_clique({"critico": true, "critico_real": true})
 		au._exigir(d.rasgo_aberto(), au._estado, "o crítico %d rasga o papel" % (i + 1))
 		var r: Rect2 = d.retangulo_do_rasgo()
 		vistos.append(r.position)
@@ -313,7 +313,7 @@ func _rasgo() -> void:
 	au._exigir(vistos[0] == vistos[6], au._estado, "o rodízio dá a volta nos 6 pontos")
 	au._exigir(float(au.gs.rasgo_do_dojo().tear_s) <= 1.0, au._estado, "o rasgo fecha em até 1 s (%.2f)" % float(au.gs.rasgo_do_dojo().tear_s))
 	await au._esperar(0.2)
-	au.gs._dojo.ao_critico_do_clique({"critico": true})
+	au.gs._dojo.ao_critico_do_clique({"critico": true, "critico_real": true})
 	await au._esperar(0.12)  # quadro 2 (aberto)
 	au._exigir(d._rasgo.frame == 1, au._estado, "o quadro aberto do rasgo está na tela (quadro %d)" % d._rasgo.frame)
 	await au._ver("f10f1_rasgo")
@@ -337,8 +337,14 @@ func _sinal() -> void:
 	au._exigir(tip.length() <= 44, au._estado, "o hover do sinal tem até 44 letras (%d)" % tip.length())
 	var antes: int = au.gs.marcos_gravados().size() if au.gs.has_method("marcos_gravados") else 0
 	sala._hover_em(r.get_center())
-	au._dica_em(tip, Vector2(r.end.x + 8.0, r.position.y - 6.0))  # o mouse do verificador não está sobre nada: a dica fixa ao lado do sinal
 	await au._esperar(0.5)
+	var dica = au._dica_inst()
+	var linhas_reais := 0
+	if dica != null and dica._caixa != null:
+		for l in dica._caixa.find_children("*", "Label", true, false):
+			if l.visible and str(l.text) != "":
+				linhas_reais += 1
+	au._exigir(linhas_reais == 1, au._estado, "a dica real do sinal tem 1 linha na tela (%d)" % linhas_reais)
 	au._exigir(sala._dojo._sinal.frame == 1, au._estado, "o sinal acende no hover")
 	au._exigir(not au.gs.marco("dojo_sign_seen"), au._estado, "o hover não grava marco")
 	if au.gs.has_method("marcos_gravados"):

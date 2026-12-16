@@ -41,7 +41,7 @@ func rodar_testes() -> void:
 			print("  aparelho %s: rodado=%s critico=%s rasgos novos=%d" % [gs.foco, str(info.get("rodado")), str(info.get("critico")), ev.size() - antes])
 			if bool(info.get("rodado", false)):
 				achou_rodado = true
-				checar(ev.size() - antes == 1, "CHUTE RODADO (critico forcado, sorteio ignorado) rasga no dojo: comportamento atual")
+				checar(ev.size() - antes == (1 if bool(info.get("critico_real", false)) else 0), "CHUTE RODADO so rasga se o critico foi sorteado de verdade")
 	checar(achou_rodado, "encontrei um CHUTE RODADO para testar")
 	gs.aguardar_motivo()
 	gs.free()

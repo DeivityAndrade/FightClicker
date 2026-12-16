@@ -198,7 +198,7 @@ func _socar(auto: bool) -> Dictionary:
 	gs._ganhar(ganho)
 	gs._trunfo_depois(auto, sorteado, rodado)
 	var info := {"ganho": ganho, "critico": critico, "aparelho": aparelho_id,
-		"atributo": atributo, "texto_critico": texto, "auto": auto, "rodado": rodado}
+		"atributo": atributo, "texto_critico": texto, "auto": auto, "rodado": rodado, "critico_real": sorteado}
 	if auto:
 		gs.auto_socou.emit(ganho, critico, aparelho_id, atributo, texto)
 	else:

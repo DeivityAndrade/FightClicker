@@ -1356,6 +1356,8 @@ func no_dojo() -> bool: return _dojo.no_dojo()
 func dojo_existe() -> bool: return _dojo.existe()
 ## A volta da vitória para a tela: {show, seconds, pot_bonus, legacy_now, rate_per_min, share, hint, done, title, text, help, end_s, hint_s}.
 func volta_vitoria() -> Dictionary: return _dojo.volta_info()
+## A UI segura o relógio da volta enquanto um balão dela está aberto (true ao abrir, false ao fechar o último).
+func pausar_volta(pausar: bool) -> void: _dojo.pausar_volta(pausar)
 ## Pote que a volta soma agora (0 fora do dojo).
 func volta_do_dojo() -> int: return _dojo.volta()
 ## Config do rasgo do crítico e o próximo ponto: {frames, tear_s, spots, sprite, spot, index}; {} fora do dojo. O evento vem no sinal `dojo_rasgo`.

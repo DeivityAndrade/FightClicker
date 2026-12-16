@@ -322,6 +322,8 @@ func _ao_balao_do_templo(id_: String, _quem: String) -> void:
 		return
 	var ids: Array = (GameState.chegada_do_dojo() if GameState.local_id == "dojo" else GameState.chegada_do_templo()).get("first_lines", [])
 	var i := ids.find(id_)
+	if GameState.local_id == "dojo":
+		GameState.pausar_volta(i >= 0 and i + 1 < ids.size())  # 10f1: o relógio da volta espera até o último balão fechar
 	if i < 0 or i + 1 >= ids.size():
 		return
 	var proximo := str(ids[i + 1])

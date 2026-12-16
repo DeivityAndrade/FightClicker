@@ -277,7 +277,8 @@ func _teste_relogio() -> void:
 	var gs := _no_dojo("f10f1_relogio")
 	gs.fama = 40000
 	gs.dojo_estado = {"base": gs.legado_em_jogo(), "s": 0.0}
-	gs.tick(10.0)
+	for i in 10:
+		gs.tick(1.0)
 	checar(absf(float(gs.dojo_estado.s) - 10.0) < 1.0e-6, "o relogio anda com a sala ativa (10 s)")
 	gs.modal_aberto = true
 	gs.tick(10.0)
@@ -287,13 +288,22 @@ func _teste_relogio() -> void:
 	gs.tick(10.0)
 	checar(absf(float(gs.dojo_estado.s) - 10.0) < 1.0e-6, "fala aberta: o relogio nao anda")
 	gs._balao = {}
-	gs.tick(5.0)
+	for i in 5:
+		gs.tick(1.0)
 	checar(absf(float(gs.dojo_estado.s) - 15.0) < 1.0e-6, "fechou a fala: volta a andar")
 	gs.tick(0.0)
 	gs.tick(-3.0)
 	gs.tick(NAN)
 	checar(absf(float(gs.dojo_estado.s) - 15.0) < 1.0e-6, "delta invalido nao mexe no relogio")
 	gs.tick(1.0e7)
+	checar(absf(float(gs.dojo_estado.s) - 16.0) < 1.0e-6, "um quadro gigante soma no maximo 1 s")
+	gs._dojo.pausar_volta(true)
+	gs.tick(1.0)
+	checar(absf(float(gs.dojo_estado.s) - 16.0) < 1.0e-6, "balao da UI aberto (pausar_volta): o relogio nao anda")
+	gs._dojo.pausar_volta(false)
+	gs.dojo_estado["s"] = 2399.5
+	gs._balao = {}
+	gs.tick(1.0)
 	checar(float(gs.dojo_estado.s) == 2400.0, "o relogio para no fim (end_s)")
 	# fora do dojo nada anda e nada e criado
 	var g2 := _novo("f10f1_relogio2")

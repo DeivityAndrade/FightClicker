@@ -7,6 +7,7 @@ extends RefCounted
 ## Nada daqui aparece antes de vencer o dono do torneio (o MUDAR depende do requisito `secret_owner`).
 
 var gs: EstadoJogo  # o GameState (autoload)
+var _pausada := false  # a UI segura o relógio entre os balões 2 e 3 da 1ª chegada (ela os abre fora do `_balao`)
 var _rasgo_n := 0  # rodízio dos 6 pontos do rasgo (só tela: não vai para o save)
 
 
@@ -73,6 +74,7 @@ func ao_mudar_para(local: String) -> bool:
 	gs.dojo_estado = {}
 	gs.dojo_estado = {"base": gs.legado_em_jogo(), "s": 0.0}
 	_rasgo_n = 0
+	_pausada = false
 	return true
 
 
@@ -134,10 +136,16 @@ func segundos() -> float:
 	return float(gs.dojo_estado.get("s", 0.0)) if no_dojo() else 0.0
 
 
+## A UI segura o relógio da volta enquanto um balão dela está aberto (balões 2 e 3 da 1ª chegada). Zera ao carregar, mudar e nova campanha.
+func pausar_volta(p: bool) -> void:
+	_pausada = p
+
+
 ## Chamada pelo `tick` com o tempo de sala do quadro (`dt` já é 0 sem sala ativa). Fala/gesto/abertura na sala também param o relógio.
 func tick(dt: float) -> void:
-	if dt <= 0.0 or not no_dojo() or gs.dojo_estado.is_empty() or gs._treino._escondido():
+	if dt <= 0.0 or not no_dojo() or gs.dojo_estado.is_empty() or _pausada or gs._treino._escondido():
 		return
+	dt = minf(dt, 1.0)  # um quadro gigante não leva a volta ao teto
 	gs.dojo_estado["s"] = minf(float(_v().end_s), float(gs.dojo_estado.s) + dt)
 
 
@@ -223,7 +231,7 @@ func rasgo() -> Dictionary:
 ## Chamada por `_socar` depois do clique manual: crítico (ou rodado, que é crítico) no dojo emite `dojo_rasgo(info)` com o ponto da vez
 ## e avança o rodízio. Auto-soco, equipe e cliques normais nunca.
 func ao_critico_do_clique(info: Dictionary) -> void:
-	if bool(info.get("auto", false)) or not bool(info.get("critico", false)):
+	if bool(info.get("auto", false)) or not bool(info.get("critico_real", false)):  # o RODADO forçado não conta: só crítico sorteado
 		return
 	var r := rasgo()
 	if r.is_empty():
@@ -270,6 +278,7 @@ func corrigir_local_sem_dono() -> void:
 ## Chamada ao carregar, depois de fama, cinturão, escolinha e do local já validados.
 func validar_carreira(c: Dictionary) -> void:
 	gs.dojo_estado = {}
+	_pausada = false
 	if not no_dojo():
 		if c.has("dojo"):
 			gs._avisar("Estado do dojo fora do dojo: descartado.")
@@ -315,4 +324,5 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 ## Nova campanha: tudo isto é da campanha.
 func zerar() -> void:
 	gs.dojo_estado = {}
+	_pausada = false
 	_rasgo_n = 0

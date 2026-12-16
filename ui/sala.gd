@@ -1526,7 +1526,10 @@ func _hover_em(p: Vector2) -> void:
 	_zoom_clipvale(_clipvale != null and _clipvale.visible and _clipvale_rect.has_point(p) and cx == "")
 	_zoom_assinado(_assinado != null and _assinado.visible and _assinado_rect.has_point(p) and cx == "")
 	if tip != "":
-		Dica.pedir(tip)
+		if _dojo != null and _dojo.sinal_em(p) and cx == "":
+			Dica.pedir_larga(tip, 260.0)  # 10f1: o hover do sinal cabe numa linha só
+		else:
+			Dica.pedir(tip)
 	else:
 		Dica.limpar()
 
