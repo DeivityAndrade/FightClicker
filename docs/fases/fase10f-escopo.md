@@ -159,3 +159,6 @@ O jogo não foi rodado para este escopo. **O dono só joga no fim:** cada decis�
 - **F2:** o dono escolhe o conceito do dojo vendo os 3 mockups.
 - **F2 decidida pelo dono (2026-12-15):** conceito **A, "Página em branco"**. Próximo: amostra caprichada antes do cenário final.
 - **Amostra do dojo aprovada pelo dono (2026-12-15)** (fase10f_dojo_amostra.png): seguir para o cenário final sem redesenhar; só acabamento (R da escola, animação dos aparelhos e do compasso).
+
+## Decisões do dono sobre o design da 10f1 (2026-12-15)
+- **D1–D7 da 10f1 aprovadas** como recomendado: treino x32; MUDAR $1.000.000; volta da vitória com teto de 75%, meia-vida de 5 min e aviso aos 10 min; O COMPASSO com 4 reforços; aparelhos só visuais; relógio só com o jogo aberto; som do rasgo na fase 13.
