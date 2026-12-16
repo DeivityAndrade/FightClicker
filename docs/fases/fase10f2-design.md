@@ -406,3 +406,8 @@ $PY -I tools/sim/fase10f2_sim.py exportar                                       
   Nenhuma decisão muda (p90 ≤ máximo).
 - Save continua v13 (só os 4 ids novos em `permanent.skill_nodes`). Dados no bloco `skill_tree` do `data/dojo.json` (§2.3); casos em
   `tests/data/fase10f2_casos.json`. **5 decisões para o dono (D1–D5)**, todas com recomendação.
+
+## Aprovação do dono (2026-12-16)
+O dono aprovou D1–D5 como recomendado ("sim aprovo"): 4 nós (equipe, clique, treino fora da garagem, +1 dia de preparo);
+60k / 80k / 100k / 130k; PASSAR O POSTO calmo antes dos 10 min e em destaque depois, ícone do canto some; trocar os pontos 1, 2, 3 e 6
+do rasgo; teste no motor com o estado real do robô montado num save de teste.
