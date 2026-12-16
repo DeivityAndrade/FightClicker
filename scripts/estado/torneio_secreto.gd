@@ -328,6 +328,17 @@ func dojo_liberado() -> bool:
 	return gs.marco(MARCO_DONO)
 
 
+## 10f1: o dono do torneio foi vencido NESTA campanha (a escada passou do índice dele): o requisito `secret_owner` do MUDAR para o dojo.
+func dono_vencido_na_campanha() -> bool:
+	var a := _dono_dado()
+	if a.is_empty():
+		return false
+	for i in gs.lutas.adversarios.size():
+		if str(gs.lutas.adversarios[i].id) == str(a.id):
+			return gs.indice_escada > i
+	return false
+
+
 func _dono_dado() -> Dictionary:
 	for a in gs.lutas.adversarios:
 		if e_dono(a):

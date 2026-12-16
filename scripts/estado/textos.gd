@@ -350,6 +350,8 @@ func texto_divisao(aparelho_id: String) -> String:
 ## há >= `gym_retire_hint_seconds` (career.json) seguidos. `legacy` = o Legado que aposentar agora leva (mesmo cálculo da confirmação).
 ## Os segundos não vão para o save (reabrir o jogo zera a contagem).
 func dica_aposentar() -> Dictionary:
+	if gs._dojo.no_dojo():  # 10f1: no dojo a dica vem da volta da vitória (aos 10 min), não do calendário
+		return gs._dojo.dica_aposentar()
 	var legado = int(gs.previa_aposentar().total)
 	var dias = gs.dias_para_luta()
 	var limite = int(gs.lutas.calendario.get("retire_hint_days", 3))
@@ -377,7 +379,7 @@ func textos_fim(f: Dictionary = {}) -> Dictionary:
 		var belt: bool = int(f.summary.get("belts", 0)) > 0
 		return {"title": texto_ui("retire_title"), "who": "", "reason": "", "stat": "", "tip": "", "tip_tactic": "",
 			"support": texto_ui("retire_line_belt" if belt else "retire_line"), "tactic_name": "", "wait_green": "",
-			"tip_extra": _dica_extra(f)}
+			"tip_extra": _dica_extra(f), "dojo_lap_line": gs._dojo.linha_do_fim(f)}
 	var r: Dictionary = f.reason
 	var opp = gs.lutas.adversario(str(f.opponent))
 	var nome: String = opp.get("name", str(f.opponent))

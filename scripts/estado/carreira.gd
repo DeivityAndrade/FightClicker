@@ -78,7 +78,8 @@ func pode_aposentar() -> bool:
 func legado_em_jogo() -> int:
 	var c: Dictionary = gs.lutas.carreira
 	# P1d: + 15 por aula e + 25 por material da escolinha (valores do shop.json); o legacy_bonus entra depois, por cima
-	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0) + gs._reforcos.legado_da_escolinha()
+	# 10f1: + a volta da vitória do dojo (0 fora do dojo)
+	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0) + gs._reforcos.legado_da_escolinha() + gs._dojo.volta()
 
 
 ## Legado que a derrota daria agora.
@@ -111,6 +112,14 @@ func previa_aposentar() -> Dictionary:
 	return {"pote": pote, "base": base, "bonus": bonus, "total": total, "cinturao": gs.cinturao,
 		"notebook": total - (base + bonus), "zero": base + bonus == 0,
 		"honor": gs.honra_da_saida(gs.indice_escada, gs.cinturao), "wins": gs.indice_escada}
+
+
+## 10f1: o Legado que o APOSENTAR daria com um pote qualquer (a mesma conta de `previa_aposentar`; serve para tirar a volta do dojo).
+func total_do_pote(pote: int) -> int:
+	var c: Dictionary = gs.lutas.carreira
+	var base := int(floor(pote * c.retire_share + 1.0e-9))
+	var bonus := int(floor(pote * c.retire_belt_bonus_share + 1.0e-9)) if gs.cinturao else 0
+	return _com_bonus_legado(base + bonus)
 
 
 ## APOSENTAR (só entre lutas): soma o Legado e cria a tela de fim "saiu por cima". Devolve o `fim`.
@@ -152,6 +161,9 @@ func _encerrar_carreira(tipo: String, snap: Dictionary, motivo: Dictionary) -> v
 		"summary": {"wins": gs.indice_escada, "belts": (1 if gs.cinturao else 0) + (1 if gs._liga.cinturao_regional() else 0) + (1 if gs._nacional.cinturao_nacional() else 0) + (1 if gs._mundial.cinturao_mundial() else 0), "fame": gs.fama,
 			"money_earned": gs.dinheiro_ganho, "play_seconds": gs.tempo_jogo, "art": gs.arte_id, "location": gs.local_id},
 	}
+	var volta_dojo: int = gs._dojo.resumo_do_fim()  # 10f1: quanto a volta da vitória somou (só no dojo; a chave só existe com volta)
+	if volta_dojo > 0:
+		gs.fim.summary["dojo_lap"] = volta_dojo
 	gs._sucessao._registrar_na_lista_da_escola(tipo, snap, ganho, honra_ganha)
 	gs.salvar()
 	if honra_ganha > 0:
@@ -253,6 +265,7 @@ func _zerar_carreira() -> void:
 	gs.fight_day = gs._calendario._data_da_proxima_luta()  # Dia 1 + folga do primeiro adversário
 	gs.cinturao = false
 	gs.rival_spoke = {"before": false, "after": false, "before_nac": false, "after_nac": false}  # 8a1/8b1: o James volta a falar na campanha nova
+	gs._dojo.zerar()  # 10f1: a volta da vitória é da campanha
 	gs.patrocinio_estado = ""  # 8a2: o patrocínio é 1 por campanha
 	gs.patrocinio_mudou.emit("")
 	gs.tatica = gs.lutas.tatica_padrao

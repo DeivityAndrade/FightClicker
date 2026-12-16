@@ -65,6 +65,8 @@ func _texto_local(chave: String, local: String) -> String:
 ## 8b2: "national_belt" = cinturão nacional (o do complexo).
 func _requisito_cumprido(destino: Dictionary) -> bool:
 	var req := str(destino.move.get("requires", "belt"))
+	if req == "secret_owner":  # 10f1: o dono do torneio vencido nesta campanha (o do dojo)
+		return gs._secreto.dono_vencido_na_campanha()
 	if req == "world_belt":  # 9c1: cinturão mundial (o do templo)
 		return gs.cinturao_mundial()
 	if req == "national_belt":
@@ -112,6 +114,7 @@ func mudar() -> bool:
 	var chegou_elite: bool = gs._complexo.ao_mudar_para(gs.local_id)  # 8b2: marco e fala da chegada ao complexo (sem cena)
 	var abriu_mundial: bool = gs._mundial.ao_mudar_para(gs.local_id)  # 9b: marco da liga mundial (mesmo salvar da mudança)
 	var chegou_templo: bool = gs._templo.ao_mudar_para(gs.local_id)  # 9c1: marco e fala da chegada ao templo (sem cena)
+	var chegou_dojo: bool = gs._dojo.ao_mudar_para(gs.local_id)  # 10f1: marco, pote congelado da volta da vitória e fala da chegada ao dojo (sem cena)
 	gs._secreto.ao_mudar_para(gs.local_id)  # 10d1: o envelope aparece com o urso pela frente: marco `secret_invite_seen` (mesmo salvar); a fala sai pela vaga
 	if cena_id != "":
 		gs._escola._gravar_marco(str(gs.escola_cfg.gym_arrival.milestone), {}, false)
@@ -141,6 +144,9 @@ func mudar() -> bool:
 	if chegou_templo:
 		gs.permanente_mudou.emit()  # permanent.temple_reached mudou (a região TEMPLO da árvore é da 9c2)
 		gs.disparar_gatilho("temple_arrival")  # 9c1: a fala do Osmar (1ª vez da linhagem: única; depois: as que se revezam)
+	if chegou_dojo:
+		gs.permanente_mudou.emit()  # permanent.dojo_reached mudou
+		gs.disparar_gatilho("dojo_arrival")  # 10f1: a fala do Osmar (1ª vez da linhagem: cl_primeiro_dojo; depois: as voltas); os balões 2 e 3 vêm de chegada_do_dojo()
 	if abriu_nacional:
 		gs._nacional.fala_pendente = true  # 8b1: a fala do Osmar (uma vez) sai depois da fala da chegada ao centro
 	if abriu_mundial:

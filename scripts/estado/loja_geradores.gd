@@ -203,6 +203,7 @@ func _socar(auto: bool) -> Dictionary:
 		gs.auto_socou.emit(ganho, critico, aparelho_id, atributo, texto)
 	else:
 		gs.clicou.emit(ganho, critico, aparelho_id, atributo, texto)
+		gs._dojo.ao_critico_do_clique(info)  # 10f1: crítico do clique no dojo = rasgo no papel (só tela)
 		if rodado:
 			gs.trunfo_disparou.emit("rodado", aparelho_id)
 	return info

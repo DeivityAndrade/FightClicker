@@ -1,0 +1,41 @@
+{
+	"_doc": "Fase 10f1 (docs/fases/fase10f1-design.md). Dojo no fim da realidade (local 6, 'dojo'). Arquivo ausente = jogo da 10e2. Os campos name/short_name/description/ambience/move_description/effect_text sao CHAVES de ui_texts.json (resolvidas na carga; chave que nao existe vira o proprio texto). Valores do Designer.",
+	"location": "dojo",
+	"location_data": {
+		"id": "dojo", "training_mult": 32.0, "apparatus_suffix": "_dojo", "fight_arena": "",
+		"move": { "id": "move_dojo", "cost": 1000000, "currency": "money", "requires": "secret_owner" },
+		"name": "dojo_name", "short_name": "dojo_short_name", "ambience": "dojo_ambience", "move_button": "MUDAR",
+		"move_description": "dojo_move_description"
+	},
+	"generators": [
+		{
+			"id": "dojo_compass", "location": "dojo", "base_cost": 10000000000000, "growth": 1.25, "production": 5000000,
+			"draw_thresholds": [1, 5, 12, 25], "first_screen_until": 1,
+			"name": "dojo_compass_name", "short_name": "dojo_compass_short_name", "description": "dojo_compass_description",
+			"appears_as": "Compasso de desenhista gigante que anda na agulha e traça rodas de treino a lápis azul no chão"
+		}
+	],
+	"crew_upgrades": [
+		{ "id": "compass_up_1", "generator": "dojo_compass", "need": 1,  "cost": 25000000000000,  "mult": 2, "icon": "icon_crew_upgrade", "name": "compass_up_1_name", "description": "compass_up_1_description", "effect_text": "compass_up_effect" },
+		{ "id": "compass_up_2", "generator": "dojo_compass", "need": 3,  "cost": 75000000000000,  "mult": 2, "icon": "icon_crew_upgrade", "name": "compass_up_2_name", "description": "compass_up_2_description", "effect_text": "compass_up_effect" },
+		{ "id": "compass_up_3", "generator": "dojo_compass", "need": 6,  "cost": 200000000000000, "mult": 2, "icon": "icon_crew_upgrade", "name": "compass_up_3_name", "description": "compass_up_3_description", "effect_text": "compass_up_effect" },
+		{ "id": "compass_up_4", "generator": "dojo_compass", "need": 10, "cost": 600000000000000, "mult": 2, "icon": "icon_crew_upgrade", "name": "compass_up_4_name", "description": "compass_up_4_description", "effect_text": "compass_up_effect" }
+	],
+	"victory_lap": {
+		"cap_share": 0.75, "half_life_s": 300.0, "end_s": 2400.0, "hint_s": 600.0,
+		"title": "dojo_lap_title", "line": "dojo_lap_line", "hint": "dojo_lap_hint", "done": "dojo_lap_done",
+		"help": "dojo_lap_help", "end_line": "dojo_lap_end_line"
+	},
+	"crit_tear": {
+		"only_crit": true, "frames": 4, "tear_s": 0.8,
+		"spots": ["dojo_tear_spot_1", "dojo_tear_spot_2", "dojo_tear_spot_3", "dojo_tear_spot_4", "dojo_tear_spot_5", "dojo_tear_spot_6"],
+		"sprite": "fx_dojo_tear"
+	},
+	"sign": { "id": "dojo_sign", "spot": "dojo_sign_spot", "sprite": "dojo_sign", "hover": "dojo_sign_hover" },
+	"arrival": {
+		"milestone": "dojo_arrival", "permanent_flag": "dojo_reached", "trigger": "dojo_arrival",
+		"first": "cl_primeiro_dojo", "first_lines": ["cl_primeiro_dojo", "cl_primeiro_dojo_2", "cl_primeiro_dojo_3"],
+		"again_group": "dojo_volta", "max_seconds": 15, "view_hold_s": 1.5
+	},
+	"menu_view": { "requires": "dojo_reached", "sprite": "menu_dojo_view" }
+}
