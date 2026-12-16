@@ -52,7 +52,7 @@ Gatilhos novos em `triggers`: `dojo_arrival` (prioridade 6, adiável, `campaign_
 | `cl_primeiro_dojo` | minhas histórias / acabavam na porta daqui. | 1ª chegada da linhagem (fecha o Arco 5) |
 | `cl_primeiro_dojo_2` | daqui pra frente / eu também nunca vi. | idem |
 | `cl_primeiro_dojo_3` | vai. eu fico olhando / e segurando a porta. | idem |
-| `dojo_volta_1` | o papel ainda tá em branco. / bom sinal. | voltas (grupo `dojo_volta`, `repeat: rest`) |
+| `dojo_volta_1` | o papel segue em branco. / bom sinal. | voltas (grupo `dojo_volta`, `repeat: rest`) |
 | `dojo_volta_2` | pisa leve. a sala é de / madeira, o chão é folha. | idem |
 | `dojo_volta_3` | voltou. guardei o seu / lugar no desenho. | idem |
 
