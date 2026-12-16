@@ -153,3 +153,7 @@ O jogo não foi rodado para este escopo. **O dono só joga no fim:** cada decis�
 - O "começar mais à frente" já tem academia e centro (9c2). O próximo degrau precisa de regra nova de calendário: recomendo **só medir agora e
   decidir no Polimento (13)**.
 - 6 decisões para o dono (F1–F6), cada uma com a recomendação; as mais importantes são **F2** (cara do dojo), **F3** (para que serve ficar lá) e **F4** (o sinal).
+
+## Decisões do dono sobre o escopo da 10f (2026-12-15)
+- **F1, F3, F4, F5 e F6 aprovadas** como recomendado pelo Diretor.
+- **F2:** o dono escolhe o conceito do dojo vendo os 3 mockups.
