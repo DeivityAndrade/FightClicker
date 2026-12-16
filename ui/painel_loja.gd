@@ -30,6 +30,7 @@ const ABA_TREINO := "treino"
 const ABA_LOJA := "loja"
 const ALTURA_JANELA := 250.0  # altura útil da aba (a aba TREINO rola quando o aparelho da arte entra: 4 aparelhos + equipe)
 const PASSO_ROLAGEM := 24.0
+const PRIMEIRO_NA_TELA := ["dojo_compass"]  # 10f1: geradores de local novo: etiqueta NOVO e o cartão na 1ª tela enquanto têm 0 unidades
 
 var _gens: Dictionary = {}  # gerador -> item
 var _ups: Dictionary = {}  # aparelho -> item
@@ -474,6 +475,11 @@ func _montar_gerador(g: Dictionary, y: float) -> Dictionary:
 	var prod := _esq(UiTema.rotulo(c, "", UiTema.COL_TREINO, 26, 11))
 	var parte := _botao_compra(c, str(GameState.dados.ui.get("buy_generator", "CHAMAR")).to_upper(), 28)
 	var item := {"cartao": c, "qtd": qtd, "prod": prod, "pode": false, "tween": null}
+	if str(g.id) in PRIMEIRO_NA_TELA:  # 10f1: a etiqueta NOVO enquanto o gerador do local novo tem 0 unidades
+		var texto_novo := UiTema.txt("shop_new_tag", "NOVO")
+		var etiqueta := UiTema.rotulo(c, texto_novo, UiTema.Y1, 64, 1, 50, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiTema.alinhar_motivo(etiqueta, "right", "etiqueta NOVO: colada à direita do cartão, ao lado do nome do gerador")
+		item["novo"] = etiqueta
 	item.merge(parte)
 	var id: String = g.id
 	parte.botao.pressed.connect(func() -> void: _comprar_gerador(id))
@@ -974,6 +980,8 @@ func atualizar() -> void:
 		if UiTema.largura(item.prod.text) > item.cartao.size.x - 10.0 - item.prod.position.x:
 			item.prod.text = "+%s/S" % taxa  # número grande (Comissão): sem o "CADA" para não colar na borda
 		_preco(item, GameState.custo_gerador(g.id), GameState.pode_comprar_gerador(g.id) and not bloqueado)
+		if item.has("novo"):
+			item["novo"].visible = GameState.quantidade_gerador(g.id) <= 0
 	_atualizar_reforcos(bloqueado)
 	_atualizar_aula(bloqueado)
 	var existe_arte := false
@@ -1139,13 +1147,15 @@ func _rolar_a(valor: float) -> void:
 ## 9c1: no templo, enquanto o gerador novo (SUBIDORES) tem 0 unidades, a aba EQUIPE abre rolada até o cartão dele (1 vez por chegada ou
 ## troca de aba; o jogador pode rolar depois). Depois da 1ª unidade volta ao comportamento normal. Não muda a ordem nem os números.
 func _rolar_aos_subidores() -> void:
-	var deve := GameState.no_templo() and _aba == ABA_TREINO and _gens.has("temple_climbers") and GameState.quantidade_gerador("temple_climbers") <= 0
+	# 10f1: o mesmo vale para O COMPASSO no dojo (1ª tela da aba EQUIPE com o cartão novo, sem rolar).
+	var alvo := "temple_climbers" if GameState.no_templo() else ("dojo_compass" if GameState.no_dojo() else "")
+	var deve := alvo != "" and _aba == ABA_TREINO and _gens.has(alvo) and GameState.quantidade_gerador(alvo) <= 0
 	if not deve:
 		_subidores_rolado = false
 		return
 	if _subidores_rolado:
 		return
-	var cartao: Control = _gens["temple_climbers"].cartao
+	var cartao: Control = _gens[alvo].cartao
 	if not cartao.visible or _rolagem_max <= 0.0:
 		return  # ainda sem altura (1º quadro): tenta de novo no próximo atualizar()
 	_subidores_rolado = true

@@ -313,6 +313,14 @@ func _rodape(f: Dictionary, y: float, cinturao: bool, dica_extra: String, region
 			UiTema.rotulo(painel, UiTema.txt("retire_confirm_bonus", "INCLUI +{n} POR SAIR COM O CINTURÃO", {"n": bonus}),
 				UiTema.Y1, 152, yy)
 			yy += 11.0
+	var linha_dojo := str(GameState.textos_fim(f).get("dojo_lap_line", ""))  # 10f1: "VOLTA DA VITÓRIA: +n" (só quem passou o posto no dojo)
+	if linha_dojo != "":
+		linha_dojo = UiTema.txt("dojo_lap_end_line", linha_dojo, {"n": NumberFormat.fmt(float(f.summary.get("dojo_lap", 0)))})  # o número pela formatação do jogo
+	if linha_dojo != "":
+		var l_dojo := UiTema.rotulo(painel, linha_dojo.to_upper(), UiTema.CREAM, 152, yy)
+		l_dojo.name = "VoltaDaVitoria"
+		UiTema.alinhar_motivo(l_dojo, "left", "linha da conta do Legado, alinhada com as outras linhas do rodapé")
+		yy += 11.0
 	if dica_extra != "":
 		UiTema.rotulo(painel, dica_extra.to_upper(), UiTema.Y1, 152, yy)
 		yy += 11.0

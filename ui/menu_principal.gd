@@ -144,6 +144,16 @@ func _ler_templo() -> bool:
 	return p is Dictionary and bool(p.get("temple_reached", false))
 
 
+## 10f1: o jogador já chegou ao dojo (permanent.dojo_reached): o menu usa a vista do dojo (a página em branco com a sala de madeira).
+func _ler_dojo() -> bool:
+	if dados_teste.has("dojo"):
+		return bool(dados_teste.dojo)
+	if not dados_teste.is_empty():
+		return false
+	var p = _gs().get("permanente")
+	return p is Dictionary and bool(p.get("dojo_reached", false)) and not UiTema.sprite("menu_parede_dojo").is_empty()
+
+
 ## Camadas da parede já filtradas, na ordem do parede.json: [{id, file, pos, size}].
 func _ler_camadas() -> Array:
 	var todas: Array = []
@@ -208,8 +218,9 @@ func _montar_parede() -> void:
 	parede.size = TELA
 	UiTema.ignorar(parede, "cenário: parede de cartazes em camadas coladas de propósito (a tira CAMPEÕES cobre o cartaz da Liga)")
 	add_child(parede)
-	var templo := _ler_templo()
-	_imagem(parede, "menu_parede_templo" if templo else "menu_parede", Vector2.ZERO)
+	var dojo := _ler_dojo()  # 10f1: a vista do dojo vale mais que a do templo
+	var templo := _ler_templo() or dojo
+	_imagem(parede, "menu_parede_dojo" if dojo else ("menu_parede_templo" if templo else "menu_parede"), Vector2.ZERO)
 	for c in ([] if templo else _ler_camadas()):  # 9c1: a vista aberta do templo não combina com os cartazes colados
 		var arq := str(c.file)
 		var t := TextureRect.new()

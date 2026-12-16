@@ -243,7 +243,7 @@ func _chegada() -> void:
 	au._exigir(au.gs.cena_sala == "", au._estado, "a chegada ao templo não toca cena")
 	au._exigir(au.gs.marco("temple_arrival"), au._estado, "o marco temple_arrival foi gravado")
 	au._exigir(au.gs.dinheiro >= 399999.0 and au.gs.dinheiro <= 400001.0, au._estado, "pagou $500.000 (sobra %s)" % str(au.gs.dinheiro))
-	au._exigir(au._botao_mudar() == null, au._estado, "depois da chegada o cartão da mudança some")
+	au._exigir(au._botao_mudar() == null or str(au.gs.mudanca().get("location", "")) == "dojo", au._estado, "depois da chegada o cartão da mudança some (10f1: com o dono vencido o do templo é o do dojo)")
 	_conferir_templo("f9c1_chegada")
 	# a vista: a interface fica escondida por ~1,5 s e volta num fade
 	var hud: Control = au._cena.get_node("Hud")

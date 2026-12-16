@@ -45,6 +45,8 @@ signal osmar_convite
 signal capuz_clicado
 ## 9c1: o templo abriu (1ª tela da chegada): a Garagem esconde o HUD por ~1,5 s para a vista aparecer inteira.
 signal vista_do_templo
+## 10f1: o dojo abriu (1ª tela da chegada): a Garagem esconde o HUD por ~1,5 s, como no templo.
+signal vista_do_dojo
 
 var sfx: Sfx
 var _area := area()  # 6d2: a sala ocupa a tela (manifest.room_rect = 0,18,640,312)
@@ -62,6 +64,7 @@ var _seta: Seta
 var _lampada: AnimSprite
 var _bg: Sprite2D  # garage_bg ou gym_bg (Fase 5)
 var _cenario: CenarioTemplo  # 9c1: o templo em camadas por hora (no lugar do _bg)
+var _dojo: CenarioDojo  # 10f1: o que o dojo tem de próprio (COMPASSO, sinal, rasgo do crítico); o fundo é o _bg com o dojo_bg
 var _gente_serra: Dictionary = {}  # 9c1: reforço (climb_up_N) -> {sprite, sombra, visivel}
 var _bg_nome := ""
 var _tubos: Array[AnimSprite] = []  # tubos da academia (a luz da garagem é a lâmpada)
@@ -269,6 +272,8 @@ func _montar() -> void:
 	_cenario = CenarioTemplo.new()  # 9c1: só aparece no templo; o resto da sala (aparelhos, gente, Osmar) é o mesmo
 	_mundo.add_child(_cenario)
 	_cenario.ativar(false)
+	_dojo = CenarioDojo.new()  # 10f1: só aparece no dojo
+	_mundo.add_child(_dojo)
 	# Metrônomo na prateleira do fundo: depois do fundo e antes das pessoas (nada passa na frente dele).
 	_metronomo = _novo_anim("metronome_l1", "", -60)
 	_metronomo.position = UiTema.pos("metronome_l1")
@@ -512,6 +517,8 @@ func _aplicar_local() -> void:
 	if templo != _cenario.visible:
 		_cenario.ativar(templo)
 	_bg.visible = not templo
+	if _dojo != null:
+		_dojo.ativar(GameState.no_dojo())  # 10f1: COMPASSO, sinal e rasgo só no dojo
 	var tubos := str(info.get("light", "lamp")) == "gym_tube"
 	_lampada.visible = not tubos and not bool(info.get("no_lamp", false))  # 8a2: no centro o fundo já tem os painéis de LED (sem lâmpada)
 	for t in _tubos:
@@ -580,6 +587,8 @@ func _montar_gente_serra() -> void:
 
 
 func _atualizar_pessoas(animar: bool) -> void:
+	if _dojo != null:
+		_dojo.atualizar(animar)  # 10f1: o COMPASSO e as rodas (1, 5, 12, 25) seguem as unidades
 	for rid in _gente_serra:
 		var dg: Dictionary = _gente_serra[rid]
 		var deve := GameState.no_templo() and str(rid) in GameState.reforcos_comprados
@@ -911,6 +920,10 @@ func _aplicar_metronomo() -> void:
 func _pos_metronomo() -> Vector2:
 	if GameState.local_id == "temple":
 		return METRONOMO_TEMPLO
+	if GameState.local_id == "dojo":
+		var p: Array = UiTema.manifest().get("layout", {}).get("dojo_metronome_spot", [])
+		if p.size() == 2:
+			return Vector2(float(p[0]), float(p[1]))
 	return UiTema.pos("metronome_l1")
 
 
@@ -1415,8 +1428,8 @@ func _ao_carreira() -> void:
 
 ## Luz da sala: lâmpada da garagem (crítico: balança; de vez em quando pisca) ou tubo da direita da academia (falha).
 func _piscar_luz(forte: bool) -> void:
-	if GameState.local_id == "center" or GameState.local_id == "elite" or GameState.local_id == "temple":
-		return  # 9c1: o templo tem os lampiões do cenário. 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita); 8b2: o complexo também não
+	if GameState.local_id == "center" or GameState.local_id == "elite" or GameState.local_id == "temple" or GameState.local_id == "dojo":
+		return  # 10f1: o dojo é a página em branco (sem lâmpada). 9c1: o templo tem os lampiões do cenário. 8a2: o centro não tem lâmpada nem tubo (a falha do LED é opcional e não foi feita); 8b2: o complexo também não
 	if GameState.local_id != "gym" or _tubos.is_empty():
 		if not _lampada.esta_tocando():
 			_lampada.tocar([1, 0, 1, 0] if forte else [2, 0], 10.0 if forte else 12.0)
@@ -1448,6 +1461,10 @@ func _ao_local(local: String) -> void:
 	if antes == "elite" and local == "temple" and GameState.cena_sala == "":  # 9c1: o templo também não tem cena: corte seco, a vista e o letreiro
 		vista_do_templo.emit()
 		_festa_academia("move_arrived_temple", "900 DEGRAUS. BEM-VINDO!")
+		return
+	if antes == "temple" and local == "dojo" and GameState.cena_sala == "":  # 10f1: o dojo também não tem cena: corte seco, a vista e o letreiro
+		vista_do_dojo.emit()
+		_festa_academia("move_arrived_dojo", "O CHÃO É PAPEL. PISE LEVE.")
 		return
 	if antes != "gym" and local == "gym" and GameState.cena_sala == "":  # 6c1: a cena da 1ª chegada já é a festa da academia
 		_chegada_pendente = true
@@ -1494,9 +1511,13 @@ func _hover_em(p: Vector2) -> void:
 	elif _mentor2_visivel and _cam_escala == 1 and _area_mentor2().has_point(p):
 		tip = UiTema.txt("disc_mentor2_hint", "{nome}: já passou o posto.", {"nome": _mentor2_nome})
 		sobre_mentor2 = true
+	elif _dojo != null and _dojo.sinal_em(p):
+		tip = _dojo.texto_sinal()  # 10f1: o sinal do último desafio (1 linha, sem clique, nunca muda)
 	elif _texto_parede(p) != "":
 		tip = _texto_parede(p)
 	_ancorar_dica_mentor2(sobre_mentor2)
+	if _dojo != null:
+		_dojo.sinal_hover(_dojo.sinal_em(p) and cx == "")
 	_capuz_hover(_capuz_dica(p) != "")
 	_quadro_hover(_quadro_rect.size != Vector2.ZERO and _quadro_rect.has_point(p) and cx == "")
 	_zoom_recorte(_recorte != null and _recorte.visible and _recorte_rect.has_point(p) and cx == "")
@@ -1523,6 +1544,8 @@ func _ancorar_dica_mentor2(sobre: bool) -> void:
 
 
 func _sair_hover() -> void:
+	if _dojo != null:
+		_dojo.sinal_hover(false)
 	_quadro_hover(false)
 	_capuz_hover(false)
 	_zoom_recorte(false)
@@ -2575,7 +2598,7 @@ func _atualizar_recortes_beco() -> void:
 
 ## 9c1: o templo não tem parede nem mural: os itens de parede (mural, foto, recortes, cartazes) moram no pop-up do quadro de avisos.
 func _parede_oculta() -> bool:
-	return "wall_objects" in _cena_oculta or GameState.local_id == "temple"
+	return "wall_objects" in _cena_oculta or GameState.local_id == "temple" or GameState.local_id == "dojo"  # 10f1: o dojo é a página: sem parede de itens
 
 
 ## 9c1: o quadro de avisos de madeira (ponto, tamanho e área de clique vêm do manifest: temple_notice_board).
