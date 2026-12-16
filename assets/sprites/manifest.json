@@ -1283,34 +1283,34 @@
 			241
 		],
 		"dojo_tear_spot_1": [
-			196,
-			44,
+			136,
+			20,
 			0
 		],
 		"dojo_tear_spot_2": [
-			176,
-			90,
-			0
-		],
-		"dojo_tear_spot_3": [
-			150,
-			36,
-			0
-		],
-		"dojo_tear_spot_4": [
 			430,
 			36,
 			0
 		],
-		"dojo_tear_spot_5": [
+		"dojo_tear_spot_3": [
+			40,
+			40,
+			0
+		],
+		"dojo_tear_spot_4": [
 			410,
 			100,
 			1
 		],
-		"dojo_tear_spot_6": [
+		"dojo_tear_spot_5": [
+			100,
 			110,
-			90,
 			1
+		],
+		"dojo_tear_spot_6": [
+			251,
+			0,
+			0
 		],
 		"dojo_compass_ring_1": [
 			410,
@@ -3513,7 +3513,8 @@
 					"black_cat": "ui_map_region_label_black_cat",
 					"elite": "ui_map_region_label_elite",
 					"lineage": "ui_map_region_label_lineage",
-					"temple": "ui_map_region_label_temple"
+					"temple": "ui_map_region_label_temple",
+					"dojo": "ui_map_region_label_dojo"
 				},
 				"height": 13,
 				"icon": "icon_region_<região>_9",
@@ -3539,7 +3540,8 @@
 				"black_cat": "icon_region_black_cat",
 				"elite": "icon_region_elite",
 				"lineage": "icon_region_lineage",
-				"temple": "icon_region_temple"
+				"temple": "icon_region_temple",
+				"dojo": "icon_region_dojo"
 			},
 			"card": {
 				"panel": "ui_map_card",
@@ -3714,7 +3716,8 @@
 				"black_cat": "map_tile_black_cat_region",
 				"elite": "map_tile_elite_region",
 				"lineage": "map_tile_lineage_region",
-				"temple": "map_tile_temple_region"
+				"temple": "map_tile_temple_region",
+				"dojo": "map_tile_dojo_region"
 			},
 			"elite_node_icons": {
 				"elt_catraca": "skill_elt_catraca",
@@ -259896,6 +259899,68 @@
 			],
 			"frames": 1,
 			"note": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página (dá para pagar: página mais clara, linhas azuis). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_region_dojo": {
+			"file": "res://assets/sprites/dojo/icon_region_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 10f2: icone 16x16 da regiao DOJO (a folha quadriculada com o compasso). Gerador: tools/art/make_arte_fase10f2_regiao.gd (+ manifest_10f2.py). Fase 10f2.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_region_dojo_9": {
+			"file": "res://assets/sprites/ui/icon_region_dojo_9.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10f2: regiao DOJO 9x9 para a plaquinha do mapa. Gerador: tools/art/make_arte_fase10f2_regiao.gd (+ manifest_10f2.py). Fase 10f2.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_map_region_label_dojo": {
+			"file": "res://assets/sprites/ui/map/ui_map_region_label_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				13
+			],
+			"frames": 1,
+			"nine_slice": {
+				"left": 4,
+				"top": 1,
+				"right": 1,
+				"bottom": 1
+			},
+			"note": "Fase 10f2: plaquinha da regiao DOJO (9-slice 16x13). Gerador: tools/art/make_arte_fase10f2_regiao.gd (+ manifest_10f2.py). Fase 10f2.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"map_tile_dojo_region": {
+			"file": "res://assets/sprites/ui/map/map_tile_dojo_region.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Fase 10f2: ladrilho 32x32 da regiao DOJO (papel quadriculado a noite). Gerador: tools/art/make_arte_fase10f2_regiao.gd (+ manifest_10f2.py). Fase 10f2.",
 			"pivot": [
 				0,
 				0
