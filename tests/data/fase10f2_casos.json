@@ -1,0 +1,1257 @@
+{
+ "_doc": "Fase 10f2 (docs/fases/fase10f2-design.md). Gerado por tools/sim/fase10f2_sim.py exportar a partir de data/dojo.json -> skill_tree (ou do PADRAO_ARVORE do simulador, igual ao design §2).",
+ "region": {
+  "id": "dojo",
+  "name": "DOJO",
+  "lock": "dojo",
+  "icon": "region_dojo"
+ },
+ "nodes": [
+  {
+   "id": "doj_margin",
+   "kind": "small",
+   "root": true,
+   "lock": "dojo",
+   "neighbors": [
+    "tpl_bell",
+    "doj_pencil",
+    "doj_ring"
+   ],
+   "cost": 60000,
+   "effect": {
+    "type": "passive_bonus",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "doj_pencil",
+   "kind": "small",
+   "root": false,
+   "lock": "dojo",
+   "neighbors": [
+    "doj_margin",
+    "doj_day"
+   ],
+   "cost": 80000,
+   "effect": {
+    "type": "click_bonus",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "doj_ring",
+   "kind": "milestone",
+   "root": false,
+   "lock": "dojo",
+   "neighbors": [
+    "doj_margin",
+    "doj_day"
+   ],
+   "cost": 100000,
+   "effect": {
+    "type": "gym_training_bonus",
+    "value": 0.5
+   }
+  },
+  {
+   "id": "doj_day",
+   "kind": "milestone",
+   "root": false,
+   "lock": "dojo",
+   "neighbors": [
+    "doj_pencil",
+    "doj_ring"
+   ],
+   "cost": 130000,
+   "effect": {
+    "type": "prep_days_bonus",
+    "value": 1
+   }
+  }
+ ],
+ "total_cost": 370000,
+ "new_neighbor_of_old_node": {
+  "tpl_bell": "doj_margin"
+ },
+ "bonus_examples": [
+  {
+   "bought": [],
+   "before": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   },
+   "after": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   }
+  },
+  {
+   "bought": [
+    "doj_margin"
+   ],
+   "before": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   },
+   "after": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.7,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   }
+  },
+  {
+   "bought": [
+    "doj_margin",
+    "doj_pencil"
+   ],
+   "before": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   },
+   "after": {
+    "click_bonus": 4.75,
+    "passive_bonus": 3.7,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   }
+  },
+  {
+   "bought": [
+    "doj_margin",
+    "doj_ring"
+   ],
+   "before": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   },
+   "after": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.7,
+    "gym_training_bonus": 2.5,
+    "prep_days_bonus": 2
+   }
+  },
+  {
+   "bought": [
+    "doj_margin",
+    "doj_pencil",
+    "doj_ring",
+    "doj_day"
+   ],
+   "before": {
+    "click_bonus": 4.25,
+    "passive_bonus": 3.2,
+    "gym_training_bonus": 2.0,
+    "prep_days_bonus": 2
+   },
+   "after": {
+    "click_bonus": 4.75,
+    "passive_bonus": 3.7,
+    "gym_training_bonus": 2.5,
+    "prep_days_bonus": 3
+   }
+  }
+ ],
+ "mult_local_dojo": [
+  {
+   "gym_training_bonus": 2.0,
+   "mult": 96.0
+  },
+  {
+   "gym_training_bonus": 2.5,
+   "mult": 112.0
+  }
+ ],
+ "tear_spots": [
+  {
+   "spot": "dojo_tear_spot_1",
+   "value": [
+    136,
+    20,
+    0
+   ],
+   "line_rect": [
+    150,
+    34,
+    62,
+    92
+   ]
+  },
+  {
+   "spot": "dojo_tear_spot_2",
+   "value": [
+    430,
+    36,
+    0
+   ],
+   "line_rect": [
+    444,
+    50,
+    62,
+    92
+   ]
+  },
+  {
+   "spot": "dojo_tear_spot_3",
+   "value": [
+    40,
+    40,
+    0
+   ],
+   "line_rect": [
+    54,
+    54,
+    62,
+    92
+   ]
+  },
+  {
+   "spot": "dojo_tear_spot_4",
+   "value": [
+    410,
+    100,
+    1
+   ],
+   "line_rect": [
+    455,
+    114,
+    62,
+    92
+   ]
+  },
+  {
+   "spot": "dojo_tear_spot_5",
+   "value": [
+    100,
+    110,
+    1
+   ],
+   "line_rect": [
+    145,
+    124,
+    62,
+    92
+   ]
+  },
+  {
+   "spot": "dojo_tear_spot_6",
+   "value": [
+    480,
+    40,
+    0
+   ],
+   "line_rect": [
+    494,
+    54,
+    62,
+    92
+   ]
+  }
+ ],
+ "tear_forbidden": {
+  "r_box_with_margin": [
+   214,
+   110,
+   48,
+   48
+  ],
+  "target": [
+   273,
+   150,
+   98,
+   142
+  ]
+ },
+ "main_button": [
+  {
+   "location": "dojo",
+   "s": 0,
+   "mode": "retire",
+   "highlight": false,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 1,
+   "mode": "retire",
+   "highlight": false,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 299.9,
+   "mode": "retire",
+   "highlight": false,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 599.9,
+   "mode": "retire",
+   "highlight": false,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 600,
+   "mode": "retire",
+   "highlight": true,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 1200,
+   "mode": "retire",
+   "highlight": true,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 2399.9,
+   "mode": "retire",
+   "highlight": true,
+   "done": false
+  },
+  {
+   "location": "dojo",
+   "s": 2400,
+   "mode": "retire",
+   "highlight": true,
+   "done": true
+  },
+  {
+   "location": "dojo",
+   "s": 5000,
+   "mode": "retire",
+   "highlight": true,
+   "done": true
+  },
+  {
+   "location": "temple",
+   "s": 0,
+   "mode": "fight",
+   "highlight": false,
+   "done": false
+  }
+ ],
+ "engine_reference": {
+  "_doc": "Mediana do simulador na chegada ao dojo, estadias SEM nos da regiao DOJO (n_doj 0). Tolerancia do teste: 2x para cima e para baixo.",
+  "combos": {
+   "bjj@1": {
+    "stays": 70,
+    "total_per_s_med": 513798254096.7342,
+    "total_per_s_p10": 287481332703.58276,
+    "total_per_s_p90": 522812258554.5716,
+    "passive_per_s_med": 95908572433.76836,
+    "click_med": 87060350346.45122,
+    "first_compass_s_med": 18.644289867397376,
+    "first_compass_s_p90": 23.09413029076197,
+    "click_over_passive_med": 0.9077431572300019,
+    "click_over_passive_min": 0.9074339329845004
+   },
+   "bjj@2": {
+    "stays": 102,
+    "total_per_s_med": 496040682938.9146,
+    "total_per_s_p10": 391986171862.648,
+    "total_per_s_p90": 496040682938.9146,
+    "passive_per_s_med": 92599868259.69025,
+    "click_med": 84050169724.83841,
+    "first_compass_s_med": 5.513749908503482,
+    "first_compass_s_p90": 13.582203328784887,
+    "click_over_passive_med": 0.9076705108167674,
+    "click_over_passive_min": 0.9074339329845004
+   },
+   "boxing@1": {
+    "stays": 86,
+    "total_per_s_med": 420773958605.2147,
+    "total_per_s_p10": 230095832679.61343,
+    "total_per_s_p90": 443471931303.92065,
+    "passive_per_s_med": 39752619497.3952,
+    "click_med": 79379445647.4624,
+    "first_compass_s_med": 9.751094261185575,
+    "first_compass_s_p90": 22.556073442956414,
+    "click_over_passive_med": 1.9968356779267047,
+    "click_over_passive_min": 1.99623436661834
+   },
+   "boxing@2": {
+    "stays": 71,
+    "total_per_s_med": 428179795741.71655,
+    "total_per_s_p10": 302529666049.5169,
+    "total_per_s_p90": 443471931303.92065,
+    "passive_per_s_med": 40449319135.94881,
+    "click_med": 80777182626.20161,
+    "first_compass_s_med": 21.62726895152595,
+    "first_compass_s_p90": 22.84147023663236,
+    "click_over_passive_med": 1.9969914233443038,
+    "click_over_passive_min": 1.99623436661834
+   },
+   "muay_thai@1": {
+    "stays": 74,
+    "total_per_s_med": 621989457829.9032,
+    "total_per_s_p10": 304665414477.44434,
+    "total_per_s_p90": 642937478962.8198,
+    "passive_per_s_med": 40529811274.44481,
+    "click_med": 121137426365.72049,
+    "first_compass_s_med": 10.387211509229116,
+    "first_compass_s_p90": 22.25889424548871,
+    "click_over_passive_med": 2.9888345618779737,
+    "click_over_passive_min": 2.9876551704865553
+   },
+   "muay_thai@2": {
+    "stays": 81,
+    "total_per_s_med": 631852350015.1849,
+    "total_per_s_p10": 431076961493.9376,
+    "total_per_s_p90": 642937478962.8198,
+    "passive_per_s_med": 41172659856.345604,
+    "click_med": 123058268783.09154,
+    "first_compass_s_med": 13.675552556461259,
+    "first_compass_s_p90": 19.31613398877066,
+    "click_over_passive_med": 2.9888345618779737,
+    "click_over_passive_min": 2.9883614683632675
+   }
+  }
+ },
+ "engine_states": {
+  "_doc": "Estado REAL do robo (fase10f2_sim.py sonda) logo depois do MUDAR para o dojo, na 1a campanha que vence o dono do torneio, 1 jogador por combinacao. O teste no motor monta o save com isto, confere 'check' (montagem: tolerancia 1e-6) e compara 'expected' com o motor (tolerancia 2x para cima e para baixo). Ver design §4.",
+  "tolerance": 2.0,
+  "cps": 4,
+  "combos": {
+   "boxing@1": {
+    "seed": 0,
+    "state": {
+     "campaign": 12,
+     "art": "boxing",
+     "art_apparatus": "speed_bag",
+     "attributes": [
+      21275481811555.95,
+      23934912011711.992,
+      14295221208164.627
+     ],
+     "training": 5311840023231.783,
+     "money_after_move": 6250837.479858398,
+     "generators": {
+      "neighbor_kid": 55,
+      "retired_uncle": 48,
+      "gym_sparring": 33,
+      "center_students": 37,
+      "elite_staff": 32,
+      "temple_climbers": 18,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "jump_rope",
+      "punching_bag",
+      "speed_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 4,
+      "treadmill": 7,
+      "speed_bag": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 90,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "box_bell",
+      "box_counter",
+      "box_footwork",
+      "box_tempo",
+      "box_wraps",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_schedule",
+      "elt_catraca",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "style_boxing"
+     ],
+     "hall_full": true,
+     "portraits_counted": 4,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.08,
+      "hall_crew": 1.1,
+      "click_bonus": 3.5,
+      "passive_bonus": 2.2,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 1.0,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 199427596228.3623,
+      "passive_per_s": 18842852103.782406,
+      "click": 37621821692.62081,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 23.50808045341858,
+      "click_over_passive": 1.9966097215754735
+     }
+    }
+   },
+   "boxing@2": {
+    "seed": 2,
+    "state": {
+     "campaign": 12,
+     "art": "boxing",
+     "art_apparatus": "speed_bag",
+     "attributes": [
+      23404664379928.07,
+      26330263401857.508,
+      14626285159696.611
+     ],
+     "training": 10467287933284.984,
+     "money_after_move": 6252837.479858398,
+     "generators": {
+      "neighbor_kid": 55,
+      "retired_uncle": 48,
+      "gym_sparring": 33,
+      "center_students": 37,
+      "elite_staff": 32,
+      "temple_climbers": 18,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "jump_rope",
+      "punching_bag",
+      "speed_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 5,
+      "treadmill": 6,
+      "speed_bag": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 90,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "box_bell",
+      "box_counter",
+      "box_footwork",
+      "box_tempo",
+      "box_wraps",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_metro_8",
+      "ctr_schedule",
+      "elt_catraca",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "lin_raizes",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "style_boxing"
+     ],
+     "hall_full": true,
+     "portraits_counted": 4,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.08,
+      "hall_crew": 1.1,
+      "click_bonus": 3.5,
+      "passive_bonus": 2.2,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 1.0,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 199427596228.3623,
+      "passive_per_s": 18842852103.782406,
+      "click": 37621821692.62081,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 0.0,
+      "click_over_passive": 1.9966097215754735
+     }
+    }
+   },
+   "bjj@1": {
+    "seed": 1,
+    "state": {
+     "campaign": 16,
+     "art": "bjj",
+     "art_apparatus": "grappling_dummy",
+     "attributes": [
+      16117639014533.61,
+      9749859761757.29,
+      38682341443261.836
+     ],
+     "training": 87247570140.8837,
+     "money_after_move": 6250837.479858398,
+     "generators": {
+      "neighbor_kid": 55,
+      "retired_uncle": 48,
+      "gym_sparring": 32,
+      "center_students": 37,
+      "elite_staff": 31,
+      "temple_climbers": 19,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "grappling_dummy",
+      "jump_rope",
+      "punching_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 6,
+      "treadmill": 5,
+      "grappling_dummy": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 89,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "bjj_breath",
+      "bjj_guard",
+      "bjj_knot",
+      "bjj_mount",
+      "bjj_patience",
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_metro_8",
+      "ctr_schedule",
+      "elt_catraca",
+      "elt_laudo",
+      "elt_vestiario",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "lin_raizes",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "style_bjj"
+     ],
+     "hall_full": true,
+     "portraits_counted": 4,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.08,
+      "hall_crew": 1.1,
+      "click_bonus": 3.75,
+      "passive_bonus": 2.95,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 1.0,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 287481332703.58276,
+      "passive_per_s": 53664316058.81089,
+      "click": 48711878467.660805,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 34.48137775289915,
+      "click_over_passive": 0.9077145120842928
+     }
+    }
+   },
+   "bjj@2": {
+    "seed": 0,
+    "state": {
+     "campaign": 10,
+     "art": "bjj",
+     "art_apparatus": "grappling_dummy",
+     "attributes": [
+      13544017410053.213,
+      8208753848241.39,
+      44726945481717.734
+     ],
+     "training": 1511871190599.5356,
+     "money_after_move": 6252837.479858398,
+     "generators": {
+      "neighbor_kid": 56,
+      "retired_uncle": 49,
+      "gym_sparring": 33,
+      "center_students": 37,
+      "elite_staff": 32,
+      "temple_climbers": 19,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "grappling_dummy",
+      "jump_rope",
+      "punching_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 6,
+      "treadmill": 5,
+      "grappling_dummy": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 89,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "bjj_breath",
+      "bjj_guard",
+      "bjj_knot",
+      "bjj_mount",
+      "bjj_patience",
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_metro_8",
+      "ctr_schedule",
+      "elt_catraca",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "lin_raizes",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "style_bjj"
+     ],
+     "hall_full": true,
+     "portraits_counted": 5,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.1,
+      "hall_crew": 1.1,
+      "click_bonus": 3.25,
+      "passive_bonus": 2.45,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 1.0,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 256215591411.8592,
+      "passive_per_s": 47821067473.55518,
+      "click": 43415525820.48,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 33.12885356674506,
+      "click_over_passive": 0.9078744602363503
+     }
+    }
+   },
+   "muay_thai@1": {
+    "seed": 0,
+    "state": {
+     "campaign": 10,
+     "art": "muay_thai",
+     "art_apparatus": "kick_bag",
+     "attributes": [
+      28109337595529.33,
+      19704990848961.043,
+      19397709261775.63
+     ],
+     "training": 1604308056852.865,
+     "money_after_move": 6252837.479858398,
+     "generators": {
+      "neighbor_kid": 57,
+      "retired_uncle": 49,
+      "gym_sparring": 34,
+      "center_students": 38,
+      "elite_staff": 33,
+      "temple_climbers": 19,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "jump_rope",
+      "kick_bag",
+      "punching_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 5,
+      "treadmill": 6,
+      "kick_bag": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 89,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_schedule",
+      "elt_catraca",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "lin_raizes",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "mt_oil",
+      "mt_rope",
+      "mt_shin",
+      "mt_spin",
+      "style_muay_thai"
+     ],
+     "hall_full": true,
+     "portraits_counted": 4,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.08,
+      "hall_crew": 1.1,
+      "click_bonus": 3.5,
+      "passive_bonus": 2.2,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 0.75,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 304665414477.44434,
+      "passive_per_s": 19855496156.774403,
+      "click": 59335399650.13957,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 27.557089003841305,
+      "click_over_passive": 2.9883614683632675
+     }
+    }
+   },
+   "muay_thai@2": {
+    "seed": 2,
+    "state": {
+     "campaign": 12,
+     "art": "muay_thai",
+     "art_apparatus": "kick_bag",
+     "attributes": [
+      30209104620005.867,
+      21153475416047.887,
+      14616883296226.328
+     ],
+     "training": 245678324082.766,
+     "money_after_move": 6250837.479858398,
+     "generators": {
+      "neighbor_kid": 57,
+      "retired_uncle": 49,
+      "gym_sparring": 34,
+      "center_students": 38,
+      "elite_staff": 33,
+      "temple_climbers": 19,
+      "dojo_compass": 0
+     },
+     "paid_generators": {
+      "gen_paid_1": 25
+     },
+     "apparatus_owned": [
+      "jump_rope",
+      "kick_bag",
+      "punching_bag",
+      "treadmill"
+     ],
+     "apparatus_levels": {
+      "punching_bag": 5,
+      "jump_rope": 4,
+      "treadmill": 6,
+      "kick_bag": 7
+     },
+     "crew_upgrades": [
+      "climb_up_1",
+      "climb_up_2",
+      "climb_up_3",
+      "crew_up_neighbor",
+      "crew_up_students",
+      "crew_up_students_2",
+      "crew_up_uncle",
+      "staff_up_1",
+      "staff_up_2",
+      "staff_up_3",
+      "staff_up_4",
+      "staff_up_5"
+     ],
+     "megaphone": 1,
+     "whistle": false,
+     "school_lessons": 90,
+     "school_material": 18,
+     "metronome_level": 8,
+     "glove_level": 4,
+     "crew_click": 1,
+     "skill_nodes": [
+      "body_crew",
+      "body_crew_2",
+      "body_heavy_hands",
+      "body_jab",
+      "body_muscle_memory",
+      "body_second_wind",
+      "camp_bank",
+      "camp_diary",
+      "camp_extra_day",
+      "camp_poster",
+      "camp_sponsor",
+      "career_agent",
+      "career_crowd",
+      "career_good_loser",
+      "career_purse",
+      "career_purse_2",
+      "career_scouting",
+      "cat_lantern",
+      "cat_rooftop",
+      "cat_thanks",
+      "cat_watch",
+      "ctr_door",
+      "ctr_floor",
+      "ctr_metro_6",
+      "ctr_metro_7",
+      "ctr_metro_8",
+      "ctr_schedule",
+      "elt_catraca",
+      "gar_crew_start",
+      "gar_metro",
+      "gar_mutirao",
+      "gar_radio",
+      "gar_rope",
+      "gar_shoes",
+      "gar_tape",
+      "gym_fan",
+      "gym_league",
+      "gym_membership",
+      "gym_mirror",
+      "gym_partner",
+      "gym_sparring_crew",
+      "lin_cruzado",
+      "lin_escola",
+      "lin_mentor",
+      "lin_raizes",
+      "link_mat",
+      "link_mirror",
+      "link_ring",
+      "link_shout",
+      "mt_oil",
+      "mt_rope",
+      "mt_shin",
+      "mt_spin",
+      "style_muay_thai"
+     ],
+     "hall_full": true,
+     "portraits_counted": 4,
+     "check": {
+      "mult_local": 64.0,
+      "hall_mult": 1.08,
+      "hall_crew": 1.1,
+      "click_bonus": 3.5,
+      "passive_bonus": 2.2,
+      "gym_training_bonus": 1.0,
+      "crew_click_bonus": 0.5,
+      "art_rule_bonus": 0.75,
+      "media_crit": 1.2
+     },
+     "expected": {
+      "total_per_s_4cps": 304665414477.44434,
+      "passive_per_s": 19855496156.774403,
+      "click": 59335399650.13957,
+      "first_compass_cost": 10000000000000.0,
+      "first_compass_s": 32.016504704505564,
+      "click_over_passive": 2.9883614683632675
+     }
+    }
+   }
+  }
+ }
+}

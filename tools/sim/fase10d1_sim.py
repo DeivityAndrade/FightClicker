@@ -580,7 +580,7 @@ def sec_ritmo():
         if cps == 4:
             tempos[(a, k)] = med(tt) if tt else None
         print("| %s | %d/s | %d | %.1f | %s; %s; %s; %d | %s | %d de %d (%s) | %d | %s | %s |" % (
-            NOME[(a, k)], cps, len(chg), med(chg) if chg else 0, med(dk) if dk else "-", pct(dk, 90) if dk else "-", max(dk) if dk else "-",
+            NOME[(a, k)], cps, len(chg), med(chg) if chg else 0, med(dk) if dk else "-", pct(dk, .9) if dk else "-", max(dk) if dk else "-",
             nunca, "%.0f%%" % (100 * med(p1)) if p1 else "-", wins, lutas, "%.0f%%" % (100 * wins / lutas) if lutas else "-", pas,
             mm(med(tt)) if tt else "-", "%.1f" % (med(dtl) / 60) if dtl else "-"), flush=True)
     vv = [x for x in tempos.values() if x]
@@ -598,8 +598,8 @@ def sec_ritmo():
         cr = [c["clique"] / c["renda"] for c in st if c["renda"] > 0]
         sem = sum(1 for recs, camp in res for c in camp if c.get("sem_dinheiro"))
         print("| %s | %d/s | %d (+%d sem dinheiro) | %s; %s | %s; %s | %s | %.0f%%; %.0f%% |" % (
-            NOME[(a, k)], cps, len(st), sem, mm(med(g1)) if g1 else "-", mm(pct(g1, 90)) if g1 else "-", mm(pct(gp, 90)) if gp else "-",
-            mm(max(gp)) if gp else "-", mm(pct(g10, 90)) if g10 else "-", 100 * min(cr) if cr else 0, 100 * med(cr) if cr else 0), flush=True)
+            NOME[(a, k)], cps, len(st), sem, mm(med(g1)) if g1 else "-", mm(pct(g1, .9)) if g1 else "-", mm(pct(gp, .9)) if gp else "-",
+            mm(max(gp)) if gp else "-", mm(pct(g10, .9)) if g10 else "-", 100 * min(cr) if cr else 0, 100 * med(cr) if cr else 0), flush=True)
     with open(os.path.join(AQUI, "fase10d1_vetores.json"), "w", encoding="utf-8") as fh:
         json.dump(vets, fh, indent=1)
     print("- vetores gravados em tools/sim/fase10d1_vetores.json")
@@ -798,7 +798,7 @@ def sec_honesta():
                 pior = (d, "%s %s x%.2f %s: previa %.1f%%, real %.1f%%" % (
                     NOME[(tk[0], tk[1])], tk[3] or "-", tk[2][0] / V["%s|%d" % (tk[0], tk[1])][0], t, 100 * p, 100 * r))
     print("\n## Previa (200) x real (%d), %d pontos (6 combinacoes x %d fatores x 3 taticas x sem/LENCOL)" % (nh, len(difs), len(fats)))
-    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, 90), pior[0], pior[1]))
+    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, .9), pior[0], pior[1]))
 
 
 # =================================================================== teto

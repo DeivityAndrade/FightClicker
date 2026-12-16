@@ -147,7 +147,7 @@ def _por_jogador(info):
 def _fmt(v, tot, nunca):
     if not v:
         return "- (nunca %d)" % nunca
-    return "%s; %s; %s (nunca %d)" % (_n(med(v)), _n(pct(v, 90)), _n(max(v)), nunca)
+    return "%s; %s; %s (nunca %d)" % (_n(med(v)), _n(pct(v, .9)), _n(max(v)), nunca)
 
 
 def _n(x):
@@ -353,7 +353,7 @@ def sec_projecao():
                 kt = uteis[j]
                 iv.append(len([x for x in jj["templos"] if x <= kt]))
                 cv.append(kt - jj["k0"] + 1)
-            cels.append("%s; %s; %d" % (_n(med(iv)), _n(pct(iv, 90)), nn) + " / " + "%s; %s" % (_n(med(cv)), _n(pct(cv, 90))))
+            cels.append("%s; %s; %d" % (_n(med(iv)), _n(pct(iv, .9)), nn) + " / " + "%s; %s" % (_n(med(cv)), _n(pct(cv, .9))))
         print(("| %s | %s | %s | %s | %s; %s |" % (NOME[(a, k)], *cels, _n(med(gaps)) if gaps else "-", _n(max(gaps)) if gaps else "-"))
               .replace("99", "nunca"))
 

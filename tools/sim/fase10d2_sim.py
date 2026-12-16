@@ -353,7 +353,7 @@ def sec_ritmo():
             tempos[(a, k)] = med(tt) if tt else None
         print("| %s | %d/s | %d | %.1f | %s; %s | %s; %s; %s; %d | %s; %s | %s; %s | %d de %d (%s) | %d | %s | %s | %s; %s |" % (
             NOME[(a, k)], cps, len(chg), med(chg) if chg else 0, med(dku) if dku else "-", max(dku) if dku else "-",
-            med(dk) if dk else "-", pct(dk, 90) if dk else "-", max(dk) if dk else "-", nunca,
+            med(dk) if dk else "-", pct(dk, .9) if dk else "-", max(dk) if dk else "-", nunca,
             med(vis) if vis else "-", max(vis) if vis else "-",
             "%.0f%%" % (100 * med(p1)) if p1 else "-", "%.0f%%" % (100 * pct(p1, 25)) if p1 else "-",
             wins, lutas, "%.0f%%" % (100 * wins / lutas) if lutas else "-", pas,
@@ -370,7 +370,7 @@ def sec_ritmo():
         st = [c for recs, camp in res for c in camp if "t0" in c]
         gp = [c["gap"] for c in st]
         cr = [c["clique"] / c["renda"] for c in st if c["renda"] > 0]
-        print("| %s | %d/s | %d | %s; %s | %.0f%%; %.0f%% |" % (NOME[(a, k)], cps, len(st), mm(pct(gp, 90)) if gp else "-",
+        print("| %s | %d/s | %d | %s; %s | %.0f%%; %.0f%% |" % (NOME[(a, k)], cps, len(st), mm(pct(gp, .9)) if gp else "-",
               mm(max(gp)) if gp else "-", 100 * min(cr) if cr else 0, 100 * med(cr) if cr else 0), flush=True)
     with open(os.path.join(AQUI, "fase10d2_vetores.json"), "w", encoding="utf-8") as fh:
         json.dump(vets, fh, indent=1)
@@ -542,7 +542,7 @@ def sec_honesta():
                 pior = (d, "%s %s x%.2f %s: previa %.1f%%, real %.1f%%" % (NOME[(tk[0], tk[1])], tk[3] or "-",
                         tk[2][0] / V["%s|%d" % (tk[0], tk[1])][0], t, 100 * p, 100 * r))
     print("\n## Previa (200) x real (%d), %d pontos" % (nh, len(difs)))
-    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, 90), pior[0], pior[1]))
+    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, .9), pior[0], pior[1]))
 
 
 # =================================================================== exportar (so depois dos numeros fecharem)

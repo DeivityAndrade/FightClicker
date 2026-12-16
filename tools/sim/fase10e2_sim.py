@@ -453,7 +453,7 @@ def _cel(v, nn):
     v2 = v + [99] * nn
     if not v2:
         return "-"
-    return ("%s; %s" % (m10._n(med(v2)), m10._n(pct(v2, 90)))).replace("99", "nunca") + (" (nunca %d)" % nn if nn else "")
+    return ("%s; %s" % (m10._n(med(v2)), m10._n(pct(v2, .9)))).replace("99", "nunca") + (" (nunca %d)" % nn if nn else "")
 
 
 def sec_ritmo():
@@ -516,7 +516,7 @@ def sec_ritmo():
         cr = [c["clique"] / c["renda"] for c in st if c.get("renda", 0) > 0]
         du = [c["dur"] / 60 for c in st if "dur" in c]
         print("| %s | %d | %s; %s | %.0f%%; %.0f%% | %s; %s |" % (
-            NOME[(a, k)], len(st), mm(pct(gp, 90)) if gp else "-", mm(max(gp)) if gp else "-", 100 * min(cr) if cr else 0,
+            NOME[(a, k)], len(st), mm(pct(gp, .9)) if gp else "-", mm(max(gp)) if gp else "-", 100 * min(cr) if cr else 0,
             100 * med(cr) if cr else 0, m10._n(med(du)) if du else "-", m10._n(max(du)) if du else "-"), flush=True)
     # tempo ate a 1a vitoria sobre o dono (criterio 6: diferenca entre combinacoes)
     print("\n## Tempo de jogo ate a 1a vitoria sobre o dono (min, mediana por combinacao; so quem venceu)")
@@ -756,7 +756,7 @@ def sec_honesta():
                 pior = (d, "%s x%.2f %s: previa %.1f%%, real %.1f%%" % (NOME[(tk[0], tk[1])], tk[2][0] / V["%s|%d" % (tk[0], tk[1])][0],
                                                                          t, 100 * p, 100 * r))
     print("\n## Previa (200) x real (%d), %d pontos" % (nh, len(difs)))
-    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, 90), pior[0], pior[1]))
+    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, .9), pior[0], pior[1]))
 
 
 # =================================================================== exportar
