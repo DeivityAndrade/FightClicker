@@ -348,7 +348,7 @@ def sec_ritmo():
         cr = [c["clique"] / c["renda"] for c in st if c.get("renda", 0) > 0]
         du = [c["dur"] / 60 for c in st if "dur" in c]
         print("| %s | %d | %s; %s | %.0f%%; %.0f%% | %s; %s |" % (
-            NOME[(a, k)], len(st), mm(pct(gp, 90)) if gp else "-", mm(max(gp)) if gp else "-", 100 * min(cr) if cr else 0,
+            NOME[(a, k)], len(st), mm(pct(gp, .9)) if gp else "-", mm(max(gp)) if gp else "-", 100 * min(cr) if cr else 0,
             100 * med(cr) if cr else 0, m10._n(med(du)) if du else "-", m10._n(max(du)) if du else "-"), flush=True)
 
 
@@ -376,7 +376,7 @@ def sec_projecao():
                 kt = uteis[j]
                 iv.append(len([x for x in jj["templos"] if x <= kt]))
                 cv.append(kt - jj["k0"] + 1)
-            cels.append(("%s; %s; %d / %s; %s" % (m10._n(med(iv)), m10._n(pct(iv, 90)), nn, m10._n(med(cv)), m10._n(pct(cv, 90))))
+            cels.append(("%s; %s; %d / %s; %s" % (m10._n(med(iv)), m10._n(pct(iv, .9)), nn, m10._n(med(cv)), m10._n(pct(cv, .9))))
                         .replace("99", "nunca"))
         print("| %s | %s | %s |" % (NOME[(a, k)], *cels))
 
@@ -601,7 +601,7 @@ def sec_honesta():
                 pior = (d, "%s %s x%.2f %s: previa %.1f%%, real %.1f%%" % (NOME[(tk[0], tk[1])], tk[3] or "-",
                         tk[2][0] / V["%s|%d" % (tk[0], tk[1])][0], t, 100 * p, 100 * r))
     print("\n## Previa (200) x real (%d), %d pontos" % (nh, len(difs)))
-    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, 90), pior[0], pior[1]))
+    print("- media %.1f pontos; p90 %.1f; pior %.1f (%s). Meta: <= 5" % (sum(difs) / len(difs), pct(difs, .9), pior[0], pior[1]))
 
 
 # =================================================================== exportar (so depois dos numeros fecharem)

@@ -24,7 +24,7 @@ const NIVEIS_NEBLINA := [40.0, 48.0, 56.0, 64.0]  # distância -> nível 0..3; a
 const KIND_SUFIXO := {"small": "s", "milestone": "b", "link": "l"}
 const RAIO_POR_KIND := {"small": 12.0, "milestone": 19.0, "link": 14.0}
 const METADE_ALTURA := {"small": 12.0, "milestone": 19.0, "link": 12.0}
-const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite", "lineage", "temple"]  # 9a2: lineage (a região LINHAGEM); 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
+const ORDEM_REGIOES := ["garage", "gym", "boxing", "bjj", "muay_thai", "campaign", "center", "black_cat", "elite", "lineage", "temple", "dojo"]  # 10f2: dojo (a região DOJO); 9a2: lineage (a região LINHAGEM); 7b1: muay_thai; 8a2: center (a região CENTRO); Ronda: black_cat (GATO PRETO); 8b2: elite (a região ELITE)
 const CENTRO := ["body", "career", "style"]
 
 var sfx: Sfx
@@ -243,6 +243,7 @@ func _pintar_fundo() -> void:
 	_tiles["elite"] = _imagem("map_tile_elite_region")  # 8b2: mármore cinza com veios (a região ELITE)
 	_tiles["lineage"] = _imagem("map_tile_lineage_region")  # 9a2: terra escura com raízes (a região LINHAGEM)
 	_tiles["temple"] = _imagem("map_tile_temple_region")  # 9c2: lajes de pedra da serra (a região TEMPLO)
+	_tiles["dojo"] = _imagem("map_tile_dojo_region")  # 10f2: papel quadriculado à noite (a região DOJO)
 	var aberta := {}
 	for r in _info.regions:
 		aberta[str(r.id)] = bool(r.open)

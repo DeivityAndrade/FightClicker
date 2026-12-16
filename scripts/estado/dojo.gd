@@ -54,6 +54,19 @@ func absorver() -> void:
 		gs.dados.reforcos.append(r)
 
 
+## 10f2: a região DOJO e os 4 nós trazem CHAVES do ui_texts.json (o temple.json traz o texto direto); troca pelo texto, em cima da árvore já lida.
+## Chamada em `inicializar` depois de `lutas` carregado (vale mesmo com o dojo desligado).
+func resolver_textos_da_arvore() -> void:
+	for r in gs.lutas.regioes:
+		if str(r.id) == "dojo":
+			r["name"] = gs.texto_ui(str(r.name), str(r.name))
+	for n in gs.lutas.arvore:
+		if str(n.region) == "dojo":
+			n["name"] = gs.texto_ui(str(n.name), str(n.name))
+			n["description"] = gs.texto_ui(str(n.description), str(n.description))
+			n["effect_text"] = gs.texto_ui(str(n.effect_text), str(n.effect_text))
+
+
 func existe() -> bool:
 	return gs.dojo.ativo
 
@@ -191,6 +204,17 @@ func volta_info() -> Dictionary:
 		"share": (float(pote) / float(teto)) if teto > 0 else 0.0, "hint": dica, "done": feito,
 		"title": gs.texto_ui(str(v.title), "VOLTA DA VITÓRIA"), "text": texto, "help": gs.texto_ui(str(v.help), ""),
 		"end_s": float(v.end_s), "hint_s": float(v.hint_s)}
+
+
+## 10f2: o que o botão grande da faixa de baixo faz: {mode "fight" | "retire", highlight, done}. Fora do dojo é o LUTAR! de sempre; no dojo é
+## PASSAR O POSTO (destaque a partir de `hint_s`, igual ao aviso da volta; `done` = volta completa). Habilitar (janela aberta etc.) é da tela.
+func acao_principal() -> Dictionary:
+	if not no_dojo():
+		return {"mode": "fight", "highlight": false, "done": false}
+	if gs.dojo_estado.is_empty():
+		return {"mode": "retire", "highlight": false, "done": false}
+	var s := float(gs.dojo_estado.s)
+	return {"mode": "retire", "highlight": s >= float(_v().hint_s), "done": s >= float(_v().end_s)}
 
 
 ## Dica do APOSENTAR no dojo (`dica_aposentar`): com `s >= hint_s` mostra o destaque. {} fora do dojo.

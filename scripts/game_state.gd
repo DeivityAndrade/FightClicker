@@ -436,6 +436,7 @@ func inicializar(pasta_save: String, caminho_config: String,
 	lutas = dados_lutas if dados_lutas != null else FightData.carregar()
 	motor = Luta.new(lutas)
 	_secreto.resolver_textos()  # 10d1: os ids de texto do urso viram o texto pronto
+	_dojo.resolver_textos_da_arvore()  # 10f2: nome e texto da região DOJO e dos 4 nós (chaves do ui_texts.json)
 	golpes = MovesData.carregar()
 	minigames = MinigamesData.carregar()
 	_rng_treino.randomize()
@@ -1366,6 +1367,8 @@ func rasgo_do_dojo() -> Dictionary: return _dojo.rasgo()
 func sinal_do_dojo() -> Dictionary: return _dojo.sinal()
 ## Dados da chegada ao dojo: {first_lines, first_line, again_group, max_seconds, trigger, view_hold_s, first}.
 func chegada_do_dojo() -> Dictionary: return _dojo.chegada_info()
+## 10f2: o botão grande da faixa de baixo: {mode "fight" | "retire", highlight, done}. No dojo é PASSAR O POSTO (destaque aos 10 min).
+func acao_principal() -> Dictionary: return _dojo.acao_principal()
 ## Sprite da vista do menu depois da 1ª chegada ao dojo ("" antes).
 func vista_menu_dojo() -> String: return _dojo.vista_do_menu()
 ## O dono do torneio foi vencido nesta campanha? (requisito `secret_owner` da mudança para o dojo.)

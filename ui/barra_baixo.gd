@@ -36,6 +36,10 @@ var _lutar: Button
 var _lutar_texto: Label
 var _posto_icone: TextureRect
 var _aposentar: Button
+var _posto: Button  # 10f2: no dojo o LUTAR! vira este botão grande (PASSAR O POSTO), no mesmo lugar e tamanho
+var _posto_texto: Label
+var _no_dojo := false
+var _posto_destaque := false
 var _dica_ativa := false
 var _janela_aberta := false
 var _t := 0.0
@@ -83,6 +87,7 @@ func _ready() -> void:
 	_posicionar_dica()
 	_montar_lutar()
 	_montar_aposentar()
+	_montar_posto_grande()
 
 	GameState.clicou.connect(func(_g: float, _c: bool, _a: String, _b: String, _t2: String) -> void: _dica_ativa = false)
 	GameState.salvo.connect(_ao_salvo)
@@ -213,6 +218,52 @@ func _montar_aposentar() -> void:
 	_aposentar.mouse_exited.connect(func() -> void: Dica.limpar())
 
 
+## 10f2: PASSAR O POSTO grande, o lugar do LUTAR! no dojo (lá não há luta). Abre a mesma confirmação do ícone: nunca passa num clique só.
+## Calmo (estilo neutro) antes dos 10 min; em destaque (o "pronto" do LUTAR!, respirando) depois. A regra vem de GameState.acao_principal().
+func _montar_posto_grande() -> void:
+	_posto = UiTema.botao(self, LUTAR, "c_btn_normal")
+	_posto_texto = UiTema.botao_conteudo(_posto, UiTema.txt("retire_button", "PASSAR O POSTO"), UiTema.CREAM, 1)
+	_posto.pressed.connect(func() -> void: aposentar_pedido.emit())
+	_posto.mouse_entered.connect(func() -> void: Dica.pedir(_texto_posto(), _posto))
+	_posto.mouse_exited.connect(func() -> void: Dica.limpar())
+	_posto.visible = false
+
+
+## Troca LUTAR! <-> PASSAR O POSTO conforme a ação principal do lugar e pinta o estado (neutro, destaque, desabilitado).
+func _atualizar_acao_principal() -> void:
+	var acao: Dictionary = GameState.acao_principal()
+	_no_dojo = str(acao.get("mode", "fight")) == "retire"
+	var destaque := _no_dojo and bool(acao.get("highlight", false))
+	_lutar.visible = not _no_dojo
+	_posto.visible = _no_dojo
+	_aposentar.visible = not _no_dojo and not _so_sala  # uma ação, um botão
+	if not _no_dojo:
+		return
+	var pode := GameState.pode_aposentar() and not _janela_aberta
+	_posto.disabled = not pode
+	if destaque != _posto_destaque or not _posto.has_meta("estilo_ok"):
+		_posto_destaque = destaque
+		_posto.set_meta("estilo_ok", true)
+		if destaque:
+			_posto.add_theme_stylebox_override("normal", UiTema.estilo("c_lutar_normal"))
+			_posto.add_theme_stylebox_override("hover", UiTema.estilo("c_lutar_hover"))
+			_posto.add_theme_stylebox_override("pressed", UiTema.estilo("c_lutar_pressed"))
+			_posto.add_theme_stylebox_override("disabled", UiTema.estilo("c_lutar_disabled"))
+		else:
+			UiTema.aplicar_estilo_botao(_posto, "c_btn_normal")
+	if not pode:
+		_posto.modulate = Color.WHITE
+		_posto_texto.add_theme_color_override("font_color", UiTema.D2 if destaque else UiTema.G2)
+		_posto_texto.remove_theme_color_override("font_shadow_color")
+	elif destaque:
+		_posto_texto.add_theme_color_override("font_color", UiTema.R0)
+		_posto_texto.add_theme_color_override("font_shadow_color", UiTema.INK)
+	else:
+		_posto.modulate = Color.WHITE
+		_posto_texto.add_theme_color_override("font_color", UiTema.CREAM)
+		_posto_texto.remove_theme_color_override("font_shadow_color")
+
+
 func _texto_posto() -> String:
 	var texto := UiTema.txt("retire_button", "PASSAR O POSTO")
 	var d: Dictionary = GameState.dica_aposentar()
@@ -246,7 +297,7 @@ func modo_so_sala(ativo: bool) -> void:
 	_por_clique.visible = not ativo
 	_sufixo.visible = not ativo and _sufixo.visible
 	_ajuda.visible = not ativo
-	_aposentar.visible = not ativo
+	_aposentar.visible = not ativo and not _no_dojo
 	for id in _botoes:
 		_botoes[id].botao.visible = not ativo
 	if not ativo:
@@ -265,6 +316,7 @@ func atualizar() -> void:
 	if not pode_lutar:
 		_lutar.modulate = Color.WHITE  # o estado desabilitado já é uma peça própria (c_lutar_disabled)
 	_lutar_texto.add_theme_color_override("font_color", UiTema.R0 if pode_lutar else UiTema.D2)
+	_atualizar_acao_principal()
 	if pode_lutar:
 		_lutar_texto.add_theme_color_override("font_shadow_color", UiTema.INK)
 	else:
@@ -373,7 +425,10 @@ func _process(delta: float) -> void:
 	if _t_poll >= 1.0:
 		_t_poll = 0.0
 		_dica_aposentar = bool(GameState.dica_aposentar().get("show", false))
-	if _dica_aposentar and not _aposentar.disabled:
+		_atualizar_acao_principal()
+	if _no_dojo and _posto_destaque and not _posto.disabled:
+		_posto.modulate = Color.WHITE.lerp(Color(1.1, 1.06, 1.06), 0.5 + 0.5 * sin(_t * 3.0))  # respira como o LUTAR!
+	if _dica_aposentar and not _aposentar.disabled and not _no_dojo:
 		_aposentar.modulate = Color.WHITE.lerp(Color(1.3, 1.15, 1.45), 0.5 + 0.5 * sin(_t * 4.0))  # respira em roxo
 	if _dica_ativa:
 		_dica.text = str(ap.get("first_hint", "")).to_upper()
@@ -387,6 +442,6 @@ func _process(delta: float) -> void:
 			if GameState.estado_aparelho(id) == "buyable":
 				_estilo_trancado(d, "buyable", pulso)
 	# LUTAR! "respira" de leve quando está disponível (convite sem gritar).
-	if not _lutar.disabled:
+	if not _lutar.disabled and _lutar.visible:
 		var k := 0.5 + 0.5 * sin(_t * 3.0)
 		_lutar.modulate = Color.WHITE.lerp(Color(1.1, 1.06, 1.06), k)

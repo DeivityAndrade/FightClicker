@@ -37,5 +37,23 @@
 		"first": "cl_primeiro_dojo", "first_lines": ["cl_primeiro_dojo", "cl_primeiro_dojo_2", "cl_primeiro_dojo_3"],
 		"again_group": "dojo_volta", "max_seconds": 15, "view_hold_s": 1.5
 	},
-	"menu_view": { "requires": "dojo_reached", "sprite": "menu_dojo_view" }
+	"menu_view": { "requires": "dojo_reached", "sprite": "menu_dojo_view" },
+	"skill_tree": {
+		"_doc": "Fase 10f2. Regiao DOJO (trava 'dojo' = permanent.dojo_reached), 4 nos com efeitos que ja existem. Raiz vizinha do tpl_bell (o vizinho de volta entra no dado). name/description/region.name sao CHAVES de ui_texts.json (resolvidas em dojo.absorver). Bloco ausente = arvore da 10f1.",
+		"region": { "id": "dojo", "name": "map_region_dojo", "lock": "dojo", "icon": "region_dojo" },
+		"nodes": [
+			{ "id": "doj_margin", "region": "dojo", "kind": "small", "pos": [30, 0], "root": true, "lock": "dojo",
+				"neighbors": ["tpl_bell", "doj_pencil", "doj_ring"], "cost": 60000, "effect": { "type": "passive_bonus", "value": 0.5 },
+				"name": "doj_margin_name", "description": "doj_margin_description", "effect_text": "+{pct}% TREINO/S DA EQUIPE", "icon": "skill_body_crew" },
+			{ "id": "doj_pencil", "region": "dojo", "kind": "small", "pos": [32, -1], "root": false, "lock": "dojo",
+				"neighbors": ["doj_margin", "doj_day"], "cost": 80000, "effect": { "type": "click_bonus", "value": 0.5 },
+				"name": "doj_pencil_name", "description": "doj_pencil_description", "effect_text": "+{pct}% TREINO POR CLIQUE", "icon": "skill_body_jab" },
+			{ "id": "doj_ring", "region": "dojo", "kind": "milestone", "pos": [32, 1], "root": false, "lock": "dojo",
+				"neighbors": ["doj_margin", "doj_day"], "cost": 100000, "effect": { "type": "gym_training_bonus", "value": 0.5 },
+				"name": "doj_ring_name", "description": "doj_ring_description", "effect_text": "TREINO FORA DA GARAGEM +{pct}%", "icon": "skill_standing_fan" },
+			{ "id": "doj_day", "region": "dojo", "kind": "milestone", "pos": [34, 0], "root": false, "lock": "dojo",
+				"neighbors": ["doj_pencil", "doj_ring"], "cost": 130000, "effect": { "type": "prep_days_bonus", "value": 1 },
+				"name": "doj_day_name", "description": "doj_day_description", "effect_text": "+1 DIA DE PREPARO EM TODA LUTA", "icon": "skill_prep_day" }
+		]
+	}
 }

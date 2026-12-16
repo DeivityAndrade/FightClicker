@@ -1782,5 +1782,14 @@
 	"dojo_lap_hint": "O GROSSO JÁ VEIO. PASSAR O POSTO LEVA {n}. SEM PRESSA",
 	"dojo_lap_done": "VOLTA COMPLETA",
 	"dojo_lap_help": "NO DOJO O LEGADO CRESCE SOZINHO. O GANHO CAI PELA METADE A CADA 5 MIN. PASSE O POSTO QUANDO QUISER.",
-	"dojo_lap_end_line": "VOLTA DA VITÓRIA: +{n}"
+	"dojo_lap_end_line": "VOLTA DA VITÓRIA: +{n}",
+	"map_region_dojo": "DOJO",
+	"doj_margin_name": "Margem larga",
+	"doj_margin_description": "Sobrou espaço pra anotar o time inteiro.",
+	"doj_pencil_name": "Lápis apontado",
+	"doj_pencil_description": "Ponta fina. O traço vai direto ao ponto.",
+	"doj_ring_name": "Roda fechada",
+	"doj_ring_description": "A roda fecha certinha, mesmo longe de casa.",
+	"doj_day_name": "Página seguinte",
+	"doj_day_description": "Mais um dia na folha antes de lutar."
 }
