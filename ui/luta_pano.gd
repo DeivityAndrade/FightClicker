@@ -315,6 +315,7 @@ func _cobre() -> void:
 	(l.sombra as Sprite2D).visible = false
 	_escondido = true
 	_em_cena = true
+	_avisar_chefe(true)
 	if t._ur is LutaUrso and _urso_alto:
 		_pano.parar(1)  # 0,1 s com o pano alto (mexe_a) e a silhueta afunda para a de 4: a patada morreu debaixo do pano
 		t._ur.fase = "de4"
@@ -397,11 +398,18 @@ func _fim_da_saida() -> void:
 	_voo.flip_h = false
 
 
+## 10e2 (R1): o chefe com sinal por cima do pano (o Vigia, o dono) ouve quando o pano cobre e quando sai.
+func _avisar_chefe(coberto: bool) -> void:
+	if t._ur != null and t._ur.has_method("ao_pano"):
+		t._ur.ao_pano(coberto)
+
+
 ## Mostra o adversário de novo (o sprite e a sombra). Também é a rede de segurança: a queda do K.O. e o gongo chamam isto.
 func revelar() -> void:
 	if not _escondido:
 		return
 	_escondido = false
+	_avisar_chefe(false)
 	var l: Dictionary = t._l[1]
 	(l.spr as AnimSprite).visible = true
 	(l.sombra as Sprite2D).visible = true

@@ -57,7 +57,7 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 			t.erase(k)
 	# 10d1: derrota para o urso: o motivo é a nota dele (a patada, os arranhões, a queda ou o pelo) e a dica é a dela; a nota da passiva e a dica
 	# genérica não repetem o que a nota já diz.
-	if (str(t.get("opp_note_id", "")).begins_with("adv_urso_") or str(t.get("opp_note_id", "")).begins_with("adv_cib_") or str(t.get("opp_note_id", "")).begins_with("adv_mestre_")) and str(t.get("opp_note", "")) != "":
+	if (str(t.get("opp_note_id", "")).begins_with("adv_urso_") or str(t.get("opp_note_id", "")).begins_with("adv_cib_") or str(t.get("opp_note_id", "")).begins_with("adv_mestre_") or str(t.get("opp_note_id", "")).begins_with("adv_dono_")) and str(t.get("opp_note", "")) != "":
 		t = t.duplicate()
 		t["reason"] = str(t.opp_note)
 		t["tip"] = str(t.get("opp_note_tip", ""))
@@ -82,6 +82,10 @@ func _montar_derrota(f: Dictionary, t_: Dictionary) -> void:
 	# Motivo principal com número + estatística + dica (a dica sempre bate com o atributo decisivo).
 	var linhas: Array = []
 	linhas.append({"texto": UiTema.singular(str(t.reason).to_upper()), "cor": UiTema.WHITE})
+	if str(t.get("defeat_phase_text", "")) != "":  # 10e2: o dono: em que fase caiu (1ª: o caçador; 2ª: o credor) e, na 2ª, o aviso da alma devolvida
+		linhas.append({"texto": str(t.defeat_phase_text).to_upper(), "cor": UiTema.CREAM})
+	if str(t.get("defeat_soul_text", "")) != "":
+		linhas.append({"texto": str(t.defeat_soul_text).to_upper(), "cor": UiTema.Y1})
 	if str(t.stat) != "":
 		linhas.append({"texto": UiTema.singular(str(t.stat).to_upper()), "cor": UiTema.G3})
 	if str(t.tip) != "":

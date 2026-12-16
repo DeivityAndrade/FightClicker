@@ -36,12 +36,17 @@ func abrir_com(f: Dictionary) -> void:
 	var info: Dictionary = UiTema.manifest().get("by_data_id", {}).get(id_info, {})
 	var q := UiTema.textura_rect(painel, "c_retrato_moldura_ouro" if chefe else "c_retrato_moldura", X0, y)
 	UiTema.textura_rect(q, str(info.get("portrait", "")), 2, 2)
-	UiTema.rotulo(painel, str(f.get("nickname", "")).to_upper(), UiTema.R1, X0 + 42, y + 5)
-	UiTema.rotulo(painel, str(f.get("profile", "")).to_upper(), UiTema.cor_nome(str(info.get("color", "g3"))), X0 + 42, y + 17)
+	var tx := X0 + 42.0
+	if str(f.get("name_f2", "")) != "" and str(info.get("portrait_f2", "")) != "":  # 10e2: o dono tem 2 rostos: O COBRADOR e O CREDOR lado a lado
+		var q2 := UiTema.textura_rect(painel, "c_retrato_moldura", X0 + 40.0, y)
+		UiTema.textura_rect(q2, str(info.get("portrait_f2", "")), 2, 2)
+		tx = X0 + 82.0
+	UiTema.rotulo(painel, str(f.get("nickname", "")).to_upper(), UiTema.R1, tx, y + 5)
+	UiTema.rotulo(painel, str(f.get("profile", "")).to_upper(), UiTema.cor_nome(str(info.get("color", "g3"))), tx, y + 17)
 	var p: Dictionary = f.get("passive", {})
 	if not p.is_empty():
 		var ic := str(UiTema.info_passiva_adv(str(p.get("id", ""))).get("icon_9", ""))
-		var px := X0 + 42.0
+		var px := tx
 		if ic != "" and not UiTema.sprite(ic).is_empty():
 			UiTema.textura_rect(painel, ic, px, y + 27)
 			px += 12.0

@@ -690,6 +690,13 @@ func _ficha_ringue(f: Dictionary, x: float, y: float, w: float, h: float) -> voi
 		_retrato_ringue(card, id, 4, 10, sabe)
 	var tx := 44.0
 	var nome := str(f.get("name", "???")).to_upper()
+	if sabe and str(f.get("name_f2", "")) != "":  # 10e2: o dono tem 2 rostos (O COBRADOR e O CREDOR): o 2º retrato ao lado do 1º e os dois nomes na linha
+		var q2 := UiTema.textura_rect(card, "c_retrato_moldura", 42, 10)
+		q2.name = "RetratoFase2"
+		var inf2: Dictionary = UiTema.manifest().get("by_data_id", {}).get(id, {})
+		UiTema.textura_rect(q2, str(inf2.get("portrait_f2", "")), 2, 2)
+		tx = 82.0
+		nome += " / " + str(f.get("name_f2", "")).to_upper()
 	_txt(card, nome, UiTema.INK if sabe else UiTema.G0, tx, 7.0)
 	if sabe:
 		_txt(card, str(f.get("nickname", "")).to_upper(), UiTema.R1, tx, 17.0)
@@ -744,6 +751,19 @@ func _montar_secreto() -> void:
 			var card := _cartao(COL_E, ey, LARG_E, 9.0 * float(n) + 12.0)
 			_txt_quebra(card, recorte, UiTema.INK, 6.0, 6.0, LARG_E - 12.0)
 			ey += 9.0 * float(n) + 12.0 + 2.0 + GAP
+	# 10e2: o verso da ficha de inscrição (a letra miúda da alma), pregado na coluna da esquerda desde a vitória sobre o Vigia
+	var verso: Dictionary = GameState.verso_da_ficha()
+	if bool(verso.get("visible", false)) and str(verso.get("text", "")) != "":
+		var info_v: Dictionary = UiTema.sprite("secret_ficha_verso")
+		var fs: Array = info_v.get("frame_size", [128, 88])
+		var vx := COL_E + roundf((LARG_E - float(fs[0])) / 2.0)
+		var papel := UiTema.textura_rect(_pagina, "secret_ficha_verso", vx, ey + 2.0)
+		papel.name = "VersoDaFicha"
+		var fp: Array = info_v.get("fine_print_rect", [10, 52, 108, 26])
+		var lv := UiTema.rotulo(papel, str(verso.text).to_upper(), UiTema.BR1, float(fp[0]) - 4.0, float(fp[1]) - 1.0, float(fp[2]) + 8.0, HORIZONTAL_ALIGNMENT_LEFT, false)
+		lv.size.y = float(fp[3]) + 4.0
+		lv.add_theme_constant_override("line_spacing", -3)
+		UiTema.alinhar_motivo(lv, "left", "letra miúda do verso da ficha: texto corrido à esquerda dentro do retângulo fine_print_rect do sprite")
 
 
 # ---------------------------------------------------------------- 10a: página CHAVE MUNDIAL
@@ -1002,7 +1022,8 @@ func _montar_capivarao(w: Dictionary) -> void:
 
 # ---------------------------------------------------------------- prateleira de troféus
 func _montar_prateleira() -> void:
-	var card := _cartao(12, Y_PRATELEIRA, 616, 56)
+	var altura := 70.0 if _trofeus().size() >= 8 else 56.0  # 10e2: com 8 lugares a lista de nomes ganha 4 linhas
+	var card := _cartao(12, Y_PRATELEIRA, 616, altura)
 	var chip := _chip(card, UiTema.txt("hideout_shelf_title", "TROFÉUS"), 6, 6)
 	var tem: Array = _trofeus()
 	var nomes: Array = []
@@ -1021,7 +1042,10 @@ func _montar_prateleira() -> void:
 	if n >= 6:
 		w = 56.0  # 10d2: com 6 lugares os nichos encolhem e ficam colados à direita, para os 3 nomes caberem na esquerda
 		gap = 6.0
-	if n >= 7:
+	if n >= 8:
+		w = 44.0  # 10e2: com 8 lugares (o troféu do dono) os nichos têm a largura do troféu e quase se encostam
+		gap = 2.0
+	elif n >= 7:
 		w = 48.0  # 10e1: com 7 lugares (o troféu do Vigia) os nichos encolhem de novo; o troféu de 44 px ainda cabe
 		gap = 4.0
 	var larg_nichos := float(n) * w + float(n - 1) * gap
@@ -1034,7 +1058,7 @@ func _montar_prateleira() -> void:
 		var nicho := ColorRect.new()
 		nicho.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nicho.color = UiTema.INK
-		nicho.position = Vector2(x0 + float(i) * (w + gap), 9.0)
+		nicho.position = Vector2(x0 + float(i) * (w + gap), 9.0 + roundf((altura - 56.0) / 2.0))
 		nicho.size = Vector2(w, 38)
 		nicho.set_meta("ui_fundo_escuro", true)
 		card.add_child(nicho)

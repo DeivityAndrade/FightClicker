@@ -368,12 +368,26 @@ func _montar_cinturao_regional(r: Dictionary, liga: String = "regional") -> void
 func _montar_secreto(r: Dictionary) -> void:
 	var tr: Dictionary = r.get("secret_trophy", {})
 	var sp := 14.0 if int(r.get("sponsor_money", 0)) > 0 and not GameState.patrocinio().is_empty() else 0.0
-	var linhas := _quebrar(str(r.get("secret_prize_line", "")).to_upper(), 300.0)
+	# 10e2: o cartaz PROCURA-SE (vitória sobre o Vigia; o dia já vem nele) ou o cartaz com o carimbo RECOMPENSA: PAGA (vitória sobre o dono) fica à direita e a coluna
+	# de texto se estreita e centraliza no que sobra.
+	var cartaz: Dictionary = {}
+	var sw: Variant = r.get("secret_wanted", {})
+	if sw is Dictionary and not (sw as Dictionary).is_empty():
+		cartaz = {"title": str((sw as Dictionary).get("title", "")), "reward": str((sw as Dictionary).get("reward", "")), "day": int((sw as Dictionary).get("day", 0)), "paid": false}
+	elif str(r.get("secret_title", "")) != "":
+		var cz: Dictionary = GameState.cartaz_dono()
+		if bool(cz.get("visible", false)):
+			cartaz = {"title": str(cz.get("title", "")), "reward": str(cz.get("reward", "")), "day": 0, "paid": true}
+	var cx := 262.0 if not cartaz.is_empty() else 320.0
+	var lt := 210.0 if not cartaz.is_empty() else 300.0
+	var linhas := _quebrar(str(r.get("secret_prize_line", "")).to_upper(), lt)
 	# 10d2: a linha da chegada do próximo inscrito (vitória do urso: PRÓXIMO INSCRITO… DIA n) e a linha de fecho da 10d (1ª vitória sobre A PRENSA), nesta ordem.
 	var extras: Array = []
-	for k in ["secret_next_line", "secret_close_line"]:
-		for ln in _quebrar(str(r.get(k, "")).replace("…", "...").to_upper(), 300.0):
-			extras.append({"texto": str(ln), "cor": UiTema.Y1 if k == "secret_next_line" else UiTema.CREAM})
+	for k in ["secret_next_line", "secret_close_line", "secret_dojo_line"]:
+		if k != "secret_dojo_line" and not cartaz.is_empty():
+			continue  # o cartaz traz o dia e substitui o fecho
+		for ln in _quebrar(str(r.get(k, "")).replace("…", "...").to_upper(), lt):
+			extras.append({"texto": str(ln), "cor": UiTema.Y1 if k != "secret_close_line" else UiTema.CREAM})
 	var mais := 10.0 * float(maxi(linhas.size() - 1, 0)) + (12.0 if bool(r.get("secret_rare_new", false)) else 0.0) + (4.0 + 10.0 * float(extras.size()) if not extras.is_empty() else 0.0)
 	var altura := 294.0 + sp + mais  # o botão fica a 12 px da borda de baixo (como nas outras janelas de prêmio)
 	var oy := roundf((360.0 - altura) / 2.0) - 22.0
@@ -381,25 +395,27 @@ func _montar_secreto(r: Dictionary) -> void:
 	faixa_titulo("victory", Rect2(156, 28 + oy, 328, 22), str(r.get("secret_prize_title", "")).to_upper(), UiTema.Y1, 1)
 	var tro := AnimSprite.new()
 	tro.definir(str(tr.get("sprite", "trophy_urso")))
-	tro.position = Vector2(320, 128 + oy)  # o pivô fica no meio da base do troféu (22, 29)
+	tro.position = Vector2(cx, 128 + oy)  # o pivô fica no meio da base do troféu (22, 29)
 	tro.scale = Vector2(2, 2)
 	painel.add_child(tro)
 	UiTema.ignorar(tro, "troféu em 2x: posição do pivô (meio da base) no centro da janela")
-	UiTema.rotulo_centro(painel, UiTema.txt(str(tr.get("name", "")), str(tr.get("name", ""))).to_upper(), UiTema.Y1 if bool(tr.get("rare", false)) else UiTema.CREAM, 320.0, 136.0 + oy)
+	UiTema.rotulo_centro(painel, UiTema.txt(str(tr.get("name", "")), str(tr.get("name", ""))).to_upper(), UiTema.Y1 if bool(tr.get("rare", false)) else UiTema.CREAM, cx, 136.0 + oy)
 	var yf := 150.0 + oy
 	for t in linhas:
-		UiTema.rotulo_centro(painel, str(t), UiTema.CREAM, 320.0, yf)
+		UiTema.rotulo_centro(painel, str(t), UiTema.CREAM, cx, yf)
 		yf += 10.0
 	if bool(r.get("secret_rare_new", false)):
-		UiTema.rotulo_centro(painel, UiTema.txt("alley_challenge_cleared", "DESAFIO CUMPRIDO").to_upper(), UiTema.GR3, 320.0, yf + 2.0)
+		UiTema.rotulo_centro(painel, UiTema.txt("alley_challenge_cleared", "DESAFIO CUMPRIDO").to_upper(), UiTema.GR3, cx, yf + 2.0)
 		yf += 12.0
 	yf += 4.0
 	for ex in extras:
-		UiTema.rotulo_centro(painel, str(ex.texto), ex.cor, 320.0, yf)
+		UiTema.rotulo_centro(painel, str(ex.texto), ex.cor, cx, yf)
 		yf += 10.0
 	var d := mais + oy
 	var larg := _largura_ganhos(r, 1)
-	_linhas_ganhos(r, roundf(320.0 - larg / 2.0), 186.0 + d, 1, true)
+	_linhas_ganhos(r, roundf(cx - larg / 2.0), 186.0 + d, 1, true)
+	if not cartaz.is_empty():
+		CartazDono.montar(painel, cartaz, 366.0, 58.0 + oy)
 	_linha_patrocinio(r, 238.0 + d)
 	divisor(166, 238 + sp + d, 308)
 	linha_icone("icon_legacy", UiTema.txt("hud_legacy_run", "LEGADO EM JOGO"), UiTema.P2, 172, 245 + sp + d)

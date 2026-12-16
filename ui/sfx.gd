@@ -273,6 +273,15 @@ func mestre(nome: String) -> void:
 	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
 
 
+## 10e2: os sons do DONO (assets/sfx/dono_*.wav), todos a -6 dB como os do Vigia. Nomes: spur, draw_hit, draw_broken, fall, hat_roll, pistol_melt, ember, rise,
+## soul_warn, soul_grab, soul_take, soul_back, soul_swallow, soul_keep, ko. Sem o arquivo, nao toca (silencio) em vez de erro.
+func dono(nome: String) -> void:
+	var chave := "id:dono_" + nome
+	if not _fluxos.has(chave):
+		_fluxos[chave] = _carregar_variacoes("dono_" + nome)
+	_tocar(chave, -6.0, 0.02, 1.0)
+
+
 ## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
 func golpe_abafado(forte: bool) -> void:
 	_garantir_abafado()

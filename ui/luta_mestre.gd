@@ -40,6 +40,10 @@ var _linha_juiz: Control
 var _tween_ronda: Tween
 var _tap_s: Dictionary = {}
 var _ligado := false
+var _sinal: LutaSinalPano  # 10e2 (R1): a lanterna por cima do pano
+var _sh_pano: AnimSprite  # 10e2 (R1): a sombra se ergue atras do volume do pano (copia da camada dela, so com o pano em cima)
+var _coberto := false
+const LANTERNA_PONTO := Vector2(-14, -64)  # a lanterna do cinto, relativa ao pivo (a ancora `lantern` do dado; o registro nao traz o ponto)
 
 
 func _init(tela_) -> void:
@@ -90,6 +94,8 @@ func montar() -> void:
 	_modo = "auto"
 	_tok += 1
 	_tap_s.clear()
+	_coberto = false
+	_sinal = LutaSinalPano.new(t)
 	_completa = bool(momento.get("full", false)) and float(momento.get("total_s", 0.0)) > 0.0
 	var res: Dictionary = t.luta.get("result", {})
 	_fim_real = float(res.get("t_ko", res.get("t_end", 0.0))) if bool(res.get("ko", false)) else float(res.get("t_end", 0.0))
@@ -122,6 +128,9 @@ func _montar_sombra() -> void:
 	spr.add_child(_sh)
 	_sh.definir(_nome("sombra_idle"))
 	_sh.parar(0)
+	_sh_pano = t._anim(_nome("sombra_idle"), Vector2.ZERO, 316)  # logo atras do pano (317)
+	_sh_pano.name = "SombraSobPano"
+	_sh_pano.visible = false
 	if not _ligado:
 		_ligado = true
 		t.get_tree().process_frame.connect(_acompanhar_sombra)
@@ -140,6 +149,15 @@ func _acompanhar_sombra() -> void:
 		return
 	var spr: AnimSprite = _l1().spr
 	_sh.flip_h = spr.flip_h
+	if _sh_pano != null and is_instance_valid(_sh_pano):
+		var ver := _coberto and fase != "livre" and str(_l1().estado) != "ko"
+		_sh_pano.visible = ver
+		if ver:
+			_sh_pano.definir(_sh.nome_sprite)
+			_sh_pano.parar(_sh.frame)
+			_sh_pano.flip_h = spr.flip_h
+			_sh_pano.offset = _sh.offset
+			_sh_pano.position = spr.position
 	if str(_l1().estado) == "ko":
 		_modo = "auto"
 	if _modo != "auto":
@@ -436,6 +454,12 @@ func agendar() -> void:
 				var estreia := primeira
 				primeira = false
 				t._cue(te, func() -> void: _lanterna(e, estreia))
+				var fim_sinal := _fim_real
+				for e2 in c.get("events", []):  # R1: o sinal vai de L até o `close` seguinte (a janela do eco)
+					if str(e2.kind) == "close" and float(e2.t) > te:
+						fim_sinal = float(e2.t)
+						break
+				_sinal.armar(te, fim_sinal, (_l1().base as Vector2) + LANTERNA_PONTO, "fx_signal_lantern")
 			"echo":
 				_agendar_eco(e)
 			"open":
@@ -444,6 +468,13 @@ func agendar() -> void:
 				t._cue(te, func() -> void: _abrir(e, idx))
 			"close":
 				t._cue(te, func() -> void: _fechar(e))
+
+
+## 10e2 (R1): a LutaPano avisa que o pano cobriu / saiu: o brilho da lanterna aparece por cima do pano e a sombra se ergue atras dele.
+func ao_pano(coberto: bool) -> void:
+	_coberto = coberto
+	if _sinal != null:
+		_sinal.ao_pano(coberto)
 
 
 ## L: a lanterna acende e a sombra descola do chão (o único sinal). Em pé o direto dele já começa aqui (a folha `heavy` quadro 0); no chão e preso ele fica no quadro 0.
