@@ -162,3 +162,7 @@ remendado (§8)?
 ## Aprovação do dono (2026-12-16)
 O dono aprovou F1–F10 como recomendado ("aprovo"). Luva do John mais velho: um par igual, também remendado (aprovado).
 Ainda em aberto: os nomes dos créditos (perguntar ao dono antes da 11b).
+Nomes dos créditos (respondido pelo dono em 2026-12-16):
+- Deivity Andrade: fez tudo (criação, direção, produção).
+- Henrique Correa: testes.
+- Matheus Cardoso: algumas movimentações de personagem e testes.
