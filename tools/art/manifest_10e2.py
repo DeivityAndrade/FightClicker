@@ -100,7 +100,7 @@ def main():
                  "em 1/4); poster_* = os retangulos do cartaz PROCURA-SE (112x152, pivo = o prego) e do carimbo; verso_* = o verso da ficha (128x88).",
         "mesa": "hangar_bench", "mesa_pos": [478, 318], "mesa_quadro": 0, "pistol": "opp_sec_demonio_pistola", "pistol_at": [-7, -24], "relic": "opp_sec_demonio_relicario",
         "arena_f1": "arena_hangar_sunset", "arena_f2": "arena_hangar_ember", "arena_z": -90,
-        "thread": {"alto": "Y2", "baixo": "Y1", "px": 4, "chest": [4, -46], "soul": "Y2"},
+        "thread": {"alto": "Y2", "baixo": "Y1", "px": 4, "chest": [4, -61], "soul": "Y2"},
         "glow": {"holster": "fx_signal_holster", "ember": "fx_signal_ember", "lantern": "fx_signal_lantern"},
         "tira_quadros": [["cacador_heavy", 3], ["cacador_draw_broken", 1], ["soul_warn", 0], ["soul_swallow", 0]], "tira_recorte": [40, 10, 112, 136],
         "poster": "secret_wanted_poster", "stamp": "secret_wanted_stamp", "verso": "secret_ficha_verso",

@@ -453,19 +453,20 @@ func brilho_do_numero(origem: Vector2, texto: String) -> void:
 
 ## O peito do discípulo e a mão de brasa dele (a ponta do fio): o fio é sempre horizontal, na altura do peito.
 func _peito() -> Vector2:
-	var c: Array = (_info().get("thread", {}) as Dictionary).get("chest", [4, -52])
-	return (t._l[0].base as Vector2) + Vector2(float(c[0]), float(c[1]))
+	var c: Array = (_info().get("thread", {}) as Dictionary).get("chest", [4, -61])
+	var l: Dictionary = t._l[0]
+	return (l.spr as AnimSprite).position + Vector2(float(c[0]), float(c[1])) * float(l.escala)  # onde o discípulo está AGORA (ele anda), não a base fixa
 
 
+## Ponta do fio na hora do agarrão: o relicário pendurado no cinto dele (é para lá que a alma vai), na altura do peito do discípulo. A mão em brasa
+## fica mais acima e à esquerda do relicário, por isso o fio passa por baixo dela e entra no relicário.
 func _mao() -> Vector2:
-	var sp: Array = UiTema.sprite(PREFIXO + "soul_grab").get("soul_point", [-35, -52])
-	var b: Vector2 = _l1().base
-	return Vector2(b.x + float(sp[0]), _peito().y)
+	return Vector2(_relic_pos().x - 3.0, _peito().y)
 
 
 func _relic_pos() -> Vector2:
-	var b: Vector2 = _l1().base
-	return b + Vector2(-2.0, -63.0)
+	var l := _l1()
+	return (l.spr as AnimSprite).position + Vector2(-2.0, -63.0) * float(l.escala)
 
 
 ## O fio dourado de `de` a `para` (B1): 4 px com halo (borda escura de 6, Y1 de 4, Y2 de 2 no meio), sempre horizontal. A ponta anda pelo caminho inteiro em 40% do tempo,
@@ -493,6 +494,18 @@ func _fio(de: Vector2, para: Vector2, dur: float, ao_fim: Callable = Callable())
 		raiz.add_child(r)
 		camadas.append(r)
 	var para_direita := para.x >= de.x
+	# a faísca: bolinha de 6 px (Y2 no meio, halo de INK e Y1) que anda na ponta do fio
+	var fa := Control.new()
+	fa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fa.z_index = Z_FIO + 1
+	t._mundo.add_child(fa)
+	for c in [[UiTema.INK, -5.0, 10.0], [UiTema.Y1, -4.0, 8.0], [UiTema.Y2, -2.5, 5.0]]:
+		var q := ColorRect.new()
+		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		q.color = c[0]
+		q.position = Vector2(float(c[1]), float(c[1]))
+		q.size = Vector2(float(c[2]), float(c[2]))
+		fa.add_child(q)
 	var tw: Tween = raiz.create_tween()
 	tw.tween_method(func(k: float) -> void:
 		if not is_instance_valid(raiz):
@@ -500,7 +513,10 @@ func _fio(de: Vector2, para: Vector2, dur: float, ao_fim: Callable = Callable())
 		var w := roundf(larg * k)
 		for r in camadas:
 			(r as ColorRect).size.x = w
-			(r as ColorRect).position.x = 0.0 if para_direita else larg - w, 0.0, 1.0, dur * 0.4)
+			(r as ColorRect).position.x = 0.0 if para_direita else larg - w
+		fa.position = Vector2((x0 + w) if para_direita else (x1 - w), y)
+		raiz.modulate.a = 0.8 + 0.2 * sin(k * 40.0), 0.0, 1.0, dur * 0.4)
+	tw.tween_callback(func() -> void: fa.queue_free())
 	tw.tween_interval(dur * 0.4)
 	tw.tween_property(raiz, "modulate:a", 0.0, dur * 0.2)
 	tw.tween_callback(func() -> void:
@@ -684,7 +700,7 @@ func _alma_sai(e: Dictionary) -> void:
 	t._l[1].vida = para
 	_ouro_barra(de, para)
 	_relic_mudar(1)  # a contagem do relicário é a das almas de verdade, no instante do agarrão (sem agendamento solto)
-	_fio(_peito(), _mao(), 0.55)
+	_fio(_peito(), _mao(), 0.6)
 
 
 func _engole(_e: Dictionary) -> void:
@@ -711,7 +727,7 @@ func _alma_volta(e: Dictionary) -> void:
 	b0.definir(p0, true)
 	t._l[0].vida = p0
 	_relic_mudar(-1)
-	_fio(_mao(), _peito(), 0.55)
+	_fio(_mao(), _peito(), 0.6)
 	if _vivo():
 		t._apos(0.2, func() -> void:
 			if not janela and _curto(_l1().spr.nome_sprite) == "soul_swallow":
@@ -734,7 +750,7 @@ func _almas_voltam(e: Dictionary) -> void:
 		t._apos(0.12 + 0.3 * float(i), func() -> void:
 			t.sfx.dono("soul_back")
 			_relic_mudar(-1)
-			_fio(_mao(), _peito(), 0.55))
+			_fio(_mao(), _peito(), 0.6))
 
 
 ## K.O. ou gongo: o aviso e a janela acabam (a brasa apaga com a folha do K.O.).
