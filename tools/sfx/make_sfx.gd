@@ -1476,7 +1476,7 @@ func _dono_espora(arrasta: bool) -> PackedFloat32Array:
 			lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.1
 			v += lp * sin(PI * minf(t / 0.3, 1.0)) * 0.9
 		s[i] = v
-	return _normalizar(s, 0.3)
+	return _normalizar(s, 0.3 if arrasta else 0.7)  # o sinal (espora sem arrasto) é o aviso do saque: +7 dB para dar para ouvir (QA)
 
 
 # Saque: estalo de couro (ruido agudo curtissimo) + soco seco de quadril. Nada de tiro.
@@ -1576,7 +1576,7 @@ func _dono_brasa(dur: float, sobe: bool) -> PackedFloat32Array:
 			env = 0.55 + 0.45 * sin(TAU * 2.2 * t)
 		env *= minf(t / 0.03, 1.0) * minf((dur - t) / 0.06, 1.0)
 		s[i] = (lp2 * 2.4 + sin(fase) * 0.4 + estalo * lp * 1.4) * env
-	return _normalizar(s, 0.35)
+	return _normalizar(s, 0.35 if sobe else 0.8)  # a mão de brasa aberta (sobe=false) é o aviso da alma: +7 dB (QA)
 
 
 # Demonio se levantando: arrasto grave que sobe, com peso e brasa.
@@ -1620,7 +1620,7 @@ func _dono_alma(saindo: bool) -> PackedFloat32Array:
 	var fase := 0.0
 	for i in n:
 		var t := float(i) / TAXA
-		var u := t / dur if saindo else 1.0 - t / dur
+		var u := t / dur  # os dois sobem o mesmo tom (a volta não é o som ao contrário)
 		var f := 520.0 * pow(2.0, 1.4 * u)
 		fase += TAU * f / TAXA
 		var v := sin(fase) + 0.35 * sin(fase * 2.0) + 0.12 * sin(fase * 3.0)
@@ -1628,8 +1628,8 @@ func _dono_alma(saindo: bool) -> PackedFloat32Array:
 		if saindo:
 			env = minf(t / 0.015, 1.0) * exp(-maxf(t - 0.1, 0.0) * 5.0)
 		else:
-			# envelope invertido: cresce e fecha com um ponto suave
-			env = pow(t / dur, 2.0) * minf((dur - t) / 0.02, 1.0)
+			# ataque suave e fim limpo: sobe em 60 ms, cai devagar e fecha em 30 ms
+			env = minf(t / 0.06, 1.0) * pow(1.0 - t / dur, 0.8) * minf((dur - t) / 0.03, 1.0)
 		s[i] = v * env
 	return _normalizar(s, 0.35)
 

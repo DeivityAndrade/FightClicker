@@ -468,30 +468,43 @@ func _relic_pos() -> Vector2:
 	return b + Vector2(-2.0, -63.0)
 
 
-## O fio dourado de `de` a `para` (2 px: Y2 em cima, Y1 embaixo, uma ondinha): a ponta anda até o destino e a cauda a segue. Sempre horizontal.
+## O fio dourado de `de` a `para` (B1): 4 px com halo (borda escura de 6, Y1 de 4, Y2 de 2 no meio), sempre horizontal. A ponta anda pelo caminho inteiro em 40% do tempo,
+## o fio todo fica à vista e some no fim (0,5 s). Os números de dano que nascem no caminho saem dele (ver `_limpar_numeros_em`).
 func _fio(de: Vector2, para: Vector2, dur: float, ao_fim: Callable = Callable()) -> void:
 	var y := roundf(de.y)
-	var alto := _quadrado(Vector2(de.x, y), Vector2(1, 1), UiTema.Y2, Z_FIO)
-	var baixo := _quadrado(Vector2(de.x, y + 1.0), Vector2(1, 1), UiTema.Y1, Z_FIO)
-	alto.name = "FioAlma"
-	var tw: Tween = alto.create_tween()
+	var x0 := roundf(minf(de.x, para.x))
+	var x1 := roundf(maxf(de.x, para.x))
+	var larg := maxf(x1 - x0, 2.0)
+	t._limpar_numeros_em(Rect2(x0 - 6.0, y - 14.0, larg + 12.0, 28.0))
+	var raiz := Control.new()
+	raiz.name = "FioAlma"
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.position = Vector2(x0, y - 3.0)
+	raiz.size = Vector2(larg, 6)
+	raiz.z_index = Z_FIO
+	t._mundo.add_child(raiz)
+	var camadas: Array = []
+	for c in [[UiTema.INK, 0.0, 6.0, 1.0], [UiTema.Y1, 1.0, 4.0, 1.0], [UiTema.Y2, 2.0, 2.0, 1.0]]:
+		var r := ColorRect.new()
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.color = c[0]
+		r.position = Vector2(0, float(c[1]))
+		r.size = Vector2(0, float(c[2]))
+		raiz.add_child(r)
+		camadas.append(r)
+	var para_direita := para.x >= de.x
+	var tw: Tween = raiz.create_tween()
 	tw.tween_method(func(k: float) -> void:
-		if not is_instance_valid(alto) or not is_instance_valid(baixo):
+		if not is_instance_valid(raiz):
 			return
-		var cab := lerpf(de.x, para.x, clampf(k * 2.0, 0.0, 1.0))
-		var cauda := lerpf(de.x, para.x, clampf(k * 2.0 - 1.0, 0.0, 1.0))
-		var a := roundf(minf(cab, cauda))
-		var w := maxf(roundf(absf(cab - cauda)), 1.0)
-		alto.position.x = a
-		alto.size.x = w
-		baixo.position.x = a
-		baixo.size.x = w
-		baixo.position.y = y + 1.0 + float(int(k * 18.0) % 2), 0.0, 1.0, dur)
+		var w := roundf(larg * k)
+		for r in camadas:
+			(r as ColorRect).size.x = w
+			(r as ColorRect).position.x = 0.0 if para_direita else larg - w, 0.0, 1.0, dur * 0.4)
+	tw.tween_interval(dur * 0.4)
+	tw.tween_property(raiz, "modulate:a", 0.0, dur * 0.2)
 	tw.tween_callback(func() -> void:
-		if is_instance_valid(alto):
-			alto.queue_free()
-		if is_instance_valid(baixo):
-			baixo.queue_free()
+		raiz.queue_free()
 		if ao_fim.is_valid():
 			ao_fim.call())
 
@@ -670,8 +683,8 @@ func _alma_sai(e: Dictionary) -> void:
 	b.definir(para, true)
 	t._l[1].vida = para
 	_ouro_barra(de, para)
-	_fio(_peito(), _mao(), 0.3, func() -> void:
-		_faisca(_mao(), _relic_pos(), 0.12, func() -> void: _relic_mudar(1)))
+	_relic_mudar(1)  # a contagem do relicário é a das almas de verdade, no instante do agarrão (sem agendamento solto)
+	_fio(_peito(), _mao(), 0.55)
 
 
 func _engole(_e: Dictionary) -> void:
@@ -698,7 +711,7 @@ func _alma_volta(e: Dictionary) -> void:
 	b0.definir(p0, true)
 	t._l[0].vida = p0
 	_relic_mudar(-1)
-	_faisca(_relic_pos(), _mao(), 0.1, func() -> void: _fio(_mao(), _peito(), 0.3))
+	_fio(_mao(), _peito(), 0.55)
 	if _vivo():
 		t._apos(0.2, func() -> void:
 			if not janela and _curto(_l1().spr.nome_sprite) == "soul_swallow":
@@ -721,7 +734,7 @@ func _almas_voltam(e: Dictionary) -> void:
 		t._apos(0.12 + 0.3 * float(i), func() -> void:
 			t.sfx.dono("soul_back")
 			_relic_mudar(-1)
-			_faisca(_relic_pos(), _mao(), 0.1, func() -> void: _fio(_mao(), _peito(), 0.3)))
+			_fio(_mao(), _peito(), 0.55))
 
 
 ## K.O. ou gongo: o aviso e a janela acabam (a brasa apaga com a folha do K.O.).
