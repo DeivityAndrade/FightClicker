@@ -11,6 +11,7 @@ signal treino_mudou(valor: float)
 signal atributo_mudou(atributo: String, valor: float)
 signal foco_mudou(aparelho: String)
 signal clicou(ganho: float, critico: bool, aparelho: String, atributo: String, texto_critico: String)
+signal dojo_rasgo(info: Dictionary)  # 10f1: crítico do clique no dojo: {frames, tear_s, spots, sprite, spot, index} (a tela desenha o rasgo)
 signal gerador_mudou(gerador: String, quantidade: int)
 signal melhoria_comprada(aparelho: String, melhoria: String, nivel: int)
 signal economia_mudou()
@@ -163,6 +164,8 @@ var segunda_arte := ""  # 9a2: career.second_art (id da 2ª arte; "" = sem; vale
 var motor_b: Luta = null  # 9a2: motor do plano B (passiva 1 da 2ª arte enfraquecida); null sem 2ª arte
 var linhagem := LinhagemData.new()  # 9a2: data/linhagem.json (ausente = jogo da P2f)
 var templo := TemploData.new()  # 9c1: data/temple.json (gente que sobe a serra, reforços, 7ª melhoria, objetos, dica); vazio/ausente = jogo da 9b
+var dojo := DojoData.new()  # 10f1: data/dojo.json (O COMPASSO, reforços, volta da vitória, rasgo, sinal); vazio/ausente = jogo da 10e2
+var dojo_estado: Dictionary = {}  # 10f1: career.dojo {base, s}: pote congelado na chegada e segundos de sala no dojo ({} fora do dojo)
 var elite := EliteData.new()  # 8b2: data/elite.json (Comissão técnica, reforços, 6ª melhoria, respeito do James); vazio/ausente = jogo da 8b1
 # Bloco `permanent` do save
 var permanente: Dictionary = {}
@@ -327,6 +330,7 @@ const _LigaMundial := preload("res://scripts/estado/liga_mundial.gd")
 const _Centro := preload("res://scripts/estado/centro.gd")
 const _Complexo := preload("res://scripts/estado/complexo.gd")
 const _Templo := preload("res://scripts/estado/templo.gd")
+const _Dojo := preload("res://scripts/estado/dojo.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
@@ -348,6 +352,7 @@ var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, pared
 var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
 var _templo := _Templo.new(self)  # 9c1: Templo na Montanha (local 5), gerador, 7ª melhoria, aviso, objetos, dica do Bento
+var _dojo := _Dojo.new(self)  # 10f1: Dojo no fim da realidade (local 6), O COMPASSO, volta da vitória, rasgo do crítico, sinal
 var _liga := _LigaRegional.new(self)
 var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
 var _mundial := _LigaMundial.new(self)  # 9b: liga mundial, Bento (lê o jeito), cinturão mundial, placa DIAS SEM CAIR
@@ -423,6 +428,10 @@ func inicializar(pasta_save: String, caminho_config: String,
 	templo = TemploData.carregar_templo()  # 9c1
 	templo.validar_templo(dados, academia)
 	_templo.absorver()  # junta gerador, 7ª melhoria e reforços do templo
+	dojo = DojoData.carregar_dojo()  # 10f1
+	_dojo.registrar_local()  # o dojo entra como 6º local (só com o templo)
+	dojo.validar_dojo(dados, academia)
+	_dojo.absorver()  # junta O COMPASSO e os reforços
 	local_id = academia.local_padrao
 	lutas = dados_lutas if dados_lutas != null else FightData.carregar()
 	motor = Luta.new(lutas)
@@ -458,6 +467,7 @@ func tick(delta: float) -> void:
 		_aparelhos._trunfo_tick(delta, dt)  # P1b: ritmo cai, pegada enche (não sorteia)
 		_treino.tick(delta, dt)  # 7a2: relógio do convite (ou, no minigame, só a equipe produzindo)
 		_ronda.tick(dt)  # Ronda: relógio do capuz (só com a sala ativa)
+		_dojo.tick(dt)  # 10f1: relógio da volta da vitória (só com a sala ativa, no dojo)
 		if dt > 0.0:
 			var producao := producao_total()
 			if producao > 0.0:
@@ -1339,6 +1349,27 @@ func ciclo_do_dia() -> Dictionary: return _templo.ciclo_do_dia()
 func dica_bento() -> Dictionary: return _templo.dica_bento()
 ## Etiqueta "CONTRA O POSTE" da janela da arte: a dica de `arte_id` (passiva 0 = a marcada) ou {} se não vale.
 func dica_bento_da_escolha(arte_id: String, passiva: int = 0) -> Dictionary: return _templo.dica_da_escolha(arte_id, passiva)
+# ===== 10f1: repasses para scripts/estado/dojo.gd =====
+## O jogador está no Dojo no fim da realidade (local 6)?
+func no_dojo() -> bool: return _dojo.no_dojo()
+## O dojo existe nos dados? (false = jogo da 10e2.)
+func dojo_existe() -> bool: return _dojo.existe()
+## A volta da vitória para a tela: {show, seconds, pot_bonus, legacy_now, rate_per_min, share, hint, done, title, text, help, end_s, hint_s}.
+func volta_vitoria() -> Dictionary: return _dojo.volta_info()
+## A UI segura o relógio da volta enquanto um balão dela está aberto (true ao abrir, false ao fechar o último).
+func pausar_volta(pausar: bool) -> void: _dojo.pausar_volta(pausar)
+## Pote que a volta soma agora (0 fora do dojo).
+func volta_do_dojo() -> int: return _dojo.volta()
+## Config do rasgo do crítico e o próximo ponto: {frames, tear_s, spots, sprite, spot, index}; {} fora do dojo. O evento vem no sinal `dojo_rasgo`.
+func rasgo_do_dojo() -> Dictionary: return _dojo.rasgo()
+## O sinal do último desafio: {id, spot, sprite, hover} só no dojo (nunca muda, não grava nada).
+func sinal_do_dojo() -> Dictionary: return _dojo.sinal()
+## Dados da chegada ao dojo: {first_lines, first_line, again_group, max_seconds, trigger, view_hold_s, first}.
+func chegada_do_dojo() -> Dictionary: return _dojo.chegada_info()
+## Sprite da vista do menu depois da 1ª chegada ao dojo ("" antes).
+func vista_menu_dojo() -> String: return _dojo.vista_do_menu()
+## O dono do torneio foi vencido nesta campanha? (requisito `secret_owner` da mudança para o dojo.)
+func dono_vencido_na_campanha() -> bool: return _secreto.dono_vencido_na_campanha()
 # ===== 9c2: começar mais à frente (em scripts/estado/templo.gd) =====
 ## A campanha atual nasceu adiantada? {} se não; senão {level, max_level, location, location_name, share_pct, apparatus_level, art_apparatus, text}.
 func comeco_adiantado() -> Dictionary: return _templo.comeco_adiantado()

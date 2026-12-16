@@ -290,7 +290,8 @@ func _resumo(f: Dictionary, y: float, com_retrato: bool) -> float:
 	return 0.0
 
 
-func _rodape(f: Dictionary, y: float, cinturao: bool, dica_extra: String, regional: bool = false) -> void:
+func _rodape(f: Dictionary, y_: float, cinturao: bool, dica_extra: String, regional: bool = false) -> void:
+	var y := y_ - (4.0 if str(GameState.textos_fim(f).get("dojo_lap_line", "")) != "" else 0.0)  # 10f1: com a linha da volta o rodapé sobe 4 px
 	divisor(126, y, 388)
 	UiTema.textura_rect(painel, "icon_legacy_16", 130, y + 6)
 	UiTema.rotulo(painel, UiTema.txt("sum_legacy_gain", "LEGADO GANHO"), UiTema.P2, 152, y + 10)
@@ -313,6 +314,14 @@ func _rodape(f: Dictionary, y: float, cinturao: bool, dica_extra: String, region
 			UiTema.rotulo(painel, UiTema.txt("retire_confirm_bonus", "INCLUI +{n} POR SAIR COM O CINTURÃO", {"n": bonus}),
 				UiTema.Y1, 152, yy)
 			yy += 11.0
+	var linha_dojo := str(GameState.textos_fim(f).get("dojo_lap_line", ""))  # 10f1: "VOLTA DA VITÓRIA: +n" (só quem passou o posto no dojo)
+	if linha_dojo != "":
+		linha_dojo = UiTema.txt("dojo_lap_end_line", linha_dojo, {"n": str(int(f.summary.get("dojo_lap", 0)))})  # inteiro, como o LEGADO GANHO ao lado
+	if linha_dojo != "":
+		var l_dojo := UiTema.rotulo(painel, linha_dojo.to_upper(), UiTema.CREAM, 152, yy)
+		l_dojo.name = "VoltaDaVitoria"
+		UiTema.alinhar_motivo(l_dojo, "left", "linha da conta do Legado, alinhada com as outras linhas do rodapé")
+		yy += 14.0  # respiro antes da HONRA e dos botões
 	if dica_extra != "":
 		UiTema.rotulo(painel, dica_extra.to_upper(), UiTema.Y1, 152, yy)
 		yy += 11.0

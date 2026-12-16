@@ -198,11 +198,12 @@ func _socar(auto: bool) -> Dictionary:
 	gs._ganhar(ganho)
 	gs._trunfo_depois(auto, sorteado, rodado)
 	var info := {"ganho": ganho, "critico": critico, "aparelho": aparelho_id,
-		"atributo": atributo, "texto_critico": texto, "auto": auto, "rodado": rodado}
+		"atributo": atributo, "texto_critico": texto, "auto": auto, "rodado": rodado, "critico_real": sorteado}
 	if auto:
 		gs.auto_socou.emit(ganho, critico, aparelho_id, atributo, texto)
 	else:
 		gs.clicou.emit(ganho, critico, aparelho_id, atributo, texto)
+		gs._dojo.ao_critico_do_clique(info)  # 10f1: crítico do clique no dojo = rasgo no papel (só tela)
 		if rodado:
 			gs.trunfo_disparou.emit("rodado", aparelho_id)
 	return info

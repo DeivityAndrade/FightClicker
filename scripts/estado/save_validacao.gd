@@ -98,6 +98,8 @@ func para_save() -> Dictionary:
 		salvo["career"]["start_level"] = gs.start_nivel  # 9c2, opcional: só quando a campanha nasceu adiantada
 	if gs.patrocinio_estado != "":
 		salvo["career"]["sponsor"] = gs.patrocinio_estado  # 8a2, opcional: só quando há envelope ou contrato
+	if not gs.dojo_estado.is_empty():
+		salvo["career"]["dojo"] = {"base": int(gs.dojo_estado.base), "s": float(gs.dojo_estado.s)}  # 10f1, opcional: só no dojo
 	return salvo
 
 
@@ -170,6 +172,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	var i_cint: int = gs.lutas.indice_cinturao()
 	gs.cinturao = i_cint >= 0 and gs.indice_escada > i_cint
 	_corrigir_local_pela_escada()
+	gs._dojo.validar_carreira(c)  # 10f1: career.dojo (pote congelado e segundos; depende de fama, cinturão, escolinha e local)
 	var t := str(c.get("tactic", ""))
 	gs.tatica = t if not gs.lutas.tatica(t).is_empty() else gs.lutas.tatica_padrao
 	gs.tempo_jogo = gs._numero_valido(c.get("play_seconds", 0.0))
@@ -330,6 +333,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._complexo.validar_permanente(p, r)  # 8b2: elite_reached / elite_campaign (só entram quando verdadeiros)
 	gs._secreto.validar_permanente(p, r)  # 10d1: permanent.secret (a ficha do urso; precisa de world_belts, já validado)
 	gs._templo.validar_permanente(p, r)  # 9c1: temple_reached / temple_campaign (precisa de world_belts, já validado)
+	gs._dojo.validar_permanente(p, r)  # 10f1: dojo_reached / dojo_campaign (precisa da ficha do dono, já validada)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)
 	_validar_passivas2(p, r)
@@ -379,7 +383,7 @@ func _validar_fim(v: Variant) -> Dictionary:
 	var r = v.get("result", {})
 	var rs = v.get("reason", {})
 	var pl = v.get("player", {})
-	return {
+	var fim_ok := {
 		"kind": str(v.kind), "career_number": maxi(1, gs._inteiro_valido(v.get("career_number", 1), 1.0e9)),
 		"legacy_gained": gs._inteiro_valido(v.get("legacy_gained", 0), 1.0e15),
 		"legacy_notebook": gs._inteiro_valido(v.get("legacy_notebook", 0), 1.0e15),
@@ -395,6 +399,9 @@ func _validar_fim(v: Variant) -> Dictionary:
 			"play_seconds": gs._numero_valido(s.get("play_seconds", 0.0)), "art": _validar_arte_id(s.get("art", "")),
 			"location": str(s.get("location", ""))},
 	}
+	if int(gs._inteiro_valido(s.get("dojo_lap", 0), 1.0e15)) > 0:
+		fim_ok["summary"]["dojo_lap"] = gs._inteiro_valido(s.get("dojo_lap", 0), 1.0e15)  # 10f1: volta do dojo (opcional)
+	return fim_ok
 
 
 func _emitir_tudo(pedir_arte: bool = true) -> void:
@@ -476,6 +483,7 @@ func _validar_local_e_arte(c: Dictionary) -> void:
 
 # Escada além do 1º adversário de outro local com a carreira na garagem (save editado): vai para esse local.
 func _corrigir_local_pela_escada() -> void:
+	gs._dojo.corrigir_local_sem_dono()  # 10f1: "dojo" sem o dono do torneio vencido nesta campanha volta para o templo
 	gs._templo.corrigir_local_sem_cinturao()  # 9c1: "temple" sem o Cinturão Mundial volta para o complexo
 	gs._complexo.corrigir_local_sem_cinturao()  # 8b2: "elite" sem o Cinturão Nacional volta para o centro
 	gs._centro.corrigir_local_sem_cinturao()  # 8a2: "center" sem o Cinturão do Vale volta para a academia

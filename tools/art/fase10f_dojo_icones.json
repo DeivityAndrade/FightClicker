@@ -1,0 +1,61 @@
+{
+	"_doc": "Fase 10f1 (Diretor de Arte): ícone do local e cartão da mudança do dojo. Gerador: tools/art/make_arte_fase10f_dojo_icones.gd. Lido pelo manifest_10f1.py.",
+	"sprites": {
+		"icon_location_dojo": {
+			"fps": 0.0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"notes": "Fase 10f1: ícone 9x9 do local DOJO (a folha em branco com a sala de madeira a lápis; no lugar do icon_location_gym). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"rel": "dojo/icon_location_dojo.png"
+		},
+		"ui_move_card_dojo": {
+			"fps": 0.0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"notes": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página. Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"rel": "dojo/ui_move_card_dojo.png"
+		},
+		"ui_move_card_dojo_dim": {
+			"fps": 0.0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"notes": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página (sem dinheiro: cinza). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"rel": "dojo/ui_move_card_dojo_dim.png"
+		},
+		"ui_move_card_dojo_ready": {
+			"fps": 0.0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"notes": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página (dá para pagar: página mais clara, linhas azuis). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"rel": "dojo/ui_move_card_dojo_ready.png"
+		}
+	}
+}

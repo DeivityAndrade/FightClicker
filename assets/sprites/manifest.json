@@ -1257,6 +1257,76 @@
 		"temple_bear_partner_spot": [
 			172,
 			326
+		],
+		"dojo_coach_spot": [
+			196,
+			236
+		],
+		"dojo_mentor_spot": [
+			48,
+			252
+		],
+		"dojo_mentor_2_spot": [
+			236,
+			254
+		],
+		"dojo_metronome_spot": [
+			452,
+			205
+		],
+		"dojo_sign_spot": [
+			116,
+			247
+		],
+		"dojo_compass_spot": [
+			414,
+			241
+		],
+		"dojo_tear_spot_1": [
+			196,
+			44,
+			0
+		],
+		"dojo_tear_spot_2": [
+			176,
+			90,
+			0
+		],
+		"dojo_tear_spot_3": [
+			150,
+			36,
+			0
+		],
+		"dojo_tear_spot_4": [
+			430,
+			36,
+			0
+		],
+		"dojo_tear_spot_5": [
+			410,
+			100,
+			1
+		],
+		"dojo_tear_spot_6": [
+			110,
+			90,
+			1
+		],
+		"dojo_compass_ring_1": [
+			410,
+			247
+		],
+		"dojo_compass_ring_2": [
+			372,
+			314
+		],
+		"dojo_compass_ring_3": [
+			260,
+			318
+		],
+		"dojo_compass_ring_4": [
+			522,
+			292
 		]
 	},
 	"by_data_id": {
@@ -7473,6 +7543,115 @@
 			"verso": "secret_ficha_verso",
 			"trophy": "trophy_dono",
 			"trophy_rare": "trophy_dono_rare"
+		},
+		"dojo": {
+			"bg": "dojo_bg",
+			"no_lamp": true,
+			"scene": "dojo",
+			"icon": "icon_location_dojo",
+			"suffix": "_dojo",
+			"sprite_rule": "nome do sprite + _dojo (bag_l1_idle -> bag_l1_idle_dojo).",
+			"fighter": {
+				"foco_saco": [
+					303,
+					272
+				],
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_esteira": [
+					339,
+					269
+				],
+				"foco_pera": [
+					303,
+					272
+				],
+				"foco_boneco": [
+					303,
+					272
+				],
+				"note": "O lutador fica nos MESMOS pontos da garagem. Com a pera ou o boneco em foco, usa o fighter_idle/punch no ponto do saco (303,272)."
+			},
+			"metronome": {
+				"pos": [
+					452,
+					205
+				],
+				"note": "No chao, junto da parede de madeira."
+			},
+			"people_pos": {
+				"neighbor_1": [
+					84,
+					322
+				],
+				"neighbor_2": [
+					126,
+					322
+				],
+				"neighbor_3": [
+					590,
+					322
+				],
+				"uncle_1": [
+					400,
+					324
+				],
+				"uncle_2": [
+					484,
+					262
+				],
+				"coach_1": [
+					548,
+					250
+				],
+				"note": "Fase 6d2: os mesmos pontos da garagem (sala larga). Vizinhos 1 e 2 na frente à esquerda, tio 1 na frente à direita do alvo, tio 2 no fundo à direita da porta; vizinho 3 e Prof. Nelson no canto direito (x >= 506), atrás do painel quando ele está fixado (aprovado pelo dono)."
+			},
+			"students_pos": {
+				"student_1": [
+					390,
+					250
+				],
+				"student_2": [
+					436,
+					257
+				],
+				"student_3": [
+					530,
+					316
+				],
+				"student_4": [
+					102,
+					292
+				]
+			},
+			"points": {
+				"coach": "dojo_coach_spot",
+				"mentor": "dojo_mentor_spot",
+				"mentor_2": "dojo_mentor_2_spot",
+				"metronome": "dojo_metronome_spot"
+			},
+			"chain": {},
+			"no_scenes": "Sem cena no dojo: a chegada e a vista por ~1,5 s e os 3 baloes do Osmar.",
+			"move_icon": "icon_dojo_compass",
+			"move_card": {
+				"normal": "ui_move_card_dojo",
+				"ready": "ui_move_card_dojo_ready",
+				"dim": "ui_move_card_dojo_dim"
+			},
+			"note": "Fase 10f1 (UI/UX): local 6, a sala de madeira em pe numa pagina em branco (fase10f_dojo_sprites.json). Sem parede de itens: o cenario e a pagina. Icone do HUD (icon_location_dojo) e cartao da mudanca (ui_move_card_dojo*): fase10f_dojo_icones.json."
+		},
+		"dojo_compass": {
+			"icon": "icon_dojo_compass",
+			"people": [],
+			"rings": [
+				"dojo_compass_ring_1",
+				"dojo_compass_ring_2",
+				"dojo_compass_ring_3",
+				"dojo_compass_ring_4"
+			],
+			"_nota": "Fase 10f1: O COMPASSO nao tem gente: o sprite dojo_compass_* e as rodas no chao (1, 5, 12 e 25 unidades) sao desenhados por ui/cenario_dojo.gd."
 		}
 	},
 	"palette_swap_glove": {
@@ -258642,6 +258821,1084 @@
 			"pivot": [
 				22,
 				29
+			]
+		},
+		"bag_l0_hit_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l0_hit_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				]
+			},
+			"loop": false,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l0_hit_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"bag_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l0_idle_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				],
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l0_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"bag_l0_side_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l0_side_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l0_side_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"bag_l1_hit_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l1_hit_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				]
+			},
+			"loop": false,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l1_hit_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"bag_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l1_idle_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					183
+				],
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l1_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"bag_l1_side_dojo": {
+			"file": "res://assets/sprites/equipment/bag_l1_side_dojo.png",
+			"frame_size": [
+				40,
+				76
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				20,
+				0
+			],
+			"positions": {
+				"lado_esquerdo": [
+					258,
+					160
+				]
+			},
+			"loop": true,
+			"sort_y_offset": 70,
+			"note": "Fase 10f1: versao do DOJO de bag_l1_side_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"card_dojo_compass": {
+			"file": "res://assets/sprites/dojo/card_dojo_compass.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "retrato 32x32 do cartão do gerador: o compasso na página com a roda a lápis azul.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"dojo_bg": {
+			"file": "res://assets/sprites/dojo/dojo_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"layer": "fundo",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"dojo_compass_draw": {
+			"file": "res://assets/sprites/dojo/dojo_compass_draw.png",
+			"fps": 8,
+			"frame_size": [
+				96,
+				124
+			],
+			"frames": 8,
+			"note": "traçando: o lápis dá 1 volta na roda em 8 quadros (1 s). Quando a ponta passa atrás (quadros 5..7) a perna do lápis fica atrás da agulha.",
+			"pivot": [
+				48,
+				120
+			]
+		},
+		"dojo_compass_idle": {
+			"file": "res://assets/sprites/dojo/dojo_compass_idle.png",
+			"fps": 2,
+			"frame_size": [
+				96,
+				124
+			],
+			"frames": 2,
+			"note": "gerador do dojo, parado (a ponta do lápis na roda, o cabo sobe 1 px). Pé = a agulha.",
+			"pivot": [
+				48,
+				120
+			]
+		},
+		"dojo_compass_ring": {
+			"file": "res://assets/sprites/dojo/dojo_compass_ring.png",
+			"fps": 0,
+			"frame_size": [
+				74,
+				22
+			],
+			"frames": 1,
+			"note": "a roda de treino a lápis azul, no chão, centrada no pé do compasso; desenhar antes da ordem por y.",
+			"pivot": [
+				37,
+				11
+			]
+		},
+		"dojo_sign": {
+			"file": "res://assets/sprites/dojo/dojo_sign.png",
+			"fps": 0,
+			"frame_size": [
+				46,
+				38
+			],
+			"frames": 2,
+			"hover_rect": [
+				93,
+				213,
+				46,
+				38
+			],
+			"note": "quadro 0 normal, 1 hover (contorno y1). Sombra no chão já está no dojo_bg.",
+			"pivot": [
+				23,
+				34
+			],
+			"sort_y": 247,
+			"spot": [
+				116,
+				247
+			]
+		},
+		"dojo_tear": {
+			"durations_ms": [
+				80,
+				300,
+				300,
+				250
+			],
+			"file": "res://assets/sprites/dojo/dojo_tear.png",
+			"fps": 0,
+			"frame_size": [
+				120,
+				120
+			],
+			"frames": 4,
+			"note": "só no golpe crítico e só no dojo. Quadros com duração própria (80, 300, 300, 250 ms) e depois some. Por cima do dojo_bg, por baixo de aparelhos, gente e números. Não cobre a zona do alvo.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				196,
+				44
+			],
+			"total_ms": 930
+		},
+		"grappling_dummy_l0_hit_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_hit_dojo.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l0_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"grappling_dummy_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_idle_dojo.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l0_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"grappling_dummy_l0_rest_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l0_rest_dojo.png",
+			"frame_size": [
+				66,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				27
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 270,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l0_rest_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"grappling_dummy_l1_hit_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_hit_dojo.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 3,
+			"fps": 12.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l1_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"grappling_dummy_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_idle_dojo.png",
+			"frame_size": [
+				66,
+				60
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				57
+			],
+			"positions": {
+				"centro": [
+					338,
+					279
+				]
+			},
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l1_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"grappling_dummy_l1_rest_dojo": {
+			"file": "res://assets/sprites/equipment/grappling_dummy_l1_rest_dojo.png",
+			"frame_size": [
+				66,
+				30
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				32,
+				27
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 270,
+			"note": "Fase 10f1: versao do DOJO de grappling_dummy_l1_rest_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"icon_dojo_compass": {
+			"file": "res://assets/sprites/ui/icon_dojo_compass.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "ícone 16x16 do gerador (cartão da aba EQUIPE, loja).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"kick_bag_l0_hit_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_hit_dojo.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l0_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"kick_bag_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_idle_dojo.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": true,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l0_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"kick_bag_l0_rest_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l0_rest_dojo.png",
+			"frame_size": [
+				80,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				40,
+				25
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 306,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l0_rest_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"kick_bag_l1_hit_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_hit_dojo.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": false,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l1_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"kick_bag_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_idle_dojo.png",
+			"frame_size": [
+				34,
+				80
+			],
+			"frames": 4,
+			"fps": 3.0,
+			"pivot": [
+				17,
+				0
+			],
+			"positions": {
+				"centro": [
+					336,
+					190
+				]
+			},
+			"loop": true,
+			"sort_y": 266,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l1_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"kick_bag_l1_rest_dojo": {
+			"file": "res://assets/sprites/equipment/kick_bag_l1_rest_dojo.png",
+			"frame_size": [
+				80,
+				28
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				40,
+				25
+			],
+			"positions": {
+				"canto": [
+					192,
+					318
+				]
+			},
+			"sort_y": 306,
+			"note": "Fase 10f1: versao do DOJO de kick_bag_l1_rest_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"menu_parede_dojo": {
+			"file": "res://assets/sprites/menu/menu_parede_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "fundo do menu principal depois de chegar ao dojo (permanent.dojo_reached), como o menu_parede_templo: sem cartazes.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"rope_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l0_idle_dojo.png",
+			"frame_size": [
+				18,
+				40
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				9,
+				0
+			],
+			"positions": {
+				"prego": [
+					181,
+					111
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 10f1: versao do DOJO de rope_l0_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"rope_l0_swing_back_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l0_swing_back_dojo.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda ATRÁS do personagem (desenhar POR BAIXO do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 10f1: versao do DOJO de rope_l0_swing_back_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"rope_l0_swing_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l0_swing_dojo.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda NA FRENTE do personagem (desenhar POR CIMA do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 10f1: versao do DOJO de rope_l0_swing_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"rope_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l1_idle_dojo.png",
+			"frame_size": [
+				18,
+				40
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				9,
+				0
+			],
+			"positions": {
+				"prego": [
+					181,
+					111
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 10f1: versao do DOJO de rope_l1_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"rope_l1_swing_back_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l1_swing_back_dojo.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda ATRÁS do personagem (desenhar POR BAIXO do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 10f1: versao do DOJO de rope_l1_swing_back_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"rope_l1_swing_dojo": {
+			"file": "res://assets/sprites/equipment/rope_l1_swing_dojo.png",
+			"frame_size": [
+				48,
+				80
+			],
+			"frames": 7,
+			"fps": 24.0,
+			"pivot": [
+				22,
+				75
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				]
+			},
+			"loop": false,
+			"hit_frame": 3,
+			"facing": "direita",
+			"frames_note": "Corda NA FRENTE do personagem (desenhar POR CIMA do lutador), 6 quadros sincronizados com fighter_rope.",
+			"note": "Fase 10f1: versao do DOJO de rope_l1_swing_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l0_hit_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_hit_dojo.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 5,
+			"fps": 18.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": false,
+			"sort_y": 268,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l0_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_idle_dojo.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 2,
+			"fps": 2.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": true,
+			"sort_y": 268,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l0_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l0_wall_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_wall_dojo.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l0_wall_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l0_wall_swing_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l0_wall_swing_dojo.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 6,
+			"fps": 12.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"loop": false,
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l0_wall_swing_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l1_hit_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_hit_dojo.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 5,
+			"fps": 18.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": false,
+			"sort_y": 268,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l1_hit (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_idle_dojo.png",
+			"frame_size": [
+				44,
+				84
+			],
+			"frames": 2,
+			"fps": 2.0,
+			"pivot": [
+				22,
+				81
+			],
+			"positions": {
+				"centro": [
+					330,
+					274
+				]
+			},
+			"loop": true,
+			"sort_y": 268,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l1_idle (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"speed_bag_l1_wall_dojo": {
+			"file": "res://assets/sprites/equipment/speed_bag_l1_wall_dojo.png",
+			"frame_size": [
+				48,
+				52
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				24,
+				0
+			],
+			"positions": {
+				"parede": [
+					461,
+					46
+				]
+			},
+			"layer": "frente_do_fundo",
+			"z": -40,
+			"note": "Fase 10f1: versao do DOJO de speed_bag_l1_wall_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l0_idle_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_idle_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				],
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 10f1: versao do DOJO de treadmill_l0_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l0_run_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_run_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				]
+			},
+			"loop": true,
+			"note": "Fase 10f1: versao do DOJO de treadmill_l0_run_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l0_side_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l0_side_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 10f1: versao do DOJO de treadmill_l0_side_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l1_idle_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_idle_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				],
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 10f1: versao do DOJO de treadmill_l1_idle_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l1_run_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_run_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 4,
+			"fps": 12.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"centro": [
+					336,
+					280
+				]
+			},
+			"loop": true,
+			"note": "Fase 10f1: versao do DOJO de treadmill_l1_run_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"treadmill_l1_side_dojo": {
+			"file": "res://assets/sprites/equipment/treadmill_l1_side_dojo.png",
+			"frame_size": [
+				86,
+				42
+			],
+			"frames": 1,
+			"fps": 0.0,
+			"pivot": [
+				43,
+				41
+			],
+			"positions": {
+				"lado_direito": [
+					466,
+					324
+				]
+			},
+			"note": "Fase 10f1: versao do DOJO de treadmill_l1_side_gym (sufixo _dojo): mesma forma, quadros, pivo e anim; remendo e reforco. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1."
+		},
+		"fx_dojo_tear": {
+			"durations_ms": [
+				80,
+				300,
+				300,
+				250
+			],
+			"file": "res://assets/sprites/dojo/dojo_tear.png",
+			"fps": 0,
+			"frame_size": [
+				120,
+				120
+			],
+			"frames": 4,
+			"note": "Fase 10f1: rasgo do critico (4 quadros 120x120, so a linha do rasgo; o resto e transparente). Mesma folha de dojo_tear. Gerador: tools/art/make_arte_fase10f_dojo.gd (+ manifest_10f1.py). Fase 10f1.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				196,
+				44
+			],
+			"total_ms": 930
+		},
+		"menu_dojo_view": {
+			"file": "res://assets/sprites/menu/menu_parede_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"note": "fundo do menu principal depois de chegar ao dojo (permanent.dojo_reached), como o menu_parede_templo: sem cartazes.",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			]
+		},
+		"icon_location_dojo": {
+			"file": "res://assets/sprites/dojo/icon_location_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				9,
+				9
+			],
+			"frames": 1,
+			"note": "Fase 10f1: ícone 9x9 do local DOJO (a folha em branco com a sala de madeira a lápis; no lugar do icon_location_gym). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_dojo": {
+			"file": "res://assets/sprites/dojo/ui_move_card_dojo.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página. Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_dojo_dim": {
+			"file": "res://assets/sprites/dojo/ui_move_card_dojo_dim.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página (sem dinheiro: cinza). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_move_card_dojo_ready": {
+			"file": "res://assets/sprites/dojo/ui_move_card_dojo_ready.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				20
+			],
+			"frames": 1,
+			"note": "Fase 10f1: cartão da mudança para o dojo (20x20): o Compasso traçando a roda na página (dá para pagar: página mais clara, linhas azuis). Gerador: tools/art/make_arte_fase10f_dojo_icones.gd.",
+			"pivot": [
+				0,
+				0
 			]
 		}
 	},

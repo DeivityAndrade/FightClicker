@@ -22,6 +22,7 @@ var _caixa: Control
 var _texto := ""
 var _linhas: Array = []  # [{texto, cor}] já em maiúsculas
 var _alvo: Control = null
+var largura_propria := 0.0  # 10f1: > 0 = esta dica quebra nesta largura (o sinal do dojo cabe numa linha); `esconder` zera
 var ancora_fixa := Vector2(-1, -1)  # só para o verificador: fixa a dica num ponto da tela
 
 
@@ -42,12 +43,21 @@ func _exit_tree() -> void:
 
 static func pedir(texto: String, alvo: Control = null) -> void:
 	if instancia != null:
+		instancia.largura_propria = 0.0
 		instancia.mostrar(texto, alvo)
 
 
 static func pedir_linhas(linhas: Array, alvo: Control = null) -> void:
 	if instancia != null:
+		instancia.largura_propria = 0.0
 		instancia.mostrar_linhas(linhas, alvo)
+
+
+## 10f1: dica com largura máxima própria (as outras seguem com MAX_LARG).
+static func pedir_larga(texto: String, largura: float) -> void:
+	if instancia != null:
+		instancia.largura_propria = largura
+		instancia.mostrar(texto)
 
 
 static func limpar() -> void:
@@ -93,6 +103,7 @@ func _mostrar(chave: String, linhas: Array, alvo: Control) -> void:
 
 
 func esconder() -> void:
+	largura_propria = 0.0
 	visible = false
 	_texto = ""
 	_alvo = null
@@ -145,7 +156,7 @@ func _montar() -> void:
 	var finas: Array = []  # [{texto, cor}] depois de quebrar
 	var larg := 0.0
 	for l in _linhas:
-		var partes := quebrar(str(l.texto), MAX_LARG)
+		var partes := quebrar(str(l.texto), largura_propria if largura_propria > 0.0 else MAX_LARG)
 		if partes.is_empty():
 			partes = [""]  # linha em branco de propósito (separador)
 		for parte in partes:

@@ -20,7 +20,8 @@
 		"gym": { "spot": "gym_coach_spot", "requires_milestone": "cena_primeira_academia" },
 		"center": { "spot": "center_coach_spot", "requires_milestone": "" },
 		"elite": { "spot": "center_coach_spot", "requires_milestone": "" },
-		"temple": { "spot": "temple_coach_spot", "requires_milestone": "" }
+		"temple": { "spot": "temple_coach_spot", "requires_milestone": "" },
+		"dojo": { "spot": "dojo_coach_spot", "requires_milestone": "" }
 	},
 
 	"old_photo": {

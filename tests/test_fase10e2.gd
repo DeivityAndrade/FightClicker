@@ -714,7 +714,7 @@ func _teste_textos() -> void:
 	for k in txt:
 		if "dojo" in str(k).to_lower():
 			dojo += 1
-	checar_igual(dojo, 1, "o dojo só tem o aviso `secret_dojo_unlocked` nos textos (nada do dojo aparece)")
+	checar(dojo >= 1 and txt.has("secret_dojo_unlocked"), "o aviso `secret_dojo_unlocked` segue nos textos (os textos do dojo em si chegaram na 10f1)")
 	_liberar(gs)
 
 

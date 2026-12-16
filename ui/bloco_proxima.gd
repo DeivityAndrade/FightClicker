@@ -20,6 +20,7 @@ const ALTURA_CARTAO := 92.0  # 88 + 2 da sombra do c_mudanca + 2 de ar acima do 
 const LARGURA_CARTAO := 120.0
 const PLACA := Vector2(116, 28)  # placa 9-slice do calendário no tema C (c_contagem_*): face 26 + sombra 2
 const TEXTO_X := 28.0  # x do texto dentro da placa (text_x 35 - plate x 7)
+const LARGURA_BARRA_ALTURA := 6.0  # 10f1: altura da barrinha da volta da vitória
 const LARGURA_NOME := 85.0  # 116 - 28 - 3: o nome do adversário na linha 2 (abrevia se passar)
 
 var _placa_area: Control
@@ -46,6 +47,9 @@ var _ultimo := ""
 var _medindo := false
 var _t_dica := 0.0
 var _area_dica: Control
+var _volta_barra: Control  # 10f1: barrinha da VOLTA DA VITÓRIA (enche até o teto)
+var _volta_fundo: ColorRect
+var _volta_cheio: ColorRect
 
 
 func _ready() -> void:
@@ -85,6 +89,26 @@ func _ready() -> void:
 	_dica_ret = UiTema.rotulo(_caixa, "", UiTema.COL_LEGACY_CLARO, 0, 0, 112)
 	UiTema.alinhar_motivo(_dica_ret, "left", "dica de passar o posto: texto corrido à esquerda, quebra por palavra")
 	_dica_ret.visible = false
+	# 10f1: no dojo o bloco vira VOLTA DA VITÓRIA: título, linha de Legado e uma barrinha que enche até o teto (112 x 6).
+	_volta_barra = Control.new()
+	_volta_barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_volta_barra.custom_minimum_size = Vector2(112, LARGURA_BARRA_ALTURA)
+	_volta_barra.visible = false
+	_caixa.add_child(_volta_barra)
+	_caixa.move_child(_volta_barra, _premio.get_index() + 1)
+	_volta_fundo = ColorRect.new()
+	_volta_fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_volta_fundo.color = UiTema.G0
+	_volta_fundo.size = Vector2(112, LARGURA_BARRA_ALTURA)
+	UiTema.ignorar(_volta_fundo, "fundo da barrinha da volta: retângulo do tamanho da área, sem texto")
+	_volta_barra.add_child(_volta_fundo)
+	_volta_cheio = ColorRect.new()
+	_volta_cheio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_volta_cheio.color = UiTema.P2
+	_volta_cheio.position = Vector2(1, 1)
+	_volta_cheio.size = Vector2(0, LARGURA_BARRA_ALTURA - 2.0)
+	UiTema.ignorar(_volta_cheio, "enchimento da barrinha da volta: largura segue o ganho até o teto", true)
+	_volta_barra.add_child(_volta_cheio)
 	# Cartão da mudança: 120 px (como a fita da revanche, 4 px além da caixa de cada lado).
 	_cartao_area = Control.new()
 	_cartao_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -149,12 +173,16 @@ func atualizar() -> void:
 	# Fase 5.3: a folhinha do calendário (data da luta) ou, depois do Kid, a folhinha dourada.
 	var cal := GameState.calendario_ligado()
 	var dias := GameState.dias_para_luta() if cal and not opp.is_empty() else -1
-	var completa := cal and opp.is_empty() and estado == "end"
+	var volta: Dictionary = GameState.volta_vitoria() if opp.is_empty() else {}  # 10f1: no dojo o bloco é a VOLTA DA VITÓRIA
+	var mostrar_volta := bool(volta.get("show", false))
+	var chave_volta := "%s|%d|%s|%s" % [volta.get("text", ""), int(float(volta.get("share", 0.0)) * 110.0), volta.get("hint", false), volta.get("done", false)] if mostrar_volta else ""
+	var completa := cal and opp.is_empty() and estado == "end" and not mostrar_volta
 	var placa := (dias >= 0) or completa
 	var dia := mini(GameState.dia_campanha(), 99) if dias >= 0 else 0
 	var chave := "%s|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s" % [opp.get("id", "fim"), rotulo, revanche, espere,
 		GameState.texto_stake_win(opp) if not opp.is_empty() else "", estado, str(mud.get("state", "")), texto_dica,
 		dias, dia, completa]
+	chave += "|" + chave_volta
 	if chave == _ultimo:
 		return
 	var mudou_rotulo := _ultimo != "" and _ultimo.split("|")[0] == chave.split("|")[0]
@@ -170,6 +198,10 @@ func atualizar() -> void:
 	_area_dica.visible = false
 	_placa_area.visible = false
 	_ordenar(placa)
+	_volta_barra.visible = false
+	if opp.is_empty() and mostrar_volta:
+		_mostrar_volta(volta)
+		return
 	if opp.is_empty():
 		_mostrar_sem_luta(estado, mud, completa)
 		return
@@ -325,6 +357,46 @@ func _ao_dia_mudou(_dia: int) -> void:
 	fx.z_index = 2
 	_pagina.add_child(fx)  # pivô (6,10) no canto de cima à esquerda da folhinha
 	fx.tocar([0, 1, 2, 3], 12.0, false, fx.queue_free)
+
+
+## 10f1: o dojo não tem luta: o bloco é a VOLTA DA VITÓRIA. Título, a linha de Legado ("+n DE LEGADO / +r POR MIN" vira duas linhas), a barrinha
+## até o teto; aos 10 min a linha vira o aviso (dourado) e aos 40 min "VOLTA COMPLETA". A explicação vem na dica (hover) do bloco.
+func _mostrar_volta(v: Dictionary) -> void:
+	_marca_area.visible = false
+	_selo_area.visible = false
+	_verde.visible = false
+	_dica_ret.visible = false
+	_icone_cinturao.visible = false
+	_caixa.position.x = 4.0
+	_largura_caixa(112.0)
+	_nome.visible = true
+	_nome.text = str(v.title).to_upper()
+	_nome.custom_minimum_size.x = 116.0
+	_nome.size.x = 116.0
+	_nome.add_theme_color_override("font_color", UiTema.COL_TEXT_CLARO)
+	_premio.visible = true
+	_premio.text = _texto_volta(v).to_upper().replace(" / ", "\n")
+	_premio.custom_minimum_size.x = 116.0
+	_premio.size.x = 116.0
+	var cor := UiTema.COL_LEGACY_CLARO
+	if bool(v.done) or bool(v.hint):
+		cor = UiTema.BR1  # o texto do bloco é de papel claro: o aviso e o "VOLTA COMPLETA" vão em marrom, não em dourado
+	_premio.add_theme_color_override("font_color", cor)
+	_volta_barra.visible = true
+	_volta_cheio.color = UiTema.Y1 if bool(v.done) else UiTema.P2
+	_volta_cheio.size.x = roundf(clampf(float(v.share), 0.0, 1.0) * 110.0)
+	_area_dica.visible = true
+	_medir()
+
+
+## Linha do bloco da volta com os números pela formatação do jogo (K, M...): o GameState manda os valores crus em `legacy_now` e `rate_per_min`.
+func _texto_volta(v: Dictionary) -> String:
+	if bool(v.done):
+		return str(v.text)
+	if bool(v.hint):
+		var total := int(GameState.dica_aposentar().get("legacy", 0))
+		return UiTema.txt("dojo_lap_hint", str(v.text), {"n": NumberFormat.fmt(float(total))})
+	return UiTema.txt("dojo_lap_line", str(v.text), {"n": NumberFormat.fmt(float(v.legacy_now)), "r": NumberFormat.fmt(float(v.rate_per_min))})
 
 
 ## Sem adversário agora: "move" (só luta na academia: cartão da mudança), "end" (escada completa) ou o aviso antigo.
@@ -497,7 +569,7 @@ func _medir() -> void:
 func _texto_premio() -> String:
 	var opp: Dictionary = GameState.proximo_adversario()
 	if opp.is_empty():
-		return ""
+		return str(GameState.volta_vitoria().get("help", "")).to_upper() if GameState.no_dojo() else ""  # 10f1: a ajuda da volta da vitória
 	if bool(opp.belt):
 		return GameState.texto_ui("hint_prize_belt")
 	return GameState.preencher(GameState.texto_ui("hint_prize"), {"dinheiro": NumberFormat.fmt(GameState.premio_dinheiro(opp)),
