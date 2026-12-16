@@ -157,3 +157,4 @@ O jogo não foi rodado para este escopo. **O dono só joga no fim:** cada decis�
 ## Decisões do dono sobre o escopo da 10f (2026-12-15)
 - **F1, F3, F4, F5 e F6 aprovadas** como recomendado pelo Diretor.
 - **F2:** o dono escolhe o conceito do dojo vendo os 3 mockups.
+- **F2 decidida pelo dono (2026-12-15):** conceito **A, "Página em branco"**. Próximo: amostra caprichada antes do cenário final.
