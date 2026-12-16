@@ -292,7 +292,7 @@ passam. O ponto **2** não estava na nota B8 do QA, mas o retângulo dele cobre 
 | 3 | [150, 36, 0] | **[40, 40, 0]** | 54–116 × 54–146 | papel à esquerda da sala |
 | 4 | [430, 36, 0] | **[410, 100, 1]** | 455–517 × 114–206 | borda direita da parede (era o 5) |
 | 5 | [410, 100, 1] | **[100, 110, 1]** | 145–207 × 124–216 | borda esquerda da parede, embaixo |
-| 6 | [110, 90, 1] | **[480, 40, 0]** | 494–556 × 54–146 | papel à direita da sala |
+| 6 | [110, 90, 1] | **[251, 0, 0]** | 265–327 × 14–106 | topo da parede, entre o "R" e os números (o Diretor de Arte vetou [480, 40, 0]: ficava atrás da loja) |
 - Conferido por conta no `fase10f2_sim.py exportar` (nenhum retângulo cruza a caixa do "R" nem o alvo; `tear_spots` e `tear_forbidden` no
   casos). Os números do clique saem em cima do alvo (x ~330–425, y ~85–165 na amostra): nenhum ponto novo passa por lá.
 - Só posição: a arte do rasgo, os 4 quadros e os 0,8 s não mudam (regra "aprovado não mexe"). O antes e depois do desenho e o som de papel

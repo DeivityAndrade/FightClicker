@@ -130,6 +130,8 @@ func trava_aberta(trava: String) -> bool:
 		return int(gs.permanente.get("national_belts", 0)) > 0 or gs.cinturao_nacional()
 	if trava == "temple":  # 9c2: aberta na 1ª subida da linhagem ao templo
 		return bool(gs.permanente.get("temple_reached", false))
+	if trava == "dojo":  # 10f2: aberta na 1ª chegada da linhagem ao dojo
+		return bool(gs.permanente.get("dojo_reached", false))
 	if trava == "elite":  # 8b2: aberta na 1ª mudança da linhagem para o complexo
 		return bool(gs.permanente.get("elite_reached", false))
 	if trava.begins_with("black_cat:"):  # Ronda: nível da lenda do Gato Preto >= N

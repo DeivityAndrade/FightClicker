@@ -18,6 +18,7 @@ const CAMINHO_CENTRO := "res://data/center.json"  # 8a2: região CENTRO e nós d
 const CAMINHO_ELITE := "res://data/elite.json"  # 8b2: região ELITE e nós da árvore
 const CAMINHO_LINHAGEM := "res://data/linhagem.json"  # 9a2: região LINHAGEM e nós da árvore
 const CAMINHO_RONDA := "res://data/ronda.json"  # Ronda: região GATO PRETO e nós da árvore
+const CAMINHO_DOJO := "res://data/dojo.json"  # 10f2: região DOJO (bloco skill_tree do dojo.json)
 const CAMINHO_TEMPLO := "res://data/temple.json"  # 9c2: região TEMPLO e os 2 degraus de "começar mais à frente"
 
 # Tipos de efeito da árvore (Fase 4). Tipo desconhecido: nó ignorado.
@@ -105,7 +106,7 @@ var crew_click: Dictionary = {}  # Fase 5.2: {id, cost, crew_share, icon, name, 
 static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios: String = CAMINHO_ADVERSARIOS,
 		caminho_loja: String = CAMINHO_LOJA, caminho_carreira: String = CAMINHO_CARREIRA, caminho_arvore: String = CAMINHO_ARVORE,
 		caminho_liga: String = "auto", caminho_centro: String = "auto", caminho_ronda: String = "auto",
-		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto", caminho_liga_mundial: String = "auto", caminho_templo: String = "auto", caminho_liga_secreta: String = "auto") -> FightData:
+		caminho_liga_nacional: String = "auto", caminho_elite: String = "auto", caminho_linhagem: String = "auto", caminho_liga_mundial: String = "auto", caminho_templo: String = "auto", caminho_liga_secreta: String = "auto", caminho_dojo: String = "auto") -> FightData:
 	var d := FightData.new()
 	d._ler_lutas(TrainingData._ler_json(caminho_lutas))
 	d._ler_adversarios(TrainingData._ler_json(caminho_adversarios))
@@ -145,7 +146,9 @@ static func carregar(caminho_lutas: String = CAMINHO_LUTAS, caminho_adversarios:
 		caminho_linhagem = CAMINHO_LINHAGEM if caminho_arvore == CAMINHO_ARVORE else ""
 	if caminho_templo == "auto":  # 9c2: região TEMPLO e os degraus (completam a vizinhança de `ctr_metro_8` e `elt_pico`); arquivo ausente = árvore da 9c1
 		caminho_templo = CAMINHO_TEMPLO if caminho_arvore == CAMINHO_ARVORE else ""
-	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda), caminho_elite), caminho_linhagem), caminho_templo))
+	if caminho_dojo == "auto":  # 10f2: região DOJO (completa a vizinhança de `tpl_bell`); só com o templo lido; arquivo ou bloco ausente = árvore da 10f1
+		caminho_dojo = CAMINHO_DOJO if caminho_templo == CAMINHO_TEMPLO else ""
+	d._ler_arvore(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(_arvore_com_centro(TrainingData._ler_json(caminho_arvore), caminho_centro), caminho_ronda), caminho_elite), caminho_linhagem), caminho_templo), caminho_dojo))
 	return d
 
 

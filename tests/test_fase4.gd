@@ -64,7 +64,7 @@ func rodar_testes() -> void:
 
 func _teste_dados() -> void:
 	var d := FightData.carregar()
-	checar_igual(d.arvore.size(), 74, "74 nós no mapa (5 da 9c2: 3 do TEMPLO + 2 degraus, 4 da LINHAGEM, 9a2 + 12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda + 12 do P1d + 4 da ELITE, 8b2)")
+	checar_igual(d.arvore.size(), 78, "78 nós no mapa (4 da região DOJO, 10f2 + 5 da 9c2: 3 do TEMPLO + 2 degraus, 4 da LINHAGEM, 9a2 + 12 antigos + 27 novos + 4 do Muay Thai, 7b1 + 3 do CENTRO, 8a2 + 3 do GATO PRETO, Ronda + 12 do P1d + 4 da ELITE, 8b2)")
 	var total := 0
 	var ramos := {}
 	var barato_por_ramo := {}
