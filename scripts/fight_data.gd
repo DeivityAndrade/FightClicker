@@ -539,17 +539,63 @@ func _campos_secretos(a: Dictionary, item: Dictionary, id: String) -> void:
 			if not str(chave).begins_with("_"):
 				t3[str(chave)] = (ms[chave].duplicate(true) if (ms[chave] is Dictionary) else ms[chave])
 		a["mestre_screen"] = t3
+	_campos_dono(a, item, id)
 	var ch = item.get("challenge", null)
 	if ch is Dictionary and str(ch.get("type", "")) == "no_paw":
 		a["challenge"] = {"type": "no_paw", "min_life": TrainingData._num(ch, "min_life", 0.9, 0.0, 1.0, id + ".challenge."), "text": TrainingData._txt(ch, "text", "")}
 	elif ch is Dictionary and str(ch.get("type", "")) == "no_heavy":  # 10e1: vencer sem golpe forte (nem o dele nem o da sombra)
 		a["challenge"] = {"type": "no_heavy", "text": TrainingData._txt(ch, "text", "")}
+	elif ch is Dictionary and str(ch.get("type", "")) == "ko_soul":  # 10e2: o dono: o K.O. final cai dentro da janela da alma
+		a["challenge"] = {"type": "ko_soul", "text": TrainingData._txt(ch, "text", "")}
 	elif ch is Dictionary and str(ch.get("type", "")) == "ko_open":  # 10d2: vencer antes do fim com o golpe final dentro da janela
 		a["challenge"] = {"type": "ko_open", "text": TrainingData._txt(ch, "text", "")}
 	var tr = item.get("trophy", null)
 	if tr is Dictionary:
 		a["trophy"] = {"id": TrainingData._txt(tr, "id", "urso_claw"), "sprite": TrainingData._txt(tr, "sprite", ""), "sprite_rare": TrainingData._txt(tr, "sprite_rare", ""),
 			"name": TrainingData._txt(tr, "name", ""), "name_rare": TrainingData._txt(tr, "name_rare", "")}
+
+
+## 10e2: campos do dono do torneio (só o que tem `phase1`): a fase 1 (o caçador, com o roteiro `draw`), a troca, a tela, o cartaz, o verso, o dojo e a fala do Osmar.
+## Tudo o que não é F/A/R e roteiro é só apresentação. `phase1` inválida = o dono luta só a fase 2, com aviso.
+func _campos_dono(a: Dictionary, item: Dictionary, id: String) -> void:
+	for chave in ["name_f2", "verso", "dojo_line", "osmar_line"]:
+		a[chave] = TrainingData._txt(item, chave, "")
+	var w = item.get("wanted", null)
+	if w is Dictionary:
+		a["wanted"] = {"title": TrainingData._txt(w, "title", ""), "reward": TrainingData._txt(w, "reward", ""), "paid": TrainingData._txt(w, "paid", "")}
+	var ds = item.get("dono_screen", null)
+	if ds is Dictionary:
+		var t := {}
+		for chave in ds:
+			if not str(chave).begins_with("_"):
+				t[str(chave)] = (ds[chave].duplicate(true) if (ds[chave] is Dictionary or ds[chave] is Array) else ds[chave])
+		a["dono_screen"] = t
+	var p1 = item.get("phase1", null)
+	if not (p1 is Dictionary):
+		return
+	var pv := _validar_passiva_adv(p1.get("passive", null), id + ".phase1")
+	var ok: bool = pv.has("bear") and str(pv.bear.get("heavy", "")) == "draw"
+	var f1 := {"name": TrainingData._txt(p1, "name", "")}
+	for chave in ["strength", "agility", "endurance"]:
+		var v = p1.get(chave, null)
+		if not (v is float or v is int) or float(v) <= 0.0:
+			ok = false
+		else:
+			f1[chave] = float(v)
+	var b = item.get("between", {})
+	var entre := {"carry_life": true, "heal": 0.0, "turn_s": 3.0, "turn_s_short": 1.0, "skip_after_s": 0.3}
+	if b is Dictionary:
+		entre["carry_life"] = b.get("carry_life", true) != false
+		entre["heal"] = TrainingData._num(b, "heal", 0.0, 0.0, 1.0, id + ".between.")
+		entre["turn_s"] = TrainingData._num(b, "turn_s", 3.0, 0.5, 3.0, id + ".between.")
+		entre["turn_s_short"] = TrainingData._num(b, "turn_s_short", 1.0, 0.2, 1.0, id + ".between.")
+		entre["skip_after_s"] = TrainingData._num(b, "skip_after_s", 0.3, 0.0, 3.0, id + ".between.")
+	if not ok:
+		push_warning("FightData: phase1 de '%s' inválida (F/A/R > 0 e passive.bear com heavy \"draw\"); o dono luta só a fase 2." % id)
+		return
+	f1["passive"] = pv
+	a["phase1"] = f1
+	a["between"] = entre
 
 
 ## 10d1: passive.bear (design §10.2). Qualquer campo fora da faixa = o roteiro todo é descartado, com aviso ({} = sem roteiro).
@@ -569,8 +615,8 @@ func _validar_bear(b: Variant, id: String) -> Dictionary:
 		push_warning("FightData: passive.bear.order de '%s' inválido (1-6 de paw/scratch, com ao menos 1 paw); sem roteiro." % id)
 		return {}
 	var heavy := str(b.get("heavy", ""))
-	if heavy != "" and heavy != "jam" and heavy != "echo":
-		push_warning("FightData: passive.bear.heavy de '%s' inválido (só \"jam\" ou \"echo\"); sem roteiro." % id)
+	if heavy != "" and heavy != "jam" and heavy != "echo" and heavy != "draw" and heavy != "soul":
+		push_warning("FightData: passive.bear.heavy de '%s' inválido (só \"jam\", \"echo\", \"draw\" ou \"soul\"); sem roteiro." % id)
 		return {}
 	var faixas := {"stand_s": [0.8, 2.0], "on4_s": [0.0, 3.0], "recover_s": [0.0, 60.0], "scratch_gap_s": [0.5, 3.0], "paw_mult": [0.0, 5.0],
 		"paw_dodge_add": [0.0, 1.0], "scratch_mult": [0.0, 2.0], "open_s": [0.0, 3.0], "open_mult": [1.0, 3.0]}
@@ -590,7 +636,11 @@ func _validar_bear(b: Variant, id: String) -> Dictionary:
 		if seguidos:
 			push_warning("FightData: passive.bear.order de '%s' com 2 paw seguidos; sem roteiro." % id)
 			return {}
+	if heavy == "draw" or heavy == "soul":  # 10e2: o dono do torneio: o aviso (a mão no coldre / a mão em brasa) dura >= 0,8 s; a janela de 0,3 a 2 s
+		faixas["open_s"] = [0.3, 2.0]
 	var r := {"order": ordem}
+	if heavy == "draw" or heavy == "soul":
+		r["heavy"] = heavy
 	if heavy == "jam":
 		r["heavy"] = "jam"
 		r["jam_free_only"] = b.get("jam_free_only", false) == true
@@ -613,7 +663,35 @@ func _validar_bear(b: Variant, id: String) -> Dictionary:
 			push_warning("FightData: passive.bear.echo_dodge_cap de '%s' inválido; sem roteiro." % id)
 			return {}
 		r["echo_dodge_cap"] = float(ec)
-	if float(r.recover_s) < float(r.open_s):
+	if heavy == "draw":  # o duelo cortado: depois do corte ele só ataca depois de `break_recover_s` (>= a janela e >= o aviso); `break_tactics` = táticas que cortam com qualquer golpe
+		var br = b.get("break_recover_s", null)
+		if not (br is float or br is int) or float(br) < float(r.open_s) - 1.0e-9 or float(br) < float(r.stand_s) - 1.0e-9 or float(br) > 10.0:
+			push_warning("FightData: passive.bear.break_recover_s de '%s' inválido (>= open_s e >= stand_s); sem roteiro." % id)
+			return {}
+		r["break_recover_s"] = float(br)
+		var bt = b.get("break_tactics", [])
+		var lista: Array = []
+		if not (bt is Array):
+			push_warning("FightData: passive.bear.break_tactics de '%s' inválido; sem roteiro." % id)
+			return {}
+		for x in bt:
+			if tatica(str(x)).is_empty():
+				push_warning("FightData: passive.bear.break_tactics de '%s' com tática desconhecida; sem roteiro." % id)
+				return {}
+			lista.append(str(x))
+		r["break_tactics"] = lista
+	if heavy == "soul":  # a alma: a barra dele sobe `soul_heal` (0-0,3) da vida dele; no máximo `soul_max` (1-3) por luta
+		var sh = b.get("soul_heal", null)
+		var sm = b.get("soul_max", null)
+		if not (sh is float or sh is int) or float(sh) < 0.0 or float(sh) > 0.3:
+			push_warning("FightData: passive.bear.soul_heal de '%s' fora de 0-0,3; sem roteiro." % id)
+			return {}
+		if not (sm is float or sm is int) or float(sm) < 1.0 or float(sm) > 3.0 or float(sm) != floorf(float(sm)):
+			push_warning("FightData: passive.bear.soul_max de '%s' fora de 1-3 (inteiro); sem roteiro." % id)
+			return {}
+		r["soul_heal"] = float(sh)
+		r["soul_max"] = int(sm)
+	if heavy != "draw" and float(r.recover_s) < float(r.open_s):
 		push_warning("FightData: passive.bear.recover_s de '%s' menor que open_s; sem roteiro." % id)
 		return {}
 	r["paw_crit"] = b.get("paw_crit", true) != false

@@ -383,6 +383,8 @@ func textos_fim(f: Dictionary = {}) -> Dictionary:
 	var nome: String = opp.get("name", str(f.opponent))
 	var atributo := str(r.get("attribute", "strength"))
 	var res: Dictionary = f.result
+	if int(r.get("defeat_phase", 0)) == 2 and str(opp.get("name_f2", "")) != "":
+		nome = str(opp.name_f2)  # 10e2: na 2ª fase quem venceu é O CREDOR
 	var quem := ""
 	if bool(res.get("ko", false)):
 		quem = gs.preencher(texto_ui("end_who_ko"), {"nome": nome, "n": int(r.get("round", 1))})
@@ -443,6 +445,15 @@ func textos_fim(f: Dictionary = {}) -> Dictionary:
 		saida["passive_note"] = nota_adv.text
 		saida["passive_note_tip"] = nota_adv.tip
 		saida["passive_note_id"] = nota_adv.id
+	if int(r.get("defeat_phase", 0)) > 0:  # 10e2: o dono: "CAIU NA 1ª/2ª FASE" e, na 2ª, "ALMA DEVOLVIDA: REGULAMENTO"
+		saida["defeat_phase"] = int(r.defeat_phase)
+		saida["defeat_phase_text"] = texto_ui("defeat_phase_%d" % int(r.defeat_phase), "")
+		saida["defeat_soul_text"] = texto_ui("defeat_soul_returned", "") if int(r.defeat_phase) == 2 else ""
+		var dicas_dono := lista_ui("tip_opp_adv_dono")  # a dica é da fase em que caiu: 1ª = as 2 primeiras (saque), 2ª = a da alma
+		if dicas_dono.size() >= 3 and str(saida.get("opp_note_id", "")).begins_with("adv_dono"):
+			var ix := int(r.get("seed", 0)) % 2 if int(r.defeat_phase) == 1 else 2
+			saida["opp_note_tip"] = str(dicas_dono[ix])
+			saida["passive_note_tip"] = str(dicas_dono[ix])
 	var dica_bento: String = gs._templo.dica_do_fim(f)  # 9c1: 3ª dica contra o Bento (a 2ª arte que mais ajuda)
 	if dica_bento != "":
 		saida["bento_tip"] = dica_bento

@@ -53,7 +53,7 @@ func _bento() -> Dictionary:
 # ---------------------------------------------------------------- dados
 func _teste_dados() -> void:
 	var l: FightData = gs.lutas
-	checar_igual(l.adversarios.size(), 21, "escada = 6 + 4 + 4 + 4 mundiais + o urso (10d1) + o ciborgue (10d2)")
+	checar_igual(l.adversarios.size(), 22, "escada = 6 + 4 + 4 + 4 mundiais + o urso (10d1) + o ciborgue (10d2)")
 	for i in 4:
 		checar_igual(str(l.adversarios[14 + i].id), ["opp_mun_1", "opp_mun_2", "opp_mun_3", "opp_mun_champ"][i], "índice %d" % (14 + i))
 	checar_igual(l.ligas.size(), 4, "4 ligas lidas (a 4ª é a secreta, 10d1)")

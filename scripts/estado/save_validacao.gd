@@ -296,6 +296,14 @@ func _validar_luta(v: Variant) -> Dictionary:
 			luta_ok.result["bear"]["echoes"] = es
 			luta_ok.result["bear"]["echo_hits"] = gs._inteiro_valido(urso_r.get("echo_hits", 0), 1000.0)
 			luta_ok.result["bear"]["heavy_hits"] = gs._inteiro_valido(urso_r.get("heavy_hits", 0), 1000.0)
+	if gs._secreto.e_dono(opp):  # 10e2: o dono: a fase em que a luta acabou (1|2) e as almas da fase 2 ([t, vida tirada, cura dele, volta]; o desafio `ko_soul` lê)
+		luta_ok.result["phase_end"] = clampi(gs._inteiro_valido(r.get("phase_end", 2), 2.0), 1, 2)
+		if luta_ok.result.has("bear") and urso_r is Dictionary and urso_r.get("souls", null) is Array:
+			var al: Array = []
+			for x in urso_r.souls:
+				if x is Array and x.size() >= 4 and al.size() < 3:
+					al.append([gs._numero_valido(x[0]), gs._numero_valido(x[1]), gs._numero_valido(x[2]), gs._numero_ou(x[3], -1.0)])
+			luta_ok.result["bear"]["souls"] = al
 	if com_b:
 		luta_ok["plan_b"] = true
 	# Motivo calculado em lutar(); ausente (save antigo) = calculado sob demanda.

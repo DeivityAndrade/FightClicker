@@ -458,7 +458,7 @@ func _vitorias() -> void:
 			continue
 		var resumo2: Dictionary = au.gs.concluir_luta()
 		au._exigir(bool(resumo2.get("secret_won", false)), q[0], "o resumo é de vitória secreta")
-		au._exigir((str(resumo2.get("secret_close_line", "")) != "") == (not q[2]), q[0], "a linha de fecho só na 1ª vitória")
+		au._exigir(str(resumo2.get("secret_close_line", "")) == "" and not (resumo2.get("secret_wanted", {}) as Dictionary).is_empty(), q[0], "10e2: o fecho cedeu o lugar ao cartaz PROCURA-SE do dono")
 		await _abrir_vitoria(q[0], resumo2)
 	if au._quer("f10e1_estante"):
 		au._f10a._montar("temple", {})

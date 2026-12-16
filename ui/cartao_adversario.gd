@@ -78,7 +78,19 @@ func montar(d: Dictionary) -> void:
 	var y_tira := y + 5.0
 	if not tira.is_empty():
 		y += 5.0 + TIRA_ALT + 1.0 + 9.0
-	var desafio: Dictionary = d.get("bear_challenge", d.get("cyborg_challenge", d.get("mestre_challenge", {}))) if bool(d.get("secret", false)) else {}
+	# 10e2: o dono: a tirinha de 4 quadros (29x34, em fileira) e, embaixo, as 4 regras numeradas, uma por linha, na cor do quadro
+	var tira_dono: Array = []
+	var don: Variant = d.get("dono", {}) if bool(d.get("secret", false)) else {}
+	if don is Dictionary and not (don as Dictionary).is_empty() and (don as Dictionary).get("strip", []) is Array and ((don as Dictionary).strip as Array).size() == 4:
+		tira_dono = ((don as Dictionary).strip as Array).duplicate()
+	var y_tira_dono := y + 5.0
+	if not tira_dono.is_empty():
+		y += 5.0 + TIRA_ALT + 3.0 + float(tira_dono.size()) * PASSO
+	var chance1 := str((d.get("phase1_chance", {}) as Dictionary).get("text", "")) if d.get("phase1_chance", {}) is Dictionary else ""
+	var y_chance1 := y + 4.0
+	if chance1 != "":
+		y += 4.0 + PASSO
+	var desafio: Dictionary = d.get("bear_challenge", d.get("cyborg_challenge", d.get("mestre_challenge", d.get("dono_challenge", {})))) if bool(d.get("secret", false)) else {}
 	var des_linhas: Array[String] = []
 	var tip_linhas: Array[String] = []
 	var y_des := y + 5.0
@@ -129,6 +141,11 @@ func montar(d: Dictionary) -> void:
 		_texto(linha_luta, UiTema.Y1, y_luta).name = "LinhaLutaUrso"
 	if not tira.is_empty():
 		_tirinha(y_tira, tira)
+	if not tira_dono.is_empty():
+		_tirinha_dono(y_tira_dono, tira_dono)
+	if chance1 != "":
+		var lc := _texto([chance1.to_upper()], UiTema.Y1, y_chance1)
+		lc.name = "LinhaChancePasso1"
 	if not des_linhas.is_empty():
 		_texto(des_linhas, UiTema.GR3 if bool(desafio.get("done_before", false)) else UiTema.WHITE, y_des).name = "LinhaDesafioUrso"
 	if not tip_linhas.is_empty():
@@ -167,6 +184,59 @@ func _tirinha(y: float, rotulos: Array) -> void:
 		var l := UiTema.rotulo(self, texto, cores[i], lx, y + TIRA_ALT + 2.0)
 		l.name = "TirinhaRotulo%d" % (i + 1)
 		l.size = Vector2(w, 9)
+
+
+## 10e2: a tirinha do dono: 4 quadros de 29x34 (a pose de cada regra, recorte da folha em 1/4) e as 4 regras numeradas embaixo, uma por linha, na cor do quadro.
+func _tirinha_dono(y: float, rotulos: Array) -> void:
+	var hud: Dictionary = UiTema.manifest().get("by_data_id", {}).get("dono_hud", {})
+	var quadros: Array = hud.get("tira_quadros", [])
+	var cores := [UiTema.Y1, UiTema.R3, UiTema.P2, UiTema.GR3]
+	var larg_q := 29.0
+	var folga := roundf((INTERIOR - larg_q * 4.0) / 3.0)
+	for i in mini(4, quadros.size()):
+		var x := PAD + (larg_q + folga) * float(i)
+		var caixa := ColorRect.new()
+		caixa.name = "TirinhaDonoQuadro%d" % (i + 1)
+		caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		caixa.color = UiTema.INK
+		caixa.position = Vector2(x, y)
+		caixa.size = Vector2(larg_q, TIRA_ALT)
+		caixa.set_meta("ui_fundo_escuro", true)
+		add_child(caixa)
+		var tex := _quadro_dono(quadros[i], hud.get("tira_recorte", [40, 10, 112, 136]))
+		if tex != null:
+			var img := TextureRect.new()
+			img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			img.texture = tex
+			img.position = Vector2(roundf((larg_q - float(tex.get_width())) / 2.0), roundf((TIRA_ALT - float(tex.get_height())) / 2.0))
+			img.size = Vector2(tex.get_width(), tex.get_height())
+			img.stretch_mode = TextureRect.STRETCH_KEEP
+			caixa.add_child(img)
+		var num := UiTema.rotulo(self, "%d %s" % [i + 1, str(rotulos[i]).to_upper()], cores[i], PAD, y + TIRA_ALT + 3.0 + float(i) * PASSO, INTERIOR, HORIZONTAL_ALIGNMENT_CENTER)
+		num.name = "TirinhaDonoRegra%d" % (i + 1)
+
+
+static func _quadro_dono(spec: Array, rec: Array) -> Texture2D:
+	var chave := "dono" + str(spec) + str(rec)
+	if _tira_cache.has(chave):
+		return _tira_cache[chave]
+	var nome := "opp_sec_demonio_" + str(spec[0])
+	var def: Dictionary = UiTema.sprite(nome)
+	if def.is_empty() or UiTema.textura(nome) == null:
+		return null
+	var fonte: Image = UiTema.textura(nome).get_image()
+	var fs: Array = def.get("frame_size", [176, 152])
+	var q := int(spec[1])
+	var reg := Rect2i(q * int(fs[0]) + int(rec[0]), int(rec[1]), int(rec[2]), int(rec[3])).intersection(Rect2i(0, 0, fonte.get_width(), fonte.get_height()))
+	if reg.size.x <= 0 or reg.size.y <= 0:
+		return null
+	fonte.convert(Image.FORMAT_RGBA8)
+	var base := Image.create(int(rec[2]), int(rec[3]), false, Image.FORMAT_RGBA8)
+	base.blend_rect(fonte, reg, Vector2i(reg.position.x - q * int(fs[0]) - int(rec[0]), reg.position.y - int(rec[1])))
+	base.resize(int(rec[2]) / 4, int(rec[3]) / 4, Image.INTERPOLATE_LANCZOS)
+	var tex := ImageTexture.create_from_image(base)
+	_tira_cache[chave] = tex
+	return tex
 
 
 ## Um quadro da tirinha: a sombra (se houver) e o mestre empilhados no mesmo recorte, reduzidos a 1/4 e guardados (um por quadro).

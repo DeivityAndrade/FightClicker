@@ -107,6 +107,22 @@ func _initialize() -> void:
 	_salvar("mestre_keys", _mestre_chaveiro())
 	_salvar("mestre_whoosh", _mestre_direto())
 	_salvar("mestre_drum", _mestre_letreiro())
+	# Fase 10e2 (DEPOIS de todos): os sons do DONO do torneio (Cobrador e Credor).
+	_salvar("dono_spur", _dono_espora(false))
+	_salvar("dono_draw_hit", _dono_saque())
+	_salvar("dono_draw_broken", _dono_espora(true))
+	_salvar("dono_fall", _dono_queda())
+	_salvar("dono_hat_roll", _dono_chapeu())
+	_salvar("dono_pistol_melt", _dono_pistola_derrete())
+	_salvar("dono_ember", _dono_brasa(0.7, true))
+	_salvar("dono_rise", _dono_levanta())
+	_salvar("dono_soul_warn", _dono_brasa(0.5, false))
+	_salvar("dono_soul_grab", _dono_agarrao())
+	_salvar("dono_soul_take", _dono_alma(true))
+	_salvar("dono_soul_back", _dono_alma(false))
+	_salvar("dono_soul_swallow", _dono_engole())
+	_salvar("dono_soul_keep", _dono_tampa())
+	_salvar("dono_ko", _dono_ko())
 	print("sfx gerados em ", PASTA)
 	quit(0)
 
@@ -1435,4 +1451,232 @@ func _mestre_letreiro() -> PackedFloat32Array:
 		fase += TAU * (82.0 * (1.0 + 0.8 * exp(-t * 40.0))) / TAXA
 		var toc := sin(TAU * 360.0 * t) * exp(-t * 70.0) * 0.5
 		s[i] = (sin(fase) * exp(-t * 16.0) + toc) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.45)
+
+
+# --- Fase 10e2 - o DONO do torneio. Fase 1: seco, couro e metal. Fase 2: grave, brasa. Sem tiro, sem grito. ---
+
+# Espora: rodela de metal girando (3 tilintares agudos e curtos). "arrasta" = mais lenta, com bufo de ar.
+func _dono_espora(arrasta: bool) -> PackedFloat32Array:
+	var n := int((0.42 if arrasta else 0.34) * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var inicios := [0.0, 0.09, 0.2] if arrasta else [0.0, 0.06, 0.12]
+	var freqs := [1900.0, 2460.0, 2150.0]
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var v := 0.0
+		for k in 3:
+			var tt := t - float(inicios[k])
+			if tt >= 0.0:
+				var f := float(freqs[k])
+				v += (sin(TAU * f * tt) + 0.6 * sin(TAU * f * 2.41 * tt)) * exp(-tt * 38.0) * minf(tt / 0.001, 1.0) * (0.9 - 0.2 * k)
+		if arrasta:
+			lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.1
+			v += lp * sin(PI * minf(t / 0.3, 1.0)) * 0.9
+		s[i] = v
+	return _normalizar(s, 0.3 if arrasta else 0.7)  # o sinal (espora sem arrasto) é o aviso do saque: +7 dB para dar para ouvir (QA)
+
+
+# Saque: estalo de couro (ruido agudo curtissimo) + soco seco de quadril. Nada de tiro.
+func _dono_saque() -> PackedFloat32Array:
+	var n := int(0.2 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.35
+		var estalo := (r - lp) * exp(-t * 90.0) * 0.9
+		fase += TAU * (60.0 + 130.0 * exp(-t * 35.0)) / TAXA
+		var corpo := sin(fase) * exp(-t * 22.0) * 0.8
+		s[i] = (estalo + corpo) * minf(t / 0.001, 1.0)
+	return _normalizar(s, 0.5)
+
+
+# Queda de costas: pancada de corpo no chao, seca, com poeira.
+func _dono_queda() -> PackedFloat32Array:
+	var n := int(0.4 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (46.0 * (1.0 + 0.9 * exp(-t * 28.0))) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.09
+		s[i] = (sin(fase) * exp(-t * 10.0) + lp * exp(-t * 18.0) * 0.7) * minf(t / 0.003, 1.0)
+	return _normalizar(s, 0.5)
+
+
+# Chapeu rolando na aba: tocs de madeira/feltro que vao ficando mais espacados e fracos.
+func _dono_chapeu() -> PackedFloat32Array:
+	var n := int(0.55 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var inicios := [0.0, 0.09, 0.19, 0.31, 0.45]
+	for i in n:
+		var t := float(i) / TAXA
+		var v := 0.0
+		for k in inicios.size():
+			var tt := t - float(inicios[k])
+			if tt >= 0.0:
+				v += sin(TAU * (230.0 - 20.0 * k) * tt) * exp(-tt * 55.0) * (1.0 - 0.18 * k)
+		s[i] = v * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.3)
+
+
+# Pistola derretendo: chiado de metal esquentando, com bolhas graves estalando.
+func _dono_pistola_derrete() -> PackedFloat32Array:
+	var n := int(0.9 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * (0.5 - 0.35 * t / 0.9)
+		var chiado := (r - lp) * sin(PI * minf(t / 0.9, 1.0)) * 0.55
+		var bolha := 0.0
+		if _rng.randf() < 0.0025:
+			bolha = 1.0
+		s[i] = chiado + bolha * 0.3
+	# bolhas: baixa-passa e suaviza os estalos para um "blup" grave
+	var b := 0.0
+	for i in n:
+		b += (s[i] - b) * 0.3
+		s[i] = s[i] * 0.7 + b * 2.0 * 0.3
+	return _normalizar(s, 0.28)
+
+
+# Brasa: crepitar grave (estalinhos baixos) sobre um sopro quente. "sobe" faz o sopro crescer.
+func _dono_brasa(dur: float, sobe: bool) -> PackedFloat32Array:
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	var lp2 := 0.0
+	var fase := 0.0
+	var estalo := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.06
+		lp2 += (lp - lp2) * 0.3
+		fase += TAU * (62.0 + (30.0 * t / dur if sobe else 8.0 * sin(TAU * 3.0 * t))) / TAXA
+		if _rng.randf() < 0.004:
+			estalo = _rng.randf_range(0.4, 1.0)
+		estalo *= 0.985
+		var env := 0.0
+		if sobe:
+			env = minf(t / dur * 1.4, 1.0) * (1.0 - 0.3 * t / dur)
+		else:
+			env = 0.55 + 0.45 * sin(TAU * 2.2 * t)
+		env *= minf(t / 0.03, 1.0) * minf((dur - t) / 0.06, 1.0)
+		s[i] = (lp2 * 2.4 + sin(fase) * 0.4 + estalo * lp * 1.4) * env
+	return _normalizar(s, 0.35 if sobe else 0.8)  # a mão de brasa aberta (sobe=false) é o aviso da alma: +7 dB (QA)
+
+
+# Demonio se levantando: arrasto grave que sobe, com peso e brasa.
+func _dono_levanta() -> PackedFloat32Array:
+	var n := int(0.7 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.07
+		fase += TAU * (44.0 + 40.0 * t / 0.7) / TAXA
+		var env := sin(PI * minf(t / 0.7, 1.0))
+		var passo := exp(-maxf(t - 0.5, 0.0) * 25.0) * (0.0 if t < 0.5 else 1.0)
+		s[i] = (sin(fase) * 0.8 + lp * 2.0 + sin(TAU * 38.0 * t) * passo) * env * minf(t / 0.02, 1.0)
+	return _normalizar(s, 0.4)
+
+
+# Agarrao: mao de brasa fechando. Estalo seco grave + aperto (ruido baixo curto).
+func _dono_agarrao() -> PackedFloat32Array:
+	var n := int(0.26 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (58.0 * (1.0 + 1.0 * exp(-t * 35.0))) / TAXA
+		lp += (_rng.randf_range(-1.0, 1.0) - lp) * 0.15
+		s[i] = (sin(fase) * exp(-t * 14.0) + lp * exp(-t * 25.0) * 1.1) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.5)
+
+
+# Alma: tom dourado limpo. saindo = sobe; voltando = o mesmo tom ao contrario (desce, com ataque suave).
+func _dono_alma(saindo: bool) -> PackedFloat32Array:
+	var dur := 0.4
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var u := t / dur  # os dois sobem o mesmo tom (a volta não é o som ao contrário)
+		var f := 520.0 * pow(2.0, 1.4 * u)
+		fase += TAU * f / TAXA
+		var v := sin(fase) + 0.35 * sin(fase * 2.0) + 0.12 * sin(fase * 3.0)
+		var env := 0.0
+		if saindo:
+			env = minf(t / 0.015, 1.0) * exp(-maxf(t - 0.1, 0.0) * 5.0)
+		else:
+			# ataque suave e fim limpo: sobe em 60 ms, cai devagar e fecha em 30 ms
+			env = minf(t / 0.06, 1.0) * pow(1.0 - t / dur, 0.8) * minf((dur - t) / 0.03, 1.0)
+		s[i] = v * env
+	return _normalizar(s, 0.35)
+
+
+# Engolir: gluc grave e curto de garganta.
+func _dono_engole() -> PackedFloat32Array:
+	var n := int(0.28 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var fase := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		fase += TAU * (150.0 * exp(-t * 9.0) + 50.0) / TAXA
+		var env := sin(PI * minf(t / 0.22, 1.0)) * (1.0 if t < 0.22 else 0.0)
+		var seg := exp(-maxf(t - 0.17, 0.0) * 40.0) * (0.0 if t < 0.17 else 0.5) * sin(TAU * 90.0 * t)
+		s[i] = (sin(fase) * env + seg) * minf(t / 0.01, 1.0)
+	return _normalizar(s, 0.45)
+
+
+# Tampa do relicario fechando: clique de metal pequeno + toc surdo.
+func _dono_tampa() -> PackedFloat32Array:
+	var n := int(0.2 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	for i in n:
+		var t := float(i) / TAXA
+		var clique := (sin(TAU * 1500.0 * t) * 0.5 + sin(TAU * 2300.0 * t) * 0.3) * exp(-t * 110.0)
+		var toc := sin(TAU * 110.0 * t) * exp(-t * 35.0) * 0.8
+		s[i] = (clique + toc) * minf(t / 0.001, 1.0)
+	return _normalizar(s, 0.4)
+
+
+# K.O. do dono: joelhos no chao (2 baques graves) e a brasa apagando (chiado que morre).
+func _dono_ko() -> PackedFloat32Array:
+	var n := int(0.9 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var v := 0.0
+		for k in 2:
+			var tt := t - 0.0 - 0.14 * k
+			if tt >= 0.0:
+				v += sin(TAU * 52.0 * (1.0 + 0.6 * exp(-tt * 30.0)) * tt) * exp(-tt * 14.0) * (1.0 - 0.3 * k)
+		var r := _rng.randf_range(-1.0, 1.0)
+		lp += (r - lp) * 0.2
+		var apaga := (r - lp) * exp(-maxf(t - 0.2, 0.0) * 6.0) * (0.0 if t < 0.2 else 1.0) * minf((t - 0.2) / 0.05, 1.0) * 0.4
+		s[i] = (v + apaga) * minf(t / 0.002, 1.0)
 	return _normalizar(s, 0.45)

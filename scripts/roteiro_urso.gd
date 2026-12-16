@@ -43,6 +43,20 @@ var heavy_hits := 0
 var echo_damage := 0.0
 var heavy_damage := 0.0
 var jan_hit: Dictionary = {}  # índices das janelas em que pelo menos 1 golpe seu entrou
+# 10e2: o dono do torneio. `draw` (fase 1, o caçador: SAQUE com aviso, duelo cortado) e `soul` (fase 2, o demônio: AGARRÃO e a alma).
+var draw := false
+var soul := false
+var saque_em := -1.0  # hora T do próximo saque/agarrão agendado (o aviso começa em T - stand_s); -1 = o próximo ataque não é um
+var quebra := -1.0  # hora do golpe seu que cortou o duelo do aviso atual (-1 = nenhum)
+var quebras: Array[float] = []  # início de cada janela do duelo cortado
+var avisos: Array = []  # [S, T, "paw"|"broken"|"lost"]
+var saque_hits := 0
+var saque_dano := 0.0
+var dano_dele := 0.0  # todo o dano que ele te deu (para o motivo da derrota)
+var almas: Array = []  # [{t, d, heal, back}] agarrões que acertaram (back = hora da volta, -1 = ficou com ele)
+var agarroes := 0
+var liv0 := false  # o golpe seu deste evento caiu com ele livre desde o começo do aviso
+var inicios: Array[float] = []  # começo de cada aviso agendado
 
 
 func _init(bear: Dictionary, combate: Dictionary, chao_marca: Array = [], causa_perda: String = "") -> void:
@@ -54,6 +68,8 @@ func _init(bear: Dictionary, combate: Dictionary, chao_marca: Array = [], causa_
 	zonas = _faixas(bear.get("quiet", {}), combate)
 	jam = str(bear.get("heavy", "")) == "jam"
 	eco = str(bear.get("heavy", "")) == "echo"
+	draw = str(bear.get("heavy", "")) == "draw"
+	soul = str(bear.get("heavy", "")) == "soul"
 	if jam or eco:
 		primeiro = false  # sem subida: o 1º ataque dele é o 1º da ordem
 
@@ -88,6 +104,8 @@ func _fora_do_letreiro(s0: float) -> float:
 ## Chamada logo depois de agendar o próximo ataque normal dele (`prox[1]` já tem t + intervalo de sempre). `livre` = ele está livre
 ## agora; `desde_` = livre desde quando. true = este ataque foi só a SUBIDA: o laço dá `continue` (nenhum sorteio).
 func ataque(t: float, prox: Array, base: float, livre: bool, desde_: float) -> bool:
+	if draw or soul:
+		return _ataque_duelo(t, prox, base, livre, desde_)
 	if jam:
 		return _ataque_jam(t, prox, base, livre)
 	if eco:
@@ -137,6 +155,74 @@ func ataque(t: float, prox: Array, base: float, livre: bool, desde_: float) -> b
 		stands.append([t - stand, t, atual == "lost", causa if atual == "lost" else ""])
 	log.append([t, atual])
 	return false
+
+
+func _soul_cheio() -> bool:
+	return soul and almas.size() >= int(B.get("soul_max", 99))
+
+
+## 10e2: o ataque do dono. `paw` = SAQUE (draw) ou AGARRÃO (soul), com aviso de `stand_s` antes; `scratch` = jab / direto. No 1º ataque só começa o aviso
+## (como a subida do urso). Duelo cortado (`broken`): o saque não sai, nenhum sorteio (devolve true: o laço dá `continue`). Preso, no chão ou coberto no
+## aviso: sai um golpe comum (`lost`). Soul com `soul_max` almas: só diretos.
+func _ataque_duelo(t: float, prox: Array, base: float, livre: bool, desde_: float) -> bool:
+	var stand: float = B.stand_s
+	var n := order.size()
+	if primeiro:
+		primeiro = false
+		prox[1] = _fora_do_letreiro(t) + stand  # o aviso começa no horário do 1º ataque; o saque/agarrão vem stand_s depois
+		saque_em = prox[1]
+		inicios.append(prox[1] - stand)
+		return true
+	var f: float = (prox[1] - t) / base  # fator de lentidão que o laço já aplicou (Canela)
+	var tipo := "scratch" if extra else str(order[k % n])
+	if tipo == "paw" and _soul_cheio():
+		tipo = "scratch"
+	var atual := "scratch"
+	if tipo == "paw":
+		if draw and quebra >= 0.0:
+			atual = "broken"
+		elif livre and desde_ <= t - stand + 1.0e-9:
+			atual = "paw"
+		else:
+			atual = "lost"
+		avisos.append([t - stand, t, atual])
+	if not extra:
+		k += 1
+	extra = false
+	var t0 := t
+	var g: float
+	if atual == "broken":
+		t0 = quebra
+		g = float(B.break_recover_s)
+		quebra = -1.0
+	elif atual == "paw":
+		g = float(B.recover_s)
+	else:
+		g = float(B.scratch_gap_s)
+	saque_em = -1.0
+	if str(order[k % n]) == "paw" and not _soul_cheio():
+		prox[1] = t + (float(B.on4_s) + stand) * f
+		var s0: float = prox[1] - stand
+		var s1 := _fora_do_letreiro(s0)
+		if s1 > s0 + 1.0e-9:
+			if str(B.get("quiet", {}).get("fill", "scratch")) == "scratch":
+				extra = true  # o aviso cairia no letreiro do round: mais um golpe comum antes
+				extras += 1
+				prox[1] = maxf(t + 0.05, t0 + g * f)
+			else:
+				prox[1] = s1 + stand
+		if not extra:
+			saque_em = prox[1]
+			inicios.append(prox[1] - stand)
+	else:
+		prox[1] = maxf(t + 0.05, t0 + g * f)
+	cur = atual
+	log.append([t, atual])
+	if atual == "paw":
+		paws.append(t)
+		if soul:
+			agarroes += 1
+	return atual == "broken"
 
 
 func _na_faixa(t: float) -> bool:
@@ -217,7 +303,7 @@ func _ataque_eco(t: float, prox: Array, base: float) -> bool:
 
 ## Ele está EM PÉ (aviso) em t: o próximo ataque normal dele é a patada, falta <= stand_s para ela e ele está livre desde o começo do aviso.
 func em_pe(t: float, prox: Array, desde_: float) -> bool:
-	if jam or eco:
+	if jam or eco or draw or soul:
 		return false  # o emperra não avisa: a janela começa no gesto (o vigia avisa pela lanterna, só na tela)
 	var stand: float = B.stand_s
 	if extra or str(order[k % order.size()]) != "paw":
@@ -250,6 +336,23 @@ func numeros(quem: int, t: float, n: Array, tac: Array, prox: Array, livre: bool
 			return [float(n[0]) * float(B.paw_mult), 1.0 if bool(B.paw_crit) else float(n[1]), esq]
 		return [float(n[0]) * float(B.scratch_mult), n[1], n[2]]
 	var m := 1.0
+	if draw or soul:
+		liv0 = livre and saque_em >= 0.0 and desde_ <= saque_em - float(B.stand_s) + 1.0e-9
+		var abre := -1.0
+		if draw and not quebras.is_empty():
+			abre = quebras[-1]
+		elif soul and not almas.is_empty():
+			abre = float(almas[-1].t)
+		if abre >= 0.0 and abre + 1.0e-9 < t and t <= abre + float(B.open_s) + 1.0e-9:
+			postura = "open"
+			m = float(B.open_mult)
+		else:
+			postura = "guard" if livre else "held"
+		var ch := "0@%.9f" % t
+		if not plog.has(ch):
+			plog[ch] = []
+		plog[ch].append(postura)
+		return [float(n[0]) * m, n[1], n[2]]
 	if not paws.is_empty() and t > paws[-1] + 1.0e-9 and t <= paws[-1] + float(B.open_s) + 1.0e-9:
 		postura = "open"
 		m = float(B.open_mult)
@@ -267,9 +370,19 @@ func numeros(quem: int, t: float, n: Array, tac: Array, prox: Array, livre: bool
 
 
 ## Um golpe entrou (`d` = o dano final). Quem == 1: dele; quem == 0: seu (marca o chão da Finalização e os golpes na janela).
-func acerto(quem: int, t: float, d: float) -> void:
+func acerto(quem: int, t: float, d: float, e_crit: bool = false, contra: bool = false, tatica_id: String = "", vida: Array = [], vmax: Array = []) -> void:
 	if quem == 1:
 		hits += 1
+		if draw or soul:
+			dano_dele += d
+			if cur == "paw":
+				if draw:
+					saque_hits += 1
+					saque_dano += d
+				else:
+					var cura := maxf(0.0, minf(float(vmax[1]) - float(vida[1]), float(B.soul_heal) * float(vmax[1])))
+					vida[1] += cura  # a barra dele SOBE
+					almas.append({"t": t, "d": d, "heal": cura, "back": -1.0})
 		if eco:
 			if cur == "echo":
 				echo_hits += 1
@@ -294,6 +407,28 @@ func acerto(quem: int, t: float, d: float) -> void:
 		var pegada := minf(1.0, t / float(chao_em[1])) if float(chao_em[1]) > 0.0 else 0.0
 		if pegada >= float(chao_em[0]):
 			chao = true
+	if draw or soul:
+		_acerto_seu_duelo(t, d, e_crit, contra, tatica_id, vida, vmax)
+
+
+## 10e2: um golpe SEU entrou. Draw: golpe forte (crítico, contragolpe ou tática de `break_tactics`) no aviso, com ele livre desde o começo dele, corta o duelo.
+## Dentro de uma janela aberta marca a janela como "com golpe"; no soul o 1º golpe da janela solta a alma (a sua vida volta, a dele desce).
+func _acerto_seu_duelo(t: float, d: float, e_crit: bool, contra: bool, tatica_id: String, vida: Array, vmax: Array) -> void:
+	if draw:
+		var forte := e_crit or contra or (B.get("break_tactics", []) as Array).has(tatica_id)
+		if forte and quebra < 0.0 and saque_em >= 0.0 and liv0 and saque_em - float(B.stand_s) - 1.0e-9 <= t and t <= saque_em + 1.0e-9:
+			quebra = t  # duelo cortado: você sacou primeiro
+			quebras.append(t)
+	if postura == "open":
+		if draw:
+			jan_hit[quebras.size() - 1] = true
+		else:
+			var a: Dictionary = almas[-1]
+			jan_hit[almas.size() - 1] = true
+			if float(a.back) < 0.0:  # a alma volta
+				vida[0] = minf(float(vmax[0]), float(vida[0]) + float(a.d))
+				vida[1] = float(vida[1]) - float(a.heal)
+				a["back"] = t
 
 
 ## Levantou do chão (Por cima): quando ele ficou livre de novo.
@@ -310,7 +445,17 @@ func resultado() -> Dictionary:
 		"lost": lost_vis, "extras": extras, "dropped_counters": pulos,
 		"jam": jam, "jams": paw_t.duplicate(), "jam_lost": jam_lost, "jam_windows_hit": jan_hit.size(),
 		"echo": eco, "lanterns": lanterns.duplicate(), "heavies": heavies.duplicate(), "echoes": paw_t.duplicate(), "echo_hits": echo_hits,
-		"heavy_hits": heavy_hits, "echo_damage": echo_damage, "heavy_damage": heavy_damage, "windows_hit": _janelas_com_golpe()}
+		"heavy_hits": heavy_hits, "echo_damage": echo_damage, "heavy_damage": heavy_damage, "windows_hit": _janelas_com_golpe(),
+		"draw": draw, "soul": soul, "warnings": avisos.duplicate(true), "warning_starts": inicios.duplicate(), "breaks": quebras.duplicate(), "draw_hits": saque_hits,
+		"draw_damage": saque_dano, "damage_taken": dano_dele, "souls": _almas_lista(), "grabs": agarroes}
+
+
+## [[t, vida tirada, cura dele, hora da volta (-1 = ficou com ele)]] de cada alma.
+func _almas_lista() -> Array:
+	var r: Array = []
+	for a in almas:
+		r.append([a.t, a.d, a.heal, a.back])
+	return r
 
 
 func _janelas_com_golpe() -> Array:
@@ -337,8 +482,24 @@ func anotar(eventos: Array) -> void:
 				var mv := str(moves.get(chave.substr(2), ""))
 				if eco:  # 10e1: heavy (o forte) | echo (a sombra) | jab
 					mv = {"paw": "heavy", "scratch": "jab"}.get(mv, mv)
+				elif draw:  # 10e2: draw (o saque) | jab (o jab, ou o saque que virou golpe comum)
+					mv = {"paw": "draw", "scratch": "jab", "lost": "jab"}.get(mv, mv)
+				elif soul:  # 10e2: grab (o agarrão) | punch (o direto)
+					mv = {"paw": "grab", "scratch": "punch", "lost": "punch"}.get(mv, mv)
 				e["bear_move"] = mv
+				if soul and mv == "grab" and str(e.get("type", "")) != "dodge":
+					for a in almas:
+						if absf(float(a.t) - float(e.t)) < 1.0e-9:
+							e["soul_take"] = {"heal": a.heal, "damage": a.d}
 		else:
 			e["posture"] = ""
 			if pos.has(chave) and not (pos[chave] as Array).is_empty():
 				e["posture"] = str((pos[chave] as Array).pop_front())
+			if soul and str(e.get("type", "")) != "dodge":
+				for a in almas:
+					if float(a.back) >= 0.0 and absf(float(a.back) - float(e.t)) < 1.0e-9:
+						e["soul_back"] = {"player_gain": a.d, "opp_loss": a.heal}
+			if draw and str(e.get("type", "")) != "dodge":
+				for q in quebras:
+					if absf(float(q) - float(e.t)) < 1.0e-9:
+						e["draw_broken"] = true

@@ -76,6 +76,7 @@ var _num_dourado := false  # 10d1: o número de dano deste golpe seu caiu na jan
 var _num_eco := false  # 10e1: o número de dano deste golpe é o do ECO do Vigia (cor lilás)
 var _aviso_t := -100.0  # 10c2: o relógio em que o último aviso de texto do adversário/pano começou (a régua: ≥ 1,2 s entre avisos)
 var _lc: LutaLencol  # 10b: O LENÇOL, o golpe da noite do vulto (só visual; ui/luta_lencol.gd)
+var _dn  # 10e2: LutaDono (o dono do torneio; sobrevive à troca de fase 1 -> 2); null = outra luta
 var _dados_f2: Dictionary = {}  # 10b: a fase 2 do chefe (os dados completos da luta); vazio = a luta acaba na fase 1
 var _fase2 := false  # 10b: a tela está na fase 2 do chefe (sem "1º ROUND": a luta continua)
 var _ult_atravessou := -10.0
@@ -204,7 +205,7 @@ func _ready() -> void:
 func _montar(opp_id: String) -> void:
 	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
 	_aviso_t = -100.0
-	_ur = LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else (LutaMestre.new(self) if LutaMestre.e_mestre(luta) else null))  # 10d2: a PRENSA; 10e1: O VIGIA
+	_ur = _dn if _dn != null else LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else (LutaMestre.new(self) if LutaMestre.e_mestre(luta) else null))  # 10d2: a PRENSA; 10e1: O VIGIA
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -603,6 +604,10 @@ func _nome(i: int, acao: String) -> String:
 		return str(by.get(vid, {}).get("actions", {}).get(acao, "fight_vulto_" + acao))  # o vulto não usa luva própria
 	if i == 0:
 		return UiTema.com_luva(str(by.get("player_fight", {}).get("actions", {}).get(acao, "fight_player_" + acao)))
+	if _dn != null:  # 10e2: as folhas do caçador (fase 1), da troca e da pistola têm nome próprio
+		var folha: String = _dn.nome_folha(acao)
+		if folha != "":
+			return folha
 	return str(by.get(_opp_id, {}).get("actions", {}).get(acao, _opp_id + "_" + acao))
 
 
@@ -690,6 +695,12 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 		var sil_u := str(info_o.get("portrait_silhouette", ""))
 		if sil_u != "" and not UiTema.sprite(sil_u).is_empty():
 			ret.texture = UiTema.textura(sil_u)
+	if _dn != null:  # 10e2: O COBRADOR (anônimo até a 1ª vitória) na fase 1; O CREDOR e o retrato dele na fase 2
+		nome_o = _dn.nome_hud(str(luta.get("shown_name", nome_o)).to_upper())
+		var f2: String = _dn.retrato_hud(info_o)
+		if f2 != "" and not UiTema.sprite(f2).is_empty():
+			ret.texture = UiTema.textura(f2)
+			ret.modulate = Color.WHITE
 	var l_nome := UiTema.rotulo(hud, nome_o, UiTema.CREAM, 0, float(on[1]))
 	l_nome.position.x = roundf(float(on[0]) - UiTema.largura(nome_o))
 	_hud_nome_o = l_nome
@@ -953,6 +964,12 @@ func iniciar(dados: Dictionary) -> void:
 	_mundo_noite = str(dados.get("night", "")) == "world"  # 10a
 	_dados_f2 = {}
 	_fase2 = false
+	_dn = null
+	if LutaDono.e_dono(dados):  # 10e2: o dono do torneio luta em 2 fases (O COBRADOR, a troca, O CREDOR): a tela toca a fase 1 e, vencida, a troca e a fase 2
+		_dn = LutaDono.new(self, dados)
+		var infos: Array = dados.phase_infos
+		_dados_f2 = (infos[1] as Dictionary) if infos.size() > 1 and int(dados.get("phase_end", 1)) == 2 else {}
+		dados = _dn.dados_da_fase(1)
 	if _mundo_noite and LutaMundo.e_chefe(dados):  # 10b: o chefe de 2 fases: a tela toca a fase 1 e, vencida, a virada e a fase 2
 		var original := dados
 		_dados_f2 = original if int(original.get("phase_end", 2)) == 2 else {}
@@ -1019,6 +1036,36 @@ func _iniciar_fase2() -> void:
 	_atualizar_relogio(0.0)
 	_mundo.position = Vector2.ZERO
 	_mn.entrada_da_fase2()
+	_letreiro_plano_b(luta)
+
+
+## 10e2: a troca acabou: monta a fase 2 do dono (O CREDOR). A arena já está em brasa, a pistola derretida e a barra dele cheia: a montagem nova bate com o fim da troca.
+func _iniciar_fase2_dono() -> void:
+	if _dados_f2.is_empty() or _dn == null:
+		_finalizar()
+		return
+	_fase2 = true
+	luta = _dn.dados_da_fase(2)
+	_dados_f2 = {}
+	_montar(str(luta.opponent))
+	_clock = -0.75
+	_idx = 0
+	_cues.clear()
+	_t_parada = -1.0
+	_shake_t = 0.0
+	_eventos_vistos = 0
+	var res: Dictionary = luta.result
+	_fim_total = float(res.t_end) + float(luta.outro_seconds)
+	var v0 := clampf(float(_dn.todo.get("life_start_2", 1.0)), 0.0, 1.0)
+	_barras[0].definir(v0, false)
+	_barras[1].definir(1.0, false)
+	_l[0].vida = v0
+	visible = true
+	ativa = true
+	modulate = Color.WHITE
+	_agendar_tudo()
+	_atualizar_relogio(0.0)
+	_mundo.position = Vector2.ZERO
 	_letreiro_plano_b(luta)
 
 
@@ -1134,6 +1181,9 @@ func _agendar_tudo() -> void:
 
 	# O motivo da derrota NÃO é lido aqui: o GameState o calcula em segundo plano e a tela de fim o lê ao abrir.
 
+	if _dn != null and _dn.continua:  # 10e2: a fase 1 do dono vencida não termina a luta: no lugar do fim de sempre (K.O.!, sino, comemoração) entra a troca
+		_dn.agendar_fim_da_fase1()
+		return
 	var perdedor := int(luta.loser)
 	var grogue: Dictionary = luta.grogue
 	var t_end := float(res.t_end)
@@ -2205,6 +2255,8 @@ func _chao(i: int) -> void:
 	_lampada.tocar([1, 0, 1, 0], 8.0)
 	_publico_cheer(true)
 	_banner_ko_mostrar(str(luta.result.get("finish", "")))
+	if _dn != null and i == 1:
+		_dn.ao_chao()  # 10e2: o som do K.O. final do dono
 	if _borracha():
 		_mn.visitante().chao(i)  # 10c1: VITÓRIA embaixo do APAGOU!
 	var est: AnimSprite = l["estrelas"]
@@ -3460,6 +3512,8 @@ func _clique_geral() -> void:
 		_finalizar_entrada()
 	elif _pre == "urso":
 		_ur.pular()
+	elif _dn != null and _dn.troca_ativa():
+		_dn.pular_troca()  # 10e2: pular a troca entre as fases (a partir de 0,3 s)
 	elif _falando_apresentacao():
 		_clique_fala()
 
@@ -3468,10 +3522,10 @@ func _input(event: InputEvent) -> void:
 	if not ativa or not visible or not (event is InputEventKey):
 		return
 	var ek := event as InputEventKey
-	if ek.keycode == KEY_SPACE and ek.pressed and not ek.echo and (_pre != "" or _falando_apresentacao() or _mm_ativo):
+	if ek.keycode == KEY_SPACE and ek.pressed and not ek.echo and (_pre != "" or _falando_apresentacao() or _mm_ativo or (_dn != null and _dn.troca_ativa())):
 		_clique_geral()
 		get_viewport().set_input_as_handled()
-	elif ek.keycode == KEY_ESCAPE and (_pre != "" or _falando_apresentacao() or _mm_ativo):
+	elif ek.keycode == KEY_ESCAPE and (_pre != "" or _falando_apresentacao() or _mm_ativo or (_dn != null and _dn.troca_ativa())):
 		if ek.pressed and not ek.echo:
 			_esc_segurando = true
 			_esc_t = 0.0
@@ -3503,6 +3557,8 @@ func _tick_esc(delta: float) -> void:
 			_finalizar_entrada()
 		if _pre == "urso":
 			_ur.pular()
+		if _dn != null and _dn.troca_ativa():
+			_dn.pular_troca()
 		_pular_momento()
 		_encerrar_falas()
 
@@ -3673,6 +3729,8 @@ func _process(delta: float) -> void:
 	_seguir_cinturao()
 	if _clock >= _fim_total and not finalizada:
 		# 8a1: a fala de depois do James toca aqui, antes da janela de fim (o balão some quando uma janela abre).
+		if _dn != null and _dn.fim_da_fase():  # 10e2: a fase 1 do dono acabou: a fase 2 começa (a troca já foi toda)
+			return
 		if _outro == 0:
 			_iniciar_outro()
 		if _outro == 1:
