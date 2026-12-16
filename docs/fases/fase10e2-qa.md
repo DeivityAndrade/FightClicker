@@ -120,3 +120,19 @@ Bate com o design (72/57/20 e 15/17/1). Achados:
 - Capturas, logs e saídas: `C:\Users\deivi\AppData\Local\Temp\claude\4ea5d9e6a0b1fa65\ba632f0d-dc81-4067-8465-81b47bdd6b21\scratchpad\qa10e2\` (`audit\`, `L1\` (1ª luta), `D21\` (alma volta cedo), `PU\` (pulo da troca), `extra.txt`, `jj.txt`, `audit.txt`).
 
 alinhamento-ui: 144 estados verificados, 0 problemas (estrito 0 achados; ignore 4, todos com motivo); capturas em `...\scratchpad\qa10e2\audit\`.
+
+---
+
+## RETESTE (commit f9cd54d2)
+`run_tests.ps1` sozinho: **TODOS OS TESTES PASSARAM** (72 grupos). `ui_audit --estrito` nos 32 estados f10e2_*: **0 problemas**, estrito 0, ignore 3. Save real intacto (APPDATA temporário).
+
+| Bug | Resultado |
+|---|---|
+| **B2** relicário | **CORRIGIDO.** Reprodução (`--sem=21 --f=0.9 --tat=defensive`): `almas` 0 -> 1 (1,718 s) -> 0 (1,818 s, na volta) e fica 0 até o fim |
+| **B3** nome e dica | Corrigido segundo o Produtor; não repeti a captura da janela de fim (o `ui_audit f10e2_fim_f2` passa com 0 problemas) |
+| **B4** fala do dojo | Corrigido (os textos do 10f1 saíram do branch; `run_tests` limpo) |
+| **B1** fio da alma | **PARCIAL (baixa/média).** Em luta real (1ª luta, `--sem=3 --primeira`, quadros c092 a c107, t 2,62 a 3,12 s) o fio agora é uma **barra creme de 25 x 4 px** com halo, visível por **0,5 s** e o número do dano saiu de cima. Porém (1) a barra tem **largura constante 25 px** em todos os quadros do log (`fio=25.0` de 2,617 a 3,117 s): **não anda**, fica colada ao quadril do discípulo e **termina ~35 px antes da mão dele**; (2) no tamanho normal (640x360) ela é apagada: na captura inteira não a notei de primeira, só ampliada 5x; (3) no quadro de volta (5,34 a 5,57 s) é a mesma barra. O relicário aceso no cinto continua sendo o sinal dourado que se lê. Para ler como "a alma sai e vai": fio crescendo do peito até a mão (largura variando) ou a faísca viajando |
+
+Captura do fio: `C:\Users\deivi\AppData\Local\Temp\claude\4ea5d9e6a0b1fa65\ba632f0d-dc81-4067-8465-81b47bdd6b21\scratchpad\qa10e2\R1\c096_f2_t2.75.png` (ampliada 5x: `...\qa10e2\zz_c096_f2_t2.75.png`).
+
+**Veredito do reteste:** B2, B3 e B4 fechados; B1 melhorou mas segue fraco. Não bloqueia (o relicário, o texto e as barras já contam a alma); recomendo polimento do fio antes da revisão do dono.
