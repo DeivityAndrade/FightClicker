@@ -403,3 +403,7 @@ SIM_11A_NPREV=100 SIM_11A_SHAPES="F,A,R;..." SIM_11A_BEAR="paw_mult=1.0" SIM_11A
 - **Vitória (11a):** K.O. de sempre, prêmio **0**; o botão volta a ser PASSAR O POSTO. **Teto** do trecho novo **6,5%** (+5% de renda; 9,8% com +10%); o resto continua 6,1%.
 - **Save v13:** marco `cena_reencontro_final` e `permanent.final_john {won, lost, first_win_campaign}`, só opcionais.
 - **6 decisões para o dono (D1–D6)**, todas com recomendação.
+
+## Aprovação do dono (2026-12-16)
+O dono aprovou D1–D6 como recomendado ("Aprovo"): John vencível com ~10 min de dojo; art_mult por arte (Boxe ×0,9, JJ ×1,0, MT ×1,15);
+derrota só com VOLTAR AO DOJO; prêmio zero; ÚLTIMA LUTA sempre em destaque; golpe forte com as regras do urso.
