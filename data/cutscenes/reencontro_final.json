@@ -89,7 +89,7 @@
         { "_nota": "4 passos a cada 0,45 s e o couro.", "type": "sequence", "steps": [
           { "type": "sound", "id": "step_1", "volume": 0.5 },
           { "type": "wait", "seconds": 0.2 },
-          { "_nota": "glove_rub ainda não existe; glove_leather segura o lugar.", "type": "sound", "id": "glove_leather", "volume": 0.4 },
+          { "type": "sound", "id": "glove_rub", "volume": 0.4 },
           { "type": "wait", "seconds": 0.25 },
           { "type": "sound", "id": "step_2", "volume": 0.5 },
           { "type": "wait", "seconds": 0.45 },
