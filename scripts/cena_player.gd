@@ -29,6 +29,9 @@ signal passo_ignorado(tipo: String)
 ## Cena sem controle preso interrompida (janela, luta, troca de local, tela de fim, RECEBER; 6c1): o `end_state` já foi
 ## aplicado (estado_aplicado, origem "final") e a interface fecha os balões da cena.
 signal baloes_cancelados()
+## 11a: o passo `start_fight` (cena com `stage.view: fight`): a cena acabou e a luta começa (HUD entra, sino). A tela de luta solta o relógio
+## que segurou em `-intro_seconds` enquanto a cena durou. Também sai ao pular a cena (pular leva ao fim e começa a luta).
+signal luta_comecou()
 
 const EPS := 1.0e-6
 
@@ -45,6 +48,7 @@ var _t := 0.0
 var _i := 0
 var _esperando_tela := false
 var _devolveu := false
+var _luta_comecou := false  # 11a: `luta_comecou` já saiu nesta cena
 var _hold := 0.0
 var _armadas: Array = []
 var _corredores: Array = []  # reações tocando: {quando, eventos, t, i, dur}
@@ -88,6 +92,7 @@ func iniciar(id: String, desde_checkpoint: String = "") -> bool:
 	_t = 0.0
 	_i = 0
 	_devolveu = false
+	_luta_comecou = false
 	_esperando_tela = false
 	if desde_checkpoint != "":
 		if not comp.checkpoints.has(desde_checkpoint):
@@ -142,7 +147,10 @@ func aplicar_final_sem_tocar(id: String) -> bool:
 
 
 func _mundo_inicial() -> Dictionary:
-	var m := {"atores": {}, "adereços": {}, "camera": {"scale": 1}, "ui": "show_all", "sons_em_laco": [], "liberados": []}
+	# 11a: `vista` ("room" | "fight", do `stage.view`), `janela` (o `frame` de agora: [x, y, w, h] | "full" | null = sem janela), `cartao` (o `name_card`
+	# de agora: {ator, style} ou {}), `luzes` ({id: ligada}) e `luta` (true depois do `start_fight`).
+	var m := {"atores": {}, "adereços": {}, "camera": {"scale": 1}, "ui": "show_all", "sons_em_laco": [], "liberados": [],
+		"vista": str(cena.get("stage", {}).get("view", "room")), "janela": null, "cartao": {}, "luzes": {}, "luta": false}
 	for id in cena.get("actors", {}):
 		var a: Dictionary = cena.actors[id]
 		var info: Dictionary = _elenco.get("info", {}).get(id, {})
@@ -240,6 +248,11 @@ func _executar(ev: Dictionary) -> void:
 		"pose", "move", "face", "show", "hide", "sound", "camera", "ui", "prop", "shake", "say", "fx":
 			_espelhar(ev)
 			evento.emit(ev)
+		"frame", "name_card", "light":  # 11a: a tela de luta abre/fecha a janela, mostra o cartão do nome, liga/apaga os holofotes
+			_espelhar(ev)
+			evento.emit(ev)
+		"start_fight":  # 11a: a cena acaba aqui e a luta começa (o relógio dela solta)
+			_comecar_luta()
 		_:
 			if not _ignorados.has(tipo):
 				_ignorados[tipo] = true
@@ -251,6 +264,12 @@ func _espelhar(ev: Dictionary) -> void:
 	var tipo := str(ev.tipo)
 	var a: Dictionary = _mundo.atores.get(str(ev.get("ator", "")), {})
 	match tipo:
+		"frame":
+			_mundo["janela"] = ev.get("window", null)
+		"name_card":
+			_mundo["cartao"] = {"ator": str(ev.get("ator", ev.get("actor", ""))), "style": str(ev.get("style", "plain"))}
+		"light":
+			_mundo["luzes"][str(ev.get("id", ""))] = bool(ev.get("on", false))
 		"pose":
 			if not a.is_empty():
 				a["anim"] = str(ev.anim)
@@ -347,6 +366,24 @@ func _devolver_controle() -> void:
 		gs.cena_sala_terminou()  # 6c1: a chegada à academia devolve o relógio e abre a escolha da arte (no-op fora dela)
 
 
+## 11a: `start_fight` (ou pular uma cena de luta): marca que a cena entregou a luta e avisa a tela. Uma vez só por cena.
+func _comecar_luta() -> void:
+	if _luta_comecou:
+		return
+	_luta_comecou = true
+	_devolveu = true
+	_mundo["luta"] = true
+	_mundo["ui"] = "show_all"
+	luta_comecou.emit()
+
+
+func _tem_start_fight() -> bool:
+	for ev in comp.get("eventos", []):
+		if str(ev.tipo) == "start_fight":
+			return true
+	return false
+
+
 func _terminar(pulada: bool) -> void:
 	if not ativa:
 		return
@@ -403,7 +440,9 @@ func pular() -> bool:
 func _aplicar_final() -> void:
 	_aplicar_estado(cena.get("end_state", {}), "final")
 	_mundo["camera"] = {"scale": 1}
-	if not _devolveu:
+	if _tem_start_fight():
+		_comecar_luta()  # 11a: pular uma cena de luta leva ao fim e começa a luta
+	elif not _devolveu:
 		_devolver_controle()
 	_terminar(true)
 

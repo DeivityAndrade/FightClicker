@@ -334,6 +334,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._secreto.validar_permanente(p, r)  # 10d1: permanent.secret (a ficha do urso; precisa de world_belts, já validado)
 	gs._templo.validar_permanente(p, r)  # 9c1: temple_reached / temple_campaign (precisa de world_belts, já validado)
 	gs._dojo.validar_permanente(p, r)  # 10f1: dojo_reached / dojo_campaign (precisa da ficha do dono, já validada)
+	gs._ultima.validar_permanente(p, r)  # 11a: permanent.final_john (precisa do dojo_reached, já validado)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)
 	_validar_passivas2(p, r)
