@@ -77,12 +77,12 @@ func _aplicar() -> void:
 		_fio.position.x = -roundf(lerpf(_cam0, _cam1, k))
 		_nomes.position.x = _fio.position.x
 	for d in _textos:
-		var no: Control = d.no
 		var dentro: bool = _t >= float(d.at) and _t < float(d.at) + float(d.seg)
-		no.visible = dentro
-		if dentro:
-			var a := minf(minf((_t - float(d.at)) / 0.3, (float(d.at) + float(d.seg) - _t) / 0.3), 1.0)
-			no.modulate.a = clampf(a, 0.0, 1.0)
+		for no in d.nos:
+			(no as Control).visible = dentro
+			if dentro:
+				var a := minf(minf((_t - float(d.at)) / 0.3, (float(d.at) + float(d.seg) - _t) / 0.3), 1.0)
+				(no as Control).modulate.a = clampf(a, 0.0, 1.0)
 
 
 # ---------------------------------------------------------------------------------------------- o fio
@@ -239,20 +239,9 @@ static func _cortar(texto: String, largura: float) -> String:
 
 # ---------------------------------------------------------------------------------------------- os textos
 func _montar_textos() -> void:
-	var caixa := Control.new()  # uma só caixa ignorada para todas as faixas de texto (um registro no placar)
-	caixa.name = "Textos"
-	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caixa.size = TELA
-	UiTema.ignorar(caixa, "faixas de texto dos créditos (entram e saem por tempo): cada uma cobre a tela para centrar em x 320", true)
-	add_child(caixa)
 	for ln in _linhas:
 		if not (ln is Dictionary):
 			continue
-		var no := Control.new()
-		no.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		no.size = TELA
-		no.visible = false
-		caixa.add_child(no)
 		var estilo := str(ln.get("style", "small"))
 		var texto := ""
 		if str(ln.get("from_data", "")) != "":
@@ -260,16 +249,29 @@ func _montar_textos() -> void:
 		if texto == "" and str(ln.get("key", "")) != "":
 			texto = UiTema.txt(str(ln.key), "")
 		texto = texto.to_upper()
+		var nos: Array = []
 		match estilo:
 			"logo":
-				UiTema.rotulo_centrado(no, Rect2(0, FAIXA_Y - 6.0, 640, 30), "FIGHTCLICKER", UiTema.INK, 3)
+				nos.append(_faixa(FAIXA_Y - 6.0, 30.0, "FIGHTCLICKER", UiTema.INK, 3))
 			"person":
-				UiTema.rotulo_centrado(no, Rect2(0, FAIXA_Y, 640, 16), texto, UiTema.INK, 2)
+				nos.append(_faixa(FAIXA_Y, 16.0, texto, UiTema.INK, 2))
 				var sub := UiTema.txt(str(ln.get("sub", "")), "").to_upper()
 				if sub != "":
-					UiTema.rotulo_centrado(no, Rect2(0, FAIXA_Y + 22.0, 640, 10), sub, UiTema.G1)
+					nos.append(_faixa(FAIXA_Y + 22.0, 10.0, sub, UiTema.G1, 1))
 			"title_2x":
-				UiTema.rotulo_centrado(no, Rect2(0, FAIXA_Y + 2.0, 640, 16), texto, UiTema.INK, 2)
+				nos.append(_faixa(FAIXA_Y + 2.0, 16.0, texto, UiTema.INK, 2))
 			_:
-				UiTema.rotulo_centrado(no, Rect2(0, FAIXA_Y + 8.0, 640, 10), texto, UiTema.G1)
-		_textos.append({"no": no, "at": float(ln.get("at", 0.0)), "seg": float(ln.get("seconds", 2.0))})
+				nos.append(_faixa(FAIXA_Y + 8.0, 10.0, texto, UiTema.G1, 1))
+		_textos.append({"nos": nos, "at": float(ln.get("at", 0.0)), "seg": float(ln.get("seconds", 2.0))})
+
+
+## Uma linha de texto dos créditos: caixa de 640 px (centro em x 320) com só o rótulo centrado dentro, escondida até a hora dela.
+func _faixa(y: float, h: float, texto: String, cor: Color, escala: int) -> Control:
+	var no := Control.new()
+	no.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	no.position = Vector2(0, y)
+	no.size = Vector2(640, h)
+	no.visible = false
+	add_child(no)
+	UiTema.rotulo_centrado(no, Rect2(Vector2.ZERO, no.size), texto, cor, escala)
+	return no
