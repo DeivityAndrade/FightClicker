@@ -385,3 +385,8 @@ $PY -I tools/sim/fase12a_sim.py exportar                                        
   escola sobe ~10 andares a cada ~10 campanhas.
 - **Save v13**: `permanent.endless`, `career.endless_floor|endless_legacy`, `permanent.skill_levels.doj_habit`, todos opcionais.
 - **4 decisões para o dono (E1–E4)**, todas com recomendação.
+
+
+## Aprovação do dono (2026-12-17)
+
+O dono aprovou E1–E4 como recomendado e os nomes do Roteirista (ESCADA DE PAPEL, ANDAR / ANDAR MARCADO, RECORDE DA ESCOLA, Costume da casa, TORRE DE CARTAZES, PRATELEIRA).
