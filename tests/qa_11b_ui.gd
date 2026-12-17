@@ -77,6 +77,8 @@ func _ate_o_fim(cu: Node, teto: float = 90.0) -> Dictionary:
 	var t := 0.0
 	var dur := {}
 	var n := 0
+	if cu.player.ativa:  # a cena pode ter começado sozinha (pendência ao abrir) e já correr em tempo real: conta o que já passou
+		dur[str(cu.player.cena.get("id", ""))] = maxf(0.0, float(cu.player._t))
 	while t < teto and (cu.player.ativa or cu._cadeia):
 		if cu.player.ativa:
 			var id := str(cu.player.cena.get("id", ""))

@@ -71,3 +71,10 @@ A chance de vencer a revanche varia com a mistura de atributos do jogador:
 | `tests/qa_11b_extras.gd` | 325/325 |
 | `tests/qa_11b_ui.gd` | U1–U7 |
 | `tests/qa_11b_real.gd` | — |
+
+## Reteste (QA, commit 5da443ff)
+- `tests/qa_11b_ui.gd` U1-U7 inteiro: **83/83**, 0 SCRIPT ERROR. U3[dojo] (rever créditos toca só os créditos) e U7 (LUTAR da prévia leva à luta) verdes: B1 e B2 corrigidos.
+- U1 ajustado no teste (a cena começa sozinha pela pendência e já corre em tempo real): vitória final 19,44 s, créditos 24,0 s, epílogo 2,6 s.
+- Captura em tempo real (`tests/qa_11b_real.gd`, V7 em 15,0 s): a lâmpada da arena sumiu (B3 corrigido). Nota: a lâmpada própria da garagem também não aparece no V7; confirmar com a Arte se é intencional.
+- Não rodei run_tests (já passou). Save real do dono não foi tocado.
+- Veredito: pronto para o Diretor revisar.
