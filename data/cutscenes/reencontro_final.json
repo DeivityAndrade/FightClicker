@@ -1,0 +1,255 @@
+{
+  "_nota": "Fase 11a. Cena 'Reencontro' na arena do dojo (vista de luta). Storyboard: docs/fases/fase11a-storyboard.md §4 (R1-R10, 21,6 s) e §5 (versão curta, 0,75 s). Base aprovada: docs/cutscenes/reencontro-final.md v2. Formato: docs/cutscenes/formato-dados.md (versions full/short, passos de luta frame/light/name_card/start_fight). versions.full toca uma vez por save (marco gravado no 1º quadro, pelo jogo: GameState.final_marcar_reencontro); versions.short toca em toda tentativa depois do marco e é o intro de entrada (não pulável). Cada quadro do full é um parallel com um wait do tamanho do quadro: o tempo total fica exato mesmo que uma folha mude de duração. Chaves que começam com _ são comentário. _t = tempo previsto, em segundos.",
+  "id": "reencontro_final",
+  "version": 1,
+  "milestone": "cena_reencontro_final",
+  "once": true,
+  "blocking": true,
+  "register": "espetaculo",
+  "max_seconds": 22,
+
+  "skip": {
+    "_nota": "Pedido ao Programador (storyboard §4.1): clique, ESPAÇO ou ESC a partir de 0,3 s pulam o full (aplica o end_state e começa a luta). A versão curta não é pulável (é o intro de toda luta).",
+    "from_seconds": 0.3,
+    "full": true,
+    "short": false
+  },
+
+  "trigger": {
+    "_nota": "LUTAR na prévia da ÚLTIMA LUTA (data/dojo.json > final_fight.id). Sem o marco toca o full; com o marco, o short.",
+    "event": "fight_intro",
+    "requires": { "opponent": "opp_final_john" }
+  },
+
+  "grants": [],
+
+  "stage": {
+    "view": "fight",
+    "location": "arena_dojo",
+    "_bg": "Fundo parado (J6): assets/sprites/dojo/arena/arena_dojo_bg.png (640x360). Sem torcida.",
+    "bg": "arena_dojo_bg",
+    "window": [0, 0, 640, 360],
+    "hide": [],
+    "_lights": "Ids dos passos light. Os 3 feixes brancos do R1 (arena_dojo_beam solto, 80x290, centrados em x 196/320/452, varrendo a porta e a esteirinha; arena_dojo_beams é a conferência com os 3 juntos). lamp = a lâmpada (piscada do R7: apaga 0,08 s e volta).",
+    "lights": {
+      "spot_1": { "sprite": "arena_dojo_beam", "center_x": 196 },
+      "spot_2": { "sprite": "arena_dojo_beam", "center_x": 320 },
+      "spot_3": { "sprite": "arena_dojo_beam", "center_x": 452 },
+      "lamp":   { "prop": "lamp" }
+    },
+    "props": {
+      "lamp": { "_nota": "Lâmpada da garagem, mesmo sprite (29x48), canto (306,62) = centro em x 320. Fio de 1 px que some no branco (o fundo já tem).", "sprite": "lamp", "pos": [306, 62], "layer": "wall" },
+      "door": { "_nota": "Porta de enrolar a lápis, 4 quadros 112x150, canto (370,150): closed, third (1/3), jammed (borda em y 194), jolt (tranco de 1 px). sort_y 257: fica na frente do John enquanto ele está atrás dela (y 256).", "sprite": "final_door_pencil", "pos": [370, 150], "layer": "sorted", "sort_y": 257, "anim": "closed" },
+      "sign": { "_nota": "A esteirinha (o sinal do dojo), 92x86, canto (300,244): os dois pés marcados ficam em arena_dojo_sign_spot (346,318).", "sprite": "arena_dojo_sign", "pos": [300, 244], "layer": "floor" }
+    }
+  },
+
+  "actors": {
+    "player": { "_nota": "O discípulo de agora, no ponto de sempre do jogador na luta, de guarda (fight_player_idle_disc / fight_player_idle).", "character": "current_player", "pos": [296, 318], "facing": "right", "anim": "idle" },
+    "first": { "_nota": "John Bullet mais velho. Folhas opp_john_old_<anim> (tools/art/fase11_john_sprites.json). Nasce escondido atrás da porta fechada.", "character": "first_fighter_old", "pos": [423, 256], "facing": "left", "anim": "stand_arms_low", "visible": false }
+  },
+
+  "lines": {
+    "fim_chegaram": { "speaker": "first", "voice": "first_old", "text_key": "fim_chegaram" },
+    "fim_ver":      { "speaker": "first", "voice": "first_old", "text_key": "fim_ver" }
+  },
+
+  "versions": {
+    "full": [
+      { "_q": "R1 Entrada exagerada? (0,0-1,6) Tela inteira, HUD escondido. 3 feixes brancos varrem a porta e a esteirinha vazia; letreiro grande QUEM TREINA AQUI. Ninguém entra. Os feixes apagam um a um; o letreiro some com o último.", "_t": 0.0, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 1.6 },
+        { "type": "ui", "hide": ["hud"] },
+        { "type": "light", "id": "spot_1", "on": true },
+        { "type": "light", "id": "spot_2", "on": true },
+        { "type": "light", "id": "spot_3", "on": true },
+        { "_nota": "O letreiro das entradas (_texto_banner 2x) com o título oculto, nunca o nome.", "type": "name_card", "actor": "first", "style": "show", "text_key": "final_title_hidden", "seconds": 1.5 },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.9 },
+          { "type": "light", "id": "spot_3", "on": false },
+          { "_nota": "Estalo de holofote: spot_off ainda não existe; relay_tuc segura o lugar.", "type": "sound", "id": "relay_tuc", "volume": 0.6 },
+          { "type": "wait", "seconds": 0.3 },
+          { "type": "light", "id": "spot_2", "on": false },
+          { "type": "sound", "id": "relay_tuc", "volume": 0.6 },
+          { "type": "wait", "seconds": 0.3 },
+          { "type": "light", "id": "spot_1", "on": false },
+          { "type": "sound", "id": "relay_tuc", "volume": 0.6 }
+        ] }
+      ] },
+
+      { "_q": "R2 Sobra uma lâmpada (1,6-3,0) A imagem fecha na janela (pilares e faixas ink em 0,4 s). A poça de luz cai nos dois pés marcados, vazios. 0,5 s de silêncio.", "_t": 1.6, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 1.4 },
+        { "type": "frame", "window": [128, 52, 384, 272], "seconds": 0.4 },
+        { "type": "sound", "id": "lamp_hum", "loop": true, "volume": 0.5 }
+      ] },
+
+      { "_q": "R3 A porta emperra (3,0-5,0) Passos lentos e couro fora de quadro; a porta de grafite treme, sobe e trava em y 194. John do ombro para baixo, luvas caídas.", "_t": 3.0, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 2.0 },
+        { "type": "show", "actor": "first" },
+        { "type": "pose", "actor": "first", "anim": "stand_arms_low", "loop": true, "facing": "left", "wait": false },
+        { "_nota": "4 passos a cada 0,45 s e o couro.", "type": "sequence", "steps": [
+          { "type": "sound", "id": "step_1", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.2 },
+          { "type": "sound", "id": "glove_rub", "volume": 0.4 },
+          { "type": "wait", "seconds": 0.25 },
+          { "type": "sound", "id": "step_2", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.45 },
+          { "type": "sound", "id": "step_1", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.45 },
+          { "type": "sound", "id": "step_2", "volume": 0.5 }
+        ] },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.4 },
+          { "type": "sound", "id": "door_shake", "volume": 0.6 },
+          { "type": "prop", "id": "door", "anim": "jolt", "wait": false },
+          { "type": "wait", "seconds": 0.1 },
+          { "type": "prop", "id": "door", "anim": "closed", "wait": false },
+          { "type": "wait", "seconds": 0.2 },
+          { "type": "sound", "id": "door_roll", "volume": 0.7 },
+          { "type": "prop", "id": "door", "anim": "third", "wait": false },
+          { "type": "wait", "seconds": 0.4 },
+          { "type": "prop", "id": "door", "anim": "jammed", "wait": false },
+          { "type": "wait", "seconds": 0.2 },
+          { "type": "sound", "id": "door_jam", "volume": 0.6 },
+          { "_nota": "Tranco de 1 px.", "type": "prop", "id": "door", "anim": "jolt", "wait": false },
+          { "type": "wait", "seconds": 0.1 },
+          { "type": "prop", "id": "door", "anim": "jammed", "wait": false }
+        ] }
+      ] },
+
+      { "_q": "R4 O fecho, sem rosto (5,0-6,6) Corte seco 2x. A luva sobe e some atrás da borda; ouve-se o fecho. No 2x lê-se o remendo da luva dele.", "_t": 5.0, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 1.6 },
+        { "type": "camera", "scale": 2, "rect": [327, 123, 192, 136] },
+        { "_nota": "Quadros 0-4 a 5 fps = 1,0 s; a cabeça fica escondida pela porta.", "type": "pose", "actor": "first", "anim": "gesture_slow", "frames": [0, 4], "wait": false },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.8 },
+          { "type": "sound", "id": "strap_rip", "volume": 0.7 }
+        ] }
+      ] },
+
+      { "_q": "R5 Dois toques (6,6-8,2) 2x, mesmo plano. A luva desce e bate duas vezes na outra; 2 faíscas creme; 0,6 s de nada.", "_t": 6.6, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 1.6 },
+        { "_nota": "Quadros 5-7 no tempo normal (9 fps): os toques nos quadros 5 e 7, 0,22 s. fps é pedido ao Programador (hoje a folha toca a 5 fps).", "type": "pose", "actor": "first", "anim": "gesture_slow", "frames": [5, 7], "fps": 9, "wait": false },
+        { "type": "sequence", "steps": [
+          { "type": "sound", "id": "tap_glove", "volume": 0.8 },
+          { "_nota": "tap_points do gesto: (-16,-56) do pivô, virado à esquerda.", "type": "fx", "sprite": "fx_tap_spark", "actor": "first", "offset": [-16, -56] },
+          { "type": "wait", "seconds": 0.22 },
+          { "type": "sound", "id": "tap_glove", "volume": 0.8 },
+          { "type": "fx", "sprite": "fx_tap_spark", "actor": "first", "offset": [-16, -56] }
+        ] }
+      ] },
+
+      { "_q": "R6 Passa por baixo (8,2-11,0) Corte seco 1x. Passa por baixo da porta (a pose do discípulo na garagem), endireita e anda até a luz.", "_t": 8.2, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 2.8 },
+        { "type": "camera", "scale": 1 },
+        { "type": "sequence", "steps": [
+          { "_nota": "old_duck_under: 5 quadros a 7 fps = 0,7 s.", "type": "pose", "actor": "first", "anim": "duck_under", "wait": false },
+          { "type": "wait", "seconds": 0.7 },
+          { "_nota": "De (423,256) a (346,318): 98,9 px em 2,1 s = 47 px/s. Termina com os pés nas marcas da esteirinha.", "type": "move", "actor": "first", "to": [346, 318], "seconds": 2.1, "anim": "walk", "facing": "left" }
+        ] },
+        { "_nota": "Passos da caminhada (walk ainda sem step_frames).", "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.95 },
+          { "type": "sound", "id": "step_1", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.5 },
+          { "type": "sound", "id": "step_2", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.5 },
+          { "type": "sound", "id": "step_1", "volume": 0.5 },
+          { "type": "wait", "seconds": 0.5 },
+          { "type": "sound", "id": "step_2", "volume": 0.5 }
+        ] }
+      ] },
+
+      { "_q": "R7 O rosto e o nome (11,0-13,6) Janela 1x. Ele para nas marcas; a luz pega o rosto mais velho. Só 'John Bullet', pequeno, cream, na faixa de baixo (y 331, centrado em x 346). 2,6 s sem fala. 1 piscada da lâmpada. O discípulo ergue a cabeça 1 px.", "_t": 11.0, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 2.6 },
+        { "type": "pose", "actor": "first", "anim": "stand_arms_low", "loop": true, "facing": "left", "wait": false },
+        { "_nota": "Nome simples (final_name), sem título nem moldura, na faixa ink de baixo. Some ao fim do quadro, quando o balão do R8 entra.", "type": "name_card", "actor": "first", "style": "plain", "text_key": "final_name", "pos": [346, 331], "seconds": 2.6 },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 1.2 },
+          { "type": "light", "id": "lamp", "on": false },
+          { "type": "wait", "seconds": 0.08 },
+          { "type": "light", "id": "lamp", "on": true },
+          { "type": "wait", "seconds": 0.5 },
+          { "_nota": "O discípulo ergue a cabeça 1 px (sem folha própria: a interface sobe a cabeça 1 px).", "type": "face", "actor": "player", "face": "head_up_1px" }
+        ] }
+      ] },
+
+      { "_q": "R8 'então vocês chegaram.' (13,6-17,6) O nome some quando o balão entra. Ele baixa os olhos para o símbolo da escola no peito do discípulo (brilho de 2 quadros, cream) e, nos últimos 0,4 s, para as luvas.", "_t": 13.6, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 4.0 },
+        { "type": "say", "line": "fim_chegaram", "mode": "scene", "cut_after": 4.0 },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 2.2 },
+          { "type": "pose", "actor": "first", "anim": "look_emblem", "loop": true, "wait": false },
+          { "_nota": "Brilho no peito do discípulo (símbolo da escola). Conferir o ponto na captura.", "type": "fx", "sprite": "fx_emblem_glow", "actor": "player", "offset": [6, -62] },
+          { "type": "wait", "seconds": 1.4 },
+          { "type": "pose", "actor": "first", "anim": "look_gloves", "loop": true, "wait": false }
+        ] }
+      ] },
+
+      { "_q": "R9 'quero ver o que aprenderam.' (17,6-20,4) Ele arma a guarda e sorri de leve.", "_t": 17.6, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 2.8 },
+        { "type": "pose", "actor": "first", "anim": "guard_smile", "wait": false },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.1 },
+          { "type": "sound", "id": "glove_leather", "volume": 0.5 }
+        ] },
+        { "type": "say", "line": "fim_ver", "mode": "scene", "cut_after": 2.8 }
+      ] },
+
+      { "_q": "R10 Luta (20,4-21,6) A janela abre para a tela inteira (0,4 s); barras de vida com o retrato e o nome dele. Daqui em diante o intro de sempre (1º ROUND, LUTEM!, sino).", "_t": 20.4, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 1.2 },
+        { "_nota": "Rosto sério (o sorriso foi só do R9).", "type": "pose", "actor": "first", "anim": "guard", "loop": true, "wait": false },
+        { "type": "frame", "window": "full", "seconds": 0.4 },
+        { "type": "ui", "show": ["hud"] }
+      ] },
+
+      { "_q": "Fim: a luta começa (o intro de sempre toca o sino; a cena não toca bell_start para não soar duas vezes).", "_t": 21.6, "type": "start_fight" }
+    ],
+
+    "short": [
+      { "_q": "C1 (0,00-0,30) Tela inteira, HUD com retrato e nome. Porta já emperrada, John já nas marcas, sob a lâmpada, braços baixos.", "_t": 0.0, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 0.3 },
+        { "type": "prop", "id": "door", "anim": "jammed", "wait": false },
+        { "type": "move", "actor": "first", "to": [346, 318], "seconds": 0.0, "facing": "left" },
+        { "type": "show", "actor": "first" },
+        { "type": "pose", "actor": "first", "anim": "stand_arms_low", "loop": true, "facing": "left", "wait": false },
+        { "type": "sound", "id": "lamp_hum", "loop": true, "volume": 0.35 }
+      ] },
+
+      { "_q": "C2 (0,30-0,75) Os dois toques (gesto curto, 4 quadros a 9 fps, toques nos quadros 1 e 3) e guarda. Assinatura de entrada, antes do LUTEM! (J1).", "_t": 0.3, "type": "parallel", "steps": [
+        { "type": "wait", "seconds": 0.45 },
+        { "type": "pose", "actor": "first", "anim": "gesture_short", "wait": false },
+        { "type": "sequence", "steps": [
+          { "type": "wait", "seconds": 0.11 },
+          { "type": "sound", "id": "tap_glove", "volume": 0.8 },
+          { "type": "fx", "sprite": "fx_tap_spark", "actor": "first", "offset": [-16, -56] },
+          { "type": "wait", "seconds": 0.22 },
+          { "type": "sound", "id": "tap_glove", "volume": 0.8 },
+          { "type": "fx", "sprite": "fx_tap_spark", "actor": "first", "offset": [-16, -56] }
+        ] }
+      ] },
+
+      { "_q": "C3 (0,75) Guarda; o intro de sempre (1º ROUND / LUTEM! + sino) segue na luta.", "_t": 0.75, "type": "pose", "actor": "first", "anim": "guard", "loop": true, "wait": false },
+      { "_t": 0.75, "type": "start_fight" }
+    ]
+  },
+
+  "reactions": [],
+
+  "end_state": {
+    "_nota": "Estado do R10 / C3: vale ao terminar e ao pular (em 0,3 s). John nas marcas de guarda, porta emperrada ao fundo, lâmpada acesa, tela inteira, HUD com retrato e nome. frame/lights/name_card são pedidos ao Programador (o end_state ainda não lê estas 3 chaves).",
+    "actors": {
+      "player": { "pos": [296, 318], "facing": "right", "anim": "idle", "visible": true },
+      "first": { "pos": [346, 318], "facing": "left", "anim": "guard", "visible": true }
+    },
+    "props": {
+      "door": { "anim": "jammed", "visible": true },
+      "lamp": { "visible": true },
+      "sign": { "visible": true }
+    },
+    "frame": "full",
+    "lights": { "spot_1": false, "spot_2": false, "spot_3": false, "lamp": true },
+    "name_card": null,
+    "camera": { "scale": 1 },
+    "ui": "show_all",
+    "sounds": { "loop": ["lamp_hum"] }
+  }
+}

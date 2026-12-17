@@ -12,6 +12,7 @@ var volta: Dictionary = {}  # {cap_share, half_life_s, end_s, hint_s, title, lin
 var rasgo: Dictionary = {}  # {only_crit, frames, tear_s, spots [ids], sprite}
 var sinal: Dictionary = {}  # {id, spot, sprite, hover}
 var chegada: Dictionary = {}  # {milestone, trigger, first, first_lines, again_group, max_seconds, view_hold_s}
+var final_cru: Dictionary = {}  # 11a: bloco `final_fight` cru (o GameState valida com os validadores do FightData: `_dojo.final_dado()`)
 var vista_menu: Dictionary = {}  # {requires, sprite}
 var nomes_curtos: Dictionary = {}  # id do gerador -> chave de texto do nome curto (o gerador do TrainingData não guarda `short_name`)
 
@@ -33,6 +34,9 @@ static func carregar_dojo(caminho: String = CAMINHO_DOJO) -> DojoData:
 			d.rasgo = d._ler_rasgo(dados.get("crit_tear", null))
 			d.sinal = d._ler_sinal(dados.get("sign", null))
 			d.chegada = d._ler_chegada(dados.get("arrival", null))
+			var ff = dados.get("final_fight", null)
+			if ff is Dictionary:
+				d.final_cru = (ff as Dictionary).duplicate(true)
 			var m = dados.get("menu_view", null)
 			if m is Dictionary:
 				d.vista_menu = {"requires": str(m.get("requires", "dojo_reached")), "sprite": str(m.get("sprite", "menu_dojo_view"))}
@@ -51,6 +55,7 @@ func validar_dojo(dados: TrainingData, academia: GymData) -> void:
 		rasgo = {}
 		sinal = {}
 		chegada = {}
+		final_cru = {}
 		vista_menu = {}
 
 

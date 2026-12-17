@@ -331,6 +331,7 @@ const _Centro := preload("res://scripts/estado/centro.gd")
 const _Complexo := preload("res://scripts/estado/complexo.gd")
 const _Templo := preload("res://scripts/estado/templo.gd")
 const _Dojo := preload("res://scripts/estado/dojo.gd")
+const _Ultima := preload("res://scripts/estado/ultima_luta.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
@@ -352,6 +353,7 @@ var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, pared
 var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
 var _templo := _Templo.new(self)  # 9c1: Templo na Montanha (local 5), gerador, 7ª melhoria, aviso, objetos, dica do Bento
+var _ultima := _Ultima.new(self)  # 11a: a ÚLTIMA LUTA no dojo (o John mais velho; fora da escada)
 var _dojo := _Dojo.new(self)  # 10f1: Dojo no fim da realidade (local 6), O COMPASSO, volta da vitória, rasgo do crítico, sinal
 var _liga := _LigaRegional.new(self)
 var _nacional := _LigaNacional.new(self)  # 8b1: liga nacional, cinturão nacional, James preparado
@@ -468,6 +470,7 @@ func tick(delta: float) -> void:
 		_aparelhos._trunfo_tick(delta, dt)  # P1b: ritmo cai, pegada enche (não sorteia)
 		_treino.tick(delta, dt)  # 7a2: relógio do convite (ou, no minigame, só a equipe produzindo)
 		_ronda.tick(dt)  # Ronda: relógio do capuz (só com a sala ativa)
+		_ultima.tick(delta)  # 11a: trava de segurança da tela da última luta
 		_dojo.tick(dt)  # 10f1: relógio da volta da vitória (só com a sala ativa, no dojo)
 		if dt > 0.0:
 			var producao := producao_total()
@@ -1369,6 +1372,43 @@ func sinal_do_dojo() -> Dictionary: return _dojo.sinal()
 func chegada_do_dojo() -> Dictionary: return _dojo.chegada_info()
 ## 10f2: o botão grande da faixa de baixo: {mode "fight" | "retire", highlight, done}. No dojo é PASSAR O POSTO (destaque aos 10 min).
 func acao_principal() -> Dictionary: return _dojo.acao_principal()
+# ===== 11a: repasses para scripts/estado/ultima_luta.gd =====
+## A ÚLTIMA LUTA existe agora? (dojo, lutador != John, escola ainda sem vencer, dados válidos.)
+func final_disponivel() -> bool: return _ultima.final_disponivel()
+## {revealed, won, lost, first_win_campaign}: a prévia e o histórico da última luta.
+func final_info() -> Dictionary: return _ultima.final_info()
+func final_tipo_vitoria() -> String: return _ultima.tipo_da_primeira_vitoria()  # 11b: ko | submission | points (cena Vitória final)
+## Prévia da última luta (silhueta antes do Reencontro): ver docs/fases/fase11a-api.md. {} se não pode abrir.
+func final_previa() -> Dictionary: return _ultima.previa()
+## Luta a última luta (tática "" = a escolhida): grava só `permanent.final_john` e devolve a info da tela + `john` + `final`. {} se não pode.
+func final_lutar(tatica_id: String = "") -> Dictionary: return _ultima.lutar(tatica_id)
+## A janela da última luta fechou (VOLTAR AO DOJO): a sala volta a andar.
+func final_voltar() -> void: _ultima.voltar()
+## Grava o marco `cena_reencontro_final` (1º quadro do Reencontro). true se gravou agora.
+func final_marcar_reencontro() -> bool: return _ultima.marcar_reencontro()
+## "Quanto faltou" da derrota: {kind "ko" | "points", n 1..100}.
+func faltou_final(res: Dictionary) -> Dictionary: return _ultima.faltou(res)
+## Fala do John em rodízio pelo número de derrotas antes (id da chave).
+func final_fala_derrota(lost_antes: int) -> String: return _ultima.fala_da_derrota(lost_antes)
+## 11b: a REVANCHE (só no dojo, depois da 1ª vitória e da cena; prêmio zero; ele também treina: `k` = `revanche_fator()`).
+func revanche_disponivel() -> bool: return _ultima.revanche_disponivel()
+func revanche_pode_agora() -> bool: return _ultima.revanche_pode_agora()
+func revanche_fator() -> float: return _ultima.revanche_fator()
+func revanche_para(jog: Array, arte: String) -> Dictionary: return _ultima.revanche_para(jog, arte)
+func revanche_previa() -> Dictionary: return _ultima.revanche_previa()
+func revanche_lutar(tatica_id: String = "") -> Dictionary: return _ultima.revanche_lutar(tatica_id)
+## 11b: o John na esteirinha ({spot, hover, clickable, gesture_every_s} ou {}).
+func john_na_esteirinha() -> Dictionary: return _ultima.john_na_esteirinha()
+## 11b: cena Vitória final: pendente ao carregar, marco no 1º quadro, fim (sala volta a andar).
+func vitoria_final_pendente() -> bool: return _ultima.vitoria_final_pendente()
+func marcar_vitoria_final() -> bool: return _ultima.marcar_vitoria_final()
+func vitoria_final_terminou() -> void: _ultima.vitoria_final_terminou()
+## 11b: a foto ({campaign, name, look, art, won, hover_text} ou {}), a foto no local atual ({spot, object_text...} ou {}) e os créditos.
+func foto_final() -> Dictionary: return _ultima.foto_final()
+func foto_final_na_sala() -> Dictionary: return _ultima.foto_final_na_sala()
+func creditos() -> Dictionary: return _ultima.creditos()
+func creditos_para(n: int) -> Dictionary: return _ultima.creditos_para(n)
+
 ## Sprite da vista do menu depois da 1ª chegada ao dojo ("" antes).
 func vista_menu_dojo() -> String: return _dojo.vista_do_menu()
 ## O dono do torneio foi vencido nesta campanha? (requisito `secret_owner` da mudança para o dojo.)

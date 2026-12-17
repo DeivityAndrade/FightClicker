@@ -1734,6 +1734,8 @@ func nota_adversario(res: Dictionary, adv: Array) -> Dictionary:
 	var id := str(_pas_adv(adv).get("id", ""))
 	if id == "" or bool(res.win):
 		return {}
+	if id == "adv_john" and res.has("bear"):
+		return _nota_john(res, id)  # 11a: heavy | points | jabs
 	if _pas_adv(adv).has("bear") and res.has("bear"):
 		if str(_pas_adv(adv).bear.get("heavy", "")) == "jam":
 			return _nota_cib(res, adv, id)  # 10d2: metal | jam | tick | gears
@@ -1768,6 +1770,19 @@ func _nota_bear(res: Dictionary, adv: Array, id: String) -> Dictionary:
 	if (b.paws as Array).size() >= 1 and int(b.open_hits) == 0:
 		return {"id": id + "_down", "n": n}
 	return {"id": id + "_claws", "n": n}
+
+
+## 11a: motivo da derrota contra o John (design 11a §5.2), o 1º que valer: `heavy` (os ganchos fizeram >= 50% do dano que ele te deu),
+## `points` (a luta foi até o sino, sem K.O.), `jabs` (o resto). {id: "adv_john_<motivo>", n: ganchos que acertaram}.
+func _nota_john(res: Dictionary, id: String) -> Dictionary:
+	var b: Dictionary = res.bear
+	var n := int(b.get("paw_hits", 0))
+	var total := float(b.get("paw_damage", 0.0)) + float(b.get("scratch_damage", 0.0))
+	if total > 0.0 and float(b.get("paw_damage", 0.0)) >= 0.5 * total - 1.0e-12:
+		return {"id": id + "_heavy", "n": n}
+	if not bool(res.get("ko", false)):
+		return {"id": id + "_points", "n": n}
+	return {"id": id + "_jabs", "n": n}
 
 
 ## 10d2: motivo da derrota contra A PRENSA (design §4), o 1º que valer: `metal` (seu jeito é travado e a luta foi sem plano B), `jam` (houve emperra e

@@ -540,6 +540,8 @@ func _som(ev: Dictionary) -> void:
 		p.play()
 		_lacos[id] = p
 	else:
+		if id == "tap_glove" and GameState.sufixo_luva() == "":
+			id = "tap_fist"  # 11b: arte sem luva toca com o punho nu
 		sala.sfx.por_id(id, vol)
 
 

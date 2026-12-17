@@ -1327,6 +1327,26 @@
 		"dojo_compass_ring_4": [
 			522,
 			292
+		],
+		"garage_final_photo_spot": [
+			262,
+			108
+		],
+		"gym_final_photo_spot": [
+			128,
+			152
+		],
+		"center_final_photo_spot": [
+			177,
+			91
+		],
+		"temple_final_photo_spot": [
+			455,
+			52
+		],
+		"dojo_final_photo_spot": [
+			261,
+			101
 		]
 	},
 	"by_data_id": {
@@ -7655,6 +7675,138 @@
 				"dojo_compass_ring_4"
 			],
 			"_nota": "Fase 10f1: O COMPASSO nao tem gente: o sprite dojo_compass_* e as rodas no chao (1, 5, 12 e 25 unidades) sao desenhados por ui/cenario_dojo.gd."
+		},
+		"opp_final_john": {
+			"_nota": "Fase 11a: o John Bullet MAIS VELHO da ULTIMA LUTA (adversario `adv_john`, id opp_final_john; quadro 112x104, pivo 56,98, virado a esquerda, scale 1,0 = o mesmo corpo do jogador). `actions` liga o motor as folhas opp_john_old_*: idle = guarda; heavy_wind (aviso, 3 quadros) e heavy_hook (o gancho, quadro 0 = contato) sao as da tela (ui/luta_john.gd); stand_arms_low = a janela aberta depois do gancho (2 quadros de recuperacao) e a pose de quem venceu. Retrato e silhueta de grafite (antes do Reencontro).",
+			"actions": {
+				"block": "opp_john_old_block",
+				"cross_short": "opp_john_old_cross_short",
+				"dodge": "opp_john_old_dodge",
+				"duck_under": "opp_john_old_duck_under",
+				"fall": "opp_john_old_fall",
+				"gesture_short": "opp_john_old_gesture_short",
+				"gesture_slow": "opp_john_old_gesture_slow",
+				"ground_bottom_idle": "opp_john_old_ground_bottom_idle",
+				"ground_hit": "opp_john_old_ground_hit",
+				"ground_punch": "opp_john_old_ground_punch",
+				"ground_to_sit": "opp_john_old_ground_to_sit",
+				"guard": "opp_john_old_guard",
+				"guard_smile": "opp_john_old_guard_smile",
+				"handclasp": "opp_john_old_handclasp",
+				"heavy": "opp_john_old_heavy",
+				"heavy_hook": "opp_john_old_heavy_hook",
+				"heavy_wind": "opp_john_old_heavy_wind",
+				"held_clinch": "opp_john_old_held_clinch",
+				"hit": "opp_john_old_hit",
+				"hit_clinch": "opp_john_old_hit_clinch",
+				"idle": "opp_john_old_guard",
+				"jab": "opp_john_old_jab",
+				"ko": "opp_john_old_ko_sit",
+				"ko_sit": "opp_john_old_ko_sit",
+				"ko_sit_hold": "opp_john_old_ko_sit_hold",
+				"ko_sit_look": "opp_john_old_ko_sit_look",
+				"look_emblem": "opp_john_old_look_emblem",
+				"look_gloves": "opp_john_old_look_gloves",
+				"rise_pulled": "opp_john_old_rise_pulled",
+				"signature": "opp_john_old_gesture_short",
+				"sit_reach": "opp_john_old_sit_reach",
+				"stand_arms_low": "opp_john_old_stand_arms_low",
+				"tap_out": "opp_john_old_tap_out",
+				"tired": "opp_john_old_tired",
+				"victory": "opp_john_old_stand_arms_low",
+				"walk": "opp_john_old_walk"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "John Bullet",
+			"portrait": "portrait_opp_john_old",
+			"portrait_silhouette": "portrait_opp_john_old_silhouette",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.0
+		},
+		"john_hud": {
+			"_nota": "Fase 11a (ui/luta_john.gd, ui/janela_final.gd): o que a tela da ULTIMA LUTA le. sign = a esteirinha (spot = os pes dele); door = a porta a lapis, 'jammed' (quadro 2) durante a luta; spark_at = onde a faisca dos toques nasce (relativo ao pivo dele: OP.x-16, OP.y-56); glow_at = o brilho do simbolo no peito do discipulo (PL.x+4, PL.y-48). Tempos do aviso (taps_at_s, gesture_s, wind_from_s, antic_from_s) vem do dado `john_screen` do dojo.json; estes sao so o reserva.",
+			"sign": "arena_dojo_sign",
+			"sign_spot": [
+				346,
+				318
+			],
+			"door": "final_door_pencil",
+			"door_pos": [
+				370,
+				150
+			],
+			"door_quadro": 2,
+			"beams": "arena_dojo_beams",
+			"beam": "arena_dojo_beam",
+			"spark": "fx_tap_spark",
+			"spark_at": [
+				-16,
+				-56
+			],
+			"glow": "fx_emblem_glow",
+			"glow_at": [
+				4,
+				-48
+			],
+			"taps_at_s": [
+				0.11,
+				0.33
+			],
+			"gesture_s": 0.44,
+			"wind_from_s": 0.44,
+			"antic_from_s": 0.85,
+			"portrait": "portrait_opp_john_old",
+			"portrait_silhouette": "portrait_opp_john_old_silhouette"
+		},
+		"final_photo": {
+			"_nota": "Fase 11b (ui/foto_final.gd): como a foto nova e montada por codigo. Moldura 40x28 (compacta 36x26 na academia); fundo em inner_at; o discipulo (retrato do mural, recorte) e o busto do John por cima; a moldura por ultimo. Pontos = canto de cima a esquerda da moldura. A foto antiga fica ao lado (a nova nao cobre nada).",
+			"bg": "final_photo_bg",
+			"frame": "final_photo_frame",
+			"frame_compact": "final_photo_frame_compact",
+			"john_bust": "final_photo_john",
+			"inner_at": [
+				3,
+				3
+			],
+			"inner_size": [
+				34,
+				22
+			],
+			"compact_inner_at": [
+				2,
+				2
+			],
+			"compact_inner_size": [
+				32,
+				22
+			],
+			"compact_locations": [
+				"gym"
+			],
+			"disciple_bust_sheet": "mural_portrait_disc",
+			"disciple_at": [
+				0,
+				0
+			],
+			"hover_rect_pad": 0,
+			"menu_card": "menu_item_foto_final",
+			"menu_pos": [
+				409,
+				122
+			],
+			"john_room": {
+				"idle": "john_old_room_idle",
+				"train": "john_old_room_train",
+				"look": "john_old_room_look",
+				"ready": "john_old_room_ready",
+				"gesture": "john_old_room_gesture_short"
+			}
 		}
 	},
 	"palette_swap_glove": {
@@ -259965,6 +260117,8816 @@
 				0,
 				0
 			]
+		},
+		"opp_john_old_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_block.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-70
+					],
+					"hand_front": [
+						-11,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-69
+					],
+					"hand_front": [
+						-9,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-70
+					],
+					"hand_front": [
+						-10,
+						-67
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G3 e H2 bloqueado.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_cross_short": {
+			"action": "cross_short",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_cross_short.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-62
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-30,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-27,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-30,
+				-62
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G4: direto curto de trás, compacto, sem arco.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_dodge.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-59
+					],
+					"hand_front": [
+						-12,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-8,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G3.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_duck_under": {
+			"action": "duck_under",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_duck_under.png",
+			"fps": 7,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2.2,
+						-33.9
+					],
+					"hand_front": [
+						-7.5,
+						-32.2
+					]
+				},
+				{
+					"hand_back": [
+						-6.9,
+						-26.5
+					],
+					"hand_front": [
+						-11.6,
+						-23.9
+					]
+				},
+				{
+					"hand_back": [
+						-9.8,
+						-22.8
+					],
+					"hand_front": [
+						-14.1,
+						-19.9
+					]
+				},
+				{
+					"hand_back": [
+						-5.9,
+						-30.3
+					],
+					"hand_front": [
+						-10.9,
+						-28
+					]
+				},
+				{
+					"hand_back": [
+						-1.3,
+						-35.8
+					],
+					"hand_front": [
+						-6.6,
+						-34.3
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R6: passa por baixo da porta emperrada (5 quadros = 0,71 s); a cabeça desce a ~-62 no quadro 2.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-16,
+						-46
+					],
+					"hand_front": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-54
+					],
+					"hand_front": [
+						-18,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-60
+					],
+					"hand_front": [
+						6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						22,
+						-36
+					],
+					"hand_front": [
+						16,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-4
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-10
+					],
+					"hand_front": [
+						4,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						3.1,
+						-12.6
+					],
+					"hand_front": [
+						2.7,
+						-13.6
+					]
+				},
+				{
+					"hand_back": [
+						-2.1,
+						-17.4
+					],
+					"hand_front": [
+						0.3,
+						-16.4
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Derrubado (Por cima), rig comum 7a1.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_gesture_short": {
+			"action": "gesture_short",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_gesture_short.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-19,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. C2 e aviso A1: punho recua, toque, separa, toque (0,44 s).",
+			"pivot": [
+				56,
+				98
+			],
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					-16,
+					-56
+				],
+				[
+					-16,
+					-56
+				]
+			]
+		},
+		"opp_john_old_gesture_slow": {
+			"action": "gesture_slow",
+			"bite_frame": 1,
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_gesture_slow.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-19,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-19,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R4-R5: os 8 do gesto. Quadros 0-4 a 5 fps, 5-7 a 9 fps (toques a 0,22 s): a tela troca o fps no quadro 5.",
+			"pivot": [
+				56,
+				98
+			],
+			"tap_frames": [
+				5,
+				7
+			],
+			"tap_points": [
+				[
+					-16,
+					-56
+				],
+				[
+					-16,
+					-56
+				]
+			]
+		},
+		"opp_john_old_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. No chão, por baixo.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-24
+					],
+					"hand_front": [
+						-5,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-23
+					],
+					"hand_front": [
+						-4,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-7.5,
+						-22.5
+					],
+					"hand_front": [
+						-3.5,
+						-20.5
+					]
+				},
+				{
+					"hand_back": [
+						-6.5,
+						-21.5
+					],
+					"hand_front": [
+						-2.5,
+						-19.5
+					]
+				},
+				{
+					"hand_back": [
+						-5.5,
+						-20.5
+					],
+					"hand_front": [
+						-1.5,
+						-18.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Apanha no chão.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-12.4,
+						-11.9
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-14,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-18
+					],
+					"hand_front": [
+						-14,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-18
+					],
+					"hand_front": [
+						-14,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-19
+					],
+					"hand_front": [
+						-11.4,
+						-31.6
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-14,
+				-34
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Soca de baixo, no chão.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_guard": {
+			"action": "guard",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_guard.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-59
+					],
+					"hand_front": [
+						-16,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. G1, R10: guarda alta, rosto sério, 2 quadros a 2 fps (respira).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_guard_smile": {
+			"action": "guard_smile",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_guard_smile.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R9: a mesma guarda com o sorriso leve (1 quadro).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-64
+					],
+					"hand_front": [
+						-13,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-60
+					],
+					"hand_front": [
+						-12,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-33,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-31,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-33,
+				-65
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Compatibilidade com a ação 'heavy' do motor: heavy_wind + heavy_hook numa folha só.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy_hook": {
+			"action": "heavy_hook",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy_hook.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-33,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-31,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 0,
+			"hit_point": [
+				-33,
+				-65
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. H1-H3: 0 CONTATO com o arco curvo creme e a poeira do pé de trás; 1 o corpo segue o giro.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy_wind": {
+			"action": "heavy_wind",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy_wind.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-64
+					],
+					"hand_front": [
+						-13,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-60
+					],
+					"hand_front": [
+						-12,
+						-62
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. A3-A4: 0-1 carregando (ombro de trás atrás, peso atrás, queixo baixo), 2 antecipação (segurar até t=1,0).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-52
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-49
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-47
+					],
+					"hand_front": [
+						-11,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-47
+					],
+					"hand_front": [
+						-11,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-49
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4.4,
+						-57.5
+					],
+					"hand_front": [
+						-12.3,
+						-54.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60.9
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Preso no clinch (rig comum, 7b1).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_hit.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-7,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G2: 1 quadro (0,12 s). Durante o aviso, volta para a carga sem sair dele.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-57
+					],
+					"hand_front": [
+						-7,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-56
+					],
+					"hand_front": [
+						-4,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-58
+					],
+					"hand_front": [
+						-7,
+						-55.5
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-60
+					],
+					"hand_front": [
+						-10,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-60.5
+					],
+					"hand_front": [
+						-12,
+						-57.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-61
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Clinch (rig comum, 7a1).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_jab.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-61
+					],
+					"hand_front": [
+						-31,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-61
+					],
+					"hand_front": [
+						-25,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-61
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-31,
+				-61
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G4: curto, sem arco.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ko_sit": {
+			"action": "ko_sit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ko_sit.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-58
+					],
+					"hand_front": [
+						-8,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-40
+					],
+					"hand_front": [
+						-10,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-14
+					],
+					"hand_front": [
+						-10,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. K2: cai SENTADO, mão de trás no chão, a da frente no joelho, olhos abertos.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ko_sit_hold": {
+			"action": "ko_sit_hold",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ko_sit_hold.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. K3: sentado, respira (1 px).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_look_emblem": {
+			"action": "look_emblem",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_look_emblem.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R8: olha o símbolo no peito do discípulo (olho 1 px abaixo).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_look_gloves": {
+			"action": "look_gloves",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_look_gloves.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R8, últimos 0,4 s: olha as luvas (olhar 2 px abaixo).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_stand_arms_low": {
+			"action": "stand_arms_low",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_stand_arms_low.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R3, R7, X2, TEMPO!: braços baixos, respira (ombros 1 px).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						6,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						8,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						8,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Bate (finalização).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_tired.png",
+			"fps": 6,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-48
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-48
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. Cansado (fim do 3º round), se o motor pedir.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_walk": {
+			"action": "walk",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_walk.png",
+			"fps": 6,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-2.3,
+						-36.7
+					],
+					"hand_front": [
+						-7.7,
+						-35.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-9.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-2.3,
+						-36.7
+					],
+					"hand_front": [
+						-7.7,
+						-35.3
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R6: anda até a luz a 48 px/s (8 px por quadro a 6 fps), braços baixos.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"portrait_opp_john_old": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_john_old.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_john_old_silhouette": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_john_old_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Prévia antes do marco (P2): silhueta de GRAFITE (cinza com hachura de lápis), nunca preta.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"arena_dojo_bg": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"layer": "fundo",
+			"note": "O dojo visto de perto (arena da ULTIMA LUTA): parede de madeira de pe na pagina em branco, assoalho, papel a direita. Parado (J6). A lampada (320,62), o fio, o batente da porta e a sombra da esteirinha ja estao nele. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"arena_dojo_sign": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_sign.png",
+			"fps": 0,
+			"frame_size": [
+				94,
+				88
+			],
+			"frames": 1,
+			"layer": "frente_do_fundo",
+			"note": "A esteirinha do dojo (o sinal) sob os pes do John: pivo (46,74) = os dois pes marcados em (346,318). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				46,
+				74
+			],
+			"spot": [
+				346,
+				318
+			],
+			"z": -30
+		},
+		"final_door_pencil": {
+			"anim": {
+				"closed": [
+					0
+				],
+				"third": [
+					1
+				],
+				"jammed": [
+					2
+				],
+				"jolt": [
+					3,
+					2
+				]
+			},
+			"file": "res://assets/sprites/dojo/arena/final_door_pencil.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				150
+			],
+			"frames": 4,
+			"layer": "frente_do_fundo",
+			"loop": false,
+			"note": "A porta de enrolar a grafite sobre o papel. 0 fechada, 1 a 1/3, 2 emperrada (borda em y 194), 3 tranco de 1 px (volta ao 2). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				370,
+				150
+			],
+			"z": -40
+		},
+		"arena_dojo_beams": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_beams.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"layer": "frente",
+			"note": "Os 3 feixes brancos do R1 (so os pixels do feixe), por cima de tudo. Aparecem so na cena do Reencontro. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": 600
+		},
+		"arena_dojo_beam": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_beam.png",
+			"fps": 0,
+			"frame_size": [
+				80,
+				290
+			],
+			"frames": 1,
+			"note": "1 feixe solto (pivo no topo) para varrer a porta no R1. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				40,
+				0
+			]
+		},
+		"fx_tap_spark": {
+			"file": "res://assets/sprites/dojo/arena/fx_tap_spark.png",
+			"fps": 15,
+			"frame_size": [
+				13,
+				13
+			],
+			"frames": 3,
+			"loop": false,
+			"note": "A faisca creme dos dois toques de luvas (3 quadros de 13x13, maior e mais clara depois do QA B4). Vai em (OP.x-16, OP.y-56). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				6,
+				6
+			]
+		},
+		"fx_emblem_glow": {
+			"file": "res://assets/sprites/dojo/arena/fx_emblem_glow.png",
+			"fps": 4,
+			"frame_size": [
+				25,
+				25
+			],
+			"frames": 2,
+			"loop": false,
+			"note": "O brilho creme do simbolo da escola no peito do discipulo (R8, 2 quadros). Vai em (PL.x+4, PL.y-48). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				12,
+				12
+			]
+		},
+		"fight_player_guard_down_disc": {
+			"action": "guard_down",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_guard_down_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva velha). V1: guarda caída, ombros soltos, respira pela boca (1 quadro).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_disc_layered": {
+			"action": "guard_down",
+			"anchors": [
+				{
+					"face": "tired",
+					"flipped": false,
+					"head": [
+						5,
+						-69
+					],
+					"head_box": [
+						54,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						53,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-59
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_guard_down_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_guard_down_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_guard_down_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_guard_down_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_guard_down_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_guard_down_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_guard_down_disc",
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l1_disc": {
+			"action": "guard_down",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_guard_down_glove_l1_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de lona). V1: guarda caída, ombros soltos, respira pela boca (1 quadro).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l1_disc_layered": {
+			"action": "guard_down",
+			"anchors": [
+				{
+					"face": "tired",
+					"flipped": false,
+					"head": [
+						5,
+						-69
+					],
+					"head_box": [
+						54,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						53,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-59
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_guard_down_glove_l1_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_guard_down_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_guard_down_glove_l1_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_guard_down_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_guard_down_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_guard_down_glove_l1_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_guard_down_glove_l1_disc",
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l2_disc": {
+			"action": "guard_down",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_guard_down_glove_l2_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de couro). V1: guarda caída, ombros soltos, respira pela boca (1 quadro).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l2_disc_layered": {
+			"action": "guard_down",
+			"anchors": [
+				{
+					"face": "tired",
+					"flipped": false,
+					"head": [
+						5,
+						-69
+					],
+					"head_box": [
+						54,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						53,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-59
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_guard_down_glove_l2_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_guard_down_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_guard_down_glove_l2_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_guard_down_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_guard_down_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_guard_down_glove_l2_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_guard_down_glove_l2_disc",
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l3_disc": {
+			"action": "guard_down",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_guard_down_glove_l3_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de marca). V1: guarda caída, ombros soltos, respira pela boca (1 quadro).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l3_disc_layered": {
+			"action": "guard_down",
+			"anchors": [
+				{
+					"face": "tired",
+					"flipped": false,
+					"head": [
+						5,
+						-69
+					],
+					"head_box": [
+						54,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						53,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-59
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_guard_down_glove_l3_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_guard_down_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_guard_down_glove_l3_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_guard_down_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_guard_down_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_guard_down_glove_l3_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_guard_down_glove_l3_disc",
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l4_disc": {
+			"action": "guard_down",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_guard_down_glove_l4_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de competição). V1: guarda caída, ombros soltos, respira pela boca (1 quadro).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_guard_down_glove_l4_disc_layered": {
+			"action": "guard_down",
+			"anchors": [
+				{
+					"face": "tired",
+					"flipped": false,
+					"head": [
+						5,
+						-69
+					],
+					"head_box": [
+						54,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						53,
+						19,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-59
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_guard_down_glove_l4_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-34.6
+					],
+					"hand_front": [
+						4.9,
+						-33.4
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_guard_down_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_guard_down_glove_l4_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_guard_down_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_guard_down_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_guard_down_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_guard_down_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_guard_down_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_guard_down_glove_l4_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_guard_down_glove_l4_disc",
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_disc": {
+			"action": "handclasp",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_handclasp_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva velha). V4-V5: mão dada, olhar no John. 0 neutro, 1 fala (boca entreaberta; alternar 0/1 com os blips da fala).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_disc_layered": {
+			"action": "handclasp",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "talk",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_handclasp_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_handclasp_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_handclasp_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_handclasp_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_handclasp_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_handclasp_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_handclasp_disc",
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l1_disc": {
+			"action": "handclasp",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_handclasp_glove_l1_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de lona). V4-V5: mão dada, olhar no John. 0 neutro, 1 fala (boca entreaberta; alternar 0/1 com os blips da fala).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l1_disc_layered": {
+			"action": "handclasp",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "talk",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_handclasp_glove_l1_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_handclasp_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_handclasp_glove_l1_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_handclasp_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_handclasp_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_handclasp_glove_l1_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_handclasp_glove_l1_disc",
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l2_disc": {
+			"action": "handclasp",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_handclasp_glove_l2_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de couro). V4-V5: mão dada, olhar no John. 0 neutro, 1 fala (boca entreaberta; alternar 0/1 com os blips da fala).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l2_disc_layered": {
+			"action": "handclasp",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "talk",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_handclasp_glove_l2_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_handclasp_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_handclasp_glove_l2_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_handclasp_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_handclasp_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_handclasp_glove_l2_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_handclasp_glove_l2_disc",
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l3_disc": {
+			"action": "handclasp",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_handclasp_glove_l3_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de marca). V4-V5: mão dada, olhar no John. 0 neutro, 1 fala (boca entreaberta; alternar 0/1 com os blips da fala).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l3_disc_layered": {
+			"action": "handclasp",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "talk",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_handclasp_glove_l3_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_handclasp_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_handclasp_glove_l3_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_handclasp_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_handclasp_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_handclasp_glove_l3_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_handclasp_glove_l3_disc",
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l4_disc": {
+			"action": "handclasp",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_handclasp_glove_l4_disc.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de competição). V4-V5: mão dada, olhar no John. 0 neutro, 1 fala (boca entreaberta; alternar 0/1 com os blips da fala).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_handclasp_glove_l4_disc_layered": {
+			"action": "handclasp",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "talk",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						15,
+						17
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_handclasp_glove_l4_disc_body.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_handclasp_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_handclasp_glove_l4_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_handclasp_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_handclasp_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_handclasp_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_handclasp_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_handclasp_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_handclasp_glove_l4_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_handclasp_glove_l4_disc",
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_disc": {
+			"action": "offer_hand",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_offer_hand_disc.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva velha). V2: estende a mão para o John sentado. 0 o braço desce e o peso vai à frente, 1 inclinado com a luva baixa no ponto do John sentado (segurar). 2 = caso pontos: a mão na altura do peito, de pé (tocar só o 2). Discípulo em x=304 (296 + o passo de 8 px).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_disc_layered": {
+			"action": "offer_hand",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						8,
+						-69
+					],
+					"head_box": [
+						57,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-37
+					],
+					"top": [
+						4,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						16,
+						-63
+					],
+					"head_box": [
+						65,
+						28,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						2,
+						-34
+					],
+					"top": [
+						12,
+						-54
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_offer_hand_disc_body.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_offer_hand_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_offer_hand_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_offer_hand_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_offer_hand_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_offer_hand_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_offer_hand_disc",
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l1_disc": {
+			"action": "offer_hand",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_offer_hand_glove_l1_disc.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de lona). V2: estende a mão para o John sentado. 0 o braço desce e o peso vai à frente, 1 inclinado com a luva baixa no ponto do John sentado (segurar). 2 = caso pontos: a mão na altura do peito, de pé (tocar só o 2). Discípulo em x=304 (296 + o passo de 8 px).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l1_disc_layered": {
+			"action": "offer_hand",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						8,
+						-69
+					],
+					"head_box": [
+						57,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-37
+					],
+					"top": [
+						4,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						16,
+						-63
+					],
+					"head_box": [
+						65,
+						28,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						2,
+						-34
+					],
+					"top": [
+						12,
+						-54
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l1_disc_body.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_offer_hand_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l1_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_offer_hand_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_offer_hand_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_offer_hand_glove_l1_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_offer_hand_glove_l1_disc",
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l2_disc": {
+			"action": "offer_hand",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_offer_hand_glove_l2_disc.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de couro). V2: estende a mão para o John sentado. 0 o braço desce e o peso vai à frente, 1 inclinado com a luva baixa no ponto do John sentado (segurar). 2 = caso pontos: a mão na altura do peito, de pé (tocar só o 2). Discípulo em x=304 (296 + o passo de 8 px).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l2_disc_layered": {
+			"action": "offer_hand",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						8,
+						-69
+					],
+					"head_box": [
+						57,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-37
+					],
+					"top": [
+						4,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						16,
+						-63
+					],
+					"head_box": [
+						65,
+						28,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						2,
+						-34
+					],
+					"top": [
+						12,
+						-54
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l2_disc_body.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_offer_hand_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l2_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_offer_hand_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_offer_hand_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_offer_hand_glove_l2_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_offer_hand_glove_l2_disc",
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l3_disc": {
+			"action": "offer_hand",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_offer_hand_glove_l3_disc.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de marca). V2: estende a mão para o John sentado. 0 o braço desce e o peso vai à frente, 1 inclinado com a luva baixa no ponto do John sentado (segurar). 2 = caso pontos: a mão na altura do peito, de pé (tocar só o 2). Discípulo em x=304 (296 + o passo de 8 px).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l3_disc_layered": {
+			"action": "offer_hand",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						8,
+						-69
+					],
+					"head_box": [
+						57,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-37
+					],
+					"top": [
+						4,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						16,
+						-63
+					],
+					"head_box": [
+						65,
+						28,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						2,
+						-34
+					],
+					"top": [
+						12,
+						-54
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l3_disc_body.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_offer_hand_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l3_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_offer_hand_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_offer_hand_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_offer_hand_glove_l3_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_offer_hand_glove_l3_disc",
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l4_disc": {
+			"action": "offer_hand",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_offer_hand_glove_l4_disc.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de competição). V2: estende a mão para o John sentado. 0 o braço desce e o peso vai à frente, 1 inclinado com a luva baixa no ponto do John sentado (segurar). 2 = caso pontos: a mão na altura do peito, de pé (tocar só o 2). Discípulo em x=304 (296 + o passo de 8 px).",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_offer_hand_glove_l4_disc_layered": {
+			"action": "offer_hand",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						8,
+						-69
+					],
+					"head_box": [
+						57,
+						22,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-37
+					],
+					"top": [
+						4,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						16,
+						-63
+					],
+					"head_box": [
+						65,
+						28,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						2,
+						-34
+					],
+					"top": [
+						12,
+						-54
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						52,
+						17,
+						27,
+						25
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l4_disc_body.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						2.3,
+						-35.8
+					],
+					"hand_front": [
+						15,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						9.8,
+						-30.6
+					],
+					"hand_front": [
+						21,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_offer_hand_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_offer_hand_glove_l4_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_offer_hand_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_offer_hand_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_offer_hand_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_offer_hand_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_offer_hand_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_offer_hand_glove_l4_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_offer_hand_glove_l4_disc",
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_disc": {
+			"action": "pull_up",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_pull_up_disc.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva velha). V3: puxa o John (4 q, 0,7 s) junto com opp_john_old_rise_pulled, quadro a quadro: o peso vai para trás, o pé de trás firma. Termina igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_disc_layered": {
+			"action": "pull_up",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						13,
+						-64
+					],
+					"head_box": [
+						62,
+						27,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-34
+					],
+					"top": [
+						9,
+						-55
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-68
+					],
+					"head_box": [
+						52,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-35
+					],
+					"top": [
+						-1,
+						-58
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-70
+					],
+					"head_box": [
+						52,
+						21,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-36
+					],
+					"top": [
+						-1,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_pull_up_disc_body.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_pull_up_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_pull_up_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_pull_up_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_pull_up_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_pull_up_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_pull_up_disc",
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l1_disc": {
+			"action": "pull_up",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_pull_up_glove_l1_disc.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de lona). V3: puxa o John (4 q, 0,7 s) junto com opp_john_old_rise_pulled, quadro a quadro: o peso vai para trás, o pé de trás firma. Termina igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l1_disc_layered": {
+			"action": "pull_up",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						13,
+						-64
+					],
+					"head_box": [
+						62,
+						27,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-34
+					],
+					"top": [
+						9,
+						-55
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-68
+					],
+					"head_box": [
+						52,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-35
+					],
+					"top": [
+						-1,
+						-58
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-70
+					],
+					"head_box": [
+						52,
+						21,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-36
+					],
+					"top": [
+						-1,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_pull_up_glove_l1_disc_body.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_pull_up_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_pull_up_glove_l1_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_pull_up_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_pull_up_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_pull_up_glove_l1_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_pull_up_glove_l1_disc",
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l2_disc": {
+			"action": "pull_up",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_pull_up_glove_l2_disc.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de couro). V3: puxa o John (4 q, 0,7 s) junto com opp_john_old_rise_pulled, quadro a quadro: o peso vai para trás, o pé de trás firma. Termina igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l2_disc_layered": {
+			"action": "pull_up",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						13,
+						-64
+					],
+					"head_box": [
+						62,
+						27,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-34
+					],
+					"top": [
+						9,
+						-55
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-68
+					],
+					"head_box": [
+						52,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-35
+					],
+					"top": [
+						-1,
+						-58
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-70
+					],
+					"head_box": [
+						52,
+						21,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-36
+					],
+					"top": [
+						-1,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_pull_up_glove_l2_disc_body.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_pull_up_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_pull_up_glove_l2_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_pull_up_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_pull_up_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_pull_up_glove_l2_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_pull_up_glove_l2_disc",
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l3_disc": {
+			"action": "pull_up",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_pull_up_glove_l3_disc.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de marca). V3: puxa o John (4 q, 0,7 s) junto com opp_john_old_rise_pulled, quadro a quadro: o peso vai para trás, o pé de trás firma. Termina igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l3_disc_layered": {
+			"action": "pull_up",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						13,
+						-64
+					],
+					"head_box": [
+						62,
+						27,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-34
+					],
+					"top": [
+						9,
+						-55
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-68
+					],
+					"head_box": [
+						52,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-35
+					],
+					"top": [
+						-1,
+						-58
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-70
+					],
+					"head_box": [
+						52,
+						21,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-36
+					],
+					"top": [
+						-1,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_pull_up_glove_l3_disc_body.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_pull_up_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_pull_up_glove_l3_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_pull_up_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_pull_up_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_pull_up_glove_l3_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_pull_up_glove_l3_disc",
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l4_disc": {
+			"action": "pull_up",
+			"facing": "direita",
+			"file": "res://assets/sprites/fight/fight_player_pull_up_glove_l4_disc.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, discípulo (Luva de competição). V3: puxa o John (4 q, 0,7 s) junto com opp_john_old_rise_pulled, quadro a quadro: o peso vai para trás, o pé de trás firma. Termina igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			],
+			"who": "discipulo"
+		},
+		"fight_player_pull_up_glove_l4_disc_layered": {
+			"action": "pull_up",
+			"anchors": [
+				{
+					"face": "down",
+					"flipped": false,
+					"head": [
+						13,
+						-64
+					],
+					"head_box": [
+						62,
+						27,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						1,
+						-34
+					],
+					"top": [
+						9,
+						-55
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-68
+					],
+					"head_box": [
+						52,
+						23,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-35
+					],
+					"top": [
+						-1,
+						-58
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						3,
+						-70
+					],
+					"head_box": [
+						52,
+						21,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						-2,
+						-36
+					],
+					"top": [
+						-1,
+						-60
+					],
+					"tw": 0,
+					"view": "side"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						4,
+						-71
+					],
+					"head_box": [
+						53,
+						20,
+						13,
+						14
+					],
+					"head_box_max": [
+						51,
+						17,
+						25,
+						24
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-37
+					],
+					"top": [
+						1,
+						-61
+					],
+					"tw": 0,
+					"view": "side"
+				}
+			],
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fight_player_pull_up_glove_l4_disc_body.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						6.9,
+						-31.3
+					],
+					"hand_front": [
+						20,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						-3.6,
+						-33.6
+					],
+					"hand_front": [
+						17,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						-2.6,
+						-35.6
+					],
+					"hand_front": [
+						16,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						-0.6,
+						-36.6
+					],
+					"hand_front": [
+						17,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				5,
+				-83
+			],
+			"hold_last": true,
+			"layers": {
+				"band": "res://assets/sprites/disciple/fight_player_pull_up_disc_band.png",
+				"body": "res://assets/sprites/disciple/fight_player_pull_up_glove_l4_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fight_player_pull_up_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fight_player_pull_up_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fight_player_pull_up_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fight_player_pull_up_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fight_player_pull_up_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fight_player_pull_up_glove_l4_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				56,
+				98
+			],
+			"same_as": "fight_player_pull_up_glove_l4_disc",
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_disc": {
+			"action": "gesture_short",
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/fighter_gesture_short_disc.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva velha), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"loop": false,
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_disc_layered": {
+			"action": "gesture_short",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				}
+			],
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fighter_gesture_short_disc_body.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva velha), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fighter_gesture_short_disc_band.png",
+				"body": "res://assets/sprites/disciple/fighter_gesture_short_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_gesture_short_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_gesture_short_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fighter_gesture_short_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"same_as": "fighter_gesture_short_disc",
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l1_disc": {
+			"action": "gesture_short",
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/fighter_gesture_short_glove_l1_disc.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de lona), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"loop": false,
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l1_disc_layered": {
+			"action": "gesture_short",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				}
+			],
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fighter_gesture_short_glove_l1_disc_body.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de lona), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fighter_gesture_short_disc_band.png",
+				"body": "res://assets/sprites/disciple/fighter_gesture_short_glove_l1_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_gesture_short_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_gesture_short_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fighter_gesture_short_glove_l1_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"same_as": "fighter_gesture_short_glove_l1_disc",
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l2_disc": {
+			"action": "gesture_short",
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/fighter_gesture_short_glove_l2_disc.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de couro), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"loop": false,
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l2_disc_layered": {
+			"action": "gesture_short",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				}
+			],
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fighter_gesture_short_glove_l2_disc_body.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de couro), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fighter_gesture_short_disc_band.png",
+				"body": "res://assets/sprites/disciple/fighter_gesture_short_glove_l2_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_gesture_short_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_gesture_short_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fighter_gesture_short_glove_l2_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"same_as": "fighter_gesture_short_glove_l2_disc",
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l3_disc": {
+			"action": "gesture_short",
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/fighter_gesture_short_glove_l3_disc.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de marca), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"loop": false,
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l3_disc_layered": {
+			"action": "gesture_short",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				}
+			],
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fighter_gesture_short_glove_l3_disc_body.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de marca), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fighter_gesture_short_disc_band.png",
+				"body": "res://assets/sprites/disciple/fighter_gesture_short_glove_l3_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_gesture_short_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_gesture_short_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fighter_gesture_short_glove_l3_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"same_as": "fighter_gesture_short_glove_l3_disc",
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l4_disc": {
+			"action": "gesture_short",
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/fighter_gesture_short_glove_l4_disc.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de competição), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"loop": false,
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"fighter_gesture_short_glove_l4_disc_layered": {
+			"action": "gesture_short",
+			"anchors": [
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						13
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				},
+				{
+					"face": "normal",
+					"flipped": false,
+					"head": [
+						1,
+						-57
+					],
+					"head_box": [
+						17,
+						4,
+						13,
+						12
+					],
+					"head_box_max": [
+						16,
+						1,
+						15,
+						16
+					],
+					"head_rot": 0,
+					"hip": [
+						0,
+						-31
+					],
+					"top": [
+						1,
+						-50
+					],
+					"tw": 0,
+					"view": "34"
+				}
+			],
+			"bite_frame": -1,
+			"facing": "direita",
+			"file": "res://assets/sprites/disciple/fighter_gesture_short_glove_l4_disc_body.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"frames_note": "Fase 11b (E2): os dois toques no corpo do DISCÍPULO (Luva de competição), mesmos quadros, tempos, mãos e tap_points do fighter_gesture_short do John: 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE.",
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						10,
+						-53
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						7,
+						-51
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-44
+					],
+					"hand_front": [
+						5,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-65
+			],
+			"layers": {
+				"band": "res://assets/sprites/disciple/fighter_gesture_short_disc_band.png",
+				"body": "res://assets/sprites/disciple/fighter_gesture_short_glove_l4_disc_body.png",
+				"front_mask": "res://assets/sprites/disciple/fighter_gesture_short_disc_front.png",
+				"head": {
+					"bun": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_bun.png",
+					"buzz": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_buzz.png",
+					"short": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_short.png",
+					"volume": "res://assets/sprites/disciple/fighter_gesture_short_disc_head_volume.png"
+				},
+				"order": [
+					"body",
+					"top",
+					"socks",
+					"school_symbol",
+					"head",
+					"band",
+					"front_mask"
+				],
+				"school_symbol": {
+					"chest": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_chest.png",
+					"leg": "res://assets/sprites/disciple/fighter_gesture_short_disc_symbol_leg.png"
+				},
+				"socks": "res://assets/sprites/disciple/fighter_gesture_short_disc_socks.png",
+				"top": {
+					"tank": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tank.png",
+					"tee": "res://assets/sprites/disciple/fighter_gesture_short_disc_top_tee.png"
+				}
+			},
+			"loop": false,
+			"note": "Discípulo EM CAMADAS (Fase 11b): mesmos quadros, fps, pivô e mãos de fighter_gesture_short_glove_l4_disc; montar na ordem de layers.order (by_data_id.disciple_palette.compose) e trocar as cores-chave.",
+			"palette_swap": "disciple_palette",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"foco_corda": [
+					336,
+					272
+				],
+				"foco_saco": [
+					303,
+					272
+				]
+			},
+			"same_as": "fighter_gesture_short_glove_l4_disc",
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-47
+				],
+				[
+					3,
+					-47
+				]
+			],
+			"who": "discipulo"
+		},
+		"final_photo_john": {
+			"facing": "esquerda",
+			"file": "res://assets/sprites/characters/final_photo_john.png",
+			"fps": 0,
+			"frame_size": [
+				34,
+				22
+			],
+			"frames": 1,
+			"note": "Fase 11b: busto do John velho para a foto nova (final_photo, 38x26). É o MIOLO 34x22 (cola em (2,2) da foto, por cima do fundo de papel e por baixo de nada); o discípulo do save vai à esquerda (amostra: garage_frame com os pés em (38,67) de um palco 96x72 recortado em (30,2)). Sorriso leve, luva no meio da foto.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"john_old_room_gesture_short": {
+			"action": "gesture_short",
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/john_old_room_gesture_short.png",
+			"fps": 9,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-43
+					],
+					"hand_front": [
+						10,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-43
+					],
+					"hand_front": [
+						5,
+						-48
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-43
+					],
+					"hand_front": [
+						7,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-43
+					],
+					"hand_front": [
+						5,
+						-48
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-66
+			],
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho em vista de SALA (3/4, mesma escala dos lutadores da sala). Dojo: os dois toques (como o fighter_gesture_short): 0 punho recua, 1 1º TOQUE, 2 separa, 3 2º TOQUE. Som -6 dB, regra da garagem da 6a.",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"dojo_esteirinha": [
+					107,
+					248
+				]
+			},
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					3,
+					-46
+				],
+				[
+					3,
+					-46
+				]
+			],
+			"who": "first_fighter_old"
+		},
+		"john_old_room_idle": {
+			"action": "idle",
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/john_old_room_idle.png",
+			"fps": 2,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-38
+					],
+					"hand_front": [
+						8,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-38
+					],
+					"hand_front": [
+						8,
+						-39
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-66
+			],
+			"loop": true,
+			"note": "Fase 11b, John Bullet mais velho em vista de SALA (3/4, mesma escala dos lutadores da sala). Dojo e menu: o John velho parado na esteirinha, guarda baixa e solta, respira (ombros e cabeça 1 px).",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"dojo_esteirinha": [
+					107,
+					248
+				]
+			},
+			"who": "first_fighter_old"
+		},
+		"john_old_room_look": {
+			"action": "look",
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/john_old_room_look.png",
+			"fps": 2,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-3,
+						-38
+					],
+					"hand_front": [
+						8,
+						-39
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-38
+					],
+					"hand_front": [
+						8,
+						-39
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-66
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho em vista de SALA (3/4, mesma escala dos lutadores da sala). E3 e hover: vira a cabeça para o discípulo/cursor (olhos 1 px à direita), 1 = sorriso leve.",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"dojo_esteirinha": [
+					107,
+					248
+				]
+			},
+			"who": "first_fighter_old"
+		},
+		"john_old_room_ready": {
+			"action": "ready",
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/john_old_room_ready.png",
+			"fps": 8,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-42
+					],
+					"hand_front": [
+						9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-47
+					],
+					"hand_front": [
+						10,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-66
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho em vista de SALA (3/4, mesma escala dos lutadores da sala). Clique (revanche): ergue a guarda (2 q, 0,25 s).",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"dojo_esteirinha": [
+					107,
+					248
+				]
+			},
+			"who": "first_fighter_old"
+		},
+		"john_old_room_train": {
+			"action": "train",
+			"facing": "direita",
+			"file": "res://assets/sprites/characters/john_old_room_train.png",
+			"fps": 6,
+			"frame_size": [
+				48,
+				72
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-1,
+						-45
+					],
+					"hand_front": [
+						10,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-43
+					],
+					"hand_front": [
+						9,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-42
+					],
+					"hand_front": [
+						16,
+						-24
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-42
+					],
+					"hand_front": [
+						15,
+						-26
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-44
+					],
+					"hand_front": [
+						10,
+						-41
+					]
+				},
+				{
+					"hand_back": [
+						-1,
+						-45
+					],
+					"hand_front": [
+						10,
+						-47
+					]
+				}
+			],
+			"head_anchor": [
+				1,
+				-66
+			],
+			"hit_frame": 2,
+			"hit_point": [
+				16,
+				-24
+			],
+			"hit_point_note": "Centro da luva na amarra do poste (relativo ao pivô); som post_thud.",
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho em vista de SALA (3/4, mesma escala dos lutadores da sala). Dojo (laço): soco curto no poste da amarração. 0 guarda, 1 desce e recolhe, 2 CONTATO (post_thud aqui), 3 segura, 4 volta, 5 guarda. Pausa de 1,5-3 s no quadro 0 entre um soco e outro. Pés parados nas marcas.",
+			"pivot": [
+				22,
+				67
+			],
+			"positions": {
+				"dojo_esteirinha": [
+					107,
+					248
+				]
+			},
+			"who": "first_fighter_old"
+		},
+		"opp_john_old_ground_to_sit": {
+			"action": "ground_to_sit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_to_sit.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-4
+					],
+					"hand_front": [
+						-5,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-5
+					],
+					"hand_front": [
+						-1,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-5
+					],
+					"hand_front": [
+						-11,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho. V1 (vitória por finalização): do chão (ground_bottom_idle/fim do tap_out) até sentado; depois ko_sit_hold. 0 apoia nos cotovelos, 1 senta e empurra o chão para trás, 2 quase sentado no lugar.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_handclasp": {
+			"action": "handclasp",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_handclasp.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						0.6,
+						-35.6
+					],
+					"hand_front": [
+						-18,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						0.6,
+						-35.6
+					],
+					"hand_front": [
+						-18,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						0.6,
+						-35.6
+					],
+					"hand_front": [
+						-18,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						0.6,
+						-35.6
+					],
+					"hand_front": [
+						-15,
+						-49
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho. V4-V5: de pé, mão dada à altura do peito. Quadros: 0 neutro, 1 smile (V4), 2 nod (V5: olhos baixos e a cabeça 1 px abaixo), 3 caso pontos: estende a mão de pé (ainda sem tocar). A tela escolhe o quadro (não é animação).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ko_sit_look": {
+			"action": "ko_sit_look",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ko_sit_look.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11b, John Bullet mais velho. V2 (EXTRA 11b): o ko_sit_hold com o olhar na mão estendida (olho 1 px abaixo), respira 1 px. Trocar o ko_sit_hold por esta folha durante os 0,8 s parados.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_rise_pulled": {
+			"action": "rise_pulled",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_rise_pulled.png",
+			"fps": 5.71,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						12,
+						-6
+					],
+					"hand_front": [
+						-15,
+						-29
+					]
+				},
+				{
+					"hand_back": [
+						6.7,
+						-16.8
+					],
+					"hand_front": [
+						-18,
+						-37
+					]
+				},
+				{
+					"hand_back": [
+						1.7,
+						-27.8
+					],
+					"hand_front": [
+						-19,
+						-43
+					]
+				},
+				{
+					"hand_back": [
+						0.6,
+						-35.6
+					],
+					"hand_front": [
+						-18,
+						-50
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho. V3: levanta puxado (4 q, 0,7 s), quadro a quadro junto com fight_player_pull_up (4 q, mesmo fps). A luva da frente fica presa na do discípulo; termina de pé nas marcas (346,318) igual ao handclasp[0].",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_sit_reach": {
+			"action": "sit_reach",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_sit_reach.png",
+			"fps": 6.67,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-6,
+						-27
+					]
+				},
+				{
+					"hand_back": [
+						11,
+						-5
+					],
+					"hand_front": [
+						-14,
+						-29
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11b, John Bullet mais velho. V3: sentado, ergue a mão da frente até a do discípulo (2 q, 0,3 s). Quadro 1: a luva encosta na do discípulo do fight_player_offer_hand[1] (discípulo em x=304).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"final_photo_bg": {
+			"file": "res://assets/sprites/ending/final_photo_bg.png",
+			"fps": 0,
+			"frame_size": [
+				34,
+				22
+			],
+			"frames": 1,
+			"note": "Fundo da foto nova: papel com a poca amarela da lampada. Fica em (3,3) da moldura 40x28 (compacta: recorte x1..32 em (2,2)). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"final_photo_frame": {
+			"anim": {
+				"pin": [
+					0
+				],
+				"nopin": [
+					1
+				]
+			},
+			"file": "res://assets/sprites/ending/final_photo_frame.png",
+			"fps": 0,
+			"frame_size": [
+				40,
+				28
+			],
+			"frames": 2,
+			"note": "Moldura de madeira clara da foto nova (40x28, com contorno). Q0 com percevejo, Q1 sem. Por cima do fundo e dos bustos; furo 34x22 em (3,3). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"final_photo_frame_compact": {
+			"anim": {
+				"pin": [
+					0
+				],
+				"nopin": [
+					1
+				]
+			},
+			"file": "res://assets/sprites/ending/final_photo_frame_compact.png",
+			"fps": 0,
+			"frame_size": [
+				36,
+				26
+			],
+			"frames": 2,
+			"note": "Moldura compacta 36x26 para a parede apertada da academia (furo 32x22 em (2,2)). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"hand_pin_photo": {
+			"anim": {
+				"hold": [
+					0
+				],
+				"pin": [
+					1
+				],
+				"leave": [
+					2
+				]
+			},
+			"file": "res://assets/sprites/ending/hand_pin_photo.png",
+			"fps": 5,
+			"frame_size": [
+				32,
+				86
+			],
+			"frames": 3,
+			"loop": false,
+			"note": "A mao e a manga do Osmar que prendem a foto (V7, 3 quadros 32x86). Pivo (12,80) = o percevejo da foto presa. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				12,
+				80
+			]
+		},
+		"paper_wipe_garage": {
+			"file": "res://assets/sprites/ending/paper_wipe_garage.png",
+			"fps": 10,
+			"frame_size": [
+				192,
+				136
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "V8: o papel come a cor da parede da garagem (8 quadros 192x136, regiao (172,48,192,136) a 2x). A foto nova fica colorida. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"paper_wipe_screen": {
+			"file": "res://assets/sprites/ending/paper_wipe_screen.png",
+			"fps": 10,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 8,
+			"loop": false,
+			"note": "Papel que come a cor da tela inteira (8 quadros 640x360): V8 e E1 (ao contrario). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_page_tile": {
+			"file": "res://assets/sprites/ending/credits_page_tile.png",
+			"fps": 0,
+			"frame_size": [
+				190,
+				360
+			],
+			"frames": 1,
+			"note": "Pagina em branco dos creditos (tile). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_thread": {
+			"file": "res://assets/sprites/ending/credits_thread.png",
+			"fps": 0,
+			"frame_size": [
+				64,
+				3
+			],
+			"frames": 1,
+			"note": "O fio de lapis (tile horizontal). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_thread_span": {
+			"file": "res://assets/sprites/ending/credits_thread_span.png",
+			"fps": 0,
+			"frame_size": [
+				76,
+				8
+			],
+			"frames": 1,
+			"note": "Trecho do fio com a curva entre dois retratos. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_pin": {
+			"file": "res://assets/sprites/ending/credits_pin.png",
+			"fps": 0,
+			"frame_size": [
+				3,
+				3
+			],
+			"frames": 1,
+			"note": "Percevejo dos retratos. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_portrait_frame": {
+			"file": "res://assets/sprites/ending/credits_portrait_frame.png",
+			"fps": 0,
+			"frame_size": [
+				62,
+				66
+			],
+			"frames": 1,
+			"note": "Moldura de papel do retrato de uma geracao (a lapis). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_portrait_frame_old": {
+			"file": "res://assets/sprites/ending/credits_portrait_frame_old.png",
+			"fps": 0,
+			"frame_size": [
+				42,
+				48
+			],
+			"frames": 1,
+			"note": "Moldura de papel menor (versao compacta para paginas cheias). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_old_photo_pencil": {
+			"file": "res://assets/sprites/ending/credits_old_photo_pencil.png",
+			"fps": 0,
+			"frame_size": [
+				36,
+				42
+			],
+			"frames": 1,
+			"note": "A foto antiga a lapis (primeira do fio). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_john_young_pencil": {
+			"file": "res://assets/sprites/ending/credits_john_young_pencil.png",
+			"fps": 0,
+			"frame_size": [
+				56,
+				60
+			],
+			"frames": 1,
+			"note": "O retrato do John jovem a lapis. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_lamp_light": {
+			"file": "res://assets/sprites/ending/credits_lamp_light.png",
+			"fps": 0,
+			"frame_size": [
+				241,
+				300
+			],
+			"frames": 1,
+			"note": "A lampada pendurada e a poca amarela sobre a foto nova (unica luz quente). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"credits_text_band": {
+			"file": "res://assets/sprites/ending/credits_text_band.png",
+			"fps": 0,
+			"frame_size": [
+				400,
+				44
+			],
+			"frames": 1,
+			"note": "Faixa de papel da area dos textos dos creditos. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"menu_item_foto_final": {
+			"file": "res://assets/sprites/menu/menu_item_foto_final.png",
+			"fps": 0,
+			"frame_size": [
+				56,
+				54
+			],
+			"frames": 1,
+			"note": "Cartaz do menu: moldura de papel com a tira ATE ONDE CHEGAMOS; a foto (34x22 do furo + moldura) entra por codigo em (8,4). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"photo_at": [
+				8,
+				4
+			],
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_mural_seal_john": {
+			"anchor_on_frame": [
+				-6,
+				48
+			],
+			"file": "res://assets/sprites/ui/mural/ui_mural_seal_john.png",
+			"fps": 0,
+			"frame_size": [
+				20,
+				24
+			],
+			"frames": 1,
+			"note": "Selo VENCEU O JOHN no retrato de quem venceu: 20x24, embaixo a ESQUERDA da moldura 62x66 em (-6,48) (o ui_mural_seal fica a direita). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_mural_seal_john_text": {
+			"file": "res://assets/sprites/ui/mural/ui_mural_seal_john_text.png",
+			"fps": 0,
+			"frame_size": [
+				94,
+				13
+			],
+			"frames": 1,
+			"note": "Faixa de texto do selo (so se couber). Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"ui_seal_john": {
+			"file": "res://assets/sprites/ui/mural/ui_seal_john.png",
+			"fps": 0,
+			"frame_size": [
+				18,
+				13
+			],
+			"frames": 1,
+			"nine_slice": {
+				"left": 6,
+				"top": 3,
+				"right": 6,
+				"bottom": 3
+			},
+			"note": "Faixa 9-slice 18x13 (6/3/6/3) da cor do selo do John: fundo da faixa ATE ONDE CHEGAMOS do mural. Fase 11b (tools/art/make_arte_fase11b.gd; registrado por manifest_11b.py).",
+			"pivot": [
+				0,
+				0
+			]
 		}
 	},
 	"fight_layout": {
@@ -260421,6 +269383,17 @@
 				},
 				"victory_crowd_back": "arena_brejo_vitoria_crowd_back",
 				"note": "Fase 10c1: mesmas camadas e posicoes das outras arenas (_bg, _crowd_back, _crowd_front, _ropes_side). A luta e uma foto parada; as luzes so mexem com o relogio parado (entrada e ida embora)."
+			},
+			"arena_dojo": {
+				"lugar": "o dojo (a ULTIMA LUTA: o John mais velho)",
+				"lamp": false,
+				"no_crowd": true,
+				"ground_free_x": [
+					200,
+					440
+				],
+				"sign": "arena_dojo_sign",
+				"door": "final_door_pencil"
 			}
 		}
 	},

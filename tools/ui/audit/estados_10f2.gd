@@ -138,6 +138,8 @@ func _posto() -> void:
 		if not au._quer(q[0]):
 			continue
 		_montar(NOS_DOJO, float(q[1]))
+		# desde a 11a a ÚLTIMA LUTA é o botão grande até a 1ª vitória; aqui vale a campanha seguinte (vitória de outra carreira): PASSAR O POSTO é o grande, sem o destaque fixo da 11b
+		au.gs.permanente["final_john"] = {"won": 1, "lost": 0, "first_win_campaign": 2}
 		await au._abrir()
 		await au._esperar(1.3)  # a barra relê a ação principal a cada 1 s
 		au._estado = q[0]

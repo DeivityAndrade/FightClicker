@@ -29,6 +29,11 @@ signal passo_ignorado(tipo: String)
 ## Cena sem controle preso interrompida (janela, luta, troca de local, tela de fim, RECEBER; 6c1): o `end_state` já foi
 ## aplicado (estado_aplicado, origem "final") e a interface fecha os balões da cena.
 signal baloes_cancelados()
+## 11a: o passo `start_fight` (cena com `stage.view: fight`): a cena acabou e a luta começa (HUD entra, sino). A tela de luta solta o relógio
+## que segurou em `-intro_seconds` enquanto a cena durou. Também sai ao pular a cena (pular leva ao fim e começa a luta).
+signal luta_comecou()
+## 11b: a cena acabou (ou foi pulada) e pede outra (`next_scene`): vitoria_final -> creditos -> fim_epilogo. Pular uma cena pula só ela.
+signal proxima_cena(id: String)
 
 const EPS := 1.0e-6
 
@@ -45,6 +50,8 @@ var _t := 0.0
 var _i := 0
 var _esperando_tela := false
 var _devolveu := false
+var _decorrido := 0.0  # 11a: segundos desde o começo da cena (o bloco `skip.from_seconds` conta daqui)
+var _luta_comecou := false  # 11a: `luta_comecou` já saiu nesta cena
 var _hold := 0.0
 var _armadas: Array = []
 var _corredores: Array = []  # reações tocando: {quando, eventos, t, i, dur}
@@ -88,6 +95,8 @@ func iniciar(id: String, desde_checkpoint: String = "") -> bool:
 	_t = 0.0
 	_i = 0
 	_devolveu = false
+	_decorrido = 0.0
+	_luta_comecou = false
 	_esperando_tela = false
 	if desde_checkpoint != "":
 		if not comp.checkpoints.has(desde_checkpoint):
@@ -116,7 +125,8 @@ func _contexto(c: Dictionary = {}) -> Dictionary:
 	var el := _resolver_elenco(c if not c.is_empty() else cena)
 	return {"last_campaign_end": str(fim_anterior.get("kind", "")) if fim_anterior is Dictionary else "",
 		"milestones": gs.escola.get("milestones", {}), "disciple_name": str(gs.nome_lutador()).to_lower(),
-		"location": gs.local_id, "pontos_local": gs.pontos_do_local(), "personagens": el.personagens, "ausentes": el.ausentes}
+		"location": gs.local_id, "pontos_local": gs.pontos_do_local(), "personagens": el.personagens, "ausentes": el.ausentes,
+		"final_kind": gs.final_tipo_vitoria()}  # 11b
 
 
 ## Estado do palco ao abrir a tela de uma cena, SEM tocar a cena: serve para abrir um save que fechou na tela de criação.
@@ -142,7 +152,11 @@ func aplicar_final_sem_tocar(id: String) -> bool:
 
 
 func _mundo_inicial() -> Dictionary:
-	var m := {"atores": {}, "adereços": {}, "camera": {"scale": 1}, "ui": "show_all", "sons_em_laco": [], "liberados": []}
+	# 11a: `vista` ("room" | "fight", do `stage.view`), `janela` (o `frame` de agora: [x, y, w, h] | "full" | null = sem janela), `cartao` (o `name_card`
+	# de agora: {ator, style} ou {}), `luzes` ({id: ligada}) e `luta` (true depois do `start_fight`).
+	var m := {"atores": {}, "adereços": {}, "camera": {"scale": 1}, "ui": "show_all", "sons_em_laco": [], "liberados": [],
+		"vista": str(cena.get("stage", {}).get("view", "room")), "janela": null, "cartao": {}, "luzes": {}, "luta": false,
+		"local": str(cena.get("stage", {}).get("location", "")), "papel": "", "fotos": {}, "creditos": false}  # 11b
 	for id in cena.get("actors", {}):
 		var a: Dictionary = cena.actors[id]
 		var info: Dictionary = _elenco.get("info", {}).get(id, {})
@@ -200,6 +214,7 @@ func avancar(delta: float) -> void:
 	if not ativa or _esperando_tela:
 		return
 	_t += delta
+	_decorrido += delta
 	while _i < comp.eventos.size() and int(comp.eventos[_i].seg) == _seg and float(comp.eventos[_i].t) <= _t + EPS:
 		var ev: Dictionary = comp.eventos[_i]
 		_i += 1
@@ -236,10 +251,26 @@ func _executar(ev: Dictionary) -> void:
 				gs.sucessao_tela_aberta()
 			tela_pedida.emit(str(ev.tela), ev.get("state", {}))
 		"return_control":
-			_devolver_controle()
+			if proxima_da_cena() == "":  # 11b: cena que encadeia outra não devolve o controle (a última devolve)
+				_devolver_controle()
 		"pose", "move", "face", "show", "hide", "sound", "camera", "ui", "prop", "shake", "say", "fx":
 			_espelhar(ev)
 			evento.emit(ev)
+		"frame", "name_card", "light":  # 11a: a tela de luta abre/fecha a janela, mostra o cartão do nome, liga/apaga os holofotes
+			_espelhar(ev)
+			evento.emit(ev)
+		"start_fight":  # 11a: a cena acaba aqui e a luta começa (o relógio dela solta)
+			_comecar_luta()
+		"stage_cut", "paper_wipe", "photo":  # 11b: corte de palco, papel que come a cor, foto presa na parede
+			_espelhar(ev)
+			evento.emit(ev)
+		"credits":  # 11b: o fio das gerações: a tela monta com `ev.dados` (= gs.creditos(), {} sem o jogo)
+			var e2: Dictionary = ev.duplicate(true)
+			e2["dados"] = gs.creditos() if gs != null else {}
+			_mundo["creditos"] = true
+			evento.emit(e2)
+		"next_scene":  # 11b: guardada; sai em `_terminar` (natural ou pulando)
+			pass
 		_:
 			if not _ignorados.has(tipo):
 				_ignorados[tipo] = true
@@ -251,6 +282,22 @@ func _espelhar(ev: Dictionary) -> void:
 	var tipo := str(ev.tipo)
 	var a: Dictionary = _mundo.atores.get(str(ev.get("ator", "")), {})
 	match tipo:
+		"stage_cut":  # 11b: vista e local novos (e a câmera, se vier)
+			_mundo["vista"] = str(ev.get("view", _mundo.vista))
+			_mundo["local"] = str(ev.get("location", _mundo.get("local", "")))
+			var cam = ev.get("camera", null)
+			if cam is Dictionary:
+				_mundo["camera"] = {"scale": int(cam.get("scale", 1)), "rect": cam.get("rect", [])}
+		"paper_wipe":  # 11b: "in" = o branco come a cor; "out" = a cor volta
+			_mundo["papel"] = str(ev.get("dir", ""))
+		"photo":
+			_mundo["fotos"][str(ev.get("id", ""))] = {"wall": str(ev.get("wall", "")), "slot": str(ev.get("slot", ""))}
+		"frame":
+			_mundo["janela"] = ev.get("window", null)
+		"name_card":
+			_mundo["cartao"] = {"ator": str(ev.get("ator", ev.get("actor", ""))), "style": str(ev.get("style", "plain"))}
+		"light":
+			_mundo["luzes"][str(ev.get("id", ""))] = bool(ev.get("on", false))
 		"pose":
 			if not a.is_empty():
 				a["anim"] = str(ev.anim)
@@ -322,6 +369,13 @@ func _aplicar_estado(e: Dictionary, origem: String) -> void:
 		_mundo["camera"] = e.camera
 	if e.has("ui"):
 		_mundo["ui"] = str(e.ui)
+	if e.has("frame"):  # 11a: a janela da cena de luta ("full" fecha a janela)
+		_mundo["janela"] = e.frame
+	if e.get("lights", null) is Dictionary:  # 11a: holofotes/lâmpada
+		for id in e.lights:
+			_mundo["luzes"][str(id)] = bool(e.lights[id])
+	if e.has("name_card") and e.name_card == null:  # 11a: name_card null = o cartão do nome fecha
+		_mundo["cartao"] = {}
 	var sons = e.get("sounds", {})
 	estado_aplicado.emit(e.duplicate(true), origem)
 	if sons is Dictionary:
@@ -347,11 +401,48 @@ func _devolver_controle() -> void:
 		gs.cena_sala_terminou()  # 6c1: a chegada à academia devolve o relógio e abre a escolha da arte (no-op fora dela)
 
 
+## 11a: `start_fight` (ou pular uma cena de luta): marca que a cena entregou a luta e avisa a tela. Uma vez só por cena.
+func _comecar_luta() -> void:
+	if _luta_comecou:
+		return
+	_luta_comecou = true
+	_devolveu = true
+	_mundo["luta"] = true
+	_mundo["ui"] = "show_all"
+	luta_comecou.emit()
+
+
+## 11a: a tela de luta chama no FIM da luta: para os sons em laço da cena (o lamp_hum) e baixa a bandeira `luta`.
+func fim_da_luta() -> void:
+	for id in _mundo["sons_em_laco"].duplicate():
+		evento.emit({"tipo": "sound", "id": str(id), "stop": true, "loop": false, "volume": 1.0, "fade": 0.3, "t": 0.0, "origem_estado": true})
+	_mundo["sons_em_laco"].clear()
+	_mundo["luta"] = false
+
+
+func _tem_start_fight() -> bool:
+	for ev in comp.get("eventos", []):
+		if str(ev.tipo) == "start_fight":
+			return true
+	return false
+
+
+## 11b: o id da cena que o `next_scene` pede (a primeira), "" se não há.
+func proxima_da_cena() -> String:
+	for ev in comp.get("eventos", []):
+		if str(ev.tipo) == "next_scene":
+			return str(ev.get("scene", ""))
+	return ""
+
+
 func _terminar(pulada: bool) -> void:
 	if not ativa:
 		return
 	ativa = false
 	cena_terminada.emit(pulada)
+	var prox := proxima_da_cena()
+	if prox != "":
+		proxima_cena.emit(prox)
 	if gs != null and not pulada and not bool(cena.get("blocking", true)):
 		gs.cena_livre_terminou(str(comp.get("id", "")))  # 6c1: a saída do John acabou sozinha
 
@@ -359,8 +450,18 @@ func _terminar(pulada: bool) -> void:
 # --- Pular ---
 
 ## O jogador pode pular agora? (cena de controle preso, antes do return_control, fora da tela de criação).
+## 11a: o bloco `skip` da cena manda: `from_seconds` (só pula depois dele) e `full`/`short` (false = aquela versão não é pulável).
 func pode_pular() -> bool:
-	return ativa and bool(cena.get("blocking", true)) and not _devolveu and not _esperando_tela
+	if not (ativa and bool(cena.get("blocking", true)) and not _devolveu and not _esperando_tela):
+		return false
+	var sk = cena.get("skip", null)
+	if sk is Dictionary:
+		var versao := str(comp.get("versao", ""))
+		if versao != "" and not bool(sk.get(versao, true)):
+			return false
+		if _decorrido < float(sk.get("from_seconds", 0.0)) - EPS:
+			return false
+	return true
 
 
 ## ESC ou ESPAÇO segurado: soma o tempo; ao chegar em `skip.hold_seconds` (0,5 s) pula. Soltar zera.
@@ -371,6 +472,9 @@ func segurar_pular(segurando: bool, delta: float) -> void:
 			pular_progresso.emit(0.0)
 		return
 	var alvo := float(dados.cfg.get("skip", {}).get("hold_seconds", 0.5))
+	if cena.get("skip", null) is Dictionary:  # 11a: a cena com bloco `skip` pula na hora (clique, ESPAÇO ou ESC), a partir do `from_seconds`
+		alvo = float((cena.skip as Dictionary).get("hold_seconds", 0.0))
+	alvo = maxf(alvo, 0.001)
 	_hold += delta
 	pular_progresso.emit(clampf(_hold / alvo, 0.0, 1.0))
 	if _hold >= alvo - EPS:
@@ -403,7 +507,9 @@ func pular() -> bool:
 func _aplicar_final() -> void:
 	_aplicar_estado(cena.get("end_state", {}), "final")
 	_mundo["camera"] = {"scale": 1}
-	if not _devolveu:
+	if _tem_start_fight():
+		_comecar_luta()  # 11a: pular uma cena de luta leva ao fim e começa a luta
+	elif not _devolveu and proxima_da_cena() == "":  # 11b: cena que encadeia outra não devolve o controle (a última devolve)
 		_devolver_controle()
 	_terminar(true)
 

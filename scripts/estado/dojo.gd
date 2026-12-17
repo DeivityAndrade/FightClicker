@@ -206,15 +206,21 @@ func volta_info() -> Dictionary:
 		"end_s": float(v.end_s), "hint_s": float(v.hint_s)}
 
 
-## 10f2: o que o botão grande da faixa de baixo faz: {mode "fight" | "retire", highlight, done}. Fora do dojo é o LUTAR! de sempre; no dojo é
-## PASSAR O POSTO (destaque a partir de `hint_s`, igual ao aviso da volta; `done` = volta completa). Habilitar (janela aberta etc.) é da tela.
+## 10f2/11a/11b: o que o botão grande da faixa de baixo faz: {mode "fight" | "final" | "retire", highlight, done, secondary?}. Fora do dojo é o LUTAR!
+## de sempre. No dojo com a última luta disponível (`final_disponivel`) o grande é ÚLTIMA LUTA (modo `final`, destaque parado) e `secondary` é o
+## PASSAR O POSTO pequeno ({mode "retire", highlight, done}). Sem a final: PASSAR O POSTO grande (destaque a partir de `hint_s`; `done` = volta
+## completa). Habilitar (janela aberta etc.) é da tela.
 func acao_principal() -> Dictionary:
 	if not no_dojo():
 		return {"mode": "fight", "highlight": false, "done": false}
-	if gs.dojo_estado.is_empty():
-		return {"mode": "retire", "highlight": false, "done": false}
-	var s := float(gs.dojo_estado.s)
-	return {"mode": "retire", "highlight": s >= float(_v().hint_s), "done": s >= float(_v().end_s)}
+	var s := float(gs.dojo_estado.s) if not gs.dojo_estado.is_empty() else 0.0
+	# 11b: na campanha da 1ª vitória sobre o John o destaque é sempre (a volta dos créditos), mesmo antes dos 10 min
+	var venceu_agora: bool = int(gs.final_info().first_win_campaign) == gs.numero_carreira()
+	var retire := {"mode": "retire", "highlight": (s >= float(_v().hint_s) or venceu_agora) and not gs.dojo_estado.is_empty(),
+		"done": s >= float(_v().end_s) and not gs.dojo_estado.is_empty()}
+	if gs._ultima.final_disponivel():
+		return {"mode": "final", "highlight": true, "done": false, "secondary": retire}
+	return retire
 
 
 ## Dica do APOSENTAR no dojo (`dica_aposentar`): com `s >= hint_s` mostra o destaque. {} fora do dojo.
@@ -347,6 +353,7 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 
 ## Nova campanha: tudo isto é da campanha.
 func zerar() -> void:
+	gs._ultima.zerar()
 	gs.dojo_estado = {}
 	_pausada = false
 	_rasgo_n = 0

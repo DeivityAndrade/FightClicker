@@ -23,6 +23,8 @@ var cartao: CartaoInicio  # "o que você trouxe" (Fase 4): não é janela, não 
 var ronda: TelaRonda  # Ronda Noturna: a tela do minigame enquanto o jogador está na rua à noite
 var treino: TelaTreino  # 7a2: a tela do minigame (Choque ou Demonstração) enquanto o jogador está no treino fora de hora
 
+var cena_ui: CenaUi  # 11b: toca a Vitória final / créditos / epílogo (ligado pela garagem)
+
 var _barra: BarraBaixo
 var _tatica_antes := ""
 var _cartao_depois_da_arte := false  # NOVA CARREIRA com a escolha da arte pendente: o cartão "o que você trouxe" vem depois
@@ -57,6 +59,7 @@ func ligar(barra: BarraBaixo) -> void:
 		barra.definir_janela_aberta(true)  # o menu abriu antes da barra ser ligada
 	barra.lutar_pedido.connect(abrir_previa)
 	barra.aposentar_pedido.connect(abrir_aposentar)
+	barra.final_pedido.connect(abrir_previa_final)
 
 
 func ocupado() -> bool:
@@ -387,6 +390,106 @@ func abrir_previa(do_dia: bool = false) -> void:
 	j.passar_pedido.connect(abrir_aposentar_do_dia)
 
 
+# --- Última luta (11a) ---
+
+## ÚLTIMA LUTA no dojo: a prévia do John (silhueta antes do Reencontro). LUTAR grava o marco, salva e abre a arena do dojo.
+func abrir_previa_final() -> void:
+	if ocupado() or not GameState.pode_aposentar() or not GameState.final_disponivel():
+		return
+	var dados := GameState.final_previa()
+	if dados.is_empty():
+		return
+	var j := JanelaPreviaFinal.new()
+	_abrir(j)
+	_tatica_antes = str(dados.tactic)
+	j.abrir_com(dados, false)
+	j.voltar_pedido.connect(_voltar_da_previa)
+	j.lutar_pedido.connect(_lutar_final.bind(j))
+
+
+# --- 11b: revanche (clicar no John na esteirinha), foto nova, Vitória final e créditos ---
+
+## O John na esteirinha: a prévia da revanche (retrato e nome verdadeiros, chance honesta, "ele também treina"). LUTAR abre a arena do dojo.
+func abrir_revanche() -> void:
+	if ocupado() or not GameState.revanche_pode_agora():
+		return
+	var dados := GameState.revanche_previa()
+	if dados.is_empty():
+		return
+	Dica.limpar()
+	var j := JanelaPreviaFinal.new()
+	_abrir(j)
+	_tatica_antes = str(dados.tactic)
+	j.abrir_com(dados, false)
+	j.voltar_pedido.connect(_voltar_da_previa)
+	j.lutar_pedido.connect(_lutar_revanche.bind(j))
+
+
+func _lutar_revanche(j: JanelaPreviaFinal) -> void:
+	var tatica := j.tatica_escolhida()
+	_fechar()  # B1: com a janela aberta o jogo recusa (modal_aberto); fecha antes de pedir a luta
+	var info := GameState.revanche_lutar(tatica)
+	if info.is_empty():
+		return
+	tela.iniciar(info)
+	if _barra != null:
+		_barra.definir_janela_aberta(true)
+	janela_mudou.emit(true)
+
+
+## Clique na foto da parede: a janela da foto (VER OS CRÉDITOS rever os créditos sem tocar a cena de novo).
+func abrir_janela_foto() -> void:
+	if ocupado() or GameState.foto_final().is_empty() or GameState.acoes_bloqueadas():
+		return
+	Dica.limpar()
+	var j := JanelaFoto.new()
+	_abrir(j)
+	j.abrir_com()
+	j.fechar_pedido.connect(func() -> void:
+		if janela == j:
+			_fechar())
+	j.creditos_pedido.connect(func() -> void:
+		if janela == j:
+			_fechar()
+			tocar_creditos())
+
+
+func tocar_creditos() -> void:
+	if cena_ui != null:
+		cena_ui.tocar_fim(true)
+
+
+## Há cena da Vitória final a tocar? (o arquivo existe e a UI da cena está ligada)
+func _tem_cena_final() -> bool:
+	return cena_ui != null and not CenaDados.carregar_cena("vitoria_final").is_empty()
+
+
+func _lutar_final(j: JanelaPreviaFinal) -> void:
+	var tatica := j.tatica_escolhida()
+	_fechar()  # B1: com a janela aberta o jogo recusa (modal_aberto); fecha antes de pedir a luta
+	var info := GameState.final_lutar(tatica)
+	if info.is_empty():
+		return
+	tela.iniciar(info)
+	if _barra != null:
+		_barra.definir_janela_aberta(true)
+	janela_mudou.emit(true)
+
+
+func _abrir_final(info: Dictionary, venceu: bool) -> void:
+	var j := JanelaFinal.new()
+	_abrir(j)
+	j.abrir_com(info, venceu)
+	j.voltar_pedido.connect(_fechar_final)
+
+
+func _fechar_final() -> void:
+	if not (janela is JanelaFinal):
+		return
+	_fechar_tudo()
+	GameState.final_voltar()
+
+
 # --- Dia da luta (Fase 5.3) ---
 
 ## O relógio travou na data: a prévia do dia abre sozinha (sem X, sem Esc, só LUTAR e PASSAR O POSTO). A janela do jogo sem foco
@@ -449,6 +552,16 @@ func _ao_luta_iniciada(info: Dictionary) -> void:
 
 
 func _ao_terminar_luta(resumo: Dictionary) -> void:
+	var inf: Dictionary = resumo.get("info", {}) if resumo.get("info", {}) is Dictionary else {}
+	if bool(resumo.get("final", false)) and bool(resumo.get("win", false)) and bool(inf.get("victory_scene", false)) and _tem_cena_final():
+		_fechar_tudo()  # 11b: a 1ª vitória vai para a cena Vitória final no lugar da janela de prêmio
+		if cena_ui.tocar_fim(false):
+			return
+		_abrir_final(inf, true)
+		return
+	if bool(resumo.get("final", false)):
+		_abrir_final(resumo.get("info", {}), bool(resumo.get("win", false)))  # 11a: a última luta não passa pela vitória/fim de carreira
+		return
 	if str(resumo.get("night", "")) in ["alley", "ringue", "world"]:
 		_abrir_premio_briga(resumo.get("prize", {}))  # noite de briga: vitória ou derrota, a janela do prêmio da noite
 		return
@@ -739,6 +852,9 @@ func _ao_carreira_mudou() -> void:
 # Ordem de abertura: tela de fim pendente -> luta pendente -> garagem normal.
 func _checar_pendencias() -> void:
 	if janela != null or tela.visible or menu != null:
+		return
+	if cena_ui != null and GameState.vitoria_final_pendente() and not cena_ui.player.ativa and _tem_cena_final():
+		cena_ui.tocar_fim(false)  # 11b: fechou o jogo entre o K.O. e a cena: toca ao abrir, em qualquer local, antes de qualquer fala
 		return
 	if GameState.tem_fim_pendente():
 		_abrir_fim(GameState.fim)

@@ -205,7 +205,7 @@ func _ready() -> void:
 func _montar(opp_id: String) -> void:
 	_pn = LutaPano.new(self) if str(luta.get("passive", "")) == "sheet" and luta.get("sheet", {}) is Dictionary and not (luta.get("sheet", {}) as Dictionary).is_empty() else null
 	_aviso_t = -100.0
-	_ur = _dn if _dn != null else LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else (LutaMestre.new(self) if LutaMestre.e_mestre(luta) else null))  # 10d2: a PRENSA; 10e1: O VIGIA
+	_ur = _dn if _dn != null else LutaUrso.new(self) if LutaUrso.e_urso(luta) else (LutaCiborgue.new(self) if LutaCiborgue.e_ciborgue(luta) else (LutaMestre.new(self) if LutaMestre.e_mestre(luta) else (LutaJohn.new(self) if LutaJohn.e_john(luta) else null)))  # 10d2: a PRENSA; 10e1: O VIGIA
 	for c in get_children():
 		if c != sfx and c != _gesto and c != _balao:
 			c.queue_free()
@@ -312,12 +312,16 @@ func _montar(opp_id: String) -> void:
 	var nome_lamp := pre + "_lamp" if not UiTema.sprite(pre + "_lamp").is_empty() else "arena_lamp"
 	_lampada = _anim(nome_lamp, UiTema.pos(nome_lamp), -50)
 	_lampada.visible = pre == "arena" or nome_lamp == pre + "_lamp"
+	var sem_torcida: bool = bool(UiTema.manifest().get("fight_layout", {}).get("arenas", {}).get(pre, {}).get("no_crowd", false))  # 11a: o dojo não tem torcida
 	var nome_tras := _camada(pre, "crowd_back")
 	var nome_frente := _camada(pre, "crowd_front")
 	_publico_tras = _anim(nome_tras, UiTema.pos(nome_tras), -60)
 	_publico_tras.tocar([0, 1], 2.0, true)
 	_publico_frente = _anim(nome_frente, UiTema.pos(nome_frente), 50)
 	_publico_frente.tocar([0, 1], 2.0, true)
+	if sem_torcida:
+		_publico_tras.visible = false
+		_publico_frente.visible = false
 	# 8a1: camadas opcionais da arena regional: as cordas laterais por cima dos lutadores e o facho da entrada no ringue.
 	var nome_cordas := pre + "_ropes_side"
 	if not UiTema.sprite(nome_cordas).is_empty():
@@ -619,6 +623,7 @@ func _l_definir(l: Dictionary, i: int, acao: String) -> void:
 
 func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 	var hud := Control.new()
+	_hud = hud
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.size = TELA
 	hud.z_index = 700 if _telao != null else 500  # 8b1: o HUD (COMBO, especial...) fica POR CIMA do telão ao vivo (660 efetivo no mundo)
@@ -701,6 +706,12 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 		if f2 != "" and not UiTema.sprite(f2).is_empty():
 			ret.texture = UiTema.textura(f2)
 			ret.modulate = Color.WHITE
+	if _ur is LutaJohn:  # 11a: John Bullet (ou o título oculto + silhueta antes do Reencontro)
+		nome_o = (_ur as LutaJohn).nome_hud().to_upper()
+		var sil_j: String = (_ur as LutaJohn).retrato_hud(info_o)
+		if sil_j != "" and not UiTema.sprite(sil_j).is_empty():
+			ret.texture = UiTema.textura(sil_j)
+			ret.modulate = Color.WHITE
 	var l_nome := UiTema.rotulo(hud, nome_o, UiTema.CREAM, 0, float(on[1]))
 	l_nome.position.x = roundf(float(on[0]) - UiTema.largura(nome_o))
 	_hud_nome_o = l_nome
@@ -735,6 +746,8 @@ func _montar_hud(opp_id: String, lay: Dictionary, by: Dictionary) -> void:
 		"center_h")
 
 
+var _hud: Control  # 11a: o HUD inteiro (a cena do Reencontro o esconde)
+var _mundo_pos0 := Vector2.ZERO  # 11a: a posição do mundo parado (a câmera 2x da cena); a tremida volta para ela
 var _hud_ret_o: TextureRect
 var _hud_nome_o: Label
 var _hud_perf_o: Label
@@ -2099,6 +2112,8 @@ func _congelar(duracao_real: float, escala: float) -> void:
 
 
 func _exit_tree() -> void:
+	if _ur is LutaJohn:  # 11a: saiu no meio da última luta: solta a trava dela
+		GameState.final_voltar()
 	Engine.time_scale = 1.0
 
 
@@ -2788,6 +2803,9 @@ func _pular_entrada_ringue() -> void:
 
 
 func _passo_pre(delta: float) -> void:
+	if _pre == "john":
+		_ur.passo(delta)
+		return
 	if _pre == "urso":
 		_ur.passo(delta)
 		return
@@ -3393,7 +3411,7 @@ func _gesto_desprezo() -> void:
 
 
 func _ao_balao_fechou(id: String, _quem: String) -> void:
-	if not id.begins_with("rival_") or not _falando_apresentacao():
+	if not (id.begins_with("rival_") or id.begins_with("final_") or id.begins_with("rematch_")) or not _falando_apresentacao():  # 11a: a fala do John na derrota (final_defeat_N) e a da revanche (11b) seguem o mesmo caminho
 		return
 	_ap_espera = ESPERA_ENTRE_FALAS
 
@@ -3510,7 +3528,7 @@ func _clique_geral() -> void:
 		_finalizar_letreiro()
 	elif _pre == "entrada":
 		_finalizar_entrada()
-	elif _pre == "urso":
+	elif _pre == "urso" or _pre == "john":
 		_ur.pular()
 	elif _dn != null and _dn.troca_ativa():
 		_dn.pular_troca()  # 10e2: pular a troca entre as fases (a partir de 0,3 s)
@@ -3555,7 +3573,7 @@ func _tick_esc(delta: float) -> void:
 			_finalizar_letreiro()
 		if _pre == "entrada":
 			_finalizar_entrada()
-		if _pre == "urso":
+		if _pre == "urso" or _pre == "john":
 			_ur.pular()
 		if _dn != null and _dn.troca_ativa():
 			_dn.pular_troca()
@@ -3710,9 +3728,9 @@ func _process(delta: float) -> void:
 		var amp := 0
 		if _shake_t > 0.0:
 			amp = int(ceil(float(_shake_amp) * _shake_t / _shake_dur))
-		_mundo.position = Vector2(_rng.randi_range(-amp, amp), _rng.randi_range(-amp, amp)) if amp > 0 else Vector2.ZERO
-	elif _mundo.position != Vector2.ZERO:
-		_mundo.position = Vector2.ZERO
+		_mundo.position = _mundo_pos0 + (Vector2(_rng.randi_range(-amp, amp), _rng.randi_range(-amp, amp)) if amp > 0 else Vector2.ZERO)
+	elif _mundo.position != _mundo_pos0:
+		_mundo.position = _mundo_pos0
 
 	# Os números novos sobem mais rápido que os velhos e alcançariam quem está acima: confere todo quadro (barato).
 	var recente: Sala.Numero = null
@@ -3765,12 +3783,18 @@ func _finalizar() -> void:
 		# Noite de briga: o resultado já foi gravado no LUTAR (GameState.briga_lutar); a carreira não sabe da luta.
 		terminou.emit({"night": "world" if _mundo_noite else ("ringue" if _ringue else "alley"), "win": bool(luta.result.get("win", false)), "prize": luta.get("night_prize", {})})
 		return
+	if _ur is LutaJohn:  # 11a: a última luta não passa por concluir_luta (já foi gravada em final_lutar); a janela final decide o resto
+		(_ur as LutaJohn).fim_da_luta()
+		terminou.emit({"final": true, "win": bool(luta.result.get("win", false)), "info": luta.get("final", {})})
+		return
 	var resumo := GameState.concluir_luta()  # aplica o resultado UMA vez e salva
 	terminou.emit(resumo)
 
 
 ## Esconde a arena e libera os recursos (chamado pelo Fluxo ao voltar para a garagem).
 func encerrar() -> void:
+	if _ur is LutaJohn:  # 11a: sair no meio (cena, luta) solta a trava da última luta (senão ela ficaria presa por até 120 s)
+		GameState.final_voltar()
 	_balao.fechar_agora(false)
 	_pre = ""
 	_outro = 2

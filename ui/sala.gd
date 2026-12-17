@@ -47,6 +47,8 @@ signal capuz_clicado
 signal vista_do_templo
 ## 10f1: o dojo abriu (1ª tela da chegada): a Garagem esconde o HUD por ~1,5 s, como no templo.
 signal vista_do_dojo
+signal john_clicado  # 11b: o John na esteirinha abre a prévia da revanche
+signal foto_final_clicada  # 11b: a foto nova na parede abre a janela da foto (VER OS CRÉDITOS)
 
 var sfx: Sfx
 var _area := area()  # 6d2: a sala ocupa a tela (manifest.room_rect = 0,18,640,312)
@@ -64,6 +66,7 @@ var _seta: Seta
 var _lampada: AnimSprite
 var _bg: Sprite2D  # garage_bg ou gym_bg (Fase 5)
 var _cenario: CenarioTemplo  # 9c1: o templo em camadas por hora (no lugar do _bg)
+var _foto_final: FotoFinalSala  # 11b: a foto do discípulo que venceu o John, ao lado da foto antiga em todo local
 var _dojo: CenarioDojo  # 10f1: o que o dojo tem de próprio (COMPASSO, sinal, rasgo do crítico); o fundo é o _bg com o dojo_bg
 var _gente_serra: Dictionary = {}  # 9c1: reforço (climb_up_N) -> {sprite, sombra, visivel}
 var _bg_nome := ""
@@ -274,6 +277,9 @@ func _montar() -> void:
 	_cenario.ativar(false)
 	_dojo = CenarioDojo.new()  # 10f1: só aparece no dojo
 	_mundo.add_child(_dojo)
+	_dojo.john_clicado.connect(func() -> void: john_clicado.emit())
+	_foto_final = FotoFinalSala.new()
+	_mundo.add_child(_foto_final)
 	# Metrônomo na prateleira do fundo: depois do fundo e antes das pessoas (nada passa na frente dele).
 	_metronomo = _novo_anim("metronome_l1", "", -60)
 	_metronomo.position = UiTema.pos("metronome_l1")
@@ -679,6 +685,17 @@ func _clique_em(p: Vector2) -> void:
 		if bool(GameState.capuz_info().get("clickable", false)) and caixa_liberada():
 			sfx.foco()
 			capuz_clicado.emit()
+		return
+	# 11b: o John na esteirinha abre a prévia da revanche; a foto nova abre a janela da foto.
+	if _dojo != null and _dojo.john_em(p):
+		if _dojo.john_clicavel() and caixa_liberada():
+			sfx.foco()
+			_dojo.john_clique()
+		return
+	if _foto_final != null and _foto_final.em(p):
+		if caixa_liberada():
+			sfx.foco()
+			foto_final_clicada.emit()
 		return
 	# 6c2: o mural da parede abre a janela do mural (qualquer hora com a sala livre).
 	if _mural != null and _mural.visible and _mural_rect.has_point(p):
@@ -1511,6 +1528,10 @@ func _hover_em(p: Vector2) -> void:
 	elif _mentor2_visivel and _cam_escala == 1 and _area_mentor2().has_point(p):
 		tip = UiTema.txt("disc_mentor2_hint", "{nome}: já passou o posto.", {"nome": _mentor2_nome})
 		sobre_mentor2 = true
+	elif _dojo != null and _dojo.john_em(p):
+		tip = _dojo.texto_john()  # 11b: o hover do John na esteirinha
+	elif _foto_final != null and _foto_final.em(p):
+		tip = _foto_final.texto()  # 11b
 	elif _dojo != null and _dojo.sinal_em(p):
 		tip = _dojo.texto_sinal()  # 10f1: o sinal do último desafio (1 linha, sem clique, nunca muda)
 	elif _texto_parede(p) != "":
@@ -1518,6 +1539,7 @@ func _hover_em(p: Vector2) -> void:
 	_ancorar_dica_mentor2(sobre_mentor2)
 	if _dojo != null:
 		_dojo.sinal_hover(_dojo.sinal_em(p) and cx == "")
+		_dojo.john_hover(_dojo.john_em(p) and cx == "")
 	_capuz_hover(_capuz_dica(p) != "")
 	_quadro_hover(_quadro_rect.size != Vector2.ZERO and _quadro_rect.has_point(p) and cx == "")
 	_zoom_recorte(_recorte != null and _recorte.visible and _recorte_rect.has_point(p) and cx == "")
@@ -1526,7 +1548,7 @@ func _hover_em(p: Vector2) -> void:
 	_zoom_clipvale(_clipvale != null and _clipvale.visible and _clipvale_rect.has_point(p) and cx == "")
 	_zoom_assinado(_assinado != null and _assinado.visible and _assinado_rect.has_point(p) and cx == "")
 	if tip != "":
-		if _dojo != null and _dojo.sinal_em(p) and cx == "":
+		if _dojo != null and (_dojo.sinal_em(p) or _dojo.john_em(p)) and cx == "":
 			Dica.pedir_larga(tip, 260.0)  # 10f1: o hover do sinal cabe numa linha só
 		else:
 			Dica.pedir(tip)
@@ -1549,6 +1571,7 @@ func _ancorar_dica_mentor2(sobre: bool) -> void:
 func _sair_hover() -> void:
 	if _dojo != null:
 		_dojo.sinal_hover(false)
+		_dojo.john_hover(false)
 	_quadro_hover(false)
 	_capuz_hover(false)
 	_zoom_recorte(false)
@@ -2638,6 +2661,10 @@ func _quadro_hover(sobre: bool) -> void:
 
 
 func _atualizar_parede() -> void:
+	if _foto_final != null:
+		_foto_final.atualizar()
+	if _dojo != null:
+		_dojo.atualizar_john()
 	_atualizar_recortes_beco()
 	_atualizar_capuz()
 	_atualizar_cartaz()
@@ -3012,6 +3039,8 @@ func _cam_base() -> Vector2:
 ## A cena assume a sala. `oculta` = stage.hide da cena (player, crew, mentors, coach).
 ## `livre` (6c1, saída do John): o jogador segue no controle; a sala só esconde o que o `stage.hide` pede (foco, câmera e layout ficam).
 func cena_iniciar(oculta: Array, livre: bool = false) -> void:
+	if _dojo != null and not livre:
+		_dojo.ocultar_por_cena(true)  # 11b: a cena tem o próprio John
 	_cena_livre = livre
 	_cena_ativa = not livre
 	_cena_oculta = oculta.duplicate()
@@ -3052,6 +3081,8 @@ func cena_palco_liberado() -> void:
 	if not _cena_ativa:
 		return
 	_cena_ativa = false
+	if _dojo != null:
+		_dojo.ocultar_por_cena(false)
 	_cena_oculta = []
 	_saco_da_cena = false
 	_lutador.visible = true

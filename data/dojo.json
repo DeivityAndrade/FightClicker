@@ -26,6 +26,36 @@
 		"title": "dojo_lap_title", "line": "dojo_lap_line", "hint": "dojo_lap_hint", "done": "dojo_lap_done",
 		"help": "dojo_lap_help", "end_line": "dojo_lap_end_line"
 	},
+	"final_fight": {
+		"_doc": "Fase 11a. A ULTIMA LUTA no dojo (design fase11a §3). Roteiro do urso da 10d1 (passive.bear SEM 'heavy'): os dois toques = stand_s, o gancho = paw. art_mult multiplica os 3 atributos pela arte principal do lutador. Sem locks: plano B nunca abre. Premio 0. Bloco ausente = dojo da 10f2.",
+		"id": "opp_final_john", "style": "john_old", "arena": "arena_dojo", "profile": "FORTE",
+		"name": "final_name", "anon_name": "final_title_hidden", "preview_line": "final_preview_line", "preview_line_hidden": "final_preview_line_hidden",
+		"reveal_milestone": "cena_reencontro_final",
+		"strength": 250000000000000, "agility": 110000000000000, "endurance": 250000000000000,
+		"art_mult": { "boxing": 0.9, "bjj": 1.0, "muay_thai": 1.15 },
+		"prize_money": 0, "prize_fame": 0, "belt": false,
+		"passive": {
+			"id": "adv_john",
+			"bear": { "order": ["paw", "scratch", "scratch"], "stand_s": 1.0, "on4_s": 0.6, "recover_s": 1.4, "scratch_gap_s": 1.1,
+				"paw_mult": 1.0, "paw_crit": true, "paw_dodge_add": 0.15, "scratch_mult": 0.6, "open_s": 1.0, "open_mult": 1.5,
+				"quiet": { "fight_sign_end_s": 0.15, "sign_s": 0.9, "text_s": 0.7, "after_s": 1.2, "fill": "scratch" } }
+		},
+		"reasons": { "heavy_share": 0.5, "order": ["heavy", "points", "jabs"], "text": "reason_adv_john_{id}" },
+		"short": { "ko": "final_short_ko", "points": "final_short_points" },
+		"defeat_lines": ["final_defeat_1", "final_defeat_2", "final_defeat_3"],
+		"prize_title": "final_prize_title", "prize_line": "final_prize_line",
+		"john_screen": { "taps_at_s": [0.11, 0.33], "gesture_s": 0.44, "wind_from_s": 0.44, "antic_from_s": 0.85, "hook_s": 0.1, "hook_follow_s": 0.2,
+			"first_warning_text": "fight_john_taps", "text_first_only": true, "open_frames": 2 },
+		"victory_milestone": "cena_vitoria_final",
+		"rematch": { "_doc": "Fase 11b design 5. k = max(floor, S_jog / (ratio x S_J)); John = vetor x art_mult x k. Premio 0. Fala so na vitoria (aprovacao do dono).",
+			"ratio": 0.96, "floor": 1.0, "short_intro": true, "speaks": false, "win_title": "rematch_win_title", "win_lines": ["rematch_win_1", "rematch_win_2", "rematch_win_3"],
+			"preview_trained": "rematch_preview_trained", "title": "rematch_title", "line": "rematch_line", "count": "rematch_count", "hover": "dojo_john_hover",
+			"gesture_every_s": [8.0, 14.0] },
+		"credits": { "_doc": "Fase 11b design 6. Paginas de ate 6 fotos (mais de 36 geracoes: ceil(N/6) por pagina, no maximo 6 paginas). Teto 33 s.",
+			"intro_s": 2.5, "page_s": 3.0, "page_size": 6, "max_pages": 6, "grow_from": 36, "person_s": 2.5, "tool_s": 2.0, "end_s": 3.0,
+			"people": [ {"name": "credits_name_1", "role": "credits_role_1"}, {"name": "credits_name_2", "role": "credits_role_2"}, {"name": "credits_name_3", "role": "credits_role_3"} ],
+			"tool": "credits_godot", "school": "credits_school", "school_one": "credits_school_one", "end": "title_until", "thanks": "credits_thanks" }
+	},
 	"crit_tear": {
 		"only_crit": true, "frames": 4, "tear_s": 0.8,
 		"spots": ["dojo_tear_spot_1", "dojo_tear_spot_2", "dojo_tear_spot_3", "dojo_tear_spot_4", "dojo_tear_spot_5", "dojo_tear_spot_6"],
