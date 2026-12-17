@@ -1818,5 +1818,31 @@
 	"tip_opp_adv_john": [
 		"OS DOIS TOQUES AVISAM O GANCHO. ESQUIVE OU SEGURE A GUARDA",
 		"DEPOIS DO GANCHO ELE ABRE A GUARDA. É A HORA DE BATER"
-	]
+	],
+	"fim_ensinei": "essa eu não te ensinei.",
+	"fim_ensinou": "você ensinou\nquem me ensinou.",
+	"dojo_john_hover": "JOHN BULLET TREINA AQUI. REVANCHE?",
+	"final_photo_hover": "{disciple_name} E JOHN BULLET.\nATÉ ONDE CHEGAMOS. VITÓRIAS: {n}",
+	"rematch_title": "REVANCHE",
+	"rematch_line": "SEM PRÊMIO. SÓ CONTA NO HISTÓRICO.",
+	"rematch_count": "VITÓRIAS SOBRE O JOHN: {n}",
+	"rematch_preview_trained": "ELE TAMBÉM TREINOU.",
+	"rematch_win_title": "REVANCHE VENCIDA",
+	"rematch_win_1": "essa eu já vi.",
+	"rematch_win_2": "amanhã tem mais.",
+	"rematch_win_3": "a guarda melhorou.",
+	"mural_school_title": "ATÉ ONDE CHEGAMOS",
+	"mural_beat_john": "VENCEU O JOHN",
+	"mural_beat_john_full": "VENCEU JOHN BULLET",
+	"credits_name_1": "DEIVITY ANDRADE",
+	"credits_role_1": "CRIAÇÃO, DIREÇÃO E PRODUÇÃO",
+	"credits_name_2": "HENRIQUE CORREA",
+	"credits_role_2": "TESTES",
+	"credits_name_3": "MATHEUS CARDOSO",
+	"credits_role_3": "MOVIMENTOS DE PERSONAGEM E TESTES",
+	"credits_godot": "FEITO COM GODOT ENGINE",
+	"credits_school": "{school_name} · {n} GERAÇÕES",
+	"credits_school_one": "{school_name} · 1 GERAÇÃO",
+	"title_until": "ATÉ ONDE CHEGAMOS",
+	"credits_thanks": "OBRIGADO POR JOGAR."
 }
