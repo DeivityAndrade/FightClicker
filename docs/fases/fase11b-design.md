@@ -328,3 +328,4 @@ revanche com custo zero (teste 5) e a chance da prévia ~66–88% depois de trei
 7. Créditos: os 3 nomes + "Feito com Godot Engine"; Matheus Cardoso = "movimentos de personagem e testes".
 8. Cada toque pula um bloco (cena → créditos → dojo); rever os créditos clicando na foto. 9. PASSAR O POSTO em destaque forçado na campanha da vitória.
 Antes da arte final: amostra ao dono (foto, aperto de mão, um quadro dos créditos, menu).
+Amostra de arte do fim aprovada pelo dono em 2026-12-17 ("Aprovo"): docs/arte/mockups/fase11b_amostra.png (gerador make_amostra_fase11b.gd). Foto 38x26, garage_final_photo_spot (194,76), cartaz do menu em (409,122). A arte final segue a amostra.
