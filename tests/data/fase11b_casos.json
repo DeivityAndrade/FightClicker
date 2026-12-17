@@ -1,0 +1,691 @@
+{
+ "_doc": "Fase 11b (design docs/fases/fase11b-design.md). Gerado por tools/sim/fase11b_sim.py exportar. Tolerancia 1e-6 relativa.",
+ "john": {
+  "strength": 250000000000000,
+  "agility": 110000000000000,
+  "endurance": 250000000000000,
+  "art_mult": {
+   "boxing": 0.9,
+   "bjj": 1.0,
+   "muay_thai": 1.15
+  }
+ },
+ "rematch": {
+  "ratio": 0.96,
+  "floor": 1.0
+ },
+ "rematch_k": [
+  {
+   "label": "chegada",
+   "art": "boxing",
+   "player": [
+    30000000000000.0,
+    20000000000000.0,
+    15000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    225000000000000.0,
+    99000000000000.0,
+    225000000000000.0
+   ]
+  },
+  {
+   "label": "abaixo_do_piso",
+   "art": "boxing",
+   "player": [
+    200000000000000.0,
+    150000000000000.0,
+    200000000000000.0
+   ],
+   "k": 1.043564055859138,
+   "john": [
+    234801912568306.03,
+    103312841530054.66,
+    234801912568306.03
+   ]
+  },
+  {
+   "label": "no_piso",
+   "art": "boxing",
+   "player": [
+    175680000000000.0,
+    175680000000000.0,
+    175680000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    225000000000000.0,
+    99000000000000.0,
+    225000000000000.0
+   ]
+  },
+  {
+   "label": "acima",
+   "art": "boxing",
+   "player": [
+    1000000000000000.0,
+    800000000000000.0,
+    600000000000000.0
+   ],
+   "k": 4.553734061930784,
+   "john": [
+    1024590163934426.2,
+    450819672131147.56,
+    1024590163934426.2
+   ]
+  },
+  {
+   "label": "muito_acima",
+   "art": "boxing",
+   "player": [
+    3e+18,
+    1e+18,
+    2e+18
+   ],
+   "k": 11384.335154826958,
+   "john": [
+    2.561475409836066e+18,
+    1.1270491803278689e+18,
+    2.561475409836066e+18
+   ]
+  },
+  {
+   "label": "chegada",
+   "art": "bjj",
+   "player": [
+    30000000000000.0,
+    20000000000000.0,
+    15000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "abaixo_do_piso",
+   "art": "bjj",
+   "player": [
+    200000000000000.0,
+    150000000000000.0,
+    200000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "no_piso",
+   "art": "bjj",
+   "player": [
+    195200000000000.0,
+    195200000000000.0,
+    195200000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "acima",
+   "art": "bjj",
+   "player": [
+    1000000000000000.0,
+    800000000000000.0,
+    600000000000000.0
+   ],
+   "k": 4.098360655737705,
+   "john": [
+    1024590163934426.1,
+    450819672131147.5,
+    1024590163934426.1
+   ]
+  },
+  {
+   "label": "muito_acima",
+   "art": "bjj",
+   "player": [
+    3e+18,
+    1e+18,
+    2e+18
+   ],
+   "k": 10245.901639344262,
+   "john": [
+    2.5614754098360653e+18,
+    1.1270491803278688e+18,
+    2.5614754098360653e+18
+   ]
+  },
+  {
+   "label": "chegada",
+   "art": "muay_thai",
+   "player": [
+    30000000000000.0,
+    20000000000000.0,
+    15000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    287500000000000.0,
+    126499999999999.98,
+    287500000000000.0
+   ]
+  },
+  {
+   "label": "abaixo_do_piso",
+   "art": "muay_thai",
+   "player": [
+    200000000000000.0,
+    150000000000000.0,
+    200000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    287500000000000.0,
+    126499999999999.98,
+    287500000000000.0
+   ]
+  },
+  {
+   "label": "no_piso",
+   "art": "muay_thai",
+   "player": [
+    224480000000000.0,
+    224480000000000.0,
+    224480000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    287500000000000.0,
+    126499999999999.98,
+    287500000000000.0
+   ]
+  },
+  {
+   "label": "acima",
+   "art": "muay_thai",
+   "player": [
+    1000000000000000.0,
+    800000000000000.0,
+    600000000000000.0
+   ],
+   "k": 3.563791874554526,
+   "john": [
+    1024590163934426.1,
+    450819672131147.44,
+    1024590163934426.1
+   ]
+  },
+  {
+   "label": "muito_acima",
+   "art": "muay_thai",
+   "player": [
+    3e+18,
+    1e+18,
+    2e+18
+   ],
+   "k": 8909.479686386316,
+   "john": [
+    2.561475409836066e+18,
+    1.1270491803278688e+18,
+    2.561475409836066e+18
+   ]
+  },
+  {
+   "label": "chegada",
+   "art": "unknown",
+   "player": [
+    30000000000000.0,
+    20000000000000.0,
+    15000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "abaixo_do_piso",
+   "art": "unknown",
+   "player": [
+    200000000000000.0,
+    150000000000000.0,
+    200000000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "no_piso",
+   "art": "unknown",
+   "player": [
+    195200000000000.0,
+    195200000000000.0,
+    195200000000000.0
+   ],
+   "k": 1.0,
+   "john": [
+    250000000000000.0,
+    110000000000000.0,
+    250000000000000.0
+   ]
+  },
+  {
+   "label": "acima",
+   "art": "unknown",
+   "player": [
+    1000000000000000.0,
+    800000000000000.0,
+    600000000000000.0
+   ],
+   "k": 4.098360655737705,
+   "john": [
+    1024590163934426.1,
+    450819672131147.5,
+    1024590163934426.1
+   ]
+  },
+  {
+   "label": "muito_acima",
+   "art": "unknown",
+   "player": [
+    3e+18,
+    1e+18,
+    2e+18
+   ],
+   "k": 10245.901639344262,
+   "john": [
+    2.5614754098360653e+18,
+    1.1270491803278688e+18,
+    2.5614754098360653e+18
+   ]
+  }
+ ],
+ "availability": [
+  {
+   "label": "fora_do_dojo_venceu",
+   "in_dojo": false,
+   "fighter": "disciple",
+   "won": 1,
+   "cena_vitoria_final": true,
+   "s": 0.0,
+   "campaign": 13,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": false,
+    "mode": "fight",
+    "highlight": false
+   }
+  },
+  {
+   "label": "dojo_antes_da_1a",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 0,
+   "cena_vitoria_final": false,
+   "s": 300.0,
+   "campaign": 12,
+   "first_win_campaign": -1,
+   "expect": {
+    "final_disponivel": true,
+    "revanche_disponivel": false,
+    "mode": "final",
+    "highlight": true
+   }
+  },
+  {
+   "label": "dojo_venceu_agora_antes_da_cena",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 1,
+   "cena_vitoria_final": false,
+   "s": 630.0,
+   "campaign": 12,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": false,
+    "mode": "retire",
+    "highlight": true
+   }
+  },
+  {
+   "label": "dojo_campanha_da_vitoria_s_480",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 1,
+   "cena_vitoria_final": true,
+   "s": 480.0,
+   "campaign": 12,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": true,
+    "mode": "retire",
+    "highlight": true
+   }
+  },
+  {
+   "label": "dojo_campanha_da_vitoria_s_700",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 1,
+   "cena_vitoria_final": true,
+   "s": 700.0,
+   "campaign": 12,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": true,
+    "mode": "retire",
+    "highlight": true
+   }
+  },
+  {
+   "label": "dojo_outra_campanha_s_0",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 3,
+   "cena_vitoria_final": true,
+   "s": 0.0,
+   "campaign": 14,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": true,
+    "mode": "retire",
+    "highlight": false
+   }
+  },
+  {
+   "label": "dojo_outra_campanha_s_599",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 3,
+   "cena_vitoria_final": true,
+   "s": 599.9,
+   "campaign": 14,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": true,
+    "mode": "retire",
+    "highlight": false
+   }
+  },
+  {
+   "label": "dojo_outra_campanha_s_600",
+   "in_dojo": true,
+   "fighter": "disciple",
+   "won": 3,
+   "cena_vitoria_final": true,
+   "s": 600.0,
+   "campaign": 14,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": true,
+    "mode": "retire",
+    "highlight": true
+   }
+  },
+  {
+   "label": "dojo_john_lutador",
+   "in_dojo": true,
+   "fighter": "first",
+   "won": 1,
+   "cena_vitoria_final": true,
+   "s": 700.0,
+   "campaign": 1,
+   "first_win_campaign": 12,
+   "expect": {
+    "final_disponivel": false,
+    "revanche_disponivel": false,
+    "mode": "retire",
+    "highlight": true
+   }
+  }
+ ],
+ "photo_validation": [
+  {
+   "label": "sem_ficha",
+   "final_john": null,
+   "expect": {
+    "won": 0,
+    "photo": null
+   }
+  },
+  {
+   "label": "foto_sem_vitoria",
+   "final_john": {
+    "won": 0,
+    "lost": 2,
+    "first_win_campaign": -1,
+    "photo": {
+     "campaign": 12,
+     "name": "TITO",
+     "look": {
+      "_": "qualquer look valido do disciples.json"
+     },
+     "art": "boxing"
+    }
+   },
+   "expect": {
+    "won": 0,
+    "photo": null,
+    "warn": true
+   }
+  },
+  {
+   "label": "foto_campanha_errada",
+   "final_john": {
+    "won": 1,
+    "lost": 3,
+    "first_win_campaign": 12,
+    "photo": {
+     "campaign": 9,
+     "name": "TITO",
+     "look": {
+      "_": "qualquer look valido do disciples.json"
+     },
+     "art": "boxing"
+    }
+   },
+   "expect": {
+    "won": 1,
+    "photo_campaign": 12,
+    "warn": true
+   }
+  },
+  {
+   "label": "vitoria_sem_foto_roster",
+   "final_john": {
+    "won": 1,
+    "lost": 3,
+    "first_win_campaign": 12
+   },
+   "roster_has_campaign": 12,
+   "expect": {
+    "photo_from": "roster",
+    "photo_campaign": 12,
+    "warn": false
+   }
+  },
+  {
+   "label": "vitoria_sem_foto_atual",
+   "final_john": {
+    "won": 1,
+    "lost": 3,
+    "first_win_campaign": 12
+   },
+   "current_campaign": 12,
+   "expect": {
+    "photo_from": "current",
+    "photo_campaign": 12,
+    "warn": false
+   }
+  },
+  {
+   "label": "vitoria_sem_foto_nada",
+   "final_john": {
+    "won": 1,
+    "lost": 3,
+    "first_win_campaign": 12
+   },
+   "expect": {
+    "photo_from": "fallback",
+    "photo": {
+     "campaign": 12,
+     "name": "",
+     "look": null,
+     "art": ""
+    },
+    "warn": true
+   }
+  },
+  {
+   "label": "nome_sujo",
+   "final_john": {
+    "won": 1,
+    "lost": 0,
+    "first_win_campaign": 12,
+    "photo": {
+     "campaign": 12,
+     "name": "  ti@to ",
+     "look": {
+      "_": "qualquer look valido do disciples.json"
+     },
+     "art": "boxing"
+    }
+   },
+   "expect": {
+    "photo_name": "limpar_nome('  ti@to ')"
+   }
+  }
+ ],
+ "credits": [
+  {
+   "generations": 2,
+   "page_size": 6,
+   "pages": 1,
+   "seconds": 18.0
+  },
+  {
+   "generations": 6,
+   "page_size": 6,
+   "pages": 1,
+   "seconds": 18.0
+  },
+  {
+   "generations": 7,
+   "page_size": 6,
+   "pages": 2,
+   "seconds": 21.0
+  },
+  {
+   "generations": 13,
+   "page_size": 6,
+   "pages": 3,
+   "seconds": 24.0
+  },
+  {
+   "generations": 17,
+   "page_size": 6,
+   "pages": 3,
+   "seconds": 24.0
+  },
+  {
+   "generations": 36,
+   "page_size": 6,
+   "pages": 6,
+   "seconds": 33.0
+  },
+  {
+   "generations": 37,
+   "page_size": 7,
+   "pages": 6,
+   "seconds": 33.0
+  },
+  {
+   "generations": 60,
+   "page_size": 10,
+   "pages": 6,
+   "seconds": 33.0
+  },
+  {
+   "generations": 120,
+   "page_size": 20,
+   "pages": 6,
+   "seconds": 33.0
+  }
+ ],
+ "counter": [
+  {
+   "label": "1a_vitoria",
+   "before": {
+    "won": 0,
+    "lost": 4,
+    "first_win_campaign": -1
+   },
+   "kind": "final",
+   "win": true,
+   "campaign": 12,
+   "after": {
+    "won": 1,
+    "lost": 4,
+    "first_win_campaign": 12,
+    "photo_campaign": 12
+   }
+  },
+  {
+   "label": "revanche_vence",
+   "before": {
+    "won": 1,
+    "lost": 4,
+    "first_win_campaign": 12
+   },
+   "kind": "rematch",
+   "win": true,
+   "campaign": 15,
+   "after": {
+    "won": 2,
+    "lost": 4,
+    "first_win_campaign": 12,
+    "photo_campaign": 12
+   }
+  },
+  {
+   "label": "revanche_perde",
+   "before": {
+    "won": 2,
+    "lost": 4,
+    "first_win_campaign": 12
+   },
+   "kind": "rematch",
+   "win": false,
+   "campaign": 15,
+   "after": {
+    "won": 2,
+    "lost": 5,
+    "first_win_campaign": 12,
+    "photo_campaign": 12
+   }
+  }
+ ]
+}
