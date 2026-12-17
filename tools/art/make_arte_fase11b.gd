@@ -223,6 +223,34 @@ func photo_frame(pin: bool) -> Image:
 	return o
 
 ## Monta a foto (40x28): fundo em (3,3), bustos recortados no furo, moldura por cima. É a ordem que o jogo usa.
+## Variante COMPACTA 36x26 (com contorno) para parede apertada (academia): madeira de 1 px, sem passe-partout,
+## furo 32x22 em (2,2) = fundo e bustos recortados na coluna 1..32 (perde 1 px de cada lado). Q0 com percevejo, Q1 sem.
+func photo_frame_compact(pin: bool) -> Image:
+	var im: Image = L.blank(34, 24)
+	L.R(im, 0, 0, 34, 24, "br2")
+	L.R(im, 0, 0, 34, 1, "br3")
+	L.R(im, 0, 0, 1, 24, "br3")
+	L.R(im, 0, 23, 34, 1, "br1")
+	L.R(im, 33, 0, 1, 24, "br1")
+	var o: Image = L.outlined(im, "ink")
+	for y in 22:
+		for x in 32:
+			o.set_pixel(x + 2, y + 2, Color(0, 0, 0, 0))
+	if pin:
+		var x := o.get_width() / 2
+		pp(o, x - 1, 1, "r1"); pp(o, x, 1, "r2"); pp(o, x + 1, 1, "r1")
+		pp(o, x - 1, 2, "r0"); pp(o, x, 2, "r1"); pp(o, x + 1, 2, "r0")
+		pp(o, x, 0, "r3")
+	return o
+
+func compose_compact(bg: Image, busts: Image, frame: Image) -> Image:
+	var o: Image = L.blank(36, 26)
+	bl(o, bg.get_region(Rect2i(1, 0, 32, 22)), 2, 2)
+	if busts != null:
+		bl(o, busts.get_region(Rect2i(1, 0, 32, 22)), 2, 2)
+	bl(o, frame, 0, 0)
+	return o
+
 func compose_photo(bg: Image, busts: Image, frame: Image) -> Image:
 	var o: Image = L.blank(PH_W + 2, PH_H + 2)
 	bl(o, bg, 3, 3)
@@ -724,6 +752,58 @@ func credits_frame(strip: Image, cam_x: int, band: Image, name: String, role: St
 		txc(f, role, 320, 318, "g1")
 	return f
 
+# =========================================================================================== 7) pontos nos outros locais
+## Canto de cima à esquerda da MOLDURA 40x28 (final_photo_frame, com contorno). A foto 38x26 fica em +(1,1).
+const FINAL_SPOTS := {
+	"garage": Vector2i(193, 75),
+	"gym": Vector2i(128, 152),      # variante compacta 36x26
+	"center": Vector2i(177, 91),
+	"elite": Vector2i(177, 91),
+	"temple": Vector2i(105, 95),
+	"dojo": Vector2i(261, 101),
+}
+
+func put_sprite(dst: Image, key: String, x: int, y: int, frame := 0) -> void:
+	var s: Dictionary = M.sprites.get(key, {})
+	if s.is_empty():
+		push_error("sprite? " + key)
+		return
+	var fs: Array = s.frame_size
+	bl(dst, fr(str(s.file), int(fs[0]), int(fs[1]), frame), x, y)
+
+## Monta cada local com as peças de parede de perto da foto antiga, o Osmar no ponto e o saco de lado (pior caso), e a foto nova.
+func location_checks(photo: Image, compact: Image) -> Array:
+	var out := []
+	var coach := "coach_idle_gym"
+	# academia
+	var g := ld("assets/sprites/gym/gym_bg.png")
+	put_sprite(g, "wall_mural_gym", 176, 128, 3)
+	put_sprite(g, "wall_photo_old_gym", 212, 158, 0)
+	bl(g, compact, FINAL_SPOTS.gym.x, FINAL_SPOTS.gym.y)
+	put_sprite(g, "bag_l0_side_gym", 258 - 20, 160)
+	put_sprite(g, coach, 196 - 22, 236 - 67)
+	out.append(["ACADEMIA: (128,152) COMPACTA 36X26 - MESMA ALTURA DA FOTO ANTIGA, DO OUTRO LADO DO PILAR", up(g.get_region(Rect2i(100, 70, 210, 130)), 3)])
+	# centro e complexo (mesmos pontos de parede)
+	for loc in ["center", "elite"]:
+		var b := ld("assets/sprites/%s/%s_bg.png" % [loc, loc])
+		put_sprite(b, "wall_poster_league_national_center", 84, 92)
+		put_sprite(b, "wall_clipping_regional_framed", 128, 90)
+		put_sprite(b, "wall_photo_old_center", 130, 128, 1)
+		put_sprite(b, "wall_mural_center", 176, 128, 3)
+		bl(b, photo, FINAL_SPOTS[loc].x, FINAL_SPOTS[loc].y)
+		put_sprite(b, "bag_l0_side_" + loc, 258 - 20, 160)
+		put_sprite(b, coach, 196 - 22, 236 - 67)
+		var nm := "CENTRO" if loc == "center" else "COMPLEXO"
+		out.append([nm + ": (177,91) - DEPOIS DO PILAR, EM CIMA DO MURAL", up(b.get_region(Rect2i(76, 60, 210, 130)), 3)])
+	# templo (mockup aprovado da 9c1 + peças do pilar)
+	var t := ld("docs/arte/mockups/fase9c1_templo_tarde.png")
+	put_sprite(t, "wall_poster_league_national_center", 148, 44)
+	put_sprite(t, "wall_photo_old_temple", 156, 108, 1)
+	put_sprite(t, "wall_clipping_black_cat_center", 150, 134)
+	bl(t, photo, FINAL_SPOTS.temple.x, FINAL_SPOTS.temple.y)
+	out.append(["TEMPLO: (105,95) - NA PEDRA, A ESQUERDA DO PILAR DA FOTO ANTIGA", up(t.get_region(Rect2i(40, 30, 210, 130)), 3)])
+	return out
+
 # =========================================================================================== prancha
 func label(img: Image, s: String, x: int, y: int, c := "cream") -> void:
 	L.text(img, s, x, y, c, 1, "ink")
@@ -793,6 +873,7 @@ func _init() -> void:
 	var E := "assets/sprites/ending/"
 	save(bg, E + "final_photo_bg.png")
 	save(strip_frames([fr_pin, fr_nopin]), E + "final_photo_frame.png")
+	save(strip_frames([photo_frame_compact(true), photo_frame_compact(false)]), E + "final_photo_frame_compact.png")
 	save(strip_frames(hand), E + "hand_pin_photo.png")
 	save(strip_frames(wipe_g), E + "paper_wipe_garage.png")
 	save(strip_frames(wipe_s), E + "paper_wipe_screen.png")
@@ -895,7 +976,7 @@ func _init() -> void:
 
 	# ---------- prancha
 	var W := 1320
-	var H := 2330
+	var H := 3200
 	var img: Image = L.blank(W, H)
 	L.R(img, 0, 0, W, H, "d1")
 	L.text(img, "FASE 11B - O FIM. ARTE FINAL (SEGUE A AMOSTRA APROVADA)", 16, 10, "white", 2, "ink")
@@ -911,6 +992,8 @@ func _init() -> void:
 	put(img, phA, 856, y + 14)
 	put(img, phB, 906, y + 14)
 	put(img, up(phA_np, 2), 956, y + 14)
+	put(img, up(compose_compact(bg, bustA, photo_frame_compact(true)), 3), 1060, y + 14)
+	label(img, "COMPACTA 36X26 (ACADEMIA)", 1060, y + 96, "g3")
 	label(img, "FUNDO", 16, y + 128, "g3")
 	label(img, "MOLDURA Q0", 168, y + 128, "g3")
 	label(img, "MOLDURA Q1", 340, y + 128, "g3")
@@ -964,6 +1047,15 @@ func _init() -> void:
 	put(img, up(seal_t, 3), 370, y + 260, "d1")
 	put(img, up(seal_b, 4), 370, y + 310, "d1")
 	label(img, "SELO 20X24 EM (-6,48) DO RETRATO (O DE HONRA FICA EM (48,48)); TIRA PRONTA; FITA 9-SLICE 18X13", 370, y + 380, "g3")
+
+	y = 2340
+	label(img, "8. A FOTO NOVA AO LADO DA FOTO ANTIGA EM CADA LOCAL (CANTO DA MOLDURA 40X28; 2X). PIOR CASO: OSMAR NO PONTO E SACO DE LADO", 16, y, "y1")
+	var locs := location_checks(phB, compose_compact(bg, bustB, photo_frame_compact(true)))
+	for i in locs.size():
+		var cx := 16 + (i % 2) * 650
+		var cy := y + 14 + (i / 2) * 412
+		label(img, str(locs[i][0]), cx, cy, "g3")
+		put(img, locs[i][1], cx, cy + 12)
 
 	img.save_png(ROOT + "docs/arte/mockups/fase11b_final.png")
 	print("ok: prancha gravada")
