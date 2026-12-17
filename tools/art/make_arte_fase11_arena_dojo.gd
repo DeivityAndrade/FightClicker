@@ -12,7 +12,8 @@ extends SceneTree
 ##   final_door_pencil.png       4 quadros de 112x150 (fechada, 1/3, emperrada em y 194, tranco), canto em (370,150); a luz no chão vem junto
 ##   arena_dojo_beams.png        640x360, os 3 feixes brancos do R1 (só os pixels do feixe, por cima de tudo)
 ##   arena_dojo_beam.png         1 feixe solto (80x290), pivô no topo (40,0), para varrer
-##   fx_tap_spark.png            2 quadros 7x7 (grande, pequena), faísca creme do toque de luvas
+##   fx_tap_spark.png            3 quadros 13x13 (estouro, anel, some), faísca creme do toque de luvas, pivô (6,6)
+##                               (refeita após o QA B4 da 11a: a de 7x7 sumia na luva vermelha; agora tem contorno d1 de 1 px)
 ##   fx_emblem_glow.png          2 quadros 25x25 (brilho creme do símbolo no peito, R8; pulso)
 ## e docs/arte/mockups/fase11_arena_dojo_final.png (conferência). A lâmpada é o sprite `lamp` da garagem (quadro 0) em (320,62).
 
@@ -905,12 +906,54 @@ func beam_single() -> Image:
 				Pp(m, x, y, "pe3")
 	return m
 
+## Faísca do toque (QA 11a B4): tem de ler NA HORA em 1x sobre a luva vermelha e a madeira. 13x13, pivô (6,6).
+## Miolo branco, raios creme/pérola e contorno d1 de 1 px (escuro, mas não preto-sombra). Sem dourado, sem verde.
+## 0 = estouro (estrela de 4 pontas longa + diagonais curtas), 1 = anel (círculo aberto com 4 pontas), 2 = some (pontos soltos).
+const SPARK_N := 13
+func _spark_outline(m: Image) -> Image:
+	var o: Image = L.blank(SPARK_N, SPARK_N)
+	for y in SPARK_N:
+		for x in SPARK_N:
+			if m.get_pixel(x, y).a > 0.0:
+				continue
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q = Vector2i(x, y) + d
+				if q.x >= 0 and q.y >= 0 and q.x < SPARK_N and q.y < SPARK_N and m.get_pixel(q.x, q.y).a > 0.0:
+					Pp(o, x, y, "d1")
+					break
+	blend(o, m, 0, 0)
+	return o
+
 func spark_frames() -> Array:
-	var a: Image = L.blank(7, 7)
-	spark(a, 3, 3, true)
-	var b: Image = L.blank(7, 7)
-	spark(b, 3, 3, false)
-	return [a, b]
+	var c := 6
+	# 0: estouro
+	var a: Image = L.blank(SPARK_N, SPARK_N)
+	for k in range(-5, 6):
+		var col = "white" if absi(k) <= 2 else ("cream" if absi(k) <= 4 else "pe2")
+		Pp(a, c + k, c, col)
+		Pp(a, c, c + k, col)
+	for p in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+		Pp(a, c + p.x, c + p.y, "white")
+		Pp(a, c + p.x * 2, c + p.y * 2, "pe3")
+		Pp(a, c + p.x * 3, c + p.y * 3, "cream")
+	# 1: anel aberto (raio 4) com 4 pontas curtas e o miolo já apagando
+	var b: Image = L.blank(SPARK_N, SPARK_N)
+	for y in SPARK_N:
+		for x in SPARK_N:
+			var d = Vector2(x - c, y - c).length()
+			if d > 3.5 and d < 4.6:
+				Pp(b, x, y, "pe3" if (x + y) % 2 == 0 else "cream")
+	for p in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+		Pp(b, c + p.x * 5, c + p.y * 5, "white")
+		Pp(b, c + p.x * 6, c + p.y * 6, "cream")
+	Pp(b, c, c, "pe3")
+	# 2: some (4 pontos nas diagonais, mais longe, e as pontas no fim)
+	var e: Image = L.blank(SPARK_N, SPARK_N)
+	for p in [Vector2i(-4, -4), Vector2i(4, -4), Vector2i(-4, 4), Vector2i(4, 4)]:
+		Pp(e, c + p.x, c + p.y, "cream")
+	for p in [Vector2i(0, -6), Vector2i(0, 6), Vector2i(-6, 0), Vector2i(6, 0)]:
+		Pp(e, c + p.x, c + p.y, "pe3")
+	return [_spark_outline(a), _spark_outline(b), _spark_outline(e)]
 
 ## brilho do símbolo (R8), REFORÇADO sobre a amostra: anel creme mais cheio, miolo pérola e 4 raios brancos curtos
 func glow_frame(r: float, rays: int) -> Image:
@@ -1013,8 +1056,8 @@ func _init() -> void:
 	check("luta montada", fight)
 
 	var PW := 1610
-	var img: Image = L.blank(PW, 1600)
-	L.R(img, 0, 0, PW, 1600, "d1")
+	var img: Image = L.blank(PW, 2100)
+	L.R(img, 0, 0, PW, 2100, "d1")
 	L.text(img, "FASE 11A - ARENA DO DOJO, ARTE FINAL (IGUAL À AMOSTRA APROVADA). MONTADA SÓ COM AS PEÇAS GRAVADAS EM ASSETS/SPRITES/DOJO/ARENA/", 16, 10, "white", 1, "ink")
 	titulo(img, "1. LUTA 1X COM O HUD (PORTA EMPERRADA EM Y 194)", 16, 28, "y1")
 	put(img, fight, 16, 42)
@@ -1023,7 +1066,7 @@ func _init() -> void:
 	titulo(img, "3. LUTA 2X", 16, 418, "y1")
 	put(img, scaled(fight, 2), 16, 432)
 	var y := 432 + 720 + 16
-	titulo(img, "4. PORTA 2X (4 QUADROS) / FEIXE SOLTO / FAÍSCAS 6X / BRILHO R8 REFORÇADO 4X E NO PEITO 3X", 16, y, "y1")
+	titulo(img, "4. PORTA 2X (4 QUADROS) / FEIXE SOLTO / FAÍSCA 4X (ESTOURO, ANEL, SOME) / BRILHO R8 4X E NO PEITO 3X", 16, y, "y1")
 	var x := 16
 	for q in 4:
 		var c: Image = bg.get_region(DOOR_SPR)
@@ -1036,11 +1079,11 @@ func _init() -> void:
 	put(img, bb, x, y + 14)
 	x += 88
 	for s in sparks:
-		var sp: Image = L.blank(7, 7)
-		L.R(sp, 0, 0, 7, 7, "br2")
+		var sp: Image = L.blank(SPARK_N, SPARK_N)
+		L.R(sp, 0, 0, SPARK_N, SPARK_N, "r1")
 		blend(sp, s, 0, 0)
-		put(img, scaled(sp, 6), x, y + 14)
-		x += 50
+		put(img, scaled(sp, 4), x, y + 14 + (sparks.find(s) % 2) * 0)
+		x += 58
 	for g in glows:
 		var gg: Image = L.blank(25, 25)
 		L.R(gg, 0, 0, 25, 25, "g0")
@@ -1048,7 +1091,32 @@ func _init() -> void:
 		put(img, scaled(gg, 4), x, y + 14)
 		x += 108
 	put(img, scaled(r8.get_region(Rect2i(262, 236, 80, 96)), 3), x, y + 14)
-	var used := y + 14 + 300 + 16
+	# 5. o toque em 1x: sem e com a faísca (QA 11a B4), no quadro do toque do gesto, ponto (OP.x - 16, OP.y - 56)
+	y += 14 + 300 + 16
+	var john_tap: Image = P.fight_frame(b2, aged(gesture_pose(5)), "v2 toque", Vector2i(FW, FH), PIV)
+	var tap_base: Image = bg.duplicate()
+	blend(tap_base, doors[2], DOOR_SPR.position.x, DOOR_SPR.position.y)
+	blend(tap_base, lamp, LAMP.x - 14, LAMP.y)
+	blend(tap_base, sign, SIGN_ORG.x, SIGN_ORG.y)
+	fighter_shadow(tap_base, PL.x - 2, 16.0)
+	put_fighter(tap_base, disc_idle, PL, false)
+	fighter_shadow(tap_base, OP.x + 2, 18.0)
+	put_fighter(tap_base, john_tap, OP, true)
+	hud(tap_base, john_portrait(john_idle))
+	var TAP := Vector2i(OP.x - 16, OP.y - 56)
+	titulo(img, "5. O TOQUE EM 1X (TAMANHO REAL): SEM A FAÍSCA / COM O ESTOURO (QUADRO 0). AO LADO, OS 3 QUADROS EM 1X E EM 3X NO PONTO DO TOQUE", 16, y, "y1")
+	put(img, tap_base, 16, y + 14)
+	var with0: Image = tap_base.duplicate()
+	blend(with0, sparks[0], TAP.x - 6, TAP.y - 6)
+	put(img, with0, 672, y + 14)
+	var cx := 1328
+	for q in 3:
+		var f: Image = tap_base.duplicate()
+		blend(f, sparks[q], TAP.x - 6, TAP.y - 6)
+		var cr: Image = f.get_region(Rect2i(TAP.x - 30, TAP.y - 22, 60, 60))
+		put(img, cr, cx, y + 14 + q * 120)
+		put(img, scaled(cr.get_region(Rect2i(16, 8, 34, 34)), 3), cx + 70, y + 14 + q * 120)
+	var used := y + 14 + 360 + 16
 	img = img.get_region(Rect2i(0, 0, PW, used))
 	img.save_png(ROOT + "docs/arte/mockups/fase11_arena_dojo_final.png")
 	print("ok: arte final gravada")
