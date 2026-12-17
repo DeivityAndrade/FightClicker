@@ -7,7 +7,7 @@ const NOMES := [
 	"f11a_dojo_0min", "f11a_dojo_10min", "f11a_previa_oculta", "f11a_previa_revelada",
 	"f11a_cena_r1", "f11a_cena_r4", "f11a_cena_r7",
 	"f11a_luta_guarda", "f11a_luta_toques", "f11a_luta_gancho", "f11a_luta_janela",
-	"f11a_derrota_ko", "f11a_derrota_pontos", "f11a_vitoria",
+	"f11a_derrota_ko", "f11a_derrota_pontos", "f11a_vitoria", "f11a_derrota_jogada",
 ]
 const NOS_DOJO := ["doj_margin", "doj_pencil", "doj_ring", "doj_day"]
 
@@ -172,8 +172,11 @@ func _luta() -> void:
 				for f in tl._ur._fx["fx_tap_spark"]:
 					if f.visible:
 						faiscas += 1
-						print("FAISCA em ", f.position, " frame ", f.frame)
+						pass
 				au._exigir(faiscas > 0, q[0], "há faísca na tela")
+				for f in tl._ur._fx["fx_tap_spark"]:
+					if f.visible:
+						f.parar(1)  # congela o quadro grande da faísca: a captura sempre mostra o toque (a animação anda sozinha entre a pausa e a foto)
 				au._exigir(tl._ur._aviso != null and is_instance_valid(tl._ur._aviso), q[0], "TOC, TOC. na tela (1º aviso)")
 			"f11a_luta_janela":
 				au._exigir(tl._ur.fase == "open", q[0], "a janela está aberta (%s)" % tl._ur.fase)
@@ -264,6 +267,29 @@ func _fim() -> void:
 		await au._ver(q[0])
 		fl._fechar_final()
 		au._exigir(au.gs.no_dojo() and au.gs.final_disponivel(), au._estado, "voltar ao dojo: a final continua disponível (custo zero)")
+	if au._quer("f11a_derrota_jogada"):  # R2: a luta perdida inteira, ate a janela do fim aparecer (pega trava da fala do John, balao sem continuar)
+		var inf := await _perdida("ko")
+		au._estado = "f11a_derrota_jogada"
+		au._exigir(not inf.is_empty(), au._estado, "existe uma derrota K.O. para jogar")
+		if not inf.is_empty():
+			await au._abrir()
+			await au._esperar(0.3)
+			var tl = _fluxo().tela
+			tl.get_script().set("pular_entrada", true)
+			tl.iniciar(inf)
+			await au._esperar(0.2)
+			Engine.time_scale = 6.0
+			tl.ativa = true
+			var guarda := 0
+			while not au._eh(_fluxo().janela, "JanelaFinal") and guarda < 3000:
+				guarda += 1
+				if tl._balao.ativo() and tl._falando_apresentacao():
+					tl._clique_geral()
+				await au.process_frame
+			Engine.time_scale = 1.0
+			au._exigir(au._eh(_fluxo().janela, "JanelaFinal"), au._estado, "a luta perdida chega na janela do fim (%d quadros)" % guarda)
+			await au._ver("f11a_derrota_jogada")
+			_soltar(tl)
 	if au._quer("f11a_vitoria"):
 		var info: Dictionary = await _perdida("win")
 		au._estado = "f11a_vitoria"

@@ -262022,17 +262022,17 @@
 		},
 		"fx_tap_spark": {
 			"file": "res://assets/sprites/dojo/arena/fx_tap_spark.png",
-			"fps": 12,
+			"fps": 15,
 			"frame_size": [
-				7,
-				7
+				13,
+				13
 			],
-			"frames": 2,
+			"frames": 3,
 			"loop": false,
-			"note": "A faisca creme dos dois toques de luvas (quadro 0 grande, 1 pequena). Vai em (OP.x-16, OP.y-56). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"note": "A faisca creme dos dois toques de luvas (3 quadros de 13x13, maior e mais clara depois do QA B4). Vai em (OP.x-16, OP.y-56). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
 			"pivot": [
-				3,
-				3
+				6,
+				6
 			]
 		},
 		"fx_emblem_glow": {

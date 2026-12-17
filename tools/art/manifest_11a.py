@@ -31,8 +31,8 @@ PECAS = {
                          "note": "Os 3 feixes brancos do R1 (so os pixels do feixe), por cima de tudo. Aparecem so na cena do Reencontro." + GEN},
     "arena_dojo_beam": {"file": ARENA + "arena_dojo_beam.png", "frame_size": [80, 290], "frames": 1, "fps": 0, "pivot": [40, 0],
                         "note": "1 feixe solto (pivo no topo) para varrer a porta no R1." + GEN},
-    "fx_tap_spark": {"file": ARENA + "fx_tap_spark.png", "frame_size": [7, 7], "frames": 2, "fps": 12, "pivot": [3, 3], "loop": False,
-                     "note": "A faisca creme dos dois toques de luvas (quadro 0 grande, 1 pequena). Vai em (OP.x-16, OP.y-56)." + GEN},
+    "fx_tap_spark": {"file": ARENA + "fx_tap_spark.png", "frame_size": [13, 13], "frames": 3, "fps": 15, "pivot": [6, 6], "loop": False,
+                     "note": "A faisca creme dos dois toques de luvas (3 quadros de 13x13, maior e mais clara depois do QA B4). Vai em (OP.x-16, OP.y-56)." + GEN},
     "fx_emblem_glow": {"file": ARENA + "fx_emblem_glow.png", "frame_size": [25, 25], "frames": 2, "fps": 4, "pivot": [12, 12], "loop": False,
                        "note": "O brilho creme do simbolo da escola no peito do discipulo (R8, 2 quadros). Vai em (PL.x+4, PL.y-48)." + GEN},
 }

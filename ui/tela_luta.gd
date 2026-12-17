@@ -2112,6 +2112,8 @@ func _congelar(duracao_real: float, escala: float) -> void:
 
 
 func _exit_tree() -> void:
+	if _ur is LutaJohn:  # 11a: saiu no meio da última luta: solta a trava dela
+		GameState.final_voltar()
 	Engine.time_scale = 1.0
 
 
@@ -3409,7 +3411,7 @@ func _gesto_desprezo() -> void:
 
 
 func _ao_balao_fechou(id: String, _quem: String) -> void:
-	if not id.begins_with("rival_") or not _falando_apresentacao():
+	if not (id.begins_with("rival_") or id.begins_with("final_") or id.begins_with("rematch_")) or not _falando_apresentacao():  # 11a: a fala do John na derrota (final_defeat_N) e a da revanche (11b) seguem o mesmo caminho
 		return
 	_ap_espera = ESPERA_ENTRE_FALAS
 
@@ -3791,6 +3793,8 @@ func _finalizar() -> void:
 
 ## Esconde a arena e libera os recursos (chamado pelo Fluxo ao voltar para a garagem).
 func encerrar() -> void:
+	if _ur is LutaJohn:  # 11a: sair no meio (cena, luta) solta a trava da última luta (senão ela ficaria presa por até 120 s)
+		GameState.final_voltar()
 	_balao.fechar_agora(false)
 	_pre = ""
 	_outro = 2
