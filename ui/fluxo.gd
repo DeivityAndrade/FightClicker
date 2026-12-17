@@ -426,10 +426,11 @@ func abrir_revanche() -> void:
 
 
 func _lutar_revanche(j: JanelaPreviaFinal) -> void:
-	var info := GameState.revanche_lutar(j.tatica_escolhida())
+	var tatica := j.tatica_escolhida()
+	_fechar()  # B1: com a janela aberta o jogo recusa (modal_aberto); fecha antes de pedir a luta
+	var info := GameState.revanche_lutar(tatica)
 	if info.is_empty():
 		return
-	_fechar()
 	tela.iniciar(info)
 	if _barra != null:
 		_barra.definir_janela_aberta(true)
@@ -464,10 +465,11 @@ func _tem_cena_final() -> bool:
 
 
 func _lutar_final(j: JanelaPreviaFinal) -> void:
-	var info := GameState.final_lutar(j.tatica_escolhida())
+	var tatica := j.tatica_escolhida()
+	_fechar()  # B1: com a janela aberta o jogo recusa (modal_aberto); fecha antes de pedir a luta
+	var info := GameState.final_lutar(tatica)
 	if info.is_empty():
 		return
-	_fechar()
 	tela.iniciar(info)
 	if _barra != null:
 		_barra.definir_janela_aberta(true)

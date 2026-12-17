@@ -448,6 +448,10 @@ func evento(ev: Dictionary) -> void:
 		"stage_cut":
 			_visao = str(ev.get("view", _visao))
 			_local = str(ev.get("location", _local))
+			for id in _props.keys():  # B3: os adereços da arena (lâmpada, porta, esteirinha) não seguem para a parede da garagem; só a mão do Osmar
+				if id != "hand":
+					(_props[id].sp as Node).queue_free()
+					_props.erase(id)
 			_montar_cenario()
 			for id in _atores:
 				_posicionar(_atores[id])
@@ -525,7 +529,9 @@ func _pendurar_foto(ev: Dictionary) -> void:
 
 ## Fala sem ninguém à vista (a voz fora do quadro na foto da parede): o balão sai ao lado da foto, sem cobri-la.
 func ponto_da_foto() -> Vector2:
-	return _para_tela(_spot_garagem() + Vector2(78.0, 36.0))
+	var p := _para_tela(_spot_garagem() + Vector2(78.0, 36.0))
+	var r := Rect2(_vista.position, _vista.size).grow(-24.0)  # o balão fica dentro da janela da câmera
+	return Vector2(clampf(p.x, r.position.x, r.end.x), clampf(p.y, r.position.y, r.end.y))
 
 
 func retangulo_da_foto() -> Rect2:

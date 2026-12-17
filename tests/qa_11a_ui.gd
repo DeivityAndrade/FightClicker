@@ -356,10 +356,16 @@ func _s9_vitoria() -> void:
 	var tl: Node = fl.tela
 	var ok: bool = await _correr(tl, 2500)
 	await _esperar(1.0)
-	print("INFO  S9 vitória: finalizada=%s janela=%s won=%d" % [str(ok), str(_eh(fl.janela, "JanelaFinal")), int(gs.final_info().won)])
-	_r(ok and _eh(fl.janela, "JanelaFinal"), "S9 vitória: a luta fecha sozinha e abre a janela")
+	var cu = _cena._cena_ui
+	print("INFO  S9 vitória: finalizada=%s cena=%s janela=%s won=%d" % [str(ok), str(cu.player.cena.get("id", "")), str(_eh(fl.janela, "JanelaFinal")), int(gs.final_info().won)])
+	# 11b: a 1ª vitória toca a cena Vitória final (e a cadeia), não a janela de prêmio
+	_r(ok and cu.player.ativa and str(cu.player.cena.get("id", "")) == "vitoria_final" and not _eh(fl.janela, "JanelaFinal"), "S9 vitória: a luta fecha sozinha e toca a cena Vitória final")
 	await _ver_so("qa_s9_vitoria")
-	fl._fechar_final()
+	var guarda := 0
+	while (cu.player.ativa or cu._cadeia) and guarda < 6:  # pula a cadeia inteira (vitória -> créditos -> epílogo)
+		guarda += 1
+		cu.player.pular()
+		await _esperar(1.0)
 	await _esperar(1.3)
 	var a: Dictionary = gs.acao_principal()
 	print("INFO  S9 depois da vitória: botão = %s" % str(a))

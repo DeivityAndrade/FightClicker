@@ -393,6 +393,6 @@ func _fim_da_cadeia() -> void:
 	balao.nome_fala = ""
 	_cadeia = false
 	_externa = false
-	_rever = false
+	# `_rever` fica até o próximo tocar_fim: o proxima_cena("fim_epilogo") ainda chega depois e precisa ser ignorado (B2)
 	_ui(true, 0.3)
 	GameState.vitoria_final_terminou()

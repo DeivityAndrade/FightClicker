@@ -5,7 +5,7 @@ extends RefCounted
 const NOMES := [
 	"f11b_creditos_3", "f11b_creditos_16", "f11b_creditos_40", "f11b_creditos_60",
 	"f11b_cena_v3_ko", "f11b_cena_v3_sub", "f11b_cena_v3_pontos", "f11b_cena_v4", "f11b_cena_v7", "f11b_cena_k2", "f11b_cena_k7", "f11b_cena_e2",
-	"f11b_previa_revanche", "f11b_previa_revanche_treinou", "f11b_revanche_vitoria", "f11b_revanche_derrota",
+	"f11b_lutar_final", "f11b_lutar_revanche", "f11b_previa_revanche", "f11b_previa_revanche_treinou", "f11b_revanche_vitoria", "f11b_revanche_derrota",
 	"f11b_john_esteirinha", "f11b_john_hover",
 	"f11b_foto_dojo", "f11b_foto_garagem", "f11b_foto_academia", "f11b_foto_centro", "f11b_foto_templo", "f11b_janela_foto",
 	"f11b_mural_selo", "f11b_menu_cartaz", "f11b_botao_destaque",
@@ -146,6 +146,30 @@ func _cenas() -> void:
 # ---------------------------------------------------------------------------------------------- revanche
 
 func _revanche() -> void:
+	# B1: o LUTAR da prévia (ÚLTIMA LUTA e REVANCHE) tem de chegar na luta (clica o botão de verdade, pelo sinal dele)
+	for q in [["f11b_lutar_final", false], ["f11b_lutar_revanche", true]]:
+		if not au._quer(q[0]):
+			continue
+		if q[1]:
+			_pos_vitoria(1)
+		else:
+			au._f11a._no_dojo(650.0)
+		await au._abrir()
+		await au._esperar(0.4)
+		var fl := _fluxo()
+		if q[1]:
+			fl.abrir_revanche()
+		else:
+			fl.abrir_previa_final()
+		await au._esperar(0.6)
+		au._estado = q[0]
+		au._exigir(au._eh(fl.janela, "JanelaPreviaFinal"), au._estado, "a prévia abre")
+		if fl.janela != null:
+			fl.janela.lutar_pedido.emit()
+			await au._esperar(0.6)
+		au._exigir(fl.tela.visible and fl.janela == null, au._estado, "LUTAR leva à luta (tela visível=%s janela=%s)" % [str(fl.tela.visible), str(fl.janela)])
+		await au._ver(q[0])
+		fl.tela.encerrar()
 	for q in [["f11b_previa_revanche", false], ["f11b_previa_revanche_treinou", true]]:
 		if not au._quer(q[0]):
 			continue
