@@ -206,7 +206,7 @@ func volta_info() -> Dictionary:
 		"end_s": float(v.end_s), "hint_s": float(v.hint_s)}
 
 
-## 10f2/11a: o que o botão grande da faixa de baixo faz: {mode "fight" | "final" | "retire", highlight, done, secondary?}. Fora do dojo é o LUTAR!
+## 10f2/11a/11b: o que o botão grande da faixa de baixo faz: {mode "fight" | "final" | "retire", highlight, done, secondary?}. Fora do dojo é o LUTAR!
 ## de sempre. No dojo com a última luta disponível (`final_disponivel`) o grande é ÚLTIMA LUTA (modo `final`, destaque parado) e `secondary` é o
 ## PASSAR O POSTO pequeno ({mode "retire", highlight, done}). Sem a final: PASSAR O POSTO grande (destaque a partir de `hint_s`; `done` = volta
 ## completa). Habilitar (janela aberta etc.) é da tela.
@@ -214,7 +214,9 @@ func acao_principal() -> Dictionary:
 	if not no_dojo():
 		return {"mode": "fight", "highlight": false, "done": false}
 	var s := float(gs.dojo_estado.s) if not gs.dojo_estado.is_empty() else 0.0
-	var retire := {"mode": "retire", "highlight": s >= float(_v().hint_s) and not gs.dojo_estado.is_empty(),
+	# 11b: na campanha da 1ª vitória sobre o John o destaque é sempre (a volta dos créditos), mesmo antes dos 10 min
+	var venceu_agora: bool = int(gs.final_info().first_win_campaign) == gs.numero_carreira()
+	var retire := {"mode": "retire", "highlight": (s >= float(_v().hint_s) or venceu_agora) and not gs.dojo_estado.is_empty(),
 		"done": s >= float(_v().end_s) and not gs.dojo_estado.is_empty()}
 	if gs._ultima.final_disponivel():
 		return {"mode": "final", "highlight": true, "done": false, "secondary": retire}

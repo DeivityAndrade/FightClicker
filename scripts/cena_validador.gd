@@ -503,8 +503,39 @@ func _conferir_passo(p: Dictionary, onde: String, topo: bool) -> void:
 			if not (str(p.get("style", "")) in ["plain", "show"]):
 				_e(onde + ": style precisa ser plain ou show")
 		"photo":
-			if str(p.get("id", "")) == "" or not (str(p.get("wall", "")) in ["garage", "gym"]):
-				_e(onde + ": photo precisa de id e wall garage ou gym")
+			if str(p.get("id", "")) == "" or not (str(p.get("wall", "")) in ["garage", "gym", "dojo"]):
+				_e(onde + ": photo precisa de id e wall garage, gym ou dojo")
+			if p.has("slot") and str(p.slot) == "":
+				_e(onde + ": photo com slot vazio")
+			if p.has("subjects") and not (p.subjects is Array):
+				_e(onde + ": photo.subjects precisa ser lista")
+		"stage_cut":  # 11b: troca de palco dentro da cena (corte seco)
+			if not (str(p.get("view", "")) in dados.cfg.get("views", [])):
+				_e(onde + ": stage_cut com view desconhecida: " + str(p.get("view", "")))
+			if str(p.get("location", "")) == "":
+				_e(onde + ": stage_cut sem location")
+			var cam = p.get("camera", null)
+			if cam != null:
+				if not (cam is Dictionary) or not (int(cam.get("scale", 0)) in [1, 2]):
+					_e(onde + ": stage_cut.camera precisa de scale 1 ou 2")
+				elif int(cam.scale) == 2 and (not (cam.get("rect", null) is Array) or cam.rect.size() != 4 or not _todos_inteiros(cam.rect)):
+					_e(onde + ": stage_cut.camera scale 2 exige rect de 4 inteiros")
+		"next_scene":  # 11b: toca outra cena no fim (ou no pulo) desta
+			var alvo := str(p.get("scene", ""))
+			if alvo == "" or alvo == str(_cena.get("id", "")):
+				_e(onde + ": next_scene precisa de scene (outra cena)")
+			elif not FileAccess.file_exists(CenaDados.PASTA + alvo + ".json"):
+				_pend_unico("cena inexistente (ainda): " + alvo)
+		"paper_wipe":
+			if not (str(p.get("dir", "")) in ["in", "out"]):
+				_e(onde + ": paper_wipe.dir precisa ser in ou out")
+			if not _numero(p.get("seconds", null)) or float(p.seconds) < 0.0:
+				_e(onde + ": paper_wipe precisa de seconds >= 0")
+		"credits":  # 11b: o fio das gerações e os textos (quem monta é a tela; o jogo dá `creditos()`)
+			if not _numero(p.get("seconds", null)) or float(p.seconds) <= 0.0:
+				_e(onde + ": credits precisa de seconds > 0")
+			if p.has("lines") and not (p.lines is Array):
+				_e(onde + ": credits.lines precisa ser lista")
 		"open_screen":
 			if str(p.get("screen", "")) == "":
 				_e(onde + ": open_screen sem screen")
@@ -581,7 +612,10 @@ func _conferir_anim_do_adereco(id: String, anim: String, onde: String) -> void:
 
 func _conferir_som(id: String, onde: String) -> void:
 	if not FileAccess.file_exists(PASTA_SFX + id + ".wav"):
-		_e("%s: som inexistente: %s" % [onde, id])
+		if id in dados.cfg.get("sounds_pending", []):  # 11b: o som é do UI/UX (gancho registrado), ainda sem arquivo: pendência, não erro
+			_pend_unico("som sem arquivo (ainda): " + id)
+		else:
+			_e("%s: som inexistente: %s" % [onde, id])
 
 
 # --- Posições e números ---

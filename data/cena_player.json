@@ -47,9 +47,11 @@
 
 	"step_types": {
 		"executed": ["wait", "say", "move", "pose", "face", "show", "hide", "sound", "camera", "ui", "prop", "shake",
-			"open_screen", "return_control", "parallel", "sequence", "fx", "frame", "light", "name_card", "start_fight"],
-		"validated_only": ["photo"]
+			"open_screen", "return_control", "parallel", "sequence", "fx", "frame", "light", "name_card", "start_fight",
+			"photo", "stage_cut", "next_scene", "paper_wipe", "credits"],
+		"validated_only": []
 	},
+	"sounds_pending": ["breath_old", "post_thud", "pencil_scratch"],
 
 	"events": ["handover_started", "campaign_started", "location_reached", "returned_to_room", "fight_intro", "fight_won", "mentor_leave_due"],
 	"requires": ["milestone_missing", "milestone_present", "campaign_min", "campaigns_finished_min", "location", "opponent", "calm"],

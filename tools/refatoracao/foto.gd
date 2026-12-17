@@ -208,6 +208,13 @@ func _ler(gs: Node, etapa: String) -> void:
 		if not sem_arg.has(n):
 			continue  # precisa de argumento: fora da foto
 		var v: Variant = gs.call(n)
+		if n == "mural" and v is Dictionary:  # 11b: as chaves novas (vazias antes da vitória sobre o John) não entram na foto da main
+			if str(v.get("school_title", "")) == "" and (v.get("final_photo", {}) as Dictionary).is_empty():
+				v.erase("school_title")
+				v.erase("final_photo")
+				for e in v.entries:
+					if not bool(e.get("beat_john", false)):
+						e.erase("beat_john")
 		_out.append("%s = %s" % [n, JSON.stringify(v) if (v is Dictionary or v is Array) else str(v)])
 	_out.append("estado = " + JSON.stringify(_save_sem_convite(gs)))
 

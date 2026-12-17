@@ -45,7 +45,16 @@
 		"defeat_lines": ["final_defeat_1", "final_defeat_2", "final_defeat_3"],
 		"prize_title": "final_prize_title", "prize_line": "final_prize_line",
 		"john_screen": { "taps_at_s": [0.11, 0.33], "gesture_s": 0.44, "wind_from_s": 0.44, "antic_from_s": 0.85, "hook_s": 0.1, "hook_follow_s": 0.2,
-			"first_warning_text": "fight_john_taps", "text_first_only": true, "open_frames": 2 }
+			"first_warning_text": "fight_john_taps", "text_first_only": true, "open_frames": 2 },
+		"victory_milestone": "cena_vitoria_final",
+		"rematch": { "_doc": "Fase 11b design 5. k = max(floor, S_jog / (ratio x S_J)); John = vetor x art_mult x k. Premio 0. Fala so na vitoria (aprovacao do dono).",
+			"ratio": 0.96, "floor": 1.0, "short_intro": true, "speaks": false, "win_title": "rematch_win_title", "win_lines": ["rematch_win_1", "rematch_win_2", "rematch_win_3"],
+			"preview_trained": "rematch_preview_trained", "title": "rematch_title", "line": "rematch_line", "count": "rematch_count", "hover": "dojo_john_hover",
+			"gesture_every_s": [8.0, 14.0] },
+		"credits": { "_doc": "Fase 11b design 6. Paginas de ate 6 fotos (mais de 36 geracoes: ceil(N/6) por pagina, no maximo 6 paginas). Teto 33 s.",
+			"intro_s": 2.5, "page_s": 3.0, "page_size": 6, "max_pages": 6, "grow_from": 36, "person_s": 2.5, "tool_s": 2.0, "end_s": 3.0,
+			"people": [ {"name": "credits_name_1", "role": "credits_role_1"}, {"name": "credits_name_2", "role": "credits_role_2"}, {"name": "credits_name_3", "role": "credits_role_3"} ],
+			"tool": "credits_godot", "school": "credits_school", "school_one": "credits_school_one", "end": "title_until", "thanks": "credits_thanks" }
 	},
 	"crit_tear": {
 		"only_crit": true, "frames": 4, "tear_s": 0.8,

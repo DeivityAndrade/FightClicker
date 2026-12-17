@@ -230,6 +230,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	# Fase 6b1: passar o posto. O estado da sucessão vem do save (school.handover); o discípulo depois dele.
 	gs._sucessao._aplicar_handover_da_carga()
 	gs.discipulo = gs._sucessao._validar_discipulo(c.get("disciple", null), not c.is_empty())
+	gs._ultima.completar_foto()  # 11b: vitória sobre o John sem `photo` (saves antigos da 11a): refeita do roster ou do discípulo atual
 	var greeted = c.get("mentor_greeted", true)  # ausente = true: save sem o campo não dispara toques no meio da campanha
 	gs.mentor_cumprimentou = typeof(greeted) != TYPE_BOOL or greeted
 	gs._escola._reiniciar_falas()

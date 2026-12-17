@@ -456,9 +456,13 @@ func _passo(p: Dictionary, t: float, estado: Dictionary) -> float:
 			var seg_f := float(p.get("seconds", 0.0))
 			_emitir(estado, t, tipo, p.duplicate(true))
 			return t + seg_f
-		"fx", "light", "photo", "start_fight":
+		"fx", "light", "photo", "start_fight", "stage_cut", "next_scene":  # 11b: corte de palco e próxima cena não gastam tempo
 			_emitir(estado, t, tipo, p.duplicate(true))
 			return t
+		"paper_wipe", "credits":  # 11b: o papel que come a cor e o fio dos créditos: duram `seconds`
+			var seg_w := float(p.get("seconds", 0.0))
+			_emitir(estado, t, tipo, p.duplicate(true))
+			return t + seg_w
 		_:
 			return t
 	return t

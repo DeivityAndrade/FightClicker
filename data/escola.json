@@ -33,6 +33,12 @@
 		"temple": { "spot": "temple_photo_spot", "requires_milestone": "", "object_text": "old_photo_center", "tilted": true }
 	},
 
+	"final_photo": {
+		"_doc": "Fase 11b design 4. A foto do discipulo que venceu o John (permanent.final_john.photo), ao lado da foto antiga em todo local que a tem e no dojo. Ponto ausente no manifest = nao desenha. Rever os creditos = clicar na foto.",
+		"requires": "cena_vitoria_final", "object_text": "final_photo_hover",
+		"spot_by_location": { "garage": "garage_final_photo_spot", "gym": "gym_final_photo_spot", "center": "center_final_photo_spot", "elite": "center_final_photo_spot", "temple": "temple_final_photo_spot", "dojo": "dojo_final_photo_spot" }
+	},
+
 	"mentor_leave": {
 		"_doc": "Design §5. Saída do John. Devida quando: John em school.mentors, discípulo jogando, marco da saída ausente E (marco win_milestone presente OU career_number >= first_fighter_campaign + reserve_campaign_offset). Toca no 1º momento calmo com o John desenhado.",
 		"scene": "saida_primeiro_mentor",

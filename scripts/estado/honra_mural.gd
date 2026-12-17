@@ -208,6 +208,8 @@ func mural() -> Dictionary:
 	var cfg: Dictionary = gs.escola_cfg.get("mural", {})
 	var fins: Dictionary = cfg.get("end_texts", {})
 	var itens: Array = []
+	var foto: Dictionary = gs.foto_final()  # 11b: o discípulo que venceu o John (campanha) ou {}
+	var venceu_john := int(foto.get("campaign", -1)) if not foto.is_empty() else -1
 	for e in gs.escola.get("roster", []):
 		var fim_tipo := str(e.get("end", "unknown"))
 		var honra_e := int(e.get("honor", 0))
@@ -222,6 +224,8 @@ func mural() -> Dictionary:
 		var extra := ""
 		if str(e.get("kind", "")) == "first" and gs.marco(str(cfg.get("first_left_milestone", ""))):
 			extra = str(cfg.get("first_left_text", ""))
+		if venceu_john != -1 and int(e.campaign) == venceu_john and str(e.get("kind", "")) != "first":
+			extra = "mural_beat_john"  # 11b: selo VENCEU O JOHN no retrato de quem venceu
 		var arte := str(e.get("art", ""))
 		var wins_texto := ""
 		if wins < 0:
@@ -238,11 +242,13 @@ func mural() -> Dictionary:
 			"symbol": simbolo_na_entrada(e), "extra_key": extra,
 			"career_text": gs.preencher(gs.texto_ui("mural_career", "CARREIRA {n}"), {"n": int(e.campaign)}),
 			"wins_text": wins_texto,
-			"art_text": gs.nome_arte(arte).to_upper() if arte != "" else gs.texto_ui("mural_art_none", "—")}.merged(gs._linhagem.marca_do_mural(e)))  # 9a2: "ENSINA {ARTE}" (só com o nó lin_mentor)
+			"art_text": gs.nome_arte(arte).to_upper() if arte != "" else gs.texto_ui("mural_art_none", "—"),
+		"beat_john": venceu_john != -1 and int(e.campaign) == venceu_john}.merged(gs._linhagem.marca_do_mural(e)))  # 9a2: "ENSINA {ARTE}" (só com o nó lin_mentor)
 	var contam := mini(retratos_com_selo(), teto_retratos())
 	var por = float(gs.hall_cfg.get("portrait", {}).get("per_portrait", 0.0))
 	var pct := int(round(100.0 * por * contam))
 	return {"entries": itens, "honor": honra(), "sealed": retratos_com_selo(), "counted": contam, "cap": teto_retratos(),
+		"school_title": gs.texto_ui("mural_school_title", "ATÉ ONDE CHEGAMOS") if venceu_john != -1 else "", "final_photo": foto,
 		"bonus_pct": pct, "columns": int(cfg.get("columns", 5)), "rows_per_page": int(cfg.get("rows_per_page", 2)),
 		"bonus_line": gs.preencher(gs.texto_ui("mural_bonus_line"), {"n": retratos_com_selo(), "c": contam, "cap": teto_retratos(), "pct": pct})}
 
