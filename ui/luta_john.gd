@@ -770,7 +770,9 @@ func _som(ev: Dictionary) -> void:
 	if bool(ev.get("loop", false)):
 		_laco(id, vol)
 		return
-	if id == "tap_glove":
+	if id == "relay_tuc":
+		t.sfx.john("spot_off")  # o estalo do holofote: som proprio (a cena ainda cita o reserva)
+	elif id == "tap_glove":
 		t.sfx.tap_glove()
 	else:
 		t.sfx.por_id(id, vol)

@@ -199,6 +199,21 @@ func _cena() -> void:
 ## Procura uma luta perdida do tipo pedido ("ko" | "points") variando os atributos (frações dos dele) e a semente; devolve a info da tela ou {}.
 func _perdida(tipo: String) -> Dictionary:
 	_no_dojo(650.0)
+	if tipo == "points":  # a derrota por pontos só acontece no JJ Finalização, tática Defensiva (vetor bjj@1 x 0,85, semente 1: confirmado em tests/test_fase11a_pontos.gd)
+		au.gs.arte_id = "bjj"
+		au.gs.permanente["last_art"] = "bjj"
+		au.gs.passiva_carreira = 1
+		au.gs._atualizar_passiva()
+		var b: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/fase11a_casos.json")).fight_points["bjj@1"]
+		for sem in [1, 2, 3, 4, 5, 6]:
+			au.gs.atributos = {"strength": float(b[0]) * 0.85, "agility": float(b[1]) * 0.85, "endurance": float(b[2]) * 0.85}
+			au.gs._recalcular_bonus()
+			au.gs.rng.seed = sem
+			var inf: Dictionary = au.gs.final_lutar("defensive")
+			if not inf.is_empty() and not bool(inf.final.win) and str(inf.final.short.kind) == "points":
+				return inf
+			au.gs.final_voltar()
+		return {}
 	var base: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/fase11a_casos.json")).fight_points["boxing@1"]  # o vetor real de uma luta apertada
 	var n := 0
 	for f in [0.3, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0]:
@@ -223,11 +238,6 @@ func _fim() -> void:
 		if not au._quer(q[0]):
 			continue
 		var info := await _perdida(q[1])
-		if info.is_empty() and q[1] == "points":  # a derrota por pontos é rara com a renda real: a janela é montada com os textos do tipo, em cima de uma derrota K.O.
-			info = await _perdida("ko")
-			if not info.is_empty():
-				info.final["short"] = {"kind": "points", "n": 12, "text": au.gs.preencher(au.gs.texto_ui("final_short_points", ""), {"n": 12})}
-				info.final["reason"] = {"id": "points", "n": 0, "text": au.gs.texto_ui("reason_adv_john_points", "")}
 		au._estado = q[0]
 		au._exigir(not info.is_empty(), au._estado, "existe uma derrota do tipo %s" % q[1])
 		if info.is_empty():

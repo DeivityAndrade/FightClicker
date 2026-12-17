@@ -282,20 +282,18 @@ func dono(nome: String) -> void:
 	_tocar(chave, -6.0, 0.02, 1.0)
 
 
-## 11a: os sons do JOHN mais velho (assets/sfx/john_*.wav, quando existirem). Reserva sem o arquivo: heavy = o ar do gancho (grave), wind = o couro rangendo,
-## spot_off = o estalo de holofote do Reencontro (sem o arquivo, relay_tuc), drum = a batida do letreiro.
-const JOHN_SONS := {"heavy": ["whoosh", -3.0, 0.6], "wind": ["glove_leather", -14.0, 0.8], "spot_off": ["relay_tuc", -8.0, 0.9], "drum": ["hit_heavy", -6.0, 0.55]}
+## 11a: os sons do JOHN mais velho: heavy = john_heavy (gancho), wind = glove_rub (o couro da carga), spot_off = estalo de holofote, drum = intro_drums
+## (a batida do letreiro). Cada um tem o wav proprio (tools/sfx/make_sfx.gd); sem o arquivo cai na reserva [id, volume dB, tom].
+const JOHN_SONS := {"heavy": ["john_heavy", -4.0, 1.0, "whoosh"], "wind": ["glove_rub", -12.0, 1.0, "glove_leather"], "spot_off": ["spot_off", -8.0, 1.0, "relay_tuc"], "drum": ["intro_drums", -6.0, 1.0, "hit_heavy"]}
 
 
 func john(nome: String) -> void:
 	var chave := "id:john_" + nome
-	var def: Array = JOHN_SONS.get(nome, ["whoosh", -12.0, 1.0])
+	var def: Array = JOHN_SONS.get(nome, ["john_" + nome, -12.0, 1.0, "whoosh"])
 	if not _fluxos.has(chave):
-		var lista := _carregar_variacoes("john_" + nome)
-		_fluxos[chave] = lista if not lista.is_empty() else _carregar_variacoes(str(def[0]))
-	var proprio: bool = ResourceLoader.exists(PASTA + "john_" + nome + ".wav")
-	_tocar(chave, float(def[1]) if not proprio else -6.0, 0.04, 1.0 if proprio else float(def[2]))
-
+		var lista := _carregar_variacoes(str(def[0]))
+		_fluxos[chave] = lista if not lista.is_empty() else _carregar_variacoes(str(def[3]))
+	_tocar(chave, float(def[1]), 0.04, float(def[2]))
 
 ## O soco de sempre, abafado pelo pano: -4 dB e filtro de graves.
 func golpe_abafado(forte: bool) -> void:
