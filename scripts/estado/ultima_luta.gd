@@ -286,6 +286,7 @@ func _lutar(tatica_id: String, revanche: bool) -> Dictionary:
 		nova["won"] = mini(int(antes.won) + 1, _TETO)
 		if int(antes.won) == 0:
 			nova["first_win_campaign"] = gs.numero_carreira()
+			nova["win_kind"] = tipo_da_vitoria(res)  # 11b: ko | submission | points
 			nova["photo"] = _foto_nova()  # 11b: o discípulo que venceu, no mesmo salvar() do `won`
 	else:
 		nova["lost"] = mini(int(antes.lost) + 1, _TETO)
@@ -424,6 +425,20 @@ func vitoria_final_pendente() -> bool:
 	if final_dado().is_empty() or int(_ficha().won) < 1:
 		return false
 	return not gs.marco(victory_marco())
+
+
+## "ko" | "submission" | "points" a partir do `finish` do resultado da luta (qualquer outro fim por golpe = ko).
+func tipo_da_vitoria(res: Dictionary) -> String:
+	var f := str(res.get("finish", ""))
+	if f == "submission" or f == "points":
+		return f
+	return "ko"
+
+
+## O tipo da 1ª vitória guardado na ficha ("ko" se falta, por ser save antigo ou sem vitória).
+func tipo_da_primeira_vitoria() -> String:
+	var k := str(_ficha_crua().get("win_kind", "ko"))
+	return k if k in ["ko", "submission", "points"] else "ko"
 
 
 ## Grava o marco no 1º QUADRO da cena e segura a sala parada até `vitoria_final_terminou()` (trava de 120 s). true se gravou agora.
@@ -611,6 +626,8 @@ func validar_permanente(p: Dictionary, r: Dictionary) -> void:
 	if won >= 1 and cap < 1:
 		cap = 1
 	var ficha := {"won": won, "lost": lost, "first_win_campaign": cap if won >= 1 else -1}
+	if won >= 1 and str(f.get("win_kind", "")) in ["ko", "submission", "points"]:  # 11b: campo opcional (save v13)
+		ficha["win_kind"] = str(f.win_kind)
 	if f.has("photo"):  # 11b: a foto do discípulo que venceu (só com vitória; sem foto, `completar_foto` refaz depois)
 		if won < 1:
 			gs._avisar("Foto da última luta sem vitória: descartada.")

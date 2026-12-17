@@ -1377,6 +1377,7 @@ func acao_principal() -> Dictionary: return _dojo.acao_principal()
 func final_disponivel() -> bool: return _ultima.final_disponivel()
 ## {revealed, won, lost, first_win_campaign}: a prévia e o histórico da última luta.
 func final_info() -> Dictionary: return _ultima.final_info()
+func final_tipo_vitoria() -> String: return _ultima.tipo_da_primeira_vitoria()  # 11b: ko | submission | points (cena Vitória final)
 ## Prévia da última luta (silhueta antes do Reencontro): ver docs/fases/fase11a-api.md. {} se não pode abrir.
 func final_previa() -> Dictionary: return _ultima.previa()
 ## Luta a última luta (tática "" = a escolhida): grava só `permanent.final_john` e devolve a info da tela + `john` + `final`. {} se não pode.

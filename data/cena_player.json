@@ -32,7 +32,8 @@
 	},
 	"sprite_aliases": {
 		"first_fighter": { "punch": "fighter_punch", "idle": "fighter_idle", "stand": "john_sit_rest" },
-		"current_player": { "idle": "fighter_idle_disc", "punch": "fighter_punch_disc", "stand": "disciple_sit_rest" }
+		"current_player": { "idle": "fighter_idle_disc", "punch": "fighter_punch_disc", "stand": "disciple_sit_rest",
+			"guard_down": "fight_player_guard_down_disc", "offer_hand": "fight_player_offer_hand_disc", "pull_up": "fight_player_pull_up_disc", "handclasp": "fight_player_handclasp_disc" }
 	},
 	"character_patterns": ["mentor:", "opp_"],
 	"gesture_anims": ["gesture", "gesture_short", "mentor_first_taps"],
@@ -68,7 +69,8 @@
 	"end_state_hand": "hand_to_game",
 
 	"_doc_6c1": "Formato v1.2 (6c1, formato-dados.md §9 itens 16 a 24): condição if por local, adereços por local, papéis de elenco, valores de stage.hide e cena sem controle preso.",
-	"if_keys": ["last_campaign_end", "location"],
+	"if_keys": ["last_campaign_end", "location", "final_kind"],
+	"final_kinds": ["ko", "submission", "points"],
 	"locations": ["garage", "gym"],
 	"hide_values": ["player", "crew", "mentors", "coach", "apparatus", "boxes", "wall_objects"],
 	"cast_roles": ["mentor:seat", "mentor:last"],

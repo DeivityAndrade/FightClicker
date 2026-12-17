@@ -53,7 +53,7 @@
   "lines": {"fim_ensinei": {"speaker": "first", "voice": "first_old", "text_key": "fim_ensinei"}, "fim_ensinou": {"speaker": "player", "voice": "disciple", "text_key": "fim_ensinou"}},
   "steps": [
     {
-      "_q": "V1 O fôlego (0,0-2,0) A imagem fecha na janela 1x (0,4 s) e o HUD sai. O John, sentado sob a lâmpada, recupera o fôlego; o discípulo baixa a guarda. Ninguém comemora. VARIANTE finalização (pendente: condição if final_kind): começar com pose first ground_to_sit (3 q, 0,6 s) e depois ko_sit_hold.",
+      "_q": "V1 O fôlego (0,0-2,0) A imagem fecha na janela 1x (0,4 s) e o HUD sai. O John, sentado sob a lâmpada, recupera o fôlego; o discípulo baixa a guarda. Ninguém comemora. VARIANTE finalização (if final_kind: submission): começar com pose first ground_to_sit (3 q, 0,6 s) e depois ko_sit_hold.",
       "_t": 0.0,
       "type": "parallel",
       "steps": [
@@ -61,7 +61,13 @@
         {"type": "ui", "hide": ["hud"]},
         {"type": "frame", "window": [128, 52, 384, 272], "seconds": 0.4},
         {"type": "sound", "id": "lamp_hum", "loop": true, "volume": 0.5},
-        {"type": "pose", "actor": "first", "anim": "ko_sit_hold", "loop": true, "facing": "left", "wait": false},
+        {"_nota": "K.O.: sentado já no 1º quadro.", "if": {"final_kind": "ko"}, "type": "pose", "actor": "first", "anim": "ko_sit_hold", "loop": true, "facing": "left", "wait": false},
+        {"_nota": "Finalização: ground_to_sit (3 quadros, 0,6 s) e depois ko_sit_hold.", "if": {"final_kind": "submission"}, "type": "sequence", "wait": false, "steps": [
+          {"type": "pose", "actor": "first", "anim": "ground_to_sit", "facing": "left", "wait": false},
+          {"type": "wait", "seconds": 0.6},
+          {"type": "pose", "actor": "first", "anim": "ko_sit_hold", "loop": true, "wait": false}
+        ]},
+        {"_nota": "Pontos: o John segue de pé, braços baixos.", "if": {"final_kind": "points"}, "type": "pose", "actor": "first", "anim": "stand_arms_low", "loop": true, "facing": "left", "wait": false},
         {"_nota": "fight_player_guard_down_disc (1 quadro).", "type": "pose", "actor": "player", "anim": "guard_down", "wait": false},
         {
           "type": "sequence",
@@ -75,7 +81,7 @@
       ]
     },
     {
-      "_q": "V2 A mão (2,0-3,6) O discípulo dá um passo curto (296 -> 304) e estende a mão aberta para baixo. Depois, parados: o John olha a mão (ko_sit_look, olho 1 px abaixo). VARIANTE pontos (pendente: if final_kind): o John está de pé (stand_arms_low) e a mão vai na altura do peito: offer_hand frames [2,2].",
+      "_q": "V2 A mão (2,0-3,6) O discípulo dá um passo curto (296 -> 304) e estende a mão aberta para baixo. Depois, parados: o John olha a mão (ko_sit_look, olho 1 px abaixo). VARIANTE pontos (if final_kind: points): o John está de pé (stand_arms_low) e a mão vai na altura do peito: offer_hand frames [2,2].",
       "_t": 2.0,
       "type": "parallel",
       "steps": [
@@ -89,7 +95,9 @@
           "anim": "offer_hand",
           "facing": "right"
         },
-        {"type": "pose", "actor": "player", "anim": "offer_hand", "frames": [0, 1], "wait": false},
+        {"if": {"final_kind": "ko"}, "type": "pose", "actor": "player", "anim": "offer_hand", "frames": [0, 1], "wait": false},
+        {"if": {"final_kind": "submission"}, "type": "pose", "actor": "player", "anim": "offer_hand", "frames": [0, 1], "wait": false},
+        {"_nota": "Pontos: a mão vai na altura do peito (quadro 2).", "if": {"final_kind": "points"}, "type": "pose", "actor": "player", "anim": "offer_hand", "frames": [2, 2], "wait": false},
         {"type": "sound", "id": "step_1", "volume": 0.5},
         {
           "type": "sequence",
@@ -100,9 +108,18 @@
         },
         {
           "type": "sequence",
+          "if": {"final_kind": "ko"},
           "steps": [
             {"type": "wait", "seconds": 0.4},
             {"_nota": "0,8 s (ou mais) parados: o nó na garganta.", "type": "pose", "actor": "first", "anim": "ko_sit_look", "loop": true, "wait": false}
+          ]
+        },
+        {
+          "type": "sequence",
+          "if": {"final_kind": "submission"},
+          "steps": [
+            {"type": "wait", "seconds": 0.4},
+            {"type": "pose", "actor": "first", "anim": "ko_sit_look", "loop": true, "wait": false}
           ]
         }
       ]
@@ -113,8 +130,44 @@
       "type": "parallel",
       "steps": [
         {"type": "wait", "seconds": 1.8},
-        {"type": "pose", "actor": "first", "anim": "sit_reach", "wait": false},
+        {"if": {"final_kind": "ko"}, "type": "pose", "actor": "first", "anim": "sit_reach", "wait": false},
+        {"if": {"final_kind": "submission"}, "type": "pose", "actor": "first", "anim": "sit_reach", "wait": false},
         {
+          "_nota": "Pontos: sem levantar; os dois direto em handclasp (John quadro 3 e depois 0), 1 balanço.",
+          "if": {"final_kind": "points"},
+          "type": "sequence",
+          "wait": false,
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "pose", "actor": "first", "anim": "handclasp", "frames": [3, 3], "wait": false},
+            {"type": "pose", "actor": "player", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "sound", "id": "glove_rub", "volume": 0.5},
+            {"type": "wait", "seconds": 0.7},
+            {"type": "sound", "id": "step_2", "volume": 0.4},
+            {"type": "pose", "actor": "first", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "wait", "seconds": 0.3},
+            {"type": "sound", "id": "breath_old", "volume": 0.4}
+          ]
+        },
+        {
+          "if": {"final_kind": "ko"},
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "pose", "actor": "first", "anim": "rise_pulled", "wait": false},
+            {"type": "pose", "actor": "player", "anim": "pull_up", "wait": false},
+            {"type": "sound", "id": "glove_rub", "volume": 0.5},
+            {"type": "wait", "seconds": 0.55},
+            {"type": "sound", "id": "step_2", "volume": 0.6},
+            {"type": "wait", "seconds": 0.15},
+            {"_nota": "Os dois em mão dada (John quadro 0 neutro; discípulo quadro 0 neutro).", "type": "pose", "actor": "first", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "pose", "actor": "player", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "wait", "seconds": 0.3},
+            {"type": "sound", "id": "breath_old", "volume": 0.4}
+          ]
+        },
+        {
+          "if": {"final_kind": "submission"},
           "type": "sequence",
           "steps": [
             {"type": "wait", "seconds": 0.3},

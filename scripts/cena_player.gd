@@ -125,7 +125,8 @@ func _contexto(c: Dictionary = {}) -> Dictionary:
 	var el := _resolver_elenco(c if not c.is_empty() else cena)
 	return {"last_campaign_end": str(fim_anterior.get("kind", "")) if fim_anterior is Dictionary else "",
 		"milestones": gs.escola.get("milestones", {}), "disciple_name": str(gs.nome_lutador()).to_lower(),
-		"location": gs.local_id, "pontos_local": gs.pontos_do_local(), "personagens": el.personagens, "ausentes": el.ausentes}
+		"location": gs.local_id, "pontos_local": gs.pontos_do_local(), "personagens": el.personagens, "ausentes": el.ausentes,
+		"final_kind": gs.final_tipo_vitoria()}  # 11b
 
 
 ## Estado do palco ao abrir a tela de uma cena, SEM tocar a cena: serve para abrir um save que fechou na tela de criação.
@@ -250,7 +251,8 @@ func _executar(ev: Dictionary) -> void:
 				gs.sucessao_tela_aberta()
 			tela_pedida.emit(str(ev.tela), ev.get("state", {}))
 		"return_control":
-			_devolver_controle()
+			if proxima_da_cena() == "":  # 11b: cena que encadeia outra não devolve o controle (a última devolve)
+				_devolver_controle()
 		"pose", "move", "face", "show", "hide", "sound", "camera", "ui", "prop", "shake", "say", "fx":
 			_espelhar(ev)
 			evento.emit(ev)

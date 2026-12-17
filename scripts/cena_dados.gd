@@ -371,6 +371,9 @@ func _passa_condicao(passo: Dictionary, ctx: Dictionary) -> bool:
 		return true
 	if c.has("last_campaign_end") and str(ctx.get("last_campaign_end", "")) != str(c.last_campaign_end):
 		return false
+	# 11b: o tipo da 1ª vitória (ko | submission | points); sem ele no contexto (validador) todos os ramos entram.
+	if c.has("final_kind") and ctx.has("final_kind") and str(ctx.get("final_kind", "")) != str(c.final_kind):
+		return false
 	# Sem `location` no contexto (validador) a condição passa: todos os ramos entram na conta.
 	if c.has("location") and ctx.has("location") and str(ctx.get("location", "")) != str(c.location):
 		return false

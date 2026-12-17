@@ -31,6 +31,7 @@ func rodar_testes() -> void:
 	_teste_save_roundtrip()
 	_teste_passos_do_player()
 	_teste_validador_e_sons()
+	_teste_cadeia_e_tipos()
 
 
 func _vitoria(gs: Node, campanha_vitoria: int = -1, com_marco: bool = true) -> void:
@@ -643,3 +644,82 @@ func _teste_validador_e_sons() -> void:
 	_vitoria(gs)
 	checar(gs.parede_menu().size() >= antes.size(), "parede do menu: com o marco nada some")
 	_liberar(gs)
+
+
+# ---------------------------------------------------------------- cadeia natural e condição por tipo de vitória
+func _tocar_real(id: String, ctx: Dictionary) -> Dictionary:
+	var cena := CenaDados.carregar_cena(id)
+	var r := _tocar_cena(cena, 40.0) if ctx.is_empty() else _tocar_com_ctx(cena, ctx)
+	return r
+
+
+func _tocar_com_ctx(cena: Dictionary, ctx: Dictionary) -> Dictionary:
+	var p := CenaPlayer.new(null, CenaDados.novo())
+	p.ler_teclado = false
+	p.automatico = false
+	p.cena = cena
+	p.comp = p.dados.compilar(cena, ctx)
+	p._mundo = p._mundo_inicial()
+	p.ativa = true
+	var eventos := []
+	var estado := {"proxima": [], "controle": 0}
+	p.evento.connect(func(ev: Dictionary) -> void: eventos.append(ev))
+	p.proxima_cena.connect(func(id: String) -> void: estado["proxima"].append(id))
+	p.controle_devolvido.connect(func() -> void: estado["controle"] = int(estado["controle"]) + 1)
+	var t := 0.0
+	while t < 40.0 and p.ativa:
+		p.avancar(0.05)
+		t += 0.05
+	return {"eventos": eventos, "estado": estado, "player": p}
+
+
+func _teste_cadeia_e_tipos() -> void:
+	# fim natural: vitoria_final -> creditos -> fim_epilogo; o controle volta uma vez, só na última
+	var total := 0
+	var id := "vitoria_final"
+	var passos := []
+	while id != "" and passos.size() < 5:
+		var r := _tocar_real(id, {"final_kind": "ko"})
+		passos.append(id)
+		total += int(r.estado.controle)
+		if id != "fim_epilogo":
+			checar_igual(int(r.estado.controle), 0, "cadeia natural: %s não devolve o controle" % id)
+		id = str(r.estado.proxima[0]) if not r.estado.proxima.is_empty() else ""
+		(r.player as CenaPlayer).free()
+	checar_igual(passos, ["vitoria_final", "creditos", "fim_epilogo"], "cadeia natural: as 3 cenas em ordem")
+	checar_igual(total, 1, "cadeia natural: controle_devolvido sai 1 vez, no fim")
+	# condição por tipo de vitória: poses do John e do discípulo
+	var esperado := {
+		"ko": {"first": ["ko_sit_hold", "ko_sit_look", "sit_reach", "rise_pulled", "handclasp"], "frames_offer": [0, 1]},
+		"submission": {"first": ["ground_to_sit", "ko_sit_hold", "ko_sit_look", "sit_reach", "rise_pulled", "handclasp"], "frames_offer": [0, 1]},
+		"points": {"first": ["stand_arms_low", "handclasp"], "frames_offer": [2, 2]}}
+	for k in esperado:
+		var r2 := _tocar_real("vitoria_final", {"final_kind": k})
+		var poses := []
+		var offer := []
+		for ev in r2.eventos:
+			if str(ev.tipo) == "pose" and str(ev.ator) == "first" and not (str(ev.anim) in poses):
+				poses.append(str(ev.anim))
+			if str(ev.tipo) == "pose" and str(ev.ator) == "player" and str(ev.anim) == "offer_hand":
+				offer = [int(ev.frames[0]), int(ev.frames[1])]
+		checar_igual(poses, esperado[k].first, "vitória %s: poses do John" % k)
+		checar_igual(offer, esperado[k].frames_offer, "vitória %s: quadros da mão do discípulo" % k)
+		checar(not ("pull_up" in str(r2.eventos)) or k != "points", "vitória %s: só levanta se não for pontos" % k)
+		(r2.player as CenaPlayer).free()
+	# o tipo da vitória vem do `finish` e fica na ficha (campo opcional do save)
+	var gs := _no_dojo("f11b_tipo", 8)
+	checar_igual(gs._ultima.tipo_da_vitoria({"finish": "submission"}), "submission", "tipo: finalização")
+	checar_igual(gs._ultima.tipo_da_vitoria({"finish": "points"}), "points", "tipo: pontos")
+	checar_igual(gs._ultima.tipo_da_vitoria({"finish": "knockout"}), "ko", "tipo: K.O.")
+	checar_igual(gs.final_tipo_vitoria(), "ko", "sem ficha: ko")
+	_liberar(gs)
+	var g5 := _no_dojo("f11b_tipo2", 8)
+	_vitoria(g5)
+	g5.permanente["final_john"]["win_kind"] = "points"
+	g5.salvar()
+	_liberar(g5)
+	var g6: Node = GameStateScript.new()
+	g6.inicializar("user://test/f11b_tipo2/", "res://data/config.json")
+	g6.autosave_ativo = false
+	checar_igual(g6.final_tipo_vitoria(), "points", "save: o tipo da vitória volta")
+	_liberar(g6)
