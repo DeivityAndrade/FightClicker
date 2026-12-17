@@ -9,10 +9,15 @@ func _montar() -> void:
 	var opp: Dictionary = _dados.opponent
 	var ids: Dictionary = UiTema.manifest().get("by_data_id", {})
 	var info_opp: Dictionary = ids.get(str(opp.id), {})
-	var rev := bool(_dados.get("revealed", false))
-	var oy := 14.0
-	moldura("ui_window", Rect2(152, 16 + oy, 336, 300))
-	faixa_titulo("neutral", Rect2(154, 18 + oy, 332, 16), UiTema.txt("final_button", "ÚLTIMA LUTA"))
+	var revanche := bool(_dados.get("rematch", false))  # 11b: a REVANCHE (retrato e nome verdadeiros, sem prêmio, "ele também treina")
+	var rev := bool(_dados.get("revealed", false)) or revanche
+	var extra := 0.0
+	if revanche:
+		extra = 12.0 + (12.0 if bool(_dados.get("trained", false)) else 0.0)
+	var altura := 300.0 + extra
+	var oy := roundf((360.0 - altura) / 2.0) - 16.0
+	moldura("ui_window", Rect2(152, 16 + oy, 336, altura))
+	faixa_titulo("neutral", Rect2(154, 18 + oy, 332, 16), str(_dados.get("rematch_title", UiTema.txt("rematch_title", "REVANCHE"))) if revanche else UiTema.txt("final_button", "ÚLTIMA LUTA"))
 	var y := 46.0 + oy
 	var ret := str(info_opp.get("portrait", "")) if rev else str(info_opp.get("portrait_silhouette", info_opp.get("portrait", "")))
 	retrato(ret, str(info_opp.get("portrait_frame", "ui_portrait_frame")), X0, y, false)
@@ -31,8 +36,14 @@ func _montar() -> void:
 	_rotulo_dir(UiTema.singular("%d %s" % [GameState.indice_escada, UiTema.txt("sum_wins", "VITÓRIAS")]), UiTema.G3, dir, y + 24)
 
 	y += 44.0
-	UiTema.rotulo_centro(painel, str(_dados.get("line", "")).to_upper(), UiTema.CREAM, 320.0, y)
+	UiTema.rotulo_centro(painel, (str(_dados.get("rematch_line", "")) if revanche else str(_dados.get("line", ""))).to_upper(), UiTema.CREAM, 320.0, y)
 	y += 15.0
+	if revanche:
+		UiTema.rotulo_centro(painel, str(_dados.get("rematch_count", "")).to_upper(), UiTema.Y1, 320.0, y - 3.0)
+		y += 12.0
+		if bool(_dados.get("trained", false)):
+			UiTema.rotulo_centro(painel, str(_dados.get("trained_text", "")).to_upper(), UiTema.R3, 320.0, y - 3.0)
+			y += 12.0
 	for atr in ATRIBUTOS:
 		_linha_atributo(atr, y)
 		y += 17.0
@@ -58,7 +69,7 @@ func _montar() -> void:
 	y += 22.0 + 2.0 + 13.0 + 2.0
 	_dica = UiTema.rotulo(painel, "", UiTema.G3, X0, y, X1 - X0, HORIZONTAL_ALIGNMENT_CENTER)
 	_montar_cartao_passiva()
-	var yb := 16.0 + oy + 300.0 - 12.0 - 26.0  # a 12 px da borda de baixo da janela
+	var yb := 16.0 + oy + altura - 12.0 - 26.0  # a 12 px da borda de baixo da janela
 	var larg_botao := (X1 - X0 - 4.0) / 2.0
 	var voltar := botao_texto(Rect2(X0, yb, larg_botao, 26), UiTema.txt("back_button", "VOLTAR A TREINAR"))
 	voltar.pressed.connect(func() -> void: voltar_pedido.emit())

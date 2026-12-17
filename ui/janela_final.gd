@@ -9,7 +9,11 @@ signal voltar_pedido
 func abrir_com(info: Dictionary, venceu: bool) -> void:
 	var linhas: Array = []  # [texto, cor, escala]
 	var titulo := ""
-	if venceu:
+	var revanche := str(info.get("kind", "final")) == "rematch"
+	if venceu and revanche:  # 11b: REVANCHE VENCIDA, sem número de prêmio (a fala do John saiu em balão na tela de luta)
+		titulo = str(info.get("win_title", UiTema.txt("rematch_win_title", "REVANCHE VENCIDA"))).to_upper()
+		linhas.append([str(info.get("win_count_text", "")).to_upper(), UiTema.Y1])
+	elif venceu:
 		titulo = str(info.get("prize_title", UiTema.txt("final_prize_title", "ÚLTIMA LUTA VENCIDA"))).to_upper()
 		linhas.append([str(info.get("prize_line", "")).to_upper(), UiTema.CREAM])
 	else:

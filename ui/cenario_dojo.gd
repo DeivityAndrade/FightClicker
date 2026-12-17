@@ -27,6 +27,20 @@ var _t := 0.0
 var _tracando := false
 var _qtd_visivel := -1
 var _aceso := false
+# --- 11b: o John mais velho na esteirinha (revanche) ---
+signal john_clicado
+const FOLHA_JOHN_TREINO := "john_old_room_train"
+const FOLHA_JOHN_PARADO := "john_old_room_idle"
+const FOLHA_JOHN_OLHA := "john_old_room_look"
+const FOLHA_JOHN_PRONTO := "john_old_room_ready"
+const FOLHA_JOHN_GESTO := "john_old_room_gesture_short"
+var _john: AnimSprite
+var _john_rect := Rect2()
+var _john_estado := "parado"  # treino | pausa | gesto | olha | pronto | parado
+var _john_t := 0.0
+var _john_prox_gesto := 10.0
+var _john_olhando := false
+var _john_cena := false
 
 
 func _ready() -> void:
@@ -65,6 +79,7 @@ func _ready() -> void:
 		var hr: Array = fs.get("hover_rect", [])
 		if hr.size() == 4:
 			_sinal_rect = Rect2(float(hr[0]), float(hr[1]), float(hr[2]), float(hr[3]))
+	_montar_john(ly)
 	_rasgo = Sprite2D.new()
 	_rasgo.centered = false
 	_rasgo.z_index = Z_RASGO
@@ -80,6 +95,7 @@ func ativar(sim: bool) -> void:
 	if not sim:
 		_parar_rasgo()
 	atualizar()
+	atualizar_john()
 
 
 ## Confere as unidades do COMPASSO: o compasso e quantas rodas estão desenhados. `animar` = acabou de comprar (traça na hora).
@@ -114,6 +130,7 @@ func _tracar() -> void:
 
 
 func _process(delta: float) -> void:
+	_processo_john(delta)
 	if not visible or not _compasso.visible or _tracando:
 		return
 	_t += delta
@@ -126,7 +143,7 @@ func _process(delta: float) -> void:
 
 ## O ponto (coordenadas da sala) está em cima do sinal? Só no dojo.
 func sinal_em(p: Vector2) -> bool:
-	return visible and _sinal != null and _sinal_rect.has_point(p)
+	return visible and _sinal != null and not john_visivel() and _sinal_rect.has_point(p)
 
 
 ## Hover de 1 linha do sinal (vem do GameState; nunca grava nada).
@@ -198,3 +215,141 @@ func _parar_rasgo() -> void:
 	_rasgo_tween = null
 	if _rasgo != null:
 		_rasgo.visible = false
+
+
+# --- 11b: o John na esteirinha ---
+
+func _montar_john(ly: Dictionary) -> void:
+	if UiTema.sprite(FOLHA_JOHN_TREINO).is_empty():
+		return
+	_john = AnimSprite.new()
+	_john.definir(FOLHA_JOHN_TREINO)
+	var sp: Array = ly.get("dojo_sign_spot", [116, 247])
+	_john.position = Vector2(float(sp[0]), float(sp[1]))
+	_john.z_index = int(sp[1]) + 1
+	_john.visible = false
+	add_child(_john)
+	var piv := UiTema.pivo(FOLHA_JOHN_TREINO)
+	_john_rect = Rect2(_john.position.x - 14.0, _john.position.y - piv.y + 2.0, 28.0, piv.y)
+	_john_prox_gesto = _sortear_gesto()
+
+
+func _sortear_gesto() -> float:
+	var g: Array = GameState.john_na_esteirinha().get("gesture_every_s", [8.0, 14.0])
+	return randf_range(float(g[0]), float(g[1]))  # só visual (randf da tela, não o rng do jogo)
+
+
+func john_visivel() -> bool:
+	return _john != null and _john.visible
+
+
+## A sala liga/desliga o John enquanto uma cena toca (a cena tem o próprio John).
+func ocultar_por_cena(sim: bool) -> void:
+	_john_cena = sim
+	atualizar_john()
+
+
+## O John aparece em toda estadia no dojo com o marco da vitória (john_na_esteirinha() não vazio).
+func atualizar_john() -> void:
+	if _john == null:
+		return
+	var tem := visible and not _john_cena and not GameState.john_na_esteirinha().is_empty()
+	if tem and not _john.visible:
+		_john.visible = true
+		_john_olhando = false
+		_treinar()
+	elif not tem:
+		_john.visible = false
+		_john_estado = "parado"
+
+
+func john_em(p: Vector2) -> bool:
+	return john_visivel() and _john_rect.has_point(p)
+
+
+func john_clicavel() -> bool:
+	return john_visivel() and bool(GameState.john_na_esteirinha().get("clickable", false))
+
+
+func texto_john() -> String:
+	return str(GameState.john_na_esteirinha().get("hover", ""))
+
+
+func retangulo_do_john() -> Rect2:
+	return _john_rect
+
+
+func john_estado() -> String:
+	return _john_estado
+
+
+func _treinar() -> void:
+	_john_estado = "treino"
+	_john.definir(FOLHA_JOHN_TREINO)
+	var n := int(UiTema.sprite(FOLHA_JOHN_TREINO).get("frames", 6))
+	var seq: Array = []
+	for i in n:
+		seq.append(i)
+	_john.tocar(seq, float(UiTema.sprite(FOLHA_JOHN_TREINO).get("fps", 6.0)), false, func() -> void:
+		if _john_estado == "treino":
+			_pausar())
+
+
+func _pausar() -> void:
+	_john_estado = "pausa"
+	_john_t = randf_range(1.5, 3.0)
+	_john.definir(FOLHA_JOHN_PARADO)
+	_john.tocar([0, 1], float(UiTema.sprite(FOLHA_JOHN_PARADO).get("fps", 2.0)), true)
+
+
+## Mouse em cima: ele vira a cabeça para o cursor (2 quadros); sair: volta ao laço.
+func john_hover(sobre: bool) -> void:
+	if _john == null or not _john.visible or sobre == _john_olhando:
+		return
+	_john_olhando = sobre and john_clicavel()
+	if _john_olhando:
+		_john_estado = "olha"
+		_john.definir(FOLHA_JOHN_OLHA)
+		_john.parar(1)
+	elif _john_estado == "olha":
+		_pausar()
+
+
+## Clique: erguer a guarda (2 quadros, 0,25 s) e abrir a prévia da revanche.
+func john_clique() -> void:
+	if not john_clicavel():
+		return
+	_john_estado = "pronto"
+	_john.definir(FOLHA_JOHN_PRONTO)
+	_john.tocar([0, 1], float(UiTema.sprite(FOLHA_JOHN_PRONTO).get("fps", 8.0)), false, func() -> void:
+		john_clicado.emit()
+		_john_olhando = false
+		_pausar())
+
+
+func _processo_john(delta: float) -> void:
+	if _john == null or not _john.visible:
+		return
+	match _john_estado:
+		"pausa":
+			_john_t -= delta
+			_john_prox_gesto -= delta
+			if _john_prox_gesto <= 0.0 and john_clicavel():  # nunca na frente de janela, luta, fala ou cena
+				_john_prox_gesto = _sortear_gesto()
+				_gesto()
+			elif _john_t <= 0.0:
+				_treinar()
+		"treino":
+			_john_prox_gesto -= delta
+
+
+func _gesto() -> void:
+	_john_estado = "gesto"
+	_john.definir(FOLHA_JOHN_GESTO)
+	var n := int(UiTema.sprite(FOLHA_JOHN_GESTO).get("frames", 4))
+	var seq: Array = []
+	for i in n:
+		seq.append(i)
+	_john.tocar(seq, float(UiTema.sprite(FOLHA_JOHN_GESTO).get("fps", 9.0)), false, func() -> void:
+		if _john_estado == "gesto":
+			_pausar())

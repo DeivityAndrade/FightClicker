@@ -132,6 +132,10 @@ func _initialize() -> void:
 	_salvar("spot_off", _holofote_estala())
 	_salvar("glove_rub", _luva_esfrega())
 	_salvar("intro_drums", _tambor_letreiro())
+	# Fase 11b (DEPOIS de todos: o ruido tem semente fixa). Os 3 sons da Vitoria final e dos creditos (pendentes no cena_player.json).
+	_salvar("breath_old", _folego_velho())
+	_salvar("post_thud", _poste_batendo())
+	_salvar("pencil_scratch", _lapis_raspando())
 	quit(0)
 
 
@@ -1744,3 +1748,51 @@ func _tambor_letreiro() -> PackedFloat32Array:
 		v += _rng.randf_range(-1.0, 1.0) * exp(-t * 90.0) * 0.25
 		s[i] = v * minf(t / 0.002, 1.0)
 	return _normalizar(s, 0.6)
+
+
+# Fase 11b: o folego do John velho sentado (0,7 s): ar curto e grave, entra e sai suave, sem voz.
+func _folego_velho() -> PackedFloat32Array:
+	var dur := 0.7
+	var n := int(dur * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var a := 0.0
+	var b := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / dur
+		a += (_rng.randf_range(-1.0, 1.0) - a) * 0.12
+		b += (a - b) * 0.25
+		s[i] = (b * 2.6 + sin(TAU * 96.0 * t) * 0.04) * pow(sin(PI * x), 1.8)
+	return _normalizar(s, 0.28)
+
+
+# Fase 11b: o John treinando no poste (madeira de pe): baque seco e grave, curto (0,18 s). Vai a -16 dB nos creditos.
+func _poste_batendo() -> PackedFloat32Array:
+	var n := int(0.18 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var alta := _rng.randf_range(-1.0, 1.0)
+		lp += (alta - lp) * 0.2
+		var v := sin(TAU * 118.0 * (1.0 + 0.25 * exp(-t * 40.0)) * t) * exp(-t * 28.0) * 0.8 + lp * exp(-t * 90.0) * 0.5
+		s[i] = tanh(v * 1.1) * minf(t / 0.002, 1.0)
+	return _normalizar(s, 0.55)
+
+
+# Fase 11b: lapis riscando papel (0,3 s): ruido agudo filtrado, duas passadas curtas, quase sem tom. Entra a cada texto dos creditos.
+func _lapis_raspando() -> PackedFloat32Array:
+	var n := int(0.3 * TAXA)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / TAXA
+		var x := t / 0.3
+		var alta := _rng.randf_range(-1.0, 1.0)
+		lp += (alta - lp) * 0.5
+		var env := pow(sin(PI * fposmod(x * 2.0, 1.0)), 1.5) * (1.0 - 0.4 * x)
+		s[i] = (alta - lp) * env * 0.9
+	return _normalizar(s, 0.22)

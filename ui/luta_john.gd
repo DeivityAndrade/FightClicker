@@ -148,8 +148,10 @@ func montar() -> void:
 	var res: Dictionary = t.luta.get("result", {})
 	_fim_real = float(res.get("t_ko", res.get("t_end", 0.0))) if bool(res.get("ko", false)) else float(res.get("t_end", 0.0))
 	# a fala do John na derrota: o `outro_fala` de sempre (balão antes da janela), voz dele
-	if not bool(fin.get("win", false)) and str(fin.get("defeat_text", "")) != "":
-		t.luta["outro_fala"] = {"id": str(fin.get("defeat_line", "final_defeat")), "speaker": "first", "text": str(fin.defeat_text), "name": "john"}
+	var rev_vitoria := bool(fin.get("win", false)) and str(fin.get("kind", "")) == "rematch" and str(fin.get("win_text", "")) != ""  # 11b: 1 fala curta na revanche vencida
+	if rev_vitoria or (not bool(fin.get("win", false)) and str(fin.get("defeat_text", "")) != ""):
+		t.luta["outro_fala"] = {"id": str(fin.get("win_line", "rematch_win")) if rev_vitoria else str(fin.get("defeat_line", "final_defeat")), "speaker": "first",
+			"text": str(fin.win_text) if rev_vitoria else str(fin.defeat_text), "name": "john"}
 		var timbre := "first_old" if GameState.dialogos.voices.has("first_old") else "first"
 		t._cue(_fim_real + 0.05, func() -> void:
 			t._balao.timbre_fala = timbre

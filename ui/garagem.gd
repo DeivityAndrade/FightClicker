@@ -40,6 +40,8 @@ func _ready() -> void:
 	_sala.avisos_clicado.connect(func() -> void: _fluxo.abrir_avisos())  # 9c1: o quadro de avisos do templo abre o pop-up
 	_sala.envelope_clicado.connect(func() -> void: _fluxo.abrir_patrocinio())  # 8a2: o envelope PROPOSTA abre o contrato
 	_sala.convite_clicado.connect(func() -> void: _fluxo.abrir_convite_secreto())  # 10d1: o envelope da mala do Osmar
+	_sala.john_clicado.connect(func() -> void: _fluxo.abrir_revanche())  # 11b: o John na esteirinha abre a prévia da revanche
+	_sala.foto_final_clicada.connect(func() -> void: _fluxo.abrir_janela_foto())  # 11b: a foto nova abre a janela da foto
 	_sala.capuz_clicado.connect(func() -> void: _fluxo.ir_para_ronda())  # Ronda: o capuz no prego abre a Ronda Noturna
 	_barra.compra_pedida.connect(_apontar_compra)
 
@@ -290,6 +292,7 @@ func _montar_fala() -> void:
 	cena_ui.alvos = [_hud, _esq, _prox, _dir, _barra, _botao_mapa, _faixa, $FaixaAssistido]
 	add_child(cena_ui)
 	_cena_ui = cena_ui
+	_fluxo.cena_ui = cena_ui
 
 
 ## 9c1: chegada ao templo: a interface some por ~1,5 s e volta num fade; a vista (sem texto por cima) é a primeira coisa da tela.

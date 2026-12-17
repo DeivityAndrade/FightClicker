@@ -231,12 +231,40 @@ func _montar_parede() -> void:
 		t.position = Vector2(float(c.pos[0]), float(c.pos[1]))
 		t.size = Vector2(float(c.size[0]), float(c.size[1]))
 		parede.add_child(t)
+	_montar_cartaz_final(parede)
 	_escuro = ColorRect.new()
 	_escuro.name = "Escuro"
 	_escuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_escuro.color = Color(UiTema.INK, 0.75)
 	_escuro.size = TELA
 	parede.add_child(_escuro)
+
+
+## 11b: depois da vitória final o menu ganha o cartaz com a foto do discípulo e o John mais velho parado ao lado da esteirinha (página em branco do dojo).
+func _montar_cartaz_final(parede: Control) -> void:
+	var foto: Dictionary = dados_teste.get("foto_final", {}) if not dados_teste.is_empty() else (_gs().call("foto_final") if _gs().has_method("foto_final") else {})
+	if foto.is_empty():
+		return
+	var tex := FotoFinal.textura_cartaz(foto)
+	if tex == null:
+		return
+	var man: Dictionary = UiTema.manifest().get("by_data_id", {}).get("final_photo", {})
+	var pos: Array = man.get("menu_pos", [409, 122])
+	var c := TextureRect.new()
+	c.name = "CartazFotoFinal"
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.texture = tex
+	c.stretch_mode = TextureRect.STRETCH_KEEP
+	c.position = Vector2(float(pos[0]), float(pos[1]))
+	c.size = tex.get_size()
+	parede.add_child(c)
+	if _ler_dojo() and not UiTema.sprite("john_old_room_idle").is_empty():
+		var j := AnimSprite.new()
+		j.name = "JohnNoMenu"
+		j.definir("john_old_room_idle")
+		j.parar(0)
+		j.position = Vector2(116, 247)
+		parede.add_child(j)
 
 
 func _montar_faixa_e_logo() -> void:

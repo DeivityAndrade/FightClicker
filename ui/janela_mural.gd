@@ -59,7 +59,13 @@ func _gui_input(event: InputEvent) -> void:
 
 func _paginas() -> int:
 	var por_pagina := maxi(1, int(_dados.get("columns", 5)) * int(_dados.get("rows_per_page", 2)))
-	return maxi(1, int(ceil(float(_dados.entries.size()) / float(por_pagina))))
+	return maxi(1, int(ceil(float(_dados.entries.size() + _extra()) / float(por_pagina))))
+
+
+## 11b: a foto da vitória final é o 1º quadro da 1ª página (empurra os retratos em 1).
+func _extra() -> int:
+	var f = _dados.get("final_photo", {})
+	return 1 if f is Dictionary and not f.is_empty() else 0
 
 
 func _ir_para(p: int) -> void:
@@ -92,6 +98,12 @@ func _cabecalho() -> void:
 	var linha := str(_dados.bonus_line).to_upper()
 	var bonus := UiTema.rotulo(_conteudo, linha, UiTema.GR3 if int(_dados.bonus_pct) > 0 else UiTema.G2, 0, 43)
 	UiTema.fixar_direita(bonus, BORDA_D, "bônus dos selos colado à borda direita do cabeçalho")
+	if str(_dados.get("school_title", "")) != "":  # 11b: a faixa ATÉ ONDE CHEGAMOS (a escola passou do John)
+		var larg := UiTema.largura_visivel(str(_dados.school_title).to_upper()) + 12.0
+		var faixa := UiTema.nine_patch(_conteudo, "ui_seal_john", Rect2(232.0 - roundf(larg / 2.0), 40, larg, 15))
+		faixa.name = "FaixaEscola"
+		faixa.set_meta("ui_fundo_escuro", true)
+		UiTema.rotulo(faixa, str(_dados.school_title).to_upper(), UiTema.INK, 6.0, 2.0)
 	divisor(BORDA_E, 57, BORDA_D - BORDA_E)
 	fundo_cor(Rect2(434, 62, 1, 282), UiTema.G3)
 	if _paginas() > 1:
@@ -139,11 +151,39 @@ func _grade() -> void:
 		var vazio := UiTema.rotulo_centrado(area_vazia, Rect2(Vector2.ZERO, area_vazia.size), UiTema.txt("mural_empty", "AINDA NINGUÉM PASSOU O POSTO"), UiTema.G2)
 		vazio.name = "MuralVazio"
 		return
+	var deslocar := _extra()
 	for k in por_pagina:
-		var i := _pagina * por_pagina + k
+		var i := _pagina * por_pagina + k - deslocar
+		if _pagina == 0 and k == 0 and deslocar == 1:
+			_cartao_foto(GRADE_X, TOPO_GRADE)
+			continue
 		if i >= itens.size():
 			break
 		_cartao(itens[i], GRADE_X + float(k % colunas) * CELULA_W, TOPO_GRADE + float(k / colunas) * PASSO_FILEIRA, i == 0)
+
+
+## 11b: a foto da vitória (moldura 40x28 centrada na célula) e, embaixo, o nome e as vitórias.
+func _cartao_foto(x: float, y: float) -> void:
+	var f: Dictionary = _dados.final_photo
+	var card := Control.new()
+	card.name = "FotoFinal"
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.position = Vector2(x, y)
+	card.size = Vector2(CELULA_W, 72.0)
+	_conteudo.add_child(card)
+	var tex := FotoFinal.textura(f, false, true)
+	if tex != null:
+		var fx := floorf((CELULA_W - tex.get_size().x) / 2.0)
+		var r := TextureRect.new()
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		r.texture = tex
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		r.position = Vector2(fx, 8)
+		r.size = tex.get_size()
+		UiTema.ignorar(r, "a foto é uma peça pronta (moldura com fundo e bustos), posta no meio da célula")
+		card.add_child(r)
+	UiTema.rotulo_centro(card, str(f.get("name", "")).to_upper(), UiTema.CREAM, CELULA_W / 2.0, 44.0)
+	UiTema.rotulo_centro(card, UiTema.txt("mural_final_photo", "A FOTO FINAL"), UiTema.G2, CELULA_W / 2.0, 53.0)
 
 
 func _cartao(e: Dictionary, x: float, y: float, primeiro: bool) -> void:
@@ -174,6 +214,10 @@ func _cartao(e: Dictionary, x: float, y: float, primeiro: bool) -> void:
 		var selo := UiTema.textura_rect(card, "ui_mural_seal", fx + 48.0, 2.0 if bool(e.get("teaches", false)) else 48.0)
 		selo.name = "Selo"
 		UiTema.ignorar(selo, "o selo sai da moldura de propósito, no canto à direita do retrato (embaixo; em cima se o retrato leva a faixa ENSINA)")
+	if bool(e.get("beat_john", false)):  # 11b: o selo VENCEU O JOHN no retrato de quem venceu
+		var sj := UiTema.textura_rect(card, "ui_mural_seal_john", fx - 6.0, 48.0)
+		sj.name = "SeloJohn"
+		UiTema.ignorar(sj, "o selo do John sai da moldura de propósito, no canto à esquerda do retrato")
 	for i in linhas.size():
 		var l: Dictionary = linhas[i]
 		var yy := TEXTO_Y + LINHA_H * float(i)
