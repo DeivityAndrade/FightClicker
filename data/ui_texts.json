@@ -1791,5 +1791,30 @@
 	"doj_ring_name": "Roda fechada",
 	"doj_ring_description": "A roda fecha certinha, mesmo longe de casa.",
 	"doj_day_name": "Página seguinte",
-	"doj_day_description": "Mais um dia na folha antes de lutar."
+	"doj_day_description": "Mais um dia na folha antes de lutar.",
+	"final_button": "ÚLTIMA LUTA",
+	"final_title_hidden": "QUEM TREINA AQUI",
+	"final_preview_line_hidden": "A LASCA NO POSTE É RECENTE.",
+	"final_name": "John Bullet",
+	"final_preview_line": "DOIS TOQUES: LÁ VEM O GANCHO.",
+	"fim_chegaram": "então vocês chegaram.",
+	"fim_ver": "quero ver o que\naprenderam.",
+	"fight_john_taps": "TOC, TOC.",
+	"final_defeat_1": "de novo.",
+	"final_defeat_2": "a guarda caiu.",
+	"final_defeat_3": "ainda não vi tudo.",
+	"final_short_ko": "FALTOU {n}% DA VIDA DELE",
+	"final_short_points": "NO SINO, ELE ESTAVA {n}% À FRENTE",
+	"reason_adv_john_heavy": "O GANCHO DEPOIS DOS DOIS TOQUES DECIDIU",
+	"reason_adv_john_points": "ELE AGUENTOU OS 3 ROUNDS",
+	"reason_adv_john_jabs": "OS GOLPES CURTOS DELE SOMARAM",
+	"final_prize_title": "ÚLTIMA LUTA VENCIDA",
+	"final_prize_line": "SEM PRÊMIO. ELE VIU O QUE APRENDERAM.",
+	"opp_passive_adv_john_name": "DOIS TOQUES",
+	"opp_passive_adv_john_line": "BATE AS LUVAS DUAS VEZES E, 1 SEGUNDO DEPOIS, VEM O GANCHO. NÃO TRAVA JEITO NENHUM",
+	"opp_passive_adv_john_jeito": "TODOS OS JEITOS",
+	"tip_opp_adv_john": [
+		"OS DOIS TOQUES AVISAM O GANCHO. ESQUIVE OU SEGURE A GUARDA",
+		"DEPOIS DO GANCHO ELE ABRE A GUARDA. É A HORA DE BATER"
+	]
 }
