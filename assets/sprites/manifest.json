@@ -7655,6 +7655,89 @@
 				"dojo_compass_ring_4"
 			],
 			"_nota": "Fase 10f1: O COMPASSO nao tem gente: o sprite dojo_compass_* e as rodas no chao (1, 5, 12 e 25 unidades) sao desenhados por ui/cenario_dojo.gd."
+		},
+		"opp_final_john": {
+			"_nota": "Fase 11a: o John Bullet MAIS VELHO da ULTIMA LUTA (adversario `adv_john`, id opp_final_john; quadro 112x104, pivo 56,98, virado a esquerda, scale 1,0 = o mesmo corpo do jogador). `actions` liga o motor as folhas opp_john_old_*: idle = guarda; heavy_wind (aviso, 3 quadros) e heavy_hook (o gancho, quadro 0 = contato) sao as da tela (ui/luta_john.gd); stand_arms_low = a janela aberta depois do gancho (2 quadros de recuperacao) e a pose de quem venceu. Retrato e silhueta de grafite (antes do Reencontro).",
+			"actions": {
+				"block": "opp_john_old_block",
+				"cross_short": "opp_john_old_cross_short",
+				"dodge": "opp_john_old_dodge",
+				"duck_under": "opp_john_old_duck_under",
+				"fall": "opp_john_old_fall",
+				"gesture_short": "opp_john_old_gesture_short",
+				"gesture_slow": "opp_john_old_gesture_slow",
+				"ground_bottom_idle": "opp_john_old_ground_bottom_idle",
+				"ground_hit": "opp_john_old_ground_hit",
+				"ground_punch": "opp_john_old_ground_punch",
+				"guard": "opp_john_old_guard",
+				"guard_smile": "opp_john_old_guard_smile",
+				"heavy": "opp_john_old_heavy",
+				"heavy_hook": "opp_john_old_heavy_hook",
+				"heavy_wind": "opp_john_old_heavy_wind",
+				"held_clinch": "opp_john_old_held_clinch",
+				"hit": "opp_john_old_hit",
+				"hit_clinch": "opp_john_old_hit_clinch",
+				"idle": "opp_john_old_guard",
+				"jab": "opp_john_old_jab",
+				"ko": "opp_john_old_ko_sit",
+				"ko_sit": "opp_john_old_ko_sit",
+				"ko_sit_hold": "opp_john_old_ko_sit_hold",
+				"look_emblem": "opp_john_old_look_emblem",
+				"look_gloves": "opp_john_old_look_gloves",
+				"signature": "opp_john_old_gesture_short",
+				"stand_arms_low": "opp_john_old_stand_arms_low",
+				"tap_out": "opp_john_old_tap_out",
+				"tired": "opp_john_old_tired",
+				"victory": "opp_john_old_stand_arms_low",
+				"walk": "opp_john_old_walk"
+			},
+			"color": "r2",
+			"facing": "esquerda",
+			"name_hint": "John Bullet",
+			"portrait": "portrait_opp_john_old",
+			"portrait_silhouette": "portrait_opp_john_old_silhouette",
+			"portrait_frame": "ui_portrait_frame",
+			"pos": [
+				346,
+				318
+			],
+			"profile": "FORTE",
+			"scale": 1.0
+		},
+		"john_hud": {
+			"_nota": "Fase 11a (ui/luta_john.gd, ui/janela_final.gd): o que a tela da ULTIMA LUTA le. sign = a esteirinha (spot = os pes dele); door = a porta a lapis, 'jammed' (quadro 2) durante a luta; spark_at = onde a faisca dos toques nasce (relativo ao pivo dele: OP.x-16, OP.y-56); glow_at = o brilho do simbolo no peito do discipulo (PL.x+4, PL.y-48). Tempos do aviso (taps_at_s, gesture_s, wind_from_s, antic_from_s) vem do dado `john_screen` do dojo.json; estes sao so o reserva.",
+			"sign": "arena_dojo_sign",
+			"sign_spot": [
+				346,
+				318
+			],
+			"door": "final_door_pencil",
+			"door_pos": [
+				370,
+				150
+			],
+			"door_quadro": 2,
+			"beams": "arena_dojo_beams",
+			"beam": "arena_dojo_beam",
+			"spark": "fx_tap_spark",
+			"spark_at": [
+				-16,
+				-56
+			],
+			"glow": "fx_emblem_glow",
+			"glow_at": [
+				4,
+				-48
+			],
+			"taps_at_s": [
+				0.11,
+				0.33
+			],
+			"gesture_s": 0.44,
+			"wind_from_s": 0.44,
+			"antic_from_s": 0.85,
+			"portrait": "portrait_opp_john_old",
+			"portrait_silhouette": "portrait_opp_john_old_silhouette"
 		}
 	},
 	"palette_swap_glove": {
@@ -259965,6 +260048,2007 @@
 				0,
 				0
 			]
+		},
+		"opp_john_old_block": {
+			"action": "block",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_block.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-70
+					],
+					"hand_front": [
+						-11,
+						-67
+					]
+				},
+				{
+					"hand_back": [
+						-7,
+						-69
+					],
+					"hand_front": [
+						-9,
+						-66
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-70
+					],
+					"hand_front": [
+						-10,
+						-67
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G3 e H2 bloqueado.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_cross_short": {
+			"action": "cross_short",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_cross_short.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-62
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						-30,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-27,
+						-62
+					],
+					"hand_front": [
+						-14,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-30,
+				-62
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G4: direto curto de trás, compacto, sem arco.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_dodge": {
+			"action": "dodge",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_dodge.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-59
+					],
+					"hand_front": [
+						-12,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-56
+					],
+					"hand_front": [
+						-8,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-57
+					],
+					"hand_front": [
+						-9,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						-9,
+						-60
+					],
+					"hand_front": [
+						-13,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G3.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_duck_under": {
+			"action": "duck_under",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_duck_under.png",
+			"fps": 7,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-2.2,
+						-33.9
+					],
+					"hand_front": [
+						-7.5,
+						-32.2
+					]
+				},
+				{
+					"hand_back": [
+						-6.9,
+						-26.5
+					],
+					"hand_front": [
+						-11.6,
+						-23.9
+					]
+				},
+				{
+					"hand_back": [
+						-9.8,
+						-22.8
+					],
+					"hand_front": [
+						-14.1,
+						-19.9
+					]
+				},
+				{
+					"hand_back": [
+						-5.9,
+						-30.3
+					],
+					"hand_front": [
+						-10.9,
+						-28
+					]
+				},
+				{
+					"hand_back": [
+						-1.3,
+						-35.8
+					],
+					"hand_front": [
+						-6.6,
+						-34.3
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R6: passa por baixo da porta emperrada (5 quadros = 0,71 s); a cabeça desce a ~-62 no quadro 2.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_fall": {
+			"action": "fall",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_fall.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"ground_frame": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-16,
+						-46
+					],
+					"hand_front": [
+						-20,
+						-44
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-54
+					],
+					"hand_front": [
+						-18,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						12,
+						-60
+					],
+					"hand_front": [
+						6,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						22,
+						-36
+					],
+					"hand_front": [
+						16,
+						-40
+					]
+				},
+				{
+					"hand_back": [
+						13,
+						-4
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						6,
+						-10
+					],
+					"hand_front": [
+						4,
+						-12
+					]
+				},
+				{
+					"hand_back": [
+						3.1,
+						-12.6
+					],
+					"hand_front": [
+						2.7,
+						-13.6
+					]
+				},
+				{
+					"hand_back": [
+						-2.1,
+						-17.4
+					],
+					"hand_front": [
+						0.3,
+						-16.4
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Derrubado (Por cima), rig comum 7a1.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_gesture_short": {
+			"action": "gesture_short",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_gesture_short.png",
+			"fps": 9,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-19,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. C2 e aviso A1: punho recua, toque, separa, toque (0,44 s).",
+			"pivot": [
+				56,
+				98
+			],
+			"tap_frames": [
+				1,
+				3
+			],
+			"tap_points": [
+				[
+					-16,
+					-56
+				],
+				[
+					-16,
+					-56
+				]
+			]
+		},
+		"opp_john_old_gesture_slow": {
+			"action": "gesture_slow",
+			"bite_frame": 1,
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_gesture_slow.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-70
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-19,
+						-68
+					]
+				},
+				{
+					"hand_back": [
+						-11,
+						-57
+					],
+					"hand_front": [
+						-18,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-20,
+						-65
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-19,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-52
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R4-R5: os 8 do gesto. Quadros 0-4 a 5 fps, 5-7 a 9 fps (toques a 0,22 s): a tela troca o fps no quadro 5.",
+			"pivot": [
+				56,
+				98
+			],
+			"tap_frames": [
+				5,
+				7
+			],
+			"tap_points": [
+				[
+					-16,
+					-56
+				],
+				[
+					-16,
+					-56
+				]
+			]
+		},
+		"opp_john_old_ground_bottom_idle": {
+			"action": "ground_bottom_idle",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_bottom_idle.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-21
+					],
+					"hand_front": [
+						-1,
+						-19
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. No chão, por baixo.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ground_hit": {
+			"action": "ground_hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_hit.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						-9,
+						-24
+					],
+					"hand_front": [
+						-5,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-23
+					],
+					"hand_front": [
+						-4,
+						-21
+					]
+				},
+				{
+					"hand_back": [
+						-7.5,
+						-22.5
+					],
+					"hand_front": [
+						-3.5,
+						-20.5
+					]
+				},
+				{
+					"hand_back": [
+						-6.5,
+						-21.5
+					],
+					"hand_front": [
+						-2.5,
+						-19.5
+					]
+				},
+				{
+					"hand_back": [
+						-5.5,
+						-20.5
+					],
+					"hand_front": [
+						-1.5,
+						-18.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Apanha no chão.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ground_punch": {
+			"action": "ground_punch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ground_punch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 7,
+			"hands": [
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-12.4,
+						-11.9
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-14,
+						-11
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-18
+					],
+					"hand_front": [
+						-14,
+						-34
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-18
+					],
+					"hand_front": [
+						-14,
+						-35
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-19
+					],
+					"hand_front": [
+						-11.4,
+						-31.6
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-20
+					],
+					"hand_front": [
+						-1,
+						-18
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-14,
+				-34
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Soca de baixo, no chão.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_guard": {
+			"action": "guard",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_guard.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				},
+				{
+					"hand_back": [
+						-12,
+						-59
+					],
+					"hand_front": [
+						-16,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. G1, R10: guarda alta, rosto sério, 2 quadros a 2 fps (respira).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_guard_smile": {
+			"action": "guard_smile",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_guard_smile.png",
+			"fps": 1,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-12,
+						-61
+					],
+					"hand_front": [
+						-16,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. R9: a mesma guarda com o sorriso leve (1 quadro).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy": {
+			"action": "heavy",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 5,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-64
+					],
+					"hand_front": [
+						-13,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-60
+					],
+					"hand_front": [
+						-12,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						-33,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-31,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 3,
+			"hit_point": [
+				-33,
+				-65
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Compatibilidade com a ação 'heavy' do motor: heavy_wind + heavy_hook numa folha só.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy_hook": {
+			"action": "heavy_hook",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy_hook.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-33,
+						-65
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				},
+				{
+					"hand_back": [
+						-31,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-57
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 0,
+			"hit_point": [
+				-33,
+				-65
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. H1-H3: 0 CONTATO com o arco curvo creme e a poeira do pé de trás; 1 o corpo segue o giro.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_heavy_wind": {
+			"action": "heavy_wind",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_heavy_wind.png",
+			"fps": 5,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 3,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-63
+					],
+					"hand_front": [
+						-15,
+						-60
+					]
+				},
+				{
+					"hand_back": [
+						5,
+						-64
+					],
+					"hand_front": [
+						-13,
+						-62
+					]
+				},
+				{
+					"hand_back": [
+						19,
+						-60
+					],
+					"hand_front": [
+						-12,
+						-62
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. A3-A4: 0-1 carregando (ombro de trás atrás, peso atrás, queixo baixo), 2 antecipação (segurar até t=1,0).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_held_clinch": {
+			"action": "held_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_held_clinch.png",
+			"fps": 12,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 9,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-58
+					],
+					"hand_front": [
+						-14,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-52
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-49
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-47
+					],
+					"hand_front": [
+						-11,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-47
+					],
+					"hand_front": [
+						-11,
+						-45
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-49
+					],
+					"hand_front": [
+						-15,
+						-47
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-55
+					],
+					"hand_front": [
+						-11,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-4.4,
+						-57.5
+					],
+					"hand_front": [
+						-12.3,
+						-54.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-60.9
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Preso no clinch (rig comum, 7b1).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_hit": {
+			"action": "hit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_hit.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 1,
+			"hands": [
+				{
+					"hand_back": [
+						-4,
+						-61
+					],
+					"hand_front": [
+						-7,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G2: 1 quadro (0,12 s). Durante o aviso, volta para a carga sem sair dele.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_hit_clinch": {
+			"action": "hit_clinch",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_hit_clinch.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 6,
+			"hands": [
+				{
+					"hand_back": [
+						0,
+						-57
+					],
+					"hand_front": [
+						-7,
+						-55
+					]
+				},
+				{
+					"hand_back": [
+						3,
+						-56
+					],
+					"hand_front": [
+						-4,
+						-54
+					]
+				},
+				{
+					"hand_back": [
+						0,
+						-58
+					],
+					"hand_front": [
+						-7,
+						-55.5
+					]
+				},
+				{
+					"hand_back": [
+						-3,
+						-60
+					],
+					"hand_front": [
+						-10,
+						-57
+					]
+				},
+				{
+					"hand_back": [
+						-4,
+						-60.5
+					],
+					"hand_front": [
+						-12,
+						-57.5
+					]
+				},
+				{
+					"hand_back": [
+						-5,
+						-61
+					],
+					"hand_front": [
+						-14,
+						-58
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Clinch (rig comum, 7a1).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_jab": {
+			"action": "jab",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_jab.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-11,
+						-61
+					],
+					"hand_front": [
+						-12,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-15,
+						-61
+					],
+					"hand_front": [
+						-31,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-14,
+						-61
+					],
+					"hand_front": [
+						-25,
+						-61
+					]
+				},
+				{
+					"hand_back": [
+						-13,
+						-61
+					],
+					"hand_front": [
+						-17,
+						-59
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hit_frame": 1,
+			"hit_point": [
+				-31,
+				-61
+			],
+			"hit_point_note": "Ponto do contato relativo ao pivô (já no lado certo). fx_fight_hit/crit aqui.",
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. G4: curto, sem arco.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ko_sit": {
+			"action": "ko_sit",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ko_sit.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-2,
+						-58
+					],
+					"hand_front": [
+						-8,
+						-56
+					]
+				},
+				{
+					"hand_back": [
+						4,
+						-40
+					],
+					"hand_front": [
+						-10,
+						-42
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-14
+					],
+					"hand_front": [
+						-10,
+						-22
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"hold_last": true,
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. K2: cai SENTADO, mão de trás no chão, a da frente no joelho, olhos abertos.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_ko_sit_hold": {
+			"action": "ko_sit_hold",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_ko_sit_hold.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				},
+				{
+					"hand_back": [
+						14,
+						-5
+					],
+					"hand_front": [
+						-9,
+						-17
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. K3: sentado, respira (1 px).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_look_emblem": {
+			"action": "look_emblem",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_look_emblem.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R8: olha o símbolo no peito do discípulo (olho 1 px abaixo).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_look_gloves": {
+			"action": "look_gloves",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_look_gloves.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R8, últimos 0,4 s: olha as luvas (olhar 2 px abaixo).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_stand_arms_low": {
+			"action": "stand_arms_low",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_stand_arms_low.png",
+			"fps": 2,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 2,
+			"hands": [
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-36.7
+					],
+					"hand_front": [
+						-5.8,
+						-35.4
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R3, R7, X2, TEMPO!: braços baixos, respira (ombros 1 px).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_tap_out": {
+			"action": "tap_out",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_tap_out.png",
+			"fps": 10,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 8,
+			"hands": [
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						6,
+						-20
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						8,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						8,
+						-18
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				},
+				{
+					"hand_back": [
+						-8,
+						-15
+					],
+					"hand_front": [
+						10,
+						-5
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": false,
+			"note": "Fase 11a, John Bullet mais velho. Bate (finalização).",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_tired": {
+			"action": "tired",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_tired.png",
+			"fps": 6,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-48
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-48
+					],
+					"hand_front": [
+						-15,
+						-50
+					]
+				},
+				{
+					"hand_back": [
+						-10,
+						-50
+					],
+					"hand_front": [
+						-15,
+						-52
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. Cansado (fim do 3º round), se o motor pedir.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"opp_john_old_walk": {
+			"action": "walk",
+			"facing": "esquerda",
+			"file": "res://assets/sprites/opponents/opp_john_old/opp_john_old_walk.png",
+			"fps": 6,
+			"frame_size": [
+				112,
+				104
+			],
+			"frames": 4,
+			"hands": [
+				{
+					"hand_back": [
+						-4.3,
+						-35.7
+					],
+					"hand_front": [
+						-5.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-2.3,
+						-36.7
+					],
+					"hand_front": [
+						-7.7,
+						-35.3
+					]
+				},
+				{
+					"hand_back": [
+						-0.3,
+						-35.7
+					],
+					"hand_front": [
+						-9.7,
+						-34.3
+					]
+				},
+				{
+					"hand_back": [
+						-2.3,
+						-36.7
+					],
+					"hand_front": [
+						-7.7,
+						-35.3
+					]
+				}
+			],
+			"head_anchor": [
+				-5,
+				-79
+			],
+			"loop": true,
+			"note": "Fase 11a, John Bullet mais velho. R6: anda até a luz a 48 px/s (8 px por quadro a 6 fps), braços baixos.",
+			"pivot": [
+				56,
+				98
+			]
+		},
+		"portrait_opp_john_old": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_john_old.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"portrait_opp_john_old_silhouette": {
+			"facing": "direita",
+			"file": "res://assets/sprites/opponents/portrait_opp_john_old_silhouette.png",
+			"fps": 0,
+			"frame_size": [
+				32,
+				32
+			],
+			"frames": 1,
+			"note": "Prévia antes do marco (P2): silhueta de GRAFITE (cinza com hachura de lápis), nunca preta.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"arena_dojo_bg": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_bg.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"layer": "fundo",
+			"note": "O dojo visto de perto (arena da ULTIMA LUTA): parede de madeira de pe na pagina em branco, assoalho, papel a direita. Parado (J6). A lampada (320,62), o fio, o batente da porta e a sombra da esteirinha ja estao nele. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": -100
+		},
+		"arena_dojo_sign": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_sign.png",
+			"fps": 0,
+			"frame_size": [
+				94,
+				88
+			],
+			"frames": 1,
+			"layer": "frente_do_fundo",
+			"note": "A esteirinha do dojo (o sinal) sob os pes do John: pivo (46,74) = os dois pes marcados em (346,318). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				46,
+				74
+			],
+			"spot": [
+				346,
+				318
+			],
+			"z": -30
+		},
+		"final_door_pencil": {
+			"anim": {
+				"closed": [
+					0
+				],
+				"third": [
+					1
+				],
+				"jammed": [
+					2
+				],
+				"jolt": [
+					3,
+					2
+				]
+			},
+			"file": "res://assets/sprites/dojo/arena/final_door_pencil.png",
+			"fps": 8,
+			"frame_size": [
+				112,
+				150
+			],
+			"frames": 4,
+			"layer": "frente_do_fundo",
+			"loop": false,
+			"note": "A porta de enrolar a grafite sobre o papel. 0 fechada, 1 a 1/3, 2 emperrada (borda em y 194), 3 tranco de 1 px (volta ao 2). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				370,
+				150
+			],
+			"z": -40
+		},
+		"arena_dojo_beams": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_beams.png",
+			"fps": 0,
+			"frame_size": [
+				640,
+				360
+			],
+			"frames": 1,
+			"layer": "frente",
+			"note": "Os 3 feixes brancos do R1 (so os pixels do feixe), por cima de tudo. Aparecem so na cena do Reencontro. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				0,
+				0
+			],
+			"pos": [
+				0,
+				0
+			],
+			"z": 600
+		},
+		"arena_dojo_beam": {
+			"file": "res://assets/sprites/dojo/arena/arena_dojo_beam.png",
+			"fps": 0,
+			"frame_size": [
+				80,
+				290
+			],
+			"frames": 1,
+			"note": "1 feixe solto (pivo no topo) para varrer a porta no R1. Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				40,
+				0
+			]
+		},
+		"fx_tap_spark": {
+			"file": "res://assets/sprites/dojo/arena/fx_tap_spark.png",
+			"fps": 12,
+			"frame_size": [
+				7,
+				7
+			],
+			"frames": 2,
+			"loop": false,
+			"note": "A faisca creme dos dois toques de luvas (quadro 0 grande, 1 pequena). Vai em (OP.x-16, OP.y-56). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				3,
+				3
+			]
+		},
+		"fx_emblem_glow": {
+			"file": "res://assets/sprites/dojo/arena/fx_emblem_glow.png",
+			"fps": 4,
+			"frame_size": [
+				25,
+				25
+			],
+			"frames": 2,
+			"loop": false,
+			"note": "O brilho creme do simbolo da escola no peito do discipulo (R8, 2 quadros). Vai em (PL.x+4, PL.y-48). Fase 11a (tools/art/make_arte_fase11_arena_dojo.gd; registrado por manifest_11a.py).",
+			"pivot": [
+				12,
+				12
+			]
 		}
 	},
 	"fight_layout": {
@@ -260421,6 +262505,17 @@
 				},
 				"victory_crowd_back": "arena_brejo_vitoria_crowd_back",
 				"note": "Fase 10c1: mesmas camadas e posicoes das outras arenas (_bg, _crowd_back, _crowd_front, _ropes_side). A luta e uma foto parada; as luzes so mexem com o relogio parado (entrada e ida embora)."
+			},
+			"arena_dojo": {
+				"lugar": "o dojo (a ULTIMA LUTA: o John mais velho)",
+				"lamp": false,
+				"no_crowd": true,
+				"ground_free_x": [
+					200,
+					440
+				],
+				"sign": "arena_dojo_sign",
+				"door": "final_door_pencil"
 			}
 		}
 	},

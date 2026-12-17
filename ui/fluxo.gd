@@ -57,6 +57,7 @@ func ligar(barra: BarraBaixo) -> void:
 		barra.definir_janela_aberta(true)  # o menu abriu antes da barra ser ligada
 	barra.lutar_pedido.connect(abrir_previa)
 	barra.aposentar_pedido.connect(abrir_aposentar)
+	barra.final_pedido.connect(abrir_previa_final)
 
 
 func ocupado() -> bool:
@@ -387,6 +388,48 @@ func abrir_previa(do_dia: bool = false) -> void:
 	j.passar_pedido.connect(abrir_aposentar_do_dia)
 
 
+# --- Última luta (11a) ---
+
+## ÚLTIMA LUTA no dojo: a prévia do John (silhueta antes do Reencontro). LUTAR grava o marco, salva e abre a arena do dojo.
+func abrir_previa_final() -> void:
+	if ocupado() or not GameState.pode_aposentar() or not GameState.final_disponivel():
+		return
+	var dados := GameState.final_previa()
+	if dados.is_empty():
+		return
+	var j := JanelaPreviaFinal.new()
+	_abrir(j)
+	_tatica_antes = str(dados.tactic)
+	j.abrir_com(dados, false)
+	j.voltar_pedido.connect(_voltar_da_previa)
+	j.lutar_pedido.connect(_lutar_final.bind(j))
+
+
+func _lutar_final(j: JanelaPreviaFinal) -> void:
+	var info := GameState.final_lutar(j.tatica_escolhida())
+	if info.is_empty():
+		return
+	_fechar()
+	tela.iniciar(info)
+	if _barra != null:
+		_barra.definir_janela_aberta(true)
+	janela_mudou.emit(true)
+
+
+func _abrir_final(info: Dictionary, venceu: bool) -> void:
+	var j := JanelaFinal.new()
+	_abrir(j)
+	j.abrir_com(info, venceu)
+	j.voltar_pedido.connect(_fechar_final)
+
+
+func _fechar_final() -> void:
+	if not (janela is JanelaFinal):
+		return
+	_fechar_tudo()
+	GameState.final_voltar()
+
+
 # --- Dia da luta (Fase 5.3) ---
 
 ## O relógio travou na data: a prévia do dia abre sozinha (sem X, sem Esc, só LUTAR e PASSAR O POSTO). A janela do jogo sem foco
@@ -449,6 +492,9 @@ func _ao_luta_iniciada(info: Dictionary) -> void:
 
 
 func _ao_terminar_luta(resumo: Dictionary) -> void:
+	if bool(resumo.get("final", false)):
+		_abrir_final(resumo.get("info", {}), bool(resumo.get("win", false)))  # 11a: a última luta não passa pela vitória/fim de carreira
+		return
 	if str(resumo.get("night", "")) in ["alley", "ringue", "world"]:
 		_abrir_premio_briga(resumo.get("prize", {}))  # noite de briga: vitória ou derrota, a janela do prêmio da noite
 		return

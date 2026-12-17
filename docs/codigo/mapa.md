@@ -426,3 +426,6 @@ Design: `docs/fases/fase11a-design.md`; casos exatos: `tests/data/fase11a_casos.
 - **Motivo**: `luta.gd nota_adversario` -> `_nota_john` (id `adv_john_heavy|points|jabs`). **Faltou**: `faltou_final(res)`.
 - **Save**: continua v13; `permanent.final_john {won, lost, first_win_campaign}` e o marco `cena_reencontro_final`, opcionais (validação em `ultima_luta.validar_permanente`).
 - **Player de cena** (`scripts/cena_player.gd`): passos `frame`, `name_card`, `light` (eventos para a tela + `mundo().janela|cartao|luzes`), `start_fight` (sinal `luta_comecou`, `mundo().luta`); `mundo().vista` = `stage.view`. Pular uma cena com `start_fight` também começa a luta.
+
+## Fase 11a (telas, UI/UX)
+- `ui/luta_john.gd` (LutaJohn, mesma interface do urso): aviso dos dois toques, gancho, janela aberta e o Reencontro (CenaPlayer; `_pre == "john"` segura o relogio). `ui/janela_previa_final.gd`, `ui/janela_final.gd` (derrota/vitoria), `BarraBaixo._final` (ULTIMA LUTA), `Fluxo.abrir_previa_final`. Estados: `tools/ui/audit/estados_11a.gd` (f11a_). Manifest: `tools/art/manifest_11a.py`.

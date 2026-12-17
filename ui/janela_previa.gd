@@ -43,6 +43,11 @@ func abrir_com(dados: Dictionary, do_dia: bool = false) -> void:
 	animar_entrada()
 
 
+## 11a: a tática marcada agora (a prévia da última luta lê ao apertar LUTAR).
+func tatica_escolhida() -> String:
+	return _tatica
+
+
 func _montar() -> void:
 	var opp: Dictionary = _dados.opponent
 	var ids: Dictionary = UiTema.manifest().get("by_data_id", {})

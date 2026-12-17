@@ -6,6 +6,7 @@ extends Control
 
 signal lutar_pedido
 signal aposentar_pedido
+signal final_pedido  # 11a: ÚLTIMA LUTA (a prévia da luta final com o John)
 signal compra_pedida(aparelho: String)  # clique no botão de foco trancado: a garagem abre o painel no cartão do aparelho
 
 const ALTURA := 30.0
@@ -40,6 +41,10 @@ var _posto: Button  # 10f2: no dojo o LUTAR! vira este botão grande (PASSAR O P
 var _posto_texto: Label
 var _no_dojo := false
 var _posto_destaque := false
+var _final: Button  # 11a: no dojo com a última luta aberta o botão grande é este (destaque PARADO); o ícone do posto fica ao lado
+var _final_texto: Label
+var _modo_final := false
+var _posto_pequeno_destaque := false  # 11a: o ícone do posto respira quando passou do tempo (acao_principal.secondary.highlight)
 var _dica_ativa := false
 var _janela_aberta := false
 var _t := 0.0
@@ -88,6 +93,7 @@ func _ready() -> void:
 	_montar_lutar()
 	_montar_aposentar()
 	_montar_posto_grande()
+	_montar_final()
 
 	GameState.clicou.connect(func(_g: float, _c: bool, _a: String, _b: String, _t2: String) -> void: _dica_ativa = false)
 	GameState.salvo.connect(_ao_salvo)
@@ -218,6 +224,16 @@ func _montar_aposentar() -> void:
 	_aposentar.mouse_exited.connect(func() -> void: Dica.limpar())
 
 
+## 11a: ÚLTIMA LUTA, o botão grande do dojo quando o John espera (mesmo lugar e tamanho do LUTAR!, destaque parado: não respira).
+func _montar_final() -> void:
+	_final = UiTema.botao_estilizado(self, LUTAR, "c_lutar")
+	var texto := UiTema.txt("final_button", "ÚLTIMA LUTA")
+	var esc := 2 if UiTema.largura(texto) * 2.0 <= LUTAR.size.x - 8.0 else 1
+	_final_texto = UiTema.botao_conteudo(_final, texto, UiTema.R0, esc)
+	_final.pressed.connect(func() -> void: final_pedido.emit())
+	_final.visible = false
+
+
 ## 10f2: PASSAR O POSTO grande, o lugar do LUTAR! no dojo (lá não há luta). Abre a mesma confirmação do ícone: nunca passa num clique só.
 ## Calmo (estilo neutro) antes dos 10 min; em destaque (o "pronto" do LUTAR!, respirando) depois. A regra vem de GameState.acao_principal().
 func _montar_posto_grande() -> void:
@@ -233,10 +249,25 @@ func _montar_posto_grande() -> void:
 func _atualizar_acao_principal() -> void:
 	var acao: Dictionary = GameState.acao_principal()
 	_no_dojo = str(acao.get("mode", "fight")) == "retire"
+	_modo_final = str(acao.get("mode", "fight")) == "final"
+	var sec: Dictionary = acao.get("secondary", {}) if acao.get("secondary", {}) is Dictionary else {}
+	_posto_pequeno_destaque = _modo_final and bool(sec.get("highlight", false))
 	var destaque := _no_dojo and bool(acao.get("highlight", false))
-	_lutar.visible = not _no_dojo
+	_lutar.visible = not _no_dojo and not _modo_final
+	_final.visible = _modo_final
 	_posto.visible = _no_dojo
-	_aposentar.visible = not _no_dojo and not _so_sala  # uma ação, um botão
+	_aposentar.visible = not _no_dojo and not _so_sala  # uma ação, um botão (na última luta: o ícone pequeno ao lado do ÚLTIMA LUTA)
+	if _modo_final:
+		var pode_f := GameState.pode_aposentar() and not _janela_aberta
+		_final.disabled = not pode_f
+		_final_texto.add_theme_color_override("font_color", UiTema.R0 if pode_f else UiTema.D2)
+		if pode_f:
+			_final_texto.add_theme_color_override("font_shadow_color", UiTema.INK)
+		else:
+			_final_texto.remove_theme_color_override("font_shadow_color")
+			_final.modulate = Color.WHITE
+	if not _posto_pequeno_destaque and not _dica_aposentar:
+		_aposentar.modulate = Color.WHITE
 	if not _no_dojo:
 		return
 	var pode := GameState.pode_aposentar() and not _janela_aberta
@@ -428,7 +459,9 @@ func _process(delta: float) -> void:
 		_atualizar_acao_principal()
 	if _no_dojo and _posto_destaque and not _posto.disabled:
 		_posto.modulate = Color.WHITE.lerp(Color(1.1, 1.06, 1.06), 0.5 + 0.5 * sin(_t * 3.0))  # respira como o LUTAR!
-	if _dica_aposentar and not _aposentar.disabled and not _no_dojo:
+	if _posto_pequeno_destaque and not _aposentar.disabled:
+		_aposentar.modulate = Color.WHITE.lerp(Color(1.3, 1.15, 1.45), 0.5 + 0.5 * sin(_t * 4.0))  # 11a: depois do tempo, o posto pequeno respira
+	elif _dica_aposentar and not _aposentar.disabled and not _no_dojo:
 		_aposentar.modulate = Color.WHITE.lerp(Color(1.3, 1.15, 1.45), 0.5 + 0.5 * sin(_t * 4.0))  # respira em roxo
 	if _dica_ativa:
 		_dica.text = str(ap.get("first_hint", "")).to_upper()
