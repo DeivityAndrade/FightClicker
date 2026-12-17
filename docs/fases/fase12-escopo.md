@@ -176,3 +176,6 @@ lá, desenhadas para PvP.
 - Decisões mais importantes: **D3** (só o recorde paga Legado, para não matar o "passar o posto"), **D5** (nó repetível para o Legado que
   sobra) e **D9** (torre só com prêmio cosmético).
 - Multiplayer, movimento, profundidade e gráfico ficam fora (multiplayer depois do single player; o resto é a 13). Não tenho terminal: o Produtor commita este arquivo.
+
+## Aprovação do dono (2026-12-17)
+O dono aprovou D1–D9 como recomendado. Os nomes (PÁGINA SEGUINTE, TORRE DE CARTAZES, VITRINE) ficam com o Roteirista.
