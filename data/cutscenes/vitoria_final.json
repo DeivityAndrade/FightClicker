@@ -1,0 +1,251 @@
+{
+  "_nota": "Fase 11b. Cena 'Vitória final' (bloco V, 19,4 s): arena do dojo, corte pela lâmpada para a parede da memória da garagem, a página em branco. Storyboard: docs/fases/fase11b-storyboard.md §2 (V1-V8); design: docs/fases/fase11b-design.md §2.1 (marco no 1º quadro, foto gravada pela luta). Toca 1 vez por save: o jogo grava o marco cena_vitoria_final no 1º quadro (GameState.marcar_vitoria_final) e a foto (permanent.final_john.photo) no salvar() da luta; por isso grants fica vazio. Sem versions de propósito: o marco é gravado antes/no 1º quadro e a versão curta seria escolhida por engano. Encadeia: next_scene creditos (pular leva aos créditos). Cada quadro é um parallel com um wait do tamanho do quadro. Chaves com _ são comentário; _t = tempo previsto (s).",
+  "id": "vitoria_final",
+  "version": 1,
+  "milestone": "cena_vitoria_final",
+  "once": true,
+  "blocking": true,
+  "register": "espetaculo",
+  "max_seconds": 20,
+  "skip": {"_nota": "Clique, ESPAÇO ou ESC a partir de 0,3 s: vai ao começo dos créditos (next_scene). Marco e foto já estavam gravados.", "from_seconds": 0.3},
+  "trigger": {
+    "_nota": "1ª vitória da escola sobre o John (final.first_win / victory_scene), sem o marco. A tela de luta chama no lugar da janela de prêmio; pendente ao carregar: GameState.vitoria_final_pendente().",
+    "event": "fight_won",
+    "requires": {"opponent": "opp_final_john", "milestone_missing": ["cena_vitoria_final"]}
+  },
+  "grants": [],
+  "stage": {
+    "view": "fight",
+    "location": "arena_dojo",
+    "bg": "arena_dojo_bg",
+    "window": [0, 0, 640, 360],
+    "hide": [],
+    "props": {
+      "lamp": {"_nota": "A lâmpada da arena (a mesma da garagem), canto (306,62), centro (320,86).", "sprite": "lamp", "pos": [306, 62], "layer": "wall"},
+      "door": {"_nota": "Porta de lápis já emperrada (como ficou no Reencontro).", "sprite": "final_door_pencil", "pos": [370, 150], "layer": "sorted", "sort_y": 257, "anim": "jammed"},
+      "sign": {"_nota": "A esteirinha; os pés marcados em (346,318).", "sprite": "arena_dojo_sign", "pos": [300, 244], "layer": "floor"},
+      "hand": {
+        "_nota": "V7: mão e manga do Osmar com a foto nova (hand_pin_photo, 3 quadros: 0 entra, 1 prende, 2 sai). Vive na parede da garagem (depois do stage_cut). Posição provisória junto do garage_final_photo_spot (194,76): [ART] confere com a arte.",
+        "sprite": "hand_pin_photo",
+        "pos": [200, 84],
+        "layer": "wall",
+        "visible": false,
+        "frame": 0
+      }
+    }
+  },
+  "actors": {
+    "player": {
+      "_nota": "O discípulo que venceu, no ponto do jogador. Desenhado POR CIMA do John nas poses de mão dada (folhas da 11b).",
+      "character": "current_player",
+      "pos": [296, 318],
+      "facing": "right",
+      "anim": "guard_down"
+    },
+    "first": {
+      "_nota": "John Bullet mais velho, sentado na esteirinha (caso K.O., o base). Folhas opp_john_old_* (tools/art/fase11b_poses_sprites.json).",
+      "character": "first_fighter_old",
+      "pos": [346, 318],
+      "facing": "left",
+      "anim": "ko_sit_hold"
+    }
+  },
+  "lines": {"fim_ensinei": {"speaker": "first", "voice": "first_old", "text_key": "fim_ensinei"}, "fim_ensinou": {"speaker": "player", "voice": "disciple", "text_key": "fim_ensinou"}},
+  "steps": [
+    {
+      "_q": "V1 O fôlego (0,0-2,0) A imagem fecha na janela 1x (0,4 s) e o HUD sai. O John, sentado sob a lâmpada, recupera o fôlego; o discípulo baixa a guarda. Ninguém comemora. VARIANTE finalização (pendente: condição if final_kind): começar com pose first ground_to_sit (3 q, 0,6 s) e depois ko_sit_hold.",
+      "_t": 0.0,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 2.0},
+        {"type": "ui", "hide": ["hud"]},
+        {"type": "frame", "window": [128, 52, 384, 272], "seconds": 0.4},
+        {"type": "sound", "id": "lamp_hum", "loop": true, "volume": 0.5},
+        {"type": "pose", "actor": "first", "anim": "ko_sit_hold", "loop": true, "facing": "left", "wait": false},
+        {"_nota": "fight_player_guard_down_disc (1 quadro).", "type": "pose", "actor": "player", "anim": "guard_down", "wait": false},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "sound", "id": "breath_old", "volume": 0.5},
+            {"type": "wait", "seconds": 0.9},
+            {"type": "sound", "id": "breath_old", "volume": 0.45}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V2 A mão (2,0-3,6) O discípulo dá um passo curto (296 -> 304) e estende a mão aberta para baixo. Depois, parados: o John olha a mão (ko_sit_look, olho 1 px abaixo). VARIANTE pontos (pendente: if final_kind): o John está de pé (stand_arms_low) e a mão vai na altura do peito: offer_hand frames [2,2].",
+      "_t": 2.0,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 1.6},
+        {
+          "_nota": "fight_player_offer_hand_disc: quadros 0 (braço desce, peso à frente) e 1 (mão no ponto do John sentado), 5 fps. O passo é o próprio quadro 0.",
+          "type": "move",
+          "actor": "player",
+          "to": [304, 318],
+          "seconds": 0.2,
+          "anim": "offer_hand",
+          "facing": "right"
+        },
+        {"type": "pose", "actor": "player", "anim": "offer_hand", "frames": [0, 1], "wait": false},
+        {"type": "sound", "id": "step_1", "volume": 0.5},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "sound", "id": "glove_leather", "volume": 0.4}
+          ]
+        },
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.4},
+            {"_nota": "0,8 s (ou mais) parados: o nó na garganta.", "type": "pose", "actor": "first", "anim": "ko_sit_look", "loop": true, "wait": false}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V3 Ele aceita (3,6-5,4) Ele ergue a mão e pega a do discípulo (sit_reach, 0,3 s); o discípulo puxa e o John levanta nas marcas (rise_pulled + pull_up, 4 quadros cada, juntos, 0,7 s); os dois ficam de mãos dadas. VARIANTE pontos: sem levantar; os dois direto em handclasp (John frames [3,3] -> [0,0]), 1 balanço.",
+      "_t": 3.6,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 1.8},
+        {"type": "pose", "actor": "first", "anim": "sit_reach", "wait": false},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "pose", "actor": "first", "anim": "rise_pulled", "wait": false},
+            {"type": "pose", "actor": "player", "anim": "pull_up", "wait": false},
+            {"type": "sound", "id": "glove_rub", "volume": 0.5},
+            {"type": "wait", "seconds": 0.55},
+            {"type": "sound", "id": "step_2", "volume": 0.6},
+            {"type": "wait", "seconds": 0.15},
+            {"_nota": "Os dois em mão dada (John quadro 0 neutro; discípulo quadro 0 neutro).", "type": "pose", "actor": "first", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "pose", "actor": "player", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"type": "wait", "seconds": 0.3},
+            {"type": "sound", "id": "breath_old", "volume": 0.4}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V4 'essa eu não te ensinei.' (5,4-8,6) Com a mão presa, ele olha o discípulo e sorri de leve.",
+      "_t": 5.4,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 3.2},
+        {"_nota": "opp_john_old_handclasp quadro 1 = smile.", "type": "pose", "actor": "first", "anim": "handclasp", "frames": [1, 1], "wait": false},
+        {"type": "say", "line": "fim_ensinei", "mode": "scene", "cut_after": 3.2}
+      ]
+    },
+    {
+      "_q": "V5 'você ensinou quem me ensinou.' (8,6-11,8) O discípulo responde (fala pela 1ª vez na história final). No fim da linha o John baixa os olhos e acena uma vez (quadro nod). 0,4 s de silêncio.",
+      "_t": 8.6,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 3.2},
+        {"_nota": "fight_player_handclasp_disc quadro 1 = fala (a tela pode alternar 0/1 com os blips).", "type": "pose", "actor": "player", "anim": "handclasp", "frames": [1, 1], "wait": false},
+        {"type": "pose", "actor": "first", "anim": "handclasp", "frames": [0, 0], "wait": false},
+        {"type": "say", "line": "fim_ensinou", "mode": "scene", "cut_after": 2.8},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 2.4},
+            {"type": "pose", "actor": "player", "anim": "handclasp", "frames": [0, 0], "wait": false},
+            {"_nota": "quadro 2 = nod (olhos baixos, cabeça 1 px).", "type": "pose", "actor": "first", "anim": "handclasp", "frames": [2, 2], "wait": false}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V6 A lâmpada (11,8-13,0) Corte seco 2x na lâmpada. Em 12,6 s corte seco para a lâmpada da garagem: mesmo sprite, mesmo lugar no quadro (a lâmpada fica em (96,56) do recorte nos dois lados); só o fundo muda. lamp_hum sem parar.",
+      "_t": 11.8,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 1.2},
+        {"_nota": "Arena: lâmpada com centro (320,86) -> recorte [224,30,192,136].", "type": "camera", "scale": 2, "rect": [224, 30, 192, 136]},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.8},
+            {
+              "_nota": "Garagem: lâmpada do manifest em (300,32), pivô (14,0) -> centro (300,56) -> recorte [204,0,192,136]. A sala da garagem como está no save (parede da memória com a foto da equipe).",
+              "type": "stage_cut",
+              "view": "room",
+              "location": "garage",
+              "camera": {"scale": 2, "rect": [204, 0, 192, 136]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V7 A foto (13,0-16,4) Corte seco 2x na parede da memória (x 176..256, y 38..87) com a lâmpada à direita. Uma mão entra com a foto nova e a prende ao lado da foto da equipe; a mão sai; 1,7 s parado: o John jovem e o John velho lado a lado. A foto fica reta.",
+      "_t": 13.0,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 3.4},
+        {"_nota": "Recorte [168,32,192,136] (storyboard pedia (172,48); subi para pegar o topo da parede da memória, y 38, e o recorte do jornal).", "type": "camera", "scale": 2, "rect": [168, 32, 192, 136]},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.3},
+            {"type": "prop", "id": "hand", "visible": true, "frame": 0},
+            {"type": "wait", "seconds": 0.4},
+            {"type": "prop", "id": "hand", "frame": 1},
+            {
+              "_nota": "A foto aparece na parede neste instante (o dado dela já está no save desde a luta).",
+              "type": "photo",
+              "id": "final_photo",
+              "wall": "garage",
+              "slot": "garage_final_photo_spot",
+              "subjects": ["current_player", "first_fighter_old"]
+            },
+            {"type": "sound", "id": "nail_knock", "volume": 0.7},
+            {"type": "wait", "seconds": 0.6},
+            {"type": "prop", "id": "hand", "frame": 2},
+            {"type": "wait", "seconds": 0.4},
+            {"type": "prop", "id": "hand", "visible": false}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "V8 A escola continua (16,4-19,4) A parede vira papel: o branco come a cor a partir das bordas (0,8 s); ficam as fotos a lápis num fio de lápis; só a foto nova segue na luz amarela. Ao longe alguém treina: saco e madeira alternando a cada 0,7 s (seguem nos créditos).",
+      "_t": 16.4,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 3.0},
+        {"type": "paper_wipe", "dir": "in", "seconds": 0.8},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.6},
+            {"type": "sound", "id": "punch_1", "volume": 0.2},
+            {"type": "wait", "seconds": 0.7},
+            {"type": "sound", "id": "post_thud", "volume": 0.16},
+            {"type": "wait", "seconds": 0.7},
+            {"type": "sound", "id": "punch_1", "volume": 0.2},
+            {"type": "wait", "seconds": 0.7},
+            {"type": "sound", "id": "post_thud", "volume": 0.16}
+          ]
+        }
+      ]
+    },
+    {"_q": "Fim (19,4): corte seco para o começo do fio de fotos (créditos).", "_t": 19.4, "type": "next_scene", "scene": "creditos"},
+    {"_nota": "O validador exige; numa cena que encadeia outra o player não devolve o controle ao pular (pedido ao Programador: nem no fim natural).", "_t": 19.4, "type": "return_control"}
+  ],
+  "reactions": [],
+  "end_state": {
+    "_nota": "Estado do fim do V8 (vale ao pular): mãos dadas, página em branco na garagem, mão fora. A cena seguinte (creditos) assume a tela.",
+    "actors": {"player": {"pos": [304, 318], "facing": "right", "anim": "handclasp", "visible": true}, "first": {"pos": [346, 318], "facing": "left", "anim": "handclasp", "visible": true}},
+    "props": {"hand": {"visible": false}},
+    "frame": [128, 52, 384, 272],
+    "ui": "hide_all",
+    "sounds": {"loop": ["lamp_hum"]}
+  }
+}

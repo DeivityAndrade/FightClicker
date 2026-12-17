@@ -164,7 +164,7 @@ func _teste_nome_e_sorteio() -> void:
 func _teste_validador() -> void:
 	var v := CenaValidador.novo()
 	var ids := CenaDados.ids_das_cenas()
-	checar_igual(ids, ["chegada_discipulo", "primeira_academia", "primeira_sucessao", "reencontro_final", "saida_primeiro_mentor"], "o validador lê as 5 cenas (6c1 acrescentou 2, a 11a o reencontro_final) e ignora data/cutscenes/_rascunhos/")
+	checar_igual(ids, ["chegada_discipulo", "creditos", "fim_epilogo", "primeira_academia", "primeira_sucessao", "reencontro_final", "saida_primeiro_mentor", "vitoria_final"], "o validador lê as 8 cenas (6c1 acrescentou 2, a 11a o reencontro_final, a 11b vitoria_final, creditos e fim_epilogo) e ignora data/cutscenes/_rascunhos/")
 	for r in v.validar_tudo():
 		checar_igual(r.erros, [], "cena %s sem erros do validador" % r.id)
 		for p in r.pendencias:
@@ -174,6 +174,9 @@ func _teste_validador() -> void:
 			checar(r.tempo_preso <= 2.5 + 1.0e-6 or not r.tempo_exato, "chegada curta: <= 2,5 s presos (%.2f, exato: %s)" % [r.tempo_preso, str(r.tempo_exato)])
 		elif r.id == "reencontro_final":  # 11a: registro espetáculo (data/cena_player.json): até 60 s, a cena tem 21,6 s
 			checar(r.tempo_preso <= 60.0 + 1.0e-6 or not r.tempo_exato, "reencontro_final (espetáculo): <= 60 s presos (%.2f, exato: %s)" % [r.tempo_preso, str(r.tempo_exato)])
+		elif r.id in ["vitoria_final", "creditos", "fim_epilogo"]:  # 11b: teto de cada cena do fim (max_seconds do dado: 20 / 33 / 3 s)
+			var teto11b: float = {"vitoria_final": 20.0, "creditos": 33.0, "fim_epilogo": 3.0}[r.id]
+			checar(r.tempo_preso <= teto11b + 1.0e-6 or not r.tempo_exato, "%s: <= %.0f s presos (%.2f, exato: %s)" % [r.id, teto11b, r.tempo_preso, str(r.tempo_exato)])
 		else:
 			checar(r.tempo_preso <= 16.0 + 1.0e-6 or not r.tempo_exato, "cena grande: <= 16 s presos (%.2f, exato: %s)" % [r.tempo_preso, str(r.tempo_exato)])
 	# Cena sintética com TODOS os tipos de passo, inclusive os da luta: nenhum "tipo desconhecido".

@@ -1,0 +1,117 @@
+{
+  "_nota": "Fase 11b. Volta ao dojo (bloco E, 2,6 s presos): o papel dos créditos vira o dojo; o discípulo para de socar o saco e faz os dois toques pela 1ª vez (a última imagem da história, gesto-assinatura); o John, na esteirinha, vira a cabeça para o som, sorri e volta ao poste; o controle volta com PASSAR O POSTO em destaque (o jogo força o destaque). Storyboard: docs/fases/fase11b-storyboard.md §5 (E1-E4). Última da corrente: devolve o controle (no fim e ao pular). Chaves com _ são comentário.",
+  "id": "fim_epilogo",
+  "version": 1,
+  "once": false,
+  "blocking": true,
+  "register": "cotidiano",
+  "max_seconds": 3,
+  "skip": {"_nota": "Clique em qualquer ponto (ou ESPAÇO/ESC) a partir de 0,3 s: estado do E4 na hora (o gesto conta como feito; não repete).", "from_seconds": 0.3},
+  "trigger": {
+    "_nota": "Só por next_scene (creditos). Requisitos contraditórios de propósito: escolher_cena() nunca a pega sozinha.",
+    "event": "returned_to_room",
+    "requires": {"milestone_present": ["cena_vitoria_final"], "milestone_missing": ["cena_vitoria_final"]}
+  },
+  "grants": [],
+  "stage": {
+    "view": "room",
+    "location": "dojo",
+    "_nota": "A sala do dojo como sempre, já com a foto nova na parede (o jogo desenha pelo marco). O Osmar fica no ponto dele (a sala desenha o coach).",
+    "window": [0, 0, 640, 360],
+    "hide": ["player"],
+    "props": {}
+  },
+  "actors": {
+    "disciple": {"_nota": "Quem venceu, no ponto do saco (layout dojo.fighter.foco_saco).", "character": "current_player", "pos": [303, 272], "facing": "right", "anim": "punch"},
+    "first": {
+      "_nota": "John velho em vista de sala, pés nas marcas da esteirinha (dojo_sign_spot). Folhas john_old_room_* (fase11b_poses_sprites.json). [PER] confere o lado da folha.",
+      "character": "first_fighter_old",
+      "pos": [116, 247],
+      "facing": "right",
+      "anim": "john_old_room_train"
+    }
+  },
+  "lines": {},
+  "steps": [
+    {
+      "_q": "E1 (0,0-0,8) Sala inteira 1x, UI escondida. O papel dos créditos vira o dojo (o dojo já é papel nas bordas: a cor volta em 0,8 s). O discípulo soca o saco; o John soca o poste. Sons normais de treino; o lamp_hum some (o dojo não tem lâmpada).",
+      "_t": 0.0,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 0.8},
+        {"type": "ui", "hide": "all"},
+        {"type": "camera", "scale": 1},
+        {"type": "paper_wipe", "dir": "out", "seconds": 0.8},
+        {"type": "sound", "id": "lamp_hum", "stop": true, "fade": 0.6},
+        {"type": "pose", "actor": "disciple", "anim": "punch", "loop": true, "wait": false},
+        {"type": "pose", "actor": "first", "anim": "john_old_room_train", "loop": true, "wait": false},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.1},
+            {"type": "sound", "id": "punch_1", "volume": 0.5},
+            {"type": "wait", "seconds": 0.35},
+            {"type": "sound", "id": "post_thud", "volume": 0.45}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "E2 (0,8-1,7) O discípulo para e faz o gesto pela 1ª vez: os dois toques (0,44 s, 9 fps, toques nos quadros 1 e 3 = 0,22 s). O post_thud para: o John para no poste. Arte sem luva: tap_fist no lugar do tap_glove (a tela troca pela folha).",
+      "_t": 0.8,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 0.9},
+        {
+          "_nota": "fighter_gesture_short_disc com as camadas do discípulo (nome da folha direto: o gesto 'gesture_short' é só do John no validador da 6b1).",
+          "type": "pose",
+          "actor": "disciple",
+          "anim": "fighter_gesture_short_disc",
+          "wait": false
+        },
+        {"_nota": "Para no poste (respira) enquanto ouve.", "type": "pose", "actor": "first", "anim": "john_old_room_idle", "loop": true, "wait": false},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.11},
+            {"type": "sound", "id": "tap_glove", "volume": 0.8},
+            {"type": "wait", "seconds": 0.22},
+            {"type": "sound", "id": "tap_glove", "volume": 0.8},
+            {"type": "wait", "seconds": 0.2},
+            {"type": "pose", "actor": "disciple", "anim": "idle", "loop": true, "wait": false}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "E3 (1,7-2,6) O John vira a cabeça para o som, sorri de leve (2 q) e volta a treinar.",
+      "_t": 1.7,
+      "type": "parallel",
+      "steps": [
+        {"type": "wait", "seconds": 0.9},
+        {"type": "pose", "actor": "first", "anim": "john_old_room_look", "frames": [0, 1], "wait": false},
+        {
+          "type": "sequence",
+          "steps": [
+            {"type": "wait", "seconds": 0.7},
+            {"type": "pose", "actor": "first", "anim": "john_old_room_train", "loop": true, "wait": false},
+            {"type": "pose", "actor": "disciple", "anim": "punch", "loop": true, "wait": false}
+          ]
+        }
+      ]
+    },
+    {
+      "_q": "E4 (2,6) O controle volta: a UI entra em 0,3 s; o botão grande é PASSAR O POSTO em destaque (o jogo força). O John e o discípulo voltam à sala (laços normais, post_thud volta).",
+      "_t": 2.6,
+      "type": "return_control"
+    }
+  ],
+  "reactions": [],
+  "end_state": {
+    "_nota": "E4: o discípulo e o John passam para a sala (o John é o ator da esteirinha do jogo: john_na_esteirinha()). Vale no fim e ao pular.",
+    "actors": {"disciple": "hand_to_game", "first": "hand_to_game"},
+    "camera": {"scale": 1},
+    "ui": "show_all",
+    "sounds": {"stop": ["lamp_hum"]}
+  }
+}
