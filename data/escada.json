@@ -1,0 +1,68 @@
+{
+  "_doc": "Fase 12a. ESCADA DE PAPEL no dojo (design docs/fases/fase12a-design.md). So valores; a montagem do andar e por formula (design §3), igual em toda campanha. Textos sao CHAVES do ui_texts.json. Arquivo ausente = jogo da 11b.",
+  "unlock": {"milestone": "cena_vitoria_final", "location": "dojo"},
+  "reference": {
+    "vector": [250000000000000, 110000000000000, 250000000000000],
+    "art_mult": {"boxing": 0.9, "bjj": 1.0, "muay_thai": 1.15}
+  },
+  "curve": {
+    "first_floor_mult": 1.1,
+    "bands": [[1, 1.09], [31, 1.1], [61, 1.11]]
+  },
+  "profiles": {"equilibrado": [1.0, 1.0, 1.0], "forte": [1.25, 0.8, 0.95], "rapido": [0.85, 1.6, 0.85], "duro": [0.95, 0.85, 1.3]},
+  "bodies": [
+    {"id": "opp_strong", "profile": "forte"},
+    {"id": "opp_fast", "profile": "rapido"},
+    {"id": "opp_tank", "profile": "duro"},
+    {"id": "opp_mun_1", "profile": "equilibrado"},
+    {"id": "opp_reg_1", "profile": "forte"},
+    {"id": "opp_reg_3", "profile": "rapido"},
+    {"id": "opp_nac_2", "profile": "duro"},
+    {"id": "opp_mun_3", "profile": "equilibrado"},
+    {"id": "opp_gym_1", "profile": "duro"},
+    {"id": "opp_nac_1", "profile": "rapido"}
+  ],
+  "body_step": 3,
+  "body_block_add": 1,
+  "tints": ["endless_tint_1", "endless_tint_2", "endless_tint_3", "endless_tint_4", "endless_tint_5", "endless_tint_6"],
+  "tint_step": 5,
+  "tint_add": 1,
+  "traits": ["adv_iron_chin", "adv_cold_read", "adv_wide_base", "adv_slippery", "adv_oak_leg", "adv_blindado", "adv_padlock", "adv_spin", "adv_tide"],
+  "trait_block": {"start_mul": 7, "start_add": 3, "steps": [1, 2, 4, 5, 7, 8], "step_mul": 5, "step_add": 2},
+  "names": {
+    "first": ["endless_first_01", "endless_first_02", "endless_first_03", "endless_first_04", "endless_first_05", "endless_first_06", "endless_first_07", "endless_first_08", "endless_first_09", "endless_first_10", "endless_first_11", "endless_first_12", "endless_first_13", "endless_first_14", "endless_first_15", "endless_first_16", "endless_first_17", "endless_first_18", "endless_first_19", "endless_first_20", "endless_first_21", "endless_first_22", "endless_first_23", "endless_first_24", "endless_first_25", "endless_first_26", "endless_first_27", "endless_first_28", "endless_first_29", "endless_first_30"],
+    "nick": ["endless_nick_01", "endless_nick_02", "endless_nick_03", "endless_nick_04", "endless_nick_05", "endless_nick_06", "endless_nick_07", "endless_nick_08", "endless_nick_09", "endless_nick_10", "endless_nick_11", "endless_nick_12", "endless_nick_13", "endless_nick_14", "endless_nick_15", "endless_nick_16", "endless_nick_17", "endless_nick_18", "endless_nick_19", "endless_nick_20", "endless_nick_21", "endless_nick_22", "endless_nick_23", "endless_nick_24", "endless_nick_25", "endless_nick_26", "endless_nick_27", "endless_nick_28", "endless_nick_29", "endless_nick_30"],
+    "first_step": 7,
+    "nick_step": 11,
+    "epithets": ["endless_epithet_1", "endless_epithet_2", "endless_epithet_3"],
+    "epithet_from": 50
+  },
+  "marked": {
+    "every": 10,
+    "cycle": [
+      {"id": "opp_gym_2", "mult": 1.2},
+      {"id": "opp_james", "mult": 1.13},
+      {"id": "opp_nac_champ", "mult": 1.04},
+      {"id": "opp_mun_champ", "mult": 0.91}
+    ],
+    "short_intro": true
+  },
+  "record_legacy": {"per_floor": 400, "per_floor_n": 40, "marked_mult": 3},
+  "fight": {"screen_pause": true, "lose_cost": 0, "preview_samples": 200},
+  "climb_fast": {"enabled": true, "min_chance": 0.9, "up_to": "record"},
+  "record_marks": {"list": [10, 25, 50, 75, 100], "then_every": 50},
+  "repeat_node": {
+    "id": "doj_habit",
+    "name": "doj_habit_name",
+    "desc": "doj_habit_desc",
+    "effect_text": "doj_habit_effect",
+    "region": "dojo",
+    "pos": [36, 0],
+    "neighbors": ["doj_day"],
+    "lock": "final",
+    "effect": {"type": "habit_training", "value": 0.1, "stack": "mult"},
+    "cost_base": 20000,
+    "cost_growth": 1.25,
+    "cost_cap": 60000
+  }
+}
