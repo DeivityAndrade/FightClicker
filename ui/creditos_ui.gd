@@ -239,6 +239,12 @@ static func _cortar(texto: String, largura: float) -> String:
 
 # ---------------------------------------------------------------------------------------------- os textos
 func _montar_textos() -> void:
+	var caixa := Control.new()  # uma só caixa ignorada para todas as faixas de texto (um registro no placar)
+	caixa.name = "Textos"
+	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caixa.size = TELA
+	UiTema.ignorar(caixa, "faixas de texto dos créditos (entram e saem por tempo): cada uma cobre a tela para centrar em x 320", true)
+	add_child(caixa)
 	for ln in _linhas:
 		if not (ln is Dictionary):
 			continue
@@ -246,8 +252,7 @@ func _montar_textos() -> void:
 		no.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		no.size = TELA
 		no.visible = false
-		UiTema.ignorar(no, "faixa de texto dos créditos (entra e sai por tempo): cobre a tela para centrar em x 320", true)
-		add_child(no)
+		caixa.add_child(no)
 		var estilo := str(ln.get("style", "small"))
 		var texto := ""
 		if str(ln.get("from_data", "")) != "":

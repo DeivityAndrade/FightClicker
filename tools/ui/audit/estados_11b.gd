@@ -88,9 +88,7 @@ func _creditos() -> void:
 		await au._esperar(0.4)
 		au._estado = q[0]
 		au._exigir(not passo.is_empty(), q[0], "o passo credits existe em creditos.json")
-		var c = load("res://ui/creditos_ui.gd").new()
-		au._cena.add_child(c)
-		c.z_index = 3000
+		var c = au._cena._cena_ui._creditos  # o mesmo nó das cenas reais (um só registro no placar de ignore)
 		var ev: Dictionary = passo.duplicate(true)
 		ev["dados"] = {"generations": _gens(int(q[1])), "school_text": "A ESCOLA SEGUE.", "title": "FIGHTCLICKER"}
 		c.iniciar(ev)
@@ -99,7 +97,7 @@ func _creditos() -> void:
 			c.ir_para(t)
 			await au._esperar(0.15)
 			await au._ver("%s_t%d" % [q[0], int(t)])
-		c.queue_free()
+		c.limpar()
 
 
 # ---------------------------------------------------------------------------------------------- as cenas
