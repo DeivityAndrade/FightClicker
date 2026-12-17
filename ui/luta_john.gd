@@ -684,7 +684,7 @@ func _cartao_nome(ev: Dictionary) -> void:
 	if str(ev.get("style", "plain")) == "show":
 		t._texto_banner(texto.to_upper(), UiTema.Y2, 2)
 		t.sfx.john("drum")
-		t.get_tree().create_timer(seg).timeout.connect(func() -> void:
+		_depois(seg, func() -> void:
 			if is_instance_valid(t) and t.ativa:
 				t._esconder_banner())
 		return
@@ -696,7 +696,7 @@ func _cartao_nome(ev: Dictionary) -> void:
 	t.add_child(c)
 	UiTema.rotulo_centrado(c, Rect2(float(p[0]) - 80.0, float(p[1]) - 3.0, 160.0, 9.0), texto.to_lower(), UiTema.CREAM, 1, false, "center_h")
 	_cartao = c
-	t.get_tree().create_timer(seg).timeout.connect(func() -> void:
+	_depois(seg, func() -> void:
 		if is_instance_valid(c):
 			c.queue_free())
 
@@ -852,7 +852,7 @@ func _falar(ev: Dictionary) -> void:
 	t._balao.nome_fala = ""
 	if ok:
 		var id := _fala_id
-		t.get_tree().create_timer(maxf(float(ev.get("seconds", 2.0)), 0.5)).timeout.connect(func() -> void:
+		_depois(maxf(float(ev.get("seconds", 2.0)), 0.5), func() -> void:
 			if is_instance_valid(t) and t._balao.ativo() and t._balao.id == id:
 				t._balao.fechar_agora())
 
@@ -900,6 +900,13 @@ func _terminar_cena() -> void:
 		_barras.queue_free()
 	_barras_r.clear()
 	_beams.clear()
+
+
+## Chama `fn` daqui a `seg` segundos preso à tela (o tween morre com ela: nada de lambda com a tela já liberada).
+func _depois(seg: float, fn: Callable) -> void:
+	var tw: Tween = t.create_tween()
+	tw.tween_interval(seg)
+	tw.tween_callback(fn)
 
 
 func tem_vinheta() -> bool:

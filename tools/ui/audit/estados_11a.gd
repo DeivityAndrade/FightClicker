@@ -97,7 +97,20 @@ func _abrir_luta(pular: bool) -> Node:
 	_fluxo().tela.get_script().set("pular_entrada", pular)
 	await au._esperar(0.3)
 	var fl := _fluxo()
-	var info: Dictionary = au.gs.final_lutar("")
+	var info: Dictionary = {}
+	var base: Array = JSON.parse_string(FileAccess.get_file_as_string("res://tests/data/fase11a_casos.json")).fight_points["boxing@1"]
+	for f in [0.7, 0.8, 0.6, 0.9, 1.0]:  # a primeira luta que dura até depois da janela aberta (aviso, gancho E janela): determinístico (semente fixa)
+		for sem in range(1, 15):
+			au.gs.atributos = {"strength": float(base[0]) * f, "agility": float(base[1]) * f, "endurance": float(base[2]) * f}
+			au.gs._recalcular_bonus()
+			au.gs.rng.seed = sem
+			info = au.gs.final_lutar("")
+			if not info.is_empty() and not _evento(info, "open").is_empty() and float(info.result.get("t_end", 0.0)) > float(_evento(info, "open").t) + 0.8 and float(info.result.get("t_end", 0.0)) < 8.0 and float(info.john.events[0].t) < 3.0:
+				break
+			au.gs.final_voltar()
+			info = {}
+		if not info.is_empty():
+			break
 	fl.tela.iniciar(info)
 	await au._esperar(0.2)
 	return fl.tela
