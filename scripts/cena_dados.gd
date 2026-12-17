@@ -318,7 +318,7 @@ func compilar(cena: Dictionary, ctx: Dictionary = {}) -> Dictionary:
 	for id in cena.get("lines", {}):
 		var l: Dictionary = cena.lines[id]
 		falas[id] = {"speaker": str(l.get("speaker", "")), "text": texto_da_fala(l, {"disciple_name": str(ctx.get("disciple_name", ""))}),
-			"voice": voz_do_ator(cena, str(l.get("speaker", "")))}
+			"voice": str(l.get("voice", voz_do_ator(cena, str(l.get("speaker", "")))))}  # 11a: a fala pode trazer o próprio timbre
 	var reacoes: Array = []
 	for r in cena.get("reactions", []):
 		if not (r is Dictionary):
@@ -342,7 +342,16 @@ func compilar(cena: Dictionary, ctx: Dictionary = {}) -> Dictionary:
 			return float(a.t) < float(b.t)
 		return int(a.ordem) < int(b.ordem))
 	return {"id": str(cena.get("id", "")), "eventos": eventos, "segmentos": segmentos, "duracao_presa": presa,
-		"exato": estado.exato, "retorno": retorno, "telas": telas, "checkpoints": checkpoints, "reacoes": reacoes, "falas": falas}
+		"exato": estado.exato, "retorno": retorno, "telas": telas, "checkpoints": checkpoints, "reacoes": reacoes, "falas": falas,
+		"versao": versao_da_cena(cena, ctx)}
+
+
+## 11a: "full" | "short" | "" (cena sem `versions`). Short quando o marco da cena já existe.
+func versao_da_cena(cena: Dictionary, ctx: Dictionary) -> String:
+	if not (cena.get("versions", null) is Dictionary):
+		return ""
+	var marco_ja: bool = str(cena.get("milestone", "")) != "" and ctx.get("milestones", {}).has(str(cena.get("milestone", "")))
+	return "short" if marco_ja else "full"
 
 
 # Passos a tocar: `steps`, ou `versions.short`/`versions.full` (short quando o marco da cena já existe).
@@ -460,7 +469,7 @@ func _say(p: Dictionary, t: float, estado: Dictionary) -> float:
 	var id := str(p.get("line", ""))
 	var fala: Dictionary = cena.get("lines", {}).get(id, {})
 	var texto := texto_da_fala(fala, {"disciple_name": str(estado.ctx.get("disciple_name", ""))})
-	var voz := voz_do_ator(cena, str(fala.get("speaker", "")))
+	var voz := str(fala.get("voice", voz_do_ator(cena, str(fala.get("speaker", "")))))  # 11a: a fala pode trazer o próprio timbre
 	var tempo := dialogos.tempo_fala(texto, voz)
 	var dur := float(tempo.write) + float(p.get("hold", tempo.hold))
 	if p.has("cps"):
@@ -505,6 +514,8 @@ func _pose(p: Dictionary, t: float, estado: Dictionary) -> float:
 		elif folha.is_empty():
 			folha = fc
 	var fps := float(folha.get("fps", cfg.get("timing", {}).get("default_fps", 10.0)))
+	if p.has("fps") and float(p.fps) > 0.0:
+		fps = float(p.fps)  # 11a: o passo manda no ritmo (R5 pede 9 fps)
 	var base := 0.0
 	var faixa = p.get("frames", null)
 	if faixa is Array and faixa.size() == 2:
@@ -522,7 +533,8 @@ func _pose(p: Dictionary, t: float, estado: Dictionary) -> float:
 	dur += float(p.get("hold", 0.0))
 	var campos := {"ator": ator, "anim": anim, "loop": bool(p.get("loop", false)), "times": vezes, "gap": float(p.get("gap", 0.0)),
 		"hold": float(p.get("hold", 0.0)), "face": str(p.get("face", "")), "facing": str(p.get("facing", "")),
-		"frames": faixa if faixa is Array else [], "glove": str(p.get("glove", "")), "slow": bool(p.get("slow", false)), "seconds": dur}
+		"frames": faixa if faixa is Array else [], "glove": str(p.get("glove", "")), "slow": bool(p.get("slow", false)), "seconds": dur,
+		"fps": fps}
 	campos["folha"] = str(folha.get("sprite", ""))  # folha já resolvida (alias por personagem), a UI usa se quiser
 	_emitir(estado, t, "pose", campos)
 	return t + dur

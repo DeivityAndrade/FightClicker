@@ -30,6 +30,7 @@ func rodar_testes() -> void:
 	_teste_segunda_arte()
 	_teste_save()
 	_teste_player()
+	_teste_cena_reencontro()
 
 
 # ---------------------------------------------------------------- preparo
@@ -495,3 +496,71 @@ func _teste_player() -> void:
 	p._aplicar_final()
 	checar_igual(n[0], 1, "pular a cena de luta: começa a luta (1 vez)")
 	p.free()
+
+
+# ---------------------------------------------------------------- pendências da cena do Reencontro
+func _teste_cena_reencontro() -> void:
+	var v := CenaValidador.novo()
+	var r: Dictionary = v.validar_id("reencontro_final")
+	checar_igual(r.erros, [], "reencontro_final sem erros do validador")
+	var cfg: Dictionary = CenaDados.novo().cfg
+	checar_igual(str(cfg.characters.first_fighter_old.sprite_prefix), "opp_john_old", "first_fighter_old usa as folhas opp_john_old")
+	checar_igual(str(cfg.characters.first_fighter_old.voice), "first_old", "first_fighter_old fala com a voz first_old")
+	var gs_v := _novo("f11a_voz")
+	checar_igual(int(gs_v.dialogos.voices.get("first_old", {}).get("base_hz", 0)), 145, "timbre first_old (145 Hz) existe em dialogos.json")
+	checar_igual(int(gs_v.dialogos.voices.get("first_old", {}).get("cps", 0)), 24, "timbre first_old: 24 c/s")
+	_liberar(gs_v)
+	for vg in ["u", "o", "a", "e", "i"]:
+		checar(FileAccess.file_exists("res://assets/sfx/voice_first_old_%s.wav" % vg), "voice_first_old_%s.wav existe" % vg)
+	var cena: Dictionary = CenaDados.carregar_cena("reencontro_final")
+	var d := CenaDados.novo()
+	var full := d.compilar(cena, {})
+	var curta := d.compilar(cena, {"milestones": {"cena_reencontro_final": {}}})
+	checar_igual([full.versao, curta.versao], ["full", "short"], "versão full sem o marco, short com o marco")
+	# fps no pose (R5 = 9 fps)
+	var achou := false
+	for ev in full.eventos:
+		if str(ev.tipo) == "pose" and absf(float(ev.fps) - 9.0) < 1e-9:
+			achou = true
+	checar(achou, "o passo pose com fps 9 chega ao evento")
+	for f in full.falas.values():
+		checar_igual(str(f.voice), "first_old", "as falas do John usam first_old")
+	# pular: só o full, a partir de 0,3 s
+	var p := CenaPlayer.new(null, d)
+	p.ler_teclado = false
+	p.automatico = false
+	p.cena = cena
+	p.comp = full
+	p._mundo = p._mundo_inicial()
+	p.ativa = true
+	checar(not p.pode_pular(), "full: não pula antes de 0,3 s")
+	p.avancar(0.35)
+	checar(p.pode_pular(), "full: pula depois de 0,3 s")
+	var comecou := [0]
+	p.luta_comecou.connect(func() -> void: comecou[0] += 1)
+	p.segurar_pular(true, 0.02)
+	checar_igual(comecou[0], 1, "pular leva ao fim e começa a luta")
+	var m: Dictionary = p.mundo()
+	checar_igual(m.janela, "full", "end_state: janela cheia")
+	checar_igual([m.luzes.get("spot_1"), m.luzes.get("lamp")], [false, true], "end_state: holofotes apagados, lâmpada acesa")
+	checar(m.cartao.is_empty(), "end_state: name_card fechado")
+	# o lamp_hum para no fim da luta
+	var parou := []
+	p.evento.connect(func(ev: Dictionary) -> void:
+		if str(ev.tipo) == "sound" and bool(ev.stop):
+			parou.append(str(ev.id)))
+	p._mundo["sons_em_laco"] = ["lamp_hum"]
+	p.fim_da_luta()
+	checar_igual(parou, ["lamp_hum"], "fim da luta: lamp_hum em laço para")
+	checar((p.mundo().sons_em_laco as Array).is_empty() and not bool(p.mundo().luta), "fim da luta: nada em laço")
+	p.free()
+	var q := CenaPlayer.new(null, d)
+	q.ler_teclado = false
+	q.automatico = false
+	q.cena = cena
+	q.comp = curta
+	q._mundo = q._mundo_inicial()
+	q.ativa = true
+	q.avancar(0.35)
+	checar(not q.pode_pular(), "short: nunca pula")
+	q.free()

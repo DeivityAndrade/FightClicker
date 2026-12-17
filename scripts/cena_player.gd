@@ -48,6 +48,7 @@ var _t := 0.0
 var _i := 0
 var _esperando_tela := false
 var _devolveu := false
+var _decorrido := 0.0  # 11a: segundos desde o começo da cena (o bloco `skip.from_seconds` conta daqui)
 var _luta_comecou := false  # 11a: `luta_comecou` já saiu nesta cena
 var _hold := 0.0
 var _armadas: Array = []
@@ -92,6 +93,7 @@ func iniciar(id: String, desde_checkpoint: String = "") -> bool:
 	_t = 0.0
 	_i = 0
 	_devolveu = false
+	_decorrido = 0.0
 	_luta_comecou = false
 	_esperando_tela = false
 	if desde_checkpoint != "":
@@ -208,6 +210,7 @@ func avancar(delta: float) -> void:
 	if not ativa or _esperando_tela:
 		return
 	_t += delta
+	_decorrido += delta
 	while _i < comp.eventos.size() and int(comp.eventos[_i].seg) == _seg and float(comp.eventos[_i].t) <= _t + EPS:
 		var ev: Dictionary = comp.eventos[_i]
 		_i += 1
@@ -341,6 +344,13 @@ func _aplicar_estado(e: Dictionary, origem: String) -> void:
 		_mundo["camera"] = e.camera
 	if e.has("ui"):
 		_mundo["ui"] = str(e.ui)
+	if e.has("frame"):  # 11a: a janela da cena de luta ("full" fecha a janela)
+		_mundo["janela"] = e.frame
+	if e.get("lights", null) is Dictionary:  # 11a: holofotes/lâmpada
+		for id in e.lights:
+			_mundo["luzes"][str(id)] = bool(e.lights[id])
+	if e.has("name_card") and e.name_card == null:  # 11a: name_card null = o cartão do nome fecha
+		_mundo["cartao"] = {}
 	var sons = e.get("sounds", {})
 	estado_aplicado.emit(e.duplicate(true), origem)
 	if sons is Dictionary:
@@ -377,6 +387,14 @@ func _comecar_luta() -> void:
 	luta_comecou.emit()
 
 
+## 11a: a tela de luta chama no FIM da luta: para os sons em laço da cena (o lamp_hum) e baixa a bandeira `luta`.
+func fim_da_luta() -> void:
+	for id in _mundo["sons_em_laco"].duplicate():
+		evento.emit({"tipo": "sound", "id": str(id), "stop": true, "loop": false, "volume": 1.0, "fade": 0.3, "t": 0.0, "origem_estado": true})
+	_mundo["sons_em_laco"].clear()
+	_mundo["luta"] = false
+
+
 func _tem_start_fight() -> bool:
 	for ev in comp.get("eventos", []):
 		if str(ev.tipo) == "start_fight":
@@ -396,8 +414,18 @@ func _terminar(pulada: bool) -> void:
 # --- Pular ---
 
 ## O jogador pode pular agora? (cena de controle preso, antes do return_control, fora da tela de criação).
+## 11a: o bloco `skip` da cena manda: `from_seconds` (só pula depois dele) e `full`/`short` (false = aquela versão não é pulável).
 func pode_pular() -> bool:
-	return ativa and bool(cena.get("blocking", true)) and not _devolveu and not _esperando_tela
+	if not (ativa and bool(cena.get("blocking", true)) and not _devolveu and not _esperando_tela):
+		return false
+	var sk = cena.get("skip", null)
+	if sk is Dictionary:
+		var versao := str(comp.get("versao", ""))
+		if versao != "" and not bool(sk.get(versao, true)):
+			return false
+		if _decorrido < float(sk.get("from_seconds", 0.0)) - EPS:
+			return false
+	return true
 
 
 ## ESC ou ESPAÇO segurado: soma o tempo; ao chegar em `skip.hold_seconds` (0,5 s) pula. Soltar zera.
@@ -408,6 +436,9 @@ func segurar_pular(segurando: bool, delta: float) -> void:
 			pular_progresso.emit(0.0)
 		return
 	var alvo := float(dados.cfg.get("skip", {}).get("hold_seconds", 0.5))
+	if cena.get("skip", null) is Dictionary:  # 11a: a cena com bloco `skip` pula na hora (clique, ESPAÇO ou ESC), a partir do `from_seconds`
+		alvo = float((cena.skip as Dictionary).get("hold_seconds", 0.0))
+	alvo = maxf(alvo, 0.001)
 	_hold += delta
 	pular_progresso.emit(clampf(_hold / alvo, 0.0, 1.0))
 	if _hold >= alvo - EPS:

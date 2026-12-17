@@ -19,7 +19,7 @@
 
 	"characters": {
 		"first_fighter": { "sprite_prefix": "john", "cast": "first", "voice": "first", "can_gesture": true },
-		"first_fighter_old": { "sprite_prefix": "john_old", "cast": "first", "voice": "first", "can_gesture": true },
+		"first_fighter_old": { "sprite_prefix": "opp_john_old", "cast": "first", "voice": "first_old", "can_gesture": true },
 		"coach": { "sprite_prefix": "coach", "cast": "coach", "voice": "coach", "can_gesture": false },
 		"current_player": { "sprite_prefix": "disciple", "cast": "", "voice": "disciple", "can_gesture": false },
 		"helper": { "sprite_prefix": "helper", "cast": "", "voice": "disciple", "can_gesture": false },
@@ -47,8 +47,8 @@
 
 	"step_types": {
 		"executed": ["wait", "say", "move", "pose", "face", "show", "hide", "sound", "camera", "ui", "prop", "shake",
-			"open_screen", "return_control", "parallel", "sequence", "fx"],
-		"validated_only": ["frame", "light", "name_card", "photo", "start_fight"]
+			"open_screen", "return_control", "parallel", "sequence", "fx", "frame", "light", "name_card", "start_fight"],
+		"validated_only": ["photo"]
 	},
 
 	"events": ["handover_started", "campaign_started", "location_reached", "returned_to_room", "fight_intro", "fight_won", "mentor_leave_due"],

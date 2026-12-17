@@ -124,6 +124,9 @@ func _initialize() -> void:
 	_salvar("dono_soul_keep", _dono_tampa())
 	_salvar("dono_ko", _dono_ko())
 	print("sfx gerados em ", PASTA)
+	# Fase 11a (DEPOIS de todos: o ruido tem semente fixa). A voz do John mais velho: o `first` uma terca abaixo (145 Hz), mesmo molde.
+	for k in vogais.size():
+		_salvar("voice_first_old_%s" % vogais[k], _voz("first", 145.0 * pow(2.0, passos[k] / 12.0)))
 	quit(0)
 
 
