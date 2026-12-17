@@ -25,9 +25,9 @@
       "door": {"_nota": "Porta de lápis já emperrada (como ficou no Reencontro).", "sprite": "final_door_pencil", "pos": [370, 150], "layer": "sorted", "sort_y": 257, "anim": "jammed"},
       "sign": {"_nota": "A esteirinha; os pés marcados em (346,318).", "sprite": "arena_dojo_sign", "pos": [300, 244], "layer": "floor"},
       "hand": {
-        "_nota": "V7: mão e manga do Osmar com a foto nova (hand_pin_photo, 3 quadros: 0 entra, 1 prende, 2 sai). Vive na parede da garagem (depois do stage_cut). Posição provisória junto do garage_final_photo_spot (194,76): [ART] confere com a arte.",
+        "_nota": "V7: mão e manga do Osmar com a foto nova (hand_pin_photo, 3 quadros: 0 entra, 1 prende, 2 sai). Vive na parede da garagem (depois do stage_cut). [ART] conferido: pos = o PIVÔ (12,80) da mão = o percevejo da foto presa = garage_final_photo_spot (262,108) + (20,0); a palco_fim recalcula do ponto ao mostrar a mão. O braço desce de cima, por cima do cartaz SOCO.",
         "sprite": "hand_pin_photo",
-        "pos": [200, 84],
+        "pos": [282, 108],
         "layer": "wall",
         "visible": false,
         "frame": 0

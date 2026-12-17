@@ -31,7 +31,7 @@ const PH_W := 38
 const PH_H := 26
 const IN_W := 34
 const IN_H := 22
-const G_SPOT := Vector2i(194, 76)       # garage_final_photo_spot (canto de cima à esquerda da foto 38x26)
+const G_SPOT := Vector2i(263, 109)      # garage_final_photo_spot (262,108) + (1,1): canto da foto 38x26. Ajuste 11b: embaixo do SOCO, entre a corrente (x 258) e o recorte do gato (x 304)
 const DOJO_SPOT := Vector2i(262, 102)   # dojo_final_photo_spot
 const MENU_CARD := Vector2i(409, 122)   # menu_item_foto_final
 const V7 := Rect2i(172, 48, 192, 136)   # região do 2x do V7/V8
@@ -271,7 +271,7 @@ func amostra_busts(px: int, py: int, bg: Image) -> Image:
 	return out
 
 # =========================================================================================== 2) a mão do Osmar (hand_pin_photo)
-## 3 quadros 32x86, pivô (12,80) = o percevejo da foto já presa (garage: (213,75)).
+## 3 quadros 32x86, pivô (12,80) = o percevejo da foto já presa (garage: spot + (20,0) = (282,108)).
 ## 0 DESCE: segura a borda de cima da foto, 10 px acima (a foto vai junto, em spot + (0,-10)).
 ## 1 PRENDE: o polegar aperta o percevejo (nail_knock). 2 SAI: polegar solto, a mão sobe 7 px; a foto fica.
 const HAND_FW := 32
@@ -386,8 +386,8 @@ func v8_content() -> Image:
 	for y in h:
 		for x in w:
 			im.set_pixel(x, y, paper_px(x + V7.position.x, y + V7.position.y))
-	# poça amarela em volta da foto nova (centro da foto: 213,89)
-	var pc := Vector2(213 - V7.position.x, 89 - V7.position.y)
+	# poça amarela em volta da foto nova (centro da foto: G_SPOT + (19,13))
+	var pc := Vector2(G_SPOT.x + 19 - V7.position.x, G_SPOT.y + 13 - V7.position.y)
 	for y in h:
 		for x in w:
 			var e := Vector2((x - pc.x) / 1.35, (y - pc.y) / 1.0).length()
@@ -410,7 +410,7 @@ func v8_content() -> Image:
 		[fr("assets/sprites/garage/wall_photo_team.png", 26, 21), Vector2i(176, 54)],
 		[fr("assets/sprites/garage/wall_photo_old.png", 18, 21), Vector2i(237, 67)],
 	]
-	var pins := [Vector2i(189, 54), Vector2i(246, 67), Vector2i(213, 75)]
+	var pins := [Vector2i(189, 54), Vector2i(246, 67), Vector2i(G_SPOT.x + 19, G_SPOT.y - 1)]
 	for pin: Vector2i in pins:
 		var lx := pin.x - V7.position.x
 		var top := fio_y + int(round(sin(float(lx) / w * PI) * 2.0))
@@ -755,11 +755,11 @@ func credits_frame(strip: Image, cam_x: int, band: Image, name: String, role: St
 # =========================================================================================== 7) pontos nos outros locais
 ## Canto de cima à esquerda da MOLDURA 40x28 (final_photo_frame, com contorno). A foto 38x26 fica em +(1,1).
 const FINAL_SPOTS := {
-	"garage": Vector2i(193, 75),
+	"garage": Vector2i(262, 108),
 	"gym": Vector2i(128, 152),      # variante compacta 36x26
 	"center": Vector2i(177, 91),
 	"elite": Vector2i(177, 91),
-	"temple": Vector2i(105, 95),
+	"temple": Vector2i(455, 52),
 	"dojo": Vector2i(261, 101),
 }
 
@@ -800,8 +800,12 @@ func location_checks(photo: Image, compact: Image) -> Array:
 	put_sprite(t, "wall_poster_league_national_center", 148, 44)
 	put_sprite(t, "wall_photo_old_temple", 156, 108, 1)
 	put_sprite(t, "wall_clipping_black_cat_center", 150, 134)
+	# ajuste 11b: em (105,95) a foto ficava atrás do painel da esquerda (x < 128). Vai para o pilar da direita, acima do R
+	# pintado (y 85) e do recorte (459,112) e do capuz (462,104), pior caso com os dois.
+	put_sprite(t, "wall_clipping_regional_framed", 459, 112)
+	put_sprite(t, "hood_on_nail_gym", 462, 104)
 	bl(t, photo, FINAL_SPOTS.temple.x, FINAL_SPOTS.temple.y)
-	out.append(["TEMPLO: (105,95) - NA PEDRA, A ESQUERDA DO PILAR DA FOTO ANTIGA", up(t.get_region(Rect2i(40, 30, 210, 130)), 3)])
+	out.append(["TEMPLO: (455,52) - PILAR DA DIREITA, ACIMA DO R (O PAINEL DA ESQUERDA COBRIA X<128)", up(t.get_region(Rect2i(370, 30, 210, 130)), 3)])
 	return out
 
 # =========================================================================================== prancha
@@ -1000,7 +1004,7 @@ func _init() -> void:
 	label(img, "MONTADA (LOOK A / LOOK B) 4X, 1X, 2X", 512, y + 128, "g3")
 
 	y = 200
-	label(img, "2. V7 (2X): A MAO DO OSMAR - Q0 DESCE COM A FOTO / Q1 PRENDE (NAIL_KNOCK) / Q2 SAI. GARAGE_FINAL_PHOTO_SPOT (194,76)", 16, y, "y1")
+	label(img, "2. V7 (2X): A MAO DO OSMAR - Q0 DESCE COM A FOTO / Q1 PRENDE (NAIL_KNOCK) / Q2 SAI. GARAGE_FINAL_PHOTO_SPOT (262,108)", 16, y, "y1")
 	for k in 3:
 		put(img, up(gar_steps[k], 2), 16 + k * 396, y + 14)
 	put(img, up(strip_frames(hand), 3), 16, y + 296, "g0")

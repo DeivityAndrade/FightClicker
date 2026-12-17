@@ -54,10 +54,10 @@ PECAS = {
 
 # Canto de cima a esquerda da MOLDURA (pontos do Diretor de Arte, docs/arte/mockups/fase11b_final.png)
 PONTOS = {
-    "garage_final_photo_spot": [193, 75],
+    "garage_final_photo_spot": [262, 108],
     "gym_final_photo_spot": [128, 152],
     "center_final_photo_spot": [177, 91],
-    "temple_final_photo_spot": [105, 95],
+    "temple_final_photo_spot": [455, 52],
     "dojo_final_photo_spot": [261, 101],
 }
 
