@@ -320,3 +320,11 @@ revanche com custo zero (teste 5) e a chance da prévia ~66–88% depois de trei
   depois de vencível.
 - **Créditos:** gerações reais em páginas de 6 (no máximo 6 páginas), nomes do dono, Godot, ATÉ ONDE CHEGAMOS; **24 s** no típico, teto **33 s**.
 - **Save v13:** só o marco `cena_vitoria_final` e `final_john.photo`. **Teto** intacto (6,5% / 6,1%). **6 decisões (D1–D6)**.
+
+## Aprovação do dono (2026-12-17) — lista única (storyboard + design), "gostei"
+1. Revanche: ele também treina (chance 66–88%). 2. Prêmio zero, só conta won/lost. 3. Uma fala curta do John quando o jogador vence a revanche (rodízio; vence o storyboard sobre o D4 deste doc).
+4. Foto nova ao lado da foto antiga em todos os locais + uma pequena no dojo (muda a parede vazia da 10f1). Na cena, a foto é presa na garagem ao lado da foto da equipe.
+5. Menu: foto grande com a faixa ATÉ ONDE CHEGAMOS + John na esteirinha. 6. Título: faixa no mural + selo VENCEU O JOHN + fim dos créditos.
+7. Créditos: os 3 nomes + "Feito com Godot Engine"; Matheus Cardoso = "movimentos de personagem e testes".
+8. Cada toque pula um bloco (cena → créditos → dojo); rever os créditos clicando na foto. 9. PASSAR O POSTO em destaque forçado na campanha da vitória.
+Antes da arte final: amostra ao dono (foto, aperto de mão, um quadro dos créditos, menu).
