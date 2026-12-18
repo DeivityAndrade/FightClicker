@@ -1,0 +1,43 @@
+{
+  "_doc": "Fase 12a (Diretor de Arte). Cores da ESCADA DE PAPEL: troca de paleta EXATA (pixel a pixel, cor igual -> cor nova) na roupa/faixas dos 10 corpos do elenco. Pele, cabelo, olhos e contorno nunca mudam. tints: slot -> cor (hex da paleta do jogo; m0..m3 = roupa principal escuro->claro, a0..a2 = faixa/cos/detalhe). bodies[id].map: cor de origem (hex) -> slot. bodies[id].same_as: a paleta que fica quase igual a roupa original desse corpo; quando a formula do design der essa paleta, use a de 'instead' (so visual; o resto do andar nao muda). Vale para os quadros de luta (assets/sprites/opponents/<id>/*.png) e para o retrato (portrait_<id>.png). Gerador/conferencia: tools/art/make_arte_fase12a.gd. Funcao de referencia: tools/art/escada_cores_lib.gd.",
+  "tints": {
+    "endless_tint_1": {"name": "vermelho de faixa", "m0": "5a1a22", "m1": "9c2a2a", "m2": "d4473a", "m3": "f07a5a", "a0": "5a6676", "a1": "7f8c9a", "a2": "a9b4bf"},
+    "endless_tint_2": {"name": "azul de lona",      "m0": "1f2a44", "m1": "2f4a78", "m2": "4d7bb3", "m3": "8fbbe0", "a0": "9c2a2a", "a1": "d4473a", "a2": "f07a5a"},
+    "endless_tint_3": {"name": "roxo de escola",    "m0": "3d3346", "m1": "4a2f6b", "m2": "7a4fa0", "m3": "b07ad8", "a0": "8f8890", "a1": "b8b0aa", "a2": "f2ece0"},
+    "endless_tint_4": {"name": "aco",               "m0": "3a4452", "m1": "5a6676", "m2": "7f8c9a", "m3": "a9b4bf", "a0": "5a1a22", "a1": "9c2a2a", "a2": "d4473a"},
+    "endless_tint_5": {"name": "couro e telha",     "m0": "3b2622", "m1": "6b3f2a", "m2": "9a5f36", "m3": "c98a4b", "a0": "2f4a78", "a1": "4d7bb3", "a2": "8fbbe0"},
+    "endless_tint_6": {"name": "papel cru",         "m0": "8f8890", "m1": "b8b0aa", "m2": "d9cdb4", "m3": "f2ece0", "a0": "1f2a44", "a1": "2f4a78", "a2": "4d7bb3"}
+  },
+  "bodies": {
+    "opp_strong": {"what": "calca e cinto azuis (m), bone vermelho (a)",
+      "map": {"1f2a44": "m0", "2f4a78": "m1", "4d7bb3": "m2", "5a1a22": "a0", "9c2a2a": "a1", "d4473a": "a2"},
+      "same_as": "endless_tint_2", "instead": "endless_tint_5"},
+    "opp_fast": {"what": "moletom com capuz azul (m)",
+      "map": {"1f2a44": "m0", "2f4a78": "m1", "4d7bb3": "m2", "8fbbe0": "m3"},
+      "same_as": "endless_tint_2", "instead": "endless_tint_5"},
+    "opp_tank": {"what": "camiseta amarela (m; o brilho y2 e o da pele e fica), cinturao de pano vermelho (a)",
+      "map": {"e0a040": "m1", "f5d26b": "m2", "5a1a22": "a0", "9c2a2a": "a1", "d4473a": "a2"},
+      "same_as": "", "instead": ""},
+    "opp_mun_1": {"what": "calcao e luvas cinza-aco (m)",
+      "map": {"3a4452": "m0", "5a6676": "m1", "7f8c9a": "m2", "a9b4bf": "m3"},
+      "same_as": "endless_tint_4", "instead": "endless_tint_1"},
+    "opp_reg_1": {"what": "regata vinho (m), luvas e cos de aco (a)",
+      "map": {"5a1a22": "m0", "9c2a2a": "m1", "d4473a": "m2", "5a6676": "a0", "7f8c9a": "a1", "a9b4bf": "a2"},
+      "same_as": "endless_tint_1", "instead": "endless_tint_3"},
+    "opp_reg_3": {"what": "calcao azul-claro (m)",
+      "map": {"1f2a44": "m0", "2f4a78": "m1", "4d7bb3": "m2", "8fbbe0": "m3"},
+      "same_as": "endless_tint_2", "instead": "endless_tint_5"},
+    "opp_nac_2": {"what": "calcao tailandes e fita do coque verdes (m) - o verde sai sempre",
+      "map": {"1f3d33": "m0", "2f6b4a": "m1", "5aa25a": "m2"},
+      "same_as": "", "instead": ""},
+    "opp_mun_3": {"what": "top, calcao e luvas azuis (m)",
+      "map": {"1f2a44": "m0", "2f4a78": "m1", "4d7bb3": "m2", "8fbbe0": "m3"},
+      "same_as": "endless_tint_2", "instead": "endless_tint_1"},
+    "opp_gym_1": {"what": "quimono (m), faixa roxa (a)",
+      "map": {"6b6570": "m0", "8f8890": "m1", "b8b0aa": "m2", "d9cdb4": "m3", "4a2f6b": "a0", "7a4fa0": "a1"},
+      "same_as": "endless_tint_6", "instead": "endless_tint_2"},
+    "opp_nac_1": {"what": "calcao, luvas e cadarco ocre (m)",
+      "map": {"9a5f36": "m1", "c98a4b": "m2", "e0a040": "m3"},
+      "same_as": "endless_tint_5", "instead": "endless_tint_3"}
+  }
+}

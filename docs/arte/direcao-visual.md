@@ -1945,3 +1945,34 @@ aprovada (`mockups/fase10b_cenas.png`).
   marco do menu `menu_item_placar_brejo` (camada `placar_brejo`, a registrar no `parede.json`), `adv_borracha` 16/9, `icon_style_world_disco`.
 - **Placeholder / precisa de pixel artist:** o disco de perto, o povo de pijama com rosto e gesto, os 7 traços da última página feitos à
   mão de verdade e a máscara girando (hoje é rotação por código).
+
+## 52. Fase 12a (ESCADA DE PAPEL: cores dos adversários dos andares, letreiro do andar, placa do recorde, ícones)
+Amostra para o dono: `docs/arte/mockups/fase12a_amostra.png` (+ `_x2`). Gerador: `tools/art/make_arte_fase12a.gd` (rodar de uma pasta com
+`project.godot` vazio, `-- <repo>`); registro `tools/art/fase12a_sprites.json` -> `tools/art/manifest_12a.py`. Nada aprovado antes muda.
+- **Os 10 corpos dos andares** (`opp_strong, opp_fast, opp_tank, opp_mun_1, opp_reg_1, opp_reg_3, opp_nac_2, opp_mun_3, opp_gym_1,
+  opp_nac_1`) estão no rig comum de luta: as 26 poses de sempre (idle, jab, heavy, hit, hit_body/head/leg/up/clinch/spin, dodge, block,
+  tired, victory, ko, ko_back, ko_knees, fall, fall_spin, limp, limp_heavy, held_clinch, tap_out, ground_bottom_idle, ground_hit,
+  ground_punch) + o retrato 32x32. Poses de assinatura que existem (`opp_mun_1_padlock`, `opp_reg_1_shake_head`, `opp_reg_3_slip_clinch`,
+  `opp_nac_2_oak_shin`, `opp_mun_3_tide`, `opp_nac_1_read_counter`) são do dono do traço: na escada o traço vem de outro corpo, então **não
+  usar pose de assinatura** em andar comum (só as 26 comuns). Nenhum troca de corpo foi preciso.
+- **Cor = troca EXATA de paleta**, só na roupa/faixas: `data/escada_cores.json`. `tints.endless_tint_N` = slots `m0..m3` (roupa principal,
+  escuro -> claro) e `a0..a2` (faixa, cós, boné, luva); `bodies[id].map` = cor de origem (hex) -> slot. Pele, cabelo, olho, contorno e
+  sombra nunca estão no mapa. Vale em todos os quadros e no retrato (a faixa pontilhada do fundo do retrato acompanha a cor; é proposital).
+- **6 paletas (todas da paleta de 45):** 1 vermelho de faixa (r0..r3 + aço), 2 azul de lona (b0..b3 + vermelho), 3 roxo de escola
+  (d2,p0..p2 + neutros claros), 4 aço (st0..st3 + vinho), 5 couro e telha (br0..br3 + azul), 6 papel cru (g2,g3,cream,white + azul-marinho).
+  Proibido e fora: verde (o Visitante), preto/sombra (o Mestre), brasa dourada/ouro dominante (o Credor), rosa de UI, sangue, arma.
+  O verde do Jequitibá (`opp_nac_2`) sai em toda paleta.
+- **Paleta que sairia igual à roupa original:** `same_as` -> `instead` no mesmo arquivo (ex.: Brutão de calça azul no tint 2 usa o 5). É só
+  visual: o número do tint do andar (fórmula do design) não muda.
+- **Letreiro do andar** (`dojo/endless/endless_page_card`, 112x64 com 4 px de sombra pontilhada): folha de caderno do dojo (rampa pérola,
+  pauta azul, margem vermelha, espiral). A UI escreve "ANDAR" (1x, `b1`) e o número (3x, `b0`) centrados em x 58 dentro de
+  `text_rect [20, 9, 78, 42]`. Marcado (`_marked`): fita vermelha no canto, margem dupla e o nome do chefe na linha de baixo (y 44, `r1`).
+- **Virada de página** (`endless_page_turn`, 4 quadros 112x64, 14 fps, sem loop): só a folha que vira (orelha -> 55% -> 25% -> fio).
+  A folha nova vai embaixo, já com o número novo; a virada toca por cima e some no fim.
+- **Placa RECORDE DA ESCOLA** (`endless_record_plaque`, 152x28): madeira, etiqueta de papel, roseta vermelha (sem ouro). Texto da UI em
+  `text_rect [16, 7, 126, 11]`, `ink`, fonte 1x ("ATÉ AQUI: ANDAR {n}").
+- **Ícones 16x16:** `icon_endless` (3 folhas em degrau; botão ESCADA DE PAPEL), `icon_endless_marked` (folha com a fita), `icon_endless_record`
+  (placa com a roseta) e `ui/skill_doj_habit` (caderno com os risquinhos: nó Costume da casa; substitui o `skill_prep_day` provisório).
+- **Placeholder / precisa de pixel artist:** a virada de página com curvatura de verdade (hoje é encurtar + levantar a ponta), a fita do
+  marcado e a placa com textura de madeira feita à mão; as 6 paletas podem ganhar 1 tom de brilho próprio por corpo (hoje o brilho de
+  pele `y2` da camiseta do Seu Muralha fica amarelo em todas).

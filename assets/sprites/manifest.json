@@ -268927,6 +268927,139 @@
 				0,
 				0
 			]
+		},
+		"endless_page_card": {
+			"file": "res://assets/sprites/dojo/endless/endless_page_card.png",
+			"fps": 0,
+			"frame_size": [
+				112,
+				64
+			],
+			"frames": 1,
+			"note": "Fase 12a: Folha do letreiro ANDAR {n} (o número é texto da UI, centrado em text_rect, cor b1 'caneta azul'). Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"text_center_x": 58,
+			"text_rect": [
+				20,
+				9,
+				78,
+				42
+			]
+		},
+		"endless_page_card_marked": {
+			"file": "res://assets/sprites/dojo/endless/endless_page_card_marked.png",
+			"fps": 0,
+			"frame_size": [
+				112,
+				64
+			],
+			"frames": 1,
+			"note": "Fase 12a: Folha do ANDAR MARCADO (a cada 10): fita vermelha no canto e margem dupla. Mesmo text_rect; nome do chefe na linha de baixo (y 44, r1). Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"text_center_x": 58,
+			"text_rect": [
+				20,
+				9,
+				78,
+				42
+			]
+		},
+		"endless_page_turn": {
+			"file": "res://assets/sprites/dojo/endless/endless_page_turn.png",
+			"fps": 14,
+			"frame_size": [
+				112,
+				64
+			],
+			"frames": 4,
+			"loop": false,
+			"note": "Fase 12a: Virada de página: 4 quadros, só a folha que vira (eixo na espiral à esquerda). Desenhe a folha NOVA embaixo e toque isto por cima, sem loop. Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"endless_record_plaque": {
+			"file": "res://assets/sprites/dojo/endless/endless_record_plaque.png",
+			"fps": 0,
+			"frame_size": [
+				152,
+				28
+			],
+			"frames": 1,
+			"note": "Fase 12a: Placa RECORDE DA ESCOLA (mural/prévia): madeira com etiqueta de papel; texto 'ATÉ AQUI: ANDAR {n}' da UI em text_rect, cor ink. Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			],
+			"text_rect": [
+				16,
+				7,
+				126,
+				11
+			]
+		},
+		"icon_endless": {
+			"file": "res://assets/sprites/dojo/endless/icon_endless.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 12a: Botão ESCADA DE PAPEL no dojo (3 folhas em degrau). Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_endless_marked": {
+			"file": "res://assets/sprites/dojo/endless/icon_endless_marked.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 12a: Marca do ANDAR MARCADO (prévia, lista da subida rápida). Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"icon_endless_record": {
+			"file": "res://assets/sprites/dojo/endless/icon_endless_record.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 12a: RECORDE DA ESCOLA / RECORDE! (prévia, janela de vitória, mural). Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			]
+		},
+		"skill_doj_habit": {
+			"file": "res://assets/sprites/ui/skill_doj_habit.png",
+			"fps": 0,
+			"frame_size": [
+				16,
+				16
+			],
+			"frames": 1,
+			"note": "Fase 12a: Ícone do nó repetível Costume da casa (doj_habit): caderno com os risquinhos do hábito. Use no lugar do skill_prep_day. Gerador: tools/art/make_arte_fase12a.gd.",
+			"pivot": [
+				0,
+				0
+			]
 		}
 	},
 	"fight_layout": {
