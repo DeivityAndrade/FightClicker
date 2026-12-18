@@ -390,3 +390,8 @@ $PY -I tools/sim/fase12a_sim.py exportar                                        
 ## Aprovação do dono (2026-12-17)
 
 O dono aprovou E1–E4 como recomendado e os nomes do Roteirista (ESCADA DE PAPEL, ANDAR / ANDAR MARCADO, RECORDE DA ESCOLA, Costume da casa, TORRE DE CARTAZES, PRATELEIRA).
+
+
+## Aprovação da amostra (2026-12-17)
+
+O dono aprovou a amostra de arte da 12a (docs/arte/mockups/fase12a_amostra.png): 6 paletas, folha do andar, virada de página, placa do recorde e ícones.
