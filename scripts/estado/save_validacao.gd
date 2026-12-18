@@ -98,6 +98,7 @@ func para_save() -> Dictionary:
 		salvo["career"]["start_level"] = gs.start_nivel  # 9c2, opcional: só quando a campanha nasceu adiantada
 	if gs.patrocinio_estado != "":
 		salvo["career"]["sponsor"] = gs.patrocinio_estado  # 8a2, opcional: só quando há envelope ou contrato
+	salvo["career"].merge(gs._escada.para_save())  # 12a, opcionais: endless_floor, endless_legacy
 	if not gs.dojo_estado.is_empty():
 		salvo["career"]["dojo"] = {"base": int(gs.dojo_estado.base), "s": float(gs.dojo_estado.s)}  # 10f1, opcional: só no dojo
 	return salvo
@@ -172,6 +173,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	var i_cint: int = gs.lutas.indice_cinturao()
 	gs.cinturao = i_cint >= 0 and gs.indice_escada > i_cint
 	_corrigir_local_pela_escada()
+	gs._escada.ler_carreira(c)  # 12a: andar e Legado do recorde (a regra do marco vem depois da escola)
 	gs._dojo.validar_carreira(c)  # 10f1: career.dojo (pote congelado e segundos; depende de fama, cinturão, escolinha e local)
 	var t := str(c.get("tactic", ""))
 	gs.tatica = t if not gs.lutas.tatica(t).is_empty() else gs.lutas.tatica_padrao
@@ -230,6 +232,7 @@ func aplicar_save(estado: Dictionary) -> void:
 	# Fase 6b1: passar o posto. O estado da sucessão vem do save (school.handover); o discípulo depois dele.
 	gs._sucessao._aplicar_handover_da_carga()
 	gs.discipulo = gs._sucessao._validar_discipulo(c.get("disciple", null), not c.is_empty())
+	gs._escada.validar_depois()  # 12a: marco e dojo conferidos com a escola já lida
 	gs._ultima.completar_foto()  # 11b: vitória sobre o John sem `photo` (saves antigos da 11a): refeita do roster ou do discípulo atual
 	var greeted = c.get("mentor_greeted", true)  # ausente = true: save sem o campo não dispara toques no meio da campanha
 	gs.mentor_cumprimentou = typeof(greeted) != TYPE_BOOL or greeted
@@ -335,6 +338,7 @@ func _validar_permanente(v: Variant) -> Dictionary:
 	gs._secreto.validar_permanente(p, r)  # 10d1: permanent.secret (a ficha do urso; precisa de world_belts, já validado)
 	gs._templo.validar_permanente(p, r)  # 9c1: temple_reached / temple_campaign (precisa de world_belts, já validado)
 	gs._dojo.validar_permanente(p, r)  # 10f1: dojo_reached / dojo_campaign (precisa da ficha do dono, já validada)
+	gs._escada.validar_permanente(p, r)  # 12a: permanent.endless e skill_levels
 	gs._ultima.validar_permanente(p, r)  # 11a: permanent.final_john (precisa do dojo_reached, já validado)
 	gs._ronda.validar_permanente(p, r)  # Ronda: black_cat (lenda; só entra com ronda feita ou abertura)
 	gs._treino.validar_permanente(p, r)  # P2c: minigames_played (só entra com algo dentro)

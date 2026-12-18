@@ -51,6 +51,8 @@ func _save_sem_convite(gs: Node) -> Dictionary:
 		e["career"].erase("art_passive")
 		e["career"].erase("sponsor")  # 8a2
 		e["career"].erase("second_art")  # 9a2
+		e["career"].erase("endless_floor")  # 12a
+		e["career"].erase("endless_legacy")  # 12a
 		e["career"].erase("start_level")  # 9c2
 		e["career"].erase("black_cat_hood")  # Ronda
 		for chave in ["crew_upgrades", "school_classes", "school_gear", "crew_click_upgrades", "start_money_given"]:

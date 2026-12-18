@@ -205,6 +205,8 @@ func pode_pagar_no(id: String) -> bool:
 
 ## true se existe nó à vista que o Legado paga: o botão da sala brilha (mesmo com o mapa fechado).
 func ha_no_compravel() -> bool:
+	if gs._escada.habito_aberto() and gs._escada.habito_custo() <= legado_disponivel():
+		return true
 	for n in gs.lutas.arvore:
 		if pode_pagar_no(n.id):
 			return true
@@ -213,7 +215,7 @@ func ha_no_compravel() -> bool:
 
 ## Quantos nós à vista o Legado paga agora ("{n} NÓS PARA COMPRAR").
 func nos_compraveis() -> int:
-	var c := 0
+	var c := 1 if gs._escada.habito_aberto() and gs._escada.habito_custo() <= legado_disponivel() else 0
 	for n in gs.lutas.arvore:
 		if pode_pagar_no(n.id):
 			c += 1
@@ -232,6 +234,8 @@ func _ids_a_vista() -> Array:
 ## mapa fechado, nó já comprado, escondido ou Legado insuficiente. P1c: com a campanha viva (sem tela de fim) o nó
 ## entra em `nos_ativos_ids` e vale na hora; com a tela de fim pendente vale só no próximo discípulo.
 func comprar_no(id: String) -> bool:
+	if id == "doj_habit":  # 12a: nó repetível (Costume da casa)
+		return gs._escada.comprar_habito()
 	if not pode_comprar_no(id):
 		return false
 	var n: Dictionary = gs.lutas.no_da_arvore(id)
@@ -452,6 +456,9 @@ func arvore_mapa() -> Array:
 		item["art_only_text"] = gs.preencher(gs.texto_ui("tree_style_art_only", "SÓ VALE JOGANDO DE {nome}"),
 			{"nome": str(gs.academia.arte(n.requires_art).get("name", "")).to_upper()}) if n.requires_art != "" else ""
 		lista.append(item)
+	var habito: Dictionary = gs._escada.no_do_mapa()  # 12a: Costume da casa (só depois do fim)
+	if not habito.is_empty():
+		lista.append(habito)
 	return lista
 
 

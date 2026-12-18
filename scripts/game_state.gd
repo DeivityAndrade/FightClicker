@@ -332,6 +332,7 @@ const _Complexo := preload("res://scripts/estado/complexo.gd")
 const _Templo := preload("res://scripts/estado/templo.gd")
 const _Dojo := preload("res://scripts/estado/dojo.gd")
 const _Ultima := preload("res://scripts/estado/ultima_luta.gd")
+const _Escada := preload("res://scripts/estado/escada.gd")
 const _MenuOpcoes := preload("res://scripts/estado/menu_opcoes.gd")
 const _Ronda := preload("res://scripts/estado/ronda.gd")
 const _BrigaBeco := preload("res://scripts/estado/briga_beco.gd")
@@ -353,6 +354,9 @@ var _menu := _MenuOpcoes.new(self)  # ID4: menu principal, cópia do save, pared
 var _centro := _Centro.new(self)
 var _complexo := _Complexo.new(self)  # 8b2: Complexo Pico Azul (local 4), Comissão técnica, 6ª melhoria, respeito do James
 var _templo := _Templo.new(self)  # 9c1: Templo na Montanha (local 5), gerador, 7ª melhoria, aviso, objetos, dica do Bento
+var _escada := _Escada.new(self)  # 12a: ESCADA DE PAPEL, recorde da escola, Costume da casa
+var endless_floor := 0  # 12a: career.endless_floor (andar vencido nesta campanha)
+var endless_legacy := 0  # 12a: career.endless_legacy (Legado do recorde já no pote)
 var _ultima := _Ultima.new(self)  # 11a: a ÚLTIMA LUTA no dojo (o John mais velho; fora da escada)
 var _dojo := _Dojo.new(self)  # 10f1: Dojo no fim da realidade (local 6), O COMPASSO, volta da vitória, rasgo do crítico, sinal
 var _liga := _LigaRegional.new(self)
@@ -471,6 +475,7 @@ func tick(delta: float) -> void:
 		_treino.tick(delta, dt)  # 7a2: relógio do convite (ou, no minigame, só a equipe produzindo)
 		_ronda.tick(dt)  # Ronda: relógio do capuz (só com a sala ativa)
 		_ultima.tick(delta)  # 11a: trava de segurança da tela da última luta
+		_escada.tick(delta)  # 12a: idem, da tela da escada
 		_dojo.tick(dt)  # 10f1: relógio da volta da vitória (só com a sala ativa, no dojo)
 		if dt > 0.0:
 			var producao := producao_total()
@@ -654,7 +659,7 @@ func retratos_com_selo() -> int: return _honra.retratos_com_selo()
 ## Quantos retratos contam: 5, ou 8 com o nó hall_wall.
 func teto_retratos() -> int: return _honra.teto_retratos()
 ## Fator de TODO o treino (clique, Metrônomo, assistido e equipe): 1 + 2% por retrato com selo, até o teto.
-func mult_escola() -> float: return _honra.mult_escola()
+func mult_escola() -> float: return _honra.mult_escola() * _escada.habito_mult()  # 12a: Costume da casa (x1 sem nível)
 ## Veja honra_mural.gd.
 func tem_no_hall(id: String) -> bool: return _honra.tem_no_hall(id)
 ## Cliques para abrir uma caixa: o dado menos o nó hall_box (mínimo 1).
@@ -1384,6 +1389,33 @@ func final_previa() -> Dictionary: return _ultima.previa()
 func final_lutar(tatica_id: String = "") -> Dictionary: return _ultima.lutar(tatica_id)
 ## A janela da última luta fechou (VOLTAR AO DOJO): a sala volta a andar.
 func final_voltar() -> void: _ultima.voltar()
+
+# ===== Repasses para scripts/estado/escada.gd (12a) =====
+## A escada existe agora (dojo, depois do marco cena_vitoria_final, dados válidos, sala livre)?
+func escada_disponivel() -> bool: return _escada.escada_disponivel()
+## Botão visível (dojo + marco), mesmo com janela aberta.
+func escada_visivel() -> bool: return _escada.escada_visivel()
+## {floor, next_floor, record, record_campaign, record_art, record_name, record_look, next_marked_in, legacy_next, legacy_campaign, marked_next}
+func escada_info() -> Dictionary: return _escada.escada_info()
+## Prévia do próximo andar (formato da prévia + `endless_info`); {} se não pode.
+func escada_previa() -> Dictionary: return _escada.escada_previa()
+## Luta o próximo andar; vitória grava andar/recorde/Legado, derrota não muda nada. Devolve info da tela + `endless`.
+func escada_lutar(tatica_id: String = "") -> Dictionary: return _escada.escada_lutar(tatica_id)
+## SUBIR DIRETO (andares até o recorde com chance >= 90%): {climbed, floor, stop, steps}.
+func escada_subir_direto() -> Dictionary: return _escada.escada_subir_direto()
+## A tela da escada fechou: a sala volta a andar.
+func escada_voltar() -> void: _escada.escada_voltar()
+## A montagem pura do andar n para a arte `arte` (testes e tela).
+func escada_andar(n: int, arte: String = "") -> Dictionary: return _escada.escada_andar(n, arte)
+## O adversário do andar n no formato do jogo (com a arte do lutador atual).
+func escada_adversario(n: int) -> Dictionary: return _escada.adversario(n, arte_id)
+## Costume da casa: nível, custo do próximo, % de treino, nó do mapa; comprar_no("doj_habit") também compra.
+func habito_nivel() -> int: return _escada.habito_nivel()
+func habito_custo() -> int: return _escada.habito_custo()
+func habito_mult() -> float: return _escada.habito_mult()
+func habito_pct() -> int: return _escada.habito_pct()
+func habito_pode_comprar() -> bool: return _escada.habito_pode_comprar()
+func comprar_habito() -> bool: return _escada.comprar_habito()
 ## Grava o marco `cena_reencontro_final` (1º quadro do Reencontro). true se gravou agora.
 func final_marcar_reencontro() -> bool: return _ultima.marcar_reencontro()
 ## "Quanto faltou" da derrota: {kind "ko" | "points", n 1..100}.

@@ -79,7 +79,7 @@ func legado_em_jogo() -> int:
 	var c: Dictionary = gs.lutas.carreira
 	# P1d: + 15 por aula e + 25 por material da escolinha (valores do shop.json); o legacy_bonus entra depois, por cima
 	# 10f1: + a volta da vitória do dojo (0 fora do dojo)
-	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0) + gs._reforcos.legado_da_escolinha() + gs._dojo.volta()
+	return int(floor(gs.fama * c.legacy_per_fame + 1.0e-9)) + (int(c.belt_legacy_bonus) if gs.cinturao else 0) + gs._reforcos.legado_da_escolinha() + gs._dojo.volta() + gs._escada.legado()
 
 
 ## Legado que a derrota daria agora.
@@ -266,6 +266,7 @@ func _zerar_carreira() -> void:
 	gs.cinturao = false
 	gs.rival_spoke = {"before": false, "after": false, "before_nac": false, "after_nac": false}  # 8a1/8b1: o James volta a falar na campanha nova
 	gs._dojo.zerar()  # 10f1: a volta da vitória é da campanha
+	gs._escada.zerar()  # 12a: andar e Legado do recorde são da campanha
 	gs.patrocinio_estado = ""  # 8a2: o patrocínio é 1 por campanha
 	gs.patrocinio_mudou.emit("")
 	gs.tatica = gs.lutas.tatica_padrao
