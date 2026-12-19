@@ -4,6 +4,8 @@ extends RefCounted
 ## Só aparência: nenhuma regra de jogo aqui.
 
 const CAMINHO_MANIFEST := "res://assets/sprites/manifest.json"
+## Folhas do boneco 3D (skill boneco-3d-pixel): entram por cima do manifest; "ligado": false na ficha volta à arte de antes.
+const CAMINHO_MANIFEST_BONECO3D := "res://assets/sprites/manifest_boneco3d.json"
 const CAMINHO_FONTE := "res://assets/sprites/font/fightclicker_5x7.fnt"
 const CAMINHO_FONTE_CONTORNO := "res://assets/sprites/font/fightclicker_5x7_contorno.fnt"
 const TAMANHO_FONTE := 11
@@ -122,9 +124,25 @@ static func manifest() -> Dictionary:
 		var json := JSON.new()
 		if json.parse(FileAccess.get_file_as_string(CAMINHO_MANIFEST)) == OK and json.data is Dictionary:
 			_manifest = json.data
+			_por_cima(_manifest, CAMINHO_MANIFEST_BONECO3D)
 		else:
 			push_error("UiTema: manifest de sprites ilegível.")
 	return _manifest
+
+
+## Troca no manifest as folhas das fichas ligadas. Sem o arquivo, ou com ele ilegível, o jogo segue com a arte de antes.
+static func _por_cima(base: Dictionary, caminho: String) -> void:
+	if not FileAccess.file_exists(caminho):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(caminho)) != OK or not (json.data is Dictionary):
+		push_error("UiTema: %s ilegível." % caminho)
+		return
+	var ligado: Dictionary = json.data.get("ligado", {})
+	var fichas: Dictionary = json.data.get("fichas", {})
+	for ficha: String in fichas:
+		if bool(ligado.get(ficha, false)):
+			(base.get("sprites", {}) as Dictionary).merge(fichas[ficha], true)
 
 
 static func sprite(nome: String) -> Dictionary:

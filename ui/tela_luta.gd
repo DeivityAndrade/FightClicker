@@ -1335,7 +1335,7 @@ func _pegada_cheia() -> void:
 	_ordem_numeros += 1
 	n.definir_z(940 + _ordem_numeros % 40)
 	n.iniciar(UiTema.txt("fight_grip_full", "PEGADA!"), UiTema.Y2, true, "", _ponto_cabeca(0) + Vector2(0, -14), 0.9, 18.0)
-	Sala.afastar(_numeros, n, true)
+	_afastar_numeros(n)
 	sfx.publico(-12.0)
 
 
@@ -1427,7 +1427,7 @@ func _numero_aviso(texto: String, cor: Color) -> void:
 	_ordem_numeros += 1
 	n.definir_z(940 + _ordem_numeros % 40)
 	n.iniciar(texto, cor, true, "", _ponto_cabeca(1) + Vector2(0, -14), 0.9, 18.0)
-	Sala.afastar(_numeros, n, true)
+	_afastar_numeros(n)
 
 
 ## Vitória: se o jogador é o John, entra o gesto curto (0,15-0,59 s) e a pose de braços erguidos vem logo depois.
@@ -2204,7 +2204,7 @@ func _numero_de_dano(dano: float, tipo: String, bloqueado: bool, origem: Vector2
 		_ur.brilho_do_numero(origem, txt_d)
 	else:
 		n.iniciar(NumberFormat.fmt(dano), UiTema.G3 if bloqueado else (UiTema.WHITE if coberto else UiTema.Y1), false, "", origem, 0.6, 20.0)  # 10c2: debaixo do pano o número é branco
-	Sala.afastar(_numeros, n, true)  # na arena o recém-chegado empurra todos (crítico ou não)
+	_afastar_numeros(n)  # na arena o recém-chegado empurra todos (crítico ou não)
 
 
 func _esquivou(e: Dictionary) -> void:
@@ -2222,7 +2222,7 @@ func _esquivou(e: Dictionary) -> void:
 		_ordem_numeros += 1
 		ng.definir_z(930 + _ordem_numeros % 40)
 		ng.iniciar(UiTema.txt("fight_dodge", "ESQUIVOU"), UiTema.CREAM, false, "", baixo, 0.7, 14.0)
-		Sala.afastar(_numeros, ng, true)
+		_afastar_numeros(ng)
 		sfx.esquiva()
 		return
 	var cab := _ponto_cabeca(alvo)
@@ -2235,7 +2235,7 @@ func _esquivou(e: Dictionary) -> void:
 	_ordem_numeros += 1
 	n.definir_z(930 + _ordem_numeros % 40)
 	n.iniciar(UiTema.txt("fight_dodge", "ESQUIVOU"), UiTema.CREAM, false, "", cab + Vector2(0, -8), 0.7, 14.0)
-	Sala.afastar(_numeros, n, true)
+	_afastar_numeros(n)
 	sfx.esquiva()
 
 
@@ -2315,6 +2315,22 @@ func _bloqueado(p: Vector2) -> bool:
 	return _area_letreiro.size != Vector2.ZERO and _area_letreiro.grow(32.0).has_point(p)
 
 
+## O número está, ou vai passar, pela área do letreiro? Ele ainda sobe (`_subida` px): vale o caminho inteiro, não só onde está agora.
+func _invade_letreiro(n: Sala.Numero) -> bool:
+	var r := n.retangulo()
+	return _area_letreiro.grow(8.0).intersects(Rect2(r.position.x, r.position.y - n._subida, r.size.x, r.size.y + n._subida))
+
+
+## Na arena o recém-chegado empurra todos (crítico ou não). Com o letreiro de fim na tela, o antigo empurrado para cima dele sai na hora.
+func _afastar_numeros(novo: Sala.Numero) -> void:
+	Sala.afastar(_numeros, novo, true)
+	if _area_letreiro.size == Vector2.ZERO:
+		return
+	for n: Sala.Numero in _numeros:
+		if n.ativo and _invade_letreiro(n):
+			n.encerrar()
+
+
 ## Um letreiro de fim entrou: marca a área dele e apaga (fade de 0,15 s) os números de dano, o combo, o CARGA! e os sinais que
 ## estiverem nela. `b` = o sprite do letreiro (já na escala final, 2x).
 func _limpar_area_do_letreiro(b: Sprite2D) -> void:
@@ -2322,10 +2338,7 @@ func _limpar_area_do_letreiro(b: Sprite2D) -> void:
 	_area_letreiro = Rect2(b.position - tam / 2.0, tam)
 	var area := _area_letreiro.grow(8.0)
 	for n in _numeros:
-		# O número ainda sobe (`_subida` px): vale o caminho inteiro dele, não só onde ele está agora.
-		var r: Rect2 = n.retangulo()
-		var caminho := Rect2(r.position.x, r.position.y - n._subida, r.size.x, r.size.y + n._subida)
-		if n.ativo and caminho.intersects(area):
+		if n.ativo and _invade_letreiro(n):
 			var gen: int = n._gen
 			var tw := create_tween().set_ignore_time_scale(true)
 			tw.tween_method(func(p: float) -> void: n.sumir_com(p, gen), 0.0, 1.0, 0.15)
@@ -3740,7 +3753,7 @@ func _process(delta: float) -> void:
 			if n.ativo and (recente == null or n.progresso() < recente.progresso()):
 				recente = n
 	if recente != null:
-		Sala.afastar(_numeros, recente, true)
+		_afastar_numeros(recente)
 	for b in _barras:
 		b.passo(_t)
 

@@ -1,0 +1,6 @@
+{
+  "name": "lutador_luta",
+  "herda": "lutador",
+  "acoes": "luta",
+  "exporta": {"prefixo": "fight_player_", "guarda_roupa": true}
+}

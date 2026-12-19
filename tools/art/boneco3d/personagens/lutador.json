@@ -1,0 +1,36 @@
+{
+  "name": "lutador_mocap",
+  "base_fbx": "mocap/mixamo/Fighting Idle.fbx",
+  "body": {
+    "head": [0.15, 0.16, 0.165],
+    "neck": 0.06,
+    "chest": [0.17, 0.11],
+    "waist": [0.14, 0.095],
+    "hips": [0.14, 0.095],
+    "shoulder": 0.065,
+    "upper_arm": [0.06, 0.05],
+    "forearm": [0.05, 0.043],
+    "thigh": [0.08, 0.058],
+    "shin": [0.058, 0.043],
+    "glove": [0.1, 0.095, 0.115],
+    "shoe": [0.055, 0.05, 0.15],
+    "mb_scale": 1.7,
+    "waistband": 0.04,
+    "shorts_len": 0.45,
+    "strap": [0.065, 0.12],
+    "armhole": 0.02,
+    "scoop_front": 0.08,
+    "scoop_back": 0.03
+  },
+  "materials": {
+    "skin": ["sk0", "sk1", "sk2"],
+    "shirt": ["g3", "cream", "white"],
+    "shorts": ["b0", "b1", "b2"],
+    "glove": ["r0", "r1", "r2", "r3"],
+    "shoe": ["d1", "d2", "g1"],
+    "cuff": ["g3", "cream", "white"],
+    "sole": ["g2", "g3", "cream"]
+  },
+  "render": {"frame": [112, 104], "pivot": [56, 98], "px_per_m": 42, "supersample": 4},
+  "head": "primeiro"
+}

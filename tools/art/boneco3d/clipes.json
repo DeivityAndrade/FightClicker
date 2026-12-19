@@ -1,0 +1,206 @@
+{
+  "idle": {
+    "fbx": "mocap/mixamo/Fighting Idle.fbx",
+    "step": 2
+  },
+  "jab": {
+    "fbx": "mocap/mixamo/Lead Jab.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.2, "effort"], [0.8, "normal"]]
+  },
+  "heavy": {
+    "fbx": "mocap/mixamo/Jab Cross.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.15, "effort"], [0.75, "normal"]]
+  },
+  "hook": {
+    "fbx": "mocap/mixamo/Hook Punch.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.85, "effort"], [1.5, "normal"]]
+  },
+  "uppercut": {
+    "fbx": "mocap/mixamo/Uppercut.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.2, "effort"], [0.8, "normal"]]
+  },
+  "body_shot": {
+    "fbx": "mocap/mixamo/Body Jab Cross.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.15, "effort"], [0.75, "normal"]]
+  },
+  "dodge_d": {
+    "fbx": "mocap/mixamo/Center Block.fbx",
+    "step": 2,
+    "face": "normal"
+  },
+  "dodge": {
+    "fbx": "mocap/mixamo/Dodging.fbx",
+    "step": 2
+  },
+  "hit": {
+    "fbx": "mocap/mixamo/Head Hit.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.1, "normal"]]
+  },
+  "hit_body": {
+    "fbx": "mocap/mixamo/Stomach Hit.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [0.9, "normal"]]
+  },
+  "hit_up": {
+    "fbx": "mocap/mixamo/Receiving An Uppercut.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.4, "normal"]]
+  },
+  "ko": {
+    "fbx": "mocap/mixamo/Knocked Out.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [2.13, "ko"]]
+  },
+  "ko_back": {
+    "fbx": "mocap/mixamo/Falling Back Death.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [0.87, "ko"]]
+  },
+  "ko_knees": {
+    "fbx": "mocap/mixamo/Kneeling Down.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.2, "ko"]]
+  },
+  "victory": {
+    "fbx": "mocap/mixamo/Victory.fbx",
+    "step": 2,
+    "face": "joy"
+  },
+  "block_b": {
+    "fbx": "mocap/mixamo/block_b Right Block.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.2, "effort"]]
+  },
+  "block_c": {
+    "fbx": "mocap/mixamo/block_c Blocking.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.2, "effort"]]
+  },
+  "block_d": {
+    "fbx": "mocap/mixamo/block_d Right Block 2.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.2, "effort"]]
+  },
+  "ko_knees_b": {
+    "fbx": "mocap/mixamo/ko_knees_b Dying 1.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [2.47, "ko"]]
+  },
+  "ko_knees_c": {
+    "fbx": "mocap/mixamo/ko_knees_c Dying 2.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.6, "ko"]]
+  },
+  "ko_knees_d": {
+    "fbx": "mocap/mixamo/ko_knees_d Knocked Down.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.07, "ko"]]
+  },
+  "ko_knees_e": {
+    "fbx": "mocap/mixamo/ko_knees_e Stunned.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [0.73, "ko"]]
+  },
+  "uppercut_b": {
+    "fbx": "mocap/mixamo/uppercut_b Uppercut Jab.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.6, "effort"], [1.75, "normal"]]
+  },
+  "crit_a": {
+    "fbx": "mocap/mixamo/crit_a Male Action Pose exagerado.fbx",
+    "step": 2
+  },
+  "jab_b": {
+    "fbx": "mocap/mixamo/jab_b Punching jab.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.35, "effort"], [0.95, "normal"]]
+  },
+  "heavy_b": {
+    "fbx": "mocap/mixamo/heavy_b Cross Punch.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.35, "effort"], [0.95, "normal"]]
+  },
+  "hook_b": {
+    "fbx": "mocap/mixamo/hook_b Hook curto cabeca.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.15, "effort"], [0.75, "normal"]]
+  },
+  "hook_c": {
+    "fbx": "mocap/mixamo/hook_c Punching gancho mao da frente.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.28, "effort"], [0.9, "normal"]]
+  },
+  "body_shot_b": {
+    "fbx": "mocap/mixamo/body_shot_b Hook longo corpo.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.95, "effort"], [1.55, "normal"]]
+  },
+  "hit_b": {
+    "fbx": "mocap/mixamo/hit_b Big Hit To Head.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.0, "normal"]]
+  },
+  "hit_body_b": {
+    "fbx": "mocap/mixamo/hit_body_b Hit Reaction corpo.fbx",
+    "step": 2,
+    "face": [[0, "pain"], [1.3, "normal"]]
+  },
+  "victory_b": {
+    "fbx": "mocap/mixamo/victory_b Victory comemorando.fbx",
+    "step": 2,
+    "face": "joy"
+  },
+  "victory_c": {
+    "fbx": "mocap/mixamo/victory_c Victory Idle.fbx",
+    "step": 2,
+    "face": "joy"
+  },
+  "dodge_b": {
+    "fbx": "mocap/mixamo/dodge_b Dodging recuo.fbx",
+    "step": 2
+  },
+  "dodge_c": {
+    "fbx": "mocap/mixamo/dodge_c Dodging Right lado.fbx",
+    "step": 2
+  },
+  "block_alta": {
+    "fbx": "mocap/mixamo/Fighting Idle.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.13, "effort"]],
+    "pose": {"from": "mocap/mixamo/Center Block.fbx", "frame": 17, "bones": ["LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "RightShoulder", "RightArm", "RightForeArm", "RightHand"], "length": 16, "keys": [[0, 0, 0], [2, 1, 0], [3, 1, 2], [5, 1, 2], [7, 1, 1], [12, 1, 1], [15, 0, 0]], "ik": {"Left": [0.17, 0.0, -0.07], "Right": [0.13, 0.02, 0.07]}}
+  },
+  "block_media": {
+    "fbx": "mocap/mixamo/Fighting Idle.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.13, "effort"]],
+    "pose": {"from": "mocap/mixamo/Center Block.fbx", "frame": 23, "bones": ["LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "RightShoulder", "RightArm", "RightForeArm", "RightHand"], "length": 16, "keys": [[0, 0, 0], [2, 1, 0], [3, 1, 2], [5, 1, 2], [7, 1, 1], [12, 1, 1], [15, 0, 0]], "ik": {"Left": [0.2, -0.05, -0.07], "Right": [0.15, -0.03, 0.07]}}
+  },
+  "block_queixo": {
+    "fbx": "mocap/mixamo/Fighting Idle.fbx",
+    "step": 2,
+    "face": [[0, "normal"], [0.13, "effort"]],
+    "pose": {"from": "mocap/mixamo/Center Block.fbx", "frame": 27, "bones": ["LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "RightShoulder", "RightArm", "RightForeArm", "RightHand"], "length": 16, "keys": [[0, 0, 0], [2, 1, 0], [3, 1, 2], [5, 1, 2], [7, 1, 1], [12, 1, 1], [15, 0, 0]], "ik": {"Left": [0.1, 0.0, -0.1], "Right": [0.08, 0.0, 0.1]}}
+  },
+  "run": {
+    "fbx": "mocap/mixamo/Running.fbx",
+    "step": 2,
+    "keys": "todas"
+  },
+  "rope": {
+    "fbx": "mocap/mixamo/Jumping Rope.fbx",
+    "step": 2,
+    "keys": "todas"
+  },
+  "rope_corda": {
+    "fbx": "mocap/mixamo/Jumping Rope.fbx",
+    "step": 2,
+    "keys": "todas",
+    "corda": true
+  }
+}
