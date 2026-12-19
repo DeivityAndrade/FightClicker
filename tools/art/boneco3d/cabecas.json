@@ -1,0 +1,1953 @@
+{
+	"_gerado": "por tools/art/boneco3d/dump_cabecas.gd; não editar à mão",
+	"disc_bun": {
+		"anchor": [
+			8,
+			10
+		],
+		"faces": {
+			"joy": {
+				"14": "....SSsssxxxs..",
+				"15": ".....SSssxxs...",
+				"7": ".HHHHHHHsbbbl..",
+				"8": ".HHHHHHssssll.."
+			},
+			"ko": {
+				"14": "....SSssssxSs..",
+				"15": ".....SSsssxs...",
+				"8": ".HHHHHHsssssl..",
+				"9": ".HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"13": "...HSsssssxss..",
+				"14": "....SSsssxxSs..",
+				"8": ".HHHHHHsbbssl..",
+				"9": ".HHHEEssxxssl.."
+			},
+			"puff": {
+				"12": "..HHHsssslllss.",
+				"13": "...HSssssllsss.",
+				"14": "....SSsssssSx..",
+				"8": ".HHHHHHsssbbl.."
+			},
+			"puff2": {
+				"12": "..HHHssssllsss.",
+				"13": "...HSsssslsssx.",
+				"14": "....SSssssssSx.",
+				"8": ".HHHHHHsssbbl.."
+			},
+			"tired": {
+				"14": "....SSssssxSs..",
+				"15": ".....SSsssxs...",
+				"8": ".HHHHHHsssbbl.."
+			},
+			"ue": {
+				"14": "....SSssxsSSs..",
+				"15": ".....SSsssxs...",
+				"7": ".HHHHHHHsbbbl..",
+				"8": ".HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			".HHH...........",
+			"HhhHH..........",
+			"HHhHH..........",
+			".HHHHHHHHHH....",
+			"..HHHhhhhHHHH..",
+			"..HHHHHhhhHHHH.",
+			"..HHHHHHHHHHHH.",
+			".HHHHHHHsssll..",
+			".HHHHHHssbbbl..",
+			".HHHEEssssesl..",
+			".HHHEsEsssssl..",
+			"..HHEEssssssll.",
+			"..HHHsssssssss.",
+			"...HSssssssss..",
+			"....SSssssmSs..",
+			".....SSsssss...",
+			"......SSSss...."
+		]
+	},
+	"disc_bun_faixa": {
+		"anchor": [
+			8,
+			10
+		],
+		"faces": {
+			"joy": {
+				"14": "....SSsssxxxs..",
+				"15": ".....SSssxxs...",
+				"8": ".GGHHHHssssll.."
+			},
+			"ko": {
+				"14": "....SSssssxSs..",
+				"15": ".....SSsssxs...",
+				"8": ".GGHHHHsssssl..",
+				"9": ".GHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"13": "...HSsssssxss..",
+				"14": "....SSsssxxSs..",
+				"8": ".GGHHHHsbbssl..",
+				"9": ".GHHEEssxxssl.."
+			},
+			"puff": {
+				"12": "..HHHsssslllss.",
+				"13": "...HSssssllsss.",
+				"14": "....SSsssssSx..",
+				"8": ".GGHHHHsssbbl.."
+			},
+			"puff2": {
+				"12": "..HHHssssllsss.",
+				"13": "...HSsssslsssx.",
+				"14": "....SSssssssSx.",
+				"8": ".GGHHHHsssbbl.."
+			},
+			"tired": {
+				"14": "....SSssssxSs..",
+				"15": ".....SSsssxs...",
+				"8": ".GGHHHHsssbbl.."
+			},
+			"ue": {
+				"14": "....SSssxsSSs..",
+				"15": ".....SSsssxs...",
+				"8": ".GGHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"F": "k_bd1",
+			"G": "k_bd0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			".HHH...........",
+			"HhhHH..........",
+			"HHhHH..........",
+			".HHHHHHHHHH....",
+			"..HHHhhhhHHHH..",
+			"..HHHHHhhhHHHH.",
+			"..GGGFFFFFFFFF.",
+			".GGGGGGGGGGGG..",
+			".GGHHHHssbbbl..",
+			".GHHEEssssesl..",
+			".HHHEsEsssssl..",
+			"..HHEEssssssll.",
+			"..HHHsssssssss.",
+			"...HSssssssss..",
+			"....SSssssmSs..",
+			".....SSsssss...",
+			"......SSSss...."
+		]
+	},
+	"disc_buzz": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"4": "HHHHHHssbbbl..",
+				"5": "HHHHHsssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHssssssl..",
+				"6": "HHSEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..SSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHssbbssl..",
+				"6": "HHSEEssxxssl.."
+			},
+			"puff": {
+				"10": "..SSssssllsss.",
+				"11": "...SSsssssSx..",
+				"5": "HHHHHssssbbl..",
+				"9": ".SSSsssslllss."
+			},
+			"puff2": {
+				"10": "..SSsssslsssx.",
+				"11": "...SSssssssSx.",
+				"5": "HHHHHssssbbl..",
+				"9": ".SSSssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHssssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"4": "HHHHHHssbbbl..",
+				"5": "HHHHHsssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"..............",
+			"....HHHHHHH...",
+			"..HHHSHHHSHH..",
+			".HHHHHHHSHSll.",
+			"HHHHHHssssll..",
+			"HHHHHsssbbbl..",
+			"HHSEEssssesl..",
+			"HSSEsEsssssl..",
+			".SSEEssssssll.",
+			".SSSsssssssss.",
+			"..SSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"disc_buzz_faixa": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"5": "GGHHHsssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHssssssl..",
+				"6": "GHSEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..SSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "GGHHHssbbssl..",
+				"6": "GHSEEssxxssl.."
+			},
+			"puff": {
+				"10": "..SSssssllsss.",
+				"11": "...SSsssssSx..",
+				"5": "GGHHHssssbbl..",
+				"9": ".SSSsssslllss."
+			},
+			"puff2": {
+				"10": "..SSsssslsssx.",
+				"11": "...SSssssssSx.",
+				"5": "GGHHHssssbbl..",
+				"9": ".SSSssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHssssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHsssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"F": "k_bd1",
+			"G": "k_bd0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"..............",
+			"....HHHHHHH...",
+			"..HHHSHHHSHH..",
+			".GGGFFFFFFFFF.",
+			"GGGGGGGGGGGG..",
+			"GGHHHsssbbbl..",
+			"GHSEEssssesl..",
+			"HSSEsEsssssl..",
+			".SSEEssssssll.",
+			".SSSsssssssss.",
+			"..SSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"disc_short": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HSssssllsss.",
+				"11": "...SSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HSsssslsssx.",
+				"11": "...SSssssssSx.",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHH....",
+			"..HHHHhhHHHH..",
+			".HHHHhhhhHHHH.",
+			".HHHHHHHHHHHH.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"disc_short_faixa": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"5": "GGHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHHsssssl..",
+				"6": "GHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "GGHHHHsbbssl..",
+				"6": "GHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HSssssllsss.",
+				"11": "...SSsssssSx..",
+				"5": "GGHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HSsssslsssx.",
+				"11": "...SSssssssSx.",
+				"5": "GGHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"5": "GGHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"F": "k_bd1",
+			"G": "k_bd0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHH....",
+			"..HHHHhhHHHH..",
+			".HHHHhhhhHHHH.",
+			".GGGFFFFFFFFF.",
+			"GGGGGGGGGGGG..",
+			"GGHHHHssbbbl..",
+			"GHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"disc_volume": {
+		"anchor": [
+			7,
+			9
+		],
+		"faces": {
+			"joy": {
+				"13": "...SSsssxxxs..",
+				"14": "....SSssxxs...",
+				"6": "HHHHHHHHbbbl..",
+				"7": "HHHHHHssssll.."
+			},
+			"ko": {
+				"13": "...SSssssxSs..",
+				"14": "....SSsssxs...",
+				"7": "HHHHHHsssssl..",
+				"8": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"12": "..HSsssssxss..",
+				"13": "...SSsssxxSs..",
+				"7": "HHHHHHsbbssl..",
+				"8": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"11": ".HHHsssslllss.",
+				"12": "..HSssssllsss.",
+				"13": "...SSsssssSx..",
+				"7": "HHHHHHsssbbl.."
+			},
+			"puff2": {
+				"11": ".HHHssssllsss.",
+				"12": "..HSsssslsssx.",
+				"13": "...SSssssssSx.",
+				"7": "HHHHHHsssbbl.."
+			},
+			"tired": {
+				"13": "...SSssssxSs..",
+				"14": "....SSsssxs...",
+				"7": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"13": "...SSssxsSSs..",
+				"14": "....SSsssxs...",
+				"6": "HHHHHHHHbbbl..",
+				"7": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHHH...",
+			"..HHHhhhhhHHH.",
+			".HHHhhhhhhhhHH",
+			"HHHHhhhhhhhHHH",
+			"HHHHHHhhhhHHH.",
+			".HHHHHHHHHHHH.",
+			"HHHHHHHHssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"disc_volume_faixa": {
+		"anchor": [
+			7,
+			9
+		],
+		"faces": {
+			"joy": {
+				"13": "...SSsssxxxs..",
+				"14": "....SSssxxs...",
+				"7": "GGHHHHssssll.."
+			},
+			"ko": {
+				"13": "...SSssssxSs..",
+				"14": "....SSsssxs...",
+				"7": "GGHHHHsssssl..",
+				"8": "GHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"12": "..HSsssssxss..",
+				"13": "...SSsssxxSs..",
+				"7": "GGHHHHsbbssl..",
+				"8": "GHHEEssxxssl.."
+			},
+			"puff": {
+				"11": ".HHHsssslllss.",
+				"12": "..HSssssllsss.",
+				"13": "...SSsssssSx..",
+				"7": "GGHHHHsssbbl.."
+			},
+			"puff2": {
+				"11": ".HHHssssllsss.",
+				"12": "..HSsssslsssx.",
+				"13": "...SSssssssSx.",
+				"7": "GGHHHHsssbbl.."
+			},
+			"tired": {
+				"13": "...SSssssxSs..",
+				"14": "....SSsssxs...",
+				"7": "GGHHHHsssbbl.."
+			},
+			"ue": {
+				"13": "...SSssxsSSs..",
+				"14": "....SSsssxs...",
+				"7": "GGHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"F": "k_bd1",
+			"G": "k_bd0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHHH...",
+			"..HHHhhhhhHHH.",
+			".HHHhhhhhhhhHH",
+			"HHHHhhhhhhhHHH",
+			"HHHHHHhhhhHHH.",
+			".GGGFFFFFFFFF.",
+			"GGGGGGGGGGGG..",
+			"GGHHHHssbbbl..",
+			"GHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"opp_fast": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "QqqSSsssxxxs..",
+				"12": "QqqqSSssxxs...",
+				"5": "BHHHHHssssll.."
+			},
+			"ko": {
+				"11": "QqqSSssssxSs..",
+				"12": "QqqqSSsssxs...",
+				"5": "BHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "QqHSsssssxss..",
+				"11": "QqqSSsssxxSs..",
+				"5": "BHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "QqHSssssllss..",
+				"11": "QqqSSsssssSx..",
+				"5": "BHHHHHsssbbl..",
+				"9": "QHHHsssslllss."
+			},
+			"puff2": {
+				"10": "QqHSsssslsss..",
+				"11": "QqqSSssssssS..",
+				"5": "BHHHHHsssbbl..",
+				"9": "QHHHssssllsss."
+			},
+			"tired": {
+				"11": "QqqSSssssxSs..",
+				"12": "QqqqSSsssxs...",
+				"5": "BHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "QqqSSssxsSSs..",
+				"12": "QqqqSSsssxs...",
+				"5": "BHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "g3",
+			"E": "sk0",
+			"H": "ink",
+			"Q": "b1",
+			"S": "sk0",
+			"W": "white",
+			"b": "ink",
+			"e": "ink",
+			"h": "d2",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "b2",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHH.....",
+			"..HHHHhhHHH...",
+			".HHHHhhhhHHHH.",
+			"WWWWWWWWWWWWW.",
+			"BWBBHHHBBBBl..",
+			"BHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			"QHHHsssssssss.",
+			"QqHSssssssss..",
+			"QqqSSssssmSs..",
+			"QqqqSSsssss...",
+			".QqqqSSSss...."
+		]
+	},
+	"opp_gym_1": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": ".uuuSusuxxxu..",
+				"12": "..uuuuusxxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			},
+			"ko": {
+				"11": ".uuuSususxSu..",
+				"12": "..uuuuusuxu...",
+				"5": "HHHHHHsbsssl..",
+				"6": "HHEEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": ".HuSususuxus..",
+				"11": ".uuuSusuxxSu..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHEEEssxxssl.."
+			},
+			"puff": {
+				"10": ".HuSususllus..",
+				"11": ".uuuSususuSx..",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HEEEssslllss."
+			},
+			"puff2": {
+				"10": ".HuSususlsus..",
+				"11": ".uuuSusususu..",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HEEEsssllsss."
+			},
+			"tired": {
+				"11": ".uuuSususxSu..",
+				"12": "..uuuuusuxu...",
+				"5": "HHHHHHsbsbbl.."
+			},
+			"ue": {
+				"11": ".uuuSusxsuSu..",
+				"12": "..uuuuusuxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			}
+		},
+		"legend": {
+			"B": "d1",
+			"E": "sk1",
+			"H": "d1",
+			"Q": "g2",
+			"S": "sk1",
+			"b": "ink",
+			"e": "ink",
+			"h": "d2",
+			"l": "y2",
+			"m": "sk1",
+			"o": "sk2",
+			"q": "cream",
+			"s": "sk2",
+			"u": "br0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHH....",
+			"..HHhHhhHhHH..",
+			".HHhHhhhhHhHH.",
+			".HHHhHHhHHHsl.",
+			"HHHHHHHsssll..",
+			"HHHHHHsbbbbl..",
+			"HHEEEssssesl..",
+			"HElEEEsssssl..",
+			"HEEElEssssslll",
+			".HEEEssssssss.",
+			".HuSusususus..",
+			".uuuSususmSu..",
+			"..uuuuusuuu...",
+			"...uuuuuuu...."
+		]
+	},
+	"opp_gym_2": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"4": "HHHRHHHHbbbl..",
+				"5": "HHRHHHHsssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHRHHHHssssl..",
+				"6": "HfHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..fSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHRHHHHbbssl..",
+				"6": "HfHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..fSssssllss..",
+				"11": "...SSsssssSx..",
+				"5": "HHRHHHHsssbl..",
+				"9": ".fffsssslllss."
+			},
+			"puff2": {
+				"10": "..fSsssslsss..",
+				"11": "...SSssssssS..",
+				"5": "HHRHHHHsssbl..",
+				"9": ".fffssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHRHHHHsssbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"4": "HHHRHHHHbbbl..",
+				"5": "HHRHHHHsssll.."
+			}
+		},
+		"legend": {
+			"B": "ink",
+			"E": "br1",
+			"H": "ink",
+			"Q": "g3",
+			"R": "br2",
+			"S": "br1",
+			"b": "ink",
+			"e": "ink",
+			"f": "br1",
+			"h": "d2",
+			"l": "sk1",
+			"m": "br1",
+			"o": "br2",
+			"q": "cream",
+			"s": "br2",
+			"u": "br1",
+			"x": "ink"
+		},
+		"rows": [
+			"...HHHHHHH....",
+			"..HHhhhhhhHH..",
+			".HHhhhhhhhhHH.",
+			".HHHHHHHHHHHHl",
+			"HHHRHHHHssll..",
+			"HHRHHHHsbsbl..",
+			"HfHEEssssesl..",
+			"fHfEsEsssssl..",
+			".fHEEssssssll.",
+			".fffsssssssss.",
+			"..fSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSs....."
+		]
+	},
+	"opp_james": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "...SSSssxxsl..",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "...SSSsssxsl..",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HSssssllss..",
+				"11": "...SSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HSsssslsss..",
+				"11": "...SSssssssS..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"smirk": {
+				"10": "..HSssssssxs..",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssSSsl.."
+			},
+			"sneer": {
+				"10": "..HSssssssxs..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbbbl.."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "...SSSsssxsl..",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "...SSSsssxsl..",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"yawn": {
+				"11": "...SSsssxxSs..",
+				"12": "...SSSssxxsl..",
+				"6": "HHHEEsssxxsl.."
+			}
+		},
+		"legend": {
+			"B": "y0",
+			"E": "sk1",
+			"H": "y0",
+			"Q": "g3",
+			"S": "sk1",
+			"b": "br2",
+			"e": "ink",
+			"h": "y1",
+			"l": "y2",
+			"m": "sk1",
+			"o": "sk2",
+			"q": "cream",
+			"s": "sk2",
+			"u": "sk1",
+			"x": "ink"
+		},
+		"rows": [
+			"....HhhhhhH...",
+			"..HHhhhhhhhhH.",
+			".HHHhhhHHHhhH.",
+			".HHHHHHHHHHHH.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"...SSSsssssl..",
+			"....SSSSSSS..."
+		]
+	},
+	"opp_nac_1": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"grin": {
+				"10": "..HHssssssxs..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbbsl..",
+				"6": "HHHEEssssxsl.."
+			},
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxu...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HHsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HHssssllss..",
+				"11": "...SSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HHsssslsss..",
+				"11": "...SSssssssS..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxu...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "ink",
+			"E": "sk0",
+			"H": "ink",
+			"Q": "d1",
+			"S": "sk0",
+			"b": "ink",
+			"e": "ink",
+			"h": "d2",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "d2",
+			"s": "sk1",
+			"u": "d1",
+			"x": "ink"
+		},
+		"rows": [
+			"...HHHHHHH....",
+			"..HHhhhhhhHH..",
+			".HHhhHHHhhhH..",
+			".HHHHHHHHHHHl.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			"HHHEEssssssll.",
+			".HHHsssssssss.",
+			"..HHssssssss..",
+			"...SSssssmSs..",
+			"....SSsssuu...",
+			".....SSSuu...."
+		]
+	},
+	"opp_nac_2": {
+		"anchor": [
+			7,
+			10
+		],
+		"faces": {
+			"brow": {
+				"14": "...Susuxxxus..",
+				"7": "HHHHHHHbbsll..",
+				"8": "HHHHHHsssbbl.."
+			},
+			"joy": {
+				"14": "...Sususxxxs..",
+				"15": "....Susuxxs...",
+				"7": "HHHHHHHsbbbl..",
+				"8": "HHHHHHssssll.."
+			},
+			"ko": {
+				"14": "...Sususuxus..",
+				"15": "....Sususxs...",
+				"8": "HHHHHHsssssl..",
+				"9": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"13": "H.Husususxsu..",
+				"14": "...Sususxxus..",
+				"8": "HHHHHHsbbssl..",
+				"9": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"12": "HHHHsssslllss.",
+				"13": "H.Hususullsus.",
+				"14": "...Susususux..",
+				"8": "HHHHHHsssbbl.."
+			},
+			"puff2": {
+				"12": "HHHHssssllsss.",
+				"13": "H.Hususulusux.",
+				"14": "...SusususuSx.",
+				"8": "HHHHHHsssbbl.."
+			},
+			"tired": {
+				"14": "...Sususuxus..",
+				"15": "....Sususxs...",
+				"8": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"14": "...SusuxuSus..",
+				"15": "....Sususxs...",
+				"7": "HHHHHHHsbbbl..",
+				"8": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "d1",
+			"E": "br0",
+			"H": "d1",
+			"Q": "g3",
+			"S": "br0",
+			"W": "gr2",
+			"b": "ink",
+			"e": "ink",
+			"h": "g0",
+			"l": "br2",
+			"m": "br0",
+			"o": "br1",
+			"q": "cream",
+			"s": "br1",
+			"u": "d1",
+			"x": "ink"
+		},
+		"rows": [
+			"..HhHH........",
+			".HhhhHH.......",
+			".HHhHhH.......",
+			"..WWWWH.......",
+			"..HhHhHHhHH...",
+			".HhHhHhHhHHH..",
+			".HHHHHHHHHHHH.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			"HHHEEssssssll.",
+			"HHHHsssssssss.",
+			"H.Hususususu..",
+			"...Sususumus..",
+			"....Sususus...",
+			".....SuSus...."
+		]
+	},
+	"opp_nac_champ": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"calm": {
+				"6": "HHHEEsssxxsl.."
+			},
+			"joy": {
+				"11": "...uuuuuxxxu..",
+				"12": "....uuuuxxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			},
+			"ko": {
+				"11": "...uuuuusxuu..",
+				"12": "....uuuuuxu...",
+				"5": "HHHHHHsbsssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..Huuuusoxoo..",
+				"11": "...uuuuuxxuu..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..Huuuuslloo..",
+				"11": "...uuuuussux..",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HHHussslllsss"
+			},
+			"puff2": {
+				"10": "..Huuuuslooo..",
+				"11": "...uuuuusssS..",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HHHusssllssss"
+			},
+			"tired": {
+				"11": "...uuuuusxuu..",
+				"12": "....uuuuuxu...",
+				"5": "HHHHHHsbsbbl.."
+			},
+			"ue": {
+				"11": "...uuuuxsSuu..",
+				"12": "....uuuuuxu...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			}
+		},
+		"legend": {
+			"B": "g2",
+			"E": "br1",
+			"H": "g2",
+			"Q": "g3",
+			"S": "br1",
+			"b": "g2",
+			"e": "ink",
+			"h": "g3",
+			"l": "sk1",
+			"m": "br1",
+			"o": "g3",
+			"q": "cream",
+			"s": "sk0",
+			"u": "g2",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHH.....",
+			"..HHhhhhhHs...",
+			".HHhhhhhhssl..",
+			".HHHHHHHsssss.",
+			"HHHHHHHsssll..",
+			"HHHHHHsbbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHusssssssss",
+			"..Huuuusoooo..",
+			"...uuuuusmuu..",
+			"....uuuuuuu...",
+			".....uuuuu...."
+		]
+	},
+	"opp_reg_1": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": ".SSSSsssxxxsl.",
+				"12": "..SSSsssxxsSs.",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			},
+			"ko": {
+				"11": ".SSSSssssxSsl.",
+				"12": "..SSSssssxsSs.",
+				"5": "HHHHHHsbsssl..",
+				"6": "HHHEEsssxxsll."
+			},
+			"normal": {},
+			"pain": {
+				"10": ".SSssssssxssl.",
+				"11": ".SSSSsssxxSsl.",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssll."
+			},
+			"puff": {
+				"10": ".SSsssssllsss.",
+				"11": ".SSSSsssssSxl.",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HHSsssslllss."
+			},
+			"puff2": {
+				"10": ".SSssssslsssx.",
+				"11": ".SSSSssssssSx.",
+				"5": "HHHHHHsbsbbl..",
+				"9": ".HHSssssllsss."
+			},
+			"tired": {
+				"11": ".SSSSssssxSsl.",
+				"12": "..SSSssssxsSs.",
+				"5": "HHHHHHsbsbbl.."
+			},
+			"ue": {
+				"11": ".SSSSssxsSSsl.",
+				"12": "..SSSssssxsSs.",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHsbssll.."
+			}
+		},
+		"legend": {
+			"B": "ink",
+			"E": "sk1",
+			"H": "ink",
+			"Q": "r0",
+			"S": "sk1",
+			"b": "ink",
+			"e": "ink",
+			"h": "d2",
+			"l": "y2",
+			"m": "sk1",
+			"o": "sk2",
+			"q": "r1",
+			"s": "sk2",
+			"u": "sk1",
+			"x": "ink"
+		},
+		"rows": [
+			"..HHHHHHHHH...",
+			"..HhhhhhhhhH..",
+			".HHHHHHHHHHH..",
+			".HHHHHHHHHHHl.",
+			"HHHHHHHsssll..",
+			"HHHHHHsbbbbl..",
+			"HHHEEssssesll.",
+			"HHHEsEssssslll",
+			".HHEEsssssssl.",
+			".HHSsssssssss.",
+			".SSsssssssssl.",
+			".SSSSssssmSsl.",
+			"..SSSssssssSs.",
+			"...SSSSSSSSS.."
+		]
+	},
+	"opp_reg_2": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"grit": {
+				"11": "...HHHHHwwHH..",
+				"5": "HHssssbbbbsl..",
+				"6": "HHHEEsssbesl.."
+			},
+			"joy": {
+				"11": "...HHHHHxxHH..",
+				"4": "HSssssssbbbl..",
+				"5": "HHsssssbssll.."
+			},
+			"ko": {
+				"11": "...HHHHHmxHH..",
+				"5": "HHsssssbsssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"11": "...HHHHHxxHH..",
+				"5": "HHsssssbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HHHHsslHHH..",
+				"11": "...HHHHHmsHH..",
+				"5": "HHsssssbsbbl..",
+				"9": ".HHHHssslllss."
+			},
+			"puff2": {
+				"10": "..HHHHsslHHH..",
+				"11": "...HHHHHmsHH..",
+				"5": "HHsssssbsbbl..",
+				"9": ".HHHHsssllsss."
+			},
+			"tired": {
+				"11": "...HHHHHmxHH..",
+				"5": "HHsssssbsbbl.."
+			},
+			"ue": {
+				"11": "...HHHHHmSHH..",
+				"4": "HSssssssbbbl..",
+				"5": "HHsssssbssll.."
+			}
+		},
+		"legend": {
+			"B": "d1",
+			"E": "br0",
+			"H": "d1",
+			"Q": "g1",
+			"S": "br0",
+			"b": "d1",
+			"e": "ink",
+			"h": "d2",
+			"l": "br2",
+			"m": "br0",
+			"o": "br1",
+			"q": "g2",
+			"s": "br1",
+			"u": "br0",
+			"w": "white",
+			"x": "ink"
+		},
+		"rows": [
+			"....SSSSSS....",
+			"..SSsssllsSS..",
+			".SSssssllllsS.",
+			".Sssssssssssl.",
+			"HSssssssssll..",
+			"HHsssssbbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHHssssssss.",
+			"..HHHHsssHHH..",
+			"...HHHHHmmHH..",
+			"...HHHHHHHHH..",
+			"....HHHHHHH..."
+		]
+	},
+	"opp_reg_3": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "HH.SSsssxxxs..",
+				"12": ".H..SSssxxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "HH.SSssssxSs..",
+				"12": ".H..SSsssxs...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"11": "HH.SSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "HHHSssssloos..",
+				"11": "HH.SSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": "HHHHsssslllss."
+			},
+			"puff2": {
+				"10": "HHHSssssloos..",
+				"11": "HH.SSssssssS..",
+				"5": "HHHHHHsssbbl..",
+				"9": "HHHHssssllsss."
+			},
+			"tired": {
+				"11": "HH.SSssssxSs..",
+				"12": ".H..SSsssxs...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "HH.SSssxsSSs..",
+				"12": ".H..SSsssxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "d2",
+			"E": "sk0",
+			"H": "d2",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "ink",
+			"e": "ink",
+			"h": "st2",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "d2",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"..HHHHHHH.....",
+			".HHhhhhhHHH...",
+			"HHhHHHHhhHHH..",
+			"HHHHHHHHHHHHl.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			"HHHEEssssssll.",
+			"HHHHsssssssss.",
+			"HHHSsssssoos..",
+			"HH.SSssssmSs..",
+			".H..SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"opp_strong": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "..SuSusuxxxu..",
+				"12": "...SuSusxxu...",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "..SuSususxSu..",
+				"12": "...SuSusuxu...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..uSususuxus..",
+				"11": "..SuSusuxxSu..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..uSususllus..",
+				"11": "..SuSususuSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHSsssslllss."
+			},
+			"puff2": {
+				"10": "..uSususlsus..",
+				"11": "..SuSusususu..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHSssssllsss."
+			},
+			"tired": {
+				"11": "..SuSususxSu..",
+				"12": "...SuSusuxu...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "..SuSusxsuSu..",
+				"12": "...SuSusuxu...",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "ink",
+			"C": "r0",
+			"E": "br0",
+			"H": "ink",
+			"Q": "g1",
+			"S": "br0",
+			"b": "ink",
+			"c": "r1",
+			"e": "ink",
+			"h": "d1",
+			"k": "r2",
+			"l": "sk1",
+			"m": "br0",
+			"o": "sk0",
+			"q": "g2",
+			"s": "sk0",
+			"u": "br0",
+			"x": "ink"
+		},
+		"rows": [
+			"....CCCCCC....",
+			"..CCcckkkcC...",
+			".CcccckkkkcC..",
+			".CcccccccccC..",
+			"HCCCCCCCCCCCCC",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHSsssssssss.",
+			"..uSusususus..",
+			"..SuSususmSu..",
+			"...SuSususu...",
+			"....SuSuSu...."
+		]
+	},
+	"opp_tank": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "..SSSsssxxxs..",
+				"12": "..SSSSssxxs...",
+				"4": "HHHHHHssbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "..SSSssssxSs..",
+				"12": "..SSSSsssxs...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"11": "..SSSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..SSssssloos..",
+				"11": "..SSSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHSsssslllss."
+			},
+			"puff2": {
+				"10": "..SSssssloos..",
+				"11": "..SSSssssssS..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHSssssllsss."
+			},
+			"tired": {
+				"11": "..SSSssssxSs..",
+				"12": "..SSSSsssxs...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "..SSSssxsSSs..",
+				"12": "..SSSSsssxs...",
+				"4": "HHHHHHssbbbl..",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "g2",
+			"E": "sk1",
+			"H": "g2",
+			"Q": "y0",
+			"S": "sk1",
+			"b": "g3",
+			"e": "ink",
+			"h": "g3",
+			"l": "y2",
+			"m": "sk1",
+			"o": "g2",
+			"q": "y1",
+			"s": "sk2",
+			"u": "sk1",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHH.....",
+			"..HHHhhhhHs...",
+			".HHHHhhhssll..",
+			".HHHHHHsssssl.",
+			"HHHHHHssssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHSsssssssss.",
+			"..SSsssssoos..",
+			"..SSSssssmSs..",
+			"..SSSSsssss...",
+			"...SSSSSss...."
+		]
+	},
+	"opp_warmup": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"4": "BBHHHHHsbbbl..",
+				"5": "BHHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "BHHHHHsssssl..",
+				"6": "BBHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "BHHHHHsbbssl..",
+				"6": "BBHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HSssssllss..",
+				"11": "...SSsssssSx..",
+				"5": "BHHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HSsssslsss..",
+				"11": "...SSssssssS..",
+				"5": "BHHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "BHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"4": "BBHHHHHsbbbl..",
+				"5": "BHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "g3",
+			"E": "sk1",
+			"H": "br1",
+			"Q": "g3",
+			"S": "sk1",
+			"W": "white",
+			"b": "br1",
+			"e": "ink",
+			"h": "br2",
+			"l": "y2",
+			"m": "sk1",
+			"o": "sk2",
+			"q": "white",
+			"s": "sk2",
+			"u": "sk1",
+			"x": "ink"
+		},
+		"rows": [
+			"...HH.hHH.H...",
+			"..HHhHHhhHHH..",
+			".HHhhhhhhhHHH.",
+			".BWWWWWWWWWWW.",
+			"BBHHHHHsssll..",
+			"BHHHHHssbbbl..",
+			"BBHEEssssesl..",
+			".BHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"padrao": {
+		"anchor": [
+			7,
+			7
+		],
+		"faces": {
+			"joy": {
+				"11": "...SSsssxxxs..",
+				"12": "....SSssxxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			},
+			"ko": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHHsssssl..",
+				"6": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"10": "..HSsssssxss..",
+				"11": "...SSsssxxSs..",
+				"5": "HHHHHHsbbssl..",
+				"6": "HHHEEssxxssl.."
+			},
+			"puff": {
+				"10": "..HSssssllsss.",
+				"11": "...SSsssssSx..",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHsssslllss."
+			},
+			"puff2": {
+				"10": "..HSsssslsssx.",
+				"11": "...SSssssssSx.",
+				"5": "HHHHHHsssbbl..",
+				"9": ".HHHssssllsss."
+			},
+			"tired": {
+				"11": "...SSssssxSs..",
+				"12": "....SSsssxs...",
+				"5": "HHHHHHsssbbl.."
+			},
+			"ue": {
+				"11": "...SSssxsSSs..",
+				"12": "....SSsssxs...",
+				"4": "HHHHHHHsbbbl..",
+				"5": "HHHHHHssssll.."
+			}
+		},
+		"legend": {
+			"B": "br0",
+			"E": "sk0",
+			"H": "br0",
+			"Q": "g3",
+			"S": "sk0",
+			"b": "br0",
+			"e": "ink",
+			"h": "br1",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"....HHHHHH....",
+			"..HHHHhhHHHH..",
+			".HHHHhhhhHHHH.",
+			".HHHHHHHHHHHH.",
+			"HHHHHHHsssll..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			".HHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	},
+	"primeiro": {
+		"anchor": [
+			7,
+			8
+		],
+		"faces": {
+			"bite": {
+				"12": "...SSsssxWWx..",
+				"13": "....SSsssxx...",
+				"6": "HHHHHHsssbbl..",
+				"7": "HHHEEssbbxsl.."
+			},
+			"joy": {
+				"12": "...SSsssxxxs..",
+				"13": "....SSssxxs...",
+				"5": "HHHHHHHsbPPl..",
+				"6": "HHHHHHssssll.."
+			},
+			"ko": {
+				"12": "...SSssssxSs..",
+				"13": "....SSsssxs...",
+				"6": "HHHHHHsssssl..",
+				"7": "HHHEEsssxxsl.."
+			},
+			"normal": {},
+			"pain": {
+				"11": "..HSsssssxss..",
+				"12": "...SSsssxxSs..",
+				"6": "HHHHHHsbbssl..",
+				"7": "HHHEEssxxssl.."
+			},
+			"smile": {
+				"12": "...SSsssssxs..",
+				"13": "....SSssxxs...",
+				"7": "HHHEEssssxsl.."
+			},
+			"tired": {
+				"12": "...SSssssxSs..",
+				"13": "....SSsssxs...",
+				"6": "HHHHHHsssbbl.."
+			}
+		},
+		"legend": {
+			"B": "d1",
+			"E": "sk0",
+			"H": "d1",
+			"P": "white",
+			"Q": "g3",
+			"S": "sk0",
+			"W": "white",
+			"b": "ink",
+			"e": "ink",
+			"h": "g0",
+			"l": "sk2",
+			"m": "sk0",
+			"o": "sk1",
+			"q": "cream",
+			"s": "sk1",
+			"u": "sk0",
+			"x": "ink"
+		},
+		"rows": [
+			"........hHH...",
+			"....HHHHHHHH..",
+			"..HHHHhhHHHH..",
+			".HHHHhhhhHHHH.",
+			".HHHHHHHHHHHHH",
+			"HHHHHHHssPPl..",
+			"HHHHHHssbbbl..",
+			"HHHEEssssesl..",
+			"HHHEsEsssssl..",
+			".HHEEssssssll.",
+			"HHHHsssssssss.",
+			"..HSssssssss..",
+			"...SSssssmSs..",
+			"....SSsssss...",
+			".....SSSss...."
+		]
+	}
+}
