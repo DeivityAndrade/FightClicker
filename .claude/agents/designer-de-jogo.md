@@ -2,7 +2,7 @@
 name: designer-de-jogo
 description: Designer de Jogo / Sistemas e Economia do Fightclicker. Use depois que o Diretor define o escopo, para transformar a fase em mecânicas concretas — fórmulas, números, curvas de custo/produção, tabelas de geradores, upgrades e adversários — e para balancear. Entrega documento de design e arquivos de dados, não código de lógica.
 tools: Read, Glob, Grep, Write, Edit, Bash
-model: opus
+model: claude-opus-5-6
 effort: medium
 ---
 
