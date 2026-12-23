@@ -1,0 +1,20 @@
+{
+  "name": "muralha",
+  "herda": "lutador",
+  "acoes": "luta",
+  "so": ["idle", "tired", "jab", "heavy", "block", "dodge", "hit", "hit_head", "hit_body", "hit_up", "ko", "ko_back", "ko_knees", "victory"],
+  "head": "opp_tank",
+  "body": {
+    "head": [0.15, 0.16, 0.16], "neck": 0.075,
+    "chest": [0.2, 0.13], "waist": [0.18, 0.12], "hips": [0.17, 0.11], "belly": 0.07, "waist_h": 0.07, "height_scale": 1.08,
+    "shoulder": 0.08, "upper_arm": [0.07, 0.06], "forearm": [0.06, 0.05], "thigh": [0.095, 0.068], "shin": [0.068, 0.05],
+    "glove": [0.105, 0.1, 0.12]
+  },
+  "materials": {
+    "skin": ["sk1", "sk2", "sk2"],
+    "shirt": ["y0", "y1", "y2"], "collar": ["y0", "y1", "y2"], "sleeve": ["y0", "y1", "y2"],
+    "shorts": ["d1", "d2", "g0"], "waist": ["r0", "r1", "r2"],
+    "glove": ["br1", "br2", "br3"], "cuff": ["g2", "g3", "cream"], "shoe": ["d1", "d2", "g1"], "sole": ["g1", "g2", "g3"]
+  },
+  "exporta": {"prefixo": "opp_tank_", "vira": true, "ritmo": 0.82}
+}

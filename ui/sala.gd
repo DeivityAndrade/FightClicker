@@ -1067,7 +1067,8 @@ func _reagir(aparelho: String, critico: bool) -> float:
 			if not _esteira.esta_tocando():
 				_esteira.tocar([0, 1, 2, 3], 12.0, true)
 			if not _lutador.esta_tocando():
-				_lutador.tocar([0, 1, 2, 3], 12.0, true)
+				var corrida := UiTema.sprite(_lutador.nome_sprite)  # a passada inteira, na velocidade da folha
+				_lutador.tocar(range(int(corrida.get("frames", 4))), float(corrida.get("fps", 12.0)), true)
 			_corrida = 0.4
 			_poeira(UiTema.pos("fx_dust", "esteira"))
 			if critico:

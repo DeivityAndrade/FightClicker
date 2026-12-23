@@ -1,0 +1,7 @@
+{
+  "name": "lutador_sala",
+  "herda": "lutador",
+  "acoes": "sala",
+  "render": {"frame": [80, 80], "pivot": [32, 72], "px_per_m": 35, "supersample": 4},
+  "exporta": {"prefixo": "fighter_", "guarda_roupa": true, "alvo": {"de": ["idle", "punch", "punch_b", "hook", "uppercut"], "x": 20}}
+}
