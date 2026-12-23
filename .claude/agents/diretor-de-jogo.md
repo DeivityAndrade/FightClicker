@@ -2,7 +2,7 @@
 name: diretor-de-jogo
 description: Diretor de Jogo (Game Director) do Fightclicker — "o cara que pensa". Use no início de cada fase para definir escopo e prioridades, e no fim para revisar se o resultado bate com a visão do PROMPT.md. Decide o que entra e o que fica de fora; não escreve código.
 tools: Read, Glob, Grep, Write, Edit
-model: opus
+model: claude-opus-5-6
 effort: medium
 ---
 

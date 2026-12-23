@@ -22,9 +22,10 @@ projeto foi continuado por outra ferramenta e o dono quer este jogo começado do
 | QA | `qa-tester` | Testa contra os critérios de aceite, reporta bugs |
 
 ## Modelos (regra do dono, para economizar tokens)
-- **Quem pensa** → Opus 5.5 com raciocínio médio (`model: opus`, `effort: medium`): Diretor de Jogo, Designer de Jogo, Diretor de Arte, Artista de Personagens, Diretor de Cutscenes.
+- **Quem pensa** → Opus 5.6 com raciocínio médio (`model: claude-opus-5-6`, `effort: medium`): Diretor de Jogo, Designer de Jogo, Diretor de Arte, Artista de Personagens, Diretor de Cutscenes.
 - **Fable não é usado** (pedido do dono em 2026-11-15: quem usava Fable voltou para o Opus).
-- **Quem executa** → Sonnet 5.5 (`model: sonnet`): Programador, UI/UX, Roteirista, QA.
+- **Quem executa** → Sonnet 5.6 (`model: claude-sonnet-5-6`): Programador, UI/UX, Roteirista, QA.
+- A versão é escrita por extenso (e não `opus`/`sonnet`) para não mudar sozinha; quando o dono pedir outra, trocar em todos os `.claude/agents/*.md` e aqui.
 - Ao criar um agente novo, classifique-o num dos dois grupos. Ao chamar um agente, use o tipo dele
   (não `general-purpose`), para valer o modelo do arquivo.
 
